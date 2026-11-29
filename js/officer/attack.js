@@ -236,12 +236,13 @@ const BT = { en: { only: "Only NXS", top: "Top {n} by strength — everyone toge
 const bt = (k) => (BT[lang] || BT.en)[k];
 function boardsCard() {   // 📊 one list, everyone together (Sherry 2026-11-04: no 🏰 / ⚔️ KvK switch — keep it simple)
   if (!SNAP && !Object.keys(PL).length) return `<h3 style="margin:0 0 4px">${esc(t("bT"))}</h3><div class="muted">${esc(t("bNoData"))}</div>`;
-  const kids = [...new Set(Object.values(PL).map((p) => p.kid))].sort().join(", ");
+  const PLS = Object.values(PL).filter((p) => AKT !== "home" || p.kid === 2189);   // 🏰 Our kingdom = #2189 only; 👑 KvK = every kingdom we have (Sherry 2026-11-29: "這樣才不會搞混")
+  const kids = [...new Set(PLS.map((p) => p.kid))].sort().join(", ");
   const N = 30, q = norm(findQ);
-  const list = Object.values(PL).filter((p) => sOf(p) && (!PLAN.onlyNxs || ours(p)) && (!q || norm(p.name).includes(q) || norm(p.al) === q)).sort((a, b) => sOf(b) - sOf(a));
-  const rank = new Map(Object.values(PL).filter((p) => sOf(p)).sort((a, b) => sOf(b) - sOf(a)).map((p, i) => [p.id, i + 1]));
-  const all = Object.values(PL).filter((p) => sOf(p)).sort((a, b) => sOf(b) - sOf(a));
-  const ref = PL[PLAN.ref] && sOf(PL[PLAN.ref]) ? PL[PLAN.ref] : all.find((p) => p.al === US_TAG && p.kid === 2189) || all.find(ours) || all[0], rs = ref ? sOf(ref) : 0;   // 📍 default: the strongest of the alliance picked at the top
+  const list = PLS.filter((p) => sOf(p) && (!PLAN.onlyNxs || ours(p)) && (!q || norm(p.name).includes(q) || norm(p.al) === q)).sort((a, b) => sOf(b) - sOf(a));
+  const rank = new Map(PLS.filter((p) => sOf(p)).sort((a, b) => sOf(b) - sOf(a)).map((p, i) => [p.id, i + 1]));
+  const all = PLS.filter((p) => sOf(p)).sort((a, b) => sOf(b) - sOf(a));
+  const ref = PL[PLAN.ref] && sOf(PL[PLAN.ref]) && PLS.includes(PL[PLAN.ref]) ? PL[PLAN.ref] : all.find((p) => p.al === US_TAG && p.kid === 2189) || all.find(ours) || all[0], rs = ref ? sOf(ref) : 0;   // 📍 default: the strongest of the alliance picked at the top
   const row = (p) => `<tr${ours(p) ? ' class="ak-us"' : ""} data-ref="${esc(p.id)}" style="cursor:pointer"><td><span class="muted">${rank.get(p.id)}.</span> <bdi>${esc(p.name)}</bdi> <span class="muted">[${esc(p.al)}]${p.kid !== 2189 ? ` #${p.kid}` : ""}</span></td><td style="white-space:nowrap"><b>${sOf(p).toFixed(1)}</b>${relHtml(sOf(p), rs, ref && p.id === ref.id)}</td><td>${(p.b.gov_gear / 1e6).toFixed(1)}</td><td>${(p.b.hero_equip / 1e6).toFixed(1)}</td><td>${(p.b.master_power / 1e6).toFixed(1)}</td></tr>`;
   const head = `<thead><tr><th></th><th>${esc(t("colS"))}</th><th>${esc(t("gear"))}</th><th>${esc(t("heq"))}</th><th>${esc(t("mst"))}</th></tr></thead>`;
   return `<h3 style="margin:0 0 4px">${esc(t("bT"))}</h3><div class="muted" style="font-size:12.5px">${esc(t("bNote"))}</div>
@@ -447,7 +448,7 @@ function render() {
   const root = $("ak_root"); if (!root) return;
   /* each card on its own: one card failing on odd data must not blank the whole tab (2026-11-05) */
   const safe = (f) => { try { return f(); } catch (e) { console.warn("[compare]", e); return `<div class="muted">⚠️ ${esc(String((e && e.message) || e)).slice(0, 160)}</div>`; } };
-  const body = AKT === "kvk" ? (window.KvkIntel ? `<div class="card" id="ak_intel">${safe(() => KvkIntel.html(SNAP))}</div>` : "")   // 🎯 opponent intel (js/officer/intel.js)
+  const body = AKT === "kvk" ? (window.KvkIntel ? `<div class="card" id="ak_intel">${safe(() => KvkIntel.html(SNAP))}</div>` : "") + `<div class="card" id="ak_board">${safe(boardsCard)}</div>`   // 🎯 opponent intel (js/officer/intel.js), then 📊 with both kingdoms
     : AKT === "home" ? `<div class="card" id="ak_vs">${safe(vsHtml)}</div><div class="card" id="ak_board">${safe(boardsCard)}</div>`
     : `<div class="card" id="ak_al">${safe(ssCard)}</div>`;
   root.innerHTML = aktBar() + body;
