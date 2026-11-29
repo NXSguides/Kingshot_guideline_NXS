@@ -987,12 +987,13 @@ async function secPublish({ author, title, expires }) {
     const j = await sapi("save", { title, text: fullBody(), author, lang: $("srcLang").value, style: styleValue(), exp: expires });
     store.author = author; save();
     secItems = [j.item, ...secItems]; renderSec();
-    const done = await secTranslate(j.item, "pubMsg");
-    await secCopy(j.item.id);
-    showMsg("pubMsg", "ok", done.langs.length >= SEC_ALL.length ? tr("secOk") : tr("secOkPart").replace("{n}", done.langs.length).replace("{t}", SEC_ALL.length));
+    /* saved = sent: the form and the draft go now, not after the 12 translations (Sherry 2026-11-29 — leaving during them kept the sent text as a draft) */
     markPublished($("annTitle").value, $("body").value);
     $("annTitle").value = ""; $("body").value = ""; $("guide").value = ""; setExp(""); setStyle(""); $("secChk").checked = false; demoKeep = null; $("fmtDemoNote").hidden = true;
     Object.values(pendingImgs).forEach((x) => URL.revokeObjectURL(x.url)); pendingImgs = {}; draftClear(); renderPreview(); showEditing();
+    const done = await secTranslate(j.item, "pubMsg");
+    await secCopy(j.item.id);
+    showMsg("pubMsg", "ok", done.langs.length >= SEC_ALL.length ? tr("secOk") : tr("secOkPart").replace("{n}", done.langs.length).replace("{t}", SEC_ALL.length));
     btn.disabled = false; return true;
   } catch (e) { showMsg("pubMsg", "err", secErr(e)); btn.disabled = false; return false; }
 }
