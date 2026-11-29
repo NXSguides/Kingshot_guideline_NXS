@@ -140,8 +140,9 @@ function render() {
 async function requestFetch(kid) {
   kid = Number(kid);
   if (!(kid > 0)) { $("sc_msg").className = "msg warn"; $("sc_msg").textContent = tr("needKid"); return; }
+  await loadConfig();
   if (!cfg.kingdoms.some((k) => k.kid === kid)) cfg.kingdoms.push({ kid, auto: false });
-  cfg.requested = [kid];
+  cfg.requested = [...new Set([...(cfg.requested || []), kid])];   // keep a request that has not run yet
   if (!(await saveConfig(`Scout kingdom ${kid}`))) return;
   renderList();
   const m = $("sc_msg"); m.className = "msg okmsg"; m.textContent = tr("requested");
@@ -161,6 +162,7 @@ $("sc_list").onclick = async (e) => {
   const rm = e.target.closest("[data-rm]");
   if (rm) {   // remove from the daily list AND ask the Action to delete its scouted data (else its chip comes back)
     const kid = rm.dataset.rm;
+    await loadConfig();
     cfg.kingdoms = cfg.kingdoms.filter((k) => String(k.kid) !== kid); delete cfg.requested; cfg.drop = [...new Set([...(cfg.drop || []), Number(kid)])];
     if (await saveConfig(`Scout: remove ${kid}`)) { if (data && data.kingdoms) delete data.kingdoms[kid]; delete store.hide[kid]; save(); $("sc_msg").textContent = ""; render(); }
   }
@@ -169,10 +171,10 @@ $("sc_list").onchange = async (e) => {
   const inc = e.target.closest("[data-inc]");
   if (inc) { if (inc.checked) delete store.hide[inc.dataset.inc]; else store.hide[inc.dataset.inc] = 1; save(); render(); return; }
   const cb = e.target.closest("[data-auto]"); if (!cb) return;
+  await loadConfig();   // fresh copy: a fetch asked for a moment ago may still be waiting in "requested" (it was dropped here on 2026-11-29)
   let k = cfg.kingdoms.find((x) => String(x.kid) === cb.dataset.auto);
   if (!k) { k = { kid: Number(cb.dataset.auto), auto: false }; cfg.kingdoms.push(k); }
   k.auto = cb.checked;
-  delete cfg.requested;
   if (await saveConfig(`Scout: ${cb.dataset.auto} daily ${cb.checked ? "on" : "off"}`)) $("sc_msg").textContent = "";
 };
 async function init() {

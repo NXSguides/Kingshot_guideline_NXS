@@ -29,13 +29,19 @@ jobs:
           MIGHTPULSE_API_KEY: ${{ secrets.MIGHTPULSE_API_KEY }}
           DATA_KEY: ${{ secrets.DATA_KEY }}
           SCOUT_MODE: ${{ github.event_name == 'push' && 'requested' || 'auto' }}
+      - if: github.event_name == 'push'   # also save the boards of every Scout kingdom right away (was its own push run in mp-history.yml; two runs queued in one group cancel each other)
+        run: node scripts/mp-history.js
+        env:
+          MIGHTPULSE_API_KEY: ${{ secrets.MIGHTPULSE_API_KEY }}
+          DATA_KEY: ${{ secrets.DATA_KEY }}
+          ALL_SCOUT: "1"
       - run: node scripts/build-officer-context.js   # the AI assistant's officer summary includes the scouted kingdoms
         env:
           DATA_KEY: ${{ secrets.DATA_KEY }}
       - run: |
           git config user.name "scout-bot"
           git config user.email "actions@github.com"
-          git add data/scout-x7k2p9.json data/scout-config.json data/ai-officer.json data/scout-log.txt
+          git add data/scout-x7k2p9.json data/scout-config.json data/ai-officer.json data/scout-log.txt data/mp-history
           git diff --cached --quiet && exit 0
           git commit -m "Scout update"
           for i in 1 2 3; do

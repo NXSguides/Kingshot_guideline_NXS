@@ -1,11 +1,9 @@
 name: MightPulse history (daily)
 # 📦 one encrypted snapshot per day for the battle analysis — see scripts/mp-history.js
+# A 🔭 Scout fetch (立即抓取 / update daily) runs mp-history.js inside scout-kingdom.yml, so there is one run per push.
 on:
   schedule:
     - cron: "45 20 * * *"   # 20:45 UTC, after the roster (20:13) and Scout (20:25) jobs
-  push:   # 🔭 Scout fetch (立即抓取 / update daily) → save the boards of every Scout kingdom right away, so ⚔️ KvK can use them
-    paths: ["data/scout-config.json"]
-    branches: [main]
   workflow_dispatch:
     inputs:
       extra_ids: { description: 'Extra player IDs (space-separated)', required: false, default: '' }
