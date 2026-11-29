@@ -6,7 +6,7 @@
      one ranking of both sides by Strength.
    - 2026-11-18 (Sherry): in a battle this page is for grabbing data fast and reading who is stronger — nothing to fill in. The ⚔️ attack /
      defence planner (hidden since 2026-11-04) and the 🗡️ one-rally estimate with its settings were deleted. The 📊 Strength list and the
-     🗡️ list mark ≫ ＞ ≈ ＜ ≪ against one chosen person 📍 (relOf: under 10% apart ≈, 10–30% one gap, 30%+ two gaps — provisional). */
+     🗡️ list split into tiers (tiersOf: within 10% of a tier's first person = same tier; a line between tiers — provisional). */
 (function () {
 const $ = (id) => document.getElementById(id);
 const esc = OFFICER.util.esc;
@@ -205,21 +205,19 @@ function liveLine() {
 const sOf = (p) => p && B3.every((b) => p.b[b] != null) ? B3.reduce((s, b) => s + p.b[b] / 1e6, 0) : (p && p.sEst) || null;   // sEst: a player known only from a fetched alliance / a plan (S ≈ from Power)
 const ours = (p) => /^nxs$/i.test(p.al || "");
 
-/* ≫ ＞ ≈ ＜ ≪ against one person (Sherry 2026-11-18: "a ranking that says who is greater than whom, who is about equal" — ≈ = luck and buffs
-   decide, ＞ = only overwhelming troop numbers win, ≫ (two gaps or more) = no way to win). Same cut-offs as ⚖️ Super compare: under 10% apart = ≈,
-   10–30% = one gap, 30% or more = two gaps. Cut-offs are provisional (not checked against battle reports yet). */
-const REL_T = {
-  en: { leg: "📍 = the person everyone is compared with (tap a name to change). ≈ within 10%: luck and buffs decide · ＞ 10–30% stronger: only far more troops win · ≫ 30%+ stronger: no way to win · ＜ ≪ the same, weaker. Cut-offs are provisional.", ref: "compared with {n}" },
-  zh: { leg: "📍 = 比較對象（點名字可以換人）。≈ 差 10% 以內：看當下運氣和增益 · ＞ 強 10–30%：要靠壓倒性的兵力才打得贏 · ≫ 強 30% 以上：怎麼樣都打不贏 · ＜ ≪ 是反過來（比較弱）。門檻是暫定的（研究中）。", ref: "跟 {n} 比" },
-  pt: { leg: "📍 = a pessoa com quem todos são comparados (toque num nome para trocar). ≈ até 10%: sorte e buffs decidem · ＞ 10–30% mais forte: só com muito mais tropas · ≫ 30%+ mais forte: sem chance · ＜ ≪ o mesmo, mais fraco. Limites provisórios.", ref: "comparado com {n}" },
-  ar: { leg: "📍 = الشخص الذي يُقارَن به الجميع (اضغط على اسم للتغيير). ≈ ضمن 10%: الحظ والتعزيزات تحسم · ＞ أقوى بـ10–30%: لا فوز إلا بجنود أكثر بكثير · ≫ أقوى بـ30%+: لا سبيل للفوز · ＜ ≪ العكس (أضعف). الحدود مؤقتة.", ref: "مقارنة مع {n}" },
-  ko: { leg: "📍 = 모두를 비교하는 기준 (이름을 누르면 바뀜). ≈ 10% 이내: 운과 버프가 결정 · ＞ 10–30% 강함: 병력이 압도적으로 많아야 이김 · ≫ 30% 이상 강함: 이길 방법 없음 · ＜ ≪ 반대 (약함). 기준은 임시.", ref: "{n} 기준" } };
-const relT = (k) => (REL_T[lang] || REL_T.en)[k];
-const relOf = (s, ref) => { if (!s || !ref) return ""; const d = Math.max(s, ref) / Math.min(s, ref) - 1; return d < 0.1 ? "≈" : s > ref ? (d < 0.3 ? "＞" : "≫") : (d < 0.3 ? "＜" : "≪"); };
-const relHtml = (s, ref, isRef) => { if (isRef) return ` <span title="📍">📍</span>`; const m = relOf(s, ref); return m ? ` <b class="ak-rel" style="color:${m === "≈" ? "#777" : m === "＞" || m === "≫" ? "#b45309" : "#2e7d4f"}">${m}</b>` : ""; };
-/* 📋 one-line version (Sherry 2026-11-29): the sorted list as one line, each mark compares a person with the next one — "A ≫ B ＞ C ≈ D" */
+/* 📋 one-line version (Sherry 2026-11-29): the sorted list as one line, tiers joined by ">" and people inside a tier by "≈" — "A ≈ B > C > D ≈ E" */
 const LINE_T = { en: "📋 One line", zh: "📋 一行版", pt: "📋 Uma linha", ar: "📋 سطر واحد", ko: "📋 한 줄" };
-const chainLine = (xs) => xs.map((x, i) => (i ? " " + (relOf(xs[i - 1].s, x.s) || "≈") + " " : "") + x.n).join("");
+/* 🧱 tiers (Sherry 2026-11-29: no marks against one person — split the list instead; about-equal people share a tier, a line between tiers):
+   a tier starts with its strongest person; everyone within 10% of that person stays in it. One line = "A ≈ B > C > D ≈ E". */
+const tiersOf = (vals) => { let lead = null, k = -1; return vals.map((v) => { if (!v) return -1; if (lead == null || lead / v - 1 >= 0.1) { lead = v; k++; } return k; }); };
+const cutAt = (vals) => { const t = tiersOf(vals); return t.map((k, i) => i > 0 && k !== t[i - 1]); };
+const chainLine = (xs) => { const t = tiersOf(xs.map((x) => x.s)); return xs.map((x, i) => (i ? (t[i] === t[i - 1] ? " ≈ " : " > ") : "") + x.n).join(""); };
+const TIER_T = { en: "Strongest first. People about equal (within 10% of the first one in the block) share a block — luck and buffs decide between them; a line = 10% or more stronger. Cut-off provisional.",
+  zh: "由強到弱。差不多強的人（跟區塊第一個人差 10% 以內）在同一區，誰贏看當下運氣和增益；中間有一條線 = 強 10% 以上。門檻是暫定的（研究中）。",
+  pt: "Do mais forte ao mais fraco. Quem é quase igual (até 10% do primeiro do bloco) fica no mesmo bloco — sorte e buffs decidem; uma linha = 10% ou mais forte. Limite provisório.",
+  ar: "من الأقوى إلى الأضعف. المتقاربون (ضمن 10% من أول شخص في الكتلة) في كتلة واحدة — الحظ والتعزيزات تحسم بينهم؛ الخط = أقوى بـ10% أو أكثر. الحد مؤقت.",
+  ko: "강한 순서. 거의 같은 사람 (블록 첫 사람과 10% 이내)은 같은 블록 — 운과 버프가 결정; 선 = 10% 이상 강함. 기준은 임시." };
+const tierT = () => TIER_T[lang] || TIER_T.en;
 const lineBox = (id, line) => !line ? "" : `<div class="ak-line"><button type="button" class="btn small" data-line="${id}">${esc(LINE_T[lang] || LINE_T.en)}</button><span id="${id}">${esc(line)}</span></div>`;
 async function copyLine(btn) {
   const el = $(btn.dataset.line); if (!el) return; const txt = el.textContent; let ok = false;
@@ -242,15 +240,15 @@ function boardsCard() {   // 📊 one list, everyone together (Sherry 2026-11-04
   const list = PLS.filter((p) => sOf(p) && (!PLAN.onlyNxs || ours(p)) && (!q || norm(p.name).includes(q) || norm(p.al) === q)).sort((a, b) => sOf(b) - sOf(a));
   const rank = new Map(PLS.filter((p) => sOf(p)).sort((a, b) => sOf(b) - sOf(a)).map((p, i) => [p.id, i + 1]));
   const all = PLS.filter((p) => sOf(p)).sort((a, b) => sOf(b) - sOf(a));
-  const ref = PL[PLAN.ref] && sOf(PL[PLAN.ref]) && PLS.includes(PL[PLAN.ref]) ? PL[PLAN.ref] : all.find((p) => p.al === US_TAG && p.kid === 2189) || all.find(ours) || all[0], rs = ref ? sOf(ref) : 0;   // 📍 default: the strongest of the alliance picked at the top
-  const row = (p) => `<tr${ours(p) ? ' class="ak-us"' : ""} data-ref="${esc(p.id)}" style="cursor:pointer"><td><span class="muted">${rank.get(p.id)}.</span> <bdi>${esc(p.name)}</bdi> <span class="muted">[${esc(p.al)}]${p.kid !== 2189 ? ` #${p.kid}` : ""}</span></td><td style="white-space:nowrap"><b>${sOf(p).toFixed(1)}</b>${relHtml(sOf(p), rs, ref && p.id === ref.id)}</td><td>${(p.b.gov_gear / 1e6).toFixed(1)}</td><td>${(p.b.hero_equip / 1e6).toFixed(1)}</td><td>${(p.b.master_power / 1e6).toFixed(1)}</td></tr>`;
+  const shownB = list.slice(0, N), cutB = cutAt(shownB.map(sOf));   // 📍 default: the strongest of the alliance picked at the top
+  const row = (p, i) => `<tr class="${ours(p) ? "ak-us" : ""}${cutB[i] ? " ak-cut" : ""}"><td><span class="muted">${rank.get(p.id)}.</span> <bdi>${esc(p.name)}</bdi> <span class="muted">[${esc(p.al)}]${p.kid !== 2189 ? ` #${p.kid}` : ""}</span></td><td style="white-space:nowrap"><b>${sOf(p).toFixed(1)}</b></td><td>${(p.b.gov_gear / 1e6).toFixed(1)}</td><td>${(p.b.hero_equip / 1e6).toFixed(1)}</td><td>${(p.b.master_power / 1e6).toFixed(1)}</td></tr>`;
   const head = `<thead><tr><th></th><th>${esc(t("colS"))}</th><th>${esc(t("gear"))}</th><th>${esc(t("heq"))}</th><th>${esc(t("mst"))}</th></tr></thead>`;
   return `<h3 style="margin:0 0 4px">${esc(t("bT"))}</h3><div class="muted" style="font-size:12.5px">${esc(t("bNote"))}</div>
     <div class="muted" style="font-size:12.5px;margin:4px 0 8px">${esc(fill(t("bData"), { d: snapDay, k: kids }))} · ${esc(fill(bt("top"), { n: N }))}</div>${liveLine()}
-    ${ref ? `<div class="muted" id="ak_relleg" style="font-size:12.5px;margin:0 0 8px">${esc(relT("leg"))} <b>(${esc(fill(relT("ref"), { n: ref.name }))})</b></div>` : ""}
+    <div class="muted" id="ak_relleg" style="font-size:12.5px;margin:0 0 8px">${esc(tierT())}</div>
     <div class="ak-bf"><input class="inp" id="ak_find" placeholder="${esc(t("bFind"))}" value="${esc(findQ)}"><button type="button" class="btn small${PLAN.onlyNxs ? " on" : ""}" id="ak_only">${esc(bt("only"))}</button></div>
-    ${lineBox("ak_bline", chainLine(list.slice(0, N).map((p) => ({ s: sOf(p), n: p.name + (ours(p) ? "" : ` [${p.al}]`) }))))}
-    ${list.length ? `<div class="ak-tw"><table class="ak-t">${head}<tbody>${list.slice(0, N).map(row).join("")}</tbody></table></div>` : `<div class="muted">${esc(bt("none"))}</div>`}`;
+    ${lineBox("ak_bline", chainLine(shownB.map((p) => ({ s: sOf(p), n: p.name + (ours(p) ? "" : ` [${p.al}]`) }))))}
+    ${list.length ? `<div class="ak-tw"><table class="ak-t">${head}<tbody>${shownB.map(row).join("")}</tbody></table></div>` : `<div class="muted">${esc(bt("none"))}</div>`}`;
 }
 
 /* ---------- 🗡️ Swordland ---------- */
@@ -333,18 +331,16 @@ function ssCard() {
       <td><bdi>${esc(x.name)}</bdi>${x.rank ? ` <span class="muted">${esc(x.rank)}</span>` : ""}</td><td>${sTxt(x)}</td><td>${x.power ? fmtN(x.power) : "—"}</td></tr>`).join("") || `<tr><td class="muted">—</td></tr>`}</tbody></table></div></div>`;
   /* 📊 one ranking: our ticked list + their picked players, strongest first */
   const mixed = [...us.map((x) => ({ ...x, us: 1 })), ...them].sort((a, b) => (b.S || 0) - (a.S || 0) || (b.power || 0) - (a.power || 0));
-  /* 📍 the person everyone is compared with (Sherry 2026-11-18: Swordland is read like KvK — only who is stronger; no troop estimate): the strongest confirmed of ours, or whoever was tapped */
-  const ref = mixed.find((x) => x.S && x.id === S.ref) || conf.find((x) => x.S) || us.find((x) => x.S) || mixed.find((x) => x.S) || null;
-  const lead = (x) => `<button class="btn small ak-act${ref && ref.id === x.id ? " on" : ""}" data-ld="${esc(x.id)}"${x.S ? "" : " disabled"}>📍</button>`;
+  const cutM = cutAt(mixed.map((x) => x.S));   // 🧱 a line between tiers (Sherry 2026-11-29)
   const cb = (x) => `<td class="ak-in"><input type="checkbox" data-in="${x.us ? "u" : "t"}|${esc(x.id)}" checked aria-label="${esc(t("inL"))}"></td>`;
   const outTbl = !outRows.length ? "" : `<details class="ak-out" id="ss_out"${OPEN.has("ss_out") ? " open" : ""}><summary class="muted">${esc(fill(t("offT"), { n: outRows.length }))}</summary>
     <div class="ak-tw ak-list"><table class="ak-t ak-mixed ak-offt"><tbody>${outRows.map((x) => `<tr class="ak-us"><td class="ak-in"><input type="checkbox" data-in="u|${esc(x.id)}"></td><td><bdi>${esc(x.name)}</bdi> <span class="muted">${US_TAG}</span></td><td>${sTxt(x)}</td><td>${x.power ? fmtN(x.power) : "—"}</td></tr>`).join("")}</tbody></table></div></details>`;
-  const mixTbl = !(mixed.length || outRows.length) ? "" : `<div class="ak-box"><b>${esc(t("rkT"))}</b><div class="muted" style="font-size:12.5px;margin:4px 0">${esc(t("rkNote2"))}</div>${ref ? `<div class="muted" style="font-size:12.5px;margin:4px 0">${esc(relT("leg"))} <b>(${esc(fill(relT("ref"), { n: ref.name }))})</b></div>` : ""}
+  const mixTbl = !(mixed.length || outRows.length) ? "" : `<div class="ak-box"><b>${esc(t("rkT"))}</b><div class="muted" style="font-size:12.5px;margin:4px 0">${esc(t("rkNote2"))}</div>${mixed.some((x) => x.S) ? `<div class="muted" style="font-size:12.5px;margin:4px 0">${esc(tierT())}</div>` : ""}
     ${usAll.length ? `<div class="ak-inbar"><span>${esc(t("inUs"))}</span><button class="btn small" data-inall="u">${esc(t("inAll"))}</button></div>` : ""}
     ${lineBox("ss_line", chainLine(mixed.filter((x) => x.S).map((x) => ({ s: x.S, n: x.us ? x.name : `${x.name} [${SSD ? SSD.tag : ""}]` }))))}
-    <div class="ak-tw ak-list"><table class="ak-t ak-mixed"><thead><tr><th>${esc(t("inL"))}</th><th></th><th>#</th><th>${esc(t("nm"))}</th><th>${esc(t("colS"))}</th><th>${esc(t("pw"))}</th><th></th></tr></thead><tbody>
-    ${mixed.map((x, i) => x.us ? `<tr data-sub="${esc(x.id)}" class="ak-tap ak-us${x.sub ? " ak-sub" : ""}">${cb(x)}<td class="ak-ac">${lead(x)}</td><td>${i + 1}</td><td><bdi>${esc(x.name)}</bdi> <span class="muted">${US_TAG}</span></td><td style="white-space:nowrap">${sTxt(x)}${ref ? relHtml(x.S, ref.S, ref.id === x.id) : ""}</td><td>${x.power ? fmtN(x.power) : "—"}</td><td>${esc(t(x.sub ? "subL" : "conf"))}</td></tr>`
-      : `<tr class="ak-them">${cb(x)}<td class="ak-ac">${lead(x)}</td><td>${i + 1}</td><td><bdi>${esc(x.name)}</bdi> <span class="muted">[${esc(SSD.tag)}]${x.rank ? " " + esc(x.rank) : ""}</span></td><td style="white-space:nowrap">${sTxt(x)}${ref ? relHtml(x.S, ref.S, ref.id === x.id) : ""}</td><td>${x.power ? fmtN(x.power) : "—"}</td><td></td></tr>`).join("")}</tbody></table></div>${outTbl}</div>`;
+    <div class="ak-tw ak-list"><table class="ak-t ak-mixed"><thead><tr><th>${esc(t("inL"))}</th><th>#</th><th>${esc(t("nm"))}</th><th>${esc(t("colS"))}</th><th>${esc(t("pw"))}</th><th></th></tr></thead><tbody>
+    ${mixed.map((x, i) => x.us ? `<tr data-sub="${esc(x.id)}" class="ak-tap ak-us${x.sub ? " ak-sub" : ""}${cutM[i] ? " ak-cut" : ""}">${cb(x)}<td>${i + 1}</td><td><bdi>${esc(x.name)}</bdi> <span class="muted">${US_TAG}</span></td><td style="white-space:nowrap">${sTxt(x)}</td><td>${x.power ? fmtN(x.power) : "—"}</td><td>${esc(t(x.sub ? "subL" : "conf"))}</td></tr>`
+      : `<tr class="ak-them${cutM[i] ? " ak-cut" : ""}">${cb(x)}<td>${i + 1}</td><td><bdi>${esc(x.name)}</bdi> <span class="muted">[${esc(SSD.tag)}]${x.rank ? " " + esc(x.rank) : ""}</span></td><td style="white-space:nowrap">${sTxt(x)}</td><td>${x.power ? fmtN(x.power) : "—"}</td><td></td></tr>`).join("")}</tbody></table></div>${outTbl}</div>`;
   const nEst = themAll.filter((x) => x.S && !x.est).length;
   const oppTbl = !SSD ? "" : `<div class="muted" style="font-size:12.5px;margin:6px 0">${esc(fill(t("ssGot"), { tag: SSD.tag, name: SSD.name, kid: SSD.kid, n: SSD.members.length, t: new Date(SSD.fetched).toLocaleString(({ zh: "zh-TW", pt: "pt-BR", ar: "ar-u-nu-latn", ko: "ko-KR" }[OFFICER.lang] || "en-GB"), { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) }))}
       · ${esc(fill(t("ssEstN"), { n: nEst }))}</div>`;
@@ -463,7 +459,6 @@ function bind() {
   const on = (id, f) => { const e = $(id); if (e) e.onchange = f; };
   const num = (v, lo, hi, d) => Math.min(hi, Math.max(lo, Number.isFinite(+v) && v !== "" ? +v : d));
   const o = $("ak_only"); if (o) o.onclick = () => { PLAN.onlyNxs = !PLAN.onlyNxs; keep(); $("ak_board").innerHTML = boardsCard(); bind(); };
-  document.querySelectorAll("#ak_board tr[data-ref]").forEach((tr) => tr.onclick = () => { PLAN.ref = tr.dataset.ref; keep(); $("ak_board").innerHTML = boardsCard(); bind(); });
   const f = $("ak_find"); if (f) f.oninput = () => { findQ = f.value; const pos = f.selectionStart; $("ak_board").innerHTML = boardsCard(); bind(); const g = $("ak_find"); g.focus(); try { g.setSelectionRange(pos, pos); } catch (e) {} };
   document.querySelectorAll("details[id]").forEach((d) => d.ontoggle = () => { OPEN.delete(d.id); OPEN.delete("-" + d.id); OPEN.add(d.open ? d.id : "-" + d.id); });
   document.querySelectorAll("[data-svo]").forEach((b) => b.onclick = () => { const d = SAVED[b.dataset.svo]; if (!d) return; SSD = d; PLAN.ss.kid = String(d.kid); PLAN.ss.tag = d.tag; ssMsg = ""; re(); });
@@ -495,7 +490,6 @@ function bind() {
   on("ss_topN", (e) => { S.topN = num(e.target.value, 1, 200, 20); keep(); });
   document.querySelectorAll("[data-ptop]").forEach((b) => b.onclick = () => { const n = num(($("ss_topN") || {}).value, 1, 200, 20); S.topN = n; setPick((o) => { o.clear(); theirList().slice(0, n).forEach((x) => o.add(x.id)); }); });
   /* 📍 who everyone is compared with (tap again = back to our strongest) */
-  document.querySelectorAll("[data-ld]").forEach((b) => b.onclick = (e) => { e.stopPropagation(); S.ref = S.ref === b.dataset.ld ? "" : b.dataset.ld; re(); });
   document.querySelectorAll("[data-sub]").forEach((tr) => tr.onclick = () => { const id = tr.dataset.sub, x = ourList().find((m) => m.id === id); if (!x) return; S.ov[id] = x.sub ? "c" : "s"; re(); });
 }
 async function loadSnap() {
