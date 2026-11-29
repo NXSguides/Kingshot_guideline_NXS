@@ -816,7 +816,15 @@ function showApp() { $("setupCard").hidden = true; $("po_app").hidden = false; d
    The Write form is kept on THIS device while you type: the text fields in localStorage, the pictures / battle tables still waiting
    to be uploaded in IndexedDB. A reload or closing the tab brings it back; publishing (or clearing the form) removes it. Not kept
    while an existing or scheduled announcement is open for editing — that one is still on the server. Kept 7 days. */
-const DRAFT_LS = "nxs-post-draft-v1", DRAFT_DAYS = 7;
+const DRAFT_LS = "nxs-post-draft-v1", DRAFT_DAYS = 7, LASTPUB_LS = "nxs-post-lastpub-v1";
+/* a picture already in the repo (uploaded by a try that failed later, or by a draft that came back after it was sent — Sherry 2026-11-29:
+   the second try then failed every time with "GitHub was busy") is fine as it is: the file names are unique, so the same name = the same picture */
+async function putImg(path, b64, message) {
+  try { await gh("PUT", path, { message, content: b64, branch: BRANCH }); }
+  catch (e) { let f = null; try { f = await gh("GET", path); } catch (x) {} if (!f) throw e; }
+}
+const pubKey = (title, body) => String(title || "").trim() + "\n" + String(body || "").trim();
+function markPublished(title, body) { try { localStorage.setItem(LASTPUB_LS, pubKey(title, body)); } catch (e) {} }
 for (const [l, o] of Object.entries({ en: { draftBack: "💾 Your unsent draft is back (saved on this device)." }, zh: { draftBack: "💾 已恢復你還沒發出的草稿（存在這台裝置）。" },
   pt: { draftBack: "💾 Seu rascunho não enviado voltou (salvo neste aparelho)." }, ar: { draftBack: "💾 عادت مسودتك غير المرسلة (محفوظة على هذا الجهاز)." },
   ko: { draftBack: "💾 보내지 않은 초안을 되돌렸어요 (이 기기에 저장됨)." } })) Object.assign(T[l] = T[l] || {}, o);
@@ -845,6 +853,8 @@ async function draftRestore() {
   let d = null; try { d = JSON.parse(localStorage.getItem(DRAFT_LS)); } catch (e) {}
   if (!d || !(d.title || d.body)) return;
   if (Date.now() - (d.t || 0) > DRAFT_DAYS * 864e5) return draftClear();
+  let last = ""; try { last = localStorage.getItem(LASTPUB_LS) || ""; } catch (e) {}
+  if (last && last === pubKey(d.title, d.body)) return draftClear();   // already sent (e.g. from another open tab) — not a draft
   if (editing || editingSched || !draftEmpty()) return;
   for (const p of d.files || []) {
     try { const blob = await draftTx("readonly", (st) => st.get(p)); if (blob) pendingImgs[p] = { blob, url: URL.createObjectURL(blob) }; } catch (e) {}
@@ -971,7 +981,7 @@ async function secPublish({ author, title, expires }) {
       showMsg("pubMsg", "info", tr("uploadingImg"));
       for (const path of used) {
         const b64 = b64enc(await pendingImgs[path].blob.arrayBuffer());
-        await gh("PUT", path, { message: `Add picture for a link-only announcement`, content: b64, branch: BRANCH });
+        await putImg(path, b64, `Add picture for a link-only announcement`);
       }
     }
     const j = await sapi("save", { title, text: fullBody(), author, lang: $("srcLang").value, style: styleValue(), exp: expires });
@@ -980,6 +990,7 @@ async function secPublish({ author, title, expires }) {
     const done = await secTranslate(j.item, "pubMsg");
     await secCopy(j.item.id);
     showMsg("pubMsg", "ok", done.langs.length >= SEC_ALL.length ? tr("secOk") : tr("secOkPart").replace("{n}", done.langs.length).replace("{t}", SEC_ALL.length));
+    markPublished($("annTitle").value, $("body").value);
     $("annTitle").value = ""; $("body").value = ""; $("guide").value = ""; setExp(""); setStyle(""); $("secChk").checked = false; demoKeep = null; $("fmtDemoNote").hidden = true;
     Object.values(pendingImgs).forEach((x) => URL.revokeObjectURL(x.url)); pendingImgs = {}; draftClear(); renderPreview(); showEditing();
     btn.disabled = false; return true;
@@ -1021,7 +1032,7 @@ $("publishBtn").onclick = async () => {
       showMsg("pubMsg", "info", tr("uploadingImg"));
       for (const path of used) {
         const b64 = b64enc(await pendingImgs[path].blob.arrayBuffer());
-        await gh("PUT", path, { message: `Add picture for announcement: ${title}`.slice(0, 120), content: b64, branch: BRANCH });
+        await putImg(path, b64, `Add picture for announcement: ${title}`.slice(0, 120));
       }
     }
     // 2) add the announcement
@@ -1048,6 +1059,7 @@ $("publishBtn").onclick = async () => {
       await editSource((md) => md.replace(/\r/g, "").trimEnd().replace(/\n?---$/, "") + "\n---\n" + block + "\n", `New announcement: ${title}`.slice(0, 120));
       showMsg("pubMsg", "ok", tr("pubOk"));
     }
+    markPublished($("annTitle").value, $("body").value);
     $("annTitle").value = ""; $("body").value = ""; $("guide").value = ""; setExp(""); setStyle(""); setAt(""); renderSched(); demoKeep = null; $("fmtDemoNote").hidden = true;
     Object.values(pendingImgs).forEach((x) => URL.revokeObjectURL(x.url)); pendingImgs = {}; draftClear();
     renderPreview(); loadList();
