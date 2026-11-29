@@ -217,6 +217,17 @@ const REL_T = {
 const relT = (k) => (REL_T[lang] || REL_T.en)[k];
 const relOf = (s, ref) => { if (!s || !ref) return ""; const d = Math.max(s, ref) / Math.min(s, ref) - 1; return d < 0.1 ? "≈" : s > ref ? (d < 0.3 ? "＞" : "≫") : (d < 0.3 ? "＜" : "≪"); };
 const relHtml = (s, ref, isRef) => { if (isRef) return ` <span title="📍">📍</span>`; const m = relOf(s, ref); return m ? ` <b class="ak-rel" style="color:${m === "≈" ? "#777" : m === "＞" || m === "≫" ? "#b45309" : "#2e7d4f"}">${m}</b>` : ""; };
+/* 📋 one-line version (Sherry 2026-11-29): the sorted list as one line, each mark compares a person with the next one — "A ≫ B ＞ C ≈ D" */
+const LINE_T = { en: "📋 One line", zh: "📋 一行版", pt: "📋 Uma linha", ar: "📋 سطر واحد", ko: "📋 한 줄" };
+const chainLine = (xs) => xs.map((x, i) => (i ? " " + (relOf(xs[i - 1].s, x.s) || "≈") + " " : "") + x.n).join("");
+const lineBox = (id, line) => !line ? "" : `<div class="ak-line"><button type="button" class="btn small" data-line="${id}">${esc(LINE_T[lang] || LINE_T.en)}</button><span id="${id}">${esc(line)}</span></div>`;
+async function copyLine(btn) {
+  const el = $(btn.dataset.line); if (!el) return; const txt = el.textContent; let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {
+    const a = document.createElement("textarea"); a.value = txt; a.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(a); a.select();
+    try { ok = document.execCommand("copy"); } catch (x) {} a.remove(); }
+  const old = btn.textContent; btn.textContent = ok ? "✓" : "✕"; setTimeout(() => { btn.textContent = old; }, 1500);
+}
 const BT = { en: { only: "Only NXS", top: "Top {n} by strength — everyone together (all kingdoms we have data for).", none: "No match." },
   zh: { only: "只看 NXS", top: "依強度排的前 {n} 名——所有人一起排（我們有資料的所有王國）。", none: "找不到。" },
   pt: { only: "Só NXS", top: "Top {n} por força — todos juntos (todos os reinos com dados).", none: "Nada encontrado." },
@@ -237,6 +248,7 @@ function boardsCard() {   // 📊 one list, everyone together (Sherry 2026-11-04
     <div class="muted" style="font-size:12.5px;margin:4px 0 8px">${esc(fill(t("bData"), { d: snapDay, k: kids }))} · ${esc(fill(bt("top"), { n: N }))}</div>${liveLine()}
     ${ref ? `<div class="muted" id="ak_relleg" style="font-size:12.5px;margin:0 0 8px">${esc(relT("leg"))} <b>(${esc(fill(relT("ref"), { n: ref.name }))})</b></div>` : ""}
     <div class="ak-bf"><input class="inp" id="ak_find" placeholder="${esc(t("bFind"))}" value="${esc(findQ)}"><button type="button" class="btn small${PLAN.onlyNxs ? " on" : ""}" id="ak_only">${esc(bt("only"))}</button></div>
+    ${lineBox("ak_bline", chainLine(list.slice(0, N).map((p) => ({ s: sOf(p), n: p.name + (ours(p) ? "" : ` [${p.al}]`) }))))}
     ${list.length ? `<div class="ak-tw"><table class="ak-t">${head}<tbody>${list.slice(0, N).map(row).join("")}</tbody></table></div>` : `<div class="muted">${esc(bt("none"))}</div>`}`;
 }
 
@@ -328,6 +340,7 @@ function ssCard() {
     <div class="ak-tw ak-list"><table class="ak-t ak-mixed ak-offt"><tbody>${outRows.map((x) => `<tr class="ak-us"><td class="ak-in"><input type="checkbox" data-in="u|${esc(x.id)}"></td><td><bdi>${esc(x.name)}</bdi> <span class="muted">${US_TAG}</span></td><td>${sTxt(x)}</td><td>${x.power ? fmtN(x.power) : "—"}</td></tr>`).join("")}</tbody></table></div></details>`;
   const mixTbl = !(mixed.length || outRows.length) ? "" : `<div class="ak-box"><b>${esc(t("rkT"))}</b><div class="muted" style="font-size:12.5px;margin:4px 0">${esc(t("rkNote2"))}</div>${ref ? `<div class="muted" style="font-size:12.5px;margin:4px 0">${esc(relT("leg"))} <b>(${esc(fill(relT("ref"), { n: ref.name }))})</b></div>` : ""}
     ${usAll.length ? `<div class="ak-inbar"><span>${esc(t("inUs"))}</span><button class="btn small" data-inall="u">${esc(t("inAll"))}</button></div>` : ""}
+    ${lineBox("ss_line", chainLine(mixed.filter((x) => x.S).map((x) => ({ s: x.S, n: x.us ? x.name : `${x.name} [${SSD ? SSD.tag : ""}]` }))))}
     <div class="ak-tw ak-list"><table class="ak-t ak-mixed"><thead><tr><th>${esc(t("inL"))}</th><th></th><th>#</th><th>${esc(t("nm"))}</th><th>${esc(t("colS"))}</th><th>${esc(t("pw"))}</th><th></th></tr></thead><tbody>
     ${mixed.map((x, i) => x.us ? `<tr data-sub="${esc(x.id)}" class="ak-tap ak-us${x.sub ? " ak-sub" : ""}">${cb(x)}<td class="ak-ac">${lead(x)}</td><td>${i + 1}</td><td><bdi>${esc(x.name)}</bdi> <span class="muted">${US_TAG}</span></td><td style="white-space:nowrap">${sTxt(x)}${ref ? relHtml(x.S, ref.S, ref.id === x.id) : ""}</td><td>${x.power ? fmtN(x.power) : "—"}</td><td>${esc(t(x.sub ? "subL" : "conf"))}</td></tr>`
       : `<tr class="ak-them">${cb(x)}<td class="ak-ac">${lead(x)}</td><td>${i + 1}</td><td><bdi>${esc(x.name)}</bdi> <span class="muted">[${esc(SSD.tag)}]${x.rank ? " " + esc(x.rank) : ""}</span></td><td style="white-space:nowrap">${sTxt(x)}${ref ? relHtml(x.S, ref.S, ref.id === x.id) : ""}</td><td>${x.power ? fmtN(x.power) : "—"}</td><td></td></tr>`).join("")}</tbody></table></div>${outTbl}</div>`;
@@ -444,6 +457,7 @@ function render() {
   if (window.KvkIntel) safe(() => KvkIntel.bind(render));
 }
 function bind() {
+  document.querySelectorAll("#ak_root [data-line]").forEach((b) => b.onclick = () => copyLine(b));   // 📋 one-line version
   const re = () => { keep(); render(); };
   const on = (id, f) => { const e = $(id); if (e) e.onchange = f; };
   const num = (v, lo, hi, d) => Math.min(hi, Math.max(lo, Number.isFinite(+v) && v !== "" ? +v : d));

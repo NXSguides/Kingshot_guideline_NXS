@@ -106,6 +106,7 @@ const FEATURES = [
   ["🔬 Research permission (one for all reports)", /🔬 RESEARCH \(研究報告\)/, /research: \[\{ s: "#researchTab", k: "rs01" \}\]/],
   ["🔬 Research main tab (reports as sub-tabs)", /🔬 Research \(研究報告/, /🔬 Research holds our reports/],
   ["🔬 Research reports open with 🔎 What we saw + 💡 Suggestions (working-out folded)", /it opens with one card — 💡 Suggestions/, /Each report starts with 💡 Suggestions/],
+  ["Compare: 📋 one-line ranking (A ≫ B ＞ C ≈ D)", /📋 ONE LINE \(2026-11-29/, /k: "ak13"/],
   ["Compare tab: three small tabs (KvK, our kingdom, Swordland)", /🗂️ THREE SMALL TABS \(2026-11-29/, /{ s: "#ak_tabs", k: "ak12" }/],
   ["Battle: 🎯 KvK opponent intel", /🎯 KvK opponent intel \(KvK 對手情報/, /{ s: "#ak_intel", k: "ak05"/],
   ["Ranking: 💾 Save now (plan)", /💾 Save now \(立即儲存/, /{ s: "#planSaveNow", k: "rk01s" }/],
