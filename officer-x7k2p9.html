@@ -929,7 +929,9 @@
   .pg[hidden] { display: none !important; }
   #pg-scout > h2::before { content: "🔭 "; }
   #pg-scout .sc-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  #pg-scout .sc-chip { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; border: 1px solid var(--rule); border-radius: 999px; padding: 4px 6px 4px 12px; font-size: 14px; background: var(--panel-2); }
+  #pg-scout .sc-chip { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; border: 1px solid var(--rule); border-radius: 12px; padding: 6px 8px 6px 12px; font-size: 14px; background: var(--panel-2); }
+  #pg-scout .sc-chip .sc-btns { display: inline-flex; gap: 6px; margin-left: auto; }
+  @media (max-width: 640px) { #pg-scout .sc-chip { flex: 1 1 100%; } }
   #pg-scout .sc-chip label { font-size: 13px; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
   #pg-scout .sc-chip i { white-space: nowrap; }
   #pg-scout .btn.mini { padding: 2px 8px; font-size: 13px; }
