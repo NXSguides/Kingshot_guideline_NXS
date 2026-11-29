@@ -425,12 +425,21 @@ function vsBind() {
     const n = c.querySelector(`[data-vq="${k}"]`); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
     const sel = c.querySelector(`[data-vs="${k}"]`), q = norm(VQ[k]); if (sel && q) { const first = [...sel.options].find((o) => norm(o.textContent).includes(q)); if (first && first.value !== VS[k]) { VS[k] = first.value; vsKeep(); c.innerHTML = vsHtml(); vsBind(); const n2 = c.querySelector(`[data-vq="${k}"]`); if (n2) { n2.focus(); n2.setSelectionRange(n2.value.length, n2.value.length); } } } });
 }
+/* 3 small tabs (Sherry 2026-11-29): 👑 KvK first (🎯 intel + 🔭 Scout), then 🏰 our kingdom (⚖️ + 📊), 🗡️ Swordland last */
+const AKT_T = { en: ["👑 KvK", "🏰 Our kingdom", "🗡️ Swordland"], zh: ["👑 KvK", "🏰 我們王國", "🗡️ 聖劍爭奪"], pt: ["👑 KvK", "🏰 Nosso reino", "🗡️ Swordland"], ar: ["👑 KvK", "🏰 مملكتنا", "🗡️ Swordland"], ko: ["👑 KvK", "🏰 우리 왕국", "🗡️ 성검 쟁탈"] };
+const AKT_KEYS = ["kvk", "home", "ss"];
+let AKT = (() => { try { const v = localStorage.getItem("nxs-attack-tab"); return AKT_KEYS.includes(v) ? v : "kvk"; } catch (e) { return "kvk"; } })();
+function aktBar() { const L = AKT_T[lang] || AKT_T.en; return `<div class="ak-tabs" id="ak_tabs">${AKT_KEYS.map((k, i) => `<button type="button" class="btn small${AKT === k ? " on" : ""}" data-akt="${k}">${esc(L[i])}</button>`).join("")}</div>`; }
 function render() {
   const root = $("ak_root"); if (!root) return;
   /* each card on its own: one card failing on odd data must not blank the whole tab (2026-11-05) */
   const safe = (f) => { try { return f(); } catch (e) { console.warn("[compare]", e); return `<div class="muted">⚠️ ${esc(String((e && e.message) || e)).slice(0, 160)}</div>`; } };
-  root.innerHTML = `<div class="card" id="ak_vs">${safe(vsHtml)}</div><div class="card" id="ak_board">${safe(boardsCard)}</div><div class="card" id="ak_al">${safe(ssCard)}</div>${window.KvkIntel ? `<div class="card" id="ak_intel">${safe(() => KvkIntel.html(SNAP))}</div>` : ""}`;   // 🎯 opponent intel (js/officer/intel.js)
-  const sc = $("pg-scout"); if (sc) sc.hidden = false;   // 🔭 Scout (other kingdoms), always under the cards
+  const body = AKT === "kvk" ? (window.KvkIntel ? `<div class="card" id="ak_intel">${safe(() => KvkIntel.html(SNAP))}</div>` : "")   // 🎯 opponent intel (js/officer/intel.js)
+    : AKT === "home" ? `<div class="card" id="ak_vs">${safe(vsHtml)}</div><div class="card" id="ak_board">${safe(boardsCard)}</div>`
+    : `<div class="card" id="ak_al">${safe(ssCard)}</div>`;
+  root.innerHTML = aktBar() + body;
+  root.querySelectorAll("[data-akt]").forEach((b) => b.onclick = () => { AKT = b.dataset.akt; try { localStorage.setItem("nxs-attack-tab", AKT); } catch (e) {} render(); });
+  const sc = $("pg-scout"); if (sc) sc.hidden = AKT !== "kvk";   // 🔭 Scout (other kingdoms) belongs to 👑 KvK
   safe(bind); safe(vsBind);
   if (window.KvkIntel) safe(() => KvkIntel.bind(render));
 }
