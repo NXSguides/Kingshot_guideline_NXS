@@ -709,7 +709,7 @@ function tbFollow(pr) {
 function tbDefault() {
   return {
     stages: "Phase 1, Phase 2 — after 15 mins, Stay behind", targets: "1, 2, 3, 4, 5, 6, 7", short: true,
-    rem: "• Rally leaders: use the 2K gem buffs if possible (attack, lethality, defence, health, deployment).\n• Keep at least 2 players on buildings 1, 2 and 4.\n• If 3 or 7 is hit, focus on recapturing. Never trade a core building for kills.\n• Reinforce immediately when called. Join your assigned pair — don't wander.\n• Garrison leaders: do not abandon buildings, appoint a strong garrison captain before leaving.\nJoiners\n• The building changes color when captured—look around and be sure to collect the loot, highest points first.\n• Send any unused weak march to gather at the Undercellars when they open.\n• Don't leave troops at home. Keep all marches busy.",   // 📌 reminders at the bottom (from the old Legion 1 post)
+    rem: "• Rally leaders: use the 2K gem buffs if possible (attack, lethality, defence, health, deployment).\n• Keep at least 2 players on buildings 1, 2 and 4.\n• If 3 or 7 is hit, focus on recapturing. Never trade a core building for kills.\n• Reinforce immediately when called. Join your assigned pair — don't wander.\n• Garrison leaders: do not abandon buildings, appoint a strong garrison captain before leaving.\nJoiners\n• The building changes color when captured. Look around and be sure to collect the loot, highest points first.\n• Send any unused weak march to gather at the Undercellars when they open.\n• Don't leave troops at home. Keep all marches busy.",   // 📌 reminders at the bottom (from the old Legion 1 post)
     tlabels: "Royal Stables, Bell Tower, Sanctum — near enemy, Sanctum — near home, Abbeys (4 total), Mercenary Camp, Hall of Reformation, Sword Shrine — heavy guard",
     cols: { att: "Attacker", stage: "Stage", target: "Building", def: "Defenders", join: "Joiners", note: "Note" },
     show: { att: true, stage: true, target: true, def: true, join: true, note: true },
@@ -747,7 +747,7 @@ function tbSync(T = TB) {
     if (T.ev === "tri" && !(g.team >= 0)) { const m = String((g.rows[0] && g.rows[0].tl) || "").match(/team\s*([a-d])/i); g.team = m ? "abcd".indexOf(m[1].toLowerCase()) : 0; }   // 🔱 which team column
     if (g.sec >= nSt()) g.sec = nSt() - 1;
   });
-  if (T.ev === "swordland" && typeof T.rem === "string") T.rem = T.rem.replace("• Keep scanning the entire map: when a building flips sides, grab the scattered loot before the enemy does.", "• The building changes color when captured—look around and be sure to collect the loot, highest points first.");   // 📌 loot reminder reworded (Sherry 2026-11-29)
+  if (T.ev === "swordland" && typeof T.rem === "string") T.rem = T.rem.replace("• Keep scanning the entire map: when a building flips sides, grab the scattered loot before the enemy does.", "• The building changes color when captured. Look around and be sure to collect the loot, highest points first.").replace("• The building changes color when captured—look around and be sure to collect the loot, highest points first.", "• The building changes color when captured. Look around and be sure to collect the loot, highest points first.");   // 📌 loot reminder reworded (Sherry 2026-11-29)
   tbFollow(T);
 }
 /* ⚔️ Abbey 1–4 follow their Phase 1 team (Sherry 2026-11-15: "whatever changes we make in Phase 1 has to apply to all Abbeys"):
