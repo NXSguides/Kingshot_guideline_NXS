@@ -1038,12 +1038,15 @@ async function loadAnnouncements() {
 }
 /* 🔒 officers see every link-only announcement too (Sherry 2026-11-28: "連結跟幹部都看得到"): a browser logged in to the officer page
    (Discord) asks the Worker for the live ones; anyone the 👥 table lists gets them. Shown with the 🔒 mark like one opened by its link. */
+let annOfficer = false;   // 🔒 an officer (feed answered) may copy a link-only announcement's link (Sherry 2026-11-29)
 async function loadOfficerSecrets() {
   let tk = ""; try { tk = localStorage.getItem("nxs-discord-v1") || ""; } catch (e) {} if (!tk) return;
   let j = null;
   try { const r = await fetch(SECRET_API.replace(/\/get$/, ""), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: tk, op: "feed" }), cache: "no-store" });
     j = await r.json(); if (j && j.token) { try { localStorage.setItem("nxs-discord-v1", j.token); } catch (e) {} } } catch (e) { return; }
-  if (!j || !j.ok || !Array.isArray(j.list) || !j.list.length) return;
+  if (!j || !j.ok) return;
+  if (!annOfficer) { annOfficer = true; if (langChosen && announcements.some((a) => a.secret)) renderAll(); }
+  if (!Array.isArray(j.list) || !j.list.length) return;
   const have = new Set(announcements.filter((a) => a.secret).map((a) => a.secret));
   const add = j.list.filter((x) => x && x.id && !have.has(x.id)).map((x) => ({ author: x.author, createdAt: x.createdAt, expiresAt: x.expiresAt || "", style: x.style || "", title: x.title, content: x.content, secret: x.id, images: [] }));
   if (!add.length) return;
@@ -1078,7 +1081,7 @@ function annBodyHtml(a) {
   return `
           <div class="ann-meta">
             <span class="ann-who"><span>${escapeHtml(a.author)}</span><span>${new Date(a.createdAt).toLocaleDateString(HTML_LANG[currentLang] || "en")}</span></span>
-            <span class="ann-acts">${announcements.length > 1 ? ` <button type="button" class="ann-pin${annPinned ? " on" : ""}" onclick="annPinToggle()">${escapeHtml(t(annPinned ? ANN_AUTO : ANN_STAY))}</button>` : ""}${a.secret ? ` <span class="ann-pin" style="cursor:default" aria-hidden="true">🔒</span>` : annKey(a) ? ` <button type="button" class="ann-pin ann-link" onclick="annCopyLink(this,'${annKey(a)}')">${escapeHtml(t(ANN_LINK))}</button>` : ""}</span>
+            <span class="ann-acts">${announcements.length > 1 ? ` <button type="button" class="ann-pin${annPinned ? " on" : ""}" onclick="annPinToggle()">${escapeHtml(t(annPinned ? ANN_AUTO : ANN_STAY))}</button>` : ""}${a.secret ? ` <span class="ann-pin" style="cursor:default" aria-hidden="true">🔒</span>${annOfficer ? ` <button type="button" class="ann-pin ann-link" onclick="annCopyLink(this,'${String(a.secret).replace(/[^A-Za-z0-9_-]/g, "")}',1)">${escapeHtml(t(ANN_LINK))}</button>` : ""}` : annKey(a) ? ` <button type="button" class="ann-pin ann-link" onclick="annCopyLink(this,'${annKey(a)}')">${escapeHtml(t(ANN_LINK))}</button>` : ""}</span>
           </div>
           ${a.style && typeof annThemeHtml === "function"   /* 📜 scroll / theme look (js/ann-themes.js): the paper grows with the text */
             ? annThemeHtml(a.style, a.title ? escapeHtml(annLabel(a)) : "", `<div class="ann-text" dir="auto">${body.replace(/\n[ \t]*\n\s*/g, "<span class=\"sc2-gap\"></span>")}</div>${imgs}`)
@@ -1135,8 +1138,8 @@ window.addEventListener("resize", annRoom, { passive: true });
 const ANN_IDLE = 7000;
 /* ⏸ Stay here (Sherry 2026-11-01: "it jumps away while I'm reading"): no auto-switch until ▶ is pressed; remembered on this device. Swipes and tabs still work. */
 const ANN_LINK = { en: "🔗 Copy link", zh: "🔗 複製連結", ko: "🔗 링크 복사", de: "🔗 Link kopieren", fr: "🔗 Copier le lien", pt: "🔗 Copiar link", tr: "🔗 Bağlantıyı kopyala", id: "🔗 Salin tautan", ru: "🔗 Копировать ссылку", th: "🔗 คัดลอกลิงก์", ar: "🔗 نسخ الرابط", es: "🔗 Copiar enlace" };
-function annCopyLink(btn, key) {
-  const url = location.origin + location.pathname + "#a/" + key, done = () => { const o = btn.textContent; btn.textContent = "✅"; setTimeout(() => { btn.textContent = o; }, 1500); };
+function annCopyLink(btn, key, sec) {
+  const url = location.origin + location.pathname + (sec ? "#s/" : "#a/") + key, done = () => { const o = btn.textContent; btn.textContent = "✅"; setTimeout(() => { btn.textContent = o; }, 1500); };
   const fall = () => { const ta = document.createElement("textarea"); ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} ta.remove(); done(); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fall); else fall();
 }
