@@ -1447,62 +1447,6 @@ Entender las cifras permite una planificación más eficiente. Aquí tienes algu
 
 En resumen, la ampliación del límite de nivel a 22 ofrece un camino claro hacia una poderosa bonificación del +99% de Letalidad y Salud por talismán. Sin embargo, es un esfuerzo a largo plazo y con un alto consumo de recursos que requiere planificación estratégica, priorizando los niveles iniciales de alto retorno de inversión y la recolección constante de materiales en eventos.
 
-[2026-11-16 by Nia] 🚨 Prep. de KvK — ¡Ahorra, NO mejores!
-⚠️ ==¡NO MEJORES A ADAMANTINA 5 (TG5) ANTES DE NUESTRO PRÓXIMO KVK!==
-
-Mejorar a Adamantina 5 (TG5) demasiado pronto puede perjudicar nuestra búsqueda de rivales y podría enfrentarnos a un reino mucho más fuerte.
-
----
-# 📅 Próximo KvK
-- 🗓️ Comienzo de la preparación: <t:1795996800:F> (00:00 UTC)
-- ⚔️ Día de batalla: 5 de diciembre
-
----
-# 🛑 Qué hacer — empieza ahora
-## 1️⃣ Ahorra recursos
-Almacena tanta 🪵 Madera, 🍞 Pan, 🪨 Piedra, ⚙️ Hierro y 🟡 Adamantina como puedas.
-- Recolecta recursos constantemente
-- Usa potenciadores de recolección
-- Guarda y usa los decretos Día de la Productividad + Trabajo urgente
-
-## 2️⃣ Guarda aceleradores
-- ⏳ Conserva CADA acelerador que tengas
-- ❌ No los gastes en mejoras ahora mismo
-
-## 3️⃣ Espera antes de mejorar
-- 🏰 Mantén tus edificios en Adamantina 3 (TG3) hasta que comience la Preparación de KvK
-
----
-# 📊 Estimación de costes de recursos
-## 🔹 Opción 1 — Impulso básico de 3 edificios
-Centro de pueblo, Embajada, Establo
-- 🏆 Puntos de KvK: 10.625.047 por jugador
-- Madera / Pan: ~892M
-- Piedra: 173M
-- Hierro: 44M
-- Adamantina: 4.055
-- ⏳ Tiempo ajustado: 58 días
-
-## 🔹 Opción 2 — Impulso ampliado de 5 edificios
-Centro de pueblo, Embajada, Establo, Cuartel, Campo de tiro
-- 🏆 Puntos de KvK: 19.545.005 por jugador
-- Madera / Pan: ~1.57B
-- Piedra: 311M
-- Hierro: 78M
-- Adamantina: 7.980
-- ⏳ Tiempo ajustado: 82 días
-
-## 🔹 Opción 3 — Impulso máximo de 7 edificios
-Centro de pueblo, Embajada, Establo, Cuartel, Campo de tiro, Enfermería, Centro de mando
-- 🏆 Puntos de KvK: 22.247.410 por jugador
-- Madera / Pan: ~1.95B
-- Piedra: 388M
-- Hierro: 96M
-- Adamantina: 9.210
-- ⏳ Tiempo ajustado: 88 días
-
-(see guide #kvk)
-
 [2026-10-19 by ΔRMΔDΔ] Ausencias en Enfrentamiento en Tierra de espadas
 ⚠️ Actualización importante de reglas: Ausencias en Enfrentamiento en Tierra de espadas
 
