@@ -2,31 +2,6 @@
   players read: 44/44
 home overview: HTTP 200
 ✅ saved
-2026-11-29T01:25:43.433Z mode=auto kingdoms=2189,2228
-Kingdom 2189
-  board player_power: HTTP 404, 0 rows
-  board power: HTTP 404, 0 rows
-  board governor_power: HTTP 404, 0 rows
-  board migrant_score: HTTP 200, 20 rows
-  alliance board: HTTP 200, 8 rows
-  pool from alliance rosters + board:migrant_score: 41 players, 8 alliances
-  kingdom overview: HTTP 200
-  intel boards: 10/10
-  kept 24 (top 20 by migrant: 20, by power: 20)
-  players read: 41/41
-Kingdom 2228
-  board player_power: HTTP 404, 0 rows
-  board power: HTTP 404, 0 rows
-  board governor_power: HTTP 404, 0 rows
-  board migrant_score: HTTP 200, 20 rows
-  alliance board: HTTP 200, 8 rows
-  pool from alliance rosters + board:migrant_score: 44 players, 8 alliances
-  kingdom overview: HTTP 200
-  intel boards: 10/10
-  kept 29 (top 20 by migrant: 20, by power: 20)
-  players read: 44/44
-home overview: HTTP 200
-✅ saved
 2026-11-30T02:03:22.550Z mode=auto kingdoms=2189,2228
 Kingdom 2189
   board player_power: HTTP 404, 0 rows
@@ -75,5 +50,30 @@ Kingdom 2228
   intel boards: 10/10
   kept 28 (top 20 by migrant: 20, by power: 20)
   players read: 44/44
+home overview: HTTP 200
+✅ saved
+2026-12-02T16:16:20.159Z mode=auto kingdoms=2189,2228
+Kingdom 2189
+  board player_power: HTTP 404, 0 rows
+  board power: HTTP 404, 0 rows
+  board governor_power: HTTP 404, 0 rows
+  board migrant_score: HTTP 200, 20 rows
+  alliance board: HTTP 200, 8 rows
+  pool from alliance rosters + board:migrant_score: 40 players, 8 alliances
+  kingdom overview: HTTP 200
+  intel boards: 10/10
+  kept 21 (top 20 by migrant: 20, by power: 20)
+  players read: 40/40
+Kingdom 2228
+  board player_power: HTTP 404, 0 rows
+  board power: HTTP 404, 0 rows
+  board governor_power: HTTP 404, 0 rows
+  board migrant_score: HTTP 200, 20 rows
+  alliance board: HTTP 200, 8 rows
+  pool from alliance rosters + board:migrant_score: 43 players, 8 alliances
+  kingdom overview: HTTP 200
+  intel boards: 10/10
+  kept 27 (top 20 by migrant: 20, by power: 20)
+  players read: 43/43
 home overview: HTTP 200
 ✅ saved
