@@ -20,15 +20,15 @@
     en: { napThink: "Oh no! All Out again… 😵‍💫 Everyone, stay careful out there. I'm done — retreating for a little nap…", callBtn: "This 🐦 calls me — tap it and I'll explain just that feature.", greet: "Hi! I'm Little Sparrow 🐦 Need any help?", greet2: "OK! What are you looking for?", tourQ: "Hi! I'm Little Sparrow 🐦 Want a quick tour of this page?", tourQo: "🐦 Want a quick tour of the officer page?", ob01: "← Back to the main site (guides, calendar, announcements).", ob02: "🌐 Language of every officer tab: 中文, English, Português, العربية, 한국어.", ob03: "Light / dark mode.", ob04: "🔗 Copies the link of the tab you're on — handy to send another officer straight there.", ob05: "↻ Refresh: loads the newest version (and the newest saved data).", ob06: "👤 You, logged in with Discord. Tap your name to change how it shows to other officers; Log out is next to it.", ob07: "📑 The tabs you have. Each officer only sees the tabs the 👥 table gives them — if one is missing, ask an admin. 🔬 Research holds our reports (🧭 Attack vs Defense, 🐻 Bear Hunt report, 🐻 Bear analysis, 🪓 Viking report, 🧳 Migrant Score) as small tabs inside it.", ob08: "🐦 This button sits next to every feature. Tap it and I explain just that one.", ob09: "💬 Ask the AI anything about the officer pages — it only answers from the tabs you can open.", obDone: "That's the officer page! Pick a tab tour, or tap any 🐦 for one feature.", tourYes: "👀 Yes, show me", tourNo: "No thanks", tourDone: "That's this page! What would you like next?", tourDoneO: "Want more on one part? Tap the 🐦 next to it.", page: "🔎 Find a page", how: "🎓 How do I use…", none: "🤔 Neither of these",
       noneA: "Then please go find THAT Sparrow 🐦", pageA: "Tap the page you want and I'll fly you there.", here: "Here it is. This is what you were looking for, right?",
       howA: "Pick one here and I'll walk you through it step by step. Or just ask the AI.", sulky: "Don't need me…? Okay then.", hide: "Hide Little Sparrow", show: "Little Sparrow", call: "Call Little Sparrow to explain this",
-      msg: "There's a message for you 💌 Tap 📋 at the top right.", got: "Got it", from: "from Sparrow", oGreet: "Hi {name}! I'm Little Sparrow. Tap me for a tour of any tab, or tap a 🐦 next to a feature and I'll explain just that one. If I still can't teach you something, go find THAT Sparrow 😄" },
+      msg: "There's a message for you 💌 Tap 📋 at the top right.", got: "Got it", gotAll: "✅ I've read it", from: "from Sparrow", oGreet: "Hi {name}! I'm Little Sparrow. Tap me for a tour of any tab, or tap a 🐦 next to a feature and I'll explain just that one. If I still can't teach you something, go find THAT Sparrow 😄" },
     zh: { napThink: "噢不！又是 All Out⋯⋯ 😵‍💫 各位務必小心謹慎，我不行了，先撤退⋯⋯", callBtn: "這個 🐦 就是呼叫我的按鈕，點下去我就只講那一個功能。", greet: "嗨囉！我是小麻雀 🐦 需要幫忙嗎？", greet2: "好的！那你想找什麼？", tourQ: "嗨囉！我是小麻雀 🐦 要不要我帶你快速看一下這一頁？", tourQo: "🐦 要不要我帶你快速看一下幹部頁？", ob01: "← 回到主站（攻略、行事曆、公告）。", ob02: "🌐 所有幹部分頁的語言：中文、English、Português、العربية、한국어。", ob03: "淺色／深色模式。", ob04: "🔗 複製你現在這個分頁的連結，要叫其他幹部直接打開很方便。", ob05: "↻ 重新整理：載入最新版本（和最新存好的資料）。", ob06: "👤 這是你，用 Discord 登入的。點名字可以改其他幹部看到的名稱，旁邊是登出。", ob07: "📑 你有的分頁。每個幹部只看得到 👥 表格給他的分頁，少了哪個就問管理員。🔬 研究報告裡面收著我們的報告（🧭 進攻 vs 防守、🐻 狩獵巨熊研究、🐻 熊獵實測、🪓 維京研究、🧳 遷城分數），點進去上面有小分頁。", ob08: "🐦 每個功能旁邊都有這個按鈕，點下去我就只講那一個。", ob09: "💬 幹部頁的問題都可以問 AI，它只會用你打得開的分頁來回答。", obDone: "幹部頁就是這樣！可以選一個分頁導覽，或點任何一個 🐦 只看那個功能。", tourYes: "👀 好，帶我看", tourNo: "不用了", tourDone: "這一頁就是這樣！接下來想看什麼？", tourDoneO: "想多了解哪一塊？點它旁邊的 🐦。", page: "🔎 找頁面", how: "🎓 怎麼用某個功能…", none: "🤔 都不是",
       noneA: "那請你去找那個麻雀喔（Sparrow）🐦", pageA: "點你要的頁面，我飛過去帶你看。", here: "在這裡。這應該就是你要找的對吧？",
       howA: "從這裡選一個，我一步一步帶你做。也可以直接問 AI。", sulky: "不需要我嗎…？好吧。", hide: "隱藏小麻雀", show: "小麻雀", call: "呼喚小麻雀來講解",
-      msg: "有給你的留言 💌 點右上角的 📋", got: "知道了", from: "來自 Sparrow", oGreet: "嗨 {name}！我是小麻雀。點我可以導覽任何分頁，功能旁邊的 🐦 點下去我就只講那一個。如果我還是教不會你，就去找那個麻雀（Sparrow）吧 😄" },
+      msg: "有給你的留言 💌 點右上角的 📋", got: "知道了", gotAll: "✅ 我看完了", from: "來自 Sparrow", oGreet: "嗨 {name}！我是小麻雀。點我可以導覽任何分頁，功能旁邊的 🐦 點下去我就只講那一個。如果我還是教不會你，就去找那個麻雀（Sparrow）吧 😄" },
     ko: { napThink: "안 돼! 또 총공격이야… 😵‍💫 다들 정말 조심해. 난 더는 못 버티겠어, 먼저 후퇴할게…", callBtn: "이 🐦 가 나를 부르는 버튼이야. 누르면 그 기능만 설명해 줄게.", greet: "안녕! 나는 작은 참새 🐦 도움이 필요해?", greet2: "알았어! 그럼 뭘 찾고 있어?", tourQ: "안녕! 나는 작은 참새 🐦 이 페이지 빠르게 둘러볼래?", tourQo: "🐦 간부 페이지 빠르게 둘러볼래?", ob01: "← 메인 사이트로 돌아가기 (공략, 달력, 공지).", ob02: "🌐 모든 간부 탭의 언어: 中文, English, Português, العربية, 한국어.", ob03: "라이트 / 다크 모드.", ob04: "🔗 지금 탭의 링크를 복사해 — 다른 간부를 바로 그 탭으로 보낼 때 편해.", ob05: "↻ 새로고침: 최신 버전 (과 최신 저장 데이터)을 불러와.", ob06: "👤 Discord로 로그인한 나야. 이름을 누르면 다른 간부에게 보이는 이름을 바꿀 수 있고, 옆에 로그아웃이 있어.", ob07: "📑 내가 가진 탭들. 간부마다 👥 표가 준 탭만 보여 — 없는 탭은 관리자에게 물어봐. 🔬 연구 보고서 안에 우리 보고서들(🧭 공격 vs 방어, 🐻 곰 사냥 분석, 🪓 바이킹 연구, 🧳 이주 점수)이 작은 탭으로 있어.", ob08: "🐦 이 버튼은 모든 기능 옆에 있어. 누르면 그 기능만 설명해 줄게.", ob09: "💬 간부 페이지에 대해 AI에게 뭐든 물어봐 — 내가 열 수 있는 탭으로만 대답해.", obDone: "간부 페이지는 여기까지! 탭 안내를 고르거나, 아무 🐦 나 눌러 기능 하나만 봐.", tourYes: "👀 응, 보여 줘", tourNo: "괜찮아", tourDone: "이 페이지는 여기까지! 다음엔 뭘 볼래?", tourDoneO: "한 부분을 더 알고 싶으면 옆의 🐦 를 눌러.", page: "🔎 페이지 찾기", how: "🎓 기능 사용법…", none: "🤔 둘 다 아니야",
       noneA: "그럼 그 참새(Sparrow)를 찾아가 줘 🐦", pageA: "원하는 페이지를 누르면 내가 날아가서 보여줄게.", here: "여기야. 찾던 게 이거 맞지?",
       howA: "여기서 하나 고르면 단계별로 알려줄게. AI에게 물어봐도 돼.", sulky: "내가 필요 없어…? 알았어.", hide: "작은 참새 숨기기", show: "작은 참새", call: "작은 참새 불러서 설명 듣기",
-      msg: "너에게 온 메시지가 있어 💌 오른쪽 위 📋 를 눌러 봐.", got: "알겠어", from: "Sparrow가 보냄", oGreet: "안녕 {name}! 나는 작은 참새야. 나를 누르면 탭을 안내하고, 기능 옆 🐦 를 누르면 그것만 설명해 줘. 그래도 모르겠으면 그 Sparrow를 찾아가 😄" },
+      msg: "너에게 온 메시지가 있어 💌 오른쪽 위 📋 를 눌러 봐.", got: "알겠어", gotAll: "✅ 다 읽었어", from: "Sparrow가 보냄", oGreet: "안녕 {name}! 나는 작은 참새야. 나를 누르면 탭을 안내하고, 기능 옆 🐦 를 누르면 그것만 설명해 줘. 그래도 모르겠으면 그 Sparrow를 찾아가 😄" },
     de: { napThink: "Oh nein! Schon wieder All Out… 😵‍💫 Passt alle gut auf euch auf. Ich kann nicht mehr – ich ziehe mich zurück…", callBtn: "Dieses 🐦 ruft mich — tipp drauf und ich erkläre nur diese eine Funktion.", greet: "Hi! Ich bin der kleine Spatz 🐦 Brauchst du Hilfe?", greet2: "Okay! Was suchst du?", tourQ: "Hi! Ich bin der kleine Spatz 🐦 Kurze Tour durch diese Seite?", tourQo: "🐦 Kurze Tour durch diesen Tab?", tourYes: "👀 Ja, zeig mal", tourNo: "Nein danke", tourDone: "Das war diese Seite! Was möchtest du als Nächstes?", tourDoneO: "Mehr zu einem Teil? Tipp auf das 🐦 daneben.", page: "🔎 Eine Seite finden", how: "🎓 Wie benutze ich…", none: "🤔 Keins von beiden",
       noneA: "Dann geh bitte zu DEM Spatz (Sparrow) 🐦", pageA: "Tippe auf die Seite, die du willst – ich fliege hin.", here: "Hier ist es. Das hast du gesucht, oder?",
       howA: "Such dir hier eins aus, ich führe dich Schritt für Schritt durch. Oder frag einfach die KI.", sulky: "Brauchst du mich nicht…? Na gut.", hide: "Kleinen Spatz ausblenden", show: "Kleiner Spatz", call: "Kleinen Spatz rufen – erklärt das hier",
@@ -40,7 +40,7 @@
     pt: { napThink: "Ah não! All Out de novo… 😵‍💫 Todo mundo, muito cuidado. Eu não aguento mais, vou recuar…", callBtn: "Este 🐦 me chama — toque nele e eu explico só aquela função.", greet: "Oi! Eu sou o Pardalzinho 🐦 Precisa de ajuda?", greet2: "Beleza! O que você está procurando?", tourQ: "Oi! Eu sou o Pardalzinho 🐦 Quer um tour rápido por esta página?", tourQo: "🐦 Quer um tour rápido pela página dos oficiais?", ob01: "← Volta ao site principal (guias, calendário, anúncios).", ob02: "🌐 Idioma de todas as abas dos oficiais: 中文, English, Português, العربية, 한국어.", ob03: "Modo claro / escuro.", ob04: "🔗 Copia o link da aba atual — prático para mandar outro oficial direto para lá.", ob05: "↻ Atualizar: carrega a versão mais nova (e os dados salvos mais novos).", ob06: "👤 Você, conectado com o Discord. Toque no seu nome para mudar como os outros oficiais o veem; Sair fica ao lado.", ob07: "📑 As abas que você tem. Cada oficial só vê as abas que a tabela 👥 libera — se faltar uma, fale com um admin. 🔬 Pesquisas guarda nossos relatórios (🧭 Ataque vs Defesa, 🐻 Análise do Urso, 🪓 Estudo Viking, 🧳 Pontuação de Migração) como abas pequenas dentro dela.", ob08: "🐦 Este botão fica ao lado de cada função. Toque e eu explico só aquela.", ob09: "💬 Pergunte à IA qualquer coisa sobre as páginas dos oficiais — ela só responde com as abas que você pode abrir.", obDone: "Essa é a página dos oficiais! Escolha o tour de uma aba ou toque em qualquer 🐦 para uma função.", tourYes: "👀 Sim, me mostra", tourNo: "Não, obrigado", tourDone: "Essa é a página! O que você quer agora?", tourDoneO: "Quer saber mais de uma parte? Toque no 🐦 ao lado dela.", page: "🔎 Encontrar uma página", how: "🎓 Como usar…", none: "🤔 Nenhum dos dois",
       noneA: "Então vá falar com AQUELA Sparrow 🐦", pageA: "Toque na página que você quer e eu voo até lá.", here: "Aqui está. Era isso que você procurava, né?",
       howA: "Escolha um aqui e eu te guio passo a passo. Ou pergunte à IA.", sulky: "Não precisa de mim…? Tá bom.", hide: "Esconder o Pardalzinho", show: "Pardalzinho", call: "Chamar o Pardalzinho para explicar",
-      msg: "Tem uma mensagem para você 💌 Toque em 📋 no canto superior direito.", got: "Entendi", from: "da Sparrow", oGreet: "Oi {name}! Eu sou o Pardalzinho. Toque em mim para um tour de qualquer aba, ou no 🐦 ao lado de uma função e eu explico só aquela. Se eu não conseguir te ensinar algo, vá falar com AQUELA Sparrow 😄" },
+      msg: "Tem uma mensagem para você 💌 Toque em 📋 no canto superior direito.", got: "Entendi", gotAll: "✅ Já li", from: "da Sparrow", oGreet: "Oi {name}! Eu sou o Pardalzinho. Toque em mim para um tour de qualquer aba, ou no 🐦 ao lado de uma função e eu explico só aquela. Se eu não conseguir te ensinar algo, vá falar com AQUELA Sparrow 😄" },
     es: { napThink: "¡Oh no! Otra vez All Out… 😵‍💫 Tened mucho cuidado todos. Yo ya no puedo, me retiro…", callBtn: "Este 🐦 me llama — tócalo y te explico solo esa función.", greet: "¡Hola! Soy Gorrioncito 🐦 ¿Necesitas ayuda?", greet2: "¡Vale! ¿Qué estás buscando?", tourQ: "¡Hola! Soy Gorrioncito 🐦 ¿Un recorrido rápido por esta página?", tourQo: "🐦 ¿Un recorrido rápido por esta pestaña?", tourYes: "👀 Sí, enséñame", tourNo: "No, gracias", tourDone: "¡Esa es la página! ¿Qué quieres ahora?", tourDoneO: "¿Quieres más sobre una parte? Toca el 🐦 de al lado.", page: "🔎 Buscar una página", how: "🎓 Cómo usar…", none: "🤔 Ninguna de las dos",
       noneA: "Entonces ve con ESA Sparrow 🐦", pageA: "Toca la página que quieres y vuelo hasta allí.", here: "Aquí está. Esto es lo que buscabas, ¿no?",
       howA: "Elige uno aquí y te guío paso a paso. O pregúntale a la IA.", sulky: "¿No me necesitas…? Bueno.", hide: "Ocultar a Gorrioncito", show: "Gorrioncito", call: "Llamar a Gorrioncito para que lo explique",
@@ -64,7 +64,7 @@
     ar: { napThink: "أوه لا! All Out مرة أخرى… 😵‍💫 كونوا جميعًا حذرين جدًا. لم أعد أحتمل، سأنسحب أولًا…", callBtn: "هذا 🐦 يناديني — اضغط عليه وسأشرح تلك الميزة فقط.", greet: "مرحبًا! أنا العصفور الصغير 🐦 هل تحتاج مساعدة؟", greet2: "حسنًا! عمّ تبحث؟", tourQ: "مرحبًا! أنا العصفور الصغير 🐦 هل تريد جولة سريعة في هذه الصفحة؟", tourQo: "🐦 هل تريد جولة سريعة في صفحة الضباط؟", ob01: "← العودة إلى الموقع الرئيسي (الأدلة، التقويم، الإعلانات).", ob02: "🌐 لغة كل تبويبات الضباط: 中文، English، Português، العربية، 한국어.", ob03: "الوضع الفاتح / الداكن.", ob04: "🔗 ينسخ رابط التبويب الحالي — مفيد لإرسال ضابط آخر إليه مباشرة.", ob05: "↻ تحديث: يحمّل أحدث نسخة (وأحدث البيانات المحفوظة).", ob06: "👤 أنت، مسجّل الدخول عبر Discord. اضغط اسمك لتغيير كيف يراه الضباط الآخرون؛ وتسجيل الخروج بجانبه.", ob07: "📑 التبويبات المتاحة لك. كل ضابط يرى فقط ما يمنحه جدول 👥 — إن نقص تبويب فاسأل مشرفًا. 🔬 تقارير البحث تضم تقاريرنا (🧭 الهجوم مقابل الدفاع، 🐻 تحليل الدب، 🪓 دراسة الفايكنغ، 🧳 نقاط الهجرة) كتبويبات صغيرة داخلها.", ob08: "🐦 هذا الزر بجانب كل ميزة. اضغطه وسأشرح تلك الميزة فقط.", ob09: "💬 اسأل الذكاء الاصطناعي أي شيء عن صفحات الضباط — يجيب فقط من التبويبات التي تستطيع فتحها.", obDone: "هذه صفحة الضباط! اختر جولة تبويب، أو اضغط أي 🐦 لميزة واحدة.", tourYes: "👀 نعم، أرني", tourNo: "لا، شكرًا", tourDone: "هذه هي الصفحة! ماذا تريد بعد ذلك؟", tourDoneO: "تريد المزيد عن جزء ما؟ اضغط 🐦 بجانبه.", page: "🔎 البحث عن صفحة", how: "🎓 كيف أستخدم…", none: "🤔 لا هذا ولا ذاك",
       noneA: "إذًا اذهب إلى ذلك العصفور (Sparrow) 🐦", pageA: "اضغط على الصفحة التي تريدها وسأطير إليها.", here: "ها هي. هذا ما كنت تبحث عنه، صحيح؟",
       howA: "اختر واحدًا هنا وسأرشدك خطوة بخطوة. أو اسأل الذكاء الاصطناعي.", sulky: "لا تحتاجني…؟ حسنًا.", hide: "إخفاء العصفور الصغير", show: "العصفور الصغير", call: "نادِ العصفور الصغير ليشرح",
-      msg: "لديك رسالة 💌 اضغط على 📋 في الأعلى يمينًا.", got: "فهمت", from: "من Sparrow", oGreet: "مرحبًا {name}! أنا العصفور الصغير. اضغط عليّ لجولة في أي تبويب، أو على 🐦 بجانب أي ميزة لأشرحها وحدها. إن لم أستطع تعليمك شيئًا، اذهب إلى Sparrow تلك 😄" },
+      msg: "لديك رسالة 💌 اضغط على 📋 في الأعلى يمينًا.", got: "فهمت", gotAll: "✅ قرأتها", from: "من Sparrow", oGreet: "مرحبًا {name}! أنا العصفور الصغير. اضغط عليّ لجولة في أي تبويب، أو على 🐦 بجانب أي ميزة لأشرحها وحدها. إن لم أستطع تعليمك شيئًا، اذهب إلى Sparrow تلك 😄" },
   };
   const IS_TOOL = !IS_OFFICER && typeof langChosen === "undefined";   // a stand-alone tool page (calculators, booking / squad guide): language from <html lang>
   const lang = () => { if (typeof currentLang !== "undefined") return currentLang; if (IS_TOOL) { const l = (document.documentElement.lang || "en").toLowerCase().split("-")[0]; return T[l] ? l : "en"; } return ls.get("nxs-officer-lang") || "en"; };
@@ -1638,7 +1638,7 @@
       ["tilt", "وفيها أيضًا بعض الإضافات الصغيرة، وهي في الغالب لاستخدامها هي."], ["point", "هي تبويب 🗂️ مساحتي في الأعلى. ألقِ نظرة عندما تستطيع."]] } };
   const BLANG = { "961642100150124555": "ko" };
   const broadcastFor = (u) => { if (!IS_OFFICER || !u || !BROADCAST || String(u.id) === String(OFFICER.OWNER)) return null;
-    const l = BLANG[String(u.id)] || (BLANG_ALL.has(String(u.id)) ? "en" : lang()); return { v: BROADCAST.v, lines: BROADCAST.lines[l] || BROADCAST.lines.en }; };
+    const l = BLANG[String(u.id)] || (BLANG_ALL.has(String(u.id)) ? "en" : lang()); return { v: BROADCAST.v, l: BROADCAST.lines[l] ? l : "en", lines: BROADCAST.lines[l] || BROADCAST.lines.en }; };
   const BLANG_ALL = new Set(["1526789098210197638", "762827904341246013", "1240788094672834623", "741447079804797041", "1525666601456767171", "706153853460021341", "223205197130891274", "727969433540100196"]);   // these play in English
   /* what 💌 in the sparrow's menu replays: the newest thing this person was given */
   const latestFor = (u) => broadcastFor(u) || messageFor(u);
@@ -1791,14 +1791,16 @@
   function turnOff() { ls.set(LS, "off"); clearTimeout(idleTimer); cancelStep(); stopFlight(); hush(); clearTarget(); tour = null; busy = false; sleepZ(false); state = "off"; root.hidden = true; showToggle(true); }
   function turnOn() {
     ls.set(LS, "on"); showToggle(false);
+    [300, 900, 2000].forEach((ms) => setTimeout(() => { if (!root.hidden && !flying && !tour && !targetEl) { pos = perchPoint(); place(); } }, ms));   // the tap can move the Ask AI button (browser bar sliding in) → settle on it again
     if (!booted) { (IS_OFFICER ? startOfficer : IS_TOOL ? startTool : start)(); return; }
-    root.hidden = false; pos = perchPoint(); place(); faceIn(); state = "menu"; play("idle", { squash: false });
+    stopFlight(); clearTarget(); root.hidden = false; pos = perchPoint(); place(); faceIn(); state = "menu"; play("idle", { squash: false });
     if (!IS_OFFICER && !IS_TOOL) armIdle();
   }
   function showToggle(show) {
     let bar = document.querySelector(".top-btns");
     if (!bar) { bar = document.querySelector(".sp-toggle-bar") || Object.assign(document.body.appendChild(document.createElement("div")), { className: "sp-toggle-bar" }); }
     if (!toggleBtn) { toggleBtn = document.createElement("button"); toggleBtn.className = "theme-toggle sp-toggle"; toggleBtn.type = "button"; toggleBtn.textContent = "🐦"; toggleBtn.onclick = turnOn; bar.prepend(toggleBtn); }
+    if (bar.classList.contains("sp-toggle-bar")) { const f = fab(), r = f && f.getBoundingClientRect(); bar.style.left = r ? Math.round(r.left) + "px" : ""; bar.style.bottom = r ? Math.round(innerHeight - r.top + 8) + "px" : ""; }   // just above the Ask AI button, where the sparrow stands (it used to sit half under that button)
     toggleBtn.title = t("show"); toggleBtn.setAttribute("aria-label", t("show")); toggleBtn.hidden = !show;
   }
 
@@ -2903,7 +2905,8 @@
     clearTarget(); tour = null; busy = false; await goHome(); return r;
   }
   async function officerAsk() {
-    clearTarget(); await goHome(); const c = play("hi");
+    clearTarget(); await goHome(); if (!flying) { pos = perchPoint(); place(); faceIn(); }
+    const c = play("hi");
     const ask = () => say(`<b>${esc(t("tourQo"))}</b><div class="sp-opts"><button type="button" class="sp-main" data-a="otq">${esc(t("tourYes"))}</button><button type="button" data-a="otn">${esc(t("tourNo"))}</button></div>`);
     ask(); redraw = ask; state = "menu"; clearTimeout(bubbleTimer);
     if (await c) play("idle", { squash: false });
@@ -2921,7 +2924,7 @@
     const b = e.target.closest("[data-otour], [data-omsg]"); if (!b || !IS_OFFICER) return;
     e.preventDefault(); if (window.NXSAI && NXSAI.panel) NXSAI.panel.hidden = true; hush(); clearTarget();
     if (b.dataset.otour) runOfficerTour(b.dataset.otour);
-    else if (!busy) { const m = latestFor(viewer()); if (m) { busy = true; await playMessage(m, true); busy = false; } }
+    else if (!busy) { const m = latestFor(viewer()); if (m) { busy = true; await playMessage(m, !!OFFICER.previewAs); busy = false; } }
   });
   window.addEventListener("nxs-perms", () => { if (IS_OFFICER) addOfficerAISection(); });
   window.addEventListener("nxs-ai-lang", () => { if (IS_OFFICER) addOfficerAISection(); });
@@ -3019,13 +3022,14 @@
     await new Promise((r) => { const tick = setInterval(() => { if ((!gate || gate.hidden) && OFFICER.user) { clearInterval(tick); r(); } }, 500); });
     root.hidden = false; pos = perchPoint(); place(); faceIn(); state = "menu";   // (not "off": the resize re-perch and the watchdog only run for a live bird)
     const u = OFFICER.user, m = messageFor(u), bc = broadcastFor(u);
-    // 📣 the message for everyone: once per person (the login remembers its version), before anything else
+    // 📣 the message for everyone, before anything else: it comes back on every visit until the person ticks ✅ on its last line (the login remembers that)
     if (bc && OFFICER.msgVer === bc.v && !isRead(bc)) markRead(bc);
-    if (bc && !isRead(bc)) { if (OFFICER.msgVerSeen) OFFICER.msgVerSeen(bc.v); if (m && !isRead(m)) { markRead(m); if (OFFICER.msgSeen) OFFICER.msgSeen(); } await playMessage(bc); return; }
+    const shownNow = (x) => { try { return sessionStorage.getItem("nxs-sparrow-msgshown") === msgKey(x); } catch (e) { return false; } };
+    if (bc && !isRead(bc) && !shownNow(bc)) { await playMessage(bc); return; }
     // 💌 shown once per person, not once per browser: the login remembers it too (a browser that forgot, or another device, used to play it again)
     if (m && OFFICER.msgRead && !isRead(m)) markRead(m);
     if (m && isRead(m) && !OFFICER.msgRead && OFFICER.msgSeen) OFFICER.msgSeen();
-    if (m && !isRead(m)) { if (OFFICER.msgSeen) OFFICER.msgSeen(); await playMessage(m); return; }
+    if (m && !isRead(m) && !(bc && !isRead(bc)) && !shownNow(m)) { await playMessage(m); return; }
     if (sessionStorage.getItem("nxs-sparrow-greeted")) { await play("idle", { squash: false }); return; }
     try { sessionStorage.setItem("nxs-sparrow-greeted", "1"); } catch (e) {}
     const c = play("hi"); say(esc(t("oGreet").replace("{name}", u.name || "")), { foot: false }); await c;
@@ -3039,13 +3043,14 @@
     clearTimeout(bubbleTimer); bubbleTimer = setTimeout(() => { if (state === "menu" && !busy && !tour) hush(); }, 15000);   // unanswered → goes away by itself
   }
   async function playMessage(m, preview) {
-    busy = true; if (!preview) markRead(m);   // shown once → never again by itself (💌 in the sparrow's menu replays it)
+    busy = true; if (IS_OFFICER && !targetEl && !flying) { pos = perchPoint(); place(); faceIn(); }
+    try { sessionStorage.setItem("nxs-sparrow-msgshown", msgKey(m)); } catch (e) {}   // plays by itself once per visit, and again next visit until the reader ticks ✅ (💌 in the sparrow's menu replays it any time)
     m.lines.forEach(([clip]) => preload(clip)); preload("heart"); await play("pop");
     let i = 0, done = false;
     const showLine = async () => {
       const [clip, text] = m.lines[i], last = i === m.lines.length - 1;
-      say(`<div class="sp-msg" dir="auto">${esc(text)}</div><div class="sp-from">${esc(t("from"))} · ${i + 1}/${m.lines.length}</div>
-        <div class="sp-nav"><button type="button" data-n="-1" ${i ? "" : "disabled"}>‹</button>${last ? `<button type="button" class="sp-main" data-m="got">${esc(t("got"))}</button>` : `<button type="button" class="sp-main" data-n="1">›</button>`}</div>`, { foot: false });
+      say(`<div class="sp-msg" dir="auto">${esc(text)}</div><div class="sp-from">${esc((m.l && T[m.l] && T[m.l].from) || t("from"))} · ${i + 1}/${m.lines.length}</div>
+        <div class="sp-nav"><button type="button" data-n="-1" ${i ? "" : "disabled"}>‹</button>${last ? `<button type="button" class="sp-main" data-m="got">${esc(IS_OFFICER ? (m.l && T[m.l] && T[m.l].gotAll) || t("gotAll") : t("got"))}</button>` : `<button type="button" class="sp-main" data-n="1">›</button>`}</div>`, { foot: false });
       bubble.querySelectorAll("[data-n]").forEach((b) => b.onclick = () => go(+b.dataset.n));
       const g = bubble.querySelector("[data-m=got]"); if (g) g.onclick = () => { done = true; };
       const c = play(clip); if (await c) play("idle", { squash: false });
@@ -3057,7 +3062,8 @@
     await showLine();
     await new Promise((r) => { const tick = setInterval(() => { if (done || bubble.hidden) { clearInterval(tick); r(); } }, 150); });
     bubble.removeEventListener("touchstart", ts); bubble.removeEventListener("touchend", te);
-    hush(); await play("heart"); await play("idle", { squash: false }); busy = false;
+    if (!preview && (done || !IS_OFFICER)) { markRead(m); if (IS_OFFICER && done) { if (m.v) { if (OFFICER.msgVerSeen) OFFICER.msgVerSeen(m.v); } else if (OFFICER.msgSeen) OFFICER.msgSeen(); } }   // ✅ ticked → read, for every device
+    hush(); if (done) await play("heart"); await play("idle", { squash: false }); busy = false;
   }
 
   /* ---------- boot ---------- */

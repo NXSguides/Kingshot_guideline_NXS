@@ -89,7 +89,7 @@ const FEATURES = [
   ["Rally & Garrison report (⚔️ research)", /⚔️ RALLY & GARRISON report/, /rg: \[\{ s: "#rg_title", k: "rg01" \}\]/],
   ["Masters report (🎓 research)", /🎓 MASTERS report/, /ma: \[\{ s: "#ma_title", k: "ma01" \}\]/],
   ["Board: your own @name (and @all) in a different colour", /the reader's own @name and @all show in a different colour/, /Your own name \(and @all\) shows in a different colour/],
-  ["Little Sparrow: 📣 one message for every officer (My workspace is online)", /📣 Little Sparrow told every officer once \(2026-12-02\)/, /A new feature is online: 🗂️ My workspace\./],
+  ["Little Sparrow: 📣 one message for every officer (My workspace is online)", /📣 Little Sparrow tells every officer \(2026-12-02\)/, /A new feature is online: 🗂️ My workspace\./],
   ["Workspace: 👥 sharing notes (see / edit) and the sign-up (see only)", /👥 Sharing \(2026-12-02\): a note can be shared with chosen officers/, /\{ s: "#ws_shared", k: "ws08" \}/],
   ["Workspace: 🏯 Sanctuary Battle sign-up card (pick, hours, messages to copy, Friday final times)", /🏯 Sanctuary Battle sign-up \(a card on Sparrow's page/, /\{ s: "#ws_sb", k: "ws07" \}/],
   ["Workspace: 👥 co-owners of each event and their parts", /a folded line lists the other officers responsible for the same event/, /👥 under an event shows who else is responsible/],

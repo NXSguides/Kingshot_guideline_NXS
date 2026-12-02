@@ -48,7 +48,7 @@
 .sp-call:hover { filter: brightness(.95); }
 summary .sp-call { margin-inline-start: 6px; }
 details:not([open]) > summary .sp-call { display: none; }   /* a closed card shows no 🐦 (it only walks through what is open) */
-.sp-toggle-bar { position: fixed; left: 12px; bottom: 12px; z-index: 850; }
+.sp-toggle-bar { position: fixed; left: 16px; bottom: 70px; z-index: 850; }
 .sp-toggle-bar .sp-toggle { font-size: 18px; padding: 6px 9px; border-radius: 50%; border: 1px solid var(--rule, #ccc); background: var(--panel, #fff); cursor: pointer; }
 /* 🤕 the All Out gag: above the pop-up, a falling rock, and a thought bubble (little circles instead of a tail) */
 .sp-root.sp-top { z-index: 10001; } .sp-bubble.sp-top { z-index: 10002; }
