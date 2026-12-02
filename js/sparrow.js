@@ -1642,6 +1642,8 @@
   const BLANG_ALL = new Set(["1526789098210197638", "762827904341246013", "1240788094672834623", "741447079804797041", "1525666601456767171", "706153853460021341", "223205197130891274", "727969433540100196"]);   // these play in English
   /* what 💌 in the sparrow's menu replays: the newest thing this person was given */
   const latestFor = (u) => broadcastFor(u) || messageFor(u);
+  /* 👁️ while Sparrow previews someone, 💌 shows what THAT person was given (her own page has no message) */
+  const viewer = () => (IS_OFFICER && OFFICER.previewAs ? { id: OFFICER.previewAs } : OFFICER.user);
 
   const isRead = (m) => (ls.get(READ_LS) || "").split("|").includes(msgKey(m));
   const markRead = (m) => ls.set(READ_LS, (ls.get(READ_LS) || "") + "|" + msgKey(m));
@@ -2886,7 +2888,7 @@
     const g = document.getElementById("aiGreet"); if (!g) return;
     const old = g.querySelector(".sp-ai-sec"); if (old) old.remove();
     const tabs = [...document.querySelectorAll(".tabs a[data-tab]")].filter((a) => !a.hidden && OTOURS[a.dataset.tab]);
-    const mine = latestFor(OFFICER.user);
+    const mine = latestFor(viewer());
     const d = document.createElement("div"); d.className = "sp-ai-sec";
     d.innerHTML = `<div class="ai-grp">🐦 ${esc(ot("pick"))}</div><div class="ai-chips">${tabs.map((a) => `<button type="button" class="ai-chip" data-otour="${a.dataset.tab}">${esc(ot(a.dataset.tab))}</button>`).join("")}${mine ? `<button type="button" class="ai-chip" data-omsg="1">${esc(ot("msgs"))}</button>` : ""}</div>`;
     const hint = g.querySelector(".ai-hint"); if (hint) hint.before(d); else g.appendChild(d);
@@ -2919,7 +2921,7 @@
     const b = e.target.closest("[data-otour], [data-omsg]"); if (!b || !IS_OFFICER) return;
     e.preventDefault(); if (window.NXSAI && NXSAI.panel) NXSAI.panel.hidden = true; hush(); clearTarget();
     if (b.dataset.otour) runOfficerTour(b.dataset.otour);
-    else if (!busy) { const m = latestFor(OFFICER.user); if (m) { busy = true; await playMessage(m, true); busy = false; } }
+    else if (!busy) { const m = latestFor(viewer()); if (m) { busy = true; await playMessage(m, true); busy = false; } }
   });
   window.addEventListener("nxs-perms", () => { if (IS_OFFICER) addOfficerAISection(); });
   window.addEventListener("nxs-ai-lang", () => { if (IS_OFFICER) addOfficerAISection(); });
@@ -3003,8 +3005,10 @@
     let lastPv = null;
     window.addEventListener("nxs-perms", async () => {
       const pv = OFFICER.previewAs || null; if (pv === lastPv) return; lastPv = pv;
-      if (!pv || busy || root.hidden) return;
+      if (!pv || root.hidden) return;
       const m = broadcastFor({ id: pv }) || messageFor({ id: pv }); if (!m) return;
+      for (let i = 0; i < 40 && busy; i++) await wait(500);   /* the greeting may still be playing right after the page reloads into the preview */
+      if (busy || OFFICER.previewAs !== pv) return;
       await wait(600); busy = true; await playMessage(m, true); busy = false;
     });
   }
