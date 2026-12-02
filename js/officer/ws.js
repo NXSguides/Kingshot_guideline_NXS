@@ -228,7 +228,7 @@ function msgText(uid, evIds) {
   L.push("", `Tomorrow (${md(tom)}):`, ...(b.length ? b : ["- Nothing new on the calendar."]));
   return L.join("\n");
 }
-/* 🔮 official event previews (Sparrow's page): data/sneak-peek.json is kept by a workflow — titles, dates and links only. A tick = read. */
+/* 🔮 official event previews (everyone's page since 2026-12-02; each person ticks their own): data/sneak-peek.json is kept by a workflow — titles, dates and links only. A tick = read. */
 let PEEK = null;
 const PEEK_FROM = Date.UTC(2026, 10, 24);   // the card started on 2026-11-24: posts from before that day are shown as already read
 async function loadPeek() { try { const j = await (await fetch("data/sneak-peek.json?t=" + Math.floor(Date.now() / 3600000), { cache: "no-store" })).json(); PEEK = Array.isArray(j.items) ? j.items : []; } catch (e) { PEEK = []; } }
@@ -238,7 +238,7 @@ function peekCard(d) {
   const links = (x) => [lk(x.tw, "繁中"), lk(x.en, "EN"), lk(x.ko, "한국어")].filter(Boolean).join(" · ");
   const recent = PEEK.filter((x) => now - Date.parse(x.date) < 30 * DAY);
   const rows = recent.map((x) => { const k = "peek|" + String(x.date).slice(0, 10), on = !!d.done[k] || Date.parse(x.date) < PEEK_FROM;
-    return `<label class="ws-row${on ? " done" : ""}"><input type="checkbox" data-peek="${esc(k)}"${on ? " checked" : ""}><span class="ws-tx"><b>${esc(String(x.date).slice(0, 10))}</b>${on ? "" : ` <span class="ws-tag">${esc(t("peekNew"))}</span>`} ${esc(x.title)}<br><span class="muted">${links(x)}</span></span></label>`; }).join("");
+    return `<label class="ws-row${on ? " done" : ""}">${RO() ? `<span>${on ? "✅" : "⬜"}</span>` : `<input type="checkbox" data-peek="${esc(k)}"${on ? " checked" : ""}>`}<span class="ws-tx"><b>${esc(String(x.date).slice(0, 10))}</b>${on ? "" : ` <span class="ws-tag">${esc(t("peekNew"))}</span>`} ${esc(x.title)}<br><span class="muted">${links(x)}</span></span></label>`; }).join("");
   const last = !recent.length && PEEK[0] ? `<div class="muted">${esc(t("peekNone"))} ${esc(t("peekLast"))} ${esc(String(PEEK[0].date).slice(0, 10))} ${esc(PEEK[0].title)} · ${links(PEEK[0])}</div>` : "";
   return `<div class="card" id="ws_peek"><h2>${esc(t("peek"))}</h2><div class="muted ws-sub">${esc(t("peekSub"))}</div>${rows || last || `<div class="muted">${esc(t("peekNone"))}</div>`}</div>`;
 }
@@ -295,7 +295,7 @@ function render() {
   h += `<div class="msg ${ERR ? "warn" : ""}" id="ws_msg">${esc(ERR)}</div>`;
   if (EDIT) h += formHtml();
   else if (FULL()) h += todayCard(d) + evCard() + peekCard(d) + outboxCard() + listCard(d, "proj", "ws_proj", t("proj")) + listCard(d, "q", "ws_q", t("q")) + listCard(d, "once", "ws_all", t("once")) + annCard(d);
-  else h += evCard() + inboxCard() + annCard(d) + listCard(d, "once", "ws_all", t("notes"), true);
+  else h += evCard() + inboxCard() + peekCard(d) + annCard(d) + listCard(d, "once", "ws_all", t("notes"), true);
   root.innerHTML = h; ERR = "";
   wire(d);
 }
@@ -420,7 +420,7 @@ async function init() {
   if (OFFICER.previewAs && !isOwner()) return;
   try { await load(PV()); } catch (e) { ERR = t("loadFail"); }
   render();
-  if (isOwner() && !PV()) { await loadPeek(); if (D && !EDIT && !PICK && !BUSY) render(); }
+  if (!(OFFICER.previewAs && !isOwner())) { await loadPeek(); if (D && !EDIT && !PICK && !BUSY) render(); }
 }
 function setLang(l) { lang = l; applyTexts(); render(); }
 OFFICER_PAGES.ws = { init, applyTexts, setLang, onShow: () => { if (D && !EDIT && !PICK && !BUSY) render(); } };
