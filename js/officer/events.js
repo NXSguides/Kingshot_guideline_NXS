@@ -260,10 +260,11 @@ const EXTRA_EVENTS = [
   { id: "bear-hunt", emoji: "🐻", en: "Bear Hunt", zh: "狩獵巨熊", start: "2026-10-07", every: 2, days: 1, guide: "bear-hunt",
     note: "13:00 & 22:00 UTC, 30 min each", noteZh: "UTC 13:00 和 22:00，各 30 分鐘",
     todo: [] },
-  { id: "alliance-championship", emoji: "🏆", en: "Alliance Championship", zh: "聯盟爭霸賽", start: "2026-09-28", every: 7, days: 2, guide: "",
-    note: "Weekly, Monday reset · shown = 2-day registration; battles run automatically", noteZh: "每週一次，週一重置 · 顯示的是 2 天報名期；戰鬥自動進行",
+  { id: "alliance-championship", emoji: "🏆", en: "Alliance Championship", zh: "聯盟爭霸賽", start: "2026-09-28", every: 7, days: 5, guide: "",   // Mon–Tue registration, Wed–Fri five 12-hour rounds, rewards Fri 12:00 UTC (in-game schedule 2026-12-02; Project doc claude/alliance-championship-schedule-2026-12-02.md)
+    note: "Weekly · Mon–Tue registration · Wed–Fri 5 rounds (battles 11:00 & 23:00 UTC) · rewards Fri 12:00 UTC", noteZh: "每週一次 · 週一、二報名 · 週三到週五共 5 輪（UTC 11:00、23:00 開打）· 週五 UTC 12:00 發獎勵",
     todo: [{ due: -1, post: 1, en: "Remind everyone: register in the Middle Lane, strongest heroes, 50/20/30, buffs on.", zh: "提醒大家報名中路、用最強英雄、50/20/30、開好增益。" },
-      { due: 1, at: "22:30", en: "Troop updates close at 23:00 UTC: remind everyone to update their Alliance Championship troops (heroes, formation, buffs).", zh: "23:00 UTC 截止更新部隊：提醒大家更新聯盟爭霸賽的部隊（英雄、陣型、增益）。" }] },
+      { due: 1, at: "22:30", en: "Troop updates close at 23:00 UTC: remind everyone to update their Alliance Championship troops (heroes, formation, buffs).", zh: "23:00 UTC 截止更新部隊：提醒大家更新聯盟爭霸賽的部隊（英雄、陣型、增益）。" },
+      { due: 2, en: "Lanes can be changed from today (leader and R4+): Round 1 battle at 11:00 UTC, Round 2 at 23:00 UTC. Check the opponent and adjust the lanes before each battle.", zh: "今天起可以調整分路（盟主和 R4 以上）：第 1 輪 UTC 11:00 開打，第 2 輪 UTC 23:00。每輪開打前看對手、調整分路。" }, { due: 3, en: "Round 3 battle at 11:00 UTC, Round 4 at 23:00 UTC. Check the opponent and adjust the lanes before each battle.", zh: "第 3 輪 UTC 11:00 開打，第 4 輪 UTC 23:00。每輪開打前看對手、調整分路。" }, { due: 4, en: "Round 5 battle at 11:00 UTC: last lane change before it. Alliance rewards go out at 12:00 UTC, only to members still in the alliance.", zh: "第 5 輪 UTC 11:00 開打，之前是最後一次調整分路。UTC 12:00 發聯盟獎勵，只發給當時還在聯盟裡的成員。" }] },
   { id: "alliance-mobilization", emoji: "🔥", en: "Alliance Mobilization", zh: "聯盟總動員", start: "2026-09-28", every: 28, days: 7, guide: "",
     note: "Follows the 4-week cycle (after KvK / after Strongest Governor; Alliance Brawl can replace one) — check the start date", noteZh: "跟著 4 週循環（KvK 後／最強領主後；聯盟爭鬥可能取代其中一場）— 請確認開始日",
     todo: [{ due: 0, post: 1, en: "Post the mission rules (no KvK Prep items; best picks).", zh: "公告任務規則（不要選用到 KvK 準備道具的任務、推薦的任務）。" }] },
@@ -1362,6 +1363,10 @@ function seedTodos(list) {
   for (const e of list) if (e.id === "call-of-sovereign") { if (!e.zh || e.zh === "Call of the Sovereign") e.zh = EVENTS[e.id].zh; if (e.noteZh && /金鑰匙|白金/.test(e.noteZh) && !/黃金鑰匙/.test(e.noteZh)) e.noteZh = EVENTS[e.id].noteZh; }
   /* 🏆 Alliance Championship: troop updates close at 23:00 UTC on Tuesday → an exact 22:30 UTC reminder (added once; acAtV marks it, so deleting it sticks) */
   for (const e of list) if (e.id === "alliance-championship" && !e.acAtV) { e.todo = e.todo || []; if (!e.todo.some((t) => t.at)) e.todo.push({ ...EXTRA_EVENTS.find((x) => x.id === e.id).todo.find((t) => t.at) }); e.acAtV = 1; }
+  /* 🏆 the rounds (2026-12-02): the run is Mon–Fri, not only the 2 registration days; one lane reminder per battle day (added once; acSchV marks it, so later edits stick) */
+  for (const e of list) if (e.id === "alliance-championship" && !e.acSchV) { const d = EXTRA_EVENTS.find((x) => x.id === e.id);
+    if (e.days === 2) e.days = d.days; if (!e.note || e.note === "Weekly, Monday reset · shown = 2-day registration; battles run automatically") { e.note = d.note; e.noteZh = d.noteZh; }
+    e.todo = e.todo || []; for (const t of d.todo) if (t.due >= 2 && !e.todo.some((x) => x.en === t.en)) e.todo.push({ ...t }); e.acSchV = 1; }
   /* ⚒️ Armament Competition was saved as a one-off before its cycle was known (every 14 days, 2026-11-18): fix an already-saved one-off */
   for (const e of list) if (e.id === "armament-competition" && (!(e.every > 0) || e.every > 1000)) { const d = EVENTS[e.id]; e.start = d.start; e.every = d.every; e.days = d.days; }
   for (const e of list) if (e.id === "defeat-nearby-beasts" && e.en === "Defeat Nearby Beasts") e.en = EVENTS[e.id].en;   // the in-game English name

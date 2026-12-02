@@ -123,7 +123,7 @@ function near(ids) { const today = utcDay(Date.now()); return runsOf(today - 40 
 /* Alliance Championship: registration closes on the run's last day — is Bear Hunt on that day, or only the day before? (Sherry 2026-11-23) */
 function bearLine(r, en) {
   if (r.k !== "alliance-championship") return "";
-  const last = r.en - DAY, bears = runsOf(r.st - DAY, r.en).filter((x) => x.k === "bear-hunt").map((x) => x.st), tm = timesOf("bear-hunt").join(", ") || "—";
+  const last = r.st + DAY, bears = runsOf(r.st - DAY, r.st + 2 * DAY).filter((x) => x.k === "bear-hunt").map((x) => x.st), tm = timesOf("bear-hunt").join(", ") || "—";
   const T2 = en ? T.en : (T[lang] || T.en), on = bears.includes(last), before = bears.includes(last - DAY);
   const bn = en ? evEn("bear-hunt") : evName("bear-hunt");
   return (on ? T2.bearOn.replace("{d}", md(last)) : before ? T2.bearBefore.replace("{d}", md(last - DAY)) : "").replace("{b}", bn).replace("{t}", tm);
