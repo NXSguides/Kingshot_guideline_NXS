@@ -403,6 +403,8 @@
   #pg-ws h3 { margin: 14px 0 6px; font-size: 14px; } #pg-ws .ws-sub { font-size: 12.5px; margin-bottom: 8px; }
   #pg-ws .ws-row { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; border-bottom: 1px solid var(--rule); cursor: pointer; } #pg-ws .ws-row input { margin-top: 3px; flex: none; width: 18px; height: 18px; }
   #pg-ws .ws-f input[type=date] { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; font-size: 16px; -webkit-appearance: none; appearance: none; min-height: 44px; }   /* iPhone: the date box used to stick out of the card */
+  #pg-ws .card > h2.ws-fh { cursor: pointer; -webkit-tap-highlight-color: transparent; } #pg-ws .card > h2.ws-fh::after { content: "▾"; float: right; color: var(--text-muted); font-size: 16px; padding-left: 8px; }
+  #pg-ws .card.ws-fold > h2.ws-fh::after { content: "▸"; } #pg-ws .card.ws-fold > :not(h2) { display: none !important; } #pg-ws .card.ws-fold > h2 { margin-bottom: 0; }
   #pg-ws .ws-cpl { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; } #pg-ws .ws-cpl .ws-cp { flex: 1; min-width: 0; margin: 0; }
   #pg-ws .ws-tag { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; border: 1px solid currentColor; color: var(--accent, #b4541f); white-space: nowrap; }
   #pg-ws .ws-tx { min-width: 0; flex: 1; overflow-wrap: anywhere; } #pg-ws .ws-m .ws-tx, #pg-ws #ws_box .ws-tx { white-space: pre-wrap; } #pg-ws .ws-tx small { display: block; color: var(--text-muted); font-size: 12.5px; margin-top: 2px; white-space: pre-wrap; }

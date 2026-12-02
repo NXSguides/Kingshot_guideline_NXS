@@ -402,6 +402,11 @@ function render() {
   else if (FULL()) h += todayCard(d) + evCard() + evnCard(d) + sbCard(d) + sharedCard() + peekCard(d) + outboxCard() + listCard(d, "proj", "ws_proj", t("proj")) + listCard(d, "q", "ws_q", t("q")) + listCard(d, "once", "ws_all", t("once")) + annCard(d);
   else h += evCard() + evnCard(d) + sharedCard() + inboxCard() + peekCard(d) + annCard(d) + listCard(d, "once", "ws_all", t("notes"), true);
   root.innerHTML = h; ERR = "";
+  /* ▾ every card folds: tap its title. Which ones are folded is remembered on this device only. (Sherry 2026-12-03: the page is long) */
+  { const get = () => { try { return JSON.parse(localStorage.getItem("nxs-ws-fold") || "{}") || {}; } catch (e) { return {}; } }, fold = get();
+    root.querySelectorAll("div.card[id]").forEach((c) => { const h2 = c.querySelector(":scope > h2"); if (!h2 || c.id === "ws_form") return;
+      h2.classList.add("ws-fh"); h2.setAttribute("role", "button"); h2.setAttribute("aria-expanded", fold[c.id] ? "false" : "true"); if (fold[c.id]) c.classList.add("ws-fold");
+      h2.onclick = (e) => { if (e.target.closest("button, a, input, select")) return; const f = get(), off = c.classList.toggle("ws-fold"); if (off) f[c.id] = 1; else delete f[c.id]; h2.setAttribute("aria-expanded", off ? "false" : "true"); try { localStorage.setItem("nxs-ws-fold", JSON.stringify(f)); } catch (e2) {} }; }); }
   wire(d);
 }
 function formShow() { const k = $("wf_k") && $("wf_k").value; document.querySelectorAll("#ws_form [data-for]").forEach((el) => { el.hidden = !el.dataset.for.split(" ").includes(k); });
