@@ -21,7 +21,7 @@ const T = {
     duty: "📌 Standing duties", partPh: "their part of it (optional)", dutyPh: "Standing duties that are not an event — one per line",
     day: "Day {a} of {b}", starts: "starts in {n} d · {d}", ours: "our times", today: "Today", tomorrow: "Tomorrow",
     bearOn: "{b} is on the registration deadline day ({d}, our times {t}).", bearBefore: "{b} is the day before the registration deadline ({d}, our times {t}); none on the deadline day itself.",
-    box: "📨 From Sparrow", boxNone: "Nothing right now.", ansPh: "Your answer…", send: "Send", isQ: "It is a question (they can answer here)", boxFor: "📨 For", boxPh: "What do you want to tell or ask them?", copyMsg: "📋 Copy as a message", copied: "Copied ✓", sel: "Select the text and copy it.", noPeople: "No other admin yet.", answered: "answered", seen: "done", waiting: "waiting",
+    box: "📨 From Sparrow", boxNone: "Nothing right now.", ansPh: "Your answer…", send: "Send", isQ: "It is a question (they can answer here)", boxFor: "📨 For", boxPh: "What do you want to tell or ask them?", copyMsg: "📋 Copy as a message", copied: "Copied ✓", sel: "Select the text and copy it.", nEv: "Show under an event (optional)", nCp: "📋 Text to copy (a copy button shows next to it)", cpBtn: "📋 Copy", nEvNotes: "📝 Notes", noPeople: "No other admin yet.", answered: "answered", seen: "done", waiting: "waiting",
     ann: "📣 Coming on the kingdom timeline", annSub: "Everything that arrives before the 3rd KvK from now ({d}). Tick it once it has been announced.", annDone: "announced", annNone: "Nothing new before then.", inDays: "in {n} days",
     peek: "🔮 Sneak peek", peekSub: "Official previews of coming events, from the Kingshot Wiki. Checked three times a day. Tick one once you have read it.", peekNew: "new", peekNone: "No preview in the last 30 days.", peekLast: "Last one:", todayC: "Today", none: "Nothing for today.", late: "late", rep: "+ Repeating item", daily: "🔁 Every day", event: "📅 With an event", once: "📝 My own", q: "❓ To look up", proj: "🚧 Ongoing", notes: "📝 My notes",
     addPh: "Add… (Enter)", save: "💾 Save", cancel: "Cancel", del: "🗑", edit: "✏️", kind: "Kind", text: "What", note: "Note / next step", evF: "Event", dayN: "Day of the event (1 = first day, 0 = the day before)", at: "Time (UTC, optional)", date: "Date (optional)", ans: "Answer", found: "Found",
@@ -32,7 +32,7 @@ const T = {
     duty: "📌 固定職責", partPh: "負責的部分（可不填）", dutyPh: "不屬於活動的固定職責，一行一項",
     day: "第 {a} 天／共 {b} 天", starts: "{n} 天後開始 · {d}", ours: "我們的時間", today: "今天", tomorrow: "明天",
     bearOn: "{b}在報名截止當天（{d}，我們的時間 {t}）。", bearBefore: "{b}在報名截止前一天（{d}，我們的時間 {t}）；截止當天沒有熊。",
-    box: "📨 Sparrow 給我的事", boxNone: "目前沒有。", ansPh: "你的回答…", send: "送出", isQ: "這是一個問題（對方可以在這裡回答）", boxFor: "📨 給", boxPh: "想告訴他或問他什麼？", copyMsg: "📋 複製成訊息", copied: "已複製 ✓", sel: "請選取文字後複製。", noPeople: "還沒有其他管理員。", answered: "已回答", seen: "已完成", waiting: "等待中",
+    box: "📨 Sparrow 給我的事", boxNone: "目前沒有。", ansPh: "你的回答…", send: "送出", isQ: "這是一個問題（對方可以在這裡回答）", boxFor: "📨 給", boxPh: "想告訴他或問他什麼？", copyMsg: "📋 複製成訊息", copied: "已複製 ✓", sel: "請選取文字後複製。", nEv: "放在哪個活動下面（可不選）", nCp: "📋 要複製的文字（旁邊會有複製按鈕）", cpBtn: "📋 複製", nEvNotes: "📝 筆記", noPeople: "還沒有其他管理員。", answered: "已回答", seen: "已完成", waiting: "等待中",
     ann: "📣 王國時間表上即將開放的內容", annSub: "從現在算起第 3 次 KvK（{d}）之前會開放的所有內容。公告過就打勾。", annDone: "已公告", annNone: "那之前沒有新內容。", inDays: "{n} 天後",
     peek: "🔮 活動搶先看", peekSub: "官方的活動預告，來源是 Kingshot Wiki，每天檢查三次。看過就打勾。", peekNew: "新", peekNone: "最近 30 天沒有新的預告。", peekLast: "上一篇：", todayC: "今天要做的", none: "今天沒有項目。", late: "逾期", rep: "＋ 重複的項目", daily: "🔁 每天", event: "📅 跟著活動", once: "📝 我自己的事", q: "❓ 待查問題", proj: "🚧 進行中的事", notes: "📝 我的筆記",
     addPh: "新增…（Enter）", save: "💾 儲存", cancel: "取消", del: "🗑", edit: "✏️", kind: "種類", text: "內容", note: "備註／下一步", evF: "活動", dayN: "活動的第幾天（1＝第一天，0＝前一天）", at: "時間（UTC，可不填）", date: "日期（可不填）", ans: "答案", found: "已查到",
@@ -43,7 +43,7 @@ const T = {
     duty: "📌 Funções fixas", partPh: "a parte dela (opcional)", dutyPh: "Funções fixas que não são um evento — uma por linha",
     day: "Dia {a} de {b}", starts: "começa em {n} d · {d}", ours: "nossos horários", today: "Hoje", tomorrow: "Amanhã",
     bearOn: "{b} cai no dia do prazo de inscrição ({d}, nossos horários {t}).", bearBefore: "{b} é no dia antes do prazo de inscrição ({d}, nossos horários {t}); não há urso no dia do prazo.",
-    box: "📨 De Sparrow", boxNone: "Nada no momento.", ansPh: "Sua resposta…", send: "Enviar", isQ: "É uma pergunta (a pessoa responde aqui)", boxFor: "📨 Para", boxPh: "O que você quer dizer ou perguntar?", copyMsg: "📋 Copiar como mensagem", copied: "Copiado ✓", sel: "Selecione o texto e copie.", noPeople: "Ainda não há outro admin.", answered: "respondido", seen: "feito", waiting: "aguardando",
+    box: "📨 De Sparrow", boxNone: "Nada no momento.", ansPh: "Sua resposta…", send: "Enviar", isQ: "É uma pergunta (a pessoa responde aqui)", boxFor: "📨 Para", boxPh: "O que você quer dizer ou perguntar?", copyMsg: "📋 Copiar como mensagem", copied: "Copiado ✓", sel: "Selecione o texto e copie.", nEv: "Mostrar em um evento (opcional)", nCp: "📋 Texto para copiar (aparece um botão de copiar)", cpBtn: "📋 Copiar", nEvNotes: "📝 Notas", noPeople: "Ainda não há outro admin.", answered: "respondido", seen: "feito", waiting: "aguardando",
     ann: "📣 Chegando na linha do tempo do reino", annSub: "Tudo o que chega antes do 3º KvK a partir de agora ({d}). Marque quando já foi anunciado.", annDone: "anunciado", annNone: "Nada novo até lá.", inDays: "em {n} dias",
     peek: "🔮 Prévia de eventos", peekSub: "Prévias oficiais dos próximos eventos, da Kingshot Wiki. Verificado três vezes por dia. Marque quando tiver lido.", peekNew: "novo", peekNone: "Nenhuma prévia nos últimos 30 dias.", peekLast: "A última:", todayC: "Hoje", none: "Nada para hoje.", late: "atrasado", rep: "+ Item que se repete", daily: "🔁 Todo dia", event: "📅 Com um evento", once: "📝 Minhas coisas", q: "❓ Para pesquisar", proj: "🚧 Em andamento", notes: "📝 Minhas notas",
     addPh: "Adicionar… (Enter)", save: "💾 Salvar", cancel: "Cancelar", del: "🗑", edit: "✏️", kind: "Tipo", text: "O quê", note: "Nota / próximo passo", evF: "Evento", dayN: "Dia do evento (1 = primeiro dia, 0 = dia anterior)", at: "Hora (UTC, opcional)", date: "Data (opcional)", ans: "Resposta", found: "Encontrado",
@@ -54,7 +54,7 @@ const T = {
     duty: "📌 مهام ثابتة", partPh: "الجزء الخاص به (اختياري)", dutyPh: "المهام الثابتة التي ليست حدثًا — واحدة في كل سطر",
     day: "اليوم {a} من {b}", starts: "يبدأ بعد {n} يوم · {d}", ours: "أوقاتنا", today: "اليوم", tomorrow: "غدًا",
     bearOn: "{b} في يوم انتهاء التسجيل ({d}، أوقاتنا {t}).", bearBefore: "{b} في اليوم السابق لانتهاء التسجيل ({d}، أوقاتنا {t})؛ لا دب في يوم الانتهاء.",
-    box: "📨 من Sparrow", boxNone: "لا شيء الآن.", ansPh: "إجابتك…", send: "إرسال", isQ: "هذا سؤال (يمكنه الإجابة هنا)", boxFor: "📨 إلى", boxPh: "ماذا تريد أن تخبره أو تسأله؟", copyMsg: "📋 نسخ كرسالة", copied: "تم النسخ ✓", sel: "حدّد النص وانسخه.", noPeople: "لا يوجد مشرف آخر بعد.", answered: "تمت الإجابة", seen: "تم", waiting: "بانتظار",
+    box: "📨 من Sparrow", boxNone: "لا شيء الآن.", ansPh: "إجابتك…", send: "إرسال", isQ: "هذا سؤال (يمكنه الإجابة هنا)", boxFor: "📨 إلى", boxPh: "ماذا تريد أن تخبره أو تسأله؟", copyMsg: "📋 نسخ كرسالة", copied: "تم النسخ ✓", sel: "حدّد النص وانسخه.", nEv: "إظهارها تحت فعالية (اختياري)", nCp: "📋 نص للنسخ (يظهر زر نسخ بجانبه)", cpBtn: "📋 نسخ", nEvNotes: "📝 ملاحظات", noPeople: "لا يوجد مشرف آخر بعد.", answered: "تمت الإجابة", seen: "تم", waiting: "بانتظار",
     ann: "📣 قادم في الجدول الزمني للمملكة", annSub: "كل ما يصل قبل ثالث KvK من الآن ({d}). ضع علامة بعد الإعلان عنه.", annDone: "أُعلن", annNone: "لا جديد قبل ذلك.", inDays: "بعد {n} يوم",
     peek: "🔮 معاينة الفعاليات", peekSub: "المعاينات الرسمية للفعاليات القادمة، من Kingshot Wiki. يتم التحقق ثلاث مرات يوميًا. ضع علامة بعد قراءتها.", peekNew: "جديد", peekNone: "لا توجد معاينة في آخر 30 يومًا.", peekLast: "آخر واحدة:", todayC: "اليوم", none: "لا شيء لليوم.", late: "متأخر", rep: "+ بند متكرر", daily: "🔁 كل يوم", event: "📅 مع حدث", once: "📝 أموري", q: "❓ للبحث عنه", proj: "🚧 قيد العمل", notes: "📝 ملاحظاتي",
     addPh: "أضف… (Enter)", save: "💾 حفظ", cancel: "إلغاء", del: "🗑", edit: "✏️", kind: "النوع", text: "ماذا", note: "ملاحظة / الخطوة التالية", evF: "الحدث", dayN: "يوم الحدث (1 = اليوم الأول، 0 = اليوم السابق)", at: "الوقت (UTC، اختياري)", date: "التاريخ (اختياري)", ans: "الإجابة", found: "وُجدت",
@@ -65,7 +65,7 @@ const T = {
     duty: "📌 고정 담당", partPh: "맡은 부분 (선택)", dutyPh: "이벤트가 아닌 고정 담당 — 한 줄에 하나",
     day: "{b}일 중 {a}일차", starts: "{n}일 후 시작 · {d}", ours: "우리 시간", today: "오늘", tomorrow: "내일",
     bearOn: "{b}: 등록 마감일에 있어요 ({d}, 우리 시간 {t}).", bearBefore: "{b}: 등록 마감 전날에 있어요 ({d}, 우리 시간 {t}). 마감일에는 없어요.",
-    box: "📨 Sparrow가 보낸 것", boxNone: "지금은 없어요.", ansPh: "답변…", send: "보내기", isQ: "질문이에요 (상대가 여기서 답할 수 있어요)", boxFor: "📨 받는 사람", boxPh: "무엇을 알리거나 묻고 싶나요?", copyMsg: "📋 메시지로 복사", copied: "복사됨 ✓", sel: "텍스트를 선택해 복사하세요.", noPeople: "아직 다른 관리자가 없어요.", answered: "답변함", seen: "완료", waiting: "대기 중",
+    box: "📨 Sparrow가 보낸 것", boxNone: "지금은 없어요.", ansPh: "답변…", send: "보내기", isQ: "질문이에요 (상대가 여기서 답할 수 있어요)", boxFor: "📨 받는 사람", boxPh: "무엇을 알리거나 묻고 싶나요?", copyMsg: "📋 메시지로 복사", copied: "복사됨 ✓", sel: "텍스트를 선택해 복사하세요.", nEv: "어느 이벤트 아래에 둘지 (선택)", nCp: "📋 복사할 텍스트 (옆에 복사 버튼이 생겨요)", cpBtn: "📋 복사", nEvNotes: "📝 메모", noPeople: "아직 다른 관리자가 없어요.", answered: "답변함", seen: "완료", waiting: "대기 중",
     ann: "📣 왕국 타임라인에 곧 열리는 것", annSub: "지금부터 3번째 KvK({d}) 전에 열리는 모든 것. 공지했으면 체크하세요.", annDone: "공지함", annNone: "그 전에 새로 열리는 것이 없어요.", inDays: "{n}일 후",
     peek: "🔮 이벤트 미리보기", peekSub: "다가오는 이벤트의 공식 예고예요 (Kingshot Wiki). 하루 세 번 확인해요. 읽었으면 체크하세요.", peekNew: "새 글", peekNone: "최근 30일 동안 새 예고가 없어요.", peekLast: "지난 글:", todayC: "오늘 할 일", none: "오늘 항목이 없어요.", late: "지남", rep: "+ 반복 항목", daily: "🔁 매일", event: "📅 이벤트와 함께", once: "📝 내 일", q: "❓ 알아볼 것", proj: "🚧 진행 중", notes: "📝 내 메모",
     addPh: "추가… (Enter)", save: "💾 저장", cancel: "취소", del: "🗑", edit: "✏️", kind: "종류", text: "내용", note: "메모 / 다음 단계", evF: "이벤트", dayN: "이벤트 며칠째 (1 = 첫날, 0 = 전날)", at: "시간 (UTC, 선택)", date: "날짜 (선택)", ans: "답", found: "찾음",
@@ -164,6 +164,8 @@ function evCard() {
     for (let i = 0; i <= 1; i++) { const td = todosOn(r, today + i * DAY); if (!td.length) continue;
       h += `<div class="ws-evd"><span class="ws-k">${esc(i ? t("tomorrow") : t("today"))}</span>${td.map((x) => `<div>${x.at ? `⏰ <b>${esc(x.at)}</b> ` : "· "}${esc(x.txt)}</div>`).join("")}</div>`; }
     if (bl) h += `<div class="ws-evd">${esc(bl)}</div>`;
+    const nt = (D ? D.items : []).filter((x) => x.k === "once" && x.ev === r.k && !x.done);
+    if (nt.length) h += `<div class="ws-evd"><span class="ws-k">${esc(t("nEvNotes"))}</span>${nt.map((x) => `<div class="ws-evn">${noteTx(x)}${x.note ? `<small>${esc(x.note)}</small>` : ""}</div>`).join("")}</div>`;
     h += `</div>`;
   }
   if (!rs.length) h += `<div class="muted">${esc(MYEV.length ? t("evNone") : t("evNoPick"))}</div>`;
@@ -250,9 +252,12 @@ function todayCard(d) {
     <div class="row" style="margin-top:8px"><button type="button" class="btn small" id="ws_rep">${esc(t("rep"))}</button></div></div>`;
 }
 /* one simple list of a kind: tick, quick add, edit, delete */
+/* 📝 a note's text: plain, or (📋 text to copy) kept as typed with a copy button (2026-12-02) */
+const noteTx = (it) => it.cp ? `<div class="ws-cp">${esc(it.text)}</div><button type="button" class="btn small" data-cp="${esc(it.id)}">${esc(t("cpBtn"))}</button>` : esc(it.text);
+const noteEv = (it) => (it.k === "once" && it.ev ? ` <span class="ws-tag">${esc(evName(it.ev))}</span>` : "");
 function listCard(d, k, id, title, fold) {
   const list = d.items.filter((x) => x.k === k && !(k === "once" && x.date)), ro = RO();
-  const row = (it) => `<div class="ws-it${it.done ? " done" : ""}"><label class="ws-row" style="flex:1;border:0;padding:0">${ro ? `<span>${it.done ? "✅" : "⬜"}</span>` : `<input type="checkbox" data-tick="" data-id="${esc(it.id)}"${it.done ? " checked" : ""}>`}<span class="ws-tx">${esc(it.text)}${it.note ? `<small>${esc(it.note)}</small>` : ""}${k === "q" && ro && it.ans ? `<div class="ws-ans">${esc(it.ans)}</div>` : ""}</span></label>${ro ? "" : `<span class="ws-bt"><button type="button" class="btn small" data-edit="${esc(it.id)}">${t("edit")}</button><button type="button" class="btn small" data-del="${esc(it.id)}">${t("del")}</button></span>`}</div>${k === "q" && !ro ? `<textarea class="inp ws-a" rows="2" data-qans="${esc(it.id)}" placeholder="${esc(t("ans"))}">${esc(it.ans || "")}</textarea>` : ""}`;
+  const row = (it) => `<div class="ws-it${it.done ? " done" : ""}"><label class="ws-row" style="flex:1;border:0;padding:0">${ro ? `<span>${it.done ? "✅" : "⬜"}</span>` : `<input type="checkbox" data-tick="" data-id="${esc(it.id)}"${it.done ? " checked" : ""}>`}<span class="ws-tx">${noteTx(it)}${noteEv(it)}${it.note ? `<small>${esc(it.note)}</small>` : ""}${k === "q" && ro && it.ans ? `<div class="ws-ans">${esc(it.ans)}</div>` : ""}</span></label>${ro ? "" : `<span class="ws-bt"><button type="button" class="btn small" data-edit="${esc(it.id)}">${t("edit")}</button><button type="button" class="btn small" data-del="${esc(it.id)}">${t("del")}</button></span>`}</div>${k === "q" && !ro ? `<textarea class="inp ws-a" rows="2" data-qans="${esc(it.id)}" placeholder="${esc(t("ans"))}">${esc(it.ans || "")}</textarea>` : ""}`;
   const body = `${list.filter((x) => !x.done).map(row).join("")}${list.filter((x) => x.done).map(row).join("")}${ro ? (list.length ? "" : `<div class="muted">—</div>`) : `<input class="inp ws-add" data-add="${k}" placeholder="${esc(t("addPh"))}" enterkeyhint="done">`}`;
   return fold ? `<details class="card" id="${id}"${list.some((x) => !x.done) ? " open" : ""}><summary><b>${esc(title)}</b></summary>${body}</details>` : `<div class="card" id="${id}"><h2>${esc(title)}</h2>${body}</div>`;
 }
@@ -261,10 +266,12 @@ function formHtml() {
   const f = (lbl, inner) => `<label class="ws-f"><span>${esc(lbl)}</span>${inner}</label>`;
   return `<div class="card ws-form" id="ws_form">
     ${f(t("kind"), `<select class="inp" id="wf_k">${KINDS.map((k) => `<option value="${k}"${it.k === k ? " selected" : ""}>${esc(t(k))}</option>`).join("")}</select>`)}
-    ${f(t("text"), `<textarea class="inp" id="wf_text" rows="2">${esc(it.text || "")}</textarea>`)}
+    ${f(t("text"), `<textarea class="inp" id="wf_text" rows="${it.cp ? 6 : 2}">${esc(it.text || "")}</textarea>`)}
     <div data-for="event">${f(t("evF"), `<select class="inp" id="wf_ev"><option value=""></option>${evs.map((e) => `<option value="${esc(e.id)}"${it.ev === e.id ? " selected" : ""}>${esc(evName(e.id))}</option>`).join("")}</select>`)}
       ${f(t("dayN"), `<input class="inp" id="wf_due" type="number" min="-6" max="30" style="width:90px" value="${(Number(it.due) || 0) + 1}">`)}</div>
-    <div data-for="once">${f(t("date"), `<input class="inp" id="wf_date" type="date" value="${esc(it.date || "")}">`)}</div>
+    <div data-for="once">${f(t("date"), `<input class="inp" id="wf_date" type="date" value="${esc(it.date || "")}">`)}
+      ${f(t("nEv"), `<select class="inp" id="wf_nev"><option value=""></option>${evs.map((e) => `<option value="${esc(e.id)}"${it.k === "once" && it.ev === e.id ? " selected" : ""}>${esc(evName(e.id))}</option>`).join("")}</select>`)}
+      <label class="ws-f" style="flex-direction:row;gap:8px;align-items:center"><input type="checkbox" id="wf_cp"${it.cp ? " checked" : ""}><span>${esc(t("nCp"))}</span></label></div>
     <div data-for="daily event once">${f(t("at"), `<input class="inp" id="wf_at" placeholder="23:00" style="width:90px" value="${esc(it.at || "")}">`)}</div>
     <div data-for="q">${f(t("ans"), `<textarea class="inp" id="wf_ans" rows="2">${esc(it.ans || "")}</textarea>`)}</div>
     ${f(t("note"), `<textarea class="inp" id="wf_note" rows="2">${esc(it.note || "")}</textarea>`)}
@@ -299,6 +306,9 @@ function wire(d) {
     for (const k of ev) { const p = root.querySelector(`input[data-pp="${k}"]`); if (p && p.value.trim()) parts[k] = p.value.trim(); }
     const duties = $("ws_pkDuty").value.split("\n").map((x) => x.trim()).filter(Boolean);
     const j = await call("owners", { ...(VIEW ? { uid: VIEW } : {}), ev, parts, duties }); if (j) { MYEV = j.mine || ev; MYPARTS = j.parts || parts; MYDUTY = j.duties || duties; if (VIEW) OWNERS[VIEW] = MYEV; PICK = false; } render(); };
+  on("[data-cp]", "onclick", async (b) => { const it = D.items.find((x) => x.id === b.dataset.cp); if (!it) return; const old = b.textContent;
+    try { await navigator.clipboard.writeText(it.text); b.textContent = t("copied"); } catch (e) { const r = document.createRange(), box = b.previousElementSibling; r.selectNodeContents(box); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); b.textContent = t("sel"); }
+    setTimeout(() => { b.textContent = old; }, 1800); });
   if (RO()) return;
   /* 📨 the person's side */
   on("input[data-mdone]", "onchange", async (el) => { const j = await call("reply", { id: el.dataset.mdone, done: el.checked }); if (j) INBOX = j.items; render(); });
@@ -330,6 +340,8 @@ function wire(d) {
       if (k === "daily" || k === "event" || k === "once") { const at = cleanAt($("wf_at").value); if (at) it.at = at; }
       if (k === "event") { it.ev = $("wf_ev").value; it.due = Math.round(+$("wf_due").value || 1) - 1; if (!it.ev) return bad(t("needEv")); }
       if (k === "once" && $("wf_date").value) it.date = $("wf_date").value;
+      if (k === "once" && $("wf_nev").value) it.ev = $("wf_nev").value;
+      if (k === "once" && $("wf_cp").checked) it.cp = true;
       if (k === "q") { const ans = $("wf_ans").value.trim(); if (ans) it.ans = ans; }
       if (EDIT.done && k !== "daily" && k !== "event") it.done = true;
       const i = MINE.items.findIndex((x) => x.id === it.id); if (i >= 0) MINE.items[i] = it; else MINE.items.push(it);
