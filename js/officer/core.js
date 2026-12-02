@@ -443,6 +443,8 @@ function applyShared() {
   document.getElementById("shHome").textContent = t.home;
   // ← Home opens the site in its language; picking a language here (langBtn) makes it the site's too, so both always match
   document.getElementById("shHome").parentElement.href = "./#/" + (siteLang() || OFFICER.lang) + "/";
+  // Português and العربية are put away for now (Sherry 2026-12-03: nobody needs them at the moment); someone already using one keeps it in the list
+  for (const l of ["pt", "ar"]) { const o = document.querySelector(`#langBtn option[value="${l}"]`); if (o && OFFICER.lang !== l) o.remove(); }
   document.getElementById("langBtn").value = OFFICER.lang;
   document.getElementById("gateTitle").textContent = t.pw;
   document.getElementById("gateRememberTxt").textContent = t.remember;
