@@ -1111,6 +1111,120 @@ Two packs are sold during the event; the decoration pack is available from 11/26
 The game converts what is left: each ingredient or ingredients bag → 1 Lv.2 Custom Secured Resource Chest; each dish → 4.
 Some rewards differ by server progress. The game screens show the exact point target, missions and pack contents.
 
+### GUIDE #blizzard-brawl — Blizzard Brawl
+📅 1. EVENT OVERVIEW
+Event period: December 3–4, 2026 (UTC)
+Requirement: Town Center Lv.25+
+Participants: 10 Governors
+Match duration: 10 minutes
+Attempts: 6 per season
+Blizzard Brawl is a solo PvP event where 10 Governors compete on the same battlefield.
+Earn Blizzard Points by capturing buildings, collecting supplies and securing airdrops. The Governor with the highest final score wins!
+🚪 2. BEFORE ENTERING
+Recall all deployed troops and scouts.
+Return reinforcements from your Embassy.
+Leave any other battlefield.
+Prepare your troops and march queues.
+Matchmaking types
+Same-Gen Battles: Governors from the same Hero Generation.
+Cross-Gen Battles: Governors from different Hero Generations.
+There are four matchmaking windows daily, each lasting two hours. Exact times are yet to be confirmed.
+Successful entry consumes one attempt.
+⏳ 3. MATCH PROGRESSION
+Preparation: 30 seconds
+Battle: 9 minutes 30 seconds
+Final ranking: based on total Blizzard Points
+Use the preparation phase to choose your first target.
+🏰 4. BUILDINGS & Blizzard Points
+Hold a building continuously for 10 seconds to gain control.
+👑 Vault of Valor
+First capture: 7,000 pts
+Holding: 2,100 pts/min
+35 pts/sec
+⛺ Forward Camp I, II & III
+First capture: 2,000 pts each
+Holding: 600 pts/min each
+10 pts/sec each
+The Vault of Valor generates 3.5 times the holding points of one Forward Camp.
+📊 Building control – score comparison
+After 5 minutes of continuous control:
+Vault of Valor: 17,500 pts
+Three Forward Camps: 15,000 pts
+One Forward Camp: 5,000 pts
+The graph below shows how points add up over time for each case.
+Includes first capture points. Excludes supplies and airdrops.
+💡 The Vault of Valor is the most valuable building, but keeping control matters more than losing troops again and again in unnecessary battles.
+📦 5. SUPPLIES & AIRDROPS
+🚚 Supply Caravans
+The first 3 caravans appear 30 seconds into the battle.
+New caravans appear every minute.
+Collect the unloaded Blizzard Crates to earn points.
+🪂 Central airdrops
+Expected battle times: 01:30 · 03:30 · 05:30 · 07:30
+Collect airdrops to get Blizzard Points and random special items (Airdrop Items).
+Only one special squad can be sent at a time.
+💣 6. SPECIAL ITEMS
+🚀 Rocket Bomb
+Severely injures 30,000 enemy troops.
+Useful when contesting buildings.
+🧊 Ice Bomb
+Stops the enemy from sending troops for 10 seconds.
+The same target can't be hit again for 20 seconds.
+Useful for disrupting enemy movements.
+💊 Battlefield Medkit
+Heals 30% of severely injured troops.
+Maximum: 500,000 troops.
+Useful after heavy battles.
+💨 Smoke Bomb
+Hides your town for 20 seconds.
+Hiding ends when you send troops.
+Useful for protecting your town.
+🛡️ 7. IMPORTANT BATTLE RULES
+Unlimited Infirmary capacity.
+Healing does not use resources.
+All troops recover when you leave the battlefield.
+Resources cannot be plundered.
+Put out town fires quickly.
+King effects and territory bonuses do not apply.
+Leaving early means you can't re-enter the same match.
+Wait until the match ends before matchmaking again.
+⚔️ 8. RECOMMENDED STRATEGIES
+🟢 Lower power / F2P
+Consider Same-Gen Battles.
+Capture unoccupied Forward Camps.
+Avoid stronger opponents.
+Focus on supplies and airdrops.
+🟡 Medium power
+Take and hold 1–2 Forward Camps.
+Use spare squads to collect supplies.
+Contest valuable targets when the chance comes.
+🔴 High power
+Go for the Vault of Valor first.
+Capture more camps when possible.
+Keep your troops strong with the Battlefield Medkit.
+🎯 9. BATTLE PLAN
+Early game | 0–2 min
+Capture available buildings quickly.
+Watch for the first supply caravans.
+Get ready for the first airdrop.
+Mid game | 2–7 min
+Keep control of valuable buildings.
+Collect supplies with spare squads.
+Use special items at the right moment.
+Late game | 7–9:30 min
+Check your ranking and the time left.
+Go for the highest-value points first.
+Avoid unnecessary battles.
+🎁 10. REWARDS & FINAL CHECKLIST
+Check the matchmaking times.
+Recall troops before entering.
+Use all six attempts of the season if you can.
+Adapt your strategy to your opponents.
+Keep earning points until the match ends.
+Exact reward amounts, supply points and some event details are still waiting to be confirmed.
+💡 REMEMBER: POINTS WIN THE MATCH, NOT KILLS!
+Good luck, NEXUS! 💜
+
 ### GUIDE #wavebound-voyage — Voyage Event
 WHEN
 About every 28 days (seen 10/20 and 11/17). 5 days, then 1 more day to open or merge treasures (no new voyages). The game gives it a new name each time — Wavebound Voyage, Voyage of Light — and the rewards change with it.

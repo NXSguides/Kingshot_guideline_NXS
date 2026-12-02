@@ -1112,6 +1112,120 @@ Dua paket dijual selama event; paket dekorasi tersedia dari 26/11 sampai 30/11.
 Game menukar sisa barang: setiap bahan atau Kantong Bahan → 1 Peti Sumber Daya Terlindung Kustom Lv.2; setiap hidangan → 4.
 Sebagian hadiah berbeda menurut progres server. Target poin, misi, dan isi paket yang pasti ada di layar game.
 
+### GUIDE #blizzard-brawl — Blizzard Brawl
+📅 1. GAMBARAN ACARA
+Periode: 3–4 Desember 2026 (UTC)
+Syarat: Pusat Kota Lv.25+
+Peserta: 10 Gubernur
+Durasi pertandingan: 10 menit
+Kesempatan: 6 per musim
+Blizzard Brawl adalah acara PvP solo, 10 Gubernur bertanding di medan perang yang sama.
+Dapatkan Poin Blizzard dengan merebut bangunan, mengumpulkan persediaan, dan mengambil airdrop. Gubernur dengan skor akhir tertinggi menang!
+🚪 2. SEBELUM MASUK
+Tarik semua pasukan dan pengintai yang dikirim.
+Kembalikan bala bantuan dari Kedutaan.
+Keluar dari medan perang lain.
+Siapkan pasukan dan antrean pawai.
+Jenis pencocokan
+Pertempuran Generasi Sama: Gubernur dengan generasi hero yang sama.
+Pertempuran Lintas Generasi: Gubernur dengan generasi hero yang berbeda.
+Ada empat jendela pencocokan setiap hari, masing-masing dua jam. Jam pastinya belum dikonfirmasi.
+Masuk dengan sukses memakai satu kesempatan.
+⏳ 3. ALUR PERTANDINGAN
+Persiapan: 30 detik
+Pertempuran: 9 menit 30 detik
+Peringkat akhir: berdasarkan total Poin Blizzard
+Gunakan fase persiapan untuk memilih target pertama.
+🏰 4. BANGUNAN & Poin Blizzard
+Tahan bangunan 10 detik tanpa putus untuk mendapat kendali.
+👑 Ruang Keberanian
+Rebut pertama: 7.000 poin
+Menahan: 2.100 poin/menit
+35 poin/detik
+⛺ Kamp Depan I, II & III
+Rebut pertama: masing-masing 2.000 poin
+Menahan: masing-masing 600 poin/menit
+Masing-masing 10 poin/detik
+Ruang Keberanian memberi poin menahan 3,5 kali satu Kamp Depan.
+📊 Kendali bangunan – perbandingan poin
+Setelah 5 menit kendali tanpa putus:
+Ruang Keberanian: 17.500 poin
+Kamp Depan ×3: 15.000 poin
+Kamp Depan ×1: 5.000 poin
+Grafik di bawah menunjukkan bagaimana poin bertambah seiring waktu untuk tiap kasus.
+Termasuk poin rebut pertama. Tidak termasuk persediaan dan airdrop.
+💡 Ruang Keberanian adalah bangunan paling berharga, tapi menjaga kendali lebih penting daripada terus kehilangan pasukan dalam pertempuran yang tidak perlu.
+📦 5. PERSEDIAAN & AIRDROP
+🚚 Karavan persediaan
+3 karavan pertama muncul 30 detik setelah pertempuran dimulai.
+Karavan baru muncul setiap menit.
+Kumpulkan Peti Blizzard yang diturunkan untuk mendapat poin.
+🪂 Airdrop di tengah
+Perkiraan waktu pertempuran: 01:30 · 03:30 · 05:30 · 07:30
+Airdrop memberi Poin Blizzard dan item khusus acak (Item Airdrop).
+Hanya satu pasukan khusus yang bisa dikirim dalam satu waktu.
+💣 6. ITEM KHUSUS
+🚀 Bom Roket
+Melukai parah 30.000 pasukan musuh.
+Berguna saat memperebutkan bangunan.
+🧊 Bom Es
+Musuh tidak bisa mengirim pasukan selama 10 detik.
+Target yang sama tidak bisa dikenai lagi selama 20 detik.
+Berguna untuk mengganggu gerakan musuh.
+💊 Kotak P3K Medan Tempur
+Menyembuhkan 30% pasukan yang terluka parah.
+Maksimum: 500.000 pasukan.
+Berguna setelah pertempuran berat.
+💨 Bom Asap
+Menyembunyikan kotamu selama 20 detik.
+Efeknya hilang saat kamu mengirim pasukan.
+Berguna untuk melindungi kotamu.
+🛡️ 7. ATURAN PENTING
+Kapasitas Rumah Sakit tanpa batas.
+Penyembuhan tidak memakai sumber daya.
+Semua pasukan pulih saat keluar dari medan perang.
+Sumber daya tidak bisa dijarah.
+Segera padamkan kebakaran kota.
+Efek raja dan bonus wilayah tidak berlaku.
+Keluar lebih awal berarti tidak bisa masuk lagi ke pertandingan yang sama.
+Tunggu pertandingan selesai sebelum mencari lawan lagi.
+⚔️ 8. STRATEGI YANG DISARANKAN
+🟢 Power rendah / F2P
+Pertimbangkan Pertempuran Generasi Sama.
+Rebut Kamp Depan yang kosong.
+Hindari lawan yang lebih kuat.
+Fokus pada persediaan dan airdrop.
+🟡 Power menengah
+Rebut dan tahan 1–2 Kamp Depan.
+Pakai pasukan cadangan untuk mengumpulkan persediaan.
+Rebut target bernilai saat ada kesempatan.
+🔴 Power tinggi
+Utamakan Ruang Keberanian.
+Rebut kamp lain jika bisa.
+Jaga kekuatan pasukan dengan Kotak P3K Medan Tempur.
+🎯 9. RENCANA PERTEMPURAN
+Awal | 0–2 menit
+Cepat rebut bangunan yang tersedia.
+Perhatikan karavan pertama.
+Bersiap untuk airdrop pertama.
+Tengah | 2–7 menit
+Jaga kendali bangunan bernilai.
+Kumpulkan persediaan dengan pasukan cadangan.
+Pakai item khusus di saat yang tepat.
+Akhir | 7–9:30 menit
+Cek peringkat dan sisa waktu.
+Utamakan peluang poin terbesar.
+Hindari pertempuran yang tidak perlu.
+🎁 10. HADIAH & CEK TERAKHIR
+Cek jam pencocokan.
+Tarik pasukan sebelum masuk.
+Pakai keenam kesempatan musim ini jika bisa.
+Sesuaikan strategi dengan lawan.
+Terus kumpulkan poin sampai pertandingan selesai.
+Jumlah pasti hadiah, poin persediaan, dan beberapa detail acara masih menunggu konfirmasi.
+💡 INGAT: POIN YANG MEMENANGKAN PERTANDINGAN, BUKAN KILL!
+Semoga sukses, NEXUS! 💜
+
 ### GUIDE #wavebound-voyage — Pelayaran
 KAPAN
 Sekitar setiap 28 hari (terlihat pada 20/10 dan 17/11). 5 hari, lalu 1 hari lagi untuk membuka atau menggabungkan harta (tidak ada pelayaran baru). Game memberi nama baru setiap kali (Pelayaran Ombak, Pelayaran Cahaya) dan hadiahnya ikut berubah.
@@ -2226,3 +2340,15 @@ Skin Shop = Skin
 Gem Shop = Gem
 Alliance Shop = Toko
 Pets = Peliharaan
+Blizzard Points = Poin Blizzard
+Blizzard Crates = Peti Blizzard
+Supply Caravans = Karavan persediaan
+Airdrop Items = Item Airdrop
+Same-Gen Battles = Pertempuran Generasi Sama
+Cross-Gen Battles = Pertempuran Lintas Generasi
+Vault of Valor = Ruang Keberanian
+Forward Camp = Kamp Depan
+Rocket Bomb = Bom Roket
+Ice Bomb = Bom Es
+Battlefield Medkit = Kotak P3K Medan Tempur
+Smoke Bomb = Bom Asap

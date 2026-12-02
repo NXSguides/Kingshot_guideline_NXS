@@ -1114,6 +1114,120 @@ Während des Events werden zwei Pakete verkauft; das Deko-Paket gibt es vom 26.1
 Das Spiel tauscht Reste um: jede Zutat oder jeder Zutatenbeutel → 1 × Lv. 2 Benutzerdefinierte Gesicherte Ressourcenkiste; jedes Gericht → 4.
 Manche Belohnungen hängen vom Serverfortschritt ab. Das genaue Punkteziel, die Missionen und die Paketinhalte stehen im Spiel.
 
+### GUIDE #blizzard-brawl — Schneesturm-Gemenge
+📅 1. ÜBERBLICK
+Zeitraum: 3.–4. Dezember 2026 (UTC)
+Voraussetzung: Stadtzentrum Stufe 25+
+Teilnehmer: 10 Gouverneure
+Dauer einer Runde: 10 Minuten
+Versuche: 6 pro Saison
+Schneesturm-Gemenge ist ein Solo-PvP-Event, in dem 10 Gouverneure auf demselben Schlachtfeld gegeneinander antreten.
+Schneesturm-Punkte gibt es für eingenommene Gebäude, gesammelte Vorräte und gesicherte Luftlieferungen. Wer am Ende die meisten Punkte hat, gewinnt!
+🚪 2. VOR DEM BETRETEN
+Alle ausgesandten Truppen und Späher zurückrufen.
+Verstärkungen aus deiner Botschaft zurückschicken.
+Jedes andere Schlachtfeld verlassen.
+Truppen und Marschwarteschlangen vorbereiten.
+Arten der Spielersuche
+Kämpfe innerhalb derselben Gen: Gouverneure derselben Heldengeneration.
+Gen. übergreifende Kämpfe: Gouverneure verschiedener Heldengenerationen.
+Es gibt täglich vier Zeitfenster für die Spielersuche, jeweils zwei Stunden. Die genauen Zeiten stehen noch nicht fest.
+Ein erfolgreicher Eintritt kostet einen Versuch.
+⏳ 3. ABLAUF
+Vorbereitung: 30 Sekunden
+Kampf: 9 Minuten 30 Sekunden
+Endwertung: nach gesamten Schneesturm-Punkte
+Nutze die Vorbereitung, um dein erstes Ziel zu wählen.
+🏰 4. GEBÄUDE & Schneesturm-Punkte
+Halte ein Gebäude 10 Sekunden ununterbrochen, um die Kontrolle zu bekommen.
+👑 Tresor des Mutes
+Erste Einnahme: 7.000 Pkt.
+Halten: 2.100 Pkt./Min.
+35 Pkt./Sek.
+⛺ Fortgeschrittenenlager I, II & III
+Erste Einnahme: je 2.000 Pkt.
+Halten: je 600 Pkt./Min.
+je 10 Pkt./Sek.
+Das Tresor des Mutes bringt beim Halten 3,5-mal so viele Punkte wie ein Fortgeschrittenenlager.
+📊 Gebäudekontrolle – Punktevergleich
+Nach 5 Minuten ununterbrochener Kontrolle:
+Tresor des Mutes: 17.500 Pkt.
+Fortgeschrittenenlager ×3: 15.000 Pkt.
+Fortgeschrittenenlager ×1: 5.000 Pkt.
+Die Grafik unten zeigt, wie sich die Punkte für jeden Fall mit der Zeit summieren.
+Mit Punkten für die erste Einnahme, ohne Vorräte und Luftlieferungen.
+💡 Das Tresor des Mutes ist das wertvollste Gebäude, aber die Kontrolle zu halten ist wichtiger, als in unnötigen Kämpfen immer wieder Truppen zu verlieren.
+📦 5. VORRÄTE & LUFTLIEFERUNGEN
+🚚 Versorgungskarawanen
+Die ersten 3 Karawanen erscheinen 30 Sekunden nach Kampfbeginn.
+Danach kommen jede Minute neue Karawanen.
+Sammle die abgeladenen Blizzard-Truhen, um Punkte zu bekommen.
+🪂 Luftlieferungen in der Mitte
+Erwartete Kampfzeiten: 01:30 · 03:30 · 05:30 · 07:30
+Luftlieferungen bringen Schneesturm-Punkte und zufällige Spezialgegenstände (Gegenstände aus der Luftbrücke).
+Es kann immer nur ein Spezialtrupp gleichzeitig losgeschickt werden.
+💣 6. SPEZIALGEGENSTÄNDE
+🚀 Raketenbombe
+Verletzt 30.000 feindliche Truppen schwer.
+Nützlich im Kampf um Gebäude.
+🧊 Eisbombe
+Der Gegner kann 10 Sekunden lang keine Truppen aussenden.
+Dasselbe Ziel kann 20 Sekunden lang nicht erneut getroffen werden.
+Nützlich, um gegnerische Bewegungen zu stören.
+💊 Schlachtfeld-Erste-Hilfe-Kasten
+Heilt 30 % der schwer verletzten Truppen.
+Höchstens 500.000 Truppen.
+Nützlich nach großen Kämpfen.
+💨 Rauchbombe
+Versteckt deine Stadt 20 Sekunden lang.
+Das Verstecken endet, sobald du Truppen aussendest.
+Nützlich, um deine Stadt zu schützen.
+🛡️ 7. WICHTIGE KAMPFREGELN
+Krankenstation ohne Kapazitätsgrenze.
+Heilen kostet keine Ressourcen.
+Alle Truppen erholen sich, wenn du das Schlachtfeld verlässt.
+Ressourcen können nicht geplündert werden.
+Brände in der Stadt schnell löschen.
+Königseffekte und Gebietsboni gelten nicht.
+Wer früh geht, kann nicht in dieselbe Runde zurück.
+Erst nach dem Ende der Runde neu suchen.
+⚔️ 8. EMPFOHLENE STRATEGIEN
+🟢 Geringere Macht / F2P
+Kämpfe innerhalb derselben Gen in Betracht ziehen.
+Unbesetzte Fortgeschrittenenlager einnehmen.
+Stärkeren Gegnern ausweichen.
+Auf Vorräte und Luftlieferungen konzentrieren.
+🟡 Mittlere Macht
+1–2 Fortgeschrittenenlager einnehmen und halten.
+Freie Trupps Vorräte sammeln lassen.
+Wertvolle Ziele angreifen, wenn sich die Chance bietet.
+🔴 Hohe Macht
+Zuerst auf das Tresor des Mutes gehen.
+Wenn möglich weitere Lager einnehmen.
+Die Truppen mit dem Schlachtfeld-Erste-Hilfe-Kasten stark halten.
+🎯 9. KAMPFPLAN
+Anfang | 0–2 Min.
+Verfügbare Gebäude schnell einnehmen.
+Auf die ersten Versorgungskarawanen achten.
+Auf die erste Luftlieferung vorbereiten.
+Mitte | 2–7 Min.
+Die Kontrolle über wertvolle Gebäude halten.
+Mit freien Trupps Vorräte sammeln.
+Spezialgegenstände im richtigen Moment einsetzen.
+Ende | 7–9:30 Min.
+Rang und verbleibende Zeit prüfen.
+Zuerst die punktestärksten Chancen nutzen.
+Unnötige Kämpfe vermeiden.
+🎁 10. BELOHNUNGEN & LETZTE CHECKLISTE
+Die Zeiten der Spielersuche prüfen.
+Vor dem Betreten Truppen zurückrufen.
+Wenn möglich alle sechs Versuche der Saison nutzen.
+Die Strategie an die Gegner anpassen.
+Bis zum Ende der Runde weiter Punkte sammeln.
+Genaue Belohnungsmengen, Punkte für Vorräte und einige Details stehen noch nicht fest.
+💡 MERKE: PUNKTE GEWINNEN DIE RUNDE, NICHT KILLS!
+Viel Glück, NEXUS! 💜
+
 ### GUIDE #wavebound-voyage — Seereise
 WANN
 Etwa alle 28 Tage (gesehen am 20.10. und 17.11.). 5 Tage, danach 1 weiterer Tag zum Öffnen oder Verschmelzen von Schätzen (keine neuen Reisen). Das Spiel gibt dem Event jedes Mal einen neuen Namen (Wellenwärtsreise, Reise des Lichts), und die Belohnungen ändern sich mit.
@@ -2529,3 +2643,16 @@ Skin Shop = Verkleidung
 Gem Shop = Edelstein
 Alliance Shop = Laden
 Pets = Begleittiere
+Blizzard Brawl = Schneesturm-Gemenge
+Blizzard Points = Schneesturm-Punkte
+Blizzard Crates = Blizzard-Truhen
+Supply Caravans = Versorgungskarawanen
+Airdrop Items = Gegenstände aus der Luftbrücke
+Same-Gen Battles = Kämpfe innerhalb derselben Gen
+Cross-Gen Battles = Gen. übergreifende Kämpfe
+Vault of Valor = Tresor des Mutes
+Forward Camp = Fortgeschrittenenlager
+Rocket Bomb = Raketenbombe
+Ice Bomb = Eisbombe
+Battlefield Medkit = Schlachtfeld-Erste-Hilfe-Kasten
+Smoke Bomb = Rauchbombe

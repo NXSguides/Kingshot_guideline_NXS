@@ -1113,6 +1113,120 @@ Deux packs sont en vente pendant l'événement ; le pack de décoration est disp
 Le jeu convertit ce qui reste : chaque ingrédient ou sac d'ingrédients → 1 Caisse de Ressources Sécurisées Personnalisée Nv. 2 ; chaque plat → 4.
 Certaines récompenses varient selon la progression du serveur. L'objectif de points exact, les missions et le contenu des packs sont dans le jeu.
 
+### GUIDE #blizzard-brawl — Duel du Blizzard
+📅 1. APERÇU
+Période : 3–4 décembre 2026 (UTC)
+Condition : Centre niv. 25+
+Participants : 10 gouverneurs
+Durée d'une partie : 10 minutes
+Tentatives : 6 par saison
+Duel du Blizzard est un événement PvP en solo où 10 gouverneurs s'affrontent sur le même champ de bataille.
+Gagnez des Points du Blizzard en prenant des bâtiments, en collectant des ravitaillements et en récupérant les largages. Le gouverneur avec le meilleur score final gagne !
+🚪 2. AVANT D'ENTRER
+Rappeler toutes les troupes et tous les éclaireurs envoyés.
+Renvoyer les renforts de votre L'Ambassade.
+Quitter tout autre champ de bataille.
+Préparer vos troupes et vos files de marche.
+Types de matchmaking
+Batailles Même-Gén : gouverneurs de la même génération de héros.
+Batailles Inter-Gén : gouverneurs de générations de héros différentes.
+Il y a quatre créneaux de matchmaking par jour, de deux heures chacun. Les horaires exacts ne sont pas encore confirmés.
+Une entrée réussie consomme une tentative.
+⏳ 3. DÉROULEMENT
+Préparation : 30 secondes
+Bataille : 9 minutes 30 secondes
+Classement final : selon le total de Points du Blizzard
+Profitez de la préparation pour choisir votre première cible.
+🏰 4. BÂTIMENTS & Points du Blizzard
+Tenez un bâtiment 10 secondes sans interruption pour en prendre le contrôle.
+👑 Cache du Courage
+Première prise : 7 000 pts
+Tenue : 2 100 pts/min
+35 pts/s
+⛺ Camp Avancé I, II et III
+Première prise : 2 000 pts chacun
+Tenue : 600 pts/min chacun
+10 pts/s chacun
+La Cache du Courage rapporte 3,5 fois plus de points de tenue qu'un Camp Avancé.
+📊 Contrôle des bâtiments – comparaison des points
+Après 5 minutes de contrôle continu :
+Cache du Courage : 17 500 pts
+Camp Avancé ×3 : 15 000 pts
+Camp Avancé ×1 : 5 000 pts
+Le graphique ci-dessous montre comment les points s'accumulent dans le temps pour chaque cas.
+Points de première prise inclus. Ravitaillements et largages non inclus.
+💡 La Cache du Courage est le bâtiment le plus précieux, mais garder le contrôle compte plus que perdre des troupes encore et encore dans des combats inutiles.
+📦 5. RAVITAILLEMENTS & LARGAGES
+🚚 Caravanes de ravitaillement
+Les 3 premières caravanes arrivent 30 secondes après le début de la bataille.
+De nouvelles caravanes arrivent chaque minute.
+Collectez les Caisses du Blizzard déchargées pour gagner des points.
+🪂 Largages au centre
+Temps de bataille prévus : 01:30 · 03:30 · 05:30 · 07:30
+Les largages donnent des Points du Blizzard et des objets spéciaux au hasard (Objets Largués).
+Une seule escouade spéciale peut être envoyée à la fois.
+💣 6. OBJETS SPÉCIAUX
+🚀 Roquette
+Blesse grièvement 30 000 troupes ennemies.
+Utile pour disputer des bâtiments.
+🧊 Bombe de Glace
+L'ennemi ne peut pas envoyer de troupes pendant 10 secondes.
+La même cible ne peut pas être visée de nouveau pendant 20 secondes.
+Utile pour gêner les mouvements ennemis.
+💊 Kit de Soin du Terrain
+Soigne 30 % des troupes grièvement blessées.
+Maximum : 500 000 troupes.
+Utile après de gros combats.
+💨 Bombe Fumigène
+Cache votre ville pendant 20 secondes.
+L'effet prend fin quand vous envoyez des troupes.
+Utile pour protéger votre ville.
+🛡️ 7. RÈGLES IMPORTANTES
+Infirmerie à capacité illimitée.
+Les soins ne coûtent pas de ressources.
+Toutes les troupes se rétablissent quand vous quittez le champ de bataille.
+Les ressources ne peuvent pas être pillées.
+Éteignez vite les incendies de la ville.
+Les effets du roi et les bonus de territoire ne s'appliquent pas.
+Partir tôt empêche de revenir dans la même partie.
+Attendez la fin de la partie avant de relancer le matchmaking.
+⚔️ 8. STRATÉGIES CONSEILLÉES
+🟢 Puissance faible / F2P
+Pensez aux Batailles Même-Gén.
+Prenez les Camp Avancé libres.
+Évitez les adversaires plus forts.
+Concentrez-vous sur les ravitaillements et les largages.
+🟡 Puissance moyenne
+Prenez et gardez 1–2 Camp Avancé.
+Envoyez les escouades libres collecter les ravitaillements.
+Disputez les cibles de valeur quand l'occasion se présente.
+🔴 Puissance élevée
+Visez d'abord la Cache du Courage.
+Prenez d'autres camps si possible.
+Gardez vos troupes fortes avec le Kit de Soin du Terrain.
+🎯 9. PLAN DE BATAILLE
+Début | 0–2 min
+Prenez vite les bâtiments disponibles.
+Surveillez les premières caravanes.
+Préparez-vous au premier largage.
+Milieu | 2–7 min
+Gardez le contrôle des bâtiments de valeur.
+Collectez les ravitaillements avec les escouades libres.
+Utilisez les objets spéciaux au bon moment.
+Fin | 7–9:30 min
+Vérifiez votre classement et le temps restant.
+Allez d'abord vers les points les plus rentables.
+Évitez les combats inutiles.
+🎁 10. RÉCOMPENSES & DERNIÈRES VÉRIFICATIONS
+Vérifier les créneaux de matchmaking.
+Rappeler les troupes avant d'entrer.
+Utiliser les six tentatives de la saison si possible.
+Adapter sa stratégie aux adversaires.
+Continuer à marquer des points jusqu'à la fin de la partie.
+Les quantités exactes des récompenses, les points des ravitaillements et certains détails ne sont pas encore confirmés.
+💡 À RETENIR : CE SONT LES POINTS QUI GAGNENT, PAS LES ÉLIMINATIONS !
+Bonne chance, NEXUS ! 💜
+
 ### GUIDE #wavebound-voyage — Voyage en Mer
 QUAND
 Environ tous les 28 jours (vu le 20/10 et le 17/11). 5 jours, puis 1 jour de plus pour ouvrir ou fusionner les trésors (plus de nouveaux voyages). Le jeu lui donne un nouveau nom à chaque fois (Voyage au Fil des Vagues, Voyage de Lumière) et les récompenses changent aussi.
@@ -2540,3 +2654,16 @@ Gem Shop = Gemme
 Alliance Shop = Magasin
 Pets = Animaux
 Pet Food = aliments pour animaux
+Blizzard Brawl = Duel du Blizzard
+Blizzard Points = Points du Blizzard
+Blizzard Crates = Caisses du Blizzard
+Supply Caravans = Caravanes de ravitaillement
+Airdrop Items = Objets Largués
+Same-Gen Battles = Batailles Même-Gén
+Cross-Gen Battles = Batailles Inter-Gén
+Vault of Valor = Cache du Courage
+Forward Camp = Camp Avancé
+Rocket Bomb = Roquette
+Ice Bomb = Bombe de Glace
+Battlefield Medkit = Kit de Soin du Terrain
+Smoke Bomb = Bombe Fumigène

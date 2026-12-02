@@ -1112,6 +1112,120 @@ Durante el evento se venden dos paquetes; el paquete de decoración está dispon
 El juego convierte lo que sobre: cada ingrediente o bolsa de ingredientes → 1 Caja de Recursos Personalizada Asegurada Nv. 2; cada plato → 4.
 Algunas recompensas varían según el progreso del servidor. La meta exacta de puntos, las misiones y el contenido de los paquetes están en el juego.
 
+### GUIDE #blizzard-brawl — Combate en la ventisca
+📅 1. RESUMEN
+Periodo: 3–4 de diciembre de 2026 (UTC)
+Requisito: Centro de pueblo nv. 25+
+Participantes: 10 gobernadores
+Duración de la partida: 10 minutos
+Intentos: 6 por temporada
+Combate en la ventisca es un evento PvP individual en el que 10 gobernadores compiten en el mismo campo de batalla.
+Consigue Puntos de ventisca tomando edificios, recogiendo suministros y asegurando las entregas aéreas. ¡Gana el gobernador con la puntuación final más alta!
+🚪 2. ANTES DE ENTRAR
+Retira todas las tropas y exploradores enviados.
+Devuelve los refuerzos de tu Embajada.
+Sal de cualquier otro campo de batalla.
+Prepara tus tropas y colas de marcha.
+Tipos de emparejamiento
+Batallas de igual generación: gobernadores de la misma generación de héroes.
+Batallas entre generaciones: gobernadores de distintas generaciones de héroes.
+Hay cuatro franjas de emparejamiento al día, de dos horas cada una. Las horas exactas aún no están confirmadas.
+Entrar con éxito gasta un intento.
+⏳ 3. DESARROLLO
+Preparación: 30 segundos
+Batalla: 9 minutos 30 segundos
+Clasificación final: según el total de Puntos de ventisca
+Usa la preparación para elegir tu primer objetivo.
+🏰 4. EDIFICIOS Y Puntos de ventisca
+Mantén un edificio 10 segundos seguidos para tomar el control.
+👑 Bóveda de la valentía
+Primera toma: 7.000 pts
+Mantener: 2.100 pts/min
+35 pts/s
+⛺ Campamento de avanzada I, II y III
+Primera toma: 2.000 pts cada uno
+Mantener: 600 pts/min cada uno
+10 pts/s cada uno
+La Bóveda de la valentía da 3,5 veces los puntos de mantener un Campamento de avanzada.
+📊 Control de edificios: comparación de puntos
+Tras 5 minutos de control continuo:
+Bóveda de la valentía: 17.500 pts
+Campamento de avanzada ×3: 15.000 pts
+Campamento de avanzada ×1: 5.000 pts
+El gráfico de abajo muestra cómo se suman los puntos con el tiempo en cada caso.
+Incluye los puntos de la primera toma. No incluye suministros ni entregas aéreas.
+💡 La Bóveda de la valentía es el edificio más valioso, pero mantener el control importa más que perder tropas una y otra vez en combates innecesarios.
+📦 5. SUMINISTROS Y ENTREGAS AÉREAS
+🚚 Caravanas de suministros
+Las 3 primeras caravanas aparecen 30 segundos después de empezar la batalla.
+Aparecen caravanas nuevas cada minuto.
+Recoge las Cajas de ventisca descargadas para ganar puntos.
+🪂 Entregas aéreas en el centro
+Tiempos de batalla previstos: 01:30 · 03:30 · 05:30 · 07:30
+Las entregas aéreas dan Puntos de ventisca y objetos especiales al azar (Objetos de entregas aéreas).
+Solo se puede enviar un escuadrón especial a la vez.
+💣 6. OBJETOS ESPECIALES
+🚀 Cohete explosivo
+Hiere gravemente a 30.000 tropas enemigas.
+Útil al disputar edificios.
+🧊 Bomba de Hielo
+El enemigo no puede enviar tropas durante 10 segundos.
+No se puede usar otra vez en el mismo objetivo durante 20 segundos.
+Útil para estorbar los movimientos enemigos.
+💊 Botiquín de campo de batalla
+Cura el 30 % de las tropas gravemente heridas.
+Máximo: 500.000 tropas.
+Útil después de combates duros.
+💨 Bomba de humo
+Oculta tu ciudad durante 20 segundos.
+Deja de estar oculta al enviar tropas.
+Útil para proteger tu ciudad.
+🛡️ 7. REGLAS IMPORTANTES
+Enfermería con capacidad ilimitada.
+Curar no gasta recursos.
+Todas las tropas se recuperan al salir del campo de batalla.
+Los recursos no se pueden saquear.
+Apaga pronto los incendios de la ciudad.
+Los efectos del rey y los bonos de territorio no se aplican.
+Si sales antes, no puedes volver a la misma partida.
+Espera a que termine la partida antes de emparejar de nuevo.
+⚔️ 8. ESTRATEGIAS RECOMENDADAS
+🟢 Poder bajo / F2P
+Considera las Batallas de igual generación.
+Toma Campamento de avanzada libres.
+Evita rivales más fuertes.
+Céntrate en suministros y entregas aéreas.
+🟡 Poder medio
+Toma y mantén 1–2 Campamento de avanzada.
+Usa los escuadrones libres para recoger suministros.
+Disputa objetivos valiosos cuando surja la ocasión.
+🔴 Poder alto
+Prioriza la Bóveda de la valentía.
+Toma más campamentos cuando puedas.
+Mantén tus tropas fuertes con el Botiquín de campo de batalla.
+🎯 9. PLAN DE BATALLA
+Inicio | 0–2 min
+Toma rápido los edificios disponibles.
+Atento a las primeras caravanas.
+Prepárate para la primera entrega aérea.
+Mitad | 2–7 min
+Mantén el control de los edificios valiosos.
+Recoge suministros con los escuadrones libres.
+Usa los objetos especiales en el momento justo.
+Final | 7–9:30 min
+Revisa tu puesto y el tiempo que queda.
+Prioriza las ocasiones de más puntos.
+Evita combates innecesarios.
+🎁 10. RECOMPENSAS Y LISTA FINAL
+Revisar las franjas de emparejamiento.
+Retirar las tropas antes de entrar.
+Usar los seis intentos de la temporada si puedes.
+Adaptar la estrategia a los rivales.
+Seguir sumando puntos hasta que acabe la partida.
+Las cantidades exactas de recompensas, los puntos de los suministros y algunos detalles aún no están confirmados.
+💡 RECUERDA: ¡LOS PUNTOS GANAN LA PARTIDA, NO LAS BAJAS!
+¡Suerte, NEXUS! 💜
+
 ### GUIDE #wavebound-voyage — Viaje Marítimo
 CUÁNDO
 Aproximadamente cada 28 días (visto el 20/10 y el 17/11). 5 días, y luego 1 día más para abrir o fusionar tesoros (sin nuevos viajes). El juego le pone un nombre nuevo cada vez (Viaje Ligado a las Olas, Travesía de Luz) y las recompensas cambian con él.
@@ -2556,3 +2670,16 @@ Gem Shop = Gemas
 Alliance Shop = Tienda
 Pets = Mascotas
 Raid = Asalto
+Blizzard Brawl = Combate en la ventisca
+Blizzard Points = Puntos de ventisca
+Blizzard Crates = Cajas de ventisca
+Supply Caravans = Caravanas de suministros
+Airdrop Items = Objetos de entregas aéreas
+Same-Gen Battles = Batallas de igual generación
+Cross-Gen Battles = Batallas entre generaciones
+Vault of Valor = Bóveda de la valentía
+Forward Camp = Campamento de avanzada
+Rocket Bomb = Cohete explosivo
+Ice Bomb = Bomba de Hielo
+Battlefield Medkit = Botiquín de campo de batalla
+Smoke Bomb = Bomba de humo

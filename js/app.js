@@ -361,6 +361,7 @@ const EVENT_SCHEDULES = {
   "governor-duel": { anchor: Date.UTC(2026, 10, 15), periodDays: 100000, activeDays: 7 }, // first run 11/15 (Sun sign-up) – 11/21; one-off until we see it repeat (2026-11-16)
   "fantasy-theater": { anchor: Date.UTC(2026, 10, 10), periodDays: 100000, activeDays: 6 }, // one-off (irregular): 11/10 00:00 – 11/15 24:00 UTC (Sherry 2026-11-11)
   "harvest-celebration": { anchor: Date.UTC(2026, 10, 24), periodDays: 100000, activeDays: 7 }, // one-off until we see it repeat: 11/24 00:00 – 11/30 24:00 UTC (in-game timer 2026-11-24); Alliance Feast on 12/1
+  "blizzard-brawl": { anchor: Date.UTC(2026, 11, 3), periodDays: 100000, activeDays: 2 }, // first run 12/3 00:00 – 12/4 24:00 UTC (in-game event card); one-off until we see it repeat
   "wavebound-voyage": { anchor: Date.UTC(2026, 9, 20), periodDays: 28, activeDays: 5 }, // seen 10/20 and 11/17 (28 days apart), 5 days each; the game renames it every run
   "sanctuary-battle": { anchor: Date.UTC(2026, 9, 6), periodDays: 7, activeDays: 4 } // in-game calendar: Tue 00:00 – Fri 24:00 UTC every week (sign-up first, contest phase at the voted time slot)
 };

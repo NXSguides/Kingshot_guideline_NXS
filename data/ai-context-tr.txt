@@ -1112,6 +1112,119 @@ Etkinlik boyunca iki paket satılır; dekorasyon paketi 26/11 – 30/11 arasınd
 Oyun kalanları dönüştürür: her malzeme veya malzeme poşeti → 1 adet Sv. 2 Özel Korumalı Kaynak Sandığı; her yemek → 4 adet.
 Bazı ödüller sunucu ilerlemesine göre değişir. Kesin puan hedefi, görevler ve paket içerikleri oyun ekranlarındadır.
 
+### GUIDE #blizzard-brawl — Kar Fırtınası Kavgası
+📅 1. GENEL BAKIŞ
+Etkinlik tarihi: 3–4 Aralık 2026 (UTC)
+Koşul: Şehir Merkezi Sv. 25+
+Katılımcı: 10 vali
+Maç süresi: 10 dakika
+Deneme hakkı: sezon başına 6
+Kar Fırtınası Kavgası, 10 valinin aynı savaş alanında yarıştığı tek kişilik bir PvP etkinliğidir.
+Bina ele geçirerek, ikmal toplayarak ve hava ikmallerini alarak Kar Fırtınası Puanları kazanırsın. En yüksek puanı alan vali kazanır!
+🚪 2. GİRMEDEN ÖNCE
+Gönderilmiş tüm birlikleri ve keşifleri geri çağır.
+Elçilik içindeki takviyeleri geri gönder.
+Başka savaş alanından çık.
+Birliklerini ve sefer sıralarını hazırla.
+Eşleşme türleri
+Aynı Nesil Savaşları: aynı kahraman nesliden valiler.
+Farklı Nesil Savaşları: farklı kahraman nesillerinden valiler.
+Her gün iki saatlik dört eşleşme aralığı var. Kesin saatler henüz belli değil.
+Başarılı giriş bir hak harcar.
+⏳ 3. MAÇ AKIŞI
+Hazırlık: 30 saniye
+Savaş: 9 dakika 30 saniye
+Son sıralama: toplam Kar Fırtınası Puanları
+Hazırlık süresinde ilk hedefini seç.
+🏰 4. BİNALAR VE Kar Fırtınası Puanları
+Kontrolü almak için bir binayı 10 saniye kesintisiz tut.
+👑 Yiğitlik Salonu
+İlk ele geçirme: 7.000 puan
+Tutma: dakikada 2.100 puan
+Saniyede 35 puan
+⛺ İleri Kamp I, II ve III
+İlk ele geçirme: her biri 2.000 puan
+Tutma: her biri dakikada 600 puan
+Her biri saniyede 10 puan
+Yiğitlik Salonu, bir İleri Kamp kadar tutma puanının 3,5 katını verir.
+📊 Bina kontrolü – puan karşılaştırması
+5 dakika kesintisiz kontrolden sonra:
+Yiğitlik Salonu: 17.500 puan
+İleri Kamp ×3: 15.000 puan
+İleri Kamp ×1: 5.000 puan
+Aşağıdaki grafik, her durumda puanın zamanla nasıl biriktiğini gösterir.
+İlk ele geçirme puanı dahil; ikmaller ve hava ikmalleri hariç.
+💡 Yiğitlik Salonu en değerli binadır, ama kontrolü korumak gereksiz savaşlarda tekrar tekrar birlik kaybetmekten daha önemlidir.
+📦 5. İKMALLER VE HAVA İKMALLERİ
+🚚 Tedarik konvoyları
+İlk 3 konvoy savaş başladıktan 30 saniye sonra gelir.
+Her dakika yeni konvoylar gelir.
+Puan için indirilen Kar Fırtınası Kasaları topla.
+🪂 Ortadaki hava ikmalleri
+Beklenen savaş zamanları: 01:30 · 03:30 · 05:30 · 07:30
+Hava ikmalleri Kar Fırtınası Puanları ve rastgele özel eşyalar (Hava İkmali Ögeleri) verir.
+Aynı anda yalnızca bir özel birlik gönderilebilir.
+💣 6. ÖZEL EŞYALAR
+🚀 Roket Bombası
+30.000 düşman askerini ağır yaralar.
+Bina çekişmesinde işe yarar.
+🧊 Buz Tuzağı
+Düşman 10 saniye boyunca sefer gönderemez.
+Aynı hedef 20 saniye boyunca tekrar vurulamaz.
+Düşmanın hareketlerini bozmak için işe yarar.
+💊 Savaş Alanı Sağlık Kiti
+Ağır yaralı askerlerin %30'unu iyileştirir.
+En fazla 500.000 asker.
+Büyük savaşlardan sonra işe yarar.
+💨 Sis Bombası
+Şehrini 20 saniye gizler.
+Birlik gönderince gizlilik biter.
+Şehrini korumak için işe yarar.
+🛡️ 7. ÖNEMLİ SAVAŞ KURALLARI
+Revir kapasitesi sınırsız.
+İyileştirme kaynak harcamaz.
+Savaş alanından çıkınca tüm askerler iyileşir.
+Kaynaklar yağmalanamaz.
+Şehirdeki yangınları hemen söndür.
+Kral etkileri ve bölge bonusları geçerli değil.
+Erken çıkan aynı maça geri giremez.
+Yeniden eşleşmek için maçın bitmesini bekle.
+⚔️ 8. ÖNERİLEN STRATEJİLER
+🟢 Düşük güç / F2P
+Aynı Nesil Savaşları düşünülebilir.
+Boş İleri Kamp binalarını ele geçir.
+Daha güçlü rakiplerden uzak dur.
+İkmallere ve hava ikmallerine odaklan.
+🟡 Orta güç
+1–2 İleri Kamp al ve tut.
+Boştaki birliklerle ikmal topla.
+Fırsat çıkınca değerli hedefler için savaş.
+🔴 Yüksek güç
+Önce Yiğitlik Salonu hedefle.
+Mümkünse daha fazla kamp al.
+Savaş Alanı Sağlık Kiti ile birlik gücünü koru.
+🎯 9. SAVAŞ PLANI
+Başlangıç | 0–2 dk
+Alınabilen binaları hızla al.
+İlk konvoyları gözle.
+İlk hava ikmaline hazırlan.
+Orta | 2–7 dk
+Değerli binaların kontrolünü koru.
+Özel eşyaları doğru anda kullan.
+Son | 7–9:30 dk
+Sıranı ve kalan süreyi kontrol et.
+Önce en çok puan getiren fırsatlara git.
+Gereksiz savaşlardan kaçın.
+🎁 10. ÖDÜLLER VE SON KONTROL
+Eşleşme saatlerini kontrol et.
+Girmeden önce birlikleri geri çağır.
+Mümkünse sezonun altı hakkını da kullan.
+Stratejini rakiplerine göre ayarla.
+Maç bitene kadar puan toplamaya devam et.
+Kesin ödül miktarları, ikmal puanları ve bazı ayrıntılar henüz doğrulanmadı.
+💡 UNUTMA: MAÇI PUAN KAZANDIRIR, LEŞ DEĞİL!
+Bol şans, NEXUS! 💜
+
 ### GUIDE #wavebound-voyage — Deniz Yolculuğu
 NE ZAMAN
 Yaklaşık 28 günde bir (20/10 ve 17/11'de görüldü). 5 gün sürer, ardından hazineleri açmak veya birleştirmek için 1 gün daha vardır (yeni yolculuk yok). Oyun her seferinde yeni bir ad verir (Dalgalara Karşı Yolculuk, Işık Yolculuğu) ve ödüller de değişir.
@@ -2550,3 +2663,16 @@ Skin Shop = Görünüm
 Gem Shop = Elmas
 Alliance Shop = Mağaza
 Pets = Pet
+Blizzard Brawl = Kar Fırtınası Kavgası
+Blizzard Points = Kar Fırtınası Puanları
+Blizzard Crates = Kar Fırtınası Kasaları
+Supply Caravans = Tedarik konvoyları
+Airdrop Items = Hava İkmali Ögeleri
+Same-Gen Battles = Aynı Nesil Savaşları
+Cross-Gen Battles = Farklı Nesil Savaşları
+Vault of Valor = Yiğitlik Salonu
+Forward Camp = İleri Kamp
+Rocket Bomb = Roket Bombası
+Ice Bomb = Buz Tuzağı
+Battlefield Medkit = Savaş Alanı Sağlık Kiti
+Smoke Bomb = Sis Bombası

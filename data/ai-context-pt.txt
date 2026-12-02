@@ -1112,6 +1112,120 @@ Dois pacotes são vendidos durante o evento; o pacote de decoração fica dispon
 O jogo converte o que sobrar: cada ingrediente ou saco de ingredientes → 1 Baú de Recursos Protegidos Personalizados Nv.2; cada prato → 4.
 Algumas recompensas variam conforme o progresso do servidor. A meta exata de pontos, as missões e o conteúdo dos pacotes estão no jogo.
 
+### GUIDE #blizzard-brawl — Conflito na Nevasca
+📅 1. VISÃO GERAL
+Período: 3–4 de dezembro de 2026 (UTC)
+Requisito: Centro da Cidade nv. 25+
+Participantes: 10 governadores
+Duração da partida: 10 minutos
+Tentativas: 6 por temporada
+Conflito na Nevasca é um evento PvP solo em que 10 governadores disputam no mesmo campo de batalha.
+Ganhe Pontos de Nevasca tomando construções, coletando suprimentos e pegando os suprimentos aéreos. Vence o governador com a maior pontuação final!
+🚪 2. ANTES DE ENTRAR
+Chamar de volta todas as tropas e batedores enviados.
+Devolver os reforços da sua Embaixada.
+Sair de qualquer outro campo de batalha.
+Preparar tropas e filas de marcha.
+Tipos de pareamento
+Batalhas da Mesma Geração: governadores da mesma geração de heróis.
+Batalhas entre Gerações: governadores de gerações de heróis diferentes.
+Há quatro janelas de pareamento por dia, de duas horas cada. Os horários exatos ainda não foram confirmados.
+Uma entrada bem-sucedida gasta uma tentativa.
+⏳ 3. ANDAMENTO DA PARTIDA
+Preparação: 30 segundos
+Batalha: 9 minutos e 30 segundos
+Classificação final: pelo total de Pontos de Nevasca
+Use a preparação para escolher o primeiro alvo.
+🏰 4. CONSTRUÇÕES & Pontos de Nevasca
+Segure uma construção por 10 segundos seguidos para ganhar o controle.
+👑 Cofre de Valor
+Primeira tomada: 7.000 pts
+Manter: 2.100 pts/min
+35 pts/s
+⛺ Acampamento Avançado I, II e III
+Primeira tomada: 2.000 pts cada
+Manter: 600 pts/min cada
+10 pts/s cada
+O Cofre de Valor rende 3,5 vezes os pontos de manter um Acampamento Avançado.
+📊 Controle de construções – comparação de pontos
+Depois de 5 minutos de controle contínuo:
+Cofre de Valor: 17.500 pts
+Acampamento Avançado ×3: 15.000 pts
+Acampamento Avançado ×1: 5.000 pts
+O gráfico abaixo mostra como os pontos somam com o tempo em cada caso.
+Inclui os pontos da primeira tomada. Não inclui suprimentos nem suprimentos aéreos.
+💡 O Cofre de Valor é a construção mais valiosa, mas manter o controle importa mais do que perder tropas várias vezes em batalhas desnecessárias.
+📦 5. SUPRIMENTOS & SUPRIMENTOS AÉREOS
+🚚 Caravanas de suprimentos
+As 3 primeiras caravanas aparecem 30 segundos após o início da batalha.
+Novas caravanas aparecem a cada minuto.
+Colete os Caixotes da Nevasca descarregados para ganhar pontos.
+🪂 Suprimentos aéreos no centro
+Tempos de batalha previstos: 01:30 · 03:30 · 05:30 · 07:30
+Os suprimentos aéreos dão Pontos de Nevasca e itens especiais aleatórios (Itens de suprimento aéreo).
+Só é possível enviar um esquadrão especial por vez.
+💣 6. ITENS ESPECIAIS
+🚀 Bomba Foguete
+Fere gravemente 30.000 tropas inimigas.
+Útil na disputa de construções.
+🧊 Bomba de Gelo
+O inimigo não pode enviar tropas por 10 segundos.
+O mesmo alvo não pode ser atingido de novo por 20 segundos.
+Útil para atrapalhar os movimentos inimigos.
+💊 Kit Médico do Campo de Batalha
+Cura 30% das tropas gravemente feridas.
+Máximo: 500.000 tropas.
+Útil depois de batalhas pesadas.
+💨 Bomba de Fumaça
+Esconde sua cidade por 20 segundos.
+O efeito acaba quando você envia tropas.
+Útil para proteger sua cidade.
+🛡️ 7. REGRAS IMPORTANTES
+Enfermaria com capacidade ilimitada.
+Curar não gasta recursos.
+Todas as tropas se recuperam ao sair do campo de batalha.
+Recursos não podem ser saqueados.
+Apague logo os incêndios da cidade.
+Efeitos do rei e bônus de território não valem.
+Quem sai antes não pode voltar à mesma partida.
+Espere a partida acabar antes de parear de novo.
+⚔️ 8. ESTRATÉGIAS RECOMENDADAS
+🟢 Poder menor / F2P
+Considere as Batalhas da Mesma Geração.
+Tome Acampamento Avançado desocupados.
+Evite adversários mais fortes.
+Foque em suprimentos e suprimentos aéreos.
+🟡 Poder médio
+Tome e mantenha 1–2 Acampamento Avançado.
+Use esquadrões livres para coletar suprimentos.
+Dispute alvos valiosos quando surgir a chance.
+🔴 Poder alto
+Priorize o Cofre de Valor.
+Tome mais acampamentos quando der.
+Mantenha as tropas fortes com o Kit Médico do Campo de Batalha.
+🎯 9. PLANO DE BATALHA
+Início | 0–2 min
+Tome rápido as construções disponíveis.
+Fique de olho nas primeiras caravanas.
+Prepare-se para o primeiro suprimento aéreo.
+Meio | 2–7 min
+Mantenha o controle das construções valiosas.
+Colete suprimentos com esquadrões livres.
+Use os itens especiais na hora certa.
+Final | 7–9:30 min
+Confira sua posição e o tempo restante.
+Priorize as chances de mais pontos.
+Evite batalhas desnecessárias.
+🎁 10. RECOMPENSAS & CHECKLIST FINAL
+Conferir os horários de pareamento.
+Chamar as tropas de volta antes de entrar.
+Usar as seis tentativas da temporada, se puder.
+Adaptar a estratégia aos adversários.
+Continuar ganhando pontos até a partida acabar.
+Quantidades exatas das recompensas, pontos dos suprimentos e alguns detalhes ainda não foram confirmados.
+💡 LEMBRE: PONTOS VENCEM A PARTIDA, NÃO ABATES!
+Boa sorte, NEXUS! 💜
+
 ### GUIDE #wavebound-voyage — Viagem Marítima
 QUANDO
 Cerca de a cada 28 dias (visto em 20/10 e 17/11). 5 dias, depois mais 1 dia para abrir ou fundir tesouros (sem novas viagens). O jogo dá um nome novo a cada vez (Viagem das Ondas, Voyage da Luz) e as recompensas mudam junto.
@@ -2579,3 +2693,16 @@ Alliance Shop = Loja
 Pets = Mascotes
 Pet Skills = Habilidades dos Mascotes
 Raid = Ataque
+Blizzard Brawl = Conflito na Nevasca
+Blizzard Points = Pontos de Nevasca
+Blizzard Crates = Caixotes da Nevasca
+Supply Caravans = Caravanas de suprimentos
+Airdrop Items = Itens de suprimento aéreo
+Same-Gen Battles = Batalhas da Mesma Geração
+Cross-Gen Battles = Batalhas entre Gerações
+Vault of Valor = Cofre de Valor
+Forward Camp = Acampamento Avançado
+Rocket Bomb = Bomba Foguete
+Ice Bomb = Bomba de Gelo
+Battlefield Medkit = Kit Médico do Campo de Batalha
+Smoke Bomb = Bomba de Fumaça
