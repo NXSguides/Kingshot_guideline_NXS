@@ -219,7 +219,7 @@ function outboxCard() {
   if (!PEOPLE.length) return `<div class="card" id="ws_box"><h2>${esc(t("boxFor"))}</h2><div class="muted">${esc(t("noPeople"))}</div></div>`;
   const list = OUT[TO] || [];
   const rows = list.map((m) => `<div class="ws-it${m.done ? " done" : ""}"><div class="ws-tx">${m.q ? "❓ " : ""}${esc(m.text)} <span class="ws-who">${esc(m.q && m.ans ? t("answered") : m.done ? t("seen") : t("waiting"))}</span>${m.ans ? `<div class="ws-ans">${esc(m.ans)}</div>` : ""}</div><span class="ws-bt"><button type="button" class="btn small" data-unsend="${esc(m.id)}">${t("del")}</button></span></div>`).join("");
-  return `<div class="card" id="ws_box"><h2>${esc(t("boxFor"))} <select class="inp" id="ws_to" style="font-size:15px">${PEOPLE.map((p) => `<option value="${esc(p.id)}"${p.id === TO ? " selected" : ""}>${esc(p.name)}</option>`).join("")}</select></h2>
+  return `<div class="card" id="ws_box"><h2>${esc(t("boxFor"))}</h2><select class="inp" id="ws_to" style="font-size:16px;width:100%;box-sizing:border-box;margin-bottom:8px">${PEOPLE.map((p) => `<option value="${esc(p.id)}"${p.id === TO ? " selected" : ""}>${esc(p.name)}</option>`).join("")}</select>
     ${rows}
     <textarea class="inp" id="ws_send" rows="2" style="width:100%;box-sizing:border-box;margin-top:8px;font-size:16px" placeholder="${esc(t("boxPh"))}"></textarea>
     <div class="row" style="gap:8px;align-items:center;margin-top:6px;flex-wrap:wrap"><label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" id="ws_sendQ"> ${esc(t("isQ"))}</label><button type="button" class="btn primary" id="ws_sendBtn">${esc(t("send"))}</button></div>
