@@ -177,11 +177,15 @@ function evCard() {
   for (const r of rs) {
     const n = Math.round((today - r.st) / DAY) + 1, tm = timesOf(r.k), bl = bearLine(r);
     h += `<div class="ws-ev"><div class="ws-evh"><b>${esc(evName(r.k))}</b> <span class="muted">${esc(r.st <= today ? t("day").replace("{a}", n).replace("{b}", r.days) : t("starts").replace("{n}", Math.round((r.st - today) / DAY)).replace("{d}", md(r.st)))}${tm.length ? " · " + esc(t("ours")) + " " + esc(tm.join(", ")) : ""}</span></div>${MYPARTS[r.k] ? `<div class="ws-part">${esc(MYPARTS[r.k])}</div>` : ""}${coHtml(r.k)}`;
-    for (let i = 0; i <= 1; i++) { const td = todosOn(r, today + i * DAY); if (!td.length) continue;
-      h += `<div class="ws-evd"><span class="ws-k">${esc(i ? t("tomorrow") : t("today"))}</span>${td.map((x) => evTask(x)).join("")}</div>`; }
+    // 📝 a note with a day of the event shows on that day only (under Today / Tomorrow), not in the list below
+    const evNotes = (D ? D.items : []).filter((x) => x.k === "once" && x.ev === r.k && !x.done), evShared = SHARED.flatMap((g) => g.items.filter((x) => x.ev === r.k && !x.done).map((x) => ({ g, x })));
+    const noteRow = (x) => `<div class="ws-evn">${noteTx(x)}${x.note ? `<small>${esc(x.note)}</small>` : ""}</div>`, shRow = ({ g, x }) => `<div class="ws-evn">${shTx(g, x)} <span class="ws-who">${esc(g.name)}</span>${x.note ? `<small>${esc(x.note)}</small>` : ""}</div>`;
+    for (let i = 0; i <= 1; i++) { const dn = Math.round((today + i * DAY - r.st) / DAY), td = todosOn(r, today + i * DAY), dayN = evNotes.filter((x) => x.due != null && Number(x.due) === dn), dayS = evShared.filter(({ x }) => x.due != null && Number(x.due) === dn);
+      if (!td.length && !dayN.length && !dayS.length) continue;
+      h += `<div class="ws-evd"><span class="ws-k">${esc(i ? t("tomorrow") : t("today"))}</span>${td.map((x) => evTask(x)).join("")}${dayN.map(noteRow).join("")}${dayS.map(shRow).join("")}</div>`; }
     if (bl) h += `<div class="ws-evd">${esc(bl)}</div>`;
-    const nt = (D ? D.items : []).filter((x) => x.k === "once" && x.ev === r.k && !x.done), sn = SHARED.flatMap((g) => g.items.filter((x) => x.ev === r.k && !x.done).map((x) => ({ g, x })));
-    if (nt.length + sn.length) h += `<div class="ws-evd"><span class="ws-k">${esc(t("nEvNotes"))}</span>${nt.map((x) => `<div class="ws-evn">${noteTx(x)}${x.note ? `<small>${esc(x.note)}</small>` : ""}</div>`).join("")}${sn.map(({ g, x }) => `<div class="ws-evn">${shTx(g, x)} <span class="ws-who">${esc(g.name)}</span>${x.note ? `<small>${esc(x.note)}</small>` : ""}</div>`).join("")}</div>`;
+    const nt = evNotes.filter((x) => x.due == null), sn = evShared.filter(({ x }) => x.due == null);
+    if (nt.length + sn.length) h += `<div class="ws-evd"><span class="ws-k">${esc(t("nEvNotes"))}</span>${nt.map(noteRow).join("")}${sn.map(shRow).join("")}</div>`;
     h += `</div>`;
   }
   if (!rs.length) h += `<div class="muted">${esc(MYEV.length ? t("evNone") : t("evNoPick"))}</div>`;
