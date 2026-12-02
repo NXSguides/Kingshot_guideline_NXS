@@ -1611,7 +1611,9 @@ async function boardTranslate(env, title, text) {
       const arab = /[\u0600-\u06ff]/g, hangul = /[\uac00-\ud7af\u1100-\u11ff]/g, han = /[\u3400-\u9fff]/g;
       // en/pt must be mostly Latin letters, zh mostly Chinese, ar mostly Arabic — otherwise the model just copied the original
       const lazy = others.filter((l) => !x[l] || x[l] === body || (l === "en" || l === "pt" ? mostlyCjk(x[l]) || share(x[l], arab) > 0.5 : l === "ar" ? share(x[l], arab) < 0.3 : l === "ko" ? share(x[l], hangul) < 0.3 : share(x[l], han) < 0.3));
-      if (lazy.length && others.length) { errs.push(m + ": returned the original for " + lazy.join(",")); continue; }
+      // a post that is only names, times and a word or two (a shift table) has nothing to translate: the same text back is right
+      const thin = body.replace(/@\S+/g, "").replace(/[\s\d\p{P}\p{S}]/gu, "").length < 25;
+      if (lazy.length && others.length && !thin) { errs.push(m + ": returned the original for " + lazy.join(",")); continue; }
       return x;
     }
    }

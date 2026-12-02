@@ -202,7 +202,7 @@ const av = (u) => u.avatar ? `<img src="${esc(u.avatar)}" alt="">` : `<span clas
 function postHtml(p, i) {
   const me = !PV() && OFFICER.me() && p.by.id === OFFICER.me().id, isDec = cur.dec === p.id, src = p.txt.src;
   const translated = !!p.txt[lang] && p.txt[lang] !== p.txt.orig, showOrig = openOrig.has(p.id);
-  const needTr = !translated && !!src && src !== lang, pending = needTr && p.txt.pend && !p.txt.err;   // 🌐 not in my language yet
+  const needTr = !p.txt[lang] && !!src && src !== lang, pending = needTr && p.txt.pend && !p.txt.err;   // 🌐 not in my language yet
   const dbg = `src=${src || "?"} · ${OFFICER_LANGS.map((l) => l + (p.txt[l] ? (p.txt[l] === p.txt.orig ? "=orig" : " ✓") : " ✗")).join(" · ")}`;
   const sameLang = src === lang || (!translated && !p.txt.en && !p.txt.zh && !p.txt.pt);
   const body = editing === p.id
