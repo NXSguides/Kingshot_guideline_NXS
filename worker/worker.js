@@ -1286,10 +1286,10 @@ export class PushTimers extends DurableObject {
     return this.boardThread(tid);
   }
   boardPost(pid) { const r = [...this.sql.exec(`SELECT * FROM bp WHERE id = ?`, pid)][0]; let m = null; try { m = r && r.meta ? JSON.parse(r.meta) : null; } catch (e) {} return r ? { id: r.id, tid: r.tid, by: JSON.parse(r.by), at: r.at, meta: m } : null; }
-  boardRetx(pid, txt, title) {   // 🔁 a background translation (sent with "Translate for everyone", or one that failed earlier); not shown as "edited"
+  boardRetx(pid, txt, title, fresh) {   // 🔁 a background translation (sent with "Translate for everyone", or one that failed earlier); not shown as "edited"
     const p = this.boardPost(pid); if (!p) return;
     // merged into what is there: translations a reader added meanwhile stay; "pending" ends; an error is kept only if this one failed
-    const r = [...this.sql.exec(`SELECT txt FROM bp WHERE id = ?`, pid)][0], x = { ...JSON.parse(r.txt), ...txt };
+    const r = [...this.sql.exec(`SELECT txt FROM bp WHERE id = ?`, pid)][0], x = fresh ? { ...txt } : { ...JSON.parse(r.txt), ...txt };   // fresh = "Translate again": the old translations are dropped
     if (!txt.pend) { delete x.pend; delete x.pt; }
     if (!txt.err) { delete x.err; delete x.rt; }
     if (x.orig !== txt.orig) return;   // edited meanwhile — this translation is of the old text
@@ -1620,11 +1620,20 @@ async function boardTranslate(env, title, text) {
   /* a long message: one language per call, all at once. One call for five languages took longer than the Worker may keep
      working after it has answered, so the post stayed on "translating" for ever (found 2026-12-02 with the roles post). */
   const each = async (body) => {
-    const got = await Promise.all(BOARD_LANGS.map((l) => boardTranslate1(env, "message", body, l)));
+    const by = boardSrc(body, ""), latin = by === "en";   // from the letters; Latin text can be English or Portuguese
+    const todo = BOARD_LANGS.filter((l) => latin || l !== by);
+    const got = await Promise.all(todo.map((l) => boardTranslate1(env, "message", body, l, latin ? l !== "en" && l !== "pt" : true)));
+    const share = (t, re) => (t.match(re) || []).length / Math.max(1, t.replace(/[\s\d\p{P}\p{S}]/gu, "").length);
+    const wrong = { zh: (t) => share(t, /[\u3400-\u9fff]/g) < 0.08, ar: (t) => share(t, /[\u0600-\u06ff]/g) < 0.08, ko: (t) => share(t, /[\uac00-\ud7af\u1100-\u11ff]/g) < 0.08 };
     const x = { orig: body }, same = [];
-    BOARD_LANGS.forEach((l, i) => { const g = got[i]; if (g.ok) { x[l] = g.text; if (g.text.trim() === body.trim()) same.push(l); } else errs.push(l + ": " + (g.err || "")); });
-    x.src = same[0] || boardSrc(body, "");
-    return BOARD_LANGS.some((l) => l !== x.src && x[l] && x[l].trim() !== body.trim()) ? x : null;   // the languages that did not come stay open for the reader's own 🌐 button
+    todo.forEach((l, i) => { const g = got[i];
+      if (!g.ok) return errs.push(l + ": " + (g.err || ""));
+      if (g.text.trim() === body.trim()) return latin && (l === "en" || l === "pt") ? same.push(l) : errs.push(l + ": returned the original");
+      if (wrong[l] && l !== by && wrong[l](g.text)) return errs.push(l + ": not in that language");   // (a post full of names has few letters of its own → a low bar)
+      x[l] = g.text; });
+    x.src = latin ? (same.includes("pt") && !same.includes("en") ? "pt" : "en") : by;
+    x[x.src] = body;
+    return BOARD_LANGS.some((l) => l !== x.src && x[l]) ? x : null;   // a language that did not come is left out, so its readers get the 🌐 button
   };
   const tx = text.length > 500 ? await each(text) : await one("message", text);
   if (!tx) { plain.text.err = errs.map((e) => e.slice(0, 120)).join(" | ").slice(0, 700); return plain; }   // kept with the message so the page can show why
@@ -1633,7 +1642,7 @@ async function boardTranslate(env, title, text) {
   return out;
 }
 /* 🌐 one language only (a reader pressed "Translate" on a post that was sent without translations) → { ok, text } or { ok: false, err } */
-async function boardTranslate1(env, label, body, to) {
+async function boardTranslate1(env, label, body, to, force) {
   if (!env.GEMINI_API_KEY) return { ok: false, err: "no key" };
   let terms = ""; try { terms = termTable(await getTermRows(), body); } catch (e) {}
   const system = [
@@ -1644,7 +1653,7 @@ async function boardTranslate1(env, label, body, to) {
     "Chinese = Traditional Chinese as used in Taiwan (繁體中文), never Simplified. Portuguese = Brazilian Portuguese. Arabic = Modern Standard Arabic (keep numbers as 0-9). Korean = natural Korean as used in the game.",
     terms ? "\n===== TERM TABLE (official in-game names) =====\n" + terms : "",
   ].join("\n");
-  const ask = `Translate this ${label} into ${LANG_NAMES[to]}. If it is already written in ${LANG_NAMES[to]}, return it unchanged. Reply with JSON only: {"text": "..."}\n\n${label.toUpperCase()}:\n${body}`;
+  const ask = `Translate this ${label} into ${LANG_NAMES[to]}. ${force ? `It is NOT written in ${LANG_NAMES[to]}: every sentence and every game term must come out in ${LANG_NAMES[to]} (member names and @mentions stay as they are).` : `If it is already written in ${LANG_NAMES[to]}, return it unchanged.`} Reply with JSON only: {"text": "..."}\n\n${label.toUpperCase()}:\n${body}`;
   const schema = { type: "object", properties: { text: { type: "string" } }, required: ["text"] };
   const errs = [];
   for (let round = 0; round < 2; round++) {
@@ -2222,7 +2231,7 @@ async function boardRoute(env, ctx, stub, user, body, token, mayPost, perms) {
     if (!q) return json({ error: "gone" }, 404);
     if (q.txt.pend && now - (q.txt.pt || 0) < 30000) return ok({ topic: t });   // one is running right now
     const needTitle = t.posts[0].id === q.id && t.title && Object.keys(t.title).length <= 2 ? t.title.orig : "";
-    await stub.boardRetx(q.id, { orig: q.txt.orig, pend: 1, pt: now }, null);
+    await stub.boardRetx(q.id, { orig: q.txt.orig, src: boardSrc(q.txt.orig, q.txt.src === "pt" ? "pt" : ""), pend: 1, pt: now }, null, true);
     boardTxLater(env, ctx, stub, q.id, needTitle, q.txt.orig);
     return ok({ topic: await stub.boardThread(p.tid), stamp: await boardTouch(env) });
   });

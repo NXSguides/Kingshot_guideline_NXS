@@ -212,7 +212,7 @@ function postHtml(p, i) {
     : `${bodyHtml(p)}${taskHtml(p)}
        ${needTr && p.txt.err ? `<div class="bd-warn">${esc(t("noTr"))}<br><span class="muted">${esc(dbg)} · ${esc(p.txt.err)}</span></div>` : ""}
        ${pending ? `<div class="muted" style="font-size:13px;margin-top:6px">${esc(t("pend"))}</div>` : ""}
-       ${pending || (needTr && p.txt.err) ? `<button class="bd-link" data-retx="${esc(p.id)}">${esc(t("reTr"))}</button>` : ""}
+       ${pending || (needTr && p.txt.err) || (me && OFFICER_LANGS.some((l) => l !== src && p.txt[l])) ? `<button class="bd-link" data-retx="${esc(p.id)}">${esc(t("reTr"))}</button>` : ""}
        ${needTr && !pending ? `<button class="bd-link" data-tr="${esc(p.id)}"${trBusy.has(p.id) ? " disabled" : ""}>${esc(trBusy.has(p.id) ? t("trIng") : t("trBtn", { l: LANG_LABEL[lang] || lang }))}</button>` : ""}
        ${!sameLang && translated ? `<button class="bd-link" data-orig="${esc(p.id)}">${esc(showOrig ? t("hideOrig") : t("orig"))}</button>` : ""}
        ${showOrig && !sameLang ? `<div class="bd-orig"><div class="muted" style="font-size:12px">${esc(t("origLang", { l: LANG_LABEL[src] || src || "?" }))}</div>${linkify(esc(p.txt.orig))}<pre class="muted" style="white-space:pre-wrap;font-size:11px;margin:8px 0 0">${esc(JSON.stringify(p.txt, null, 1))}</pre></div>` : ""}
