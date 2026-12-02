@@ -1,5 +1,5 @@
 /* NXS officer page — 🗂️ My workspace (registers OFFICER_PAGES.ws). Sherry 2026-11-22, replanned 2026-11-23.
-   A private page per admin, built around what that person is responsible for:
+   A private page per officer (everyone on the 👥 table since 2026-12-02), built around what that person is responsible for:
      🎯 My events    — the events they own (who owns what is kept on the Worker by Discord id), running now or starting within 2 days,
                        with that event's officer to-dos; nothing to type.
      📨 From Sparrow — things Sparrow sent them: tick, or answer if it is a question. On Sparrow's own page this card is "For <person>".

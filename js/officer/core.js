@@ -285,7 +285,8 @@ function whoTop() {
 }
 OFFICER.can = (tab, what = "view") => {
   const uid = OFFICER.previewAs || (OFFICER.user && OFFICER.user.id);
-  if (tab === "perms" || tab === "ws") return OFFICER.isAdmin();   // 🗂️ ws: each admin's own private workspace
+  if (tab === "perms") return OFFICER.isAdmin();
+  if (tab === "ws") return OFFICER.isAdmin() || !!(uid && OFFICER.perms.users[uid]);   // 🗂️ every officer on the 👥 table has their own private workspace (2026-12-02)
   if (OFFICER.PERMS_TRIAL) return true;                               // 🔓 until the login system is rolled out: every tab open to every officer (👥 stays admin-only)
   if (!uid) return false;                                             // only Discord logins get in now
   if (OFFICER.ADMINS.includes(uid) || OFFICER.ADMIN_IDS.includes(uid)) return true;

@@ -509,7 +509,7 @@ AI ASSISTANT
 - ⚡ OPPONENTS NOW (戰時抓對手, card at the bottom of 🔭 Scout; Sherry 2026-11-07, for the analysis chat): during a battle, fetch other kingdoms' players from MightPulse right away. Type kingdoms (default: Scout kingdoms marked "update daily"), pick the batch (positions 1–5 first, then 6–20, 21–50, 51–100 — the next batch is pre-selected after each run), rank by personal_power + troop_power (or tick gov_gear / hero_equip / master_power), extra player IDs, and alliance member lists ("kingdom:TAG" — gives every member's ID). ⚡ Fetch now sends an ENCRYPTED request → GitHub job (scripts/opp-now.js, 1–3 min) saves one encrypted file per UTC day (data/opp/, added to by every batch): 11 boards top 100 per kingdom (re-fetched only after 3 h), each player's base / ranks / heroes (hero stars, hero gear), alliance lists. Anyone already fetched today is skipped. Next to the button: the calls this batch needs (~1.15 s each + ~45 s start) and today's use; daily allowance ~5,000 calls shared with roster / Scout / history (MightPulse may report what is left; if not, the card says so). ⬇️ Download: latest batch (JSON), its CSV summary (kid, alliance, name, ID, personal / troop / pet / gov gear / charm / hero gear / master / research / migrant, top 6 heroes with stars, captured_at), or everything today. 🔎 Find by name: searches today's batches and alliance lists, today's / yesterday's MightPulse history and Scout — MightPulse has no name search, so fetch the alliance list if someone isn't found; "+ add" puts the ID into the extra list. Limit: kingdom top 100 only. The daily history (20:45 UTC) still saves the Scout "update daily" kingdoms every day.
 
 @ws
-🗂️ MY WORKSPACE (我的工作區, officer-x7k2p9.html#ws; added 2026-11-22, replanned 2026-11-23) — a private page for each admin, built around what that person is responsible for. Each person has their own; it is stored apart from all other officer data.
+🗂️ MY WORKSPACE (我的工作區, officer-x7k2p9.html#ws; added 2026-11-22, replanned 2026-11-23) — a private page for each officer on the 👥 list (every officer since 2026-12-02, not only admins), built around what that person is responsible for. Each person has their own; it is stored apart from all other officer data.
 - PRIVATE: only the person themself can see their page. Sparrow can also open another person's page, read only, to check that it works. You (the AI) are NEVER given what is written on anyone's page, and Little Sparrow does not read it either — if someone asks what is on their page or on someone else's, say you cannot see it and that they can open the 🗂️ My workspace tab.
 - 🎯 My events (top card, nothing to type): the events this person is responsible for that are running now or start within 2 days — "Day a of b" or "starts in n d", our times, and that event's officer to-dos for today and tomorrow (⏰ = has an exact UTC time). Under them, "Later": the person's other events with the date each one comes next and their part of it. Then one line with the other events on today. "✏️ Choose my events" ticks which events are theirs, with an optional line per event for THEIR part of it (for example "Rewards: criteria, participation records, distribution" — it shows under the event's name), and a list of 📌 Standing duties that are not events (shown at the bottom of the card). All of this comes from the officers' responsibility sheet; Sparrow can set it for another person while looking at their page.
   For Alliance Championship the card also says whether Bear Hunt falls on the registration deadline day (the last day of the run) or only the day before — the two cases for using the bear buffs before updating the registration.
@@ -830,7 +830,7 @@ async function officerAccess(req, env, body) {
   const perms = withSeed(stub ? await stub.kvGet("perms") : null), role = roleOf(perms, c.s.u.id);
   if (!role) return null;
   const u = (perms.users && perms.users[c.s.u.id]) || {};
-  const tabs = new Set(role === "admin" ? Object.keys(AI_TAB_NAMES) : Object.entries(u.perms || {}).filter(([, v]) => v === "view" || v === "edit").map(([k]) => k).filter((k) => k !== "perms"));
+  const tabs = new Set(role === "admin" ? Object.keys(AI_TAB_NAMES) : Object.entries(u.perms || {}).filter(([, v]) => v === "view" || v === "edit").map(([k]) => k).filter((k) => k !== "perms").concat("ws"));   // 🗂️ every officer has their own workspace (2026-12-02)
   // 🔬 one "research" permission opens every research report (Sherry 2026-11-04); once it is set, the old one-per-report keys no longer count
   if (role !== "admin") { const p = u.perms || {}; for (const k of RESEARCH_TABS) tabs.delete(k);
     const on = "research" in p ? (p.research === "view" || p.research === "edit") : RESEARCH_TABS.some((k) => p[k] === "view" || p[k] === "edit");
@@ -1924,7 +1924,7 @@ async function plansRoute(env, stub, user, body, token, perms) {
 /* 🎁 /rewards — the Sanctuary Battle special rewards (they rotate between seasons): officers with ✏️ Map rights update them on the
    Map tab; everyone who may open the Map tab reads them. Stored in the DO (kv "rewards"), the last 20 versions in "rewards:hist".
    rewards = { phases: { "5": { special: { fortress: { "1": [itemId, qty] … }, sanctuary: { … } }, season, by, at } … }, items: { customId: { en, zh, … } } } */
-/* 🗂️ My workspace (Sherry 2026-11-22): one private page per admin, kept under their own Discord id ("ws:<id>"), apart from all officer data.
+/* 🗂️ My workspace (Sherry 2026-11-22; every officer since 2026-12-02): one private page per officer on the 👥 table, kept under their own Discord id ("ws:<id>"), apart from all officer data.
    Only that person reads and writes it. The site owner (ADMIN_IDS[0]) may also READ another person's page, to check for problems — never write it.
    Nothing here is ever given to the AI (no data part, no context). */
 const wsStr = (v, n) => String(v == null ? "" : v).replace(/\r/g, "").trim().slice(0, n);
@@ -1950,12 +1950,13 @@ function wsClean(w) {
 /* shared parts of the workspace (2026-11-23):
    "ws-owners" = { <discord id>: [event ids] } — who owns which event (from the officers' responsibility sheet; ids only, never names);
    "ws-msg:<id>" = { rev, items } — things Sparrow sends to that person; they tick them and answer the questions. Only Sparrow and that person read it. */
-const wsAdmins = (perms) => [...new Set([...ADMIN_IDS, ...Object.keys((perms && perms.users) || {}).filter((id) => perms.users[id] && perms.users[id].role === "admin")])];
+/* everyone on the 👥 table has a page (Sherry 2026-12-02: all officers, not only admins) */
+const wsAdmins = (perms) => [...new Set([...ADMIN_IDS, ...Object.keys((perms && perms.users) || {}).filter((id) => perms.users[id])])];
 /* one person's responsibilities: { ev: [event ids], parts: { <event id>: "their part of it" }, duties: ["standing duty", …] } (an old plain list of ids still reads) */
 const wsOwn = (v) => { const o = Array.isArray(v) ? { ev: v } : v && typeof v === "object" ? v : {}; return { ev: Array.isArray(o.ev) ? o.ev : [], parts: o.parts && typeof o.parts === "object" ? o.parts : {}, duties: Array.isArray(o.duties) ? o.duties : [] }; };
 const wsName = (perms, id) => (perms.users && perms.users[id] && perms.users[id].name) || id;
 async function wsRoute(stub, user, body, token, role, perms) {
-  if (role !== "admin") return json({ error: "no_access" }, 403);
+  if (!role) return json({ error: "no_access" }, 403);   // any officer on the 👥 table
   const op = String(body.op || "get"), owner = user.id === ADMIN_IDS[0], isId = (v) => /^\d{15,21}$/.test(String(v));
   if (op === "get") {
     const uid = isId(body.uid) ? String(body.uid) : user.id;
