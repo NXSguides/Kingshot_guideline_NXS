@@ -88,6 +88,7 @@ const FEATURES = [
   ["Viking report tab (🪓 research)", /🪓 VIKING REPORT tab/, /vv: \[\{ s: "#vv_title", k: "vv01" \}/],
   ["Rally & Garrison report (⚔️ research)", /⚔️ RALLY & GARRISON report/, /rg: \[\{ s: "#rg_title", k: "rg01" \}\]/],
   ["Masters report (🎓 research)", /🎓 MASTERS report/, /ma: \[\{ s: "#ma_title", k: "ma01" \}\]/],
+  ["Workspace: tick 📅 Events to-dos in 🎯 My events (same tick) + Today card time line", /a tick there is the same tick as on 📅 Events/, /Tick a to-do here and it is ticked on 📅 Events too/],
   ["Workspace: 📝 notes under an event + 📋 text to copy", /📝 Notes can be put under one event \("Show under an event"\)/, /Edit a note to put it under an event/],
   ["Workspace: 👁️ Preview as shows that person's own workspace (read only)", /Preview as \(👥\) for someone, the 🗂️ My workspace tab shows that person's own page/, /Their 🗂️ My workspace shows as they see it \(read only\)/],
   ["Workspace 🔮 Sneak peek card (official event previews)", /🔮 Sneak peek \(Sparrow's page only\)/, /\{ s: "#ws_peek", k: "ws06" \}/],

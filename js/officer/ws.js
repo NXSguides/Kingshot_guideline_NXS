@@ -117,7 +117,7 @@ const evEn = (k) => { const e = evList().find((x) => x.id === k); return e ? e.e
 const timesOf = (k) => { try { const tm = ((EV().times && EV().times()) || {})[k]; return Array.isArray(tm) ? tm.filter(Boolean) : []; } catch (e) { return []; } };
 const todoTxt = (x, en) => String((!en && x[lang]) || x.en || x.zh || "").replace(/\*\*/g, "").trim();
 /* the officer to-dos of one run that fall on one day */
-const todosOn = (r, day, en) => { const e = evList().find((x) => x.id === r.k); return ((e && e.todo) || []).filter((x) => r.st + (Number(x.due) || 0) * DAY === day).map((x) => ({ at: x.at || "", txt: todoTxt(x, en) })).filter((x) => x.txt).sort((a, b) => (a.at || "99") < (b.at || "99") ? -1 : 1); };
+const todosOn = (r, day, en) => { const e = evList().find((x) => x.id === r.k); return ((e && e.todo) || []).map((x, i) => ({ x, i })).filter(({ x }) => r.st + (Number(x.due) || 0) * DAY === day).map(({ x, i }) => ({ at: x.at || "", txt: todoTxt(x, en), id: `${r.k}-${iso(r.st)}-${i}` })).filter((x) => x.txt).sort((a, b) => (a.at || "99") < (b.at || "99") ? -1 : 1); };
 /* runs of the given events that are on now or start within 2 days */
 function near(ids) { const today = utcDay(Date.now()); return runsOf(today - 40 * DAY, today + 3 * DAY).filter((r) => ids.includes(r.k) && r.en > today && r.st <= today + 2 * DAY).sort((a, b) => a.st - b.st); }
 /* Alliance Championship: registration closes on the run's last day — is Bear Hunt on that day, or only the day before? (Sherry 2026-11-23) */
@@ -147,6 +147,10 @@ function dueOn(d, day) {
   return out.sort((a, b) => (a.at || "99") < (b.at || "99") ? -1 : (a.at || "99") > (b.at || "99") ? 1 : 0);
 }
 const isDone = (d, x) => x.key ? !!d.done[x.key] : !!x.it.done;
+/* ✅ an officer to-do from 📅 Events: the same tick as on that tab (the person's own, kept on their devices) — 2026-12-02 */
+const evDone = (id) => { try { return !!(EV().done && EV().done(id)); } catch (e) { return false; } };
+const evTask = (x, label) => { const on = evDone(x.id), tx = `${x.at ? `⏰ <b>${esc(x.at)}</b> ` : ""}${label ? `<span class="muted">${esc(label)} · </span>` : ""}${esc(x.txt)}`;
+  return RO() ? `<div class="ws-evt">${x.at ? "" : "· "}${tx}</div>` : `<label class="ws-row ws-evt${on ? " done" : ""}" style="border:0;padding:2px 0"><input type="checkbox" data-evd="${esc(x.id)}"${on ? " checked" : ""}><span class="ws-tx">${tx}</span></label>`; };
 
 /* ---- cards ---- */
 function evCard() {
@@ -162,7 +166,7 @@ function evCard() {
     const n = Math.round((today - r.st) / DAY) + 1, tm = timesOf(r.k), bl = bearLine(r);
     h += `<div class="ws-ev"><div class="ws-evh"><b>${esc(evName(r.k))}</b> <span class="muted">${esc(r.st <= today ? t("day").replace("{a}", n).replace("{b}", r.days) : t("starts").replace("{n}", Math.round((r.st - today) / DAY)).replace("{d}", md(r.st)))}${tm.length ? " · " + esc(t("ours")) + " " + esc(tm.join(", ")) : ""}</span></div>${MYPARTS[r.k] ? `<div class="ws-part">${esc(MYPARTS[r.k])}</div>` : ""}`;
     for (let i = 0; i <= 1; i++) { const td = todosOn(r, today + i * DAY); if (!td.length) continue;
-      h += `<div class="ws-evd"><span class="ws-k">${esc(i ? t("tomorrow") : t("today"))}</span>${td.map((x) => `<div>${x.at ? `⏰ <b>${esc(x.at)}</b> ` : "· "}${esc(x.txt)}</div>`).join("")}</div>`; }
+      h += `<div class="ws-evd"><span class="ws-k">${esc(i ? t("tomorrow") : t("today"))}</span>${td.map((x) => evTask(x)).join("")}</div>`; }
     if (bl) h += `<div class="ws-evd">${esc(bl)}</div>`;
     const nt = (D ? D.items : []).filter((x) => x.k === "once" && x.ev === r.k && !x.done);
     if (nt.length) h += `<div class="ws-evd"><span class="ws-k">${esc(t("nEvNotes"))}</span>${nt.map((x) => `<div class="ws-evn">${noteTx(x)}${x.note ? `<small>${esc(x.note)}</small>` : ""}</div>`).join("")}</div>`;
@@ -246,9 +250,11 @@ function annCard(d) {
 }
 function todayCard(d) {
   const today = utcDay(Date.now()), due = dueOn(d, today);
+  const cal = runsOf(today - 40 * DAY, today + DAY).filter((r) => MYEV.includes(r.k) && r.st <= today && r.en > today).flatMap((r) => todosOn(r, today).map((x) => ({ cal: x, r, at: x.at })));
+  const all = [...due, ...cal].sort((a, b) => (a.at || "99") < (b.at || "99") ? -1 : (a.at || "99") > (b.at || "99") ? 1 : 0);
   const row = (x) => { const it = x.it, on = isDone(d, x);
     return `<div class="ws-it${on ? " done" : ""}"><label class="ws-row" style="flex:1;border:0;padding:0"><input type="checkbox" data-tick="${esc(x.key || "")}" data-id="${esc(it.id)}"${on ? " checked" : ""}><span class="ws-tx">${x.at ? `<b>${esc(x.at)}</b> ` : ""}${esc(it.text)}${it.k === "event" ? ` <span class="muted">· ${esc(evName(it.ev))}</span>` : ""}${x.late ? ` <span class="ws-late">${esc(t("late"))} ${esc(it.date.slice(5))}</span>` : ""}${it.note ? `<small>${esc(it.note)}</small>` : ""}</span></label><span class="ws-bt"><button type="button" class="btn small" data-edit="${esc(it.id)}">${t("edit")}</button></span></div>`; };
-  return `<div class="card" id="ws_today"><h2>${esc(t("todayC"))} · ${esc(md(today))} <span class="muted" style="font-weight:400">(${esc(t("utc"))})</span></h2>${due.length ? due.map(row).join("") : `<div class="muted">${esc(t("none"))}</div>`}
+  return `<div class="card" id="ws_today"><h2>${esc(t("todayC"))} · ${esc(md(today))} <span class="muted" style="font-weight:400">(${esc(t("utc"))})</span></h2>${all.length ? all.map((x) => (x.cal ? `<div class="ws-it">${evTask(x.cal, "📅 " + evName(x.r.k))}</div>` : row(x))).join("") : `<div class="muted">${esc(t("none"))}</div>`}
     <div class="row" style="margin-top:8px"><button type="button" class="btn small" id="ws_rep">${esc(t("rep"))}</button></div></div>`;
 }
 /* one simple list of a kind: tick, quick add, edit, delete */
@@ -306,6 +312,7 @@ function wire(d) {
     for (const k of ev) { const p = root.querySelector(`input[data-pp="${k}"]`); if (p && p.value.trim()) parts[k] = p.value.trim(); }
     const duties = $("ws_pkDuty").value.split("\n").map((x) => x.trim()).filter(Boolean);
     const j = await call("owners", { ...(VIEW ? { uid: VIEW } : {}), ev, parts, duties }); if (j) { MYEV = j.mine || ev; MYPARTS = j.parts || parts; MYDUTY = j.duties || duties; if (VIEW) OWNERS[VIEW] = MYEV; PICK = false; } render(); };
+  on("input[data-evd]", "onchange", (el) => { try { EV().setDone && EV().setDone(el.dataset.evd, el.checked); } catch (e) {} render(); });
   on("[data-cp]", "onclick", async (b) => { const it = D.items.find((x) => x.id === b.dataset.cp); if (!it) return; const old = b.textContent;
     try { await navigator.clipboard.writeText(it.text); b.textContent = t("copied"); } catch (e) { const r = document.createRange(), box = b.previousElementSibling; r.selectNodeContents(box); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); b.textContent = t("sel"); }
     setTimeout(() => { b.textContent = old; }, 1800); });
