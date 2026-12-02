@@ -541,7 +541,8 @@ async function officerGate() {
     const r = await discordMe(dtok);
     if (r.ok) {
       try { localStorage.setItem(DISCORD_LS, r.token); } catch (e) {}
-      OFFICER.user = r.user; OFFICER.msgRead = !!r.mr;   // 💌 Little Sparrow's personal message was already shown to this person (kept with the login, for every device)
+      OFFICER.user = r.user; OFFICER.msgRead = !!r.mr; OFFICER.msgVer = r.mv || "";   /* 📣 the last message-for-everyone this person saw */
+      OFFICER.msgVerSeen = (v) => { OFFICER.msgVer = v; let t = null; try { t = localStorage.getItem(DISCORD_LS); } catch (e) {} if (t) discordMe(t, { msgVer: v }); };   // 💌 Little Sparrow's personal message was already shown to this person (kept with the login, for every device)
       OFFICER.msgSeen = () => { OFFICER.msgRead = true; let t = null; try { t = localStorage.getItem(DISCORD_LS); } catch (e) {} if (t) discordMe(t, { msgRead: true }); };
       try { localStorage.setItem("nxs-discord-user", JSON.stringify(r.user || {})); } catch (e) {}   // ⏰ the timer panel reads who this is (🛠️ reminders picked on the 👥 tab)
       const s = officerStore(); if (!s.author) { s.author = r.user.name; try { localStorage.setItem(OFFICER_LS, JSON.stringify(s)); } catch (e) {} }

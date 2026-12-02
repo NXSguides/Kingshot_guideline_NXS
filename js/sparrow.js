@@ -1616,7 +1616,33 @@
   ];
   const me = () => { try { return JSON.parse(ls.get("nxs-discord-user") || "null"); } catch (e) { return null; } };
   const messageFor = (u) => u && MESSAGES.find((m) => (m.id && m.id === String(u.id)) || (!m.id && m.match.test(String(u.name || "")) ) || null);
-  const msgKey = (m) => "msg:" + (m.id || m.match.source);
+  const msgKey = (m) => "msg:" + (m.v || m.id || m.match.source);
+  /* 📣 one message for every officer (Sherry 2026-12-02: "leave everyone a message — the new workspace is online"). Shown once per person
+     (its version name is kept with the login, like the personal ones), in the person's own language: BLANG = the language they play in
+     (from the roster), anyone else gets the page language. Sparrow herself is skipped; 👁️ Preview as plays it for her. */
+  const BROADCAST = { v: "ws-2026-12-02", lines: {
+    en: [["hi", "Hi hi. THAT Sparrow sent me with news."], ["pop", "A new feature is online: 🗂️ My workspace."],
+      ["teacher", "She put everyone's responsibilities in there, so you can see your own events and what to do for them."],
+      ["tilt", "There are also a few odd extras in it. Those are mostly for her own use."], ["point", "It is the 🗂️ My workspace tab at the top. Have a look when you can."]],
+    zh: [["hi", "嗨嗨，那個麻雀派我來報告消息。"], ["pop", "新功能上線了：🗂️ 我的工作區。"],
+      ["teacher", "她把大家的工作職責都放進去了，你可以看到自己負責的活動和要做的事。"],
+      ["tilt", "裡面還有一些有的沒的功能，那些主要是她自己要用的。"], ["point", "就是上面的 🗂️ 我的工作區分頁，有空去看看。"]],
+    ko: [["hi", "안녕 안녕. 그 Sparrow가 소식을 전하라고 나를 보냈어."], ["pop", "새 기능이 올라왔어: 🗂️ 내 작업 공간."],
+      ["teacher", "모두의 담당 업무를 거기에 넣어 두었어. 네가 맡은 이벤트와 할 일을 볼 수 있어."],
+      ["tilt", "그 밖에 자잘한 기능도 몇 가지 있는데, 그건 주로 그 Sparrow가 쓰려고 넣은 거야."], ["point", "위쪽의 🗂️ 내 작업 공간 탭이야. 시간 날 때 한번 봐."]],
+    pt: [["hi", "Oi oi. A Sparrow de verdade me mandou com novidades."], ["pop", "Tem função nova no ar: 🗂️ Meu espaço."],
+      ["teacher", "Ela colocou lá as responsabilidades de todo mundo, então você vê os seus eventos e o que fazer em cada um."],
+      ["tilt", "Também tem umas coisinhas extras. Essas são mais para uso dela."], ["point", "É a aba 🗂️ Meu espaço lá em cima. Dê uma olhada quando puder."]],
+    ar: [["hi", "مرحبًا مرحبًا. Sparrow تلك أرسلتني بخبر."], ["pop", "ميزة جديدة أصبحت متاحة: 🗂️ مساحتي."],
+      ["teacher", "وضعت فيها مسؤوليات الجميع، فترى فعالياتك وما عليك فعله فيها."],
+      ["tilt", "وفيها أيضًا بعض الإضافات الصغيرة، وهي في الغالب لاستخدامها هي."], ["point", "هي تبويب 🗂️ مساحتي في الأعلى. ألقِ نظرة عندما تستطيع."]] } };
+  const BLANG = { "961642100150124555": "ko", "1526789098210197638": "ko" };
+  const broadcastFor = (u) => { if (!IS_OFFICER || !u || !BROADCAST || String(u.id) === String(OFFICER.OWNER)) return null;
+    const l = BLANG[String(u.id)] || (BLANG_ALL.has(String(u.id)) ? "en" : lang()); return { v: BROADCAST.v, lines: BROADCAST.lines[l] || BROADCAST.lines.en }; };
+  const BLANG_ALL = new Set(["762827904341246013", "1240788094672834623", "741447079804797041", "1525666601456767171", "706153853460021341", "223205197130891274", "727969433540100196"]);   // these play in English
+  /* what 💌 in the sparrow's menu replays: the newest thing this person was given */
+  const latestFor = (u) => broadcastFor(u) || messageFor(u);
+
   const isRead = (m) => (ls.get(READ_LS) || "").split("|").includes(msgKey(m));
   const markRead = (m) => ls.set(READ_LS, (ls.get(READ_LS) || "") + "|" + msgKey(m));
 
@@ -2860,7 +2886,7 @@
     const g = document.getElementById("aiGreet"); if (!g) return;
     const old = g.querySelector(".sp-ai-sec"); if (old) old.remove();
     const tabs = [...document.querySelectorAll(".tabs a[data-tab]")].filter((a) => !a.hidden && OTOURS[a.dataset.tab]);
-    const mine = messageFor(OFFICER.user);
+    const mine = latestFor(OFFICER.user);
     const d = document.createElement("div"); d.className = "sp-ai-sec";
     d.innerHTML = `<div class="ai-grp">🐦 ${esc(ot("pick"))}</div><div class="ai-chips">${tabs.map((a) => `<button type="button" class="ai-chip" data-otour="${a.dataset.tab}">${esc(ot(a.dataset.tab))}</button>`).join("")}${mine ? `<button type="button" class="ai-chip" data-omsg="1">${esc(ot("msgs"))}</button>` : ""}</div>`;
     const hint = g.querySelector(".ai-hint"); if (hint) hint.before(d); else g.appendChild(d);
@@ -2893,7 +2919,7 @@
     const b = e.target.closest("[data-otour], [data-omsg]"); if (!b || !IS_OFFICER) return;
     e.preventDefault(); if (window.NXSAI && NXSAI.panel) NXSAI.panel.hidden = true; hush(); clearTarget();
     if (b.dataset.otour) runOfficerTour(b.dataset.otour);
-    else if (!busy) { const m = messageFor(OFFICER.user); if (m) { busy = true; await playMessage(m, true); busy = false; } }
+    else if (!busy) { const m = latestFor(OFFICER.user); if (m) { busy = true; await playMessage(m, true); busy = false; } }
   });
   window.addEventListener("nxs-perms", () => { if (IS_OFFICER) addOfficerAISection(); });
   window.addEventListener("nxs-ai-lang", () => { if (IS_OFFICER) addOfficerAISection(); });
@@ -2978,7 +3004,7 @@
     window.addEventListener("nxs-perms", async () => {
       const pv = OFFICER.previewAs || null; if (pv === lastPv) return; lastPv = pv;
       if (!pv || busy || root.hidden) return;
-      const m = messageFor({ id: pv }); if (!m) return;
+      const m = broadcastFor({ id: pv }) || messageFor({ id: pv }); if (!m) return;
       await wait(600); busy = true; await playMessage(m, true); busy = false;
     });
   }
@@ -2988,7 +3014,10 @@
     const gate = document.getElementById("gate");
     await new Promise((r) => { const tick = setInterval(() => { if ((!gate || gate.hidden) && OFFICER.user) { clearInterval(tick); r(); } }, 500); });
     root.hidden = false; pos = perchPoint(); place(); faceIn(); state = "menu";   // (not "off": the resize re-perch and the watchdog only run for a live bird)
-    const u = OFFICER.user, m = messageFor(u);
+    const u = OFFICER.user, m = messageFor(u), bc = broadcastFor(u);
+    // 📣 the message for everyone: once per person (the login remembers its version), before anything else
+    if (bc && OFFICER.msgVer === bc.v && !isRead(bc)) markRead(bc);
+    if (bc && !isRead(bc)) { if (OFFICER.msgVerSeen) OFFICER.msgVerSeen(bc.v); if (m && !isRead(m)) { markRead(m); if (OFFICER.msgSeen) OFFICER.msgSeen(); } await playMessage(bc); return; }
     // 💌 shown once per person, not once per browser: the login remembers it too (a browser that forgot, or another device, used to play it again)
     if (m && OFFICER.msgRead && !isRead(m)) markRead(m);
     if (m && isRead(m) && !OFFICER.msgRead && OFFICER.msgSeen) OFFICER.msgSeen();

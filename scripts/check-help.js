@@ -88,6 +88,7 @@ const FEATURES = [
   ["Viking report tab (🪓 research)", /🪓 VIKING REPORT tab/, /vv: \[\{ s: "#vv_title", k: "vv01" \}/],
   ["Rally & Garrison report (⚔️ research)", /⚔️ RALLY & GARRISON report/, /rg: \[\{ s: "#rg_title", k: "rg01" \}\]/],
   ["Masters report (🎓 research)", /🎓 MASTERS report/, /ma: \[\{ s: "#ma_title", k: "ma01" \}\]/],
+  ["Little Sparrow: 📣 one message for every officer (My workspace is online)", /📣 Little Sparrow told every officer once \(2026-12-02\)/, /A new feature is online: 🗂️ My workspace\./],
   ["Workspace: 👥 sharing notes (see / edit) and the sign-up (see only)", /👥 Sharing \(2026-12-02\): a note can be shared with chosen officers/, /\{ s: "#ws_shared", k: "ws08" \}/],
   ["Workspace: 🏯 Sanctuary Battle sign-up card (pick, hours, messages to copy, Friday final times)", /🏯 Sanctuary Battle sign-up \(a card on Sparrow's page/, /\{ s: "#ws_sb", k: "ws07" \}/],
   ["Workspace: 👥 co-owners of each event and their parts", /a folded line lists the other officers responsible for the same event/, /👥 under an event shows who else is responsible/],
