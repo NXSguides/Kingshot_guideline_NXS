@@ -1621,21 +1621,21 @@
      (its version name is kept with the login, like the personal ones), in the person's own language: BLANG = the language they play in
      (from the roster), anyone else gets the page language. Sparrow herself is skipped; 👁️ Preview as plays it for her. */
   const BROADCAST = { v: "ws-2026-12-02", lines: {
-    en: [["hi", "Hi hi. THAT Sparrow sent me with news."], ["pop", "A new feature is online: 🗂️ My workspace."],
+    en: [["hi", "Hi hi. THAT Sparrow sent me with news."], ["hop", "A new feature is online: 🗂️ My workspace."],
       ["teacher", "She put everyone's responsibilities in there, so you can see your own events and what to do for them."],
-      ["tilt", "There are also a few odd extras in it. Those are mostly for her own use."], ["point", "It is the 🗂️ My workspace tab at the top. Have a look when you can."]],
-    zh: [["hi", "嗨嗨，那個麻雀派我來報告消息。"], ["pop", "新功能上線了：🗂️ 我的工作區。"],
+      ["tilt", "There are also a few odd extras in it. Those are mostly for her own use."], ["point", "It is the 🗂️ My workspace tab at the top. Have a look when you can.", "#wsTab"]],
+    zh: [["hi", "嗨嗨，那個麻雀派我來報告消息。"], ["hop", "新功能上線了：🗂️ 我的工作區。"],
       ["teacher", "她把大家的工作職責都放進去了，你可以看到自己負責的活動和要做的事。"],
-      ["tilt", "裡面還有一些有的沒的功能，那些主要是她自己要用的。"], ["point", "就是上面的 🗂️ 我的工作區分頁，有空去看看。"]],
-    ko: [["hi", "안녕 안녕. 그 Sparrow가 소식을 전하라고 나를 보냈어."], ["pop", "새 기능이 올라왔어: 🗂️ 내 작업 공간."],
+      ["tilt", "裡面還有一些有的沒的功能，那些主要是她自己要用的。"], ["point", "就是上面的 🗂️ 我的工作區分頁，有空去看看。", "#wsTab"]],
+    ko: [["hi", "안녕 안녕. 그 Sparrow가 소식을 전하라고 나를 보냈어."], ["hop", "새 기능이 올라왔어: 🗂️ 내 작업 공간."],
       ["teacher", "모두의 담당 업무를 거기에 넣어 두었어. 네가 맡은 이벤트와 할 일을 볼 수 있어."],
-      ["tilt", "그 밖에 자잘한 기능도 몇 가지 있는데, 그건 주로 그 Sparrow가 쓰려고 넣은 거야."], ["point", "위쪽의 🗂️ 내 작업 공간 탭이야. 시간 날 때 한번 봐."]],
-    pt: [["hi", "Oi oi. A Sparrow de verdade me mandou com novidades."], ["pop", "Tem função nova no ar: 🗂️ Meu espaço."],
+      ["tilt", "그 밖에 자잘한 기능도 몇 가지 있는데, 그건 주로 그 Sparrow가 쓰려고 넣은 거야."], ["point", "위쪽의 🗂️ 내 작업 공간 탭이야. 시간 날 때 한번 봐.", "#wsTab"]],
+    pt: [["hi", "Oi oi. A Sparrow de verdade me mandou com novidades."], ["hop", "Tem função nova no ar: 🗂️ Meu espaço."],
       ["teacher", "Ela colocou lá as responsabilidades de todo mundo, então você vê os seus eventos e o que fazer em cada um."],
-      ["tilt", "Também tem umas coisinhas extras. Essas são mais para uso dela."], ["point", "É a aba 🗂️ Meu espaço lá em cima. Dê uma olhada quando puder."]],
-    ar: [["hi", "مرحبًا مرحبًا. Sparrow تلك أرسلتني بخبر."], ["pop", "ميزة جديدة أصبحت متاحة: 🗂️ مساحتي."],
+      ["tilt", "Também tem umas coisinhas extras. Essas são mais para uso dela."], ["point", "É a aba 🗂️ Meu espaço lá em cima. Dê uma olhada quando puder.", "#wsTab"]],
+    ar: [["hi", "مرحبًا مرحبًا. Sparrow تلك أرسلتني بخبر."], ["hop", "ميزة جديدة أصبحت متاحة: 🗂️ مساحتي."],
       ["teacher", "وضعت فيها مسؤوليات الجميع، فترى فعالياتك وما عليك فعله فيها."],
-      ["tilt", "وفيها أيضًا بعض الإضافات الصغيرة، وهي في الغالب لاستخدامها هي."], ["point", "هي تبويب 🗂️ مساحتي في الأعلى. ألقِ نظرة عندما تستطيع."]] } };
+      ["tilt", "وفيها أيضًا بعض الإضافات الصغيرة، وهي في الغالب لاستخدامها هي."], ["point", "هي تبويب 🗂️ مساحتي في الأعلى. ألقِ نظرة عندما تستطيع.", "#wsTab"]] } };
   const BLANG = { "961642100150124555": "ko" };
   const broadcastFor = (u) => { if (!IS_OFFICER || !u || !BROADCAST || String(u.id) === String(OFFICER.OWNER)) return null;
     const l = BLANG[String(u.id)] || (BLANG_ALL.has(String(u.id)) ? "en" : lang()); return { v: BROADCAST.v, l: BROADCAST.lines[l] ? l : "en", lines: BROADCAST.lines[l] || BROADCAST.lines.en }; };
@@ -3046,9 +3046,17 @@
     busy = true; if (IS_OFFICER && !targetEl && !flying) { pos = perchPoint(); place(); faceIn(); }
     try { sessionStorage.setItem("nxs-sparrow-msgshown", msgKey(m)); } catch (e) {}   // plays by itself once per visit, and again next visit until the reader ticks ✅ (💌 in the sparrow's menu replays it any time)
     m.lines.forEach(([clip]) => preload(clip)); preload("heart"); await play("pop");
-    let i = 0, done = false;
+    let i = 0, done = false, turn = 0, moving = false;
     const showLine = async () => {
-      const [clip, text] = m.lines[i], last = i === m.lines.length - 1;
+      const [clip, text, sel] = m.lines[i], last = i === m.lines.length - 1, my = ++turn;
+      const el = sel && document.querySelector(sel), there = el && shown(el);
+      moving = true;
+      if (there) {   // this line is about something on the page → fly over and point at it
+        hush(); el.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" }); await wait(450); if (my !== turn) return;
+        const p = pointAt(el); await flyTo(p.x, p.y); if (my !== turn) return;
+        setFacing(p.side === "r" || (p.side === "top" && p.x > p.cx) ? "l" : "r"); highlight(el);
+      } else if (targetEl) { hush(); clearTarget(); await goHome(); if (my !== turn) return; }
+      moving = false;
       say(`<div class="sp-msg" dir="auto">${esc(text)}</div><div class="sp-from">${esc((m.l && T[m.l] && T[m.l].from) || t("from"))} · ${i + 1}/${m.lines.length}</div>
         <div class="sp-nav"><button type="button" data-n="-1" ${i ? "" : "disabled"}>‹</button>${last ? `<button type="button" class="sp-main" data-m="got">${esc(IS_OFFICER ? (m.l && T[m.l] && T[m.l].gotAll) || t("gotAll") : t("got"))}</button>` : `<button type="button" class="sp-main" data-n="1">›</button>`}</div>`, { foot: false });
       bubble.querySelectorAll("[data-n]").forEach((b) => b.onclick = () => go(+b.dataset.n));
@@ -3060,8 +3068,9 @@
     const ts = (e) => { x0 = e.touches[0].clientX; }, te = (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); };
     bubble.addEventListener("touchstart", ts, { passive: true }); bubble.addEventListener("touchend", te);
     await showLine();
-    await new Promise((r) => { const tick = setInterval(() => { if (done || bubble.hidden) { clearInterval(tick); r(); } }, 150); });
+    await new Promise((r) => { const tick = setInterval(() => { if (done || (bubble.hidden && !flying && !moving)) { clearInterval(tick); r(); } }, 150); });
     bubble.removeEventListener("touchstart", ts); bubble.removeEventListener("touchend", te);
+    turn++; if (targetEl) { hush(); clearTarget(); await goHome(); }
     if (!preview && (done || !IS_OFFICER)) { markRead(m); if (IS_OFFICER && done) { if (m.v) { if (OFFICER.msgVerSeen) OFFICER.msgVerSeen(m.v); } else if (OFFICER.msgSeen) OFFICER.msgSeen(); } }   // ✅ ticked → read, for every device
     hush(); if (done) await play("heart"); await play("idle", { squash: false }); busy = false;
   }
