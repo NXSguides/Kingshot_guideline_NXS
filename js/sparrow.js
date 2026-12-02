@@ -1636,10 +1636,10 @@
     ar: [["hi", "مرحبًا مرحبًا. Sparrow تلك أرسلتني بخبر."], ["pop", "ميزة جديدة أصبحت متاحة: 🗂️ مساحتي."],
       ["teacher", "وضعت فيها مسؤوليات الجميع، فترى فعالياتك وما عليك فعله فيها."],
       ["tilt", "وفيها أيضًا بعض الإضافات الصغيرة، وهي في الغالب لاستخدامها هي."], ["point", "هي تبويب 🗂️ مساحتي في الأعلى. ألقِ نظرة عندما تستطيع."]] } };
-  const BLANG = { "961642100150124555": "ko", "1526789098210197638": "ko" };
+  const BLANG = { "961642100150124555": "ko" };
   const broadcastFor = (u) => { if (!IS_OFFICER || !u || !BROADCAST || String(u.id) === String(OFFICER.OWNER)) return null;
     const l = BLANG[String(u.id)] || (BLANG_ALL.has(String(u.id)) ? "en" : lang()); return { v: BROADCAST.v, lines: BROADCAST.lines[l] || BROADCAST.lines.en }; };
-  const BLANG_ALL = new Set(["762827904341246013", "1240788094672834623", "741447079804797041", "1525666601456767171", "706153853460021341", "223205197130891274", "727969433540100196"]);   // these play in English
+  const BLANG_ALL = new Set(["1526789098210197638", "762827904341246013", "1240788094672834623", "741447079804797041", "1525666601456767171", "706153853460021341", "223205197130891274", "727969433540100196"]);   // these play in English
   /* what 💌 in the sparrow's menu replays: the newest thing this person was given */
   const latestFor = (u) => broadcastFor(u) || messageFor(u);
 
