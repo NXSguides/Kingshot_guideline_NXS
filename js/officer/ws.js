@@ -118,7 +118,15 @@ const evEn = (k) => { const e = evList().find((x) => x.id === k); return e ? e.e
 const timesOf = (k) => { try { const tm = ((EV().times && EV().times()) || {})[k]; return Array.isArray(tm) ? tm.filter(Boolean) : []; } catch (e) { return []; } };
 const todoTxt = (x, en) => String((!en && x[lang]) || x.en || x.zh || "").replace(/\*\*/g, "").trim();
 /* the officer to-dos of one run that fall on one day */
-const todosOn = (r, day, en) => { const e = evList().find((x) => x.id === r.k); return ((e && e.todo) || []).map((x, i) => ({ x, i })).filter(({ x }) => r.st + (Number(x.due) || 0) * DAY === day).map(({ x, i }) => ({ at: x.at || "", txt: todoTxt(x, en), id: `${r.k}-${iso(r.st)}-${i}` })).filter((x) => x.txt).sort((a, b) => (a.at || "99") < (b.at || "99") ? -1 : 1); };
+const todosOn = (r, day, en) => { const e = evList().find((x) => x.id === r.k); return ((e && e.todo) || []).map((x, i) => ({ x, i })).filter(({ x }) => r.st + (Number(x.due) || 0) * DAY === day).map(({ x, i }) => ({ at: x.at || "", txt: todoTxt(x, en), id: `${r.k}-${iso(r.st)}-${i}` })).filter((x) => x.txt && forMe(r.k, x.txt)).sort((a, b) => (a.at || "99") < (b.at || "99") ? -1 : 1); };
+/* a to-do that names one part of an event (BT1 / BT2 / BT3, lane L1 / L2) is for the person whose part of that event names it:
+   someone with "BT2" in their Bear Hunt part does not get the BT1 and BT3 lines. A part that names none of them → everything shows. (Sherry 2026-12-03) */
+const PARTS_RE = /\b(BT[1-3]|L[12])\b/g;
+function forMe(k, txt) {
+  const want = String(txt).match(PARTS_RE), mine = String(MYPARTS[k] || "").match(PARTS_RE);
+  if (!want || !mine) return true;
+  return ["BT", "L"].every((f) => { const w = want.filter((x) => x.startsWith(f)), m = mine.filter((x) => x.startsWith(f)); return !w.length || !m.length || w.some((x) => m.includes(x)); });
+}
 /* runs of the given events that are on now or start within 2 days */
 function near(ids) { const today = utcDay(Date.now()); return runsOf(today - 40 * DAY, today + 3 * DAY).filter((r) => ids.includes(r.k) && r.en > today && r.st <= today + 2 * DAY).sort((a, b) => a.st - b.st); }
 /* Alliance Championship: registration closes on the run's last day — is Bear Hunt on that day, or only the day before? (Sherry 2026-11-23) */
