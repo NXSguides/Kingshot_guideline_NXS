@@ -486,7 +486,7 @@ NEWER TOOLS (officers)
 [watch] - 🕵️ Watch → "🔄 Update roster now" (立即更新名單, under the update time): fetches every member from MightPulse again right away (power, Mystic Trial, castle X:Y…) — the same job as the daily 20:13 UTC update; about 5 minutes, then the table updates by itself. Shared with the same button on 🚚 Move (one request, both pages get the new roster).
 [move] - 🚚 Move (搬家, its own tab): only admins see it unless the 👥 table gives it. Load the moving plan: Kingshot Mapper (ksmapper.pages.dev) → Export → CSV file, cities labelled with member names (a .json from another planner also works; with several alliances in one file, ours is found by colour), "🧭 Move steps" (搬家步驟) and the moving table: each member's current X:Y → new spot (tap to copy), ✓ Moved, progress bar, "Only not moved yet". A member whose current position in 👥 Member positions already equals the new spot gets ✅ automatically. "➕ Add / change a spot" gives someone a spot or moves them; their old spot becomes free. "🧭 Move steps" lists the plan in order from the banner labels in the CSV: road R1… → early hive banners P1… / take down KILL banners → move the HQ → stage 1 S1-… → BT2-side members move → stage 2 S2-… → BT1-side members move → Bear Traps last; ▶ marks the current step. ✅ comes by itself when the map already shows it (our banner standing at that X Y on 🗺️ Map, the HQ / a Bear Trap / a member already at the new X Y); officers with the move edit right tap an item to tick it by hand, then 💾 Save. Under the steps: banners standing + blueprint banners still to build against the 285 limit, with a warning to take down old banners first when it is over. Blueprint CSV labels on banners: R1… road, P1… early hive banners, S1-1… stage 1, S2-1… stage 2, "KILL TTT" = another alliance's banner to take down; Bear Traps labelled "Bear Trap 1" / "Bear Trap 2".
 [board] - 💬 Board: in a post, the reader's own @name and @all show in a different colour from the other mentions, so a person finds their own name in a long list.
-[board] - 💬 Board (討論板): a message is posted at once with only the original. "🌐 Translate for everyone" (翻譯給所有人, a tick box next to Post / Reply, off by default, remembered on that device) translates it into 中文 / English / Português / العربية / 한국어 in the background — the post appears at once and switches to each reader's language by itself when done. Without it, readers whose language differs see "🌐 Translate to …" (翻成…) under the post: it translates that one post into their language and keeps it, so the next reader of that language sees it at once. Editing a post that had translations translates it again in the background. If a post stays on "being translated" or shows that it was not translated, 🔁 Translate again (重新翻譯) under it starts the translation again without touching the text. (Sparrow only: ✍️ Paste translations (貼上翻譯) under her own posts puts in translations written outside, without using the translator.) Messages from before this change keep all their translations; @ mentions, 📋 Assign to (makes a task with ✅ Done), 🖼️ pictures, 📌 Set as decision. "Tasks for you" lists what you were assigned or @'d in.
+[board] - 💬 Board (討論板): a message is posted at once with only the original. "🌐 Translate for everyone" (翻譯給所有人, a tick box next to Post / Reply, off by default, remembered on that device) translates it into 中文 / English / 한국어 in the background (Português and العربية are off for now, since 2026-12-03: readers in those languages use the 🌐 Translate to … button under the post) — the post appears at once and switches to each reader's language by itself when done. Without it, readers whose language differs see "🌐 Translate to …" (翻成…) under the post: it translates that one post into their language and keeps it, so the next reader of that language sees it at once. Editing a post that had translations translates it again in the background. If a post stays on "being translated" or shows that it was not translated, 🔁 Translate again (重新翻譯) under it starts the translation again without touching the text. (Sparrow only: ✍️ Paste translations (貼上翻譯) under her own posts puts in translations written outside, without using the translator.) Messages from before this change keep all their translations; @ mentions, 📋 Assign to (makes a task with ✅ Done), 🖼️ pictures, 📌 Set as decision. "Tasks for you" lists what you were assigned or @'d in.
 [ranking] - 📊 Ranking → ② Participants & ranking → ✅ Registration (報名確認, from Nia's SS & TAC Registration Tracker): next to each ticked name tap ⏳ to cycle ✅ confirmed → ❌ can't come → ⏳ no reply; 🟡 = safe player, registered without waiting for a reply (Nia's yellow; one list remembered for every plan). The line above the list counts ✅ confirmed + 🟡 safe with no reply = can be registered; "📋 Copy list" can copy only those, or only the not-replied names (to ping them). Replies are saved with the shared plan.
 [ranking] - 📊 Roster has NO 🐻 BT groups any more (taken off 2026-11-11, Sherry: not needed there). BT1 / BT2 marks are ticked only in 🚚 Move → the moving table.
 [attend] - 📋 Attendance → ① Registration (lists made from a plan since 2026-10-30): shows each person's reply and 🟡 from the Ranking plan (set there; 🔄 Update from the plan brings changes in), with the same counts and copy buttons. Only registered people (✅, or 🟡 not ❌) appear in ② and can count as a miss.
@@ -1545,6 +1545,9 @@ export class PushTimers extends DurableObject {
    Every message is translated into the R4/R5 languages (BOARD_LANGS) with the game's own terms from data/terms.js;
    the original is always kept. Stored in the PushTimers Durable Object (tables bt / bp). */
 const BOARD_LANGS = ["zh", "en", "pt", "ar", "ko"];
+/* "Translate for everyone" makes only these (Sherry 2026-12-03: no need for Portuguese and Arabic right now, five every time is too much).
+   A reader in another board language still gets 🌐 Translate to … under the post, which makes that one language when asked. */
+const BOARD_AUTO = ["zh", "en", "ko"];
 const TERM_COL = { en: 0, zh: 1, ko: 2, de: 3, fr: 4, pt: 5, tr: 6, id: 7, ru: 8, th: 9, ar: 10, es: 11 };
 let termRows = { rows: null, at: 0 };
 async function getTermRows() {
@@ -1571,7 +1574,7 @@ async function boardTranslate(env, title, text) {
   const plain = { ok: false, text: { orig: text }, ...(title ? { title: { orig: title } } : {}) };
   if (!env.GEMINI_API_KEY) return plain;
   let terms = ""; try { terms = termTable(await getTermRows(), (title || "") + "\n" + text); } catch (e) {}
-  const langList = BOARD_LANGS.map((l) => `"${l}" = ${LANG_NAMES[l]}`).join(", ");
+  const langList = BOARD_AUTO.map((l) => `"${l}" = ${LANG_NAMES[l]}`).join(", ");
   const system = [
     "You are the translator for the officers (R4/R5) of the NXS alliance in the mobile game Kingshot. They write in different languages; each officer reads the board in their own.",
     `Languages: ${langList}.`,
@@ -1584,11 +1587,11 @@ async function boardTranslate(env, title, text) {
   // the task itself goes in the user turn (small models follow it better there than in the system text)
   const ask = (label, body) => [
     `Translate this ${label} into ALL of these languages: ${langList}. Every field must be written in that field's language —`,
-    `"en" must be English text, "pt" must be Portuguese text, "zh" must be Traditional Chinese text, "ar" must be Arabic text, "ko" must be Korean text. Only the language the ${label} is already written in keeps the original wording.`,
-    `Reply with JSON only, exactly this shape: {"src": "<ISO code of the language the ${label} is written in>", ${BOARD_LANGS.map((l) => `"${l}": "..."`).join(", ")}}`,
+    `${BOARD_AUTO.map((l) => `"${l}" must be ${LANG_NAMES[l]} text`).join(", ")}. Only the language the ${label} is already written in keeps the original wording.`,
+    `Reply with JSON only, exactly this shape: {"src": "<ISO code of the language the ${label} is written in>", ${BOARD_AUTO.map((l) => `"${l}": "..."`).join(", ")}}`,
     "", label.toUpperCase() + ":", body,
   ].join("\n");
-  const schema = { type: "object", properties: { src: { type: "string" }, ...Object.fromEntries(BOARD_LANGS.map((l) => [l, { type: "string" }])) }, required: ["src", ...BOARD_LANGS] };   // every language listed (ar and ko were missing here until 2026-12-02 → the request was refused, and the plain retry often came back without them)
+  const schema = { type: "object", properties: { src: { type: "string" }, ...Object.fromEntries(BOARD_AUTO.map((l) => [l, { type: "string" }])) }, required: ["src", ...BOARD_AUTO] };   // every language listed (ar and ko were missing here until 2026-12-02 → the request was refused, and the plain retry often came back without them)
   const cjk = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g;
   const errs = [];
   // one call per piece (title, text); a result is accepted only if the other languages really differ from the original
@@ -1603,9 +1606,9 @@ async function boardTranslate(env, title, text) {
       try { const raw = r.answer.replace(/^```(?:json)?\s*|\s*```$/g, ""); j = JSON.parse(raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1)); }
       catch (e) { errs.push(m + ": bad JSON (" + String(r.answer).slice(0, 60) + ")"); continue; }
       const src = String(j.src || "").toLowerCase().slice(0, 5), x = { orig: body, src };
-      for (const l of BOARD_LANGS) if (typeof j[l] === "string" && j[l].trim()) x[l] = j[l].trim();
+      for (const l of BOARD_AUTO) if (typeof j[l] === "string" && j[l].trim()) x[l] = j[l].trim();
       // sanity: the non-source languages must not just repeat the original, and en/pt must not be CJK text
-      const others = BOARD_LANGS.filter((l) => l !== src);
+      const others = BOARD_AUTO.filter((l) => l !== src);
       const mostlyCjk = (t) => (t.match(cjk) || []).length * 2 > t.replace(/[\s\d\p{P}]/gu, "").length;   // more than half of the letters
       const share = (t, re) => (t.match(re) || []).length / Math.max(1, t.replace(/[\s\d\p{P}\p{S}]/gu, "").length);
       const arab = /[\u0600-\u06ff]/g, hangul = /[\uac00-\ud7af\u1100-\u11ff]/g, han = /[\u3400-\u9fff]/g;
@@ -1623,19 +1626,18 @@ async function boardTranslate(env, title, text) {
      working after it has answered, so the post stayed on "translating" for ever (found 2026-12-02 with the roles post). */
   const each = async (body) => {
     const by = boardSrc(body, ""), latin = by === "en";   // from the letters; Latin text can be English or Portuguese
-    const todo = BOARD_LANGS.filter((l) => latin || l !== by);
-    const got = await Promise.all(todo.map((l) => boardTranslate1(env, "message", body, l, latin ? l !== "en" && l !== "pt" : true)));
+    const todo = BOARD_AUTO.filter((l) => latin || l !== by);
+    const got = await Promise.all(todo.map((l) => boardTranslate1(env, "message", body, l, latin ? l !== "en" : true)));
     const share = (t, re) => (t.match(re) || []).length / Math.max(1, t.replace(/[\s\d\p{P}\p{S}]/gu, "").length);
     const wrong = { zh: (t) => share(t, /[\u3400-\u9fff]/g) < 0.08, ar: (t) => share(t, /[\u0600-\u06ff]/g) < 0.08, ko: (t) => share(t, /[\uac00-\ud7af\u1100-\u11ff]/g) < 0.08 };
     const x = { orig: body }, same = [];
     todo.forEach((l, i) => { const g = got[i];
       if (!g.ok) return errs.push(l + ": " + (g.err || ""));
-      if (g.text.trim() === body.trim()) return latin && (l === "en" || l === "pt") ? same.push(l) : errs.push(l + ": returned the original");
+      if (g.text.trim() === body.trim()) return latin && l === "en" ? same.push(l) : errs.push(l + ": returned the original");
       if (wrong[l] && l !== by && wrong[l](g.text)) return errs.push(l + ": not in that language");   // (a post full of names has few letters of its own → a low bar)
       x[l] = g.text; });
-    x.src = latin ? (same.includes("pt") && !same.includes("en") ? "pt" : "en") : by;
-    x[x.src] = body;
-    return BOARD_LANGS.some((l) => l !== x.src && x[l]) ? x : null;   // a language that did not come is left out, so its readers get the 🌐 button
+    if (!latin) { x.src = by; x[by] = body; }   // Latin text: English or Portuguese — the post keeps the language it was given when it was written
+    return BOARD_AUTO.some((l) => x[l] && x[l] !== body) ? x : null;   // a language that did not come is left out, so its readers get the 🌐 button
   };
   const tx = text.length > 500 ? await each(text) : await one("message", text);
   if (!tx) { plain.text.err = errs.map((e) => e.slice(0, 120)).join(" | ").slice(0, 700); return plain; }   // kept with the message so the page can show why
