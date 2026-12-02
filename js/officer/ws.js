@@ -78,6 +78,8 @@ const norm = (d) => { const o = d && typeof d === "object" ? d : {}; return { v:
 const isOwner = () => !!(OFFICER.user && OFFICER.user.id === OFFICER.OWNER);
 const FULL = () => isOwner() && !VIEW;   // Sparrow's own page has the extra cards
 const RO = () => !!VIEW;
+/* 👁️ Sparrow previewing someone (👥 Preview as): the tab shows that person's own page, read only, as they see it (2026-12-02) */
+const PV = () => (OFFICER.previewAs && isOwner() ? String(OFFICER.previewAs) : "");
 
 async function api(op, extra = {}) {
   const r = await fetch(AUTH_API + "/ws", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...OFFICER.authBody(), op, ...extra }) });
@@ -273,9 +275,9 @@ function render() {
   if (!D) { root.innerHTML = `<div class="card muted">${esc(ERR || "…")}</div>`; return; }
   const d = D;
   let h = `<div class="muted ws-sub">${esc(t("lead"))}${isOwner() ? "" : " " + esc(t("leadO"))}</div>`;
-  if (isOwner() && OTHERS.length + PEOPLE.length) { const ppl = [...PEOPLE, ...OTHERS.filter((o) => !PEOPLE.some((p) => p.id === o.id))];
+  if (isOwner() && !PV() && OTHERS.length + PEOPLE.length) { const ppl = [...PEOPLE, ...OTHERS.filter((o) => !PEOPLE.some((p) => p.id === o.id))];
     h += `<div class="row" style="gap:8px;align-items:center;margin:8px 0"><span>${esc(t("seeing"))}</span><select class="inp" id="ws_view"><option value="">${esc(t("mine"))}</option>${ppl.map((o) => `<option value="${esc(o.id)}"${VIEW === o.id ? " selected" : ""}>${esc(o.name || o.id)}</option>`).join("")}</select></div>`; }
-  if (RO()) h += `<div class="card msg">${esc(t("ro").replace("{n}", ([...PEOPLE, ...OTHERS].find((o) => o.id === VIEW) || {}).name || VIEW))}</div>`;
+  if (RO()) h += `<div class="card msg">${esc(t("ro").replace("{n}", ([...PEOPLE, ...OTHERS].find((o) => o.id === VIEW) || {}).name || ((OFFICER.perms.users || {})[VIEW] || {}).name || VIEW))}</div>`;
   h += `<div class="msg ${ERR ? "warn" : ""}" id="ws_msg">${esc(ERR)}</div>`;
   if (EDIT) h += formHtml();
   else if (FULL()) h += evCard() + peekCard(d) + todayCard(d) + outboxCard() + listCard(d, "proj", "ws_proj", t("proj")) + listCard(d, "q", "ws_q", t("q")) + listCard(d, "once", "ws_all", t("once")) + annCard(d);
@@ -395,9 +397,9 @@ function applyTexts() { if ($("ws_title")) { $("ws_title").textContent = t("titl
 async function init() {
   applyTexts(); render();
   try { await OFFICER.ensure("events"); } catch (e) {}
-  try { await load(""); } catch (e) { ERR = t("loadFail"); }
+  try { await load(PV()); } catch (e) { ERR = t("loadFail"); }
   render();
-  if (isOwner()) { await loadPeek(); if (D && !EDIT && !PICK && !BUSY) render(); }
+  if (isOwner() && !PV()) { await loadPeek(); if (D && !EDIT && !PICK && !BUSY) render(); }
 }
 function setLang(l) { lang = l; applyTexts(); render(); }
 OFFICER_PAGES.ws = { init, applyTexts, setLang, onShow: () => { if (D && !EDIT && !PICK && !BUSY) render(); } };
