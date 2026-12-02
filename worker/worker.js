@@ -1585,10 +1585,10 @@ async function boardTranslate(env, title, text) {
   const ask = (label, body) => [
     `Translate this ${label} into ALL of these languages: ${langList}. Every field must be written in that field's language —`,
     `"en" must be English text, "pt" must be Portuguese text, "zh" must be Traditional Chinese text, "ar" must be Arabic text, "ko" must be Korean text. Only the language the ${label} is already written in keeps the original wording.`,
-    `Reply with JSON only, exactly this shape: {"src": "<ISO code of the language the ${label} is written in>", "zh": "...", "en": "...", "pt": "..."}`,
+    `Reply with JSON only, exactly this shape: {"src": "<ISO code of the language the ${label} is written in>", ${BOARD_LANGS.map((l) => `"${l}": "..."`).join(", ")}}`,
     "", label.toUpperCase() + ":", body,
   ].join("\n");
-  const schema = { type: "object", properties: { src: { type: "string" }, zh: { type: "string" }, en: { type: "string" }, pt: { type: "string" } }, required: ["src", ...BOARD_LANGS] };
+  const schema = { type: "object", properties: { src: { type: "string" }, ...Object.fromEntries(BOARD_LANGS.map((l) => [l, { type: "string" }])) }, required: ["src", ...BOARD_LANGS] };   // every language listed (ar and ko were missing here until 2026-12-02 → the request was refused, and the plain retry often came back without them)
   const cjk = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g;
   const errs = [];
   // one call per piece (title, text); a result is accepted only if the other languages really differ from the original
@@ -1617,7 +1617,16 @@ async function boardTranslate(env, title, text) {
    }
     return null;
   };
-  const tx = await one("message", text);
+  /* a long message: one language per call, all at once. One call for five languages took longer than the Worker may keep
+     working after it has answered, so the post stayed on "translating" for ever (found 2026-12-02 with the roles post). */
+  const each = async (body) => {
+    const got = await Promise.all(BOARD_LANGS.map((l) => boardTranslate1(env, "message", body, l)));
+    const x = { orig: body }, same = [];
+    BOARD_LANGS.forEach((l, i) => { const g = got[i]; if (g.ok) { x[l] = g.text; if (g.text.trim() === body.trim()) same.push(l); } else errs.push(l + ": " + (g.err || "")); });
+    x.src = same[0] || boardSrc(body, "");
+    return BOARD_LANGS.some((l) => l !== x.src && x[l] && x[l].trim() !== body.trim()) ? x : null;   // the languages that did not come stay open for the reader's own 🌐 button
+  };
+  const tx = text.length > 500 ? await each(text) : await one("message", text);
   if (!tx) { plain.text.err = errs.map((e) => e.slice(0, 120)).join(" | ").slice(0, 700); return plain; }   // kept with the message so the page can show why
   const out = { ok: true, text: tx };
   if (title) out.title = (await one("title", title)) || { orig: title, src: tx.src };
