@@ -92,8 +92,8 @@ async function load(uid) {
   D = uid ? norm(j.ws) : MINE; VIEW = uid || ""; MYEV = Array.isArray(j.mine) ? j.mine : []; MYPARTS = j.parts && typeof j.parts === "object" ? j.parts : {}; MYDUTY = Array.isArray(j.duties) ? j.duties : []; INBOX = Array.isArray(j.inbox) ? j.inbox : [];
   return D;
 }
-/* keep only the ticks that can still matter (daily and event ticks older than 45 days go) */
-function prune(d) { const lim = iso(Date.now() - 45 * DAY), ids = new Set(d.items.map((x) => x.id)); for (const k of Object.keys(d.done)) { const [id, day] = k.split("|"); if (!ids.has(id) || day < lim) delete d.done[k]; } }
+/* keep only the ticks that can still matter (daily and event ticks older than 45 days go; 🔮 "peek|date" ticks are not items and stay) */
+function prune(d) { const lim = iso(Date.now() - 45 * DAY), ids = new Set(d.items.map((x) => x.id)); for (const k of Object.keys(d.done)) { const [id, day] = k.split("|"); if ((id !== "peek" && !ids.has(id)) || day < lim) delete d.done[k]; } }
 async function save() {
   if (RO() || !MINE) return false;
   prune(MINE); BUSY = true; ERR = ""; status(t("saving"));
