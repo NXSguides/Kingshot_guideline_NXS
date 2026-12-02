@@ -1022,7 +1022,10 @@
   #pg-board .bd-pick button:hover, #pg-board .bd-pick button.on { background: var(--panel-2); }
   #pg-board .bd-pick img, #pg-board .bd-pick .bd-av { width: 22px; height: 22px; font-size: 11px; }
   #pg-board .bd-mention { color: var(--accent); font-weight: 700; }
-  #pg-board .bd-mention.me { background: #ffd34d; color: #3d2a00; border-radius: 6px; padding: 0 5px; }
+  /* your own name (and @all): another colour, no box (Sherry 2026-12-02) */
+  #pg-board .bd-mention.me { color: #0f7b6c; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pg-board .bd-mention.me { color: #5fd4c0; } }
+  :root[data-theme="dark"] #pg-board .bd-mention.me { color: #5fd4c0; }
   #pg-board .bd-task { margin: 6px 0 2px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
   #pg-board .bd-task .done { opacity: .6; text-decoration: line-through; }
   #pg-board .bd-task .btn { padding: 3px 9px; font-size: 12.5px; }
