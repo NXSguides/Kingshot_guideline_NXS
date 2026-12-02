@@ -1623,19 +1623,19 @@
   const BROADCAST = { v: "ws-2026-12-02", lines: {
     en: [["hi", "Hi hi. THAT Sparrow sent me with news."], ["thumbs", "A new feature is online: 🗂️ My workspace."],
       ["teacher", "She put everyone's responsibilities in there, so you can see your own events and what to do for them."],
-      ["walk", "There are also a few odd extras in it. Those are mostly for her own use."], ["point", "It is the 🗂️ My workspace tab at the top. Have a look when you can.", "#wsTab"]],
+      ["tilt", "There are also a few odd extras in it. Those are mostly for her own use."], ["point", "It is the 🗂️ My workspace tab at the top. Have a look when you can.", "#wsTab"]],
     zh: [["hi", "嗨嗨，那個麻雀派我來報告消息。"], ["thumbs", "新功能上線了：🗂️ 我的工作區。"],
       ["teacher", "她把大家的工作職責都放進去了，你可以看到自己負責的活動和要做的事。"],
-      ["walk", "裡面還有一些有的沒的功能，那些主要是她自己要用的。"], ["point", "就是上面的 🗂️ 我的工作區分頁，有空去看看。", "#wsTab"]],
+      ["tilt", "裡面還有一些有的沒的功能，那些主要是她自己要用的。"], ["point", "就是上面的 🗂️ 我的工作區分頁，有空去看看。", "#wsTab"]],
     ko: [["hi", "안녕 안녕. 그 Sparrow가 소식을 전하라고 나를 보냈어."], ["thumbs", "새 기능이 올라왔어: 🗂️ 내 작업 공간."],
       ["teacher", "모두의 담당 업무를 거기에 넣어 두었어. 네가 맡은 이벤트와 할 일을 볼 수 있어."],
-      ["walk", "그 밖에 자잘한 기능도 몇 가지 있는데, 그건 주로 그 Sparrow가 쓰려고 넣은 거야."], ["point", "위쪽의 🗂️ 내 작업 공간 탭이야. 시간 날 때 한번 봐.", "#wsTab"]],
+      ["tilt", "그 밖에 자잘한 기능도 몇 가지 있는데, 그건 주로 그 Sparrow가 쓰려고 넣은 거야."], ["point", "위쪽의 🗂️ 내 작업 공간 탭이야. 시간 날 때 한번 봐.", "#wsTab"]],
     pt: [["hi", "Oi oi. A Sparrow de verdade me mandou com novidades."], ["thumbs", "Tem função nova no ar: 🗂️ Meu espaço."],
       ["teacher", "Ela colocou lá as responsabilidades de todo mundo, então você vê os seus eventos e o que fazer em cada um."],
-      ["walk", "Também tem umas coisinhas extras. Essas são mais para uso dela."], ["point", "É a aba 🗂️ Meu espaço lá em cima. Dê uma olhada quando puder.", "#wsTab"]],
+      ["tilt", "Também tem umas coisinhas extras. Essas são mais para uso dela."], ["point", "É a aba 🗂️ Meu espaço lá em cima. Dê uma olhada quando puder.", "#wsTab"]],
     ar: [["hi", "مرحبًا مرحبًا. Sparrow تلك أرسلتني بخبر."], ["thumbs", "ميزة جديدة أصبحت متاحة: 🗂️ مساحتي."],
       ["teacher", "وضعت فيها مسؤوليات الجميع، فترى فعالياتك وما عليك فعله فيها."],
-      ["walk", "وفيها أيضًا بعض الإضافات الصغيرة، وهي في الغالب لاستخدامها هي."], ["point", "هي تبويب 🗂️ مساحتي في الأعلى. ألقِ نظرة عندما تستطيع.", "#wsTab"]] } };
+      ["tilt", "وفيها أيضًا بعض الإضافات الصغيرة، وهي في الغالب لاستخدامها هي."], ["point", "هي تبويب 🗂️ مساحتي في الأعلى. ألقِ نظرة عندما تستطيع.", "#wsTab"]] } };
   const BLANG = { "961642100150124555": "ko" };
   const broadcastFor = (u) => { if (!IS_OFFICER || !u || !BROADCAST || String(u.id) === String(OFFICER.OWNER)) return null;
     const l = BLANG[String(u.id)] || (BLANG_ALL.has(String(u.id)) ? "en" : lang()); return { v: BROADCAST.v, l: BROADCAST.lines[l] ? l : "en", lines: BROADCAST.lines[l] || BROADCAST.lines.en }; };
