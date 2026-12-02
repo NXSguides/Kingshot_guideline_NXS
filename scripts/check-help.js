@@ -89,6 +89,7 @@ const FEATURES = [
   ["Rally & Garrison report (⚔️ research)", /⚔️ RALLY & GARRISON report/, /rg: \[\{ s: "#rg_title", k: "rg01" \}\]/],
   ["Masters report (🎓 research)", /🎓 MASTERS report/, /ma: \[\{ s: "#ma_title", k: "ma01" \}\]/],
   ["Workspace: 🏯 Sanctuary Battle sign-up card (pick, hours, messages to copy, Friday final times)", /🏯 Sanctuary Battle sign-up \(a card on Sparrow's page/, /\{ s: "#ws_sb", k: "ws07" \}/],
+  ["Workspace: 👥 co-owners of each event and their parts", /a folded line lists the other officers responsible for the same event/, /👥 under an event shows who else is responsible/],
   ["Workspace: tick 📅 Events to-dos in 🎯 My events (same tick) + Today card time line", /a tick there is the same tick as on 📅 Events/, /Tick a to-do here and it is ticked on 📅 Events too/],
   ["Workspace: 📝 notes under an event + 📋 text to copy", /📝 Notes can be put under one event \("Show under an event"\)/, /Edit a note to put it under an event/],
   ["Workspace: 👁️ Preview as shows that person's own workspace (read only)", /Preview as \(👥\) for someone, the 🗂️ My workspace tab shows that person's own page/, /Their 🗂️ My workspace shows as they see it \(read only\)/],

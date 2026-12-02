@@ -13,7 +13,7 @@ const $ = (id) => document.getElementById(id);
 const esc = OFFICER.util.esc;
 const DAY = 86400000;
 let lang = OFFICER.lang || "en";
-let D = null, MINE = null, VIEW = "", OTHERS = [], PEOPLE = [], OUT = {}, OWNERS = {}, INBOX = [], MYEV = [], MYPARTS = {}, MYDUTY = [], EDIT = null, PICK = false, TO = "", BUSY = false, ERR = "";
+let D = null, MINE = null, VIEW = "", OTHERS = [], PEOPLE = [], OUT = {}, OWNERS = {}, INBOX = [], MYEV = [], MYPARTS = {}, MYDUTY = [], MYCO = {}, EDIT = null, PICK = false, TO = "", BUSY = false, ERR = "";
 const T = {
   en: { title: "🗂️ My workspace", lead: "Only you can see this page. The site AI and Little Sparrow never read it.", leadO: "Sparrow can also open it (read only) to check that it works.",
     seeing: "Whose page", mine: "Mine", ro: "👁️ You are looking at {n}'s page. You can't change it.", utc: "UTC",
@@ -91,7 +91,7 @@ async function api(op, extra = {}) {
 async function load(uid) {
   const j = await api("get", uid ? { uid } : {});
   if (!uid) { MINE = norm(j.ws); OTHERS = Array.isArray(j.others) ? j.others : []; PEOPLE = Array.isArray(j.people) ? j.people : []; OUT = j.out && typeof j.out === "object" ? j.out : {}; OWNERS = j.owners && typeof j.owners === "object" ? j.owners : {}; if (!TO || !PEOPLE.some((p) => p.id === TO)) TO = PEOPLE.length ? PEOPLE[0].id : ""; }
-  D = uid ? norm(j.ws) : MINE; VIEW = uid || ""; MYEV = Array.isArray(j.mine) ? j.mine : []; MYPARTS = j.parts && typeof j.parts === "object" ? j.parts : {}; MYDUTY = Array.isArray(j.duties) ? j.duties : []; INBOX = Array.isArray(j.inbox) ? j.inbox : [];
+  D = uid ? norm(j.ws) : MINE; VIEW = uid || ""; MYEV = Array.isArray(j.mine) ? j.mine : []; MYPARTS = j.parts && typeof j.parts === "object" ? j.parts : {}; MYDUTY = Array.isArray(j.duties) ? j.duties : []; MYCO = j.co && typeof j.co === "object" ? j.co : {}; INBOX = Array.isArray(j.inbox) ? j.inbox : [];
   return D;
 }
 /* keep only the ticks that can still matter (daily and event ticks older than 45 days go; 🔮 "peek|date" ticks are not items and stay) */
@@ -153,6 +153,8 @@ const evTask = (x, label) => { const on = evDone(x.id), tx = `${x.at ? `⏰ <b>$
   return RO() ? `<div class="ws-evt">${x.at ? "" : "· "}${tx}</div>` : `<label class="ws-row ws-evt${on ? " done" : ""}" style="border:0;padding:2px 0"><input type="checkbox" data-evd="${esc(x.id)}"${on ? " checked" : ""}><span class="ws-tx">${tx}</span></label>`; };
 
 /* ---- cards ---- */
+/* 👥 the other officers on the same event and their part of it (Sherry 2026-12-02: "it should show who is responsible for which part") */
+const coHtml = (k) => { const L = MYCO[k] || []; return L.length ? `<details class="ws-co"><summary>👥 ${esc(L.map((x) => x.name).join(" · "))}</summary>${L.map((x) => `<div><b>${esc(x.name)}</b>${x.part ? `: ${esc(x.part)}` : ""}</div>`).join("")}</details>` : ""; };
 function evCard() {
   const today = utcDay(Date.now()), rs = near(MYEV), canPick = !RO() || isOwner();
   let h = `<div class="card" id="ws_mine"><h2>${esc(t("ev"))}</h2>`;
@@ -164,7 +166,7 @@ function evCard() {
   }
   for (const r of rs) {
     const n = Math.round((today - r.st) / DAY) + 1, tm = timesOf(r.k), bl = bearLine(r);
-    h += `<div class="ws-ev"><div class="ws-evh"><b>${esc(evName(r.k))}</b> <span class="muted">${esc(r.st <= today ? t("day").replace("{a}", n).replace("{b}", r.days) : t("starts").replace("{n}", Math.round((r.st - today) / DAY)).replace("{d}", md(r.st)))}${tm.length ? " · " + esc(t("ours")) + " " + esc(tm.join(", ")) : ""}</span></div>${MYPARTS[r.k] ? `<div class="ws-part">${esc(MYPARTS[r.k])}</div>` : ""}`;
+    h += `<div class="ws-ev"><div class="ws-evh"><b>${esc(evName(r.k))}</b> <span class="muted">${esc(r.st <= today ? t("day").replace("{a}", n).replace("{b}", r.days) : t("starts").replace("{n}", Math.round((r.st - today) / DAY)).replace("{d}", md(r.st)))}${tm.length ? " · " + esc(t("ours")) + " " + esc(tm.join(", ")) : ""}</span></div>${MYPARTS[r.k] ? `<div class="ws-part">${esc(MYPARTS[r.k])}</div>` : ""}${coHtml(r.k)}`;
     for (let i = 0; i <= 1; i++) { const td = todosOn(r, today + i * DAY); if (!td.length) continue;
       h += `<div class="ws-evd"><span class="ws-k">${esc(i ? t("tomorrow") : t("today"))}</span>${td.map((x) => evTask(x)).join("")}</div>`; }
     if (bl) h += `<div class="ws-evd">${esc(bl)}</div>`;
@@ -176,7 +178,7 @@ function evCard() {
   /* the person's other events: when each one comes next, with their part of it */
   const seen = new Set(rs.map((r) => r.k)), later = [];
   for (const r of runsOf(today, today + 70 * DAY).sort((a, b) => a.st - b.st)) if (MYEV.includes(r.k) && !seen.has(r.k) && r.st > today) { seen.add(r.k); later.push(r); }
-  if (later.length) h += `<h3>${esc(t("evLater"))}</h3>` + later.map((r) => `<div class="ws-du"><b>${esc(md(r.st))}</b> ${esc(evName(r.k))}${MYPARTS[r.k] ? `<div class="ws-part">${esc(MYPARTS[r.k])}</div>` : ""}</div>`).join("");
+  if (later.length) h += `<h3>${esc(t("evLater"))}</h3>` + later.map((r) => `<div class="ws-du"><b>${esc(md(r.st))}</b> ${esc(evName(r.k))}${MYPARTS[r.k] ? `<div class="ws-part">${esc(MYPARTS[r.k])}</div>` : ""}${coHtml(r.k)}</div>`).join("");
   const other = runsOf(today, today + DAY).filter((r) => r.st <= today && r.en > today && !MYEV.includes(r.k));
   if (other.length) h += `<div class="muted ws-other">${esc(t("evOther"))} ${esc([...new Set(other.map((r) => evName(r.k)))].join(" · "))}</div>`;
   if (MYDUTY.length) h += `<div id="ws_duty"><h3>${esc(t("duty"))}</h3>${MYDUTY.map((x) => `<div class="ws-du">· ${esc(x)}</div>`).join("")}</div>`;
