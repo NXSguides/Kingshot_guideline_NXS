@@ -88,6 +88,7 @@ const FEATURES = [
   ["Viking report tab (🪓 research)", /🪓 VIKING REPORT tab/, /vv: \[\{ s: "#vv_title", k: "vv01" \}/],
   ["Rally & Garrison report (⚔️ research)", /⚔️ RALLY & GARRISON report/, /rg: \[\{ s: "#rg_title", k: "rg01" \}\]/],
   ["Masters report (🎓 research)", /🎓 MASTERS report/, /ma: \[\{ s: "#ma_title", k: "ma01" \}\]/],
+  ["Workspace: 👥 sharing notes (see / edit) and the sign-up (see only)", /👥 Sharing \(2026-12-02\): a note can be shared with chosen officers/, /\{ s: "#ws_shared", k: "ws08" \}/],
   ["Workspace: 🏯 Sanctuary Battle sign-up card (pick, hours, messages to copy, Friday final times)", /🏯 Sanctuary Battle sign-up \(a card on Sparrow's page/, /\{ s: "#ws_sb", k: "ws07" \}/],
   ["Workspace: 👥 co-owners of each event and their parts", /a folded line lists the other officers responsible for the same event/, /👥 under an event shows who else is responsible/],
   ["Workspace: tick 📅 Events to-dos in 🎯 My events (same tick) + Today card time line", /a tick there is the same tick as on 📅 Events/, /Tick a to-do here and it is ticked on 📅 Events too/],

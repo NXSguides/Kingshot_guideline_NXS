@@ -514,6 +514,7 @@ AI ASSISTANT
 - 🎯 My events (top card, nothing to type): the events this person is responsible for that are running now or start within 2 days — "Day a of b" or "starts in n d", our times, and that event's officer to-dos for today and tomorrow (⏰ = has an exact UTC time). Under them, "Later": the person's other events with the date each one comes next and their part of it. Then one line with the other events on today. "✏️ Choose my events" ticks which events are theirs, with an optional line per event for THEIR part of it (for example "Rewards: criteria, participation records, distribution" — it shows under the event's name), and a list of 📌 Standing duties that are not events (shown at the bottom of the card). All of this comes from the officers' responsibility sheet; Sparrow can set it for another person while looking at their page.
 - 👥 Under each event in 🎯 My events, a folded line lists the other officers responsible for the same event and each one's part of it (from the responsibility sheet), so everyone can see who does what.
 - ✅ The officer to-dos shown in 🎯 My events have checkboxes: a tick there is the same tick as on 📅 Events (each person's own ticks, kept on their devices). On Sparrow's page the "Today" card also lists today's to-dos of her events, sorted by time together with her own items (marked 📅 + the event name).
+- 👥 Sharing (2026-12-02): a note can be shared with chosen officers — ✏️ edit the note, open "👥 Share with" and set each person to 👁️ can see or ✏️ can edit. The Sanctuary Battle sign-up card can be shared too, but only to see and copy (the sign-up itself stays one person's job). What others shared appears on the receiver's page in "👥 Shared with me" with the sharer's name, 📋 Copy buttons on texts to copy and on the sign-up messages, and ✏️ when they may edit; a shared note tied to an event also shows under that event in 🎯 My events. Everything else on a page stays private.
 - 🏯 Sanctuary Battle sign-up (a card on Sparrow's page — she does the sign-up; shown while Sanctuary Battle is among her events): tap the Fortresses / Sanctuaries we signed up for (F1–F4, S1–S12) and the hours of each (03:00, 09:00, 13:00, 14:00, 17:00 UTC; a newly tapped one starts with the hours of the last one). Under it a short English message to copy — buildings with the same hours share one line, their hours on the line below. On Friday, tap each one's final time: a second message (final times) appears, the 🗺️ Map shows the same times and the ⏰ reminders of 📅 Events are set from them. Sign-ups carry over to the next week as a start; final times do not.
 - 📝 Notes can be put under one event ("Show under an event"): they then also show under that event in 🎯 My events while it runs or starts within 2 days. A note marked "📋 Text to copy" keeps its line breaks and has a 📋 Copy button (for messages the person pastes every time; up to 3,000 characters). These are the person's own — the shared in-game messages for everyone stay on 📅 Events.
   For Alliance Championship the card also says whether Bear Hunt falls on the registration deadline day (the last day of the run) or only the day before — the two cases for using the bear buffs before updating the registration.
@@ -1938,8 +1939,10 @@ function wsClean(w) {
     if (!x || !/^[\w-]{1,24}$/.test(String(x.id)) || !["daily", "event", "once", "q", "proj"].includes(x.k)) continue;
     const cp = x.k === "once" && !!x.cp, it = { id: String(x.id), k: x.k, text: wsStr(x.text, cp ? 3000 : 500) }; if (!it.text) continue;   // 📋 a note to copy may be a whole message
     if (cp) it.cp = true;
-    if (x.k === "once" && /^[a-z0-9][a-z0-9-]{0,39}$/.test(String(x.ev))) it.ev = String(x.ev);   // 📝 a note shown under one event
+    if (x.k === "once" && typeof x.ev === "string" && x.ev !== "undefined" && /^[a-z0-9][a-z0-9-]{0,39}$/.test(x.ev)) it.ev = x.ev;   // 📝 a note shown under one event
     if (wsStr(x.who, 40)) it.who = wsStr(x.who, 40);
+    /* 👥 a note shared with other officers: sh = { "<discord id>": "v" (can see) | "e" (can edit) } */
+    if (x.k === "once" && x.sh && typeof x.sh === "object") { const sh = {}; for (const [u, m] of Object.entries(x.sh).slice(0, 30)) if (/^\d{15,21}$/.test(u) && (m === "v" || m === "e")) sh[u] = m; if (Object.keys(sh).length) it.sh = sh; }
     if (wsStr(x.note, 800)) it.note = wsStr(x.note, 800);
     if (/^([01]\d|2[0-3]):[0-5]\d$/.test(String(x.at)) && x.k !== "q") it.at = String(x.at);
     if (x.k === "event") { if (!/^[a-z0-9][a-z0-9-]{0,39}$/.test(String(x.ev))) continue; it.ev = String(x.ev); it.due = Math.max(-7, Math.min(30, Math.round(+x.due || 0))); }
@@ -1954,6 +1957,7 @@ function wsClean(w) {
   /* 🏯 Sanctuary Battle sign-up: sb = { w: phase week, s: { "S12": ["13:00", …] } (hours signed up), f: { "S12": "13:00" } (final time) } */
   const sb = w.sb && typeof w.sb === "object" ? w.sb : {}, isB = (k) => /^[FS]\d{1,2}$/.test(k), isH = (v) => /^([01]\d|2[0-3]):[0-5]\d$/.test(String(v));
   out.sb = { w: Math.round(+sb.w) || 0, s: {}, f: {} };
+  { const to = [...new Set((Array.isArray(sb.sh) ? sb.sh : []).map(String).filter((u) => /^\d{15,21}$/.test(u)))].slice(0, 30); if (to.length) out.sb.sh = to; }   // 👥 who may see the sign-up (never edit it: the sign-up is one person's job)
   for (const k of Object.keys(sb.s && typeof sb.s === "object" ? sb.s : {}).filter(isB).slice(0, 20)) out.sb.s[k] = [...new Set((Array.isArray(sb.s[k]) ? sb.s[k] : []).map(String).filter(isH))].slice(0, 8);
   for (const k of Object.keys(sb.f && typeof sb.f === "object" ? sb.f : {}).filter(isB).slice(0, 20)) if (isH(sb.f[k]) && out.sb.s[k]) out.sb.f[k] = String(sb.f[k]);
   return out;
@@ -1963,6 +1967,18 @@ function wsClean(w) {
    "ws-msg:<id>" = { rev, items } — things Sparrow sends to that person; they tick them and answer the questions. Only Sparrow and that person read it. */
 /* everyone on the 👥 table has a page (Sherry 2026-12-02: all officers, not only admins) */
 const wsAdmins = (perms) => [...new Set([...ADMIN_IDS, ...Object.keys((perms && perms.users) || {}).filter((id) => perms.users[id])])];
+/* 👥 sharing (2026-12-02): "ws-share" = { <from id>: [<to id>, …] }, rebuilt for one person on each save of their page.
+   What a person receives: the notes other officers shared with them (v = see, e = edit) and a shared Sanctuary Battle sign-up (see only). */
+const wsShareTo = (w) => { const to = new Set(); for (const it of (w && w.items) || []) for (const u of Object.keys(it.sh || {})) to.add(u); for (const u of (w && w.sb && w.sb.sh) || []) to.add(u); return [...to]; };
+async function wsSharedFor(stub, perms, uid) {
+  const idx = (await stub.kvGet("ws-share")) || {}, out = [];
+  for (const [from, to] of Object.entries(idx)) { if (from === uid || !Array.isArray(to) || !to.includes(uid) || !roleOf(perms, from)) continue;
+    const w = await stub.kvGet("ws:" + from); if (!w) continue;
+    const items = (w.items || []).filter((it) => it.sh && it.sh[uid]).map((it) => ({ id: it.id, text: it.text, ...(it.note ? { note: it.note } : {}), ...(it.ev ? { ev: it.ev } : {}), ...(it.cp ? { cp: true } : {}), ...(it.done ? { done: true } : {}), edit: it.sh[uid] === "e" }));
+    const sb = w.sb && Array.isArray(w.sb.sh) && w.sb.sh.includes(uid) ? { w: w.sb.w, s: w.sb.s, f: w.sb.f } : null;
+    if (items.length || sb) out.push({ from, name: wsName(perms, from), items, sb }); }
+  return out;
+}
 /* one person's responsibilities: { ev: [event ids], parts: { <event id>: "their part of it" }, duties: ["standing duty", …] } (an old plain list of ids still reads) */
 const wsOwn = (v) => { const o = Array.isArray(v) ? { ev: v } : v && typeof v === "object" ? v : {}; return { ev: Array.isArray(o.ev) ? o.ev : [], parts: o.parts && typeof o.parts === "object" ? o.parts : {}, duties: Array.isArray(o.duties) ? o.duties : [] }; };
 const wsName = (perms, id) => (perms.users && perms.users[id] && perms.users[id].name) || id;
@@ -1976,6 +1992,8 @@ async function wsRoute(stub, user, body, token, role, perms) {
     const my = wsOwn(owners[uid]);
     const out = { ok: true, token, ws: (await stub.kvGet("ws:" + uid)) || null, mine: my.ev, parts: my.parts, duties: my.duties };
     /* 👥 who else is responsible for each of this person's events, with their part (the officers' own responsibility sheet; officers only, never the AI) */
+    out.shared = await wsSharedFor(stub, perms, uid);
+    if (uid === user.id) out.team = Object.keys((perms && perms.users) || {}).concat(ADMIN_IDS).filter((id, i, a) => id !== user.id && a.indexOf(id) === i && roleOf(perms, id)).map((id) => ({ id, name: wsName(perms, id) }));   // who a note can be shared with
     out.co = {};
     for (const [id, v] of Object.entries(owners)) { if (id === uid || !roleOf(perms, id)) continue; const o = wsOwn(v);
       for (const k of o.ev) if (my.ev.includes(k)) (out.co[k] = out.co[k] || []).push({ name: wsName(perms, id), part: o.parts[k] || "" }); }
@@ -2009,6 +2027,16 @@ async function wsRoute(stub, user, body, token, role, perms) {
         else { if (box.items.length >= 100) return json({ error: "too_big" }, 413); box.items.push({ id: "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), text, ...(body.q ? { q: true } : {}), at: Date.now() }); } }
       await stub.kvSet("ws-msg:" + to, box); return json({ ok: true, token, items: box.items });
     }
+    if (op === "shedit") {   // 👥 someone a note was shared with "can edit": change its text / note / done on the sharer's page
+      const from = String(body.from || ""); if (!isId(from) || from === user.id) return json({ error: "bad request" }, 400);
+      const w = await stub.kvGet("ws:" + from), it = w && (w.items || []).find((x) => x.id === String(body.id));
+      if (!it || !it.sh || it.sh[user.id] !== "e") return json({ error: "no_access" }, 403);
+      if (body.text !== undefined) { const tx = wsStr(body.text, it.cp ? 3000 : 500); if (!tx) return json({ error: "bad request" }, 400); it.text = tx; }
+      if (body.note !== undefined) { const n = wsStr(body.note, 800); if (n) it.note = n; else delete it.note; }
+      if (body.done !== undefined) { if (body.done) it.done = true; else delete it.done; }
+      w.rev = (+w.rev || 0) + 1; w.at = Date.now(); await stub.kvSet("ws:" + from, w);
+      return json({ ok: true, token, shared: await wsSharedFor(stub, perms, user.id) });
+    }
     if (op === "reply") {   // the person it was sent to: tick it, answer it
       const box = (await stub.kvGet("ws-msg:" + user.id)) || { items: [] }, it = box.items.find((x) => x.id === String(body.id));
       if (!it) return json({ error: "gone", token, items: box.items }, 404);
@@ -2024,6 +2052,8 @@ async function wsRoute(stub, user, body, token, role, perms) {
   if (old && (+old.rev || 0) !== (+body.rev || 0)) return json({ error: "conflict", token, ws: old }, 409);   // changed on another device: the page reloads it
   const w = wsClean(body.ws); w.rev = ((old && +old.rev) || 0) + 1; w.at = Date.now();
   if (JSON.stringify(w).length > 200000) return json({ error: "too_big" }, 413);
+  try { const sidx = (await stub.kvGet("ws-share")) || {}, to = wsShareTo(w);
+    if (JSON.stringify(sidx[user.id] || []) !== JSON.stringify(to)) { if (to.length) sidx[user.id] = to; else delete sidx[user.id]; await stub.kvSet("ws-share", sidx); } } catch (e) {}
   try { await stub.kvSet("ws:" + user.id, w); const idx = (await stub.kvGet("ws-index")) || {}; if (!idx[user.id]) { idx[user.id] = w.at; await stub.kvSet("ws-index", idx); } } catch (e) { return json({ error: "db" }, 503); }
   return json({ ok: true, token, rev: w.rev });
 }
