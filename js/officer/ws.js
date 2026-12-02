@@ -353,7 +353,7 @@ function evnCard(d) {
     <div class="row" style="gap:10px;margin-top:6px;align-items:center;flex-wrap:wrap"><label style="display:flex;gap:6px;align-items:center;flex:1;min-width:0"><input type="checkbox" id="ws_enCp" checked><span>${esc(t("nCp"))}</span></label></div>
     <label style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="ws_enLn"><span>${esc(t("nLn"))}</span></label>
     <div class="row" style="gap:10px;margin-top:8px;align-items:center;flex-wrap:wrap"><label style="display:flex;gap:6px;align-items:center;flex:1;min-width:0"><span>${esc(t("nAl"))}</span><select class="inp" id="ws_enAl" style="font-size:16px"><option value="">—</option><option value="N">NXS</option><option value="x">nxs</option></select></label></div>
-    <div class="row" style="gap:10px;margin-top:8px;align-items:center;flex-wrap:wrap"><label style="display:flex;gap:6px;align-items:center;flex:1;min-width:0"><span>${esc(t("nDayF"))}</span><input class="inp" id="ws_enDay" type="text" inputmode="numbers-and-punctuation" placeholder="1, 3" style="width:90px;font-size:16px"></label><button type="button" class="btn primary" id="ws_enAdd">${esc(t("evnAdd"))}</button></div>`}</div>`;
+    <div class="row" style="gap:10px;margin-top:8px;align-items:center;flex-wrap:wrap"><label style="display:flex;gap:6px;align-items:center;flex:1;min-width:0"><span>${esc(t("nDayF"))}</span><input class="inp" id="ws_enDay" type="text" inputmode="text" autocomplete="off" autocapitalize="off" placeholder="1, 3" style="width:90px;font-size:16px"></label><button type="button" class="btn primary" id="ws_enAdd">${esc(t("evnAdd"))}</button></div>`}</div>`;
 }
 function listCard(d, k, id, title, fold) {
   const list = d.items.filter((x) => x.k === k && !(k === "once" && x.date)), ro = RO();
@@ -371,7 +371,7 @@ function formHtml() {
       ${f(t("dayN"), `<input class="inp" id="wf_due" type="number" min="-6" max="30" style="width:90px" value="${(Number(it.due) || 0) + 1}">`)}</div>
     <div data-for="once"><div id="wf_dateW">${f(t("date"), `<input class="inp" id="wf_date" type="date" value="${esc(it.date || "")}">`)}</div>
       ${f(t("nEv"), `<select class="inp" id="wf_nev"><option value=""></option>${evs.map((e) => `<option value="${esc(e.id)}"${it.k === "once" && it.ev === e.id ? " selected" : ""}>${esc(evName(e.id))}</option>`).join("")}</select>`)}
-      <div id="wf_dnW">${f(t("nDayF"), `<input class="inp" id="wf_ndue" type="text" inputmode="numbers-and-punctuation" placeholder="1, 3" style="width:120px;font-size:16px" value="${esc(daysOf(it).map((n) => n + 1).join(", "))}">`)}</div>
+      <div id="wf_dnW">${f(t("nDayF"), `<input class="inp" id="wf_ndue" type="text" inputmode="text" autocomplete="off" autocapitalize="off" placeholder="1, 3" style="width:120px;font-size:16px" value="${esc(daysOf(it).map((n) => n + 1).join(", "))}">`)}</div>
       <label class="ws-f" style="flex-direction:row;gap:8px;align-items:center"><input type="checkbox" id="wf_cp"${it.cp ? " checked" : ""}><span>${esc(t("nCp"))}</span></label>
       <label class="ws-f" style="flex-direction:row;gap:8px;align-items:center"><input type="checkbox" id="wf_ln"${it.ln ? " checked" : ""}><span>${esc(t("nLn"))}</span></label>
       ${f(t("nAl"), `<select class="inp" id="wf_al"><option value="">—</option><option value="N"${it.al === "N" ? " selected" : ""}>NXS</option><option value="x"${it.al === "x" ? " selected" : ""}>nxs</option></select>`)}
