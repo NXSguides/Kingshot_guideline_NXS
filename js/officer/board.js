@@ -63,7 +63,10 @@ const VID = () => OFFICER.previewAs || (OFFICER.me() && OFFICER.me().id) || null
 const PV = () => !!OFFICER.previewAs;
 const t = (k, v = {}) => String((BD[lang] || BD.en)[k] ?? BD.en[k] ?? k).replace(/\{(\w+)\}/g, (m, x) => v[x] ?? m);
 const esc = OFFICER.util.esc;
-const linkify = (h) => h.replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`).replace(mentionRe(), (m, a, n) => `${a}<span class="bd-mention">@${n}</span>`);
+const linkify = (h) => h.replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`).replace(mentionRe(), (m, a, n) => `${a}<span class="bd-mention${isMe(n) ? " me" : ""}">@${n}</span>`);
+/* your own name stands out from the other mentions (Sherry 2026-12-02: "otherwise it gets lost among the other names") */
+const isMe = (n) => { try { const u = OFFICER.me && OFFICER.me(); if (!u) return false; const p = ((OFFICER.perms && OFFICER.perms.users) || {})[u.id];   /* the Discord name, or the name the 👥 table shows for this person */
+  return [u.name, p && p.name].filter(Boolean).some((x) => esc(x) === n); } catch (e) { return false; } };
 /* only real names (and @all) are highlighted — Chinese has no space after a name, so "@all 大家…" must not swallow the sentence */
 function mentionRe() {
   const names = new Set(["all"]);
