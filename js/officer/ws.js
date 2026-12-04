@@ -325,7 +325,10 @@ function sbCard(d) {
 function sbLocal() {
   if (!MINE || !MINE.sb || MINE.sb.w !== sbWeek()) return;
   const f = sbFinal(MINE), tm = {}; for (const [k, v] of Object.entries(f)) tm[k.toLowerCase()] = v;
-  try { localStorage.setItem("nxs-ruins-times", JSON.stringify({ w: sbWeek(), t: tm, s: Object.keys(MINE.sb.s).filter((k) => SB_ALL.includes(k) && (MINE.sb.s[k] || []).length).map((k) => k.toLowerCase()) })); } catch (e) {}
+  /* this sign-up is the main alliance's (NXS). nxs's own times, typed on the map, live in tf and are kept; older data had them inside t */
+  try { const su = Object.keys(MINE.sb.s).filter((k) => SB_ALL.includes(k) && (MINE.sb.s[k] || []).length).map((k) => k.toLowerCase()); let o = {}; try { o = JSON.parse(localStorage.getItem("nxs-ruins-times") || "{}") || {}; } catch (e) {}
+    const cur = o.w === sbWeek(), os = cur && Array.isArray(o.s) ? o.s : [], tf = cur && o.tf && typeof o.tf === "object" ? o.tf : cur && o.t && os.length ? Object.fromEntries(Object.entries(o.t).filter(([k]) => !os.includes(k))) : {};
+    localStorage.setItem("nxs-ruins-times", JSON.stringify({ w: sbWeek(), t: tm, tf, s: su })); } catch (e) {}
 }
 async function sbSync() {
   const f = sbFinal(MINE); sbLocal();

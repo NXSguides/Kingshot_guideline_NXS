@@ -510,7 +510,8 @@ function setSP(b, k, v) {
   planMsg = "";
 }
 /* Always from the Plains HQ (the first one) — Sherry 2026-12-04: "the Badland HQ cannot be used, everything is from the Plains HQ". */
-const hqDist = (b) => { const h = (curW() === "f" ? (PLAN.farm && PLAN.farm.hq) || [] : G.hq || [])[0]; return h ? Math.round(Math.hypot(b.x - h[0], b.y - h[1])) : null; };
+const hqDist = (b) => { const L = curW() === "f" ? (PLAN.farm && PLAN.farm.hq) || [] : G.hq || [], h = L.find((x) => x[2] !== 2) || L[0];   // each alliance from its own Plains HQ (nxs: its entry not marked Badland)
+  return h ? Math.round(Math.hypot(b.x - h[0], b.y - h[1])) : null; };
 const prioTxt = (n) => (n >= 1 && n <= 20 ? String.fromCharCode(0x2460 + n - 1) : String(n));
 const isOp = (b) => b.kind === "outpost";
 const dirty = () => snap() !== SAVED;
@@ -579,10 +580,15 @@ Object.assign(PT.ko, {"gmDay": "쟁탈일: {d} (UTC)", "gmRmOk": "⏰ 알림으�
 const gmWeek = () => Math.floor((Date.now() - RW_P1) / RW_WK), gmDay = () => RW_P1 + gmWeek() * RW_WK + 6 * 864e5;   // Sat-based phase week → its Friday, 00:00 UTC
 /* Read again every time it is shown (Sherry 2026-12-04: "the 🗂️ sign-up and the map are not connected"): 🗂️ My workspace writes the same store
    after this file has loaded, and it also leaves which Fortresses / Sanctuaries were signed up for (s) — those are listed here too, not only the 🎯 ones. */
-let GM_T = {}, GM_SU = [];
-const gmLoad = () => { try { const v = JSON.parse(localStorage.getItem("nxs-ruins-times") || "{}") || {}, cur = v.w === gmWeek(); GM_T = v && v.t ? (cur ? v.t : {}) : v; GM_SU = cur && Array.isArray(v.s) ? v.s : []; } catch (e) {} };
-gmLoad();
-const gmList = () => { gmLoad(); return B.filter((x) => !isOp(x) && (st(x) === "target" || GM_SU.includes(x.id) || GM_T[x.id])); };
+/* One store, two alliances (Sherry 2026-12-04: "you mixed NXS and nxs together"): t + s = NXS (t also written by 🗂️ My workspace, s = what it signed
+   up for), tf = nxs (typed on this map only). GM_T is the table of the alliance being looked at; the sign-up list counts for NXS only.
+   Older data kept nxs times inside t: whatever is not a signed-up one moves to tf once. */
+let GM_T = {}, GM_SU = [], GM_ALL = { t: {}, tf: {}, s: [] };
+const gmLoad = () => { try { const v = JSON.parse(localStorage.getItem("nxs-ruins-times") || "{}") || {}, cur = v.w === gmWeek(), t = cur && v.t && typeof v.t === "object" ? v.t : {}, s = cur && Array.isArray(v.s) ? v.s : [];
+  const tf = cur && v.tf && typeof v.tf === "object" ? v.tf : null, main = tf || !s.length ? t : Object.fromEntries(Object.entries(t).filter(([k]) => s.includes(k)));
+  GM_ALL = { t: main, tf: tf || (s.length ? Object.fromEntries(Object.entries(t).filter(([k]) => !s.includes(k))) : {}), s }; } catch (e) {}
+  const f = curW() === "f"; GM_T = f ? GM_ALL.tf : GM_ALL.t; GM_SU = f ? [] : GM_ALL.s; };
+const gmList = () => { gmLoad(); return B.filter((x) => !isOp(x) && (st(x) === "target" || GM_SU.includes(x.id))); };
 const gmAt = (b) => { const m = /^(\d\d):(\d\d)$/.exec(GM_T[b.id] || ""); return m ? gmDay() + (+m[1] * 60 + +m[2]) * 60000 : 0; };
 const gmSorted = (L) => L.filter((b) => GM_T[b.id]).sort((p, q) => (GM_T[p.id] < GM_T[q.id] ? -1 : GM_T[p.id] > GM_T[q.id] ? 1 : 0));
 /* ⏰ the times become ⏱️ timed reminders by themselves (Sherry 2026-11-25: "once I type the start time, make it a reminder — not something I have
@@ -595,7 +601,7 @@ function gmRemind(L) {
   if (!OFFICER.can("events", "edit")) return;
   clearTimeout(gmRmTimer); gmRmState = "wait"; if ($("km_gmRm")) $("km_gmRm").textContent = gmRmText(L);
   gmRmTimer = setTimeout(async () => { let r = "error";
-    try { await OFFICER.ensure("events"); if (OFFICER.timedFrom) r = await OFFICER.timedFrom("map", L.filter((b) => gmAt(b)).map((b) => ({ key: b.id, ev: "sanctuary-battle", label: gmName(b), at: gmAt(b) }))); } catch (e) { r = "error"; }
+    try { await OFFICER.ensure("events"); if (OFFICER.timedFrom) r = await OFFICER.timedFrom(curW() === "f" ? "mapx" : "map", L.filter((b) => gmAt(b)).map((b) => ({ key: b.id, ev: "sanctuary-battle", label: gmName(b) + (curW() === "f" ? " (nxs)" : ""), at: gmAt(b) }))); } catch (e) { r = "error"; }
     gmRmState = r === "error" ? "err" : "ok"; if ($("km_gmRm")) $("km_gmRm").textContent = gmRmText(L); }, 2500);
 }
 /* 🧭 from one target to the next, in time order (Sherry 2026-11-25: "work out the distance between the Sanctuaries too, in time order — so we know,
@@ -624,7 +630,7 @@ const gmHtml = (L) => !L.length ? "" : `<div id="km_gm" style="margin-top:10px">
   <pre id="km_gmOut" dir="ltr" style="white-space:pre-wrap;margin:8px 0 6px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;font:inherit;user-select:all">${esc(gmText(L))}</pre>
   <button type="button" class="btn small" id="km_gmCp">${esc(pt("gmCopy"))}</button>
   <div class="muted" id="km_gmRm" style="font-size:12px;margin-top:6px">${esc(gmRmText(L))}</div><div id="km_gmHop">${gmHopHtml(L)}</div></div>`;
-const gmPut = (id, v) => { if (v) GM_T[id] = v; else delete GM_T[id]; try { localStorage.setItem("nxs-ruins-times", JSON.stringify({ w: gmWeek(), t: GM_T, s: GM_SU })); } catch (e) {} };
+const gmPut = (id, v) => { if (v) GM_T[id] = v; else delete GM_T[id]; try { localStorage.setItem("nxs-ruins-times", JSON.stringify({ w: gmWeek(), t: GM_ALL.t, tf: GM_ALL.tf, s: GM_ALL.s })); } catch (e) {} };
 /* the time typed on the Sanctuary / Fortress itself (its own panel): same store, the 📣 card is redrawn and the reminders follow */
 function gmSet(id, v) { gmPut(id, v); const L = gmList();
   document.querySelectorAll(`[data-gmp="${id}"]`).forEach((el) => { el.outerHTML = gmPick(id); }); gmPickWire();
