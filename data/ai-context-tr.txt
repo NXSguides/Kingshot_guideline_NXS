@@ -1446,7 +1446,7 @@ Muhafız: Daha fazla araştır → 50 Uzmanın El Yazması (best); Madenden ayr�
 Aena: takas: Kaynak değiş tokuşu yap → ?; Takası reddet → 100 Uzmanın El Yazması
 Isnor: takas: Kaynak değiş tokuşu yap → 5 Usta Amblemi (Isnor); ? → ?
 
-### KVK POINTS PLANNER — page "KvK Puan Planlayıcı" (kvk-optimizer.html?lang=tr), opened from the link at the top of the KvK guide's table (guide #kvk). Not in the guide menu, but it is a public page anyone can use.
+### KVK POINT VALUES (reference data). Our own "KvK Points Planner" and "KvK Trade-off Calculator" pages were taken down on 2026-12-05: to plan a score, send people to Kingshot Optimizer's KvK Score Builder (https://kingshotoptimizer.com/events/kingdom-of-power/score-builder/, English only, saves in the browser) — the link at the top of the KvK guide's table (guide #kvk) opens it. The values below are what our old planner used; use them to answer questions, and say the Score Builder is the place to work out a full plan.
 Sadece harcamak istediklerini sayar: günlük puanlar ve birden çok gün puan veren eşyaların hangi gün kullanılacağı.
 - Kişisel toplam: Hangi gün olduğu önemli değil — sadece toplam
 - Günlük yarış / sıralama: Birden çok gün puan veren eşyalar zorlamak istediğin güne gider. Her gün en az istediğin puanı yaz. Hedefi olmayan günler “Kullanabilirim”den bir şey harcamaz; beşini de boş bırakırsan “Kesin kullanırım” günlere eşit dağıtılır.

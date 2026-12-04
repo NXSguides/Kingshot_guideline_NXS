@@ -22,7 +22,7 @@ const T = {};
 try { new Function("T", read("data/terms.js") + "\nT.TERMS = TERMS; T.TERM_LANGS = TERM_LANGS;")(T); }
 catch (e) { console.warn("terms.js skipped:", e.message); }
 
-// KvK Points Planner (kvk-optimizer.html) — public page, linked at the top of the KvK guide's table
+// KvK point values (data/kvk-plan.js): the planner page itself was replaced by a link to Kingshot Optimizer (2026-12-05); the values stay for the AI
 const KP = {};
 try { new Function("KP", read("data/kvk-plan.js") + "\nKP.PLAN = KVK_PLAN;")(KP); }
 catch (e) { console.warn("kvk-plan.js skipped:", e.message); }
@@ -111,7 +111,7 @@ function build(lang) {
       if (P.lv.hg) rows.push(`Hero Gear Mastery Forging (專精鍛造), per gear piece: level L costs 10×L ${mn("fh")}; from Lv.11 also (L−10) ${mn("mg")}. Lv.0→10 = 550 Forgehammers, Lv.0→20 = 2,100 Forgehammers + 55 Mythic Hero Gear. Forgehammers score KvK points per hammer used (see the item table). The planner's level picker turns "from → to × pieces" into Forgehammers.`);
       rows.push(`Governor Gear score per step, per piece (cost: ${P.lv.gear.mats.map(mn).join(" / ")}): ` + P.lv.gear.steps.map((s) => `${q(s)} +${s.score} [${s.c.join("/")}]`).join("; ") + `. ${u.lvGearNote}`);
     }
-    parts.push(`### KVK POINTS PLANNER — page "${u.title}" (kvk-optimizer.html?lang=${lang}), opened from the link at the top of the KvK guide's table (guide #kvk). Not in the guide menu, but it is a public page anyone can use.
+    parts.push(`### KVK POINT VALUES (reference data). Our own "KvK Points Planner" and "KvK Trade-off Calculator" pages were taken down on 2026-12-05: to plan a score, send people to Kingshot Optimizer's KvK Score Builder (https://kingshotoptimizer.com/events/kingdom-of-power/score-builder/, English only, saves in the browser) — the link at the top of the KvK guide's table (guide #kvk) opens it. The values below are what our old planner used; use them to answer questions, and say the Score Builder is the place to work out a full plan.
 ${u.subtitle}
 - ${u.mA}: ${u.mAd}
 - ${u.mB}: ${u.mBd}. ${u.tgHint}

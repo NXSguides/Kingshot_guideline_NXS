@@ -2747,8 +2747,6 @@
     "bear-calculator": [{ s: "#bc_home", k: "bc01" }, { s: ".bt-grid", k: "bc02" }, { s: "#bt_rally", k: "bc03" }, { s: "#bt_join", k: "bc04" }, { s: "#bt_savage", k: "bc05" }, { s: "#bt_eff", k: "bc06" },
       { s: "#bt_hAuto", k: "bc07", pre: () => { const d = Q("#bt_autoBox"); if (d) d.open = true; } }, { s: "#bt_tot", k: "bc08" }, { s: "#bt_preGen", k: "bc09" }, { s: "#bt_r0", k: "bc10" }, { s: "#bt_fixN", k: "bc11" }, { s: "#bt_m0", k: "bc12" }, { s: "#bt_hero", k: "bc13" }, { s: "#bt_rest", k: "bc14" }, { s: "#bt_min", k: "bc15" }, { s: "#bt_run", k: "bc16" },
       { s: "#bt_use", k: "bc17" }, { s: "#bt_forms .bt-f", k: "bc18" }, { s: "#bt_add", k: "bc19" }, { s: "#bt_copy", k: "bc20" }, { s: "#bt_hHow", k: "bc21" }],
-    "kvk-calculator": [{ s: "header .lang", k: "kc01" }, { s: "#events", k: "kc02" }, { s: "#days", k: "kc03" }, { s: "#tcg", k: "kc04" }, { s: "#spend", k: "kc05" }, { s: "#ms", k: "kc06" }, { s: "#rank", k: "kc07" }, { s: "#gemrate", k: "kc08" }, { s: "#verdict", k: "kc09" }, { s: "#reset", k: "kc10" }],
-    "kvk-optimizer": [{ s: "header .hdr-r", k: "kp01" }, { s: "#modes", k: "kp02" }, { s: "#targets", k: "kp03" }, { s: "#speed", k: "kp04" }, { s: "#res", k: "kp05" }, { s: "#troops", k: "kp06" }, { s: "#lv", k: "kp07" }, { s: "#verdict", k: "kp08" }, { s: "#reset", k: "kp09" }],
   };   // the booking and squad guides are plain step-by-step pictures: nothing to explain, so no tour there
   async function runToolTour(only) {
     if (busy || !PAGE) return; busy = true; hush(); clearTarget(); tour = PAGE; ["point", "fly", "idle"].forEach(preload);

@@ -1447,7 +1447,7 @@ Guardia: Investigar más → 50 Manuscrito del maestro (best); Salir de la mina 
 Aena: intercambio: Intercambiar recursos → ?; Rechazar el intercambio → 100 Manuscrito del maestro
 Isnor: intercambio: Intercambiar recursos → 5 emblema de maestro (Isnor); ? → ?
 
-### KVK POINTS PLANNER — page "Planificador de puntos KvK" (kvk-optimizer.html?lang=es), opened from the link at the top of the KvK guide's table (guide #kvk). Not in the guide menu, but it is a public page anyone can use.
+### KVK POINT VALUES (reference data). Our own "KvK Points Planner" and "KvK Trade-off Calculator" pages were taken down on 2026-12-05: to plan a score, send people to Kingshot Optimizer's KvK Score Builder (https://kingshotoptimizer.com/events/kingdom-of-power/score-builder/, English only, saves in the browser) — the link at the top of the KvK guide's table (guide #kvk) opens it. The values below are what our old planner used; use them to answer questions, and say the Score Builder is the place to work out a full plan.
 Solo cuenta lo que estás dispuesto a gastar: puntos por día y en qué día usar los objetos que puntúan varios días.
 - Total personal: No importa el día — solo el total
 - Pulso diario / ranking: Los objetos que puntúan varios días van al día que quieres empujar. Escribe los puntos mínimos que quieres cada día. Los días sin meta no usan nada de «Puedo usar»; deja los cinco vacíos para solo repartir «Usaré» por igual.

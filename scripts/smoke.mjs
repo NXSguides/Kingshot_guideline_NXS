@@ -70,8 +70,7 @@ for (const h of guideLinks) { await page.goto(BASE + "/index.html" + h); await p
 const chip = await page.$("[data-a='timers'], .tm-chip, #tm-chip");
 if (chip) { await chip.click().catch(() => {}); await page.waitForTimeout(400); }
 
-/* 2. KvK calculator + bear calculator */
-await open("/kvk-calculator.html");
+/* 2. bear calculator (the KvK calculators were replaced by a link to Kingshot Optimizer, 2026-12-05) */
 await open("/bear-calculator.html");
 if (!(await page.$eval("#bt_title", (e) => e.textContent.trim()).catch(() => ""))) errors.push("bear calculator: no title (bt.js did not start)");
 

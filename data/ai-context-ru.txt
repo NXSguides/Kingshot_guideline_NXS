@@ -1447,7 +1447,7 @@ Aena & Петра: Запросить подкрепление → 50 Рукоп
 Aena: обмен: Обменять ресурсы → ?; Отказаться от обмена → 100 Рукопись мастера
 Isnor: обмен: Обменять ресурсы → 5 эмблема мастера (Isnor); ? → ?
 
-### KVK POINTS PLANNER — page "Планировщик очков KvK" (kvk-optimizer.html?lang=ru), opened from the link at the top of the KvK guide's table (guide #kvk). Not in the guide menu, but it is a public page anyone can use.
+### KVK POINT VALUES (reference data). Our own "KvK Points Planner" and "KvK Trade-off Calculator" pages were taken down on 2026-12-05: to plan a score, send people to Kingshot Optimizer's KvK Score Builder (https://kingshotoptimizer.com/events/kingdom-of-power/score-builder/, English only, saves in the browser) — the link at the top of the KvK guide's table (guide #kvk) opens it. The values below are what our old planner used; use them to answer questions, and say the Score Builder is the place to work out a full plan.
 Считает только то, что вы готовы потратить: очки по дням и в какой день использовать предметы, которые засчитываются в несколько дней.
 - Личный итог: Неважно, в какой день — важен только итог
 - Борьба за день / рейтинг: Предметы, засчитываемые в несколько дней, идут в день, который вы хотите усилить. Укажите минимум очков, который хотите получить в каждый день. В дни без цели «Можно потратить» не используется; оставьте все пять пустыми, чтобы просто равномерно распределить «Точно потрачу».
