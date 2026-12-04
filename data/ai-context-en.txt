@@ -1446,7 +1446,7 @@ Guard: Investigate further → 50 Master's Manuscript (best); Leave the mine →
 Aena: exchange: Exchange resources → ?; Decline the exchange → 100 Master's Manuscript
 Isnor: exchange: Exchange resources → 5 Master Emblem (Isnor); ? → ?
 
-### KVK POINT VALUES (reference data). Our own "KvK Points Planner" and "KvK Trade-off Calculator" pages were taken down on 2026-12-05: to plan a score, send people to Kingshot Optimizer's KvK Score Builder (https://kingshotoptimizer.com/events/kingdom-of-power/score-builder/, English only, saves in the browser) — the link at the top of the KvK guide's table (guide #kvk) opens it. The values below are what our old planner used; use them to answer questions, and say the Score Builder is the place to work out a full plan.
+### KVK POINT VALUES (reference data). Our own "KvK Points Planner" and "KvK Trade-off Calculator" pages were taken down on 2026-12-05: to plan a score, send people to Kingshot Optimizer's KvK Score Builder (https://kingshotoptimizer.com/events/kingdom-of-power/score-builder/, saves in the browser) — the link at the top of the KvK guide's table (guide #kvk) opens it. The values below are what our old planner used; use them to answer questions, and say the Score Builder is the place to work out a full plan.
 Counts only what you're willing to spend: points per day, and which day multi-day items should go to.
 - Personal total: Doesn't matter which day — only the total
 - Daily push / ranking: Items that score on several days go to the day you want to push. Enter the minimum points you want each day. Days without a target won't use any “Can use” items; leave all five empty to just spread your “Will use” items evenly.

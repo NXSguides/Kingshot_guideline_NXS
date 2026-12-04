@@ -222,14 +222,7 @@ function render() {
     <div class="card"><h3>${esc(t("noH"))}</h3><ul class="vv-ul">${t("nos").map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
     <div class="card"><h3>${esc(t("unkH"))}</h3><ul class="vv-ul">${t("unks").map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
   </div>
-  <details class="card vv-num"><summary>${esc(t("howH"))}</summary>
-    <h4 style="margin:12px 0 4px">${esc(t("hqH"))}</h4><p class="vv-p">${esc(t("hqP"))}</p>
-    <h4 style="margin:12px 0 4px">${esc(t("numH"))}</h4>
-    <table class="vv-t"><tr>${t("numCols").map((c) => `<th>${esc(c)}</th>`).join("")}</tr>${CITY_WAVES.map((w) => `<tr${ELITE.includes(w) ? ' class="el"' : ""}><td>${w}${ELITE.includes(w) ? " ×2" : ""}</td><td class="n">${fmt(hostPts(w))}</td><td class="n">${fmt(hostPts(w) / 2)}</td></tr>`).join("")}</table>
-    <p class="vv-p" style="margin-top:12px">${esc(t("perH"))}</p>
-    <table class="vv-t"><tr>${t("perCols").map((c) => `<th>${esc(c)}</th>`).join("")}</tr>${PER1K.map(([w, k]) => `<tr><td>${w}</td><td class="n">${k}</td></tr>`).join("")}</table>
-    <h4 style="margin:12px 0 4px">${esc(t("formH"))}</h4><ul class="vv-ul">${t("forms").map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-    <div class="muted vv-small">${esc(t("foot"))}</div></details>`;
+  `;
   bind();
 }
 function bind() {

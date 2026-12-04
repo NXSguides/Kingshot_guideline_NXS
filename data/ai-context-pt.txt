@@ -1447,7 +1447,7 @@ Guarda: Investigar mais a fundo → 50 Manuscrito de Mestre (best); Sair da mina
 Aena: troca: Trocar recursos → ?; Recusar a troca → 100 Manuscrito de Mestre
 Isnor: troca: Trocar recursos → 5 Emblema Mestre (Isnor); ? → ?
 
-### KVK POINT VALUES (reference data). Our own "KvK Points Planner" and "KvK Trade-off Calculator" pages were taken down on 2026-12-05: to plan a score, send people to Kingshot Optimizer's KvK Score Builder (https://kingshotoptimizer.com/events/kingdom-of-power/score-builder/, English only, saves in the browser) — the link at the top of the KvK guide's table (guide #kvk) opens it. The values below are what our old planner used; use them to answer questions, and say the Score Builder is the place to work out a full plan.
+### KVK POINT VALUES (reference data). Our own "KvK Points Planner" and "KvK Trade-off Calculator" pages were taken down on 2026-12-05: to plan a score, send people to Kingshot Optimizer's KvK Score Builder (https://kingshotoptimizer.com/events/kingdom-of-power/score-builder/, saves in the browser) — the link at the top of the KvK guide's table (guide #kvk) opens it. The values below are what our old planner used; use them to answer questions, and say the Score Builder is the place to work out a full plan.
 Conta só o que você quer gastar: pontos por dia e em qual dia usar itens que pontuam em vários dias.
 - Total pessoal: Não importa o dia — só o total
 - Disputa diária / ranking: Itens que pontuam em vários dias vão para o dia que você quer forçar. Digite os pontos mínimos que você quer em cada dia. Dias sem meta não usam nada de “Posso usar”; deixe os cinco vazios para só distribuir “Vou usar” por igual.

@@ -1449,7 +1449,7 @@ Wache: Weiter untersuchen → 50 Meister-Manuskript (best); Die Mine verlassen �
 Aena: Tausch: Ressourcen tauschen → ?; Tausch ablehnen → 100 Meister-Manuskript
 Isnor: Tausch: Ressourcen tauschen → 5 Meister-Emblem (Isnor); ? → ?
 
-### KVK POINT VALUES (reference data). Our own "KvK Points Planner" and "KvK Trade-off Calculator" pages were taken down on 2026-12-05: to plan a score, send people to Kingshot Optimizer's KvK Score Builder (https://kingshotoptimizer.com/events/kingdom-of-power/score-builder/, English only, saves in the browser) — the link at the top of the KvK guide's table (guide #kvk) opens it. The values below are what our old planner used; use them to answer questions, and say the Score Builder is the place to work out a full plan.
+### KVK POINT VALUES (reference data). Our own "KvK Points Planner" and "KvK Trade-off Calculator" pages were taken down on 2026-12-05: to plan a score, send people to Kingshot Optimizer's KvK Score Builder (https://kingshotoptimizer.com/events/kingdom-of-power/score-builder/, saves in the browser) — the link at the top of the KvK guide's table (guide #kvk) opens it. The values below are what our old planner used; use them to answer questions, and say the Score Builder is the place to work out a full plan.
 Zählt nur, was du ausgeben willst: Punkte pro Tag und an welchem Tag mehrtägige Gegenstände eingesetzt werden sollten.
 - Persönliche Gesamtpunkte: Egal an welchem Tag — nur die Summe zählt
 - Tageswertung / Rangliste: Gegenstände, die an mehreren Tagen zählen, gehen an den Tag, den du pushen willst. Trage die Mindestpunkte ein, die du pro Tag willst. Tage ohne Ziel nutzen nichts aus „Kann nutzen“; lässt du alle fünf leer, wird „Nutze sicher“ gleichmäßig verteilt.

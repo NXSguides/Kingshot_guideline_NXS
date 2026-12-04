@@ -233,16 +233,6 @@ function render() {
   <div class="card"><h3>${esc(t("leadH"))}</h3>${pts(t("lead").slice(1, 3))}</div>
   ${OFFICER.vidCard("rg", lang)}
   <div class="card"><h3>${esc(t("unkH"))}</h3><ul class="rg-ul">${t("unks").map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-  <details class="card rg-num"><summary><b>${esc(t("howH"))}</b></summary><h4 class="rg-h4">${esc(t("stackH"))}</h4><p class="rg-p">${esc(t("stackP"))}</p>
-    <div class="rg-bars">${t("bars").map(([k, label, m, th]) => `<div class="rg-bar ${k}"><div class="rg-bl">${esc(label)}</div>
-      <div class="rg-bt"><i style="width:${(m / max * 100).toFixed(1)}%"></i><s style="left:${(th / max * 100).toFixed(1)}%"></s></div>
-      <div class="rg-bv"><b>×${m.toFixed(2)}</b> <span>${esc(t("barMeas"))} · ${esc(t("barTh"))} ×${th.toFixed(2)}</span></div></div>`).join("")}</div>
-    <p class="muted rg-small" style="margin-top:8px">${st("ok")} ${esc(t("stackFoot"))}</p>
-    <p class="rg-p" style="margin-top:10px">${esc(t("lead")[0][1])}</p>
-    <h4 class="rg-h4">${esc(t("numH"))}</h4><div style="overflow-x:auto"><table class="rg-t"><thead><tr>${t("numCols").map((c, i) => `<th${i > 1 ? ' class="n"' : ""}>${esc(c)}</th>`).join("")}</tr></thead>
-    <tbody>${t("num").map((r) => `<tr${r[0] ? ' class="grp"' : ""}>${r.map((c, i) => `<td${i > 1 ? ' class="n"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-    <p class="muted rg-small">${esc(t("numFoot"))}</p>
-    <div class="muted rg-small">${esc(t("foot"))}</div></details>
   `;
   bind();
 }

@@ -1448,7 +1448,7 @@ Garde: Enquêter davantage → 50 Manuscrit d'expert (best); Quitter la mine →
 Aena : échange: Échanger des ressources → ?; Refuser l'échange → 100 Manuscrit d'expert
 Isnor : échange: Échanger des ressources → 5 emblème d'expert (Isnor); ? → ?
 
-### KVK POINT VALUES (reference data). Our own "KvK Points Planner" and "KvK Trade-off Calculator" pages were taken down on 2026-12-05: to plan a score, send people to Kingshot Optimizer's KvK Score Builder (https://kingshotoptimizer.com/events/kingdom-of-power/score-builder/, English only, saves in the browser) — the link at the top of the KvK guide's table (guide #kvk) opens it. The values below are what our old planner used; use them to answer questions, and say the Score Builder is the place to work out a full plan.
+### KVK POINT VALUES (reference data). Our own "KvK Points Planner" and "KvK Trade-off Calculator" pages were taken down on 2026-12-05: to plan a score, send people to Kingshot Optimizer's KvK Score Builder (https://kingshotoptimizer.com/events/kingdom-of-power/score-builder/, saves in the browser) — the link at the top of the KvK guide's table (guide #kvk) opens it. The values below are what our old planner used; use them to answer questions, and say the Score Builder is the place to work out a full plan.
 Ne compte que ce que vous voulez dépenser : points par jour, et quel jour utiliser les objets qui comptent sur plusieurs jours.
 - Total personnel: Peu importe le jour — seul le total compte
 - Score du jour / classement: Les objets qui comptent sur plusieurs jours vont au jour que vous voulez pousser. Indiquez le minimum de points voulu chaque jour. Les jours sans objectif n'utilisent rien de « Possible » ; laissez les cinq vides pour simplement répartir « Prévu » uniformément.

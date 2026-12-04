@@ -138,8 +138,6 @@ function render() {
   <div class="card"><h3>${esc(t("getH"))}</h3><ul class="ma-ul">${t("get").map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
   ${OFFICER.vidCard("ma", lang)}
   <div class="card"><h3>${esc(t("unkH"))}</h3><ul class="ma-ul">${t("unks").map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-  <details class="card"><summary><b>${esc(t("howH"))}</b></summary><ul class="ma-ul" style="margin-top:8px">${t("how").map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-</details>
   `;
 }
 function init() { applyTexts(); render(); }

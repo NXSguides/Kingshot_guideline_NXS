@@ -1446,7 +1446,7 @@ Aena & 小佩拉: 請求增援 → 50 大師手稿 + 1 大師徽記 (Aena) (best
 Aena：交換: 交換資源 → ?; 拒絕交換 → 100 大師手稿
 Isnor：交換: 交換資源 → 5 大師徽記 (Isnor); ? → ?
 
-### KVK POINT VALUES (reference data). Our own "KvK Points Planner" and "KvK Trade-off Calculator" pages were taken down on 2026-12-05: to plan a score, send people to Kingshot Optimizer's KvK Score Builder (https://kingshotoptimizer.com/events/kingdom-of-power/score-builder/, English only, saves in the browser) — the link at the top of the KvK guide's table (guide #kvk) opens it. The values below are what our old planner used; use them to answer questions, and say the Score Builder is the place to work out a full plan.
+### KVK POINT VALUES (reference data). Our own "KvK Points Planner" and "KvK Trade-off Calculator" pages were taken down on 2026-12-05: to plan a score, send people to Kingshot Optimizer's KvK Score Builder (https://kingshotoptimizer.com/events/kingdom-of-power/score-builder/, saves in the browser) — the link at the top of the KvK guide's table (guide #kvk) opens it. The values below are what our old planner used; use them to answer questions, and say the Score Builder is the place to work out a full plan.
 只算你願意花的資源：每天能拿多少分、會跨天計分的東西該放哪一天。
 - 個人總分: 不在意分數落在哪天，只看總共多少
 - 每天比分／衝排名: 跨天計分的資源，優先補到你想衝的那天. 填每天想至少拿到的分數。沒填目標的天不會多花「可以用」；五天都不填，就只把「一定用」平均分到各天。

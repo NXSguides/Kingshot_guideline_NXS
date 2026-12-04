@@ -173,17 +173,7 @@ function render() {
       ${c === "mid" ? `<span class="ms-c ${c}">${esc(t("conf")[c])}</span>` : "<span></span>"}</div>`).join("")}</div></div>
   <div class="card"><h3>${esc(t("whatH"))}</h3>
     <ul class="ms-ul">${t("what").map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-  <details class="card"><summary><b>${esc(t("howH"))}</b></summary>  <div><h4 style="margin:14px 0 6px">${esc(t("rateH"))}</h4><p class="ms-p">${esc(t("rateP"))}</p>
-    <div class="ms-two">${RATES.map(([k, v]) => `<div class="ms-eqb${k === "big" ? " sw" : ""}"><b>${esc(t("rates")[k])}</b><div>≈ ${fmt(v)} ${esc(t("rateU"))}</div><div class="ms-sw">${esc(t("rateSw").replace("{n}", Math.round(sp(v))))}</div></div>`).join("")}</div></div>
-  <div><h4 style="margin:14px 0 6px">${esc(t("tcH"))}</h4><p class="ms-p">${esc(t("tcP"))}</p></div>
-  <div class="ms-two">
-    <div><h4 style="margin:14px 0 6px">${esc(t("downH"))}</h4><ul class="ms-ul">${t("down").map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-    <div><h4 style="margin:14px 0 6px">${esc(t("updH"))}</h4><p class="ms-p">${esc(t("upd"))}</p></div>
-  </div>
-  <div><h4 style="margin:14px 0 6px">${esc(t("unkH"))}</h4><ul class="ms-ul">${t("unks").map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-
-  <h4 style="margin:14px 0 6px">${esc(t("calcH"))}</h4><div id="ms_calc" class="ms-calc">${calcHtml()}</div>
-  <p class="ms-p" style="margin-top:8px">${esc(t("eqNote"))}</p><p class="ms-p">${esc(t("fP"))}</p><p class="ms-p">${esc(t("tcGuess"))}</p><div class="muted ms-small">${esc(t("foot"))}</div></details>`;
+  `;
   bind();
 }
 function oppHtml() {

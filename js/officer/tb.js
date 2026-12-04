@@ -129,11 +129,6 @@ function render() {
   <div class="card"><h3>${esc(t("lvH"))}</h3><div style="overflow-x:auto"><table class="tb-t"><thead><tr>${t("lvCols").map((c, i) => `<th${i > 3 ? ' class="n"' : ""}>${esc(c)}</th>`).join("")}</tr></thead>
     <tbody>${LV.map(([lv, k, tr, tier, b, rp]) => `<tr><td>${lv}</td><td>${esc(t("beasts")[k])}</td><td>${esc(tr)}</td><td>${tier}</td><td class="n">+${b}%</td><td class="n"><b>${nf(rp)}</b></td></tr>`).join("")}</tbody></table></div></div>
   <div class="card"><h3>${esc(t("unkH"))}</h3><ul class="tb-ul">${t("unks").map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
-  <details class="card"><summary><b>${esc(t("howH"))}</b></summary><p class="tb-p" style="margin-top:8px">${esc(t("facts").filter(([c]) => c === "mid").map(([c, x]) => x).join(" "))}</p>
-    <h4 class="tb-h4">${esc(t("repH"))}</h4><div style="overflow-x:auto;margin-top:8px"><table class="tb-t"><thead><tr>${t("repCols").map((c, i) => `<th${i > 1 && i < 5 ? ' class="n"' : ""}>${esc(c)}</th>`).join("")}</tr></thead>
-    <tbody>${REP.map(([lv, a, n, f, w, g]) => { const r = rallyPow(ACC[a][0], ACC[a][1], n) / LV.find((x) => x[0] === lv)[5]; return `<tr class="${band(r)}"><td>${lv}</td><td>${esc(t("acc")[a])}</td><td class="n">${nf(n)}</td><td class="n">${x1(r)}</td><td class="n">${w ? f + "%" : "—"}</td><td>${esc(w ? t("won") : t("lost").replace("{g}", g))}</td></tr>`; }).join("")}</tbody></table></div>
-    <p class="muted tb-small">${esc(t("repNote"))}</p>
-    <div class="muted tb-small">${esc(t("foot"))}</div></details>
   `;
   bind();
 }

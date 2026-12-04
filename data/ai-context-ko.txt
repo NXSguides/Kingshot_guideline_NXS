@@ -1473,7 +1473,7 @@ Aena & 리틀 페라: 지원군 요청 → 50 거장의 원고 + 1 거장 배지
 Aena: 교환: 자원 교환 → ?; 교환 거절 → 100 거장의 원고
 Isnor: 교환: 자원 교환 → 5 거장 배지 (Isnor); ? → ?
 
-### KVK POINT VALUES (reference data). Our own "KvK Points Planner" and "KvK Trade-off Calculator" pages were taken down on 2026-12-05: to plan a score, send people to Kingshot Optimizer's KvK Score Builder (https://kingshotoptimizer.com/events/kingdom-of-power/score-builder/, English only, saves in the browser) — the link at the top of the KvK guide's table (guide #kvk) opens it. The values below are what our old planner used; use them to answer questions, and say the Score Builder is the place to work out a full plan.
+### KVK POINT VALUES (reference data). Our own "KvK Points Planner" and "KvK Trade-off Calculator" pages were taken down on 2026-12-05: to plan a score, send people to Kingshot Optimizer's KvK Score Builder (https://kingshotoptimizer.com/events/kingdom-of-power/score-builder/, saves in the browser) — the link at the top of the KvK guide's table (guide #kvk) opens it. The values below are what our old planner used; use them to answer questions, and say the Score Builder is the place to work out a full plan.
 쓸 생각이 있는 자원만 계산합니다: 하루에 몇 점을 얻는지, 여러 날 점수가 되는 아이템을 어느 날 쓸지.
 - 개인 총점: 어느 날에 점수가 들어가든 상관없이 총점만 봅니다
 - 일일 경쟁 / 랭킹: 여러 날 점수가 되는 자원을 밀고 싶은 날에 우선 배치합니다. 하루에 최소한 얻고 싶은 점수를 입력하세요. 목표가 없는 날에는 '쓸 수 있음'을 쓰지 않습니다. 다섯 날 모두 비워 두면 '꼭 사용'만 날마다 고르게 나눕니다.
