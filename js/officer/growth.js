@@ -325,7 +325,7 @@ const SU = {
       yeonwoo: "Green skill: research speed +15% (may help on KvK research day).",
       diana: "No fight use: stamina −20%, beast-march speed +100% → beast hunting only.",
       forrest: "R heroes (Forrest, Seth, Edwin, Olive): gathering speed +25% → gathering marches only." },
-    greenNote: "Green (development) skills work by themselves once unlocked — no need to put the hero anywhere (Sparrow 11/03). Gathering and beast-march speed may need the hero in that march ⚠️ not confirmed." },
+    greenNote: "Green (development) skills work by themselves once unlocked — no need to put the hero anywhere. Gathering and beast-march speed may need the hero in that march ⚠️ not confirmed." },
   zh: { suT: "🎯 英雄的第二用途：加入者和其他工作", suNote: "加入者只看第一位英雄的右上技能，跟兵種、代數、星級、英雄裝備都無關。所以當隊長不強的英雄，右上好就是好加入者。⚠️ = 還沒用我們的戰報驗證。",
     suH: ["用途", "固定加成（優先）", "機率型（次選）"],
     suR: { out: "⚔️🐻 輸出加入（熊獵、PvP 集結）", gar: "🛡️ 駐防加入", none: "❌ 當加入者沒用" },
@@ -344,7 +344,7 @@ const SU = {
       yeonwoo: "綠色技能：研究速度 +15%（KvK 研究日可能有用）。",
       diana: "戰鬥沒用：體力消耗 −20%、打野行軍速度 +100% → 專門打野。",
       forrest: "R 級英雄（福斯特、史密斯、艾德溫、奧麗芙）：採集速度 +25% → 採集隊專用。" },
-    greenNote: "綠色（發展）技能解鎖就自動生效，不用放在任何位置（Sparrow 11/03）。野外採集、打野行軍速度這類跟出征有關的，可能要英雄在那支隊伍裡 ⚠️ 未確認。" },
+    greenNote: "綠色（發展）技能解鎖就自動生效，不用放在任何位置。野外採集、打野行軍速度這類跟出征有關的，可能要英雄在那支隊伍裡 ⚠️ 未確認。" },
   pt: { suT: "🎯 Segundo uso — participantes e outras funções", suNote: "Um participante só usa a habilidade superior direita do primeiro herói — tipo de tropa, geração, estrelas e equipamento não importam. Um herói fraco como líder ainda pode ser ótimo participante. ⚠️ = ainda não conferido com nossos relatórios.",
     suH: ["Para quê", "Bônus fixo (primeira escolha)", "Por chance (segunda escolha)"],
     suR: { out: "⚔️🐻 Participante de dano (Urso, rallies PvP)", gar: "🛡️ Participante de guarnição", none: "❌ Inútil como participante" },
@@ -382,7 +382,7 @@ const SU = {
       yeonwoo: "مهارة خضراء: سرعة البحث +15% (قد تفيد في يوم البحث في KvK).",
       diana: "لا فائدة قتالية: التحمل −20% وسرعة الزحف إلى الوحوش +100% → لصيد الوحوش فقط.",
       forrest: "أبطال R (فورست وسيث وإدوين وأوليف): سرعة الجمع +25% → لزحف الجمع فقط." },
-    greenNote: "المهارات الخضراء (التطوير) تعمل وحدها بعد فتحها — لا حاجة لوضع البطل في أي مكان (Sparrow 11/03). الجمع وسرعة الزحف إلى الوحوش قد تحتاج البطل في ذلك الزحف ⚠️ غير مؤكد." },
+    greenNote: "المهارات الخضراء (التطوير) تعمل وحدها بعد فتحها — لا حاجة لوضع البطل في أي مكان. الجمع وسرعة الزحف إلى الوحوش قد تحتاج البطل في ذلك الزحف ⚠️ غير مؤكد." },
   ko: { suT: "🎯 영웅의 두 번째 쓰임 — 집결원과 다른 일", suNote: "집결원은 첫 번째 영웅의 오른쪽 위 스킬만 써 — 병종, 세대, 성급, 영웅 장비는 상관없어. 대장으로 약한 영웅도 오른쪽 위가 좋으면 좋은 집결원이야. ⚠️ = 아직 우리 전투 보고서로 확인 안 됨.",
     suH: ["용도", "고정 버프 (우선)", "확률형 (차선)"],
     suR: { out: "⚔️🐻 딜 집결원 (곰, PvP 집결)", gar: "🛡️ 방어 집결원", none: "❌ 집결원으로 쓸모없음" },
@@ -401,7 +401,7 @@ const SU = {
       yeonwoo: "녹색 스킬: 연구 속도 +15% (KvK 연구 날에 도움될 수도).",
       diana: "전투에 쓸모없음: 스태미나 소모 −20%, 야수 사냥 행군 속도 +100% → 야수 사냥 전용.",
       forrest: "R 영웅 (포스터, 스미스, 에드윈, 올리브): 채집 속도 +25% → 채집 부대 전용." },
-    greenNote: "녹색 (발전) 스킬은 해금하면 자동 적용 — 어디에도 배치할 필요 없어 (Sparrow 11/03). 채집, 야수 사냥 행군 속도는 그 부대에 영웅이 있어야 할 수도 ⚠️ 미확인." },
+    greenNote: "녹색 (발전) 스킬은 해금하면 자동 적용 — 어디에도 배치할 필요 없어. 채집, 야수 사냥 행군 속도는 그 부대에 영웅이 있어야 할 수도 ⚠️ 미확인." },
 };
 for (const [l, o] of Object.entries(SU)) Object.assign(T[l], o);
 function suHtml(L) {

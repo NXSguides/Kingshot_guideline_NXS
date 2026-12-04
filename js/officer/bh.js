@@ -183,7 +183,7 @@ function render() {
       <div class="bh-jsr"><span class="bh-jst let">${esc(t("jsLet"))}</span>${["chenko", "yeonwoo", "amadeus"].map((h) => `<span class="bh-h">${pic(h)}<small>${esc(hn(h))}</small></span>`).join("")}</div></div></div>
   <div class="card"><h3>${esc(t("lhH"))} ${tag("mid")}</h3><p class="bh-p">${esc(t("lhP"))}</p>
     <div class="bh-hs">${HSETS.map(([ids, m]) => `<div class="bh-hsr"><span class="bh-hsp">${ids.map(pic).join("")}</span><div class="bh-jb"><i class="s" style="width:${(m * 100).toFixed(0)}%"></i></div><b>${m.toFixed(2)}</b></div>`).join("")}</div>
-    <ul class="bh-ul" style="margin-top:10px">${t("lh").map((x) => `<li>${esc(x)}</li>`).join("")}</ul><div class="muted bh-small">${esc(t("lhSrc"))}</div></div>
+    <ul class="bh-ul" style="margin-top:10px">${t("lh").map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
   <div class="bh-two">
     <div class="card"><h3>${esc(t("luckH"))}</h3><ul class="bh-ul">${t("luck").map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
     <div class="card"><h3>${esc(t("valH"))}</h3><p class="bh-p">${esc(t("valP"))}</p>

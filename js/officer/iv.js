@@ -417,8 +417,7 @@ function render() {
     <table class="iv-t"><tr>${t("ggCols").map((c) => `<th>${esc(c)}</th>`).join("")}</tr>${GEAR.map((g, i) => `<tr><td>${esc(gearName(i))}</td><td class="n">${fmt(g[1])} / ${fmt(g[2])} / ${fmt(g[3])}</td><td class="n">${fmt(gearCoins(i))}</td><td class="n">+${gearPct(i).toFixed(2)}%</td><td class="n">${fmt(gearGems(i))}</td></tr>`).join("")}</table>
     <div class="muted iv-small">${esc(t("ggNote"))}</div>
     <table class="iv-t"><tr>${t("hgRCols").map((c) => `<th>${esc(c)}</th>`).join("")}</tr>${RED.map((r, i) => `<tr><td>${esc(enhLabel(101 + i * 20))} ${esc(t("from"))} ${esc(enhLabel(120 + i * 20))}</td><td class="n">${fmt(r[0])}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${fmt(enhGems(100 + i * 20, 10))}</td></tr>`).join("")}</table>
-    <div class="muted iv-small">${esc(t("hgNote"))}</div></div>
-    <div class="muted iv-small" style="margin-top:8px">${esc(t("foot"))}</div></details>`;
+    <div class="muted iv-small">${esc(t("hgNote"))}</div></div></details>`;
   bind();
 }
 function bindRuler() {
