@@ -7,11 +7,11 @@
 const I = (src, ok, en, zh, pt, ar, ko) => ({ src, ok, t: { en, zh, pt, ar, ko } });
 const SL = "Strat Game Sloth", RN = "Rocket Noodles";
 const T = {
-  en: { h: "📺 From guide videos", p: "What well-known guide channels say. ✓ = our own reports point the same way; the rest we haven't tested ourselves.", ok: "✓ our reports agree" },
-  zh: { h: "📺 影片攻略補充", p: "知名攻略頻道的說法。✓ = 我們自己的戰報方向一致；其他的我們還沒自己測過。", ok: "✓ 跟我們戰報一致" },
-  pt: { h: "📺 Dos vídeos de guias", p: "O que canais de guias conhecidos dizem. ✓ = nossos relatórios apontam na mesma direção; o resto ainda não testamos.", ok: "✓ nossos relatórios concordam" },
-  ar: { h: "📺 من فيديوهات الأدلة", p: "ما تقوله قنوات الأدلة المعروفة. ✓ = تقاريرنا تشير إلى الاتجاه نفسه؛ والباقي لم نختبره بأنفسنا.", ok: "✓ تقاريرنا تتفق" },
-  ko: { h: "📺 공략 영상에서", p: "유명 공략 채널들이 말하는 내용이야. ✓ = 우리 전투 보고서도 같은 방향; 나머지는 아직 직접 테스트 안 했어.", ok: "✓ 우리 보고서와 일치" } };
+  en: { h: "📺 From guide videos", p: "Extra notes from well-known guide channels.", ok: "✓ our reports agree" },
+  zh: { h: "📺 影片攻略補充", p: "知名攻略頻道的補充。", ok: "✓ 跟我們戰報一致" },
+  pt: { h: "📺 Dos vídeos de guias", p: "Notas extras de canais de guias conhecidos.", ok: "✓ nossos relatórios concordam" },
+  ar: { h: "📺 من فيديوهات الأدلة", p: "ملاحظات إضافية من قنوات الأدلة المعروفة.", ok: "✓ تقاريرنا تتفق" },
+  ko: { h: "📺 공략 영상에서", p: "유명 공략 채널의 보충 내용이야.", ok: "✓ 우리 보고서와 일치" } };
 
 const V = {
   /* 🩹 Battle losses */
@@ -310,7 +310,7 @@ const tx = (o, lang) => (o[lang] ?? o.en);
 const NOTE = { old: G("may be outdated", "可能已過時", "pode estar desatualizado", "قد يكون قديمًا", "옛날 정보일 수 있음"), sup: G("asked the support team", "問過客服", "perguntou ao suporte", "سأل فريق الدعم", "고객센터 확인"), ally: G("another alliance's experience", "別的聯盟的經驗", "experiência de outra aliança", "تجربة تحالف آخر", "다른 연맹 경험"),
   own: G("his own account", "他自己的帳號", "a conta dele", "حسابه الخاص", "본인 계정"), ours: G("vs our own test", "對照我們的實測", "vs nosso teste", "مقابل اختبارنا", "우리 실측과 비교"), kr: G("vs a Korean table", "對照韓國的表", "vs uma tabela coreana", "مقابل جدول كوري", "한국 표와 비교") };
 const srcTx = (src, lang) => { const [a, k] = src.split("|"); return k ? `${a} (${tx(NOTE[k], lang)})` : a; };
-const li = (x, lang) => `<li>${esc(tx(x.t, lang))}${x.ok ? ` <small class="vid-src">${esc((T[lang] || T.en).ok)}</small>` : ""}</li>`;
+const li = (x, lang) => `<li>${esc(tx(x.t, lang))}</li>`;
 OFFICER.vidCard = (page, lang) => { const L = T[lang] || T.en, items = V[page] || []; if (!items.length) return "";
   return `<div class="card vid"><h3>${esc(L.h)}</h3><ul class="rs-dol">${items.map((x) => li(x, lang)).join("")}</ul></div>`; };
 OFFICER.vidNotes = (lang) => GN.map((g) => `<div class="card"><h3>${esc(tx(g.h, lang))}</h3><ul class="rs-dol">${g.items.map((x) => li(x, lang)).join("")}</ul></div>`).join("");

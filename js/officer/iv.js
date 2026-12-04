@@ -410,14 +410,14 @@ function render() {
     <p class="iv-p" style="margin-top:10px">💡 ${esc(t("joIf"))}</p></div>
   <div class="card"><h3>🐾 ${esc(t("petH"))}</h3><p class="iv-p">${esc(t("nxPetTip"))}</p></div>
   <div class="card"><h3>${esc(t("unkH"))}</h3><ul class="iv-ul">${t("unks").map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div></details>
-  ${OFFICER.vidCard("iv", lang)}
   <details class="card"><summary><b>${esc(t("numH"))}</b></summary><p class="iv-p" style="margin-top:8px">${esc(t("numP"))}</p>
     <div class="iv-tw"><table class="iv-t"><tr>${t("numCols").map((c) => `<th>${esc(c)}</th>`).join("")}</tr>${ROWS.map(([k, lo, hi]) => `<tr><td>${esc(R[k])}</td><td class="n">${range(lo, hi)}</td><td>${esc(G[k])}</td></tr>`).join("")}</table>
     <table class="iv-t"><tr>${t("chCols").map((c) => `<th>${esc(c)}</th>`).join("")}</tr>${CHARM.map((c, i) => `<tr><td>Lv${i + 1}</td><td class="n">${fmt(c[0])}</td><td class="n">+${c[1]}%</td><td class="n">${CHARM.slice(0, i + 1).reduce((a, x) => a + x[1], 0)}%</td><td class="n">${fmt(charmGems(i))}</td></tr>`).join("")}</table>
     <table class="iv-t"><tr>${t("ggCols").map((c) => `<th>${esc(c)}</th>`).join("")}</tr>${GEAR.map((g, i) => `<tr><td>${esc(gearName(i))}</td><td class="n">${fmt(g[1])} / ${fmt(g[2])} / ${fmt(g[3])}</td><td class="n">${fmt(gearCoins(i))}</td><td class="n">+${gearPct(i).toFixed(2)}%</td><td class="n">${fmt(gearGems(i))}</td></tr>`).join("")}</table>
     <div class="muted iv-small">${esc(t("ggNote"))}</div>
     <table class="iv-t"><tr>${t("hgRCols").map((c) => `<th>${esc(c)}</th>`).join("")}</tr>${RED.map((r, i) => `<tr><td>${esc(enhLabel(101 + i * 20))} ${esc(t("from"))} ${esc(enhLabel(120 + i * 20))}</td><td class="n">${fmt(r[0])}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td class="n">${fmt(enhGems(100 + i * 20, 10))}</td></tr>`).join("")}</table>
-    <div class="muted iv-small">${esc(t("hgNote"))}</div></div></details>`;
+    <div class="muted iv-small">${esc(t("hgNote"))}</div></div></details>
+  ${OFFICER.vidCard("iv", lang)}`;
   bind();
 }
 function bindRuler() {
