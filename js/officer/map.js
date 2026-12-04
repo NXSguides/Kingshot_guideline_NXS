@@ -509,7 +509,8 @@ function setSP(b, k, v) {
   if (Object.keys(cur).length) OW().sp[pk(b)] = cur; else delete OW().sp[pk(b)];
   planMsg = "";
 }
-const hqDist = (b) => { const d = (curW() === "f" ? (PLAN.farm && PLAN.farm.hq) || [] : G.hq || []).map((h) => Math.hypot(b.x - h[0], b.y - h[1])); return d.length ? Math.round(Math.min(...d)) : null; };   // to the nearer of our two HQs
+/* Always from the Plains HQ (the first one) — Sherry 2026-12-04: "the Badland HQ cannot be used, everything is from the Plains HQ". */
+const hqDist = (b) => { const h = (curW() === "f" ? (PLAN.farm && PLAN.farm.hq) || [] : G.hq || [])[0]; return h ? Math.round(Math.hypot(b.x - h[0], b.y - h[1])) : null; };
 const prioTxt = (n) => (n >= 1 && n <= 20 ? String.fromCharCode(0x2460 + n - 1) : String(n));
 const isOp = (b) => b.kind === "outpost";
 const dirty = () => snap() !== SAVED;
