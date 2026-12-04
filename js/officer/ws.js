@@ -93,6 +93,7 @@ async function load(uid) {
   const j = await api("get", uid ? { uid } : {});
   if (!uid) { MINE = norm(j.ws); OTHERS = Array.isArray(j.others) ? j.others : []; PEOPLE = Array.isArray(j.people) ? j.people : []; OUT = j.out && typeof j.out === "object" ? j.out : {}; OWNERS = j.owners && typeof j.owners === "object" ? j.owners : {}; if (!TO || !PEOPLE.some((p) => p.id === TO)) TO = PEOPLE.length ? PEOPLE[0].id : ""; }
   D = uid ? norm(j.ws) : MINE; VIEW = uid || ""; MYEV = Array.isArray(j.mine) ? j.mine : []; MYPARTS = j.parts && typeof j.parts === "object" ? j.parts : {}; MYDUTY = Array.isArray(j.duties) ? j.duties : []; MYCO = j.co && typeof j.co === "object" ? j.co : {}; SHARED = Array.isArray(j.shared) ? j.shared : []; if (!uid) TEAM = Array.isArray(j.team) ? j.team : []; INBOX = Array.isArray(j.inbox) ? j.inbox : [];
+  if (!uid) sbLocal();
   return D;
 }
 /* keep only the ticks that can still matter (daily and event ticks older than 45 days go; 🔮 "peek|date" ticks are not items and stay) */
@@ -319,9 +320,15 @@ function sbCard(d) {
   return h + `</div>`;
 }
 /* the final times also go where the Map's picker keeps them (so 🗺️ shows the same) and become the ⏰ reminders of 📅 Events */
-async function sbSync() {
+/* the 🗺️ Map reads this store: final times (t) and which ones were signed up for this week (s). Written on every change and when the page loads,
+   so the map follows on any device she opens the workspace on. Only her own page writes it. */
+function sbLocal() {
+  if (!MINE || !MINE.sb || MINE.sb.w !== sbWeek()) return;
   const f = sbFinal(MINE), tm = {}; for (const [k, v] of Object.entries(f)) tm[k.toLowerCase()] = v;
-  try { localStorage.setItem("nxs-ruins-times", JSON.stringify({ w: sbWeek(), t: tm })); } catch (e) {}
+  try { localStorage.setItem("nxs-ruins-times", JSON.stringify({ w: sbWeek(), t: tm, s: Object.keys(MINE.sb.s).filter((k) => SB_ALL.includes(k) && (MINE.sb.s[k] || []).length).map((k) => k.toLowerCase()) })); } catch (e) {}
+}
+async function sbSync() {
+  const f = sbFinal(MINE); sbLocal();
   try { if (OFFICER.timedFrom) await OFFICER.timedFrom("map", Object.entries(f).map(([k, v]) => ({ key: k.toLowerCase(), ev: "sanctuary-battle", label: k, at: sbFri() + (+v.slice(0, 2) * 60 + +v.slice(3)) * 60000 }))); } catch (e) {}
 }
 /* 👥 sharing (Sherry 2026-12-02): a note goes to chosen officers (👁️ see / ✏️ edit); the Sanctuary Battle sign-up only to see and copy.
@@ -442,10 +449,10 @@ function wire(d) {
     const sbTouch = () => { if (MINE.sb.w !== sbWeek()) { MINE.sb.w = sbWeek(); MINE.sb.f = {}; } };
     on("[data-sbb]", "onclick", async (b) => { const k = b.dataset.sbb, s = MINE.sb.s; sbTouch();
       if (s[k]) { delete s[k]; delete MINE.sb.f[k]; } else { s[k] = [...(s[MINE.sbLast] || s[Object.keys(s).pop()] || [])]; MINE.sbLast = k; }
-      render(); await save(); if (!s[k]) sbSync(); });
+      render(); await save(); sbLocal(); if (!s[k]) sbSync(); });
     on("[data-sbh]", "onclick", async (b) => { const [k, x] = b.dataset.sbh.split("|"), s = MINE.sb.s; if (!s[k]) return; sbTouch(); MINE.sbLast = k;
       s[k] = s[k].includes(x) ? s[k].filter((y) => y !== x) : [...s[k], x].sort(); const drop = MINE.sb.f[k] && !s[k].includes(MINE.sb.f[k]); if (drop) delete MINE.sb.f[k];
-      render(); await save(); if (drop) sbSync(); });
+      render(); await save(); sbLocal(); if (drop) sbSync(); });
     on("[data-sbf]", "onclick", async (b) => { const [k, x] = b.dataset.sbf.split("|"); sbTouch(); if (MINE.sb.f[k] === x) delete MINE.sb.f[k]; else MINE.sb.f[k] = x; render(); await save(); sbSync(); });
     on("[data-sbclr]", "onclick", async (b) => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "🧹 ?"; return; } MINE.sb = { w: sbWeek(), s: {}, f: {}, sh: MINE.sb.sh || [] }; render(); await save(); sbSync(); });
   }

@@ -203,7 +203,7 @@ function renderInfo() {
       <div class="km-prn">${Array.from({ length: max }, (_, i) => `<button type="button" data-p="${i + 1}" class="${sp.p === i + 1 ? "on" : ""}">${i + 1}</button>`).join("")}<button type="button" data-p="" class="${sp.p ? "" : "on"}">${esc(pt("prioNone"))}</button></div>
       <label class="km-prf">${esc(pt("rewards"))}<textarea id="sp_r" rows="2" maxlength="300" placeholder="${esc(pt("rewardsPh"))}">${esc(sp.r || "")}</textarea></label>
       <label class="km-prf">${esc(pt("note"))}<input id="sp_n" maxlength="120" placeholder="${esc(pt("notePh"))}" value="${esc(sp.n || "")}"></label>
-      ${st(b) === "target" ? `<div class="km-prf" id="sp_gmL">${esc(pt("gmHere").replace("{d}", new Date(gmDay()).toISOString().slice(5, 10)))}${gmPick(b.id)}</div>` : ""}</div>`);
+      ${gmList().includes(b) ? `<div class="km-prf" id="sp_gmL">${esc(pt("gmHere").replace("{d}", new Date(gmDay()).toISOString().slice(5, 10)))}${gmPick(b.id)}</div>` : ""}</div>`);
     gmPickWire();   // same time as in 📋 the plan's 📣 card (Sherry 2026-11-26: she looked for it here, on the Sanctuary itself)
     $("km_info").querySelectorAll(".km-prn button").forEach((x) => x.onclick = () => { setSP(b, "p", x.dataset.p ? +x.dataset.p : ""); refreshPlan(); });
     const save = (id, k) => { const el = $(id); el.onchange = () => { setSP(b, k, el.value.trim()); drawPlan(); renderList(); renderPlan(); }; };
@@ -576,7 +576,12 @@ Object.assign(PT.ko, {"gmDay": "쟁탈일: {d} (UTC)", "gmRmOk": "⏰ 알림으�
 /* The times are for this phase's battle day only (the Friday of the phase week), so they are kept with the week they were typed in and dropped
    when the next phase starts — otherwise last week's times would turn into reminders for this week. */
 const gmWeek = () => Math.floor((Date.now() - RW_P1) / RW_WK), gmDay = () => RW_P1 + gmWeek() * RW_WK + 6 * 864e5;   // Sat-based phase week → its Friday, 00:00 UTC
-let GM_T = {}; try { const v = JSON.parse(localStorage.getItem("nxs-ruins-times") || "{}") || {}; GM_T = v && v.t ? (v.w === gmWeek() ? v.t : {}) : v; } catch (e) {}
+/* Read again every time it is shown (Sherry 2026-12-04: "the 🗂️ sign-up and the map are not connected"): 🗂️ My workspace writes the same store
+   after this file has loaded, and it also leaves which Fortresses / Sanctuaries were signed up for (s) — those are listed here too, not only the 🎯 ones. */
+let GM_T = {}, GM_SU = [];
+const gmLoad = () => { try { const v = JSON.parse(localStorage.getItem("nxs-ruins-times") || "{}") || {}, cur = v.w === gmWeek(); GM_T = v && v.t ? (cur ? v.t : {}) : v; GM_SU = cur && Array.isArray(v.s) ? v.s : []; } catch (e) {} };
+gmLoad();
+const gmList = () => { gmLoad(); return B.filter((x) => !isOp(x) && (st(x) === "target" || GM_SU.includes(x.id) || GM_T[x.id])); };
 const gmAt = (b) => { const m = /^(\d\d):(\d\d)$/.exec(GM_T[b.id] || ""); return m ? gmDay() + (+m[1] * 60 + +m[2]) * 60000 : 0; };
 const gmSorted = (L) => L.filter((b) => GM_T[b.id]).sort((p, q) => (GM_T[p.id] < GM_T[q.id] ? -1 : GM_T[p.id] > GM_T[q.id] ? 1 : 0));
 /* ⏰ the times become ⏱️ timed reminders by themselves (Sherry 2026-11-25: "once I type the start time, make it a reminder — not something I have
@@ -618,9 +623,9 @@ const gmHtml = (L) => !L.length ? "" : `<div id="km_gm" style="margin-top:10px">
   <pre id="km_gmOut" dir="ltr" style="white-space:pre-wrap;margin:8px 0 6px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;font:inherit;user-select:all">${esc(gmText(L))}</pre>
   <button type="button" class="btn small" id="km_gmCp">${esc(pt("gmCopy"))}</button>
   <div class="muted" id="km_gmRm" style="font-size:12px;margin-top:6px">${esc(gmRmText(L))}</div><div id="km_gmHop">${gmHopHtml(L)}</div></div>`;
-const gmPut = (id, v) => { if (v) GM_T[id] = v; else delete GM_T[id]; try { localStorage.setItem("nxs-ruins-times", JSON.stringify({ w: gmWeek(), t: GM_T })); } catch (e) {} };
+const gmPut = (id, v) => { if (v) GM_T[id] = v; else delete GM_T[id]; try { localStorage.setItem("nxs-ruins-times", JSON.stringify({ w: gmWeek(), t: GM_T, s: GM_SU })); } catch (e) {} };
 /* the time typed on the Sanctuary / Fortress itself (its own panel): same store, the 📣 card is redrawn and the reminders follow */
-function gmSet(id, v) { gmPut(id, v); const L = B.filter((x) => !isOp(x) && st(x) === "target");
+function gmSet(id, v) { gmPut(id, v); const L = gmList();
   document.querySelectorAll(`[data-gmp="${id}"]`).forEach((el) => { el.outerHTML = gmPick(id); }); gmPickWire();
   if ($("km_gmOut")) { $("km_gmOut").textContent = gmText(L); $("km_gmHop").innerHTML = gmHopHtml(L); }
   gmRemind(L); }
@@ -745,7 +750,7 @@ function renderPlan() {
   /* Sanctuary Battle: season points per phase (Sanctuary 1, Fortress 2); one active sign-up of each kind per phase */
   const R = (s) => B.filter((b) => !isOp(b) && st(b) === s);
   const ptsOf = (L) => L.reduce((n, b) => n + (b.kind === "fortress" ? 2 : 1), 0);
-  const rHeld = R("held"), rTgt = R("target");
+  const rHeld = R("held"), rTgt = R("target"), gmL = gmList();
   const tooMany = rTgt.filter((b) => b.kind === "sanctuary").length > 1 || rTgt.filter((b) => b.kind === "fortress").length > 1;
   const rchips = (L) => L.length ? `<div class="chips">${L.map((b) => `<button type="button" class="chip${b.id === SEL ? " on" : ""}" data-id="${b.id}">${b.kind === "fortress" ? "◆" : "●"} ${esc(nm(b))} · X${b.x} Y${b.y}</button>`).join("")}</div>` : `<div class="muted" style="font-size:13px">${esc(pt("none"))}</div>`;
   const ruinsHtml = `<div class="pl-sub" style="margin-top:16px">${esc(pt("ruinsT"))}</div>
@@ -753,7 +758,7 @@ function renderPlan() {
     <table class="pl-tbl"><tr><th></th><th style="text-align:right">${esc(pt("ptsNow"))}</th><th style="text-align:right">${esc(pt("ptsAfter"))}</th></tr>
       <tr><td>${esc(pt("ptsRow"))}</td><td class="n">${ptsOf(rHeld)}</td><td class="n${rTgt.length ? " up" : ""}">${ptsOf(rHeld) + ptsOf(rTgt)}</td></tr></table>
     ${tooMany ? `<div style="color:#c0473a;font-size:12.5px;margin-top:6px">⚠️ ${esc(pt("tooMany"))}</div>` : ""}
-    <div class="pl-sub">${esc(pt("targets"))} (${rTgt.length})</div>${rchips(rTgt)}${gmHtml(rTgt)}
+    <div class="pl-sub">${esc(pt("targets"))} (${rTgt.length})</div>${rchips(rTgt)}${gmHtml(gmL)}
     <div class="pl-sub">${esc(pt("heldR"))} (${rHeld.length})</div>${rchips(rHeld)}
     ${gainHtml(rTgt)}
     <div id="km_sb" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)"></div>`;
@@ -778,7 +783,7 @@ function renderPlan() {
     sb.hidden = !show;
     if (show) { sb.innerHTML = `${dirty() ? `<button class="btn primary" id="pl_save2" type="button">${esc(pt("save"))}</button>` : ""}<span class="muted" style="font-size:12.5px">${esc(planMsg || pt("unsaved"))}</span>`;
       if ($("pl_save2")) $("pl_save2").onclick = savePlan; } }
-  gmWire(rTgt);
+  gmWire(gmL);
   renderSB();   // the Sanctuary Battle sign-up drawing sits under the Fortress/Sanctuary part of the plan
   $("km_plan").querySelectorAll(".chip").forEach((c) => c.onclick = () => select(c.dataset.id, true));
   if ($("pl_save")) $("pl_save").onclick = savePlan;
