@@ -1513,7 +1513,7 @@ Top-right buttons (installed app): 🔗 copy the link of this page (briefly show
 Language (12 languages): chosen once on the first screen when the site opens. After that, the 🌐 list at the top of every page switches the whole site in place — the same guide, the same announcement and about the same spot stay on screen; it does not go back to the language screen any more.
 
 ### ANNOUNCEMENTS (newest first, see guide #recent-events)
-[2026-12-04 by Sparrow] دليل الاستراتيجية — معركة القلعة: المملكة 2189 ضد المملكة 2228
+[2026-12-04 by Uigu] دليل الاستراتيجية — معركة القلعة: المملكة 2189 ضد المملكة 2228
 # 1. تحليل المواجهة والأسس التكتيكية
 
 تواجه المملكة 2189 المملكة 2228 ولديها في المجمل عدد أكبر من الحسابات عالية المستوى (TG5)، لكن عليها أن تحسب حساب أقوى لاعب فردي في المواجهة: TOP [SWG] (قوة 356.2M و1,916 في الاختبارات الغامضة).

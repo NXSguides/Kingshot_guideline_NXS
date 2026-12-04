@@ -1515,7 +1515,7 @@ Top-right buttons (installed app): 🔗 copy the link of this page (briefly show
 Language (12 languages): chosen once on the first screen when the site opens. After that, the 🌐 list at the top of every page switches the whole site in place — the same guide, the same announcement and about the same spot stay on screen; it does not go back to the language screen any more.
 
 ### ANNOUNCEMENTS (newest first, see guide #recent-events)
-[2026-12-04 by Sparrow] Guide stratégique — Bataille du Château : Royaume 2189 contre Royaume 2228
+[2026-12-04 by Uigu] Guide stratégique — Bataille du Château : Royaume 2189 contre Royaume 2228
 # 1. Analyse de l'affrontement et bases tactiques
 
 Le Royaume 2189 affronte le Royaume 2228 avec davantage de comptes de haut niveau (TG5) dans l'ensemble, mais doit tenir compte du joueur le plus fort de l'affrontement : TOP [SWG] (356,2M de puissance et 1 916 en Épreuve Mystique).

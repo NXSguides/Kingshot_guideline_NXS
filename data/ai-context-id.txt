@@ -1514,7 +1514,7 @@ Top-right buttons (installed app): 🔗 copy the link of this page (briefly show
 Language (12 languages): chosen once on the first screen when the site opens. After that, the 🌐 list at the top of every page switches the whole site in place — the same guide, the same announcement and about the same spot stay on screen; it does not go back to the language screen any more.
 
 ### ANNOUNCEMENTS (newest first, see guide #recent-events)
-[2026-12-04 by Sparrow] Panduan Strategi — Pertempuran Istana: Kerajaan 2189 vs Kerajaan 2228
+[2026-12-04 by Uigu] Panduan Strategi — Pertempuran Istana: Kerajaan 2189 vs Kerajaan 2228
 # 1. Analisis pertandingan dan dasar taktik
 
 Kerajaan 2189 menghadapi Kerajaan 2228 dengan jumlah akun level tinggi (TG5) yang secara keseluruhan lebih banyak, tetapi harus memperhitungkan pemain perorangan terkuat di pertandingan ini: TOP [SWG] (kekuatan 356,2M dan Ujian Mistis 1.916).

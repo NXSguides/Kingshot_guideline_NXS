@@ -1514,7 +1514,7 @@ Top-right buttons (installed app): 🔗 copy the link of this page (briefly show
 Language (12 languages): chosen once on the first screen when the site opens. After that, the 🌐 list at the top of every page switches the whole site in place — the same guide, the same announcement and about the same spot stay on screen; it does not go back to the language screen any more.
 
 ### ANNOUNCEMENTS (newest first, see guide #recent-events)
-[2026-12-04 by Sparrow] Guía de estrategia — Batalla del castillo: Reino 2189 contra Reino 2228
+[2026-12-04 by Uigu] Guía de estrategia — Batalla del castillo: Reino 2189 contra Reino 2228
 # 1. Análisis del enfrentamiento y bases tácticas
 
 El Reino 2189 se enfrenta al Reino 2228 con más cuentas de alto nivel (TG5) en conjunto, pero debe tener en cuenta al jugador individual más fuerte del enfrentamiento: TOP [SWG] (356,2M de poder y 1.916 de Prueba Mística).
