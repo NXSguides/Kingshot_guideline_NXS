@@ -1514,6 +1514,64 @@ Top-right buttons (installed app): 🔗 copy the link of this page (briefly show
 Language (12 languages): chosen once on the first screen when the site opens. After that, the 🌐 list at the top of every page switches the whole site in place — the same guide, the same announcement and about the same spot stay on screen; it does not go back to the language screen any more.
 
 ### ANNOUNCEMENTS (newest first, see guide #recent-events)
+[2026-12-04 by Sparrow] Panduan Strategi — Pertempuran Istana: Kerajaan 2189 vs Kerajaan 2228
+# 1. Analisis pertandingan dan dasar taktik
+
+Kerajaan 2189 menghadapi Kerajaan 2228 dengan jumlah akun level tinggi (TG5) yang secara keseluruhan lebih banyak, tetapi harus memperhitungkan pemain perorangan terkuat di pertandingan ini: TOP [SWG] (kekuatan 356,2M dan Ujian Mistis 1.916).
+
+- Pemain andalan lawan: TOP [SWG] adalah ancaman utama Kerajaan 2228 dalam reli dan garnisun; Kerajaan 2228 hanya punya 4 pemain TG5 di 10 besar peringkat kekuatannya (TOP, Atlas, Pandorus, dan Dark Warrior).
+- Buff Lethality dari meriam: Menguasai meriam bisa membantu mengimbangi keunggulan lawan (1 meriam = 8%, 2 meriam = 12%, 3 meriam = 15%, dan 4 meriam = 20% Lethality). Tidak ada jaminan buff ini menghapus seluruh keunggulan lawan, tetapi memilikinya di pihak kita jelas lebih baik daripada membiarkannya dipegang lawan yang memang sudah lebih kuat.
+
+# 2. Rencana pelaksanaan: Kastil, meriam, dan kendali reli
+
+## Strategi Kastil
+
+Menurut pertahanan ch0s3n melawan TOP:
+
+- ch0s3n bertahan dan tidak ada reli ganda: pertahankan pendudukan Kastil.
+- ch0s3n bertahan, ada reli ganda, dan ada jeda beberapa detik di antara dua hantaman: kirim bala bantuan / pasukan di jeda antara dua hantaman itu untuk bertahan.
+- ch0s3n bertahan, tetapi reli ganda mendarat tepat di detik yang sama: skenario Kastil lepas; jalankan protokol reli balasan.
+- ch0s3n TIDAK sanggup menahan serangan TOP: skenario Kastil lepas; jalankan protokol reli balasan.
+
+Protokol reli balasan (GreeNSkinOnion + regu aliansi kedua):
+
+1. Waktu hantaman yang tepat: Begitu TOP memulai reli, GreeNSkinOnion meluncurkan reli balasan dari aliansi kedua dengan menyamakan total waktu tiba (reli 5 menit + waktu perjalanan TOP dan GreeNSkinOnion), sehingga reli balasan menghantam Kastil paling lambat beberapa detik setelah hantaman TOP.
+2. Langsung diisi di aliansi kedua: Satu kelompok tetap berisi 9 sampai 10 pemain (sebaiknya TG4+), yang sudah lebih dulu berada di aliansi kedua yang sama, mengisi reli balasan sampai penuh (1,5M) dengan pahlawan serang yang tepat.
+3. Pengaman pembatalan segera: Jika ch0s3n berhasil menahan serangan TOP, GreeNSkinOnion harus langsung membatalkan reli agar tidak menghantam sekutu atau melemahkan garnisun.
+4. Rebut kembali dan serah terima: Jika TOP merebut Kastil dalam keadaan melemah karena korban, reli balasan GreeNSkinOnion membersihkan sisanya dan merebutnya kembali. Segera setelah itu, ch0s3n dan garnisun utama mengirim pasukan lagi ke Kastil, sementara GreeNSkinOnion dan semua anggota aliansi kedua menarik pasukan mereka untuk menyerahkan kembali kepemimpinan kepada ch0s3n dan memaksimalkan waktu pendudukan.
+
+## Strategi meriam
+
+- Pemasangan langsung dan rencana cadangan: Karena pemain bertahan di meriam lawan tidak diketahui sebelumnya, tugaskan pemimpin dengan kekuatan tertinggi / Ujian Mistis tinggi untuk memperebutkan dan menahan sebanyak mungkin meriam (target Lethality 8% sampai 20%). Jika reli balasan saja tidak cukup untuk memperebutkan atau menahan Kastil, kita mungkin perlu menarik pemain yang lebih kuat dari meriam untuk bertarung memperebutkan Kastil, dan membiarkan pemain lapis kedua memperebutkan meriam.
+- Bergerak di jendela reli 5 menit: Manfaatkan 5 menit saat reli lawan sedang berkumpul untuk memindahkan pemain kuat antar-meriam, melengkapi pertahanan, lalu kembali ke posisi semula.
+- Reli ganda lapis kedua: Bila diperlukan, pemain kuat tepat di bawah lapis teratas menjalankan reli ganda ke meriam yang lebih sulit.
+
+## Reli / garnisun: pengawasan dan disiplin
+
+- Wajib ada pengawas: Pemimpin reli atau seorang R4 / R5 (dengan izin mengeluarkan peserta yang tidak patuh) harus memantau setiap formasi.
+
+4 aturan yang tidak bisa ditawar:
+
+1. Kapasitas penuh: Setiap reli dan garnisun dijaga 100% penuh.
+2. Tingkat setinggi mungkin: Utamakan pasukan tingkat tertinggi yang tersedia.
+3. Rasio pasukan yang benar: Terapkan komposisi yang tepat, baik saat menyerang maupun di garnisun.
+4. Pahlawan yang benar: Periksa pahlawan para peserta agar daya tempur tidak berkurang.
+
+# 3. Saran pembagian peran dan regu (Kerajaan 2189)
+
+Kapasitas reli / garnisun standar pemain terkuat sekitar 1,5M pasukan, dengan setiap pemain mengirim kira-kira 150k. Untuk mengisi Kastil dengan TG5 (total ~1,5M), pemimpin utama punya 10 peserta TG5 khusus, sedangkan aliansi kedua punya kelompok khususnya sendiri untuk mengisi reli balasan.
+
+> Catatan susunan: Daftar ini hanya saran dan berfungsi sebagai acuan dasar. Jika ada pemain di daftar yang tidak bisa hadir atau perlu bergantian selama acara, gantikan sesuai ketersediaan.
+
+- Pemimpin Kastil (serangan & garnisun): ch0s3n [RED] (1.751 MT / 264,3M). Pemimpin utama yang disarankan untuk meluncurkan reli dan menahan Kastil.
+- Peserta khusus Kastil (TG5): kyking, MAMBA, Cheggy, Scervany, K@yK@yᴿᵃᵗ, flip, Truloon, Almost, firebaugh, BOO. Mengisi garnisun Kastil (masing-masing ~150k) dengan pasukan TG5 tanpa menarik pemimpin meriam.
+- Pemimpin reli balasan (aliansi kedua): GreeNSkinOnion [NXS] (1.611 MT / 191,9M). Ditempatkan di aliansi kedua untuk menghantam Kastil jika ch0s3n tidak bertahan.
+- Peserta khusus reli balasan (aliansi kedua): 9–10 pemain khusus (TG4+), mis. ASHISH, MTP, FREEZ Toon, MetZ, SON OSMANLI, Tiger, Δиυвιŝ, Ömür, Queen, Togawari, Garnet, blues, Xxx, otoki. Tetap di aliansi kedua yang sama dengan GreeNSkinOnion untuk mengisi reli balasan (1,5M) dengan cepat dan mundur bersama setelah merebut kembali.
+- 4 pemimpin meriam (TG5): Nia (1,435 MT), HADES (1,399 MT), ΔRMΔDΔ (1,301 MT), AlohABro Toon (1,295 MT). Memimpin 4 meriam dengan memanfaatkan Ujian Mistis yang tinggi untuk memaksimalkan Lethality dan perebutan.
+- Dukungan, cadangan & meriam: Pemain lain yang tersedia dari aliansi utama. Mengisi 4 meriam, menjalankan reli ganda lapis kedua, dan menutup yang absen.
+
+MT = Ujian Mistis.
+
 [2026-10-19 by ΔRMΔDΔ] Ketidakhadiran di Swordland Showdown
 ⚠️ Pembaruan Aturan Penting: Ketidakhadiran di Swordland Showdown
 

@@ -1516,6 +1516,64 @@ Top-right buttons (installed app): 🔗 copy the link of this page (briefly show
 Language (12 languages): chosen once on the first screen when the site opens. After that, the 🌐 list at the top of every page switches the whole site in place — the same guide, the same announcement and about the same spot stay on screen; it does not go back to the language screen any more.
 
 ### ANNOUNCEMENTS (newest first, see guide #recent-events)
+[2026-12-04 by Sparrow] Strategie-Leitfaden — Schlacht um das Schloss: Königreich 2189 gegen Königreich 2228
+# 1. Analyse des Duells & taktische Grundlagen
+
+Königreich 2189 hat gegenüber Königreich 2228 insgesamt mehr hochstufige Accounts (TG5), muss aber mit dem stärksten Einzelspieler des Duells rechnen: TOP [SWG] (356,2M Macht und 1.916 Mystische Prüfung).
+
+- Der stärkste Gegner: TOP [SWG] ist die größte Rally- und Garnisons-Bedrohung von Königreich 2228; Königreich 2228 hat nur 4 TG5-Spieler in seinen Top 10 der Macht-Rangliste (TOP, Atlas, Pandorus und Dark Warrior).
+- Tödlichkeits-Bonus der Geschütztürme: Die Kontrolle über Geschütztürme kann helfen, den Vorteil des Gegners auszugleichen (1 Turm = 8 %, 2 Türme = 12 %, 3 Türme = 15 % und 4 Türme = 20 % Tödlichkeit). Es gibt keine Garantie, dass dieser Bonus den Vorteil des Gegners ganz aufhebt, aber ihn auf unserer Seite zu haben ist klar besser, als ihn einem ohnehin stärkeren Gegner zu überlassen.
+
+# 2. Ablaufplan: Schloss, Geschütztürme & Rally-Kontrolle
+
+## Strategie für das Schloss
+
+Wie ch0s3n gegen TOP hält:
+
+- ch0s3n hält und es gibt keine Doppel-Rally: Schloss weiter besetzt halten.
+- ch0s3n hält, es gibt eine Doppel-Rally, und zwischen den Einschlägen liegen ein paar Sekunden: in der Lücke zwischen den Treffern Verstärkung / Truppen schicken, um zu halten.
+- ch0s3n hält, aber die Doppel-Rally trifft in genau derselben Sekunde ein: Schloss gilt als verloren; Konter-Rally-Ablauf starten.
+- ch0s3n kann den Angriff von TOP NICHT halten: Schloss gilt als verloren; Konter-Rally-Ablauf starten.
+
+Konter-Rally-Ablauf (GreeNSkinOnion + Trupp der zweiten Allianz):
+
+1. Genaues Einschlags-Timing: Sobald TOP eine Rally startet, startet GreeNSkinOnion die Konter-Rally aus der zweiten Allianz und stimmt die gesamte Ankunftszeit ab (5-Minuten-Rally + Marschzeit von TOP gegenüber GreeNSkinOnion), sodass die Konter-Rally höchstens wenige Sekunden nach dem Einschlag von TOP im Schloss ankommt.
+2. Sofortiges Auffüllen in der zweiten Allianz: Eine feste Gruppe von 9 bis 10 Spielern (am besten TG4+), die schon vorher in derselben zweiten Allianz steht, füllt die Konter-Rally mit den richtigen Angriffshelden bis zur vollen Kapazität (1,5M).
+3. Absicherung durch sofortigen Abbruch: Hält ch0s3n den Angriff von TOP, muss GreeNSkinOnion die Rally sofort abbrechen, um keinen Verbündeten zu treffen und die Garnison nicht zu schwächen.
+4. Rückeroberung und Übergabe: Erobert TOP das Schloss, während er durch Verluste geschwächt ist, räumt die Konter-Rally von GreeNSkinOnion den Rest ab und erobert es zurück. Direkt danach schicken ch0s3n und die Haupt-Garnison ihre Märsche wieder ins Schloss, während GreeNSkinOnion und alle Mitglieder der zweiten Allianz ihre Truppen zurückziehen, um die Führung an ch0s3n zurückzugeben und die Besetzungszeit zu maximieren.
+
+## Strategie für die Geschütztürme
+
+- Direkte Zuordnung & Ausweichplan: Da die gegnerischen Turm-Verteidiger vorher nicht bekannt sind, werden Anführer mit höchster Macht / hoher Mystischer Prüfung eingeteilt, um möglichst viele Türme zu erobern und zu halten (Ziel: 8 % bis 20 % Tödlichkeit). Reicht die Konter-Rally allein nicht, um das Schloss zu erobern oder zu halten, müssen wir eventuell stärkere Spieler von den Türmen abziehen und ums Schloss kämpfen lassen; die Türme übernehmen dann Spieler der zweiten Reihe.
+- Beweglichkeit im 5-Minuten-Rally-Fenster: Die 5 Minuten, in denen sich eine gegnerische Rally sammelt, nutzen, um starke Spieler zwischen den Türmen zu verschieben, die Verteidigung zu vervollständigen und wieder auf die Ausgangsposition zurückzukehren.
+- Doppel-Rallys der zweiten Reihe: Bei Bedarf führen starke Spieler knapp unter der Spitze Doppel-Rallys gegen schwierigere Türme.
+
+## Rally / Garnison: Kontrolle & Disziplin
+
+- Aufsicht ist Pflicht: Der Rally-Anführer oder ein R4 / R5 (mit dem Recht, Teilnehmer zu entfernen, die sich nicht an die Regeln halten) muss jede Aufstellung überwachen.
+
+4 nicht verhandelbare Regeln:
+
+1. Volle Kapazität: Jede Rally und jede Garnison zu 100 % füllen.
+2. Höchste mögliche Stufe: Die höchststufigen verfügbaren Truppen zuerst.
+3. Richtiges Truppenverhältnis: Im Angriff und in der Garnison die richtige Zusammensetzung einhalten.
+4. Richtige Helden: Die Helden der Teilnehmer prüfen, damit die Kampfkraft nicht leidet.
+
+# 3. Vorgeschlagene Rollen- & Truppverteilung (Königreich 2189)
+
+Die übliche Rally- / Garnisons-Kapazität der stärksten Spieler liegt bei rund 1,5M Truppen, wobei jeder Spieler etwa 150k schickt. Um das Schloss mit TG5 zu füllen (insgesamt ~1,5M), hat der Haupt-Anführer 10 feste TG5-Teilnehmer; die zweite Allianz hat ihre eigene feste Gruppe, um die Konter-Rally zu füllen.
+
+> Hinweis zur Aufstellung: Diese Liste ist nur ein Vorschlag und dient als Ausgangspunkt. Kann ein genannter Spieler nicht teilnehmen oder muss während des Events gewechselt werden, wird er je nach Verfügbarkeit ersetzt.
+
+- Schloss-Anführer (Angriff & Garnison): ch0s3n [RED] (1.751 MT / 264,3M). Vorgeschlagener Haupt-Anführer, der Rallys startet und das Schloss hält.
+- Feste Schloss-Teilnehmer (TG5): kyking, MAMBA, Cheggy, Scervany, K@yK@yᴿᵃᵗ, flip, Truloon, Almost, firebaugh, BOO. Füllen die Schloss-Garnison (je ~150k) mit TG5-Truppen, ohne Turm-Anführer abzuziehen.
+- Konter-Rally-Anführer (zweite Allianz): GreeNSkinOnion [NXS] (1.611 MT / 191,9M). Steht in der zweiten Allianz, um das Schloss anzugreifen, falls ch0s3n nicht hält.
+- Feste Konter-Rally-Teilnehmer (zweite Allianz): 9–10 feste Spieler (TG4+), z. B. ASHISH, MTP, FREEZ Toon, MetZ, SON OSMANLI, Tiger, Δиυвιŝ, Ömür, Queen, Togawari, Garnet, blues, Xxx, otoki. Bleiben in derselben zweiten Allianz wie GreeNSkinOnion, um die Konter-Rally (1,5M) schnell zu füllen und nach der Rückeroberung gemeinsam abzuziehen.
+- 4 Turm-Anführer (TG5): Nia (1,435 MT), HADES (1,399 MT), ΔRMΔDΔ (1,301 MT), AlohABro Toon (1,295 MT). Führen die 4 Geschütztürme und nutzen ihre hohe Mystische Prüfung, um Tödlichkeit und Durchsetzungskraft zu maximieren.
+- Unterstützung, Reserve & Türme: Die übrigen verfügbaren Spieler der Haupt-Allianz. Füllen die 4 Türme, führen Doppel-Rallys der zweiten Reihe und springen bei Ausfällen ein.
+
+MT = Mystische Prüfung.
+
 [2026-10-19 by ΔRMΔDΔ] Schwertland-Showdown Nicht-Erscheinen
 ⚠️ Wichtiges Regel-Update: Nicht-Erscheinen beim Schwertland-Showdown
 

@@ -1513,6 +1513,64 @@ Top-right buttons (installed app): 🔗 copy the link of this page (briefly show
 Language (12 languages): chosen once on the first screen when the site opens. After that, the 🌐 list at the top of every page switches the whole site in place — the same guide, the same announcement and about the same spot stay on screen; it does not go back to the language screen any more.
 
 ### ANNOUNCEMENTS (newest first, see guide #recent-events)
+[2026-12-04 by Sparrow] 作戰指南：決戰王城　王國 2189 對 王國 2228
+# 1. 對戰分析與戰術前提
+
+王國 2189 對上王國 2228：我們的高等帳號（TG5）整體比較多，但對方有這場對戰裡個人最強的玩家 TOP [SWG]（戰力 356.2M、秘境試煉 1,916）。
+
+- 對方的主力： TOP [SWG] 是王國 2228 最主要的集結與駐防威脅；王國 2228 戰力前 10 名裡只有 4 位 TG5 玩家（TOP、Atlas、Pandorus、Dark Warrior）。
+- 砲台的殺傷力加成： 控制砲台有助於抵銷對方的個人優勢（1 座 = 8%、2 座 = 12%、3 座 = 15%、4 座 = 20% 殺傷力）。這個加成不保證能完全抹平對方的優勢，但在我們手上，明顯比讓本來就比較強的對手拿到要好。
+
+# 2. 執行計畫：王城、砲台與集結管理
+
+## 王城策略
+
+看 ch0s3n 能不能擋住 TOP：
+
+- ch0s3n 擋住，而且對方沒有雙集結：繼續佔領王城。
+- ch0s3n 擋住，對方有雙集結，兩團落地之間差了幾秒：在兩次攻擊之間的空檔派增援 / 部隊進去守住。
+- ch0s3n 擋住，但雙集結在同一秒落地：視為失去王城，啟動反集結流程。
+- ch0s3n 擋不住 TOP 的攻擊：視為失去王城，啟動反集結流程。
+
+反集結流程（GreeNSkinOnion + 第二聯盟小隊）：
+
+1. 精準的落地時間： TOP 一開集結，GreeNSkinOnion 就從第二聯盟開反集結，把總到達時間對齊（5 分鐘集結 + TOP 與 GreeNSkinOnion 各自的行軍時間），讓反集結在 TOP 落地後最多幾秒內打到王城。
+2. 第二聯盟立刻填滿： 事先待在同一個第二聯盟的 9 到 10 位固定成員（最好 TG4 以上），帶正確的進攻英雄，把反集結填到滿（1.5M）。
+3. 立刻取消的保險： 如果 ch0s3n 成功擋住 TOP 的攻擊，GreeNSkinOnion 必須馬上取消集結，避免打到自己人或削弱駐防。
+4. 奪回與交接： 如果 TOP 在損兵之後佔下王城，GreeNSkinOnion 的反集結把剩下的清掉並奪回。緊接著 ch0s3n 和主要駐防部隊重新派兵進王城，GreeNSkinOnion 和第二聯盟所有成員則撤回部隊，把隊長位置交還給 ch0s3n，讓佔領時間最大化。
+
+## 砲台策略
+
+- 直接對位與備案： 對方誰守砲台事先不知道，所以派戰力最高 / 秘境試煉高的隊長去爭奪並守住越多砲台越好（目標 8% 到 20% 殺傷力）。如果只靠反集結不夠爭奪或守住王城，可能需要把較強的玩家從砲台調去打王城，砲台改由次一級的玩家爭奪。
+- 利用 5 分鐘集結的空檔移動： 利用對方集結的 5 分鐘集結時間，把強的玩家在砲台之間調動、補完防守，再回到原本的位置。
+- 第二梯隊的雙集結： 需要時，由僅次於最強一級的玩家對比較難打的砲台開雙集結。
+
+## 集結 / 駐防的把關與紀律
+
+- 一定要有人監看： 集結隊長或 R4 / R5（有權限踢掉不合規定的加入者）必須盯著每一團。
+
+4 條不能妥協的規則：
+
+1. 填滿： 每一團集結和駐防都保持 100% 滿。
+2. 兵階越高越好： 優先派手上最高階的兵。
+3. 正確的兵種比例： 進攻和駐防都要照正確的編成。
+4. 正確的英雄： 檢查參加者帶的英雄，不要讓戰力打折。
+
+# 3. 建議的角色與分組（王國 2189）
+
+主力的集結 / 駐防容量大約 1.5M 兵，每位玩家大約派 150k。為了用 TG5 把王城填滿（共約 1.5M），主隊長有 10 位專屬的 TG5 加入者；第二聯盟另外有自己的固定小組負責填反集結。
+
+> 名單說明： 這份名單只是建議，當作基準參考。名單上的人如果無法參加，或活動中需要輪替，就照當時能上的人替換。
+
+- 王城隊長（進攻與駐防）： ch0s3n [RED]（1,751 MT / 264.3M）。建議的主要隊長，負責開集結並守住王城。
+- 王城專屬加入者（TG5）： kyking, MAMBA, Cheggy, Scervany, K@yK@yᴿᵃᵗ, flip, Truloon, Almost, firebaugh, BOO。用 TG5 的兵填王城駐防（每人約 150k），不動用砲台隊長。
+- 反集結隊長（第二聯盟）： GreeNSkinOnion [NXS]（1,611 MT / 191.9M）。待在第二聯盟，ch0s3n 沒守住時打王城。
+- 反集結專屬加入者（第二聯盟）： 9–10 位固定成員（TG4 以上），例如 ASHISH, MTP, FREEZ Toon, MetZ, SON OSMANLI, Tiger, Δиυвιŝ, Ömür, Queen, Togawari, Garnet, blues, Xxx, otoki。跟 GreeNSkinOnion 待在同一個第二聯盟，快速填滿反集結（1.5M），奪回後一起撤回。
+- 4 位砲台隊長（TG5）： Nia (1,435 MT), HADES (1,399 MT), ΔRMΔDΔ (1,301 MT), AlohABro Toon (1,295 MT)。帶 4 座砲台，靠高秘境試煉把殺傷力和爭奪力拉到最高。
+- 支援、預備與砲台： 主聯盟其他能上的玩家。填 4 座砲台、開第二梯隊的雙集結、補缺席的位置。
+
+MT = 秘境試煉。
+
 [2026-10-19 by ΔRMΔDΔ] 聖劍爭奪未出席處理公告
 ⚠️ 重要規則更新：聖劍爭奪缺席問題
 

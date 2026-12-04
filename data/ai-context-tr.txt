@@ -1513,6 +1513,64 @@ Top-right buttons (installed app): 🔗 copy the link of this page (briefly show
 Language (12 languages): chosen once on the first screen when the site opens. After that, the 🌐 list at the top of every page switches the whole site in place — the same guide, the same announcement and about the same spot stay on screen; it does not go back to the language screen any more.
 
 ### ANNOUNCEMENTS (newest first, see guide #recent-events)
+[2026-12-04 by Sparrow] Strateji Rehberi — Şato Savaşı: Krallık 2189 - Krallık 2228
+# 1. Eşleşme analizi ve taktik temeller
+
+Krallık 2189, Krallık 2228 karşısında yüksek seviyeli hesap (TG5) sayısında genel olarak daha güçlü; ancak eşleşmenin en güçlü tek oyuncusunu hesaba katmak zorunda: TOP [SWG] (356,2M güç ve 1.916 Mistik İmtihan).
+
+- Rakibin en güçlü oyuncusu: TOP [SWG], Krallık 2228'in seferberlik ve garnizondaki başlıca tehdididir; Krallık 2228'in güç sıralamasındaki ilk 10'da yalnızca 4 TG5 oyuncusu var (TOP, Atlas, Pandorus ve Dark Warrior).
+- Taretlerin Öldürücülük takviyesi: Taretleri kontrol etmek rakibin üstünlüğünü dengelemeye yardımcı olabilir (1 taret = %8, 2 taret = %12, 3 taret = %15 ve 4 taret = %20 Öldürücülük). Bu takviyenin rakibin üstünlüğünü tamamen sileceğinin garantisi yok, ama bizde olması, zaten daha güçlü olan rakibe bırakmaktan açıkça daha iyi.
+
+# 2. Uygulama planı: Şato, taretler ve seferberlik kontrolü
+
+## Şato stratejisi
+
+ch0s3n'in TOP'a karşı savunmasına göre:
+
+- ch0s3n dayanırsa ve çift seferberlik yoksa: Şato işgali sürdürülür.
+- ch0s3n dayanırsa, çift seferberlik varsa ve iki vuruş arasında birkaç saniye varsa: tutunmak için iki vuruş arasındaki boşlukta takviye / birlik gönderilir.
+- ch0s3n dayanırsa ama çift seferberlik tam aynı saniyede vurursa: Şato kaybı senaryosu; karşı seferberlik protokolü başlatılır.
+- ch0s3n, TOP'un saldırısına DAYANAMAZSA: Şato kaybı senaryosu; karşı seferberlik protokolü başlatılır.
+
+Karşı seferberlik protokolü (GreeNSkinOnion + ikinci ittifak ekibi):
+
+1. Tam vuruş zamanlaması: TOP seferberlik başlatır başlatmaz GreeNSkinOnion, ikinci ittifaktan karşı seferberliği başlatır ve toplam varış süresini eşitler (5 dakikalık seferberlik + TOP'un ve GreeNSkinOnion'ın yürüyüş süresi); böylece karşı seferberlik, TOP'un vuruşundan en geç birkaç saniye sonra Şato'ya ulaşır.
+2. İkinci ittifakta hemen doldurma: Aynı ikinci ittifakta önceden hazır bekleyen 9-10 kişilik sabit bir grup (tercihen TG4+), doğru saldırı kahramanlarıyla karşı seferberliği tam kapasiteye (1,5M) doldurur.
+3. Hemen iptal güvencesi: ch0s3n, TOP'un saldırısına dayanırsa GreeNSkinOnion, bir müttefike vurmamak ve garnizonu zayıflatmamak için seferberliği hemen iptal etmelidir.
+4. Geri alma ve devir: TOP, kayıplarla zayıflamış halde Şato'yu ele geçirirse GreeNSkinOnion'ın karşı seferberliği kalanları temizler ve Şato'yu geri alır. Hemen ardından ch0s3n ve ana garnizon birliklerini yeniden Şato'ya gönderir; GreeNSkinOnion ve ikinci ittifakın tüm üyeleri ise liderliği ch0s3n'e geri vermek ve işgal süresini en üst düzeye çıkarmak için birliklerini geri çeker.
+
+## Taret stratejisi
+
+- Doğrudan eşleştirme ve yedek plan: Rakibin taret savunucuları önceden bilinmediği için, mümkün olduğunca çok tareti ele geçirip tutmak üzere en yüksek güçlü / yüksek Mistik İmtihanlı liderler görevlendirilir (hedef: %8 - %20 Öldürücülük). Karşı seferberlik tek başına Şato için savaşmaya veya onu tutmaya yetmezse, daha güçlü oyuncuları taretlerden çekip Şato için savaştırmamız ve taretleri ikinci kademe oyunculara bırakmamız gerekebilir.
+- 5 dakikalık seferberlik süresinde hareket: Rakibin seferberliğinin toplandığı 5 dakikayı, güçlü oyuncuları taretler arasında kaydırmak, savunmayı tamamlamak ve eski yerlerine dönmek için kullanın.
+- İkinci kademe çift seferberlikler: Gerektiğinde, en üst kademenin hemen altındaki güçlü oyuncular daha zor taretlere çift seferberlik düzenler.
+
+## Seferberlik / garnizon: denetim ve disiplin
+
+- Gözetmen zorunlu: Seferberlik lideri veya bir R4 / R5 (kurallara uymayan katılımcıları çıkarma yetkisiyle) her dizilişi izlemelidir.
+
+Pazarlığa kapalı 4 kural:
+
+1. Tam kapasite: Her seferberlik ve her garnizon %100 dolu tutulur.
+2. Mümkün olan en yüksek kademe: Eldeki en yüksek kademe birliklere öncelik verilir.
+3. Doğru birlik oranı: Hem saldırıda hem garnizonda doğru bileşim uygulanır.
+4. Doğru kahramanlar: Savaş gücü düşmesin diye katılımcıların kahramanları kontrol edilir.
+
+# 3. Önerilen rol ve ekip dağılımı (Krallık 2189)
+
+En güçlü oyuncuların standart seferberlik / garnizon kapasitesi yaklaşık 1,5M birliktir; her oyuncu aşağı yukarı 150k gönderir. Şato'yu TG5 ile doldurmak için (toplam ~1,5M) ana liderin 10 sabit TG5 katılımcısı vardır; ikinci ittifakın ise karşı seferberliği dolduracak kendi sabit grubu bulunur.
+
+> Kadro notu: Bu liste yalnızca bir öneridir ve temel referans olarak kullanılır. Listedeki oyunculardan biri katılamazsa veya etkinlik sırasında değişmesi gerekirse, uygunluğa göre yerine başkası konur.
+
+- Şato lideri (saldırı ve garnizon): ch0s3n [RED] (1.751 MT / 264,3M). Seferberlikleri başlatmak ve Şato'yu tutmak için önerilen ana lider.
+- Şato'nun sabit katılımcıları (TG5): kyking, MAMBA, Cheggy, Scervany, K@yK@yᴿᵃᵗ, flip, Truloon, Almost, firebaugh, BOO. Taret liderlerini çekmeden Şato garnizonunu (kişi başı ~150k) TG5 birlikleriyle doldururlar.
+- Karşı seferberlik lideri (ikinci ittifak): GreeNSkinOnion [NXS] (1.611 MT / 191,9M). ch0s3n dayanamazsa Şato'ya vurmak için ikinci ittifakta bekler.
+- Karşı seferberliğin sabit katılımcıları (ikinci ittifak): 9-10 sabit oyuncu (TG4+), örn. ASHISH, MTP, FREEZ Toon, MetZ, SON OSMANLI, Tiger, Δиυвιŝ, Ömür, Queen, Togawari, Garnet, blues, Xxx, otoki. Karşı seferberliği (1,5M) hızlıca doldurmak ve geri aldıktan sonra birlikte çekilmek için GreeNSkinOnion ile aynı ikinci ittifakta kalırlar.
+- 4 taret lideri (TG5): Nia (1,435 MT), HADES (1,399 MT), ΔRMΔDΔ (1,301 MT), AlohABro Toon (1,295 MT). Yüksek Mistik İmtihanlarından yararlanarak 4 tareti yönetir, Öldürücülüğü ve mücadele gücünü en üst düzeye çıkarırlar.
+- Destek, yedekler ve taretler: Ana ittifakın geri kalan uygun oyuncuları. 4 tareti doldurur, ikinci kademe çift seferberlikleri düzenler ve eksikleri kapatırlar.
+
+MT = Mistik İmtihan.
+
 [2026-10-19 by ΔRMΔDΔ] Kılıçdiyarı Hesaplaşması Katılımsızlıkları
 ⚠️ Önemli Kural Güncellemesi: Kılıçdiyarı Hesaplaşması Katılımsızlıkları
 

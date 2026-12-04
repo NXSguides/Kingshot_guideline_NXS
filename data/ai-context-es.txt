@@ -1514,6 +1514,64 @@ Top-right buttons (installed app): 🔗 copy the link of this page (briefly show
 Language (12 languages): chosen once on the first screen when the site opens. After that, the 🌐 list at the top of every page switches the whole site in place — the same guide, the same announcement and about the same spot stay on screen; it does not go back to the language screen any more.
 
 ### ANNOUNCEMENTS (newest first, see guide #recent-events)
+[2026-12-04 by Sparrow] Guía de estrategia — Batalla del castillo: Reino 2189 contra Reino 2228
+# 1. Análisis del enfrentamiento y bases tácticas
+
+El Reino 2189 se enfrenta al Reino 2228 con más cuentas de alto nivel (TG5) en conjunto, pero debe tener en cuenta al jugador individual más fuerte del enfrentamiento: TOP [SWG] (356,2M de poder y 1.916 de Prueba Mística).
+
+- El jugador clave rival: TOP [SWG] es la principal amenaza del Reino 2228 en Ataque Conjunto y en guarnición; el Reino 2228 solo tiene 4 jugadores TG5 en su Top 10 de poder (TOP, Atlas, Pandorus y Dark Warrior).
+- Bonificación de Letalidad de las torretas: controlar torretas puede ayudar a compensar la ventaja del rival (1 torreta = 8 %, 2 torretas = 12 %, 3 torretas = 15 % y 4 torretas = 20 % de Letalidad). No hay garantía de que esta bonificación borre por completo la ventaja del rival, pero tenerla de nuestro lado es claramente mejor que dejársela a un enemigo que ya es más fuerte.
+
+# 2. Plan de ejecución: Castillo, torretas y control de los Ataques Conjuntos
+
+## Estrategia del Castillo
+
+Según cómo aguante ch0s3n contra TOP:
+
+- ch0s3n aguanta y no hay doble Ataque Conjunto: mantener la ocupación del Castillo.
+- ch0s3n aguanta, hay doble Ataque Conjunto y hay unos segundos entre los impactos: enviar refuerzos / tropas en el hueco entre los dos golpes para aguantar.
+- ch0s3n aguanta, pero el doble Ataque Conjunto llega exactamente en el mismo segundo: escenario de pérdida del Castillo; activar el protocolo de contraataque conjunto.
+- ch0s3n NO puede aguantar el ataque de TOP: escenario de pérdida del Castillo; activar el protocolo de contraataque conjunto.
+
+Protocolo de contraataque conjunto (GreeNSkinOnion + escuadrón de la 2.ª alianza):
+
+1. Momento exacto del impacto: en cuanto TOP inicia un Ataque Conjunto, GreeNSkinOnion lanza el contraataque conjunto desde la segunda alianza, sincronizando el tiempo total de llegada (Ataque Conjunto de 5 minutos + tiempo de marcha de TOP frente al de GreeNSkinOnion) para que el contraataque golpee el Castillo como mucho unos segundos después del impacto de TOP.
+2. Llenado inmediato en la 2.ª alianza: un grupo fijo de 9 a 10 jugadores (idealmente TG4+), colocado de antemano en esa misma segunda alianza, llena el contraataque conjunto a capacidad completa (1,5M) con los héroes de ataque correctos.
+3. Cancelación inmediata por seguridad: si ch0s3n aguanta el ataque de TOP, GreeNSkinOnion debe cancelar el Ataque Conjunto de inmediato para no golpear a un aliado ni debilitar la guarnición.
+4. Reconquista y relevo: si TOP toma el Castillo debilitado por las bajas, el contraataque de GreeNSkinOnion limpia lo que queda y lo recupera. Justo después, ch0s3n y la guarnición principal vuelven a enviar sus marchas al Castillo, mientras GreeNSkinOnion y todos los miembros de la 2.ª alianza retiran sus tropas para devolver el liderazgo a ch0s3n y maximizar el tiempo de ocupación.
+
+## Estrategia de las torretas
+
+- Asignación directa y plan alternativo: como no se sabe de antemano quién defiende las torretas del rival, se asignan líderes de mayor poder / Prueba Mística alta para disputar y mantener tantas torretas como sea posible (objetivo: 8 % a 20 % de Letalidad). Si el contraataque conjunto solo no basta para disputar o mantener el Castillo, puede que haya que sacar a jugadores más fuertes de las torretas para pelear por el Castillo y dejar a jugadores de segundo nivel disputando las torretas.
+- Movilidad en la ventana de 5 minutos: aprovechar los 5 minutos de formación de un Ataque Conjunto enemigo para mover a jugadores fuertes entre torretas, completar la defensa y volver a sus posiciones originales.
+- Dobles Ataques Conjuntos de segundo nivel: cuando haga falta, los jugadores fuertes justo por debajo del primer nivel lanzan dobles Ataques Conjuntos contra las torretas más difíciles.
+
+## Ataque Conjunto / guarnición: control y disciplina
+
+- Supervisor obligatorio: el líder del Ataque Conjunto o un R4 / R5 (con permiso para expulsar a quien no cumpla) debe vigilar cada formación.
+
+4 reglas innegociables:
+
+1. Capacidad completa: cada Ataque Conjunto y cada guarnición llenos al 100 %.
+2. El nivel más alto posible: prioridad a las tropas del nivel más alto disponible.
+3. Proporción correcta de tropas: respetar la composición correcta tanto en ataque como en guarnición.
+4. Héroes correctos: comprobar los héroes de los participantes para no reducir la eficacia en combate.
+
+# 3. Reparto sugerido de roles y escuadrones (Reino 2189)
+
+La capacidad habitual de Ataque Conjunto / guarnición de los jugadores más fuertes ronda 1,5M de tropas, y cada jugador envía unas 150k. Para llenar el Castillo con TG5 (~1,5M en total), el líder principal cuenta con 10 participantes TG5 fijos, mientras que la segunda alianza tiene su propio grupo fijo para llenar el contraataque conjunto.
+
+> Nota sobre la alineación: esta lista es solo una sugerencia y sirve como referencia base. Si algún jugador de la lista no puede asistir o tiene que rotar durante el evento, se le sustituye según la disponibilidad.
+
+- Líder del Castillo (ataque y guarnición): ch0s3n [RED] (1.751 MT / 264,3M). Líder principal sugerido para lanzar los Ataques Conjuntos y mantener el Castillo.
+- Participantes fijos del Castillo (TG5): kyking, MAMBA, Cheggy, Scervany, K@yK@yᴿᵃᵗ, flip, Truloon, Almost, firebaugh, BOO. Llenan la guarnición del Castillo (~150k cada uno) con tropas TG5 sin sacar a los líderes de torreta.
+- Líder del contraataque conjunto (2.ª alianza): GreeNSkinOnion [NXS] (1.611 MT / 191,9M). Colocado en la segunda alianza para golpear el Castillo si ch0s3n no aguanta.
+- Participantes fijos del contraataque conjunto (2.ª alianza): 9–10 jugadores fijos (TG4+), p. ej. ASHISH, MTP, FREEZ Toon, MetZ, SON OSMANLI, Tiger, Δиυвιŝ, Ömür, Queen, Togawari, Garnet, blues, Xxx, otoki. Permanecen en la misma segunda alianza que GreeNSkinOnion para llenar rápido el contraataque (1,5M) y retirarse juntos tras la reconquista.
+- 4 líderes de torreta (TG5): Nia (1,435 MT), HADES (1,399 MT), ΔRMΔDΔ (1,301 MT), AlohABro Toon (1,295 MT). Lideran las 4 torretas aprovechando su alta Prueba Mística para maximizar la Letalidad y la disputa.
+- Apoyo, reservas y torretas: el resto de jugadores disponibles de la alianza principal. Llenan las 4 torretas, lanzan dobles Ataques Conjuntos de segundo nivel y cubren ausencias.
+
+MT = Prueba Mística.
+
 [2026-10-19 by ΔRMΔDΔ] Ausencias en Enfrentamiento en Tierra de espadas
 ⚠️ Actualización importante de reglas: Ausencias en Enfrentamiento en Tierra de espadas
 

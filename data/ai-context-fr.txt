@@ -1515,6 +1515,64 @@ Top-right buttons (installed app): 🔗 copy the link of this page (briefly show
 Language (12 languages): chosen once on the first screen when the site opens. After that, the 🌐 list at the top of every page switches the whole site in place — the same guide, the same announcement and about the same spot stay on screen; it does not go back to the language screen any more.
 
 ### ANNOUNCEMENTS (newest first, see guide #recent-events)
+[2026-12-04 by Sparrow] Guide stratégique — Bataille du Château : Royaume 2189 contre Royaume 2228
+# 1. Analyse de l'affrontement et bases tactiques
+
+Le Royaume 2189 affronte le Royaume 2228 avec davantage de comptes de haut niveau (TG5) dans l'ensemble, mais doit tenir compte du joueur le plus fort de l'affrontement : TOP [SWG] (356,2M de puissance et 1 916 en Épreuve Mystique).
+
+- Le joueur clé adverse : TOP [SWG] est la principale menace du Royaume 2228 en ralliement et en garnison ; le Royaume 2228 n'a que 4 joueurs TG5 dans son Top 10 de puissance (TOP, Atlas, Pandorus et Dark Warrior).
+- Bonus de Létalité des tourelles : contrôler des tourelles peut aider à compenser l'avantage de l'adversaire (1 tourelle = 8 %, 2 tourelles = 12 %, 3 tourelles = 15 % et 4 tourelles = 20 % de Létalité). Rien ne garantit que ce bonus efface complètement l'avantage adverse, mais l'avoir de notre côté vaut clairement mieux que le laisser à un ennemi déjà plus fort.
+
+# 2. Plan d'exécution : Château, tourelles et contrôle des ralliements
+
+## Stratégie pour le Château
+
+Selon la défense de ch0s3n face à TOP :
+
+- ch0s3n tient et il n'y a pas de double ralliement : on garde l'occupation du Château.
+- ch0s3n tient, il y a un double ralliement, et quelques secondes séparent les impacts : envoyer des renforts / des troupes dans l'intervalle entre les deux coups pour tenir.
+- ch0s3n tient, mais le double ralliement arrive exactement à la même seconde : scénario de perte du Château ; lancer le protocole de contre-ralliement.
+- ch0s3n NE PEUT PAS tenir l'attaque de TOP : scénario de perte du Château ; lancer le protocole de contre-ralliement.
+
+Protocole de contre-ralliement (GreeNSkinOnion + escouade de la 2e alliance) :
+
+1. Moment d'impact exact : dès que TOP lance un ralliement, GreeNSkinOnion lance le contre-ralliement depuis la deuxième alliance en synchronisant le temps d'arrivée total (ralliement de 5 minutes + temps de marche de TOP et de GreeNSkinOnion), pour que le contre-ralliement touche le Château au plus tard quelques secondes après l'impact de TOP.
+2. Remplissage immédiat dans la 2e alliance : un groupe dédié de 9 à 10 joueurs (idéalement TG4+), déjà placé dans cette même deuxième alliance, remplit le contre-ralliement à pleine capacité (1,5M) avec les bons héros d'attaque.
+3. Annulation immédiate par sécurité : si ch0s3n tient l'attaque de TOP, GreeNSkinOnion doit annuler le ralliement tout de suite pour ne pas frapper un allié ni affaiblir la garnison.
+4. Reprise et passation : si TOP prend le Château en étant affaibli par ses pertes, le contre-ralliement de GreeNSkinOnion élimine le reste et le reprend. Juste après, ch0s3n et la garnison principale renvoient leurs marches au Château, tandis que GreeNSkinOnion et tous les membres de la 2e alliance retirent leurs troupes pour rendre la direction à ch0s3n et maximiser le temps d'occupation.
+
+## Stratégie pour les tourelles
+
+- Affectation directe et plan de secours : comme on ne connaît pas à l'avance les défenseurs adverses des tourelles, on affecte des chefs à forte puissance / forte Épreuve Mystique pour disputer et tenir le plus de tourelles possible (objectif : 8 % à 20 % de Létalité). Si le contre-ralliement seul ne suffit pas à disputer ou à tenir le Château, il faudra peut-être retirer des joueurs plus forts des tourelles pour se battre pour le Château, et laisser les joueurs de second rang disputer les tourelles.
+- Mobilité pendant les 5 minutes de ralliement : profiter des 5 minutes de formation d'un ralliement ennemi pour déplacer les joueurs forts entre les tourelles, compléter la défense, puis revenir à leur position d'origine.
+- Doubles ralliements de second rang : si besoin, les joueurs forts juste en dessous du premier rang lancent des doubles ralliements contre les tourelles plus difficiles.
+
+## Ralliement / garnison : contrôle et discipline
+
+- Supervision obligatoire : le chef de ralliement ou un R4 / R5 (avec le droit d'exclure les participants qui ne respectent pas les règles) doit surveiller chaque formation.
+
+4 règles non négociables :
+
+1. Pleine capacité : chaque ralliement et chaque garnison remplis à 100 %.
+2. Le niveau le plus élevé possible : priorité aux troupes du plus haut niveau disponible.
+3. Bonne proportion de troupes : respecter la bonne composition en attaque comme en garnison.
+4. Bons héros : vérifier les héros des participants pour ne pas réduire l'efficacité au combat.
+
+# 3. Répartition suggérée des rôles et des escouades (Royaume 2189)
+
+La capacité habituelle de ralliement / garnison des plus gros joueurs est d'environ 1,5M de troupes, chaque joueur envoyant à peu près 150k. Pour remplir le Château en TG5 (~1,5M au total), le chef principal dispose de 10 participants TG5 dédiés, tandis que la deuxième alliance a son propre groupe dédié pour remplir le contre-ralliement.
+
+> Note sur la composition : cette liste n'est qu'une suggestion et sert de base de référence. Si un joueur cité ne peut pas venir ou doit tourner pendant l'événement, il est remplacé selon les disponibilités.
+
+- Chef du Château (attaque et garnison) : ch0s3n [RED] (1 751 MT / 264,3M). Chef principal suggéré pour lancer les ralliements et tenir le Château.
+- Participants dédiés au Château (TG5) : kyking, MAMBA, Cheggy, Scervany, K@yK@yᴿᵃᵗ, flip, Truloon, Almost, firebaugh, BOO. Remplissent la garnison du Château (~150k chacun) en troupes TG5, sans retirer les chefs de tourelle.
+- Chef du contre-ralliement (2e alliance) : GreeNSkinOnion [NXS] (1 611 MT / 191,9M). Placé dans la deuxième alliance pour frapper le Château si ch0s3n ne tient pas.
+- Participants dédiés au contre-ralliement (2e alliance) : 9–10 joueurs dédiés (TG4+), par ex. ASHISH, MTP, FREEZ Toon, MetZ, SON OSMANLI, Tiger, Δиυвιŝ, Ömür, Queen, Togawari, Garnet, blues, Xxx, otoki. Restent dans la même deuxième alliance que GreeNSkinOnion pour remplir vite le contre-ralliement (1,5M) et se retirer ensemble après la reprise.
+- 4 chefs de tourelle (TG5) : Nia (1,435 MT), HADES (1,399 MT), ΔRMΔDΔ (1,301 MT), AlohABro Toon (1,295 MT). Mènent les 4 tourelles en s'appuyant sur leur forte Épreuve Mystique pour maximiser la Létalité et la capacité à disputer.
+- Soutien, réserve et tourelles : les autres joueurs disponibles de l'alliance principale. Remplissent les 4 tourelles, lancent les doubles ralliements de second rang et couvrent les absences.
+
+MT = Épreuve Mystique.
+
 [2026-10-19 by ΔRMΔDΔ] Absences au Choc du Glaive
 ⚠️ Mise à jour importante des règles : Absences au Choc du Glaive
 
