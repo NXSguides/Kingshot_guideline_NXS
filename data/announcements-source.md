@@ -28,7 +28,7 @@ content: |
 
   [[link:swordland-showdown]]
 ---
-author: "Sparrow"
+author: "Uigu"
 created: "2026-12-04T23:05:05.693Z"
 lang: en
 title: "Strategy Guide — Castle Battle: Kingdom 2189 vs. Kingdom 2228"
