@@ -187,6 +187,7 @@ const FEATURES = [
   ["Ranking: 📱 battle table last edited on this device", /📱 Battle table last edited on this device/, /rk03: [^\n]*📱/],
   ["Officers table", /👥 Officers/, /pm01:/],
   ["Scout", /Fetch now/, /sc01:/],
+  ["Scout / Roster: 🪖 troop levels and heroes columns", /TROOP LEVELS AND HEROES COLUMNS/, /sc01: "[^"\n]*The Troops column/],
   ["Site: timers", /⏰ Timers/, /tm01:/],
   ["Site: game reminders 🔔", /🔔 Reminders/, /tm21:/],
   ["Site: notifications help", /Notifications not coming/, /tm03b:/],

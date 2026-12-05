@@ -110,7 +110,7 @@ async function scoutKingdom(kid) {
   log(`  intel boards: ${Object.keys(boards).length}/${INTEL_BOARDS.length}`);
   if (!top.length) return null;
   // 2) each player's own record: TC, Mystic Trial, kills, VIP, Migrant Score
-  const pl = await getMany(top.map((t) => `/players/${t.id}?include=base,ranks,heroes`), `Kingdom ${kid} players`);
+  const pl = await getMany(top.map((t) => `/players/${t.id}?include=base,ranks,heroes,troops,gov_gear`), `Kingdom ${kid} players`);
   let ok = 0;
   const all = top.map((t, i) => {
     const r = pl[i], good = r.status === 200 && r.body;
@@ -122,7 +122,7 @@ async function scoutKingdom(kid) {
       mystic: rk.mystic_trial ?? null, mysticRank: rk.mystic_rank ?? null, vip: p.vip ?? null,
       alliance: p.alliance?.abbr ?? t.alliance ?? null, kid: p.kid ?? kid,
       migrant: rk.migrant_score ?? null,   // ≈ Squad Power × 317 (see js/officer/core.js)
-      raw: good ? { player: r.body.player, ranks: r.body.ranks, heroes: r.body.heroes } : null,   // everything MightPulse has, like the roster
+      raw: good ? { player: r.body.player, ranks: r.body.ranks, heroes: r.body.heroes, troops: r.body.troops ?? null, gov_gear: r.body.gov_gear ?? null } : null,   // everything MightPulse has, like the roster
     };
   });
   // keep the top 20 by Migrant Score + the top 20 by power; "top" says which list(s) each one is in

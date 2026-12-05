@@ -77,6 +77,12 @@ OFFICER.gh = async (method, path, body, token = OFFICER.token) => {
 OFFICER.SP_FIT = { migrant: 0.00309, migrantC: 10, power: 2.70, mystic: 0.499, tc: 8.7, c: -296 };
 OFFICER.migrantOf = (m) => m.migrant ?? (m.raw && m.raw.ranks && m.raw.ranks.migrant_score) ?? 0;
 OFFICER.squadPower = (m) => { const F = OFFICER.SP_FIT, mg = OFFICER.migrantOf(m); return mg > 0 ? F.migrant * mg + F.migrantC : Math.max(0, F.power * (m.power || 0) / 1e6 + F.mystic * (m.mystic || 0) + F.tc * (m.tc || 0) + F.c); };
+/* 🪖 Troop levels and heroes as the stats source gives them (2026-12-05). Troops: infantry · cavalry · archers, "TG3" = Truegold level, "T10" = tier
+   without Truegold. Heroes: the five on the player's profile, in the profile's order, with stars. */
+OFFICER.troopsOf = (m) => m.troops || (m.raw && m.raw.troops) || null;
+OFFICER.troopText = (m) => { const t = OFFICER.troopsOf(m); if (!t) return ""; const one = (x) => !x ? "–" : x.truegold && x.truegold_level ? "TG" + x.truegold_level : x.tier != null ? "T" + x.tier : "–"; const a = [one(t.infantry), one(t.cavalry), one(t.archer)]; return a.every((x) => x === "–") ? "" : a.join(" · "); };
+OFFICER.troopNum = (m) => { const t = OFFICER.troopsOf(m); if (!t) return -1; let n = 0; for (const k of ["infantry", "cavalry", "archer"]) { const x = t[k]; if (x) n += (x.tier || 0) * 100 + (x.truegold ? x.truegold_level || 0 : 0); } return n; };
+OFFICER.heroText = (m) => { const h = m.raw && m.raw.heroes; if (!Array.isArray(h) || !h.length) return ""; return [...h].sort((a, b) => (a.position ?? 9) - (b.position ?? 9)).slice(0, 5).map((x) => `${x.name || "?"} ${x.stars ?? x.star ?? ""}★`).join(" · "); };
 OFFICER.spIsFallback = (m) => !(OFFICER.migrantOf(m) > 0);
 OFFICER.util = {
   esc: (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])),

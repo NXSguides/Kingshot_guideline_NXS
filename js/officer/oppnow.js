@@ -151,13 +151,13 @@ const CSV_B = ["personal_power", "troop_power", "pet_power", "gov_gear", "gov_ch
 function csv(o) {
   const val = (kid, b, id) => { const r = ((o.boards[`${kid}:${b}`] || {}).rows || []).find((x) => x.governor_id === String(id)); return r ? r.score : ""; };
   const q = (s) => { s = String(s ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-  const head = ["kid", "alliance_abbr", "nick_name", "governor_id", ...CSV_B, "heroes", "captured_at"];
+  const head = ["kid", "alliance_abbr", "nick_name", "governor_id", ...CSV_B, "troops", "heroes", "captured_at"];
   const lines = [head.join(",")];
   for (const [id, p] of Object.entries(o.players)) {
     const pl = p.player || {}, kid = p.kid || pl.kid || "";
     const hs = Array.isArray(p.heroes) ? [...p.heroes].sort((a, b) => (a.position ?? 9) - (b.position ?? 9)).slice(0, 6).map((h) => `${h.name || h.hero_name || "?"} ${h.stars ?? h.star ?? ""}★`).join(" | ") : "";
     const pp = pl.power ?? val(kid, "personal_power", id);
-    lines.push([kid, (pl.alliance && pl.alliance.abbr) || "", pl.nick_name || "", id, pp, ...CSV_B.slice(1).map((b) => val(kid, b, id)), hs, p.captured_at || ""].map(q).join(","));
+    lines.push([kid, (pl.alliance && pl.alliance.abbr) || "", pl.nick_name || "", id, pp, ...CSV_B.slice(1).map((b) => val(kid, b, id)), OFFICER.troopText(p), hs, p.captured_at || ""].map(q).join(","));
   }
   return "﻿" + lines.join("\n") + "\n";
 }

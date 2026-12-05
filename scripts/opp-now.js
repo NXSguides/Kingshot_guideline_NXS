@@ -72,10 +72,10 @@ async function get(path) {
   const fetched = [];
   for (const [id, kid] of want.slice(0, MAX_PLAYERS)) {
     if (day.players[id]) { skipped++; fetched.push(id); continue; }   // already fetched today
-    const r = await get(`/players/${id}?include=base,ranks,heroes`); await sleep(GAP_MS);
+    const r = await get(`/players/${id}?include=base,ranks,heroes,troops,gov_gear`); await sleep(GAP_MS);
     if (r.status === 200 && r.body) {
       day.players[id] = { kid: kid ?? (r.body.player && r.body.player.kid) ?? null, captured_at: iso(r.body.cached_at) || new Date().toISOString(), fetched_at: new Date().toISOString(),
-        player: r.body.player || null, ranks: r.body.ranks || null, heroes: r.body.heroes || null };
+        player: r.body.player || null, ranks: r.body.ranks || null, heroes: r.body.heroes || null, troops: r.body.troops || null, gov_gear: r.body.gov_gear || null };
       ok++; fetched.push(id);
     }
   }
