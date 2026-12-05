@@ -11,8 +11,11 @@ function shape(v, d = 0) {
 }
 (async () => {
   if (!KEY) { console.log("❌ MIGHTPULSE_API_KEY not found"); process.exit(1); }
+  // "{top}" in a path = the first player on our kingdom's power board; the id is never printed
+  let top = null;
+  if (/\{top\}/.test(process.env.PATHS || "")) { try { const r = await (await fetch(BASE + "/kingdoms/2189/ranks?board=personal_power&limit=1", { headers: { Authorization: `Bearer ${KEY}` } })).json(); top = ((r.board || {}).rows || [])[0]?.governor_id ?? null; } catch (e) {} }
   for (const p of (process.env.PATHS || "").trim().split(/\s+/).filter(Boolean)) {
-    try { const res = await fetch(BASE + p, { headers: { Authorization: `Bearer ${KEY}` } }); const body = await res.json().catch(() => null);
+    try { const res = await fetch(BASE + p.replace("{top}", top), { headers: { Authorization: `Bearer ${KEY}` } }); const body = await res.json().catch(() => null);
       console.log(`${res.status}  ${p}`); if (body) console.log("   " + shape(body).slice(0, 3400));
       if (body && (body.error || body.message)) console.log(`   message: ${String(body.error || body.message).slice(0, 200)}`);
       if (body && body.board) console.log(`   board ${body.board.key}: limit ${body.board.limit}, count ${body.board.count}, rows ${(body.board.rows || []).length}, captured ${new Date(body.board.captured_at * (body.board.captured_at < 1e12 ? 1000 : 1)).toISOString()}, NXS rows ${(body.board.rows || []).filter((r) => r.alliance_abbr === "NXS").length}`);
