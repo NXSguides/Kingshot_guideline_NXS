@@ -89,4 +89,31 @@ content: |
   - **4 Tower Leaders (TG5):** Nia (1,435 MT), HADES (1,399 MT), ΔRMΔDΔ (1,301 MT), AlohABro Toon (1,295 MT). Lead the 4 Towers, leveraging high Mystic Trial to maximize lethality and contest.
   - **Support, Reserves & Towers:** Remaining available players from the main alliance. Fill the 4 Towers, run second-tier double rallies, and cover absences.
 
+  # 4. Towers: Opening Breaker & Target Selection
+
+  ## 4.1 Fifth Rally Leader (Opening Breaker)
+
+  In addition to the four primary Tower Leaders (Nia, HADES, ΔRMΔDΔ, AlohABro Toon), designate a fifth rally leader as an opening breaker. This player serves one purpose:
+
+  - **Opening rally:** The fifth leader starts the first rally on a contested tower to weaken the enemy garrison, so that one of the four primary rally leaders can follow up and enter/take the tower.
+
+  The fifth leader should be a strong TG5-capable player with high Mystic Trial, positioned to react quickly and launch the opening rally on command.
+
+  ## 4.2 Target Identification (Per-Tower Scouting)
+
+  Each of the four existing rally leaders must identify a specific beatable opponent on their assigned tower before committing to sustained attacks. The process:
+
+  1. Scout the enemy garrison on your tower: note the defender's hero lineup, troop tier, and approximate power.
+  2. Test with a probe rally (or observe an existing engagement) to confirm whether your rally can break the garrison.
+  3. Lock onto that target only — once a leader finds an opponent they can beat, they repeatedly attack that specific defender rather than spreading damage across multiple enemies. This concentrates pressure, forces the defender to burn heals/revives, and prevents the enemy from rotating fresh troops in.
+  4. If the target proves unbreakable after 1 attempt, call in the fifth leader to start the opening rally and weaken the garrison, then follow up to enter the tower.
+
+  **Key discipline points:**
+
+  - Every rally leader tracks only their own tower. Do not micromanage other towers — trust the assigned leader. Report only if you need Hades or the fifth leader.
+  - Kick only the two weakest — never more, and never during an active enemy rally impact window if it can be avoided.
+  - Hero swap is mandatory on both ends: Howard/Gordon/Fahd/Saul go in when Hades arrives; the original captain's best defense goes back when Hades leaves.
+  - Captain role handoff is explicit — Hades must be given captain on arrival, and the original captain must reclaim it on departure. Do not leave the captain slot empty or on a kicked player.
+  - Hades does not reset to his original tower — he stays mobile, shadowing the enemy's strongest rally caller and denying them a clean tower capture.
+
   MT = Mystic Trial.
