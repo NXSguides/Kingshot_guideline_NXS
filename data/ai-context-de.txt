@@ -1548,6 +1548,58 @@ Türme füllen, Rallys unterstützen und bei Ausfällen einspringen.
 
 NICHT AN DIE FRONT TELEPORTIEREN, WENN DU KEIN TURM-ANFÜHRER ODER SCHLOSS-ANFÜHRER BIST
 
+# MACHT EUCH KAMPFBEREIT
+
+## 1. KAMPFAUFSTELLUNGEN
+
+Speichert eure Märsche JETZT!
+
+TRUPPENVERHÄLTNIS
+
+- ⚔️ ANGRIFF: 50/20/30
+- 🛡️ VERTEIDIGUNG: 60/20/20
+
+HELDEN · 👑 RALLY-ANFÜHRER
+
+- Angriff: Amadeus / Marlin / Petra (Hilde oder Jabel als Ersatz)
+- Verteidigung: Zoe / Hilde / Saul
+
+🔥 Pflicht-Buffs
+
+- Angriff (20K)
+- Tödlichkeit
+- Verteidigung & Gesundheit
+- Gegner-Schwächungen ×2
+- Einsatzkapazität
+- Begleittier
+
+⚔️ RALLY-TEILNEHMER
+
+- Angriff: Chenko
+- Verteidigung: euer stärkster Held: Howard / Saul.
+
+❕ Speichert zwei Verteidigungs-Aufstellungen: eine mit Howard und eine mit Saul.
+
+Teilnehmer: Aktiviert euren Einsatzkapazitäts-Buff.
+
+## 2. 🏰 SOBALD WIR EIN GEBÄUDE EROBERT HABEN
+
+ALLE: Sofort von ANGRIFF auf VERTEIDIGUNG wechseln und DIE AUSRÜSTUNG EURER HELDEN UMSTECKEN!
+
+1. Schickt eure Verteidigungs-Aufstellung.
+2. Wenn die Verteidigung 5 Sekunden vor der Ankunft ist, ruft euren Angriffsmarsch aus der Garnison zurück.
+3. Eure Verteidigungstruppen sollten rechtzeitig ankommen und übernehmen.
+4. Füllt verwundete Truppen laufend auf, indem ihr neue Märsche im Verteidigungsverhältnis 60/20/20 schickt.
+
+👑 GARNISON PFLEGEN — ANFÜHRER
+
+Ordnet die Teilnehmer in der Garnison so, dass die obersten 4 Plätze enthalten:
+
+- 2 × Howard
+- 2 × Saul
+
+Andere Helden: Hilde und Chenko auf Maximum helfen ebenfalls
+
 # 1. Analyse des Duells & taktische Grundlagen
 
 Königreich 2189 hat gegenüber Königreich 2228 insgesamt mehr hochstufige Accounts (TG5), muss aber mit dem stärksten Einzelspieler des Duells rechnen: TOP [SWG] (356,2M Macht und 1.916 Mystische Prüfung).

@@ -1545,6 +1545,58 @@ Fill Towers, support rallies & cover absences.
 
 DO NOT TELEPORT AT THE FRONT IF YOU ARE NOT A TOWER LEADER, OR CASTLE LEADER
 
+# GET BATTLE READY
+
+## 1. BATTLE FORMATIONS
+
+Save your marches NOW!
+
+TROOP RATIOS
+
+- ⚔️ ATTACK: 50/20/30
+- 🛡️ DEFENSE: 60/20/20
+
+HEROES · 👑 RALLY LEADERS
+
+- Attack: Amadeus / Marlin / Petra (Hilde or Jabel as substitute)
+- Defense: Zoe / Hilde / Saul
+
+🔥 Required Buffs
+
+- 20K Attack
+- Lethality
+- Defense & Health
+- Enemy Debuffs ×2
+- Deployment Capacity
+- Pet
+
+⚔️ RALLY JOINERS
+
+- Attack: Chenko
+- Defense: your strongest hero: Howard / Saul.
+
+❕ Save two defense formations: one with Howard and one with Saul.
+
+Joiners: Activate your Deployment Capacity buff.
+
+## 2. 🏰 ONCE WE CAPTURE A BUILDING
+
+EVERYONE: Switch from ATTACK to DEFENSE immediately and SWITCH GEARS ON YOUR HEROES!
+
+1. Send your defense formation.
+2. When defense is 5 seconds from arrival, recall your attack march from the garrison.
+3. Your defense troops should arrive in time to take over.
+4. Continuously refill injured troops by sending new marches using the 60/20/20 defense ratio.
+
+👑 GARRISON MAINTENANCE — LEADERS
+
+Arrange joiners in the garrison, so top 4 slots contain:
+
+- 2 Howard
+- 2 Saul
+
+Other heroes: max Hilde & Chenko also helps
+
 # 1. Matchup Diagnosis & Tactical Premises
 
 Kingdom 2189 faces Kingdom 2228 with stronger overall depth of high-level accounts (TG5), but must account for the highest individual peak in the matchup, led by TOP [SWG] (356.2M power and 1,916 Mystic Trial).

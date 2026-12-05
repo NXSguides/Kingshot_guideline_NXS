@@ -1545,6 +1545,58 @@ Taretleri doldurun, seferberlikleri destekleyin ve eksikleri kapatın.
 
 TARET LİDERİ VEYA ŞATO LİDERİ DEĞİLSENİZ ÖN CEPHEYE IŞINLANMAYIN
 
+# SAVAŞA HAZIRLANIN
+
+## 1. SAVAŞ DİZİLİŞLERİ
+
+Birliklerinizi ŞİMDİ kaydedin!
+
+BİRLİK ORANLARI
+
+- ⚔️ SALDIRI: 50/20/30
+- 🛡️ SAVUNMA: 60/20/20
+
+KAHRAMANLAR · 👑 SEFERBERLİK LİDERLERİ
+
+- Saldırı: Amadeus / Marlin / Petra (yedek olarak Hilde veya Jabel)
+- Savunma: Zoe / Hilde / Saul
+
+🔥 Zorunlu takviyeler
+
+- Saldırı (20K)
+- Öldürücülük
+- Savunma ve Sağlık
+- Düşman zayıflatmaları ×2
+- Konuşlanma kapasitesi
+- Pet
+
+⚔️ SEFERBERLİK KATILIMCILARI
+
+- Saldırı: Chenko
+- Savunma: en güçlü kahramanınız: Howard / Saul.
+
+❕ İki savunma dizilişi kaydedin: biri Howard ile, biri Saul ile.
+
+Katılımcılar: Konuşlanma kapasitesi takviyenizi etkinleştirin.
+
+## 2. 🏰 BİR BİNAYI ELE GEÇİRDİĞİMİZDE
+
+HERKES: Hemen SALDIRIDAN SAVUNMAYA geçin ve KAHRAMANLARINIZIN DONANIMINI DEĞİŞTİRİN!
+
+1. Savunma dizilişinizi gönderin.
+2. Savunma varışa 5 saniye kala, saldırı birliğinizi garnizondan geri çağırın.
+3. Savunma birlikleriniz devralmak için zamanında varmış olmalı.
+4. 60/20/20 savunma oranıyla yeni birlikler göndererek yaralı birlikleri sürekli yenileyin.
+
+👑 GARNİZON BAKIMI — LİDERLER
+
+Garnizondaki katılımcıları, ilk 4 yerde şunlar olacak şekilde düzenleyin:
+
+- 2 Howard
+- 2 Saul
+
+Diğer kahramanlar: en üst seviye Hilde ve Chenko de yardımcı olur
+
 # 1. Eşleşme analizi ve taktik temeller
 
 Krallık 2189, Krallık 2228 karşısında yüksek seviyeli hesap (TG5) sayısında genel olarak daha güçlü; ancak eşleşmenin en güçlü tek oyuncusunu hesaba katmak zorunda: TOP [SWG] (356,2M güç ve 1.916 Mistik İmtihan).

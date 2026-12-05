@@ -1546,6 +1546,58 @@ Llenar las torretas, apoyar los Ataques Conjuntos y cubrir ausencias.
 
 NO TE TELETRANSPORTES AL FRENTE SI NO ERES LÍDER DE TORRETA O LÍDER DEL CASTILLO
 
+# PREPARAOS PARA LA BATALLA
+
+## 1. FORMACIONES DE BATALLA
+
+¡Guardad vuestras marchas AHORA!
+
+PROPORCIÓN DE TROPAS
+
+- ⚔️ ATAQUE: 50/20/30
+- 🛡️ DEFENSA: 60/20/20
+
+HÉROES · 👑 LÍDERES DE ATAQUE CONJUNTO
+
+- Ataque: Amadeus / Marlin / Petra (Hilde o Jabel como sustituto)
+- Defensa: Zoe / Hilde / Saul
+
+🔥 Bonificaciones obligatorias
+
+- Ataque (20K)
+- Letalidad
+- Defensa y Salud
+- Debilitaciones al enemigo ×2
+- Capacidad de despliegue
+- Mascota
+
+⚔️ PARTICIPANTES DE ATAQUE CONJUNTO
+
+- Ataque: Chenko
+- Defensa: vuestro héroe más fuerte: Howard / Saul.
+
+❕ Guardad dos formaciones de defensa: una con Howard y otra con Saul.
+
+Participantes: activad vuestra bonificación de capacidad de despliegue.
+
+## 2. 🏰 CUANDO CAPTUREMOS UN EDIFICIO
+
+TODOS: cambiad de ATAQUE a DEFENSA de inmediato y CAMBIAD EL EQUIPO DE VUESTROS HÉROES.
+
+1. Enviad vuestra formación de defensa.
+2. Cuando la defensa esté a 5 segundos de llegar, retirad vuestra marcha de ataque de la guarnición.
+3. Vuestras tropas de defensa deberían llegar a tiempo para tomar el relevo.
+4. Reponed continuamente las tropas heridas enviando nuevas marchas con la proporción de defensa 60/20/20.
+
+👑 MANTENIMIENTO DE LA GUARNICIÓN — LÍDERES
+
+Ordenad a los participantes de la guarnición para que los 4 primeros puestos tengan:
+
+- 2 Howard
+- 2 Saul
+
+Otros héroes: Hilde y Chenko al máximo también ayudan
+
 # 1. Análisis del enfrentamiento y bases tácticas
 
 El Reino 2189 se enfrenta al Reino 2228 con más cuentas de alto nivel (TG5) en conjunto, pero debe tener en cuenta al jugador individual más fuerte del enfrentamiento: TOP [SWG] (356,2M de poder y 1.916 de Prueba Mística).

@@ -1546,6 +1546,58 @@ Encher os torreões, apoiar os rallies e cobrir ausências.
 
 NÃO SE TELETRANSPORTE PARA A FRENTE SE VOCÊ NÃO FOR LÍDER DE TORREÃO OU LÍDER DO CASTELO
 
+# PREPAREM-SE PARA A BATALHA
+
+## 1. FORMAÇÕES DE BATALHA
+
+Salvem suas marchas AGORA!
+
+PROPORÇÃO DE TROPAS
+
+- ⚔️ ATAQUE: 50/20/30
+- 🛡️ DEFESA: 60/20/20
+
+HERÓIS · 👑 LÍDERES DE RALLY
+
+- Ataque: Amadeus / Peixe Marlin / Petra (Hilde ou Jabel como substituto)
+- Defesa: Zoe / Hilde / Saul
+
+🔥 Bônus obrigatórios
+
+- Ataque (20K)
+- Letalidade
+- Defesa e Vida
+- Reduções do inimigo ×2
+- Capacidade de implantação
+- Mascote
+
+⚔️ PARTICIPANTES DE RALLY
+
+- Ataque: Chenko
+- Defesa: seu herói mais forte: Howard / Saul.
+
+❕ Salvem duas formações de defesa: uma com Howard e outra com Saul.
+
+Participantes: ativem o bônus de capacidade de implantação.
+
+## 2. 🏰 ASSIM QUE CAPTURARMOS UMA CONSTRUÇÃO
+
+TODOS: troquem de ATAQUE para DEFESA imediatamente e TROQUEM O EQUIPAMENTO DOS SEUS HERÓIS!
+
+1. Enviem sua formação de defesa.
+2. Quando a defesa estiver a 5 segundos de chegar, retirem sua marcha de ataque da guarnição.
+3. Suas tropas de defesa devem chegar a tempo de assumir.
+4. Reponham continuamente as tropas feridas enviando novas marchas na proporção de defesa 60/20/20.
+
+👑 MANUTENÇÃO DA GUARNIÇÃO — LÍDERES
+
+Organizem os participantes da guarnição para que as 4 primeiras vagas tenham:
+
+- 2 Howard
+- 2 Saul
+
+Outros heróis: Hilde e Chenko no máximo também ajudam
+
 # 1. Análise do confronto e bases táticas
 
 O Reino 2189 enfrenta o Reino 2228 com mais contas de nível alto (TG5) no conjunto, mas precisa levar em conta o jogador individual mais forte do confronto: TOP [SWG] (356,2M de poder e 1.916 na Prova Mística).

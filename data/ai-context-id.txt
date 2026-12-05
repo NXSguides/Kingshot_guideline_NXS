@@ -1546,6 +1546,58 @@ Isi meriam, dukung reli, dan tutup yang absen.
 
 JANGAN TELEPORT KE GARIS DEPAN JIKA KAMU BUKAN PEMIMPIN MERIAM ATAU PEMIMPIN KASTIL
 
+# BERSIAP UNTUK PERTEMPURAN
+
+## 1. FORMASI TEMPUR
+
+Simpan pasukan kalian SEKARANG!
+
+RASIO PASUKAN
+
+- ⚔️ SERANG: 50/20/30
+- 🛡️ BERTAHAN: 60/20/20
+
+PAHLAWAN · 👑 PEMIMPIN RELI
+
+- Serang: Amadeus / Marlin / Petra (Hilde atau Jabel sebagai pengganti)
+- Bertahan: Zoe / Hilde / Saul
+
+🔥 Buff wajib
+
+- Attack (20K)
+- Lethality
+- Defense & Health
+- Debuff musuh ×2
+- Kapasitas pengerahan
+- Peliharaan
+
+⚔️ PESERTA RELI
+
+- Serang: Chenko
+- Bertahan: pahlawan terkuat kalian: Howard / Saul.
+
+❕ Simpan dua formasi bertahan: satu dengan Howard dan satu dengan Saul.
+
+Peserta: Aktifkan buff kapasitas pengerahan kalian.
+
+## 2. 🏰 BEGITU KITA MEREBUT BANGUNAN
+
+SEMUA: Segera ganti dari SERANG ke BERTAHAN dan GANTI GEAR PAHLAWAN KALIAN!
+
+1. Kirim formasi bertahan kalian.
+2. Saat pasukan bertahan 5 detik lagi tiba, tarik pasukan serang kalian dari garnisun.
+3. Pasukan bertahan kalian harus tiba tepat waktu untuk mengambil alih.
+4. Terus isi ulang pasukan yang terluka dengan mengirim pasukan baru memakai rasio bertahan 60/20/20.
+
+👑 PERAWATAN GARNISUN — PEMIMPIN
+
+Atur peserta di garnisun supaya 4 slot teratas berisi:
+
+- 2 Howard
+- 2 Saul
+
+Pahlawan lain: Hilde & Chenko yang sudah maksimal juga membantu
+
 # 1. Analisis pertandingan dan dasar taktik
 
 Kerajaan 2189 menghadapi Kerajaan 2228 dengan jumlah akun level tinggi (TG5) yang secara keseluruhan lebih banyak, tetapi harus memperhitungkan pemain perorangan terkuat di pertandingan ini: TOP [SWG] (kekuatan 356,2M dan Ujian Mistis 1.916).

@@ -1547,6 +1547,58 @@ Remplir les tourelles, soutenir les ralliements et couvrir les absences.
 
 NE VOUS TÉLÉPORTEZ PAS AU FRONT SI VOUS N'ÊTES NI CHEF DE TOURELLE NI CHEF DU CHÂTEAU
 
+# PRÉPAREZ-VOUS AU COMBAT
+
+## 1. FORMATIONS DE COMBAT
+
+Enregistrez vos marches MAINTENANT !
+
+PROPORTIONS DE TROUPES
+
+- ⚔️ ATTAQUE : 50/20/30
+- 🛡️ DÉFENSE : 60/20/20
+
+HÉROS · 👑 CHEFS DE RALLIEMENT
+
+- Attaque : Amadeus / Marlin / Petra (Hilde ou Jabel en remplacement)
+- Défense : Zoé / Hilde / Saul
+
+🔥 Bonus obligatoires
+
+- Attaque (20K)
+- Létalité
+- Défense et Santé
+- Affaiblissements ennemis ×2
+- Capacité de déploiement
+- Animal
+
+⚔️ PARTICIPANTS AUX RALLIEMENTS
+
+- Attaque : Chenko
+- Défense : votre héros le plus fort : Howard / Saul.
+
+❕ Enregistrez deux formations de défense : une avec Howard et une avec Saul.
+
+Participants : activez votre bonus de capacité de déploiement.
+
+## 2. 🏰 DÈS QUE NOUS PRENONS UN BÂTIMENT
+
+TOUT LE MONDE : passez immédiatement de l'ATTAQUE à la DÉFENSE et CHANGEZ L'ÉQUIPEMENT DE VOS HÉROS !
+
+1. Envoyez votre formation de défense.
+2. Quand la défense est à 5 secondes de l'arrivée, rappelez votre marche d'attaque de la garnison.
+3. Vos troupes de défense doivent arriver à temps pour prendre le relais.
+4. Remplacez en continu les troupes blessées en envoyant de nouvelles marches avec la proportion de défense 60/20/20.
+
+👑 ENTRETIEN DE LA GARNISON — CHEFS
+
+Organisez les participants de la garnison pour que les 4 premières places contiennent :
+
+- 2 Howard
+- 2 Saul
+
+Autres héros : Hilde et Chenko au maximum aident aussi
+
 # 1. Analyse de l'affrontement et bases tactiques
 
 Le Royaume 2189 affronte le Royaume 2228 avec davantage de comptes de haut niveau (TG5) dans l'ensemble, mais doit tenir compte du joueur le plus fort de l'affrontement : TOP [SWG] (356,2M de puissance et 1 916 en Épreuve Mystique).
