@@ -34,6 +34,37 @@ lang: en
 title: "Strategy Guide — Castle Battle: Kingdom 2189 vs. Kingdom 2228"
 images: []
 content: |
+  **Castle Battle - Dec 5 UTC**
+
+  Some of you MUST remain in NXS and join the counter-rally led by Onion. Please see your names in the assignment below.
+
+  Everyone else please join UNI at 11:30 UTC. WE NEED EVERYONE'S HELP.
+
+  [[img:figures/castle-sides-2026-12-05.jpg]]
+
+  # 🏰 CASTLE WAR – PLAYER ASSIGNMENTS
+
+  **👑 CASTLE – UNI**
+
+  - Leader: ch0s3n
+  - Joiners: kyking, MAMBA, Scervany, K@yK@yᴿᵃᵗ, flip, Truloon, Almost, firebaugh, BOO (150K each – TG5 only)
+
+  **⚔️ COUNTER-RALLY – NXS** MUST STAY AT NXS
+
+  - Leader: GreeNSkinOnion
+  - Joiners: ASHISH, MTP, FREEZ Toon, Tiger, Δиυвιŝ, Garnet, blues, otoki, Dawn, Conan, Cap Toon, Dante Toon
+
+  **🏰 TURRETS / TOWERS – UNI**
+
+  - Leaders: Nia, HADES, ΔRMΔDΔ, AlohABro Toon
+  - Joiners UNI: Ömür, Queen, Togawari, Xxx, EVERYONE
+
+  **🤝 ALL OTHERS JOIN UNI**
+
+  Fill Towers, support rallies & cover absences.
+
+  **DO NOT TELEPORT AT THE FRONT IF YOU ARE NOT A TOWER LEADER, OR CASTLE LEADER**
+
   # 1. Matchup Diagnosis & Tactical Premises
 
   Kingdom **2189** faces Kingdom **2228** with stronger overall depth of high-level accounts (**TG5**), but must account for the highest individual peak in the matchup, led by **TOP** [SWG] (356.2M power and 1,916 Mystic Trial).
