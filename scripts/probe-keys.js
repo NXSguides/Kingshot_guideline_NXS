@@ -18,6 +18,7 @@ function shape(v, d = 0) {
     try { const res = await fetch(BASE + p.replace("{top}", top), { headers: { Authorization: `Bearer ${KEY}` } }); const body = await res.json().catch(() => null);
       console.log(`${res.status}  ${p}`); if (body) console.log("   " + shape(body).slice(0, 3400));
       if (body && Array.isArray(body.heroes)) console.log("   hero positions: " + body.heroes.map((h) => h.position).join(",") + " · gear slots: " + body.heroes.map((h) => (h.gear || []).length).join(","));
+      if (body && body.troops) console.log("   troops (no name, no id): " + JSON.stringify(body.troops).slice(0, 600));
       if (body && (body.error || body.message)) console.log(`   message: ${String(body.error || body.message).slice(0, 200)}`);
       if (body && body.board) console.log(`   board ${body.board.key}: limit ${body.board.limit}, count ${body.board.count}, rows ${(body.board.rows || []).length}, captured ${new Date(body.board.captured_at * (body.board.captured_at < 1e12 ? 1000 : 1)).toISOString()}, NXS rows ${(body.board.rows || []).filter((r) => r.alliance_abbr === "NXS").length}`);
       if (body && body.kingdom && Array.isArray(body.kingdom.board_totals)) console.log("   boards: " + body.kingdom.board_totals.map((b) => `${b.type}/${b.key}=${b.label}`).join(" · "));
