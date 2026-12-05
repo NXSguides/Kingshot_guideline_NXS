@@ -1570,6 +1570,33 @@ La capacidad habitual de Ataque Conjunto / guarnición de los jugadores más fue
 - 4 líderes de torreta (TG5): Nia (1,435 MT), HADES (1,399 MT), ΔRMΔDΔ (1,301 MT), AlohABro Toon (1,295 MT). Lideran las 4 torretas aprovechando su alta Prueba Mística para maximizar la Letalidad y la disputa.
 - Apoyo, reservas y torretas: el resto de jugadores disponibles de la alianza principal. Llenan las 4 torretas, lanzan dobles Ataques Conjuntos de segundo nivel y cubren ausencias.
 
+# 4. Torretas: Ataque Conjunto de apertura y elección de objetivo
+
+## 4.1 Quinto líder de Ataque Conjunto (abridor)
+
+Además de los cuatro líderes de torreta principales (Nia, HADES, ΔRMΔDΔ, AlohABro Toon), se designa un quinto líder de Ataque Conjunto como abridor. Este jugador tiene una sola función:
+
+- Ataque Conjunto de apertura: el quinto líder inicia el primer Ataque Conjunto sobre una torreta disputada para debilitar la guarnición enemiga, de modo que uno de los cuatro líderes principales pueda seguir y entrar en la torreta / tomarla.
+
+El quinto líder debe ser un jugador fuerte, capaz de enviar TG5 y con Prueba Mística alta, colocado para reaccionar rápido y lanzar el Ataque Conjunto de apertura cuando se le ordene.
+
+## 4.2 Identificar el objetivo (reconocimiento por torreta)
+
+Cada uno de los cuatro líderes de Ataque Conjunto existentes debe encontrar en su torreta asignada a un rival concreto al que pueda vencer antes de lanzarse a ataques sostenidos. El proceso:
+
+1. Reconocer la guarnición enemiga de tu torreta: anotar los héroes del defensor, el nivel de sus tropas y su poder aproximado.
+2. Probar con un Ataque Conjunto de tanteo (u observar un combate en curso) para confirmar si tu Ataque Conjunto puede romper la guarnición.
+3. Fijarse solo en ese objetivo: cuando un líder encuentra a un rival al que puede vencer, ataca una y otra vez a ese defensor en lugar de repartir el daño entre varios enemigos. Así se concentra la presión, se obliga al defensor a gastar curaciones / reanimaciones y se impide que el enemigo rote tropas frescas.
+4. Si tras 1 intento el objetivo resulta imposible de romper, llamar al quinto líder para que inicie el Ataque Conjunto de apertura y debilite la guarnición, y después seguir para entrar en la torreta.
+
+Puntos clave de disciplina:
+
+- Cada líder de Ataque Conjunto sigue solo su propia torreta. No dirigir las otras torretas: confiar en el líder asignado. Avisar solo si necesitas a Hades o al quinto líder.
+- Expulsar solo a los dos más débiles: nunca más, y nunca en el momento en que va a impactar un Ataque Conjunto enemigo si se puede evitar.
+- El cambio de héroes es obligatorio en ambos sentidos: Howard / Gordon / Fahd / Saul entran cuando llega Hades; la mejor defensa del capitán original vuelve cuando Hades se va.
+- El traspaso del puesto de capitán es explícito: a Hades se le da el puesto de capitán al llegar, y el capitán original lo recupera cuando Hades se va. No dejar el puesto de capitán vacío ni en un jugador expulsado.
+- Hades no vuelve a su torreta original: se mantiene móvil, siguiendo al líder de Ataque Conjunto más fuerte del enemigo e impidiéndole tomar una torreta limpiamente.
+
 MT = Prueba Mística.
 
 [2026-10-19 by ΔRMΔDΔ] Ausencias en Enfrentamiento en Tierra de espadas

@@ -1571,6 +1571,33 @@ La capacité habituelle de ralliement / garnison des plus gros joueurs est d'env
 - 4 chefs de tourelle (TG5) : Nia (1,435 MT), HADES (1,399 MT), ΔRMΔDΔ (1,301 MT), AlohABro Toon (1,295 MT). Mènent les 4 tourelles en s'appuyant sur leur forte Épreuve Mystique pour maximiser la Létalité et la capacité à disputer.
 - Soutien, réserve et tourelles : les autres joueurs disponibles de l'alliance principale. Remplissent les 4 tourelles, lancent les doubles ralliements de second rang et couvrent les absences.
 
+# 4. Tourelles : ralliement d'ouverture et choix de la cible
+
+## 4.1 Cinquième chef de ralliement (ouvreur)
+
+En plus des quatre chefs de tourelle principaux (Nia, HADES, ΔRMΔDΔ, AlohABro Toon), désigner un cinquième chef de ralliement comme ouvreur. Ce joueur n'a qu'un seul rôle :
+
+- Ralliement d'ouverture : le cinquième chef lance le premier ralliement sur une tourelle disputée pour affaiblir la garnison ennemie, afin que l'un des quatre chefs de ralliement principaux puisse enchaîner et entrer dans la tourelle / la prendre.
+
+Le cinquième chef doit être un joueur fort, capable d'envoyer du TG5, avec une Épreuve Mystique élevée, placé de façon à réagir vite et à lancer le ralliement d'ouverture sur ordre.
+
+## 4.2 Identifier la cible (repérage par tourelle)
+
+Chacun des quatre chefs de ralliement existants doit trouver, sur la tourelle qui lui est attribuée, un adversaire précis qu'il peut battre avant de s'engager dans des attaques soutenues. La marche à suivre :
+
+1. Espionner la garnison ennemie de votre tourelle : noter les héros du défenseur, le niveau de ses troupes et sa puissance approximative.
+2. Tester avec un ralliement de sonde (ou observer un combat en cours) pour confirmer que votre ralliement peut percer la garnison.
+3. Se concentrer sur cette seule cible — une fois qu'un chef a trouvé un adversaire qu'il peut battre, il attaque ce défenseur-là à répétition au lieu de répartir les dégâts sur plusieurs ennemis. Cela concentre la pression, oblige le défenseur à dépenser ses soins / réanimations et empêche l'ennemi de faire tourner des troupes fraîches.
+4. Si la cible reste impossible à percer après 1 tentative, appeler le cinquième chef pour qu'il lance le ralliement d'ouverture et affaiblisse la garnison, puis enchaîner pour entrer dans la tourelle.
+
+Points de discipline essentiels :
+
+- Chaque chef de ralliement ne suit que sa propre tourelle. Ne pas diriger les autres tourelles — faire confiance au chef désigné. Ne signaler que si vous avez besoin de Hades ou du cinquième chef.
+- N'exclure que les deux plus faibles — jamais plus, et jamais au moment où un ralliement ennemi va frapper si on peut l'éviter.
+- Le changement de héros est obligatoire des deux côtés : Howard / Gordon / Fahd / Saul entrent quand Hades arrive ; la meilleure défense du chef d'origine revient quand Hades repart.
+- La passation du rôle de chef est explicite — Hades doit recevoir le rôle de chef à son arrivée, et le chef d'origine doit le reprendre à son départ. Ne pas laisser la place de chef vide ni sur un joueur exclu.
+- Hades ne revient pas à sa tourelle d'origine — il reste mobile, suit le meilleur chef de ralliement adverse et l'empêche de prendre une tourelle proprement.
+
 MT = Épreuve Mystique.
 
 [2026-10-19 by ΔRMΔDΔ] Absences au Choc du Glaive

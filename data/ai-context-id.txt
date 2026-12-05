@@ -1570,6 +1570,33 @@ Kapasitas reli / garnisun standar pemain terkuat sekitar 1,5M pasukan, dengan se
 - 4 pemimpin meriam (TG5): Nia (1,435 MT), HADES (1,399 MT), ΔRMΔDΔ (1,301 MT), AlohABro Toon (1,295 MT). Memimpin 4 meriam dengan memanfaatkan Ujian Mistis yang tinggi untuk memaksimalkan Lethality dan perebutan.
 - Dukungan, cadangan & meriam: Pemain lain yang tersedia dari aliansi utama. Mengisi 4 meriam, menjalankan reli ganda lapis kedua, dan menutup yang absen.
 
+# 4. Meriam: reli pembuka dan pemilihan target
+
+## 4.1 Pemimpin reli kelima (pembuka)
+
+Selain empat pemimpin meriam utama (Nia, HADES, ΔRMΔDΔ, AlohABro Toon), tunjuk pemimpin reli kelima sebagai pembuka. Pemain ini punya satu tugas:
+
+- Reli pembuka: Pemimpin kelima memulai reli pertama ke meriam yang diperebutkan untuk melemahkan garnisun lawan, sehingga salah satu dari empat pemimpin reli utama bisa menyusul dan masuk / merebut meriam itu.
+
+Pemimpin kelima sebaiknya pemain kuat yang mampu mengirim TG5 dengan Ujian Mistis tinggi, ditempatkan agar bisa bereaksi cepat dan meluncurkan reli pembuka begitu diperintahkan.
+
+## 4.2 Menentukan target (pengintaian per meriam)
+
+Masing-masing dari empat pemimpin reli yang sudah ada harus menemukan satu lawan tertentu yang bisa dikalahkan di meriam yang ditugaskan kepadanya sebelum melakukan serangan terus-menerus. Prosesnya:
+
+1. Intai garnisun lawan di meriammu: catat susunan pahlawan pemain bertahan, tingkat pasukan, dan perkiraan kekuatannya.
+2. Uji dengan reli percobaan (atau amati pertempuran yang sedang berlangsung) untuk memastikan apakah relimu bisa menembus garnisun itu.
+3. Kunci hanya target itu — begitu seorang pemimpin menemukan lawan yang bisa dikalahkan, ia menyerang pemain bertahan itu berulang kali, bukan menyebar serangan ke banyak musuh. Ini memusatkan tekanan, memaksa pemain bertahan menghabiskan penyembuhan / kebangkitan, dan mencegah lawan merotasi pasukan segar.
+4. Jika setelah 1 percobaan target ternyata tidak bisa ditembus, panggil pemimpin kelima untuk memulai reli pembuka dan melemahkan garnisun, lalu susul untuk masuk ke meriam.
+
+Poin disiplin utama:
+
+- Setiap pemimpin reli hanya memantau meriamnya sendiri. Jangan mengatur meriam lain — percayakan pada pemimpin yang ditugaskan. Lapor hanya jika kamu butuh Hades atau pemimpin kelima.
+- Keluarkan hanya dua yang terlemah — jangan pernah lebih, dan sebisa mungkin jangan saat reli lawan akan menghantam.
+- Ganti pahlawan wajib di kedua sisi: Howard / Gordon / Fahd / Saul masuk saat Hades tiba; pertahanan terbaik kapten semula kembali saat Hades pergi.
+- Serah terima peran kapten harus jelas — Hades harus diberi peran kapten saat tiba, dan kapten semula harus mengambilnya kembali saat Hades pergi. Jangan biarkan posisi kapten kosong atau berada pada pemain yang dikeluarkan.
+- Hades tidak kembali ke meriam asalnya — ia tetap bergerak, membayangi pemimpin reli terkuat lawan dan mencegah lawan merebut meriam dengan mulus.
+
 MT = Ujian Mistis.
 
 [2026-10-19 by ΔRMΔDΔ] Ketidakhadiran di Swordland Showdown

@@ -1572,6 +1572,33 @@ Die übliche Rally- / Garnisons-Kapazität der stärksten Spieler liegt bei rund
 - 4 Turm-Anführer (TG5): Nia (1,435 MT), HADES (1,399 MT), ΔRMΔDΔ (1,301 MT), AlohABro Toon (1,295 MT). Führen die 4 Geschütztürme und nutzen ihre hohe Mystische Prüfung, um Tödlichkeit und Durchsetzungskraft zu maximieren.
 - Unterstützung, Reserve & Türme: Die übrigen verfügbaren Spieler der Haupt-Allianz. Füllen die 4 Türme, führen Doppel-Rallys der zweiten Reihe und springen bei Ausfällen ein.
 
+# 4. Geschütztürme: Eröffnungs-Rally & Zielauswahl
+
+## 4.1 Fünfter Rally-Anführer (Eröffner)
+
+Zusätzlich zu den vier Haupt-Turm-Anführern (Nia, HADES, ΔRMΔDΔ, AlohABro Toon) wird ein fünfter Rally-Anführer als Eröffner bestimmt. Dieser Spieler hat genau eine Aufgabe:
+
+- Eröffnungs-Rally: Der fünfte Anführer startet die erste Rally auf einen umkämpften Turm, um die gegnerische Garnison zu schwächen, damit einer der vier Haupt-Rally-Anführer nachsetzen und den Turm betreten / einnehmen kann.
+
+Der fünfte Anführer sollte ein starker Spieler mit TG5-Truppen und hoher Mystischer Prüfung sein, der so steht, dass er schnell reagieren und die Eröffnungs-Rally auf Kommando starten kann.
+
+## 4.2 Ziel bestimmen (Spähen pro Turm)
+
+Jeder der vier bisherigen Rally-Anführer muss auf seinem zugeteilten Turm einen bestimmten schlagbaren Gegner finden, bevor er zu dauerhaften Angriffen übergeht. Der Ablauf:
+
+1. Die gegnerische Garnison auf deinem Turm ausspähen: Helden-Aufstellung, Truppenstufe und ungefähre Macht des Verteidigers notieren.
+2. Mit einer Test-Rally prüfen (oder einen laufenden Kampf beobachten), ob deine Rally die Garnison brechen kann.
+3. Nur dieses Ziel angreifen — sobald ein Anführer einen Gegner findet, den er schlagen kann, greift er immer wieder genau diesen Verteidiger an, statt den Schaden auf mehrere Gegner zu verteilen. Das bündelt den Druck, zwingt den Verteidiger, Heilungen / Wiederbelebungen zu verbrauchen, und verhindert, dass der Gegner frische Truppen einwechselt.
+4. Lässt sich das Ziel nach 1 Versuch nicht brechen, den fünften Anführer rufen, damit er die Eröffnungs-Rally startet und die Garnison schwächt; dann nachsetzen und den Turm betreten.
+
+Wichtige Disziplin-Punkte:
+
+- Jeder Rally-Anführer achtet nur auf seinen eigenen Turm. Nicht in andere Türme hineinregieren — dem zuständigen Anführer vertrauen. Nur melden, wenn du Hades oder den fünften Anführer brauchst.
+- Nur die zwei Schwächsten entfernen — nie mehr, und möglichst nie in dem Moment, in dem eine gegnerische Rally einschlägt.
+- Der Heldenwechsel ist auf beiden Seiten Pflicht: Howard / Gordon / Fahd / Saul kommen rein, wenn Hades ankommt; die beste Verteidigung des ursprünglichen Anführers kommt zurück, wenn Hades geht.
+- Die Übergabe der Anführer-Rolle ist ausdrücklich — Hades muss bei der Ankunft Anführer werden, und der ursprüngliche Anführer muss die Rolle beim Abzug zurücknehmen. Den Anführer-Platz nicht leer lassen und nicht bei einem entfernten Spieler belassen.
+- Hades kehrt nicht zu seinem ursprünglichen Turm zurück — er bleibt beweglich, folgt dem stärksten Rally-Anführer des Gegners und verhindert, dass dieser einen Turm sauber einnimmt.
+
 MT = Mystische Prüfung.
 
 [2026-10-19 by ΔRMΔDΔ] Schwertland-Showdown Nicht-Erscheinen

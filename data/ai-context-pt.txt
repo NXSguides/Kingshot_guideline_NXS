@@ -1570,6 +1570,33 @@ A capacidade normal de rally / guarnição dos jogadores mais fortes é de cerca
 - 4 líderes de torreão (TG5): Nia (1,435 MT), HADES (1,399 MT), ΔRMΔDΔ (1,301 MT), AlohABro Toon (1,295 MT). Lideram os 4 torreões aproveitando a Prova Mística alta para maximizar a Letalidade e a disputa.
 - Apoio, reservas e torreões: os demais jogadores disponíveis da aliança principal. Enchem os 4 torreões, fazem rallies duplos de segundo escalão e cobrem ausências.
 
+# 4. Torreões: rally de abertura e escolha do alvo
+
+## 4.1 Quinto líder de rally (abridor)
+
+Além dos quatro líderes de torreão principais (Nia, HADES, ΔRMΔDΔ, AlohABro Toon), designar um quinto líder de rally como abridor. Esse jogador tem uma única função:
+
+- Rally de abertura: o quinto líder inicia o primeiro rally em um torreão disputado para enfraquecer a guarnição inimiga, de modo que um dos quatro líderes principais possa vir em seguida e entrar no torreão / tomá-lo.
+
+O quinto líder deve ser um jogador forte, capaz de enviar TG5 e com Prova Mística alta, posicionado para reagir rápido e lançar o rally de abertura ao comando.
+
+## 4.2 Identificar o alvo (reconhecimento por torreão)
+
+Cada um dos quatro líderes de rally existentes deve encontrar, no torreão que lhe foi atribuído, um adversário específico que consiga vencer antes de partir para ataques contínuos. O processo:
+
+1. Espionar a guarnição inimiga do seu torreão: anotar os heróis do defensor, o nível das tropas e o poder aproximado.
+2. Testar com um rally de sondagem (ou observar um combate em andamento) para confirmar se o seu rally consegue quebrar a guarnição.
+3. Focar só nesse alvo — quando um líder encontra um adversário que consegue vencer, ataca repetidamente esse defensor em vez de espalhar o dano por vários inimigos. Isso concentra a pressão, obriga o defensor a gastar curas / reanimações e impede o inimigo de revezar tropas descansadas.
+4. Se depois de 1 tentativa o alvo se mostrar impossível de quebrar, chamar o quinto líder para iniciar o rally de abertura e enfraquecer a guarnição, e então vir em seguida para entrar no torreão.
+
+Pontos-chave de disciplina:
+
+- Cada líder de rally acompanha apenas o seu próprio torreão. Não comandar os outros torreões — confiar no líder designado. Avisar apenas se precisar do Hades ou do quinto líder.
+- Remover apenas os dois mais fracos — nunca mais, e nunca no momento em que um rally inimigo está para atingir, se der para evitar.
+- A troca de heróis é obrigatória nas duas pontas: Howard / Gordon / Fahd / Saul entram quando o Hades chega; a melhor defesa do capitão original volta quando o Hades sai.
+- A passagem do posto de capitão é explícita — o Hades deve receber o posto de capitão ao chegar, e o capitão original deve retomá-lo na saída. Não deixar o posto de capitão vazio nem com um jogador removido.
+- O Hades não volta ao seu torreão original — ele continua móvel, seguindo o líder de rally mais forte do inimigo e impedindo que ele tome um torreão de forma limpa.
+
 MT = Prova Mística.
 
 [2026-10-19 by ΔRMΔDΔ] Ausências no Confronto entre Espadas

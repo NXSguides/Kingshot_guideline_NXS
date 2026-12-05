@@ -1569,6 +1569,33 @@ En güçlü oyuncuların standart seferberlik / garnizon kapasitesi yaklaşık 1
 - 4 taret lideri (TG5): Nia (1,435 MT), HADES (1,399 MT), ΔRMΔDΔ (1,301 MT), AlohABro Toon (1,295 MT). Yüksek Mistik İmtihanlarından yararlanarak 4 tareti yönetir, Öldürücülüğü ve mücadele gücünü en üst düzeye çıkarırlar.
 - Destek, yedekler ve taretler: Ana ittifakın geri kalan uygun oyuncuları. 4 tareti doldurur, ikinci kademe çift seferberlikleri düzenler ve eksikleri kapatırlar.
 
+# 4. Taretler: açılış seferberliği ve hedef seçimi
+
+## 4.1 Beşinci seferberlik lideri (açılışçı)
+
+Dört ana taret liderine (Nia, HADES, ΔRMΔDΔ, AlohABro Toon) ek olarak, beşinci bir seferberlik lideri açılışçı olarak belirlenir. Bu oyuncunun tek bir görevi vardır:
+
+- Açılış seferberliği: Beşinci lider, mücadele edilen bir tarete ilk seferberliği başlatarak düşman garnizonunu zayıflatır; böylece dört ana seferberlik liderinden biri ardından gelip tarete girebilir / tareti alabilir.
+
+Beşinci lider, TG5 gönderebilen ve Mistik İmtihanı yüksek güçlü bir oyuncu olmalı; hızlı tepki verecek ve komut gelince açılış seferberliğini başlatacak şekilde konumlanmalıdır.
+
+## 4.2 Hedefi belirleme (taret bazında gözetleme)
+
+Mevcut dört seferberlik liderinin her biri, sürekli saldırıya geçmeden önce kendisine verilen tarette yenebileceği belirli bir rakip bulmalıdır. Süreç:
+
+1. Taretindeki düşman garnizonunu gözetle: savunanın kahraman dizilişini, birlik kademesini ve yaklaşık gücünü not et.
+2. Bir deneme seferberliğiyle test et (veya süren bir çatışmayı izle); seferberliğinin garnizonu kırıp kıramadığını doğrula.
+3. Yalnızca o hedefe kilitlen — bir lider yenebileceği bir rakip bulduğunda, hasarı birden çok düşmana dağıtmak yerine o savunana tekrar tekrar saldırır. Bu, baskıyı yoğunlaştırır, savunanı iyileştirme / diriltme harcamaya zorlar ve düşmanın taze birlik döndürmesini engeller.
+4. Hedef 1 denemeden sonra kırılamıyorsa, açılış seferberliğini başlatıp garnizonu zayıflatması için beşinci lideri çağır, ardından tarete girmek için arkasından gel.
+
+Temel disiplin noktaları:
+
+- Her seferberlik lideri yalnızca kendi taretini takip eder. Diğer taretleri yönetmeye çalışma — görevli lidere güven. Yalnızca Hades'e veya beşinci lidere ihtiyacın varsa haber ver.
+- Yalnızca en zayıf iki kişiyi çıkar — asla daha fazlasını değil; kaçınılabiliyorsa düşman seferberliğinin vuracağı anda da çıkarma.
+- Kahraman değişimi iki uçta da zorunludur: Hades gelince Howard / Gordon / Fahd / Saul girer; Hades ayrılınca asıl kaptanın en iyi savunması geri döner.
+- Kaptanlık devri açıkça yapılır — Hades gelince kaptanlık ona verilmeli, ayrılırken asıl kaptan geri almalıdır. Kaptan yerini boş bırakma ya da çıkarılan bir oyuncuda bırakma.
+- Hades asıl taretine dönmez — hareketli kalır, düşmanın en güçlü seferberlik liderini izler ve onun bir tareti temiz biçimde almasını engeller.
+
 MT = Mistik İmtihan.
 
 [2026-10-19 by ΔRMΔDΔ] Kılıçdiyarı Hesaplaşması Katılımsızlıkları
