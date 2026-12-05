@@ -1590,6 +1590,18 @@ Chacun des quatre chefs de ralliement existants doit trouver, sur la tourelle qu
 3. Se concentrer sur cette seule cible — une fois qu'un chef a trouvé un adversaire qu'il peut battre, il attaque ce défenseur-là à répétition au lieu de répartir les dégâts sur plusieurs ennemis. Cela concentre la pression, oblige le défenseur à dépenser ses soins / réanimations et empêche l'ennemi de faire tourner des troupes fraîches.
 4. Si la cible reste impossible à percer après 1 tentative, appeler le cinquième chef pour qu'il lance le ralliement d'ouverture et affaiblisse la garnison, puis enchaîner pour entrer dans la tourelle.
 
+## 4.3 Protocole de défense mobile de Hades (le rôle de « pompier »)
+
+HADES agit comme un pompier défensif mobile plutôt que comme le gardien fixe d'une tourelle. Son rôle est de quitter sa propre tourelle et d'aller défendre celle qui subit l'attaque ennemie la plus lourde — sauf la tourelle où il se trouve déjà. Hades ne revient pas à sa tourelle d'origine. Après avoir défendu, il traque le même joueur ennemi fort qui lance les ralliements et entre dans la tourelle que ce joueur attaque — à condition que ce ne soit pas celle où Hades se trouve déjà.
+
+Quand Hades quitte sa tourelle :
+
+1. Le chef de tourelle surveille les participants. Le chef de ralliement de la tourelle que Hades quitte (ou de celle qu'il vient défendre) suit en direct l'effectif de la garnison. Quand Hades est en route, le chef de la tourelle qui le reçoit exclut de la garnison les deux joueurs aux troupes les plus faibles pour libérer des places.
+2. Hades comble le vide. Hades entre dans la garnison et remplace les joueurs exclus.
+3. Changement de héros. Le capitaine de garnison de la tourelle remplace ses héros mythiques défensifs par Howard, Gordon, Fahd ou Saul — celui qui contre le mieux l'attaque ennemie qui arrive — et donne à Hades le rôle de capitaine de garnison, pour que ses statistiques et ses compétences portent la défense.
+4. Hades défend, puis traque. Une fois la menace repoussée, Hades ne revient pas à sa tourelle d'origine. Il suit le même chef de ralliement ennemi fort et se déplace pour intercepter son prochain ralliement sur une autre tourelle.
+5. L'ancien capitaine rétablit sa configuration. Quand Hades repart, le capitaine de garnison d'origine reprend le rôle de capitaine et remet ses meilleurs héros mythiques défensifs, ce qui ramène la tourelle à sa configuration défensive habituelle.
+
 Points de discipline essentiels :
 
 - Chaque chef de ralliement ne suit que sa propre tourelle. Ne pas diriger les autres tourelles — faire confiance au chef désigné. Ne signaler que si vous avez besoin de Hades ou du cinquième chef.

@@ -1589,6 +1589,18 @@ Cada uno de los cuatro líderes de Ataque Conjunto existentes debe encontrar en 
 3. Fijarse solo en ese objetivo: cuando un líder encuentra a un rival al que puede vencer, ataca una y otra vez a ese defensor en lugar de repartir el daño entre varios enemigos. Así se concentra la presión, se obliga al defensor a gastar curaciones / reanimaciones y se impide que el enemigo rote tropas frescas.
 4. Si tras 1 intento el objetivo resulta imposible de romper, llamar al quinto líder para que inicie el Ataque Conjunto de apertura y debilite la guarnición, y después seguir para entrar en la torreta.
 
+## 4.3 Protocolo de defensa flexible de Hades (el papel de «bombero»)
+
+HADES actúa como un bombero defensivo móvil y no como el guardián fijo de una torreta. Su trabajo es dejar su propia torreta e ir a defender la que esté sufriendo el ataque enemigo más fuerte, excepto la torreta en la que ya se encuentra. Hades no vuelve a su torreta original. Después de defender, persigue al mismo jugador enemigo fuerte que está lanzando los Ataques Conjuntos y entra en la torreta que ese jugador esté atacando, siempre que no sea la torreta en la que Hades ya está.
+
+Cuando Hades deja su torreta:
+
+1. El líder de la torreta vigila a los participantes. El líder de Ataque Conjunto de la torreta que Hades deja (o de la torreta a la que Hades llega para defender) lleva la cuenta de la guarnición en tiempo real. Cuando Hades está en camino, el líder de la torreta que lo recibe expulsa de la guarnición a los dos jugadores con las tropas más débiles para abrir huecos.
+2. Hades cubre el hueco. Hades entra en la guarnición y sustituye a los jugadores expulsados.
+3. Cambio de héroes. El capitán de la guarnición de la torreta cambia sus héroes míticos defensivos por Howard, Gordon, Fahd o Saul, el que mejor contrarreste el ataque enemigo que llega, y da a Hades el puesto de capitán de la guarnición para que sus atributos y habilidades sostengan la defensa.
+4. Hades defiende y luego persigue. Una vez rechazada la amenaza, Hades no vuelve a su torreta original. Sigue al mismo líder de Ataque Conjunto enemigo fuerte y se mueve para interceptar su siguiente Ataque Conjunto en otra torreta.
+5. El capitán anterior restaura su configuración. Cuando Hades se va, el capitán original de la guarnición recupera el puesto de capitán y vuelve a poner sus mejores héroes míticos defensivos, devolviendo la torreta a su configuración defensiva habitual.
+
 Puntos clave de disciplina:
 
 - Cada líder de Ataque Conjunto sigue solo su propia torreta. No dirigir las otras torretas: confiar en el líder asignado. Avisar solo si necesitas a Hades o al quinto líder.

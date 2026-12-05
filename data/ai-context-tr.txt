@@ -1588,6 +1588,18 @@ Mevcut dört seferberlik liderinin her biri, sürekli saldırıya geçmeden önc
 3. Yalnızca o hedefe kilitlen — bir lider yenebileceği bir rakip bulduğunda, hasarı birden çok düşmana dağıtmak yerine o savunana tekrar tekrar saldırır. Bu, baskıyı yoğunlaştırır, savunanı iyileştirme / diriltme harcamaya zorlar ve düşmanın taze birlik döndürmesini engeller.
 4. Hedef 1 denemeden sonra kırılamıyorsa, açılış seferberliğini başlatıp garnizonu zayıflatması için beşinci lideri çağır, ardından tarete girmek için arkasından gel.
 
+## 4.3 Hades'in esnek savunma protokolü ("itfaiyeci" rolü)
+
+HADES, sabit bir taret bekçisi olarak değil, hareketli bir savunma itfaiyecisi olarak çalışır. Görevi, kendi taretinden ayrılıp en ağır düşman saldırısı altındaki tarete savunmaya gitmektir — o anda bulunduğu taret hariç. Hades asıl taretine dönmez. Savunmadan sonra, seferberlikleri başlatan aynı güçlü düşman oyuncuyu avlar ve o oyuncunun saldırdığı tarete girer — Hades'in zaten bulunduğu taret olmaması şartıyla.
+
+Hades taretinden ayrılırken:
+
+1. Taret lideri katılımcıları izler. Hades'in ayrıldığı taretin (veya savunmaya geldiği taretin) seferberlik lideri garnizonu anlık olarak sayar. Hades yoldayken, onu karşılayan taretin lideri yer açmak için garnizondan birlikleri en zayıf iki oyuncuyu çıkarır.
+2. Hades boşluğu doldurur. Hades garnizona girer ve çıkarılan oyuncuların yerini alır.
+3. Kahraman değişimi. Taretin garnizon kaptanı, savunmadaki mitik kahramanlarını Howard, Gordon, Fahd veya Saul ile değiştirir — gelen düşman saldırısına en iyi karşılık veren hangisiyse — ve garnizon kaptanlığını Hades'e verir; böylece savunmayı onun özellikleri ve becerileri taşır.
+4. Hades önce savunur, sonra avlar. Tehdit püskürtüldükten sonra Hades asıl taretine dönmez. Aynı güçlü düşman seferberlik liderini izler ve onun başka bir tarete yapacağı sonraki seferberliği kesmek için hareket eder.
+5. Eski kaptan düzenini geri kurar. Hades ayrılınca asıl garnizon kaptanı kaptanlığı geri alır ve en iyi savunma mitik kahramanlarını yeniden yerleştirir; taret standart savunma düzenine döner.
+
 Temel disiplin noktaları:
 
 - Her seferberlik lideri yalnızca kendi taretini takip eder. Diğer taretleri yönetmeye çalışma — görevli lidere güven. Yalnızca Hades'e veya beşinci lidere ihtiyacın varsa haber ver.

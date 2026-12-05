@@ -1589,6 +1589,18 @@ Cada um dos quatro líderes de rally existentes deve encontrar, no torreão que 
 3. Focar só nesse alvo — quando um líder encontra um adversário que consegue vencer, ataca repetidamente esse defensor em vez de espalhar o dano por vários inimigos. Isso concentra a pressão, obriga o defensor a gastar curas / reanimações e impede o inimigo de revezar tropas descansadas.
 4. Se depois de 1 tentativa o alvo se mostrar impossível de quebrar, chamar o quinto líder para iniciar o rally de abertura e enfraquecer a guarnição, e então vir em seguida para entrar no torreão.
 
+## 4.3 Protocolo de defesa flexível do Hades (o papel de "bombeiro")
+
+O HADES atua como um bombeiro defensivo móvel, e não como guardião fixo de um torreão. A função dele é sair do próprio torreão e ir defender aquele que estiver sob o ataque inimigo mais pesado — exceto o torreão em que ele já está. O Hades não volta ao torreão original. Depois de defender, ele caça o mesmo jogador inimigo forte que está lançando os rallies e entra no torreão que esse jogador estiver atacando — desde que não seja o torreão em que o Hades já está.
+
+Quando o Hades sai do torreão dele:
+
+1. O líder do torreão acompanha os participantes. O líder de rally do torreão que o Hades está deixando (ou do torreão que o Hades está chegando para defender) mantém a contagem da guarnição em tempo real. Quando o Hades está a caminho, o líder do torreão que o recebe remove da guarnição os dois jogadores com as tropas mais fracas para abrir vagas.
+2. O Hades preenche a vaga. O Hades entra na guarnição no lugar dos jogadores removidos.
+3. Troca de heróis. O capitão da guarnição do torreão troca seus heróis míticos defensivos por Howard, Gordon, Fahd ou Saul — o que melhor anular o ataque inimigo que está vindo — e passa ao Hades o posto de capitão da guarnição, para que os atributos e as habilidades dele sustentem a defesa.
+4. O Hades defende e depois caça. Repelida a ameaça, o Hades não volta ao torreão original. Ele segue o mesmo líder de rally inimigo forte e se desloca para interceptar o próximo rally dele em outro torreão.
+5. O capitão anterior restaura a configuração. Quando o Hades sai, o capitão original da guarnição retoma o posto de capitão e recoloca seus melhores heróis míticos defensivos, devolvendo o torreão à configuração defensiva padrão.
+
 Pontos-chave de disciplina:
 
 - Cada líder de rally acompanha apenas o seu próprio torreão. Não comandar os outros torreões — confiar no líder designado. Avisar apenas se precisar do Hades ou do quinto líder.

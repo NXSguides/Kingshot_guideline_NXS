@@ -1588,6 +1588,18 @@ Each of the four existing rally leaders must identify a specific beatable oppone
 3. Lock onto that target only — once a leader finds an opponent they can beat, they repeatedly attack that specific defender rather than spreading damage across multiple enemies. This concentrates pressure, forces the defender to burn heals/revives, and prevents the enemy from rotating fresh troops in.
 4. If the target proves unbreakable after 1 attempt, call in the fifth leader to start the opening rally and weaken the garrison, then follow up to enter the tower.
 
+## 4.3 Hades Flex-Defense Protocol (The "Firefighter" Role)
+
+HADES operates as a mobile defensive firefighter rather than a static tower holder. His job is to leave his own tower and run defense to whichever tower is under the heaviest enemy attack — except the tower he is currently stationed in. Hades does not return to his original tower. Instead, after defending, he hunts the same strong enemy player who is calling rallies and jumps into whichever tower that player is attacking — provided it is not the tower Hades is already in.
+
+When Hades leaves his tower:
+
+1. Tower leader monitors joiners. The rally leader of the tower Hades is leaving (or the tower Hades is arriving to defend) keeps a live count of the garrison. When Hades is en route, the receiving tower's leader kicks the two players with the weakest troops from the garrison to open slots.
+2. Hades fills the gap. Hades enters the garrison, replacing the kicked players.
+3. Hero swap. The tower's garrison captain replaces their defensive mythic heroes with Howard, Gordon, Fahd, or Saul — whichever best counters the incoming enemy attack — and grants Hades the garrison captain role so his stats and skills anchor the defense.
+4. Hades defends, then hunts. Once the threat is repelled, Hades does not return to his original tower. He tracks the same strong enemy rally caller and moves to intercept their next rally on a different tower.
+5. Former captain restores their setup. When Hades departs, the original garrison captain takes back the captain role and re-equips their best defensive mythic heroes, returning the tower to its standard defensive configuration.
+
 Key discipline points:
 
 - Every rally leader tracks only their own tower. Do not micromanage other towers — trust the assigned leader. Report only if you need Hades or the fifth leader.

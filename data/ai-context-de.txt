@@ -1591,6 +1591,18 @@ Jeder der vier bisherigen Rally-Anführer muss auf seinem zugeteilten Turm einen
 3. Nur dieses Ziel angreifen — sobald ein Anführer einen Gegner findet, den er schlagen kann, greift er immer wieder genau diesen Verteidiger an, statt den Schaden auf mehrere Gegner zu verteilen. Das bündelt den Druck, zwingt den Verteidiger, Heilungen / Wiederbelebungen zu verbrauchen, und verhindert, dass der Gegner frische Truppen einwechselt.
 4. Lässt sich das Ziel nach 1 Versuch nicht brechen, den fünften Anführer rufen, damit er die Eröffnungs-Rally startet und die Garnison schwächt; dann nachsetzen und den Turm betreten.
 
+## 4.3 Hades' flexible Verteidigung (die „Feuerwehr“-Rolle)
+
+HADES arbeitet als mobile Verteidigungs-Feuerwehr und nicht als fester Turm-Halter. Seine Aufgabe ist es, den eigenen Turm zu verlassen und den Turm zu verteidigen, der gerade am stärksten angegriffen wird — außer dem Turm, in dem er gerade steht. Hades kehrt nicht zu seinem ursprünglichen Turm zurück. Stattdessen jagt er nach der Verteidigung denselben starken Gegner, der die Rallys startet, und springt in den Turm, den dieser Spieler gerade angreift — sofern es nicht der Turm ist, in dem Hades schon steht.
+
+Wenn Hades seinen Turm verlässt:
+
+1. Der Turm-Anführer behält die Teilnehmer im Blick. Der Rally-Anführer des Turms, den Hades verlässt (oder des Turms, den Hades verteidigen kommt), zählt die Garnison laufend mit. Ist Hades unterwegs, entfernt der Anführer des aufnehmenden Turms die zwei Spieler mit den schwächsten Truppen aus der Garnison, um Plätze frei zu machen.
+2. Hades füllt die Lücke. Hades tritt der Garnison bei und ersetzt die entfernten Spieler.
+3. Heldenwechsel. Der Garnisons-Anführer des Turms ersetzt seine mythischen Verteidigungshelden durch Howard, Gordon, Fahd oder Saul — je nachdem, wer den kommenden Angriff am besten kontert — und gibt Hades die Rolle des Garnisons-Anführers, damit dessen Werte und Fähigkeiten die Verteidigung tragen.
+4. Hades verteidigt, dann jagt er. Ist die Bedrohung abgewehrt, kehrt Hades nicht zu seinem ursprünglichen Turm zurück. Er folgt demselben starken gegnerischen Rally-Anführer und zieht los, um dessen nächste Rally auf einen anderen Turm abzufangen.
+5. Der frühere Anführer stellt seine Aufstellung wieder her. Wenn Hades abzieht, nimmt der ursprüngliche Garnisons-Anführer die Anführer-Rolle zurück und setzt wieder seine besten mythischen Verteidigungshelden ein, sodass der Turm zu seiner normalen Verteidigung zurückkehrt.
+
 Wichtige Disziplin-Punkte:
 
 - Jeder Rally-Anführer achtet nur auf seinen eigenen Turm. Nicht in andere Türme hineinregieren — dem zuständigen Anführer vertrauen. Nur melden, wenn du Hades oder den fünften Anführer brauchst.

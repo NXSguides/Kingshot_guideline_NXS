@@ -1589,6 +1589,18 @@ Masing-masing dari empat pemimpin reli yang sudah ada harus menemukan satu lawan
 3. Kunci hanya target itu — begitu seorang pemimpin menemukan lawan yang bisa dikalahkan, ia menyerang pemain bertahan itu berulang kali, bukan menyebar serangan ke banyak musuh. Ini memusatkan tekanan, memaksa pemain bertahan menghabiskan penyembuhan / kebangkitan, dan mencegah lawan merotasi pasukan segar.
 4. Jika setelah 1 percobaan target ternyata tidak bisa ditembus, panggil pemimpin kelima untuk memulai reli pembuka dan melemahkan garnisun, lalu susul untuk masuk ke meriam.
 
+## 4.3 Protokol pertahanan fleksibel Hades (peran "pemadam kebakaran")
+
+HADES bertugas sebagai pemadam kebakaran pertahanan yang bergerak, bukan penjaga tetap satu meriam. Tugasnya adalah meninggalkan meriamnya sendiri dan bertahan di meriam mana pun yang sedang diserang lawan paling berat — kecuali meriam tempat ia sedang berada. Hades tidak kembali ke meriam asalnya. Setelah bertahan, ia memburu pemain lawan kuat yang sama yang sedang memulai reli, lalu masuk ke meriam mana pun yang diserang pemain itu — asalkan bukan meriam yang sudah ditempati Hades.
+
+Saat Hades meninggalkan meriamnya:
+
+1. Pemimpin meriam memantau peserta. Pemimpin reli di meriam yang ditinggalkan Hades (atau meriam yang didatangi Hades untuk bertahan) terus menghitung isi garnisun. Saat Hades dalam perjalanan, pemimpin meriam penerima mengeluarkan dua pemain dengan pasukan terlemah dari garnisun untuk membuka tempat.
+2. Hades mengisi tempat kosong. Hades masuk ke garnisun, menggantikan pemain yang dikeluarkan.
+3. Ganti pahlawan. Kapten garnisun meriam itu mengganti pahlawan mitos bertahannya dengan Howard, Gordon, Fahd, atau Saul — mana pun yang paling bisa menangkal serangan lawan yang datang — dan memberikan peran kapten garnisun kepada Hades agar atribut dan skill Hades menjadi tumpuan pertahanan.
+4. Hades bertahan, lalu memburu. Setelah ancaman dipukul mundur, Hades tidak kembali ke meriam asalnya. Ia mengikuti pemimpin reli lawan kuat yang sama dan bergerak untuk mencegat reli berikutnya ke meriam lain.
+5. Kapten sebelumnya memulihkan susunannya. Saat Hades pergi, kapten garnisun semula mengambil kembali peran kapten dan memasang lagi pahlawan mitos bertahan terbaiknya, sehingga meriam kembali ke susunan pertahanan standar.
+
 Poin disiplin utama:
 
 - Setiap pemimpin reli hanya memantau meriamnya sendiri. Jangan mengatur meriam lain — percayakan pada pemimpin yang ditugaskan. Lapor hanya jika kamu butuh Hades atau pemimpin kelima.
