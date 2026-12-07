@@ -1027,13 +1027,14 @@ function rebuildOwn() {
   AUTO_T = null; OWN_V++; ownBuild(); OV = new Uint8Array(FN * FN); for (let t = 0; t < FN * FN; t++) { const o = OWN_A[t]; OV[t] = o === 1 ? 1 : o ? 2 : 0; }
   const f = PLAN.farm || {}; for (const [x, y] of f.fl || []) if (farmLv("fl", x, y) === 1) for (let j = Math.max(0, y - FR); j <= Math.min(FN - 1, y + FR); j++) for (let i = Math.max(0, x - FR); i <= Math.min(FN - 1, x + FR); i++) if (!OV[j * FN + i]) OV[j * FN + i] = 2;
 }
-/* 🏴 other alliances' banners (data/banners-others-2189.json, from the territory overlay — estimates): own layer, never mixed with ours */
+/* 🏴 other alliances' banners (data/banners-others-2189.json — since 2026-12-07 read from the live kingdom map, exact): own layer, never mixed with ours */
 let OTB = null, otOn = (() => { try { return localStorage.getItem("km-otb2") === "1"; } catch (e) { return false; } })();
-async function loadOt() { try { OTB = await fetch("data/banners-others-2189.json?v=3").then((r) => r.json()); } catch (e) { OTB = null; } rebuildOwn(); drawOt(); renderFlags(); memRefresh(); }
+async function loadOt() { try { OTB = await fetch("data/banners-others-2189.json?v=4").then((r) => r.json()); } catch (e) { OTB = null; } rebuildOwn(); drawOt(); renderFlags(); memRefresh(); }
 /* officers' fixes (saved with the plan): PLAN.ot = { off: ["UNI:x,y" gone / moved away], add: [["UNI", x, y] built / corrected] } */
 const otCol = (n) => (OTB && OTB.a[n] && OTB.a[n].c) || "#999";
 const otList = () => { if (!OTB) return []; const o = PLAN.ot || {}, off = new Set(o.off || []), out = [];
-  for (const [n, a] of Object.entries(OTB.a)) for (const [x, y] of a.b) if (!off.has(`${n}:${x},${y}`)) out.push([n, x, y, 0]);
+  const add = new Set((o.add || []).map(([n, x, y]) => `${n}:${x},${y}`));   // an officer's own entry wins over the same banner in the file
+  for (const [n, a] of Object.entries(OTB.a)) for (const [x, y, c] of a.b) if (!off.has(`${n}:${x},${y}`) && !add.has(`${n}:${x},${y}`)) out.push([n, x, y, c ? 1 : 0]);   // c = 1: read from the live map (2026-12-07), not an estimate
   for (const [n, x, y] of o.add || []) out.push([n, x, y, 1]); return out; };
 const otEd = () => (PLAN.ot = PLAN.ot || { off: [], add: [] }, PLAN.ot.off = PLAN.ot.off || [], PLAN.ot.add = PLAN.ot.add || [], PLAN.ot.hq = PLAN.ot.hq || [], PLAN.ot);
 /* other alliances' [Plains] HQ: PLAN.ot.hq = [["UNI", x, y]] — X, Y = the 3×3 building's corner like ours; it claims 15×15 (6 tiles around) */
