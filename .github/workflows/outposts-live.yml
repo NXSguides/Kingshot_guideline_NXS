@@ -1,0 +1,34 @@
+name: Outposts (live)
+# every 30 minutes: who holds each Outpost and when its Protected / Vulnerable time ends → data/outposts-live.json
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,37 * * * *"
+concurrency:
+  group: outposts-live
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/fetch-outposts.js
+        env:
+          MIGHTPULSE_API_KEY: ${{ secrets.MIGHTPULSE_API_KEY }}
+      - run: |
+          git config user.name "outposts-bot"
+          git config user.email "actions@github.com"
+          git add data/outposts-live.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Outposts (live)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null
+            sleep 5
+          done
+          exit 1
