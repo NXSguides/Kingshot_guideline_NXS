@@ -162,6 +162,9 @@ function renderInfo() {
     (PLANNABLE(b) && ME() ? `<div class="km-st" style="flex-basis:100%">${(isOp(b) ? [["target", "target"], ["held", "held"], ["vuln", "vuln"], ["", "clear"]] : [["target", "target"], ["held", "heldR"], ["", "clear"]]).map(([v, k]) => `<button type="button" data-v="${v}" class="${(eff(b) === v && v) || (v === "target" && eff(b) === "reach" && handT(b)) ? "on" : ""}">${esc(pt(k))}</button>`).join("")}</div>` : "") +
     (b.kind === "outpost" && (EXB || OTB) ? (() => { const c = contesters(b); return `<div class="km-tm" style="flex-basis:100%">${c.length ? `${esc(ft("cont"))} <b>${c.map((n) => `<span style="color:${n === "NXS" ? "#2b6cc4" : n === fTag() ? "#2e9e4f" : n === SUB_TAG ? "#8d9560" : otCol(n)}">■</span> ${esc(n)}`).join("、")}</b>` : esc(ft("contNone"))}</div>`; })() : "") +
     (isOp(b) && st(b) === "conflict" ? `<div class="km-tm" style="flex-basis:100%;color:#c0473a">⚠️ ${esc(pt("conflictAuto"))}</div>` : "");
+  if (isOp(b) && liveOk(LIVE) && LIVE.o[pk(b)]) { const v = LIVE.o[pk(b)], end = (v[2] || 0) * 1000, lt = (k) => (OPL_T[lang] || OPL_T.en)[k];
+    const stT = v[0] === "protected" ? pt("toP") : v[0] === "vulnerable" ? pt("toV") : v[0] === "capturing" ? lt("cap") : "";
+    $("km_info").insertAdjacentHTML("beforeend", `<div class="km-tm" style="flex-basis:100%">🎮 ${v[1] ? `<b>[${esc(v[1])}]</b> ${esc(v[3] || "")}` : esc(lt("none"))}${stT ? " · " + esc(stT) : ""}${end > Date.now() ? ` · ⏱ <b>${esc(left(end - Date.now()))}</b> <span class="muted">（${esc(swAt(end))}）</span>` : ""}<div class="muted" style="font-size:12px">${esc(lt("read").replace("{t}", String(LIVE.checked || LIVE.at).slice(5, 16).replace("T", " ")))}</div></div>`); }
   const s = eff(b);
   if (isOp(b) && (s === "held" || s === "vuln")) {
     const n = nextSw(b);
@@ -395,6 +398,11 @@ function renderLayers() {
 /* ===== Outpost plan: officers mark Outposts as 🎯 target or ✅ ours; saved for all officers in data/outpost-plan-x7k2p9.json
    (encrypted like the other officer files). Buffs add up per type, except the same type + same level (in-game rule). ===== */
 const PLAN_PATH = "data/outpost-plan-x7k2p9.json";
+const OPL_T = { en: { none: "Nobody holds it", cap: "being captured", read: "From the game · read {t} UTC · the game's holder and clock replace what was typed" },
+  zh: { none: "沒有聯盟佔領", cap: "佔領中", read: "來自遊戲 · {t} UTC 讀取 · 佔領者和倒數以遊戲為準，會蓋過手動填的" },
+  pt: { none: "Ninguém ocupa", cap: "sendo capturado", read: "Do jogo · lido {t} UTC · o dono e o relógio do jogo substituem o que foi digitado" },
+  ar: { none: "لا يحتلها أي تحالف", cap: "قيد الاحتلال", read: "من اللعبة · قُرئت {t} UTC · المحتل والعدّاد من اللعبة يستبدلان ما كُتب يدويًا" },
+  ko: { none: "점령한 연맹 없음", cap: "점령 중", read: "게임에서 가져옴 · {t} UTC에 읽음 · 게임의 점령자와 남은 시간이 직접 입력한 값을 대신해요" } };
 let PLAN = { o: {}, t: {} }, SAVED = "{}", planMsg = "";
 /* Protected/Vulnerable cycle: an officer types the countdown shown in game once; after that the page
    flips ✅ Protected ⇄ ⚔️ Vulnerable by itself (default 72 h Protected → 24 h Vulnerable, editable). */
@@ -728,6 +736,7 @@ async function exportOutposts(P) {
   try {
     if (!P) { if (!(window.OfficerData && OfficerData.ready && OfficerData.ready())) return false; P = await OfficerData.fetchJson(PLAN_PATH); }
     if (!P || !P.o) return !!P;
+    if (P !== PLAN) applyLiveTo(P, LIVE || await loadLive());   // 🎮 (the page's own PLAN already has it)
     await loadScripts(["data/kingdom-map.js"]);
     // 🏰 each alliance's own Outposts: an officer set to one alliance on 👥 is reminded of that alliance's only; everyone else of both, whichever alliance the page is switched to, each with its alliance in brackets at the end (Sherry 2026-11-22)
     const sd = OFFICER.side ? OFFICER.side() : "", fo = P.farm && P.farm.op, both = !sd;
@@ -803,6 +812,32 @@ const gh = (method, path, body, token = OFFICER.token) => OFFICER.gh(method, pat
 const u8b64 = (str) => { const u = new TextEncoder().encode(str); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s); };
 const b64u8 = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
 const AL_REN = { NBD: "NRD" };   // old tag → new tag (2026-11-15)
+/* 🎮 LIVE OUTPOSTS (Sherry 2026-12-07: "Outposts can update!"): data/outposts-live.json is written every 30 minutes by a job that reads, from the
+   game, who holds each of the 74 Outposts and when its Protected / Vulnerable time ends. The page puts that into the plan it has in memory:
+   - an Outpost our alliance holds (NXS, or the second alliance's tag) becomes ✅ Ours · Protected / ⚔️ Ours · Vulnerable with the game's own clock;
+   - one we had marked ✅ / ⚔️ but somebody else holds now loses that mark (a 🎯 Target mark stays);
+   - every other Outpost gets the holder's clock, so a 🎯 Target / 🔗 Can take shows when it turns Vulnerable.
+   The game wins over what was typed by hand. A file older than 3 hours is not used (the job stopped → the typed values stay). Nothing here marks the
+   plan as "changed": the same file gives every officer the same picture. Fortresses and Sanctuaries are not in it. */
+let LIVE = null;
+const liveOk = (L) => !!(L && L.o && Date.now() - Date.parse(L.checked || L.at || 0) < 3 * 36e5);
+async function loadLive() { try { const r = await fetch("data/outposts-live.json?t=" + Date.now(), { cache: "no-store" }); const j = r.ok ? await r.json() : null; if (j && j.o) LIVE = j; } catch (e) {} return LIVE; }
+function applyLiveTo(P, L) {
+  if (!P || !liveOk(L)) return false;
+  const V = ((P.cyc && P.cyc.v) || 24) * 36e5;
+  const one = (W, tag) => { W.o = W.o || {}; W.t = W.t || {};
+    for (const [k, v] of Object.entries(L.o)) { const st = v[0], mine = v[1] === tag, end = (v[2] || 0) * 1000;
+      if (st === "unknown") continue;
+      if (mine && (st === "protected" || st === "vulnerable" || st === "capturing")) { W.o[k] = st === "protected" ? "held" : "vuln"; if (end && st !== "capturing") W.t[k] = end; else delete W.t[k]; continue; }
+      if (W.o[k] === "held" || W.o[k] === "vuln" || W.o[k] === "conflict") { delete W.o[k]; if (W.h) delete W.h[k]; }
+      if (st === "protected" && end) W.t[k] = end; else if (st === "vulnerable" && end) W.t[k] = end - V; else delete W.t[k];
+    } };
+  one(P, "NXS");
+  if (P.farm) { P.farm.op = P.farm.op || {}; one(P.farm.op, P.farm.tag || "nxs"); }
+  return true;
+}
+/* while the page is open: read the file again every 10 minutes; unsaved hand edits are kept as "unsaved", nothing else is */
+async function liveTick() { const was = dirty(); await loadLive(); if (!applyLiveTo(PLAN, LIVE)) return; if (!was) SAVED = snap(); AUTO_T = null; try { exportOutposts(PLAN); refreshPlan(); } catch (e) {} }
 async function loadPlan() {
   let d = null;
   if (OFFICER.token) { try { const f = await gh("GET", PLAN_PATH); d = f ? await OfficerData.open(JSON.parse(b64u8(f.content))) : null; } catch (e) {} }
@@ -810,7 +845,9 @@ async function loadPlan() {
   PLAN = d && d.o ? d : { o: {}, t: {} }; if (!PLAN.t) PLAN.t = {};
   farmSplit(); AUTO_T = null;
   if (PLAN.ot) for (const k of ["add", "hq"]) for (const r of PLAN.ot[k] || []) if (AL_REN[r[0]]) r[0] = AL_REN[r[0]]; if (PLAN.ot && PLAN.ot.off) PLAN.ot.off = PLAN.ot.off.map((k) => { const i = String(k).indexOf(":"), n = String(k).slice(0, i); return AL_REN[n] ? AL_REN[n] + String(k).slice(i) : k; });   // an alliance that renamed itself: saved corrections follow the new tag (written back at the next save)
+  await loadLive(); applyLiveTo(PLAN, LIVE);   // 🎮 the game's own Outpost holders and clocks
   SAVED = snap(); PLAN_READ = true;
+  if (!loadPlan.tick) loadPlan.tick = setInterval(liveTick, 10 * 6e4);
 }
 /* A link like officer-x7k2p9.html#map?held=666-138,486-138&target=327-666&by=Sparrow pre-marks Outposts
    (not saved yet — the officer checks the map and presses 💾 Save plan). Coordinates that are not Outposts are ignored. */
