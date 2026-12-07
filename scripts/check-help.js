@@ -189,6 +189,7 @@ const FEATURES = [
   ["Ranking: 📱 battle table last edited on this device", /📱 Battle table last edited on this device/, /rk03: [^\n]*📱/],
   ["Officers table", /👥 Officers/, /pm01:/],
   ["Scout", /Fetch now/, /sc01:/],
+  ["Hive: 🚩 move / remove a plan banner", /CHANGE A PLAN BANNER \(2026-12-07/, /mv08: "[^"\n]*plan banner/],
   ["Roster / Scout / Watch: 🪪 member card", /MEMBER CARD \(2026-12-07/, /rk10: "[^"\n]*member card/],
   ["Scout / Roster: 🪖 troop levels and heroes columns", /TROOP LEVELS AND HEROES COLUMNS/, /sc01: "[^"\n]*The Troops column/],
   ["Site: timers", /⏰ Timers/, /tm01:/],
