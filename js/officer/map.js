@@ -1032,14 +1032,15 @@ let OTB = null, otOn = (() => { try { return localStorage.getItem("km-otb2") ===
 async function loadOt() { try { OTB = await fetch("data/banners-others-2189.json?v=9").then((r) => r.json()); } catch (e) { OTB = null; } rebuildOwn(); drawOt(); renderFlags(); memRefresh(); }
 /* officers' fixes (saved with the plan): PLAN.ot = { off: ["UNI:x,y" gone / moved away], add: [["UNI", x, y] built / corrected] } */
 const otCol = (n) => (OTB && OTB.a[n] && OTB.a[n].c) || "#999";
-const otList = () => { if (!OTB) return []; const o = PLAN.ot || {}, off = new Set(o.off || []), out = [];
+const OT_HIDE = true;   // Sherry 2026-12-07: other alliances' banners are not shown at all (file and officers' hand-added ones); the saved entries stay in the plan
+const otList = () => { if (OT_HIDE || !OTB) return []; const o = PLAN.ot || {}, off = new Set(o.off || []), out = [];
   const add = new Set((o.add || []).map(([n, x, y]) => `${n}:${x},${y}`));   // an officer's own entry wins over the same banner in the file
   for (const [n, a] of Object.entries(OTB.a)) for (const [x, y, c] of a.b) if (!off.has(`${n}:${x},${y}`) && !add.has(`${n}:${x},${y}`)) out.push([n, x, y, c ? 1 : 0]);   // c = 1: read from the live map (2026-12-07), not an estimate
   for (const [n, x, y] of o.add || []) out.push([n, x, y, 1]); return out; };
 const otEd = () => (PLAN.ot = PLAN.ot || { off: [], add: [] }, PLAN.ot.off = PLAN.ot.off || [], PLAN.ot.add = PLAN.ot.add || [], PLAN.ot.hq = PLAN.ot.hq || [], PLAN.ot);
 /* other alliances' [Plains] HQ: PLAN.ot.hq = [["UNI", x, y]] — X, Y = the 3×3 building's corner like ours; it claims 15×15 (6 tiles around) */
 const hqLbl = (t) => ft(t === 2 ? "hqB" : "hqP");
-const otHq = () => (PLAN.ot && PLAN.ot.hq) || [];
+const otHq = () => (OT_HIDE ? [] : (PLAN.ot && PLAN.ot.hq) || []);
 /* ⚔️ Outpost contest: an Outpost takes 15×15 tiles (its X, Y − 6 … + 8, e.g. X 1068 → 1062–1076). An alliance can contest it
    when any of its territory is inside that square or right next to it (an edge or a corner). Ours = our banners + HQs;
    other alliances = their 🏴 banners (7×7) + 🏯 HQs (15×15). */
@@ -1605,14 +1606,14 @@ function renderTools() {
     + (ed ? `<div class="row km-fl-add" style="margin-top:8px;gap:6px;flex-wrap:wrap;align-items:center"><b style="font-size:13px">${esc(wt[1])}</b><select class="btn${cur ? " primary" : ""}" id="kp_put" style="height:36px;max-width:100%">${opt("", tl(1))}${opts}</select>`
       + (typed ? `<label>X <input id="kp_x" type="number" min="0" max="1199" inputmode="numeric"></label><label>Y <input id="kp_y" type="number" min="0" max="1199" inputmode="numeric"></label><button type="button" class="btn primary" id="kp_add">➕ ${esc(tl(5))}</button>` : "") + `</div>`
       + (cur ? `<div class="muted" style="font-size:12px;margin-top:4px;color:var(--accent,#ffb020);font-weight:700">${esc(tl(3))}</div>` : "") : "")
-    + `<div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap;align-items:center">${tg("fl_obst", obstOn, ft("obst"))}${tg("fl_ex", exOn, ft("ex"))}${tg("fl_ot", otOn, ft("ot"))}${tg("fl_mc", mcOn, MC_T[lang] || MC_T.en)}${otOn && OTB ? `<span class="muted" style="font-size:12px">${Object.entries(OTB.a).map(([n, a]) => `<span style="color:${a.c}">■</span> ${esc(n)}`).join(" · ")}</span>` : ""}</div>`;
+    + `<div class="row" style="margin-top:8px;gap:6px;flex-wrap:wrap;align-items:center">${tg("fl_obst", obstOn, ft("obst"))}${tg("fl_ex", exOn, ft("ex"))}${OT_HIDE ? "" : tg("fl_ot", otOn, ft("ot"))}${tg("fl_mc", mcOn, MC_T[lang] || MC_T.en)}${!OT_HIDE && otOn && OTB ? `<span class="muted" style="font-size:12px">${Object.entries(OTB.a).map(([n, a]) => `<span style="color:${a.c}">■</span> ${esc(n)}`).join(" · ")}</span>` : ""}</div>`;
   el.querySelectorAll("[data-who]").forEach((b) => b.onclick = () => setWho(PWHO === "o" ? OFFICER.who() : "o"));   // 🏴 on / off; NXS | nxs is the top-bar switch
   // each alliance's own cards: only the one being planned / looked at
   { const sh = (id, on) => { const e = $(id); if (e) e.hidden = !on; }; sh("km_flags", PWHO === "m"); sh("km_opt", PWHO !== "o"); sh("km_farm", PWHO === "f"); try { renderLv(); } catch (e) {} sh("kp_roster", PWHO === "f"); sh("kp_resCard", PWHO !== "o"); }
   $("fl_mc").onclick = () => { mcOn = !mcOn; try { localStorage.setItem("kp-mc", mcOn ? "1" : "0"); } catch (err) {} drawAc(); renderTools(); };
   $("fl_obst").onclick = () => { obstOn = !obstOn; try { localStorage.setItem("km-obst", obstOn ? "1" : "0"); } catch (err) {} drawObst(); renderFlags(); };
   $("fl_ex").onclick = () => { exOn = !exOn; try { localStorage.setItem("km-exb", exOn ? "1" : "0"); } catch (err) {} drawEx(); renderFlags(); };
-  $("fl_ot").onclick = () => { otOn = !otOn; try { localStorage.setItem("km-otb2", otOn ? "1" : "0"); } catch (err) {} rebuildOwn(); drawOt(); drawFlags(); renderFlags(); memRefresh(); };
+  if ($("fl_ot")) $("fl_ot").onclick = () => { otOn = !otOn; try { localStorage.setItem("km-otb2", otOn ? "1" : "0"); } catch (err) {} rebuildOwn(); drawOt(); drawFlags(); renderFlags(); memRefresh(); };
   if ($("kp_put")) $("kp_put").onchange = () => { if (!PE()) return; const v = $("kp_put").value; farmKind = v.startsWith("f:") ? v.slice(2) : ""; otKind = v.startsWith("o:") ? v.slice(2) : ""; flagMode = v === "p" || !!otKind;
     if (otKind && !otOn) { otOn = true; try { localStorage.setItem("km-otb2", "1"); } catch (err) {} rebuildOwn(); drawOt(); }
     $("km_svg").classList.toggle("flag-mode", flagMode || !!farmKind); renderFlags(); };
