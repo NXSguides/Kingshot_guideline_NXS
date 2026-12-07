@@ -71,6 +71,20 @@
   .ig pre { white-space: pre-wrap; word-break: break-word; margin: 0; font-family: inherit; font-size: 14px; line-height: 1.45; }
   .modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 870; overflow-y: auto; padding: 16px; }   /* 870: over the Ask AI button (850) and Little Sparrow (860) */
   .modal .card { max-width: 640px; margin: 10px auto 40px; }
+  /* 🪪 member card (js/officer/card.js) */
+  [data-card] { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; text-decoration-color: var(--text-muted); }
+  #mcard .mc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; } #mcard h2 { margin: 0 0 2px; font-size: 20px; }
+  #mcard section { margin-top: 14px; } #mcard h3 { margin: 0 0 6px; font-size: 13px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  #mcard .mc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 6px; }
+  #mcard .mc-kv { background: var(--panel-2); border-radius: 8px; padding: 6px 8px; min-width: 0; } #mcard .mc-kv span { display: block; font-size: 11px; color: var(--text-muted); } #mcard .mc-kv b { font-size: 15px; }
+  #mcard .mc-line { margin-top: 6px; font-size: 14px; } #mcard .mc-line > span { color: var(--text-muted); font-size: 12px; }
+  #mcard .mc-hs { display: flex; gap: 6px; overflow-x: auto; } #mcard .mc-h { flex: 0 0 76px; text-align: center; font-size: 12px; line-height: 1.25; }
+  #mcard .mc-h img, #mcard .mc-noimg { width: 56px; height: 56px; object-fit: cover; object-position: top; border-radius: 10px; display: block; margin: 0 auto 3px; background: #b9cfdc; }
+  #mcard .mc-h b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #mcard .mc-h small { display: block; color: var(--text-muted); }
+  #mcard .mc-t { width: 100%; border-collapse: collapse; font-size: 14px; } #mcard .mc-t td { padding: 4px 6px; border-top: 1px solid var(--rule); } #mcard .mc-t td.num { text-align: end; white-space: nowrap; }
+  #mcard .mc-sp svg { width: 100%; height: 44px; display: block; color: var(--accent, #3b82f6); } #mcard .mc-spl { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); }
+  #mcard .mc-spl i { font-style: normal; } #mcard .mc-spl i.dn { color: #c0392b; } #mcard .mc-wait { margin-top: 14px; }
+
   label.f { display: block; font-weight: 600; margin: 12px 0 4px; font-size: 14px; }
   label.f small { font-weight: 400; color: var(--text-muted); }
   .inp, .modal select, .modal textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; font-size: 15px; border-radius: 8px; border: 1px solid var(--rule); background: var(--panel-2); color: var(--text); font-family: inherit; }
@@ -2068,6 +2082,7 @@
 <script src="js/officer-data.js"></script>
 <script src="js/officer/core.js"></script>
 <script src="js/officer/vid.js"></script>
+<script src="js/officer/card.js"></script>
 <script src="data/kingdom-timeline.js"></script>
 <script src="js/officer/events.js"></script>
 <script src="js/officer/ranking.js"></script>

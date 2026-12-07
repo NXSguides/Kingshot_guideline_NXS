@@ -305,7 +305,7 @@ function render() {
     + (TOKEN ? ` <button class="btn mini" data-edit="${esc(r.id)}">✏️</button>` : "");
   const whyCell = (r) => esc(r.why) + (r.note.by || r.note.at ? `<div class="id">${esc([r.note.by, r.note.at].filter(Boolean).join(" · "))}</div>` : "");
   $("rows").innerHTML = list.length ? list.map((r) => `<tr>
-    <td><div class="name"><bdi>${esc(r.name)}</bdi></div><div class="id">ID ${esc(r.id)}${r.m.uid ? ` · <a href="https://mightpulse.com/player/${encodeURIComponent(r.m.uid)}" target="_blank" rel="noopener">Record ↗</a>` : ""}</div></td>
+    <td><div class="name" data-card="${esc(r.id)}"><bdi>${esc(r.name)}</bdi></div><div class="id">ID ${esc(r.id)}${r.m.uid ? ` · <a href="https://mightpulse.com/player/${encodeURIComponent(r.m.uid)}" target="_blank" rel="noopener">Record ↗</a>` : ""}</div></td>
     <td>${esc(r.rank)}</td>
     <td class="wrapc">${r.flags.map((f) => `<span class="flag${f.hi ? " hi" : ""}">${esc(f.t)}</span>`).join("")}</td>
     <td>${clearCell(r)}</td>
@@ -401,6 +401,7 @@ function rosterNowBox() {
   OFFICER.rosterNow.bind($("wa_rnb"), () => roster && roster.updated, async (r) => { try { roster = WF ? (await OfficerData.fetchJson(ROSTER_URL)) || roster : r; } catch (e) {} try { watch = (await watchGet(false)) || watch; } catch (e) {} build(); render(); });
 }
 
+OFFICER.cardFrom((id) => { const m = roster && (roster.members || []).find((x) => String(x.id) === String(id)); return m ? { ...m, alliance: m.allianceNow || (roster.alliance && roster.alliance.tag) || "" } : null; });   // 🪪 member card
 OFFICER_PAGES.watch = { init, applyTexts, setLang };
 
 

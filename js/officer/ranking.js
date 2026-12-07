@@ -159,7 +159,7 @@ function renderList() {
       <td class="ck main"><input type="checkbox" ${picked.has(m.id) && !subs.has(m.id) ? "checked" : ""} tabindex="-1" aria-label="${esc(tr("colMain"))}"></td>
       <td class="ck"><input type="checkbox" class="ck-sub" ${subs.has(m.id) ? "checked" : ""} tabindex="-1" aria-label="${esc(tr("sub"))}"></td>
       <td class="num rk-no">${num.has(m.id) ? num.get(m.id) : ""}</td>
-      <td class="name">${btBoxes(m)}${regBtns(m)}<span class="nm"><bdi>${esc(m.name)}</bdi></span>${missTag(m)}${safeBtn(m)}</td>${mode === "w" ? `<td class="num">${scoreOf.has(m.id) ? scoreOf.get(m.id).toFixed(1) : ""}</td>` : ""}
+      <td class="name">${btBoxes(m)}${regBtns(m)}<span class="nm" data-card="${m.id}"><bdi>${esc(m.name)}</bdi></span>${missTag(m)}${safeBtn(m)}</td>${mode === "w" ? `<td class="num">${scoreOf.has(m.id) ? scoreOf.get(m.id).toFixed(1) : ""}</td>` : ""}
       <td>${esc(rankLabel(m))}</td>
       <td class="num">${tcText(m.tc)}</td>
       <td class="num">${big(m.power)}</td>
@@ -1974,6 +1974,7 @@ async function freshPlans() {
   if (loggedIn()) { try { await planFetch(); } catch (e) {} }
   return plans;
 }
+OFFICER.cardFrom((id) => { const m = data && (data.members || []).find((x) => String(x.id) === String(id)); return m ? { ...m, alliance: m.allianceNow || (data.alliance && data.alliance.tag) || "" } : null; });   // 🪪 member card
 OFFICER_PAGES.ranking = { init, applyTexts, setLang, freshPlans };
 
 

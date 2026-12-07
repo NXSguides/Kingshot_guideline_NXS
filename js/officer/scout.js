@@ -106,7 +106,7 @@ function render() {
     const cls = (COLS.find(([c]) => c === k)[2] ? "num" : "") + (k === sortKey ? " sorted" : "") + (k === "name" ? " kc " + kidColor(p.kid) : "");
     let v = "";
     if (k === "rank") v = String(i + 1);
-    else if (k === "name") v = `<div class="name"><bdi>${esc(p.name)}</bdi></div><div class="id">${shown.length > 1 ? `<b class="kidtag">#${esc(p.kid)}</b> · ` : ""}ID ${esc(p.id)}${p.uid ? ` · <a href="https://mightpulse.com/player/${encodeURIComponent(p.uid)}" target="_blank" rel="noopener">${esc(tr("openRec"))}</a>` : ""}${p.top && p.top.length === 1 ? ` · <span class="muted">${esc(tr(p.top[0] === "power" ? "onlyPower" : "onlyMigrant"))}</span>` : ""}</div>`;
+    else if (k === "name") v = `<div class="name" data-card="${esc(p.id)}"><bdi>${esc(p.name)}</bdi></div><div class="id">${shown.length > 1 ? `<b class="kidtag">#${esc(p.kid)}</b> · ` : ""}ID ${esc(p.id)}${p.uid ? ` · <a href="https://mightpulse.com/player/${encodeURIComponent(p.uid)}" target="_blank" rel="noopener">${esc(tr("openRec"))}</a>` : ""}${p.top && p.top.length === 1 ? ` · <span class="muted">${esc(tr(p.top[0] === "power" ? "onlyPower" : "onlyMigrant"))}</span>` : ""}</div>`;
     else if (k === "alliance") v = esc(p.alliance || "");
     else if (k === "power" || k === "kills" || k === "migrant") v = p[k] ? big(p[k]) : "";
     else if (k === "troops" || k === "heroes") v = `<span style="white-space:nowrap">${esc(p[k] || "")}</span>`;
@@ -187,5 +187,6 @@ async function init() {
   if (window.OppNow) OppNow.init();   // ⚡ Opponents now card (js/officer/oppnow.js)
 }
 function setLang(l) { lang = l; applyTexts(); render(); if (window.OppNow) OppNow.setLang(); }
+OFFICER.cardFrom((id) => { for (const [kid, k] of Object.entries((data && data.kingdoms) || {})) { const p = (k.players || []).find((x) => String(x.id) === String(id)); if (p) return { ...p, kid: Number(kid) }; } return null; });   // 🪪 member card
 OFFICER_PAGES.scout = { init, applyTexts, setLang };
 })();

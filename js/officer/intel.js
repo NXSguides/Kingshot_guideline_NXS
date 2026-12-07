@@ -206,5 +206,5 @@ function bind(rerender) {
 }
 /* 🔭 Scout fetched something new → read the file again next time */
 function reset() { SC = null; }
-window.KvkIntel = { html, bind, reset, rerender: null };
+window.KvkIntel = { html, bind, reset, rerender: null, HZH };
 })();
