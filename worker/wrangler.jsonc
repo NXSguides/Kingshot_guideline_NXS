@@ -18,5 +18,8 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PushTimers"] }],
 
   // Keep the secrets (GEMINI_API_KEY, DATA_KEY, MIGHTPULSE_API_KEY) that were added in the dashboard.
-  "keep_vars": true
+  "keep_vars": true,
+
+  // 🎮 every 30 minutes: who holds each Outpost (Worker scheduled() → KV "op-live", read by the officer page at /outposts-live)
+  "triggers": { "crons": ["7,37 * * * *"] }
 }
