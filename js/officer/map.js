@@ -1707,7 +1707,9 @@ function flagInfo() {
   $("fs_cp").onclick = () => { try { navigator.clipboard.writeText(`X:${x} Y:${y}`).then(() => { $("fs_cp").textContent = T("copied"); }, () => {}); } catch (e) {} };
   if (!ed) return;
   const ex = () => (PLAN.ex = PLAN.ex || { off: [], add: [] }, PLAN.ex.off = PLAN.ex.off || [], PLAN.ex.add = PLAN.ex.add || [], PLAN.ex);
-  const dropEx = (a, b) => { const e = ex(), j = e.add.findIndex(([p, q]) => p === a && q === b); if (j >= 0) e.add.splice(j, 1); else if (!e.off.includes(a + "," + b)) e.off.push(a + "," + b); };
+  /* a banner can come from more than one place at once (hand-added AND ticked as built in 🚚 Move steps, or also in the base list):
+     taking it out of "add" alone left it standing, so a moved banner showed twice (Sherry 2026-12-07) */
+  const dropEx = (a, b) => { const e = ex(), k = a + "," + b; e.add = e.add.filter(([p, q]) => !(p === a && q === b)); if (exList().some(([p, q]) => p === a && q === b) && !e.off.includes(k)) e.off.push(k); };
   const move = () => { const nx = parseInt($("fs_x").value, 10), ny = parseInt($("fs_y").value, 10); if (!(nx >= 0 && ny >= 0 && nx < FN && ny < FN) || (nx === x && ny === y)) return;
     if (FSEL.k === "oh") { const h = otHq().find(([m, a, b]) => m === FSEL.n && a === x && b === y); if (h) { h[1] = nx; h[2] = ny; } FSEL = { ...FSEL, x: nx, y: ny }; flagsChanged(); return; }
     if (FSEL.k === "o") { otDrop(FSEL.n, x, y); otEd().add.push([FSEL.n, nx, ny]); FSEL = { ...FSEL, x: nx, y: ny, c: 1 }; flagsChanged(); return; }
