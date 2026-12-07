@@ -1029,7 +1029,7 @@ function rebuildOwn() {
 }
 /* 🏴 other alliances' banners (data/banners-others-2189.json — since 2026-12-07 read from the live kingdom map, exact): own layer, never mixed with ours */
 let OTB = null, otOn = (() => { try { return localStorage.getItem("km-otb2") === "1"; } catch (e) { return false; } })();
-async function loadOt() { try { OTB = await fetch("data/banners-others-2189.json?v=5").then((r) => r.json()); } catch (e) { OTB = null; } rebuildOwn(); drawOt(); renderFlags(); memRefresh(); }
+async function loadOt() { try { OTB = await fetch("data/banners-others-2189.json?v=6").then((r) => r.json()); } catch (e) { OTB = null; } rebuildOwn(); drawOt(); renderFlags(); memRefresh(); }
 /* officers' fixes (saved with the plan): PLAN.ot = { off: ["UNI:x,y" gone / moved away], add: [["UNI", x, y] built / corrected] } */
 const otCol = (n) => (OTB && OTB.a[n] && OTB.a[n].c) || "#999";
 const otList = () => { if (!OTB) return []; const o = PLAN.ot || {}, off = new Set(o.off || []), out = [];
