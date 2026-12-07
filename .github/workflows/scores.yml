@@ -1,0 +1,36 @@
+name: Event results and KvK points
+# event boards (Officer Project, Armament Competition, All Out, Strongest Governor) and the KvK match-up, scores and point rankings
+# → data/scores-x7k2p9.json (encrypted). Every 2 hours; during KvK preparation the numbers move all day.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */2 * * *"
+concurrency:
+  group: scores
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/fetch-scores.js
+        env:
+          MIGHTPULSE_API_KEY: ${{ secrets.MIGHTPULSE_API_KEY }}
+          DATA_KEY: ${{ secrets.DATA_KEY }}
+      - run: |
+          git config user.name "scores-bot"
+          git config user.email "actions@github.com"
+          git add data/scores-x7k2p9.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Event results and KvK points"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null
+            sleep 5
+          done
+          exit 1
