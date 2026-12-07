@@ -135,7 +135,7 @@ function hitsHtml() {
   if (hits == null) return "";
   if (!hits.length) return `<div class="muted" style="margin-top:6px">${esc(t("noHit"))}</div>`;
   const have = new Set(idsOf()), src = t("src");
-  return `<div class="tbl-wrap" style="margin-top:6px;max-height:300px"><table class="sc-tbl"><tbody>${hits.slice(0, 40).map((h) => `<tr><td><bdi>${esc(h.name)}</bdi> <span class="muted">${esc(h.al ? "[" + h.al + "]" : "")}${h.kid ? " #" + esc(h.kid) : ""}</span></td><td class="num">ID ${esc(h.id)}</td><td class="muted" style="font-size:12px">${esc(src[h.src] || h.src)}</td>
+  return `<div class="tbl-wrap" style="margin-top:6px;max-height:300px"><table class="sc-tbl"><tbody>${hits.slice(0, 40).map((h) => `<tr><td><bdi data-card="${esc(h.id)}">${esc(h.name)}</bdi> <span class="muted">${esc(h.al ? "[" + h.al + "]" : "")}${h.kid ? " #" + esc(h.kid) : ""}</span></td><td class="num">ID ${esc(h.id)}</td><td class="muted" style="font-size:12px">${esc(src[h.src] || h.src)}</td>
     <td>${have.has(h.id) ? `<span class="muted">${esc(t("added"))}</span>` : `<button class="btn mini" data-add="${esc(h.id)}">${esc(t("add"))}</button>`}</td></tr>`).join("")}</tbody></table></div>`;
 }
 /* ⬇️ downloads (decrypted in this browser) */

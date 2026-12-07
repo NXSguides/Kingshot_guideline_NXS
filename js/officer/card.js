@@ -52,7 +52,8 @@ function spark(pts) {   // pts = [[date, value], …] → a small line with the 
 
 function basics(m) {
   const pl = (m.raw && m.raw.player) || {}, tp = OFFICER.troopText(m);
-  return sec(tr("basics"), `<div class="mc-grid">${row(tr("power"), big(m.power ?? pl.power))}${row(tr("tc"), esc(OFFICER.tcText(m.tc ?? pl.town_center_level)))}${row(tr("kills"), big(m.kills ?? pl.kills))}${row("VIP", esc(m.vip ?? pl.vip ?? ""))}${row(tr("migrant"), OFFICER.migrantOf(m) ? big(OFFICER.migrantOf(m)) : "")}${row(tr("mystic"), m.mystic ?? (m.raw && m.raw.ranks && m.raw.ranks.mystic_trial) ?? "")}${row(tr("coords"), (m.x ?? pl.x) != null ? `${esc(m.x ?? pl.x)}, ${esc(m.y ?? pl.y)}` : "")}</div>${tp ? `<div class="mc-line"><span>${esc(tr("troops"))}</span> <b>${esc(tp)}</b></div>` : ""}`);
+  const b = `<div class="mc-grid">${row(tr("power"), (m.power ?? pl.power) != null ? big(m.power ?? pl.power) : "")}${row(tr("tc"), (m.tc ?? pl.town_center_level) != null ? esc(OFFICER.tcText(m.tc ?? pl.town_center_level)) : "")}${row(tr("kills"), (m.kills ?? pl.kills) != null ? big(m.kills ?? pl.kills) : "")}${row("VIP", esc(m.vip ?? pl.vip ?? ""))}${row(tr("migrant"), OFFICER.migrantOf(m) ? big(OFFICER.migrantOf(m)) : "")}${row(tr("mystic"), m.mystic ?? (m.raw && m.raw.ranks && m.raw.ranks.mystic_trial) ?? "")}${row(tr("coords"), (m.x ?? pl.x) != null ? `${esc(m.x ?? pl.x)}, ${esc(m.y ?? pl.y)}` : "")}</div>${tp ? `<div class="mc-line"><span>${esc(tr("troops"))}</span> <b>${esc(tp)}</b></div>` : ""}`;
+  return /mc-kv|mc-line/.test(b) ? sec(tr("basics"), b) : "";
 }
 function heroes(m) {
   const h = m.raw && m.raw.heroes; if (!Array.isArray(h) || !h.length) return "";
@@ -97,7 +98,31 @@ function results(id, X) {
   return kv + (hit.length ? sec(tr("events"), `<table class="mc-t">${hit.join("")}</table>`) : "");
 }
 
-let box = null, openId = null;
+/* everyone we have fetched anywhere (Sherry 2026-12-07: "連那種有被我們抓到的人都做"): read once, only when a name outside the
+   open tab's own table is tapped. The fullest record wins: ⚡ opponents now → roster → 🔭 scout → daily snapshot → board rows. */
+let PEOPLE = null;
+const people = () => PEOPLE || (PEOPLE = (async () => {
+  const get = async (u) => { try { return await OfficerData.fetchJson(u); } catch (e) { return null; } };
+  const dayStr = (d) => new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
+  const firstOf = async (dir) => { for (const d of [0, 1, 2]) { const x = await get(`${dir}/${dayStr(d)}-x7k2p9.json`); if (x) return x; } return null; };
+  const rk = OFFICER.can("ranking"), ak = OFFICER.can("attack");
+  const [opp, r1, r2, sc, snap, X] = await Promise.all([ak ? firstOf("data/opp") : null, rk ? get("data/roster-x7k2p9.json") : null, rk ? get("data/n2-roster-x7k2p9.json") : null, ak ? get("data/scout-x7k2p9.json") : null, ak ? firstOf("data/mp-history") : null, extra()]);
+  const P = {}, put = (id, m) => { id = String(id); if (!P[id]) P[id] = m; };
+  const rec = (id, r) => { const pl = r.player || {}; return { id, name: pl.nick_name || "", kid: r.kid ?? pl.kid, raw: { player: pl, ranks: r.ranks || null, heroes: r.heroes || null, troops: r.troops || null, gov_gear: r.gov_gear || null } }; };
+  for (const [id, r] of Object.entries((opp && opp.players) || {})) if (r && r.player) put(id, rec(id, r));
+  for (const r of [r1, r2]) for (const m of (r && r.members) || []) put(m.id, { ...m, alliance: m.allianceNow || (r.alliance && r.alliance.tag) || "" });
+  for (const [kid, k] of Object.entries((sc && sc.kingdoms) || {})) for (const p of k.players || []) put(p.id, { ...p, kid: Number(kid) });
+  for (const [id, r] of Object.entries((snap && snap.players) || {})) if (r && r.player) put(id, rec(id, r));
+  const B = {};   // people who are only a row on a kingdom board: their boards become the card's rank list
+  for (const [key, bd] of Object.entries((snap && snap.boards) || {})) for (const x of bd.rows || []) { const id = String(x.governor_id); if (P[id]) continue; const m = B[id] = B[id] || { id, name: x.nick_name || "", alliance: x.alliance_abbr || "", kid: Number(key.split(":")[0]), raw: { ranks: { leaderboards: [] } } }; m.raw.ranks.leaderboards.push({ name: bd.name || key.split(":")[1], value: x.score, kingdom_rank: x.rank }); }
+  for (const [id, m] of Object.entries(B)) put(id, m);
+  const S = X && X.scores;   // last: only a name on an event or KvK board
+  for (const e of (S && S.events) || []) for (const b of e.boards || []) for (const x of b.rows || []) put(x[2], { id: String(x[2]), name: x[3] || "", alliance: x[4] || "", kid: x[5] });
+  for (const rows of Object.values((S && S.kvk && S.kvk.players) || {})) for (const x of rows || []) put(x[2], { id: String(x[2]), name: x[3] || "", alliance: x[5] || "", kid: x[4] });
+  return P;
+})());
+
+let box = null, openId = null, seq = 0;
 function shell() {
   if (box) return box;
   box = document.createElement("div"); box.className = "modal"; box.id = "mcard"; box.hidden = true;
@@ -115,13 +140,17 @@ function draw(m, X) {
 }
 OFFICER.card = async (m) => {
   if (!m || m.id == null) return;
-  openId = String(m.id); draw(m, null); shell().hidden = false; shell().scrollTop = 0;
-  const X = await extra(); if (openId === String(m.id)) draw(m, X);
+  const tok = ++seq; openId = String(m.id); draw(m, null); shell().hidden = false; shell().scrollTop = 0;
+  const X = await extra(); if (tok === seq && openId === String(m.id)) draw(m, X);
 };
 /* a tap on a name: before the row's own click (ticking) sees it */
 document.addEventListener("click", (e) => {
   const el = e.target.closest && e.target.closest("[data-card]"); if (!el) return;
-  const m = find(el.dataset.card); if (!m) return;
-  e.preventDefault(); e.stopPropagation(); OFFICER.card(m);
+  const id = el.dataset.card, m = find(id);
+  e.preventDefault(); e.stopPropagation();
+  if (m && m.raw) { OFFICER.card(m); return; }
+  const stub = m || { id, name: el.textContent.trim() };
+  OFFICER.card(stub);   // opens at once; the fuller record replaces it when the files are read
+  people().then((P) => { const f = P[String(id)]; if (f && openId === String(id)) OFFICER.card({ ...stub, ...f, name: f.name || stub.name }); });
 }, true);
 })();
