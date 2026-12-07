@@ -17,6 +17,7 @@ function shape(v, d = 0) {
   for (const p of (process.env.PATHS || "").trim().split(/\s+/).filter(Boolean)) {
     try { const res = await fetch(BASE + p.replace("{top}", top), { headers: { Authorization: `Bearer ${KEY}` } }); const body = await res.json().catch(() => null);
       console.log(`${res.status}  ${p}`); if (body) console.log("   " + shape(body).slice(0, 3400));
+      if (body && body.daily && body.daily.limit != null) console.log(`   usage: today ${body.daily.used} / ${body.daily.limit} (resets ${body.daily.resets_at}) · this minute ${body.minute && body.minute.used} / ${body.minute && body.minute.limit}`);
       if (body && Array.isArray(body.heroes) && body.heroes[0]) console.log("   hero gear (item values only, no player): " + JSON.stringify((body.heroes[0].gear || []).slice(0, 2)).slice(0, 1500) + " · exclusive: " + JSON.stringify(body.heroes[0].exclusive_gear || null).slice(0, 600));
       if (body && Array.isArray(body.heroes)) console.log("   hero positions: " + body.heroes.map((h) => h.position).join(",") + " · gear slots: " + body.heroes.map((h) => (h.gear || []).length).join(","));
       if (body && body.troops) console.log("   troops (no name, no id): " + JSON.stringify(body.troops).slice(0, 600));
