@@ -2593,7 +2593,7 @@ async function opLiveFetch(env) {
    lock writes (KV "rescue-lock", every POST answers 503 and reminders wait) → copy every table to KV → note "now" → roll the storage back to RESCUE.t →
    read the attendance lists → roll forward to "now" → check every table matches the copy (if not: roll to "now" again, then put the copy back) →
    lists missing now go back in, overwritten ones are kept for 🗄️ Restore → unlock. Status (counts and list titles only, no names) in KV "rescue-status", GET /rescue-status. */
-const RESCUE = { id: "", t: Date.parse("2026-11-08T12:00:00Z") };
+const RESCUE = { id: "2026-12-08a", t: Date.parse("2026-11-08T12:00:00Z") };
 async function attRescue(env) {
   if (!RESCUE.id || !env.LIMITS || !env.TIMERS) return;
   const st0 = await env.LIMITS.get("rescue-status", "json"); if (st0 && st0.id === RESCUE.id && st0.step !== "start") return;

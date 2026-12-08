@@ -1,0 +1,7 @@
+name: Rescue status (attendance)
+on: workflow_dispatch
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -s https://nxs-ai.tapegirljoke.workers.dev/rescue-status | jq -c '{id,step,at,returned,fromCopy,oldLists,put,kept,err,lists:[.lists[]? | {date,slot,put,w}]}'
