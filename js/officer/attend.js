@@ -91,9 +91,17 @@ const statusOf = (sl, id) => { id = S(id); return sl.present.map(S).includes(id)
 /* starters only (subs don't count as misses): id → { name, miss } */
 const missesOf = (ev) => { const out = new Map(); const sl = slot(ev); for (const m of sl.confirmed) { if (m.sub || !inList(ev, m)) continue; const st = statusOf(sl, m.id); if (st !== "ex") out.set(S(m.id), { name: m.name, miss: st === "no" }); } return out; };
 const rateOf = (ev) => { const m = [...missesOf(ev).values()]; const n = m.length, ok = m.filter((x) => !x.miss).length; return { n, ok, pct: n ? Math.round(ok / n * 100) : null }; };
-/* the Swordland sheet is saved in whatever language the officer used; show it in the viewer's language (and keep one sheet, not one per language) */
-const ssAll = () => { const ss = typeof EVENT_NAMES !== "undefined" && EVENT_NAMES["Swordland Showdown"]; return new Set(["Swordland Showdown", ...(ss ? Object.values(ss) : [])].map((x) => String(x).trim().toLowerCase())); };
-const sheetOf = (ev) => { const n = (ev.sheet || ev.title || "").trim(); return ssAll().has(n.toLowerCase()) ? ssName() : n; };
+/* 📋 two fixed sheets (Sherry 2026-12-08): Swordland Showdown (SS) and Tri-Alliance Clash (TAC). Saved under the English name, shown in the viewer's
+   language (old lists typed in any language, "Tri Alliance Clash" etc. land on the same sheet). Which one: "SS" / "TAC" in the list title first
+   (the Ranking plan's name, e.g. "11/28 TAC Legion 1"), else the saved sheet. Anything else stays its own sheet. */
+const KINDS = ["Swordland Showdown", "Tri-Alliance Clash"];
+const kname = (k) => { const n = typeof EVENT_NAMES !== "undefined" && EVENT_NAMES[k]; return (n && (n[lang] || n.en)) || k; };
+const kcore = (x) => String(x || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+const kindByName = (n) => { const c = kcore(n); if (!c) return ""; for (const k of KINDS) { const all = typeof EVENT_NAMES !== "undefined" && EVENT_NAMES[k] ? Object.values(EVENT_NAMES[k]) : []; if ([k, ...all].some((x) => kcore(x) === c)) return k; } return c === "ss" ? KINDS[0] : c === "tac" ? KINDS[1] : ""; };
+const kindByTitle = (n) => { n = String(n || ""); return /\bTAC\b|tri[\s-]*alliance|三盟/i.test(n) ? KINDS[1] : /\bSS\b|swordland|聖劍|圣剑/i.test(n) ? KINDS[0] : ""; };
+const kindOf = (ev) => kindByTitle(slot(ev).name) || kindByName(ev.sheet || ev.title);
+const ssName = () => kname(KINDS[0]);
+const sheetOf = (ev) => { const k = kindOf(ev); return k ? kname(k) : (ev.sheet || ev.title || "").trim(); };
 /* misses counted over ALL event sheets together (Swordland, Tri-Alliance… — Sherry, 2026-11-01: two misses on different lists are already a warning),
    this record and every saved one up to its date */
 function missCounts(ev) {
@@ -111,7 +119,6 @@ const byDay = (list) => { const g = new Map(); for (const e of list) { const k =
 const dayMisses = (evs) => { const out = new Map(); for (const e of evs) for (const [id, v] of missesOf(e)) { const o = out.get(id); if (!o) out.set(id, { ...v, leg: legOf(e) }); else if (o.miss && !v.miss) out.set(id, { ...v, leg: legOf(e) }); } return out; };
 const dayRate = (evs) => { const m = [...dayMisses(evs).values()]; const n = m.length, ok = m.filter((x) => !x.miss).length; return { n, ok, pct: n ? Math.round(ok / n * 100) : null }; };
 const nth = (n) => n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : n + "th";
-const ssName = () => { const ss = typeof EVENT_NAMES !== "undefined" && EVENT_NAMES["Swordland Showdown"]; return (ss && (ss[lang] || ss.en)) || "Swordland Showdown"; };
 
 /* ---------- views ---------- */
 function applyTexts() {
@@ -199,7 +206,8 @@ function createFromPlan(pid) {
   const now = new Date(); let date = now.toISOString().slice(0, 10);
   const m = String(p.name || "").match(/(\d{1,2})[\/.](\d{1,2})/);
   if (m) { const d = new Date(Date.UTC(now.getUTCFullYear(), +m[1] - 1, +m[2])); if (d.getTime() < now.getTime() - 200 * 864e5) d.setUTCFullYear(d.getUTCFullYear() + 1); date = d.toISOString().slice(0, 10); }
-  cur = { id: rid(), plan: pid, reg: 1, title: ssName(), sheet: ssName(), date, slots: [{ name: p.name || "", confirmed: planPeople(p), present: [], excused: [] }] };
+  const k = kindByTitle(p.name) || KINDS[0];
+  cur = { id: rid(), plan: pid, reg: 1, title: k, sheet: k, date, slots: [{ name: p.name || "", confirmed: planPeople(p), present: [], excused: [] }] };
   render();
 }
 function reloadFromPlan() {
@@ -221,7 +229,7 @@ function renderEdit() {
   const plist = sl.confirmed.filter((m) => inList(cur, m)).map((m) => { const st = statusOf(sl, m.id), n = st === "no" && !m.sub ? (cnt.get(S(m.id)) || 1) : 0;
     return `<button type="button" class="at-p ${st}${m.sub ? " issub" : ""}${n >= 3 ? " m3" : n === 2 ? " m2" : ""}" data-tog="${esc(m.id)}" ${ro ? "disabled" : ""}>${st === "ok" ? "✓" : st === "ex" ? "🛌" : "X"} ${door(m)}${star(m.id)}<bdi>${esc(m.name)}</bdi>${m.sub ? ` <small>${esc(t("sub2"))}</small>` : ""}${n >= 2 ? ` <small>(${nth(n)})</small>` : ""}</button>`; }).join("");
   const r = rateOf(cur);
-  let h = `<div class="card"><div class="row"><input class="inp" id="at_evSheet" placeholder="${esc(t("sheetPh"))}" value="${esc(sheetOf(cur))}" ${ro ? "disabled" : ""} style="flex:1;min-width:160px"><input class="inp" id="at_evDate" type="date" value="${esc(cur.date || "")}" ${ro ? "disabled" : ""}><input class="inp" id="at_evSlot" placeholder="Legion 1" value="${esc(sl.name || "")}" ${ro ? "disabled" : ""} style="width:110px">${!ro && cur.plan && plans[cur.plan] ? `<button type="button" class="btn" id="at_reload">${esc(t("reload"))}</button>` : ""}</div>${cur.plan && !plans[cur.plan] && Object.keys(plans).length ? `<div class="muted" style="font-size:12.5px;margin-top:6px">${esc(t("planGoneKeep"))}</div>` : ""}</div>
+  let h = `<div class="card"><div class="row"><select class="inp" id="at_evSheet" ${ro ? "disabled" : ""} style="flex:1;min-width:160px">${(() => { const k = kindOf(cur), own = k ? "" : (cur.sheet || cur.title || "").trim(); return KINDS.map((x) => `<option value="${esc(x)}"${x === k ? " selected" : ""}>${esc(kname(x))}</option>`).join("") + (own ? `<option value="${esc(own)}" selected>${esc(own)}</option>` : ""); })()}</select><input class="inp" id="at_evDate" type="date" value="${esc(cur.date || "")}" ${ro ? "disabled" : ""}><input class="inp" id="at_evSlot" placeholder="Legion 1" value="${esc(sl.name || "")}" ${ro ? "disabled" : ""} style="width:110px">${!ro && cur.plan && plans[cur.plan] ? `<button type="button" class="btn" id="at_reload">${esc(t("reload"))}</button>` : ""}</div>${cur.plan && !plans[cur.plan] && Object.keys(plans).length ? `<div class="muted" style="font-size:12.5px;margin-top:6px">${esc(t("planGoneKeep"))}</div>` : ""}</div>
     <div class="card"><h4>${reg ? esc(t("regSec")) : esc(t("confirmed")) + " · " + sl.confirmed.length}</h4><div class="muted" style="font-size:12.5px;margin-bottom:6px">${esc(t(reg ? "regHint" : "subHint"))}</div>
       ${reg ? `<div class="at-reg"><b>${esc(t("regCount", rg))}</b></div><div class="row" style="margin:6px 0;gap:6px"><button type="button" class="btn small" id="at_cpWait">${esc(t("copyWait"))}</button><button type="button" class="btn small" id="at_cpReg">${esc(t("copyReg"))}</button><span class="msg" id="at_rmsg"></span></div>` : ""}<div class="chips">${chips}</div>
       ${ro ? "" : `<textarea class="inp" id="at_paste" rows="2" placeholder="${esc(t("paste"))}" style="width:100%;margin-top:8px"></textarea>
@@ -236,7 +244,7 @@ function renderEdit() {
   const box = $("at_edit_body"); box.innerHTML = h;
   wireCopy();
   if (ro) return;
-  $("at_evSheet").oninput = (e) => { cur.sheet = cur.title = e.target.value; };
+  $("at_evSheet").onchange = (e) => { cur.sheet = cur.title = e.target.value; const k = kindByTitle(slot(cur).name); if (k && k !== e.target.value) slot(cur).name = slot(cur).name.replace(/\bTAC\b|\bSS\b/i, e.target.value === KINDS[1] ? "TAC" : "SS"); renderEdit(); };
   $("at_evDate").oninput = (e) => { cur.date = e.target.value; };
   $("at_evSlot").oninput = (e) => { sl.name = e.target.value; };
   box.querySelectorAll("[data-sub]").forEach((el) => el.onclick = () => { const m = sl.confirmed.find((x) => S(x.id) === el.dataset.sub); if (m) { if (m.sub) delete m.sub; else m.sub = 1; } renderEdit(); });
