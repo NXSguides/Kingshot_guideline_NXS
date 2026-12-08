@@ -48,7 +48,7 @@ const json = (obj, status = 200) => Response.json(obj, { status, headers: cors }
 export default {
   /* ⏱️ one timed job (Cloudflare cron, wrangler.jsonc): every 10 min read who holds each Outpost (GitHub's own 30-min schedule skipped runs
      for 12 h on 2026-12-07). The 🎯 blacklist is still looked up only when an officer presses ↻ Reload. */
-  async scheduled(ev, env, ctx) { ctx.waitUntil(opLiveFetch(env).catch(() => {})); },
+  async scheduled(ev, env, ctx) { ctx.waitUntil(opLiveFetch(env).catch(() => {})); if (env.TIMERS) ctx.waitUntil(env.TIMERS.get(env.TIMERS.idFromName("all")).attSnap().catch(() => {})); },
   async fetch(req, env, ctx) {
     try { return await handle(req, env, ctx); }
     catch (e) {
@@ -500,6 +500,7 @@ NEWER TOOLS (officers)
 [ranking] - 📊 Roster has NO 🐻 BT groups any more (taken off 2026-11-11, Sherry: not needed there). BT1 / BT2 marks are ticked only in 🚚 Move → the moving table.
 [attend] - 📋 Attendance → ① Registration (lists made from a plan since 2026-10-30): shows each person's reply and 🟡 from the Ranking plan (set there; 🔄 Update from the plan brings changes in), with the same counts and copy buttons. Only registered people (✅, or 🟡 not ❌) appear in ② and can count as a miss.
 [attend] - 📋 Attendance (出席): sheets made from a shared Ranking plan; ① Confirmed (tap = sub), add people by pasting names, 📷 voter screenshots or by hand; ② after the battle tap ✓ showed up → X no-show → 🛌 excused; repeat misses turn orange (2nd) and red (3rd). Save / Copy for Discord.
+[attend] - 🗄️ ATTENDANCE BACKUP (2026-12-08, Sherry): the server copies every attendance list once a UTC day (kept 60 days) and keeps a copy of every deleted list (400 days). Admins see a folded "🗄️ Backup" card at the bottom of 📋 Attendance: lists that were deleted or differ from now, each with Restore (tap twice; the current version is backed up first). Lists lost before 2026-12-08 are not in it. Shared Ranking plans have kept every version (deleted plans too) since they moved to the Worker.
 [attend] - 🗂️ TWO FIXED SHEETS (2026-12-08, Sherry): 📋 Attendance has two fixed event sheets, Swordland Showdown (SS) and Tri-Alliance Clash (TAC), saved under the English name and shown in each officer's language (lists saved earlier under a name in another language, or "Tri Alliance Clash", land on the same sheet). A list goes to the sheet its Ranking plan's name says ("SS" / "TAC" in the title, e.g. "11/28 TAC Legion 1"), else the saved sheet; a plan name with neither starts as Swordland. The event box on a list is a choice of the two. A Ranking plan reused for a later battle (its title now has another date) no longer overwrites the old list: 🔄 Update from the plan refuses when the plan's title date is not the list's day, and the plan card then offers "Create attendance list · <new date>" next to the old list (2026-12-08: 11/1 Legion 1 had gone missing this way or was deleted; there is no server backup).
 [attend] - 📅 ONE BATTLE DAY = ONE EVENT (2026-12-08, Sherry): a player can only play in one Legion, so on 📋 Attendance the lists of the same event and day (Legion 1, Legion 2) are one row: the day is read from the date in the list title (e.g. "12/6 Legion 1"), else the list's date; the Legion from "Legion 1" / "L2" in the title. The day's attendance % and the no-show counts merge them: showed up in any Legion = present, a no-show counts once per day. Each Legion button opens its own list. "Copy for Discord" copies only who didn't show up, for the whole day, grouped by Legion, with (2nd miss) / (3rd miss).
 [attend] - 📋 Attendance: misses are counted over ALL event sheets together (Swordland, Tri-Alliance…; Sherry, 2026-11-01): a 1st miss = yellow (2026-11-17, it used to be a red outline and read as "3rd+"); the row of marks (✓ / X / ·) at the end of each line reads left to right from the oldest event to the newest, a 2nd miss anywhere = orange, 3rd = solid red, even on different lists; a sheet's summary adds "(N across all events)" when the total is higher than that sheet's own count; the Discord copy's (2nd)/(3rd) count all events too.
@@ -1230,6 +1231,7 @@ export class PushTimers extends DurableObject {
     // 📣 @mentions and 📋 tasks: bu = officers seen on the board (for the @ picker); bp.meta = { m: [uid], to: [uid], done: { uid: at } }
     this.sql.exec(`CREATE TABLE IF NOT EXISTS bu (uid TEXT PRIMARY KEY, name TEXT, avatar TEXT, at INTEGER)`);
     this.sql.exec(`CREATE TABLE IF NOT EXISTS att (id TEXT PRIMARY KEY, data TEXT, at INTEGER)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS attbk (day TEXT, id TEXT, data TEXT, at INTEGER, PRIMARY KEY (day, id))`);   // 🗄️ attendance backup: a copy of every list each UTC day (60 days) + every deleted list (day 'del:<time>', 400 days)
     this.sql.exec(`CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, at INTEGER)`);   // small shared settings (👥 officer table)   // 📋 attendance: one row per event (JSON)
     try { this.sql.exec(`ALTER TABLE bp ADD COLUMN meta TEXT`); } catch (e) {}
     this.sql.exec(`CREATE TABLE IF NOT EXISTS bimg (id TEXT PRIMARY KEY, data TEXT, at INTEGER)`);   // 🖼️ board pictures (data URLs, made small on the phone first)
@@ -1377,7 +1379,26 @@ export class PushTimers extends DurableObject {
     if (cur && cur.data === data) return false;
     this.sql.exec(`INSERT OR REPLACE INTO att VALUES (?, ?, ?)`, id, data, at); return true;
   }
-  attDel(id) { this.sql.exec(`DELETE FROM att WHERE id = ?`, id); }
+  attDel(id) { this.sql.exec(`INSERT OR REPLACE INTO attbk SELECT ?, id, data, at FROM att WHERE id = ?`, "del:" + new Date().toISOString(), id); this.sql.exec(`DELETE FROM att WHERE id = ?`, id); }
+  /* 🗄️ Sherry 2026-12-08 ("要有備份資料的習慣"; 11/1 Legion 1 was gone with no copy): once a UTC day (Worker cron) every list is copied; old days drop after 60 days */
+  attSnap() {
+    const day = new Date().toISOString().slice(0, 10);
+    if ([...this.sql.exec(`SELECT 1 FROM attbk WHERE day = ? LIMIT 1`, day)].length) return false;
+    this.sql.exec(`INSERT OR REPLACE INTO attbk SELECT ?, id, data, at FROM att`, day);
+    const cut = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10), cutDel = "del:" + new Date(Date.now() - 400 * 864e5).toISOString();
+    this.sql.exec(`DELETE FROM attbk WHERE (day NOT LIKE 'del:%' AND day < ?) OR (day LIKE 'del:%' AND day < ?)`, cut, cutDel); return true;
+  }
+  /* lists in the backup that are missing now or differ from now: the newest copy of each (deleted ones first) */
+  attBkList() {
+    const now = new Map([...this.sql.exec(`SELECT id, data FROM att`)].map((r) => [r.id, r.data])), seen = new Set(), out = [];
+    for (const r of this.sql.exec(`SELECT day, id, data, at FROM attbk ORDER BY (day LIKE 'del:%') DESC, day DESC`)) {
+      if (seen.has(r.id)) continue; seen.add(r.id); if (now.get(r.id) === r.data) continue;
+      out.push({ ...JSON.parse(r.data), id: r.id, at: r.at, bk: r.day, gone: !now.has(r.id) }); if (out.length >= 150) break; }
+    return out;
+  }
+  attBkRestore(day, id) { const r = [...this.sql.exec(`SELECT data, at FROM attbk WHERE day = ? AND id = ?`, day, id)][0]; if (!r) return false;
+    const cur = [...this.sql.exec(`SELECT 1 FROM att WHERE id = ?`, id)][0]; if (cur) this.sql.exec(`INSERT OR REPLACE INTO attbk SELECT ?, id, data, at FROM att WHERE id = ?`, "del:" + new Date().toISOString(), id);
+    this.sql.exec(`INSERT OR REPLACE INTO att VALUES (?, ?, ?)`, id, r.data, Date.now()); return true; }
   /* ---- 📊 shared Ranking plans ---- */
   rpAll() { const o = {}; for (const r of this.sql.exec(`SELECT id, data, v FROM rp`)) { try { o[r.id] = { ...JSON.parse(r.data), _v: r.v }; } catch (e) {} } return o; }
   rpWrite(id, plan, by, v) {
@@ -2165,6 +2186,11 @@ async function attendRoute(env, stub, user, body, token, mayEdit, perms) {
     return json({ ok: true, token, changed });
   });
   if (op === "del") return write(async () => { await stub.attDel(String(body.id || "")); return json({ ok: true, token }); });
+  /* 🗄️ backup (admins only): lists in the backup that are gone or changed, and putting one back (the version it replaces is kept as a backup too) */
+  if (op === "bk" || op === "bkput") { if (roleOf(perms, user.id) !== "admin") return json({ error: "admin_only" }, 403);
+    const wOf = (e) => (e && e.w === "x" ? "f" : e && e.w === "f" ? "o" : "");
+    if (op === "bk") return json({ ok: true, token, events: (await stub.attBkList()).filter((e) => wOf(e) === W) });
+    return write(async () => json({ ok: await stub.attBkRestore(String(body.day || ""), String(body.id || "")), token })); }
   if (op === "ocr") {
     // screenshots of the in-game voter / participant list → player names (the phone matches them against the roster)
     const imgs = (Array.isArray(body.images) ? body.images : []).slice(0, 6).map((u) => String(u).match(/^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/)).filter(Boolean);
