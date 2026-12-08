@@ -48,8 +48,9 @@ const json = (obj, status = 200) => Response.json(obj, { status, headers: cors }
 export default {
   /* ⏱️ one timed job (Cloudflare cron, wrangler.jsonc): every 10 min read who holds each Outpost (GitHub's own 30-min schedule skipped runs
      for 12 h on 2026-12-07). The 🎯 blacklist is still looked up only when an officer presses ↻ Reload. */
-  async scheduled(ev, env, ctx) { ctx.waitUntil(opLiveFetch(env).catch(() => {})); if (env.TIMERS) ctx.waitUntil(env.TIMERS.get(env.TIMERS.idFromName("all")).attSnap().catch(() => {})); },
+  async scheduled(ev, env, ctx) { ctx.waitUntil(opLiveFetch(env).catch(() => {})); if (env.TIMERS) ctx.waitUntil((async () => { await attRescue(env).catch(() => {}); await env.TIMERS.get(env.TIMERS.idFromName("all")).attSnap(); })().catch(() => {})); },
   async fetch(req, env, ctx) {
+    if (req.method === "POST" && env.LIMITS) { try { if (await env.LIMITS.get("rescue-lock")) return json({ error: "maintenance" }, 503); } catch (e) {} }   // 🛟 a few seconds while lost attendance lists are read back (attRescue)
     try { return await handle(req, env, ctx); }
     catch (e) {
       // Cloudflare's free-plan daily storage allowance is used up (resets 00:00 UTC): say so clearly, nothing is broken
@@ -63,6 +64,7 @@ async function handle(req, env, ctx) {
   {
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
     const path = new URL(req.url).pathname;
+    if (path === "/rescue-status") return json((env.LIMITS && await env.LIMITS.get("rescue-status", "json")) || {});   // 🛟 attRescue result: counts and list titles only
     if (path === "/outposts-live") {   // 🎮 who holds each Outpost (alliances only, same shape as data/outposts-live.json); no login: the repo file is public too
       const v = await env.LIMITS.get("op-live"); return new Response(v || "{}", { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
     }
@@ -1396,6 +1398,24 @@ export class PushTimers extends DurableObject {
       out.push({ ...JSON.parse(r.data), id: r.id, at: r.at, bk: r.day, gone: !now.has(r.id) }); if (out.length >= 150) break; }
     return out;
   }
+  /* 🛟 attRescue (2026-12-08): read attendance lists from an earlier point in time (Cloudflare point-in-time recovery, 30 days) and come straight back */
+  rsTables() { return [...this.sql.exec(`SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%'`)].map((r) => r.name); }
+  rsDump() { const o = {}; for (const t of this.rsTables()) o[t] = [...this.sql.exec(`SELECT * FROM "${t}"`)]; return o; }
+  rsCounts() { const o = {}; for (const t of this.rsTables()) o[t] = [...this.sql.exec(`SELECT COUNT(*) AS n FROM "${t}"`)][0].n; return o; }
+  rsSig() { const o = {}; for (const t of this.rsTables()) { let h = 0; for (const r of this.sql.exec(`SELECT * FROM "${t}"`)) { const x = JSON.stringify(r); for (let i = 0; i < x.length; i++) h = (h * 31 + x.charCodeAt(i)) | 0; } o[t] = h; } return o; }
+  async rsBookmarks(t) { return { now: await this.ctx.storage.getCurrentBookmark(), old: await this.ctx.storage.getBookmarkForTime(t) }; }
+  async rsGo(bm) { await this.ctx.storage.onNextSessionRestoreBookmark(bm); this.ctx.abort(); }
+  rsAtt() { return [...this.sql.exec(`SELECT id, data, at FROM att`)]; }
+  /* last resort: put every table back from the copy taken just before (only if coming back failed) */
+  rsLoad(dump) { for (const [t, rows] of Object.entries(dump)) { this.sql.exec(`DELETE FROM "${t}"`); for (const r of rows) { const k = Object.keys(r); if (!k.length) continue; this.sql.exec(`INSERT INTO "${t}" (${k.map((x) => `"${x}"`).join(",")}) VALUES (${k.map(() => "?").join(",")})`, ...k.map((x) => r[x])); } } return true; }
+  /* lists from the earlier point: missing now → put back; same id but another title / date now (overwritten) → kept as a backup ("rescue:<time>") for 🗄️ Restore */
+  rsPut(rows, tag) { let back = 0, kept = 0; const out = [];
+    for (const r of rows) { const cur = [...this.sql.exec(`SELECT data FROM att WHERE id = ?`, r.id)][0]; let d = {}; try { d = JSON.parse(r.data); } catch (e) {}
+      const info = { date: d.date || "", sheet: d.sheet || d.title || "", slot: ((d.slots || [])[0] || {}).name || "", w: d.w || "" };
+      if (!cur) { this.sql.exec(`INSERT INTO att VALUES (?, ?, ?)`, r.id, r.data, r.at); back++; out.push({ ...info, put: 1 }); continue; }
+      let c = {}; try { c = JSON.parse(cur.data); } catch (e) {}
+      if (cur.data !== r.data && (c.date !== d.date || (((c.slots || [])[0] || {}).name || "") !== info.slot)) { this.sql.exec(`INSERT OR REPLACE INTO attbk VALUES (?, ?, ?, ?)`, tag, r.id, r.data, r.at); kept++; out.push({ ...info, put: 0 }); } }
+    return { back, kept, out }; }
   attBkRestore(day, id) { const r = [...this.sql.exec(`SELECT data, at FROM attbk WHERE day = ? AND id = ?`, day, id)][0]; if (!r) return false;
     const cur = [...this.sql.exec(`SELECT 1 FROM att WHERE id = ?`, id)][0]; if (cur) this.sql.exec(`INSERT OR REPLACE INTO attbk SELECT ?, id, data, at FROM att WHERE id = ?`, "del:" + new Date().toISOString(), id);
     this.sql.exec(`INSERT OR REPLACE INTO att VALUES (?, ?, ?)`, id, r.data, Date.now()); return true; }
@@ -1559,6 +1579,7 @@ export class PushTimers extends DurableObject {
     else await this.ctx.storage.deleteAlarm();
   }
   async alarm() {
+    try { if (this.env.LIMITS && await this.env.LIMITS.get("rescue-lock")) { await this.ctx.storage.setAlarm(Date.now() + 120000); return; } } catch (e) {}   // 🛟 never send reminders while the storage is rolled back for attRescue
     this.alarmRuns = (this.alarmRuns || 0) + 1;
     const due = [...this.sql.exec(`SELECT * FROM t WHERE at <= ? ORDER BY at LIMIT 200`, Date.now() + 2000)];
     // alarms can fire a moment early: with nothing due, wait for the real time (never a tight 500 ms loop — every setAlarm is a write)
@@ -2566,4 +2587,39 @@ async function opLiveFetch(env) {
   let old = {}; try { old = JSON.parse((await env.LIMITS.get("op-live")) || "{}"); } catch (e) {}
   const now = new Date().toISOString(), same = JSON.stringify(o) === JSON.stringify(old.o || {});
   await env.LIMITS.put("op-live", JSON.stringify({ at: same ? old.at || now : now, checked: now, o }));
+}
+
+/* 🛟 ATTENDANCE RESCUE (Sherry 2026-12-08: 11/1 Legion 1 had disappeared, no backup existed yet). Runs once from the cron when RESCUE.id is set and not done:
+   lock writes (KV "rescue-lock", every POST answers 503 and reminders wait) → copy every table to KV → note "now" → roll the storage back to RESCUE.t →
+   read the attendance lists → roll forward to "now" → check every table matches the copy (if not: roll to "now" again, then put the copy back) →
+   lists missing now go back in, overwritten ones are kept for 🗄️ Restore → unlock. Status (counts and list titles only, no names) in KV "rescue-status", GET /rescue-status. */
+const RESCUE = { id: "", t: Date.parse("2026-11-08T12:00:00Z") };
+async function attRescue(env) {
+  if (!RESCUE.id || !env.LIMITS || !env.TIMERS) return;
+  const st0 = await env.LIMITS.get("rescue-status", "json"); if (st0 && st0.id === RESCUE.id && st0.step !== "start") return;
+  const ok = (st) => env.LIMITS.put("rescue-status", JSON.stringify({ id: RESCUE.id, at: new Date().toISOString(), ...st }));
+  const stub = () => env.TIMERS.get(env.TIMERS.idFromName("all"));
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  await env.LIMITS.put("rescue-lock", "1", { expirationTtl: 900 });
+  await ok({ step: "start" });
+  await new Promise((r) => setTimeout(r, 65000));   // KV can take up to 60 s to reach every place the Worker runs
+  let dump, counts, sig, bm;
+  try {   // nothing has been rolled back yet: on any problem here, stop and unlock
+    const s = stub(); dump = await s.rsDump(); counts = await s.rsCounts(); sig = await s.rsSig();
+    const txt = JSON.stringify(dump); if (txt.length > 24e6) throw new Error("copy too big: " + txt.length);
+    await env.LIMITS.put("rescue-dump", txt, { expirationTtl: 30 * 86400 });
+    bm = await s.rsBookmarks(RESCUE.t); if (!bm || !bm.now || !bm.old) throw new Error("no bookmark");
+    await env.LIMITS.put("rescue-bm", JSON.stringify(bm), { expirationTtl: 30 * 86400 });
+  } catch (e) { await ok({ step: "stopped", rolledBack: false, err: String(e && e.message || e).slice(0, 300) }); await env.LIMITS.delete("rescue-lock"); return; }
+  let rows = null, err = "";
+  try { await stub().rsGo(bm.old); } catch (e) {}
+  try { rows = await stub().rsAtt(); } catch (e) { err = "read: " + (e && e.message); }
+  for (let i = 0; i < 3; i++) { try { await stub().rsGo(bm.now); } catch (e) {} let back = false; try { back = same(await stub().rsSig(), sig); } catch (e) {} if (back) break; }
+  let back = false; try { back = same(await stub().rsSig(), sig); } catch (e) {}
+  let loaded = false;
+  if (!back) { try { loaded = await stub().rsLoad(dump); back = same(await stub().rsCounts(), counts); } catch (e) { err += " load: " + (e && e.message); } }
+  let res = { back: 0, kept: 0, out: [] };
+  if (back && rows) { try { res = await stub().rsPut(rows, "rescue:" + new Date(RESCUE.t).toISOString()); } catch (e) { err += " put: " + (e && e.message); } }
+  await ok({ step: "done", returned: back, fromCopy: loaded, oldLists: rows ? rows.length : null, put: res.back, kept: res.kept, lists: res.out, err: err.slice(0, 300) });
+  await env.LIMITS.delete("rescue-lock");
 }
