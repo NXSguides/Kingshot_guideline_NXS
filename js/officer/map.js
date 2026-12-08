@@ -812,7 +812,7 @@ const gh = (method, path, body, token = OFFICER.token) => OFFICER.gh(method, pat
 const u8b64 = (str) => { const u = new TextEncoder().encode(str); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s); };
 const b64u8 = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
 const AL_REN = { NBD: "NRD" };   // old tag → new tag (2026-11-15)
-/* 🎮 LIVE OUTPOSTS (Sherry 2026-12-07: "Outposts can update!"): every 30 minutes a Cloudflare Worker cron (KV, /outposts-live) and a GitHub job (data/outposts-live.json, backup) read, from the
+/* 🎮 LIVE OUTPOSTS (Sherry 2026-12-07: "Outposts can update!"): a Cloudflare Worker cron (every 10 min since 2026-12-08) (KV, /outposts-live) and a GitHub job (data/outposts-live.json, backup) read, from the
    game, who holds each of the 74 Outposts and when its Protected / Vulnerable time ends. The page puts that into the plan it has in memory:
    - an Outpost our alliance holds (NXS, or the second alliance's tag) becomes ✅ Ours · Protected / ⚔️ Ours · Vulnerable with the game's own clock;
    - one we had marked ✅ / ⚔️ but somebody else holds now loses that mark (a 🎯 Target mark stays);
@@ -821,7 +821,7 @@ const AL_REN = { NBD: "NRD" };   // old tag → new tag (2026-11-15)
    plan as "changed": the same file gives every officer the same picture. Fortresses and Sanctuaries are not in it. */
 let LIVE = null;
 const liveOk = (L) => !!(L && L.o && Date.now() - Date.parse(L.checked || L.at || 0) < 3 * 36e5);
-/* two sources, the newer one wins: the Worker (Cloudflare cron, every 30 min) and the repo file (GitHub job, backup) */
+/* two sources, the newer one wins: the Worker (Cloudflare cron, every 10 min) and the repo file (GitHub job, backup) */
 async function loadLive() {
   const one = async (u) => { try { const r = await fetch(u, { cache: "no-store" }); const j = r.ok ? await r.json() : null; return j && j.o ? j : null; } catch (e) { return null; } };
   const [w, f] = await Promise.all([one("https://nxs-ai.tapegirljoke.workers.dev/outposts-live"), one("data/outposts-live.json?t=" + Date.now())]);

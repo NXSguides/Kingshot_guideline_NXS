@@ -28,7 +28,7 @@ const FEATURES = [
   ["Hive: a layout with both alliances is split by tag (NXS / nxs)", /📥 LAYOUT WITH BOTH ALLIANCES \(2026-11-24\)/, /split by the tag on each item \(NXS \/ nxs\)/],
   ["Hive: the real territory from 🚩 Territory (layers included) is shaded and used for spots and resources", /🐝 Hive → REAL TERRITORY \(2026-11-24/, /mv27: "🏳️ The shaded land on the map is the territory we really hold now/],
   ["Map: ⚔ mark and reminder for a target that is Vulnerable", /⚔ TARGET THAT CAN BE CONTESTED NOW \(2026-11-26/, /gets an orange ring with ⚔ on the map/],
-  ["Map: 🎮 live Outposts (holder and clock from the game)", /🎮 LIVE OUTPOSTS \(2026-12-07/, /mp06: "[^\n]*every 30 minutes the page reads from the game who holds each Outpost/],
+  ["Map: 🎮 live Outposts (holder and clock from the game)", /🎮 LIVE OUTPOSTS \(2026-12-07/, /mp06: "[^\n]*every 10 minutes the page reads from the game who holds each Outpost/],
   ["Map: NXS and nxs share one countdown per Outpost", /🔁 ONE CLOCK PER OUTPOST FOR NXS AND nxs \(2026-11-26/, /NXS and nxs share one clock per Outpost/],
   ["Map: countdown until a 🎯 Target / 🔗 Can take Outpost turns Vulnerable", /⏱ TIMER ON A TARGET \(2026-11-24/, /A 🎯 Target or 🔗 Can take Outpost has a timer too/],
   ["Battle table: length of each game-chat message against the 512 limit", /shows its length as "N \/ 512"/, /Under each box is its length, N \/ 512/],

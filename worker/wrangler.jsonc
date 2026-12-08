@@ -21,5 +21,5 @@
   "keep_vars": true,
 
   // 🎮 every 30 minutes: who holds each Outpost (Worker scheduled() → KV "op-live", read by the officer page at /outposts-live)
-  "triggers": { "crons": ["7,37 * * * *"] }
+  "triggers": { "crons": ["*/10 * * * *"] }
 }

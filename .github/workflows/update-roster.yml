@@ -5,7 +5,7 @@ on:
     paths: ["data/roster-request.json"]
     branches: [main]
   schedule:
-    - cron: "13 20 * * *"   # every day 20:13 UTC = 04:13 Taiwan time
+    - cron: "13 2,8,14,20 * * *"   # 4x a day (Sherry 2026-12-08, Mighty plan); GitHub may skip runs
 
 concurrency:
   group: update-roster
