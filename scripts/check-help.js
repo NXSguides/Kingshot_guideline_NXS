@@ -171,6 +171,7 @@ const FEATURES = [
   ["Attack: ⚡ KvK week live boards (every 2 h)", /⚡ KvK week live boards/, /k: "ak07"/],
   ["Board", /💬 Board/, /bd01:/],
   ["Attendance", /📋 Attendance/, /at01:/],
+  ["Attendance: one battle day = one event, Discord copy = no-shows only", /📅 ONE BATTLE DAY = ONE EVENT \(2026-12-08/, /at02: "[^"\n]*Legion 1 and Legion 2 of the same day count as one event/],
   ["Ranking: ✅ Registration on ticked names (⏳/✅/❌ replies, 🟡 safe players)", /✅ Registration \(報名確認/, /rk05r:/],
   ["Ranking: ⚔️ Swordland Stay behind follows Phase 1", /SWORDLAND STAY BEHIND FOLLOWS PHASE 1 \(2026-11-29/, /Stay behind follows Phase 1 by itself/],
   ["Site: 🔒 officers can copy a link-only announcement's link", /officer also gets 🔗 Copy link next to the 🔒/, /🔗 Copy link next to the 🔒|🔗 複製連結。/],
