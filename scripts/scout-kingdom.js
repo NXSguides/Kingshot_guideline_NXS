@@ -144,12 +144,27 @@ async function scoutKingdom(kid) {
   try { cfg = JSON.parse(fs.readFileSync(CONFIG, "utf8")) || {}; } catch (e) {}
   const mode = process.env.SCOUT_MODE || "requested";     // "requested" (button) or "auto" (daily)
   const list = (cfg.kingdoms || []).filter((k) => k && k.kid);
+  /* 👑 the KvK opponent, as the game has it (Sherry 2026-12-09: no more ticking it by hand): on the daily run the kingdom we are matched with
+     joins the list with "update daily" on (kvk = its season). A kingdom added this way stops updating daily once that KvK is over; its data stays. */
+  let cfgChanged = false;
+  if (mode === "auto") { const m = await get(`/kingdoms/${HOME}/kvk`);
+    if (m.status === 200 && m.body && m.body.ok) { const them = +((m.body.opponent && m.body.opponent.kid) || 0), season = m.body.season;
+      /* this season's KvK already over (a day after its last day ended)? then nobody is added, and the one we added stops updating daily */
+      const sc = await get(`/kingdoms/${HOME}/kvk/scores`), days = (sc.status === 200 && sc.body && Array.isArray(sc.body.days)) ? sc.body.days : [];
+      const over = days.length > 0 && Date.now() / 1000 > Math.max(...days.map((d) => d.end_ts)) + 86400;
+      for (const k of list) if (k.kvk && k.auto && (k.kvk !== season ? +k.kid !== them : over)) { k.auto = false; cfgChanged = true; }
+      if (them && !m.body.bye && !over) { let e = list.find((k) => +k.kid === them); if (!e) { e = { kid: them }; list.push(e); }
+        if (e.kvk !== season) { e.auto = true; e.kvk = season; cfgChanged = true; } }   // once per season: an officer who unticks it afterwards is not overruled
+      if (cfgChanged) cfg.kingdoms = list;
+      log(`kvk: season ${season}, opponent ${them ? "known" : "none"}${m.body.bye ? " (bye)" : ""}${over ? " (over)" : ""}${cfgChanged ? " — daily list changed" : ""}`);
+    } else log(`kvk: HTTP ${m.status}`); }
   let kids = mode === "auto" ? list.filter((k) => k.auto).map((k) => k.kid) : (cfg.requested || []);
   kids = [...new Set(kids.map(Number).filter((n) => n > 0))];
   log(`${new Date().toISOString()} mode=${mode} kingdoms=${kids.join(",") || "-"}`);
   const flushLog = () => { let old = ""; try { old = fs.readFileSync(LOG, "utf8"); } catch (e) {} fs.writeFileSync(LOG, (old + logLines.join("\n") + "\n").split("\n").slice(-80).join("\n")); };
   // ✕ on the Scout tab: drop those kingdoms' data too (otherwise their chip keeps coming back)
   const drop = mode === "auto" ? [] : [...new Set((cfg.drop || []).map(Number).filter((n) => n > 0))];
+  if (cfgChanged) fs.writeFileSync(CONFIG, JSON.stringify(cfg, null, 1) + "\n");
   if (!kids.length && !drop.length) { log(`Nothing to scout (${mode}).`); flushLog(); return; }
   let out = null;
   try { out = readData(OUT); } catch (e) { if (e.code === "NOKEY") throw e; }

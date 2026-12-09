@@ -52,8 +52,13 @@ async function get(path) {
       if (r.status === 200 && r.body && Array.isArray(r.body.rows)) k[type][phase] = r.body.rows.map((x) => type === "players" ? [x.rank, x.pair_rank, x.governor_id || 0, x.nick_name || "", x.kid, x.alliance_abbr || "", x.score] : [x.rank, x.pair_rank, x.abbr || "", x.name || "", x.kid, x.score]);
       else if (keep && keep[type] && keep[type][phase]) k[type][phase] = keep[type][phase];
     }
+    /* 🗓️ every pair of the season (Sherry 2026-12-09): [[kingdom, opponent]], each pair once, smaller number first */
+    const mm = await get(`/kvk/matchups`);
+    if (mm.status === 200 && mm.body && Array.isArray(mm.body.matchups)) { const seen = new Set();
+      k.pairs = mm.body.matchups.map((x) => [+x.kingdom, +x.opponent]).filter(([a, b]) => a && b).map(([a, b]) => a < b ? [a, b] : [b, a]).filter(([a, b]) => !seen.has(a + ":" + b) && seen.add(a + ":" + b)).sort((x, y) => x[0] - y[0]);
+    } else if (keep && keep.pairs) k.pairs = keep.pairs;
     out.kvk = k;
   } else console.log(`kvk: ${m.status} ${(m.body && m.body.error) || ""}`);
   writeData(OUT, out);
-  console.log(`events: ${out.events.length} (boards ${out.events.reduce((a, e) => a + e.boards.length, 0)}), kvk: ${out.kvk ? `season ${out.kvk.season}, player phases ${Object.keys(out.kvk.players).length}, alliance phases ${Object.keys(out.kvk.alliances).length}` : "none"}`);
+  console.log(`events: ${out.events.length} (boards ${out.events.reduce((a, e) => a + e.boards.length, 0)}), kvk: ${out.kvk ? `season ${out.kvk.season}, stage ${out.kvk.stage}, pairs ${(out.kvk.pairs || []).length}, player phases ${Object.keys(out.kvk.players).length}, alliance phases ${Object.keys(out.kvk.alliances).length}` : "none"}`);
 })();

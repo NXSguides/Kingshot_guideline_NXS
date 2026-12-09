@@ -1,0 +1,8 @@
+name: On-time jobs status
+# prints whether the Worker's scheduler has its key and when it last started each job (no secret, no member data)
+on: workflow_dispatch
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -s https://nxs-ai.tapegirljoke.workers.dev/jobs-status | jq -c .

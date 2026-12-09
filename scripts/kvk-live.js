@@ -28,10 +28,16 @@ async function get(path) {
   return { status: 0, body: null };
 }
 (async () => { try {
-  if (process.env.FORCE !== "1" && !inKvk(Date.now())) { console.log("::notice title=kvk-live::not KvK week — nothing to do"); return; }
   if (!KEY) { console.log("❌ MIGHTPULSE_API_KEY not found"); process.exit(1); }
+  /* 2026-12-09: KvK week and the opponent come from the game (the preparation days' own begin / end), not only from the 28-day guess:
+     live from one day before Prep Day 1 until 2 hours after the last day. The 28-day cycle stays as a fallback when the source does not answer. */
+  let them = 0, live = false;
+  const sc = await get(`/kingdoms/${OUR}/kvk/scores`);
+  if (sc.status === 200 && sc.body && Array.isArray(sc.body.days) && sc.body.days.length) { const d = sc.body.days, now = Date.now() / 1000;
+    live = now >= Math.min(...d.map((x) => x.begin_ts)) - 86400 && now <= Math.max(...d.map((x) => x.end_ts)) + 7200; them = +sc.body.opponent || 0; }
+  if (process.env.FORCE !== "1" && !live && !inKvk(Date.now())) { console.log("::notice title=kvk-live::not KvK week — nothing to do"); return; }
   let cfg = {}; try { cfg = JSON.parse(fs.readFileSync("data/scout-config.json", "utf8")); } catch (e) {}
-  const kids = [...new Set([OUR, ...((cfg.kingdoms || []).filter((k) => k && k.auto).map((k) => +k.kid))])].filter(Boolean);
+  const kids = [...new Set([OUR, ...(live && them ? [them] : []), ...((cfg.kingdoms || []).filter((k) => k && k.auto).map((k) => +k.kid))])].filter(Boolean);
   let prev = null; try { prev = readData(FILE); } catch (e) {}
   const out = { made: new Date().toISOString(), kingdoms: {}, changed: 0, boards: 0 };
   for (const kid of kids) {

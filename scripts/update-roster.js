@@ -23,6 +23,9 @@ const ALLIANCES_PER_KINGDOM = 40;
 // Alliances we always read, even if they drop out of the top list (kingdom 2189). Tags are case-sensitive.
 const ALWAYS = { 2189: ["RED", "ESA", "NRD"] };
 const KEEP_POINTS = 60;        // days of power / kills history kept per member
+// 2026-12-09: a record older than 2 hours is refreshed by the source before it answers (it waits up to 30 s for that); before, a member's
+// numbers could be 13 hours old although the roster had "just updated". A record still in its refresh cooldown comes back as it is.
+const FRESH = "&max_age=7200&wait=30";
 const GAP_MS = 1100;           // start at most ~55 requests per minute (limit is 60)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const today = new Date().toISOString().slice(0, 10);
@@ -81,7 +84,7 @@ function findRows(o, depth = 0) {
 
   // everything MightPulse has per player (base, ranks incl. all leaderboards, heroes with gear) — kept whole under `raw`
   // so any future event formula can use it; only the fields the tabs read are lifted to the top level
-  const players = await getMany(members.map((m) => `/players/${m.governor_id}?include=base,ranks,heroes,troops,gov_gear`), "Players");
+  const players = await getMany(members.map((m) => `/players/${m.governor_id}?include=base,ranks,heroes,troops,gov_gear${FRESH}`), "Players");
 
   let fresh = 0, withMystic = 0, failed = 0;
   const ages = [];
@@ -130,7 +133,7 @@ function findRows(o, depth = 0) {
     if (fa.status === 200 && fa.body?.members) {
       // 🏰 the same fields as the NXS roster (2026-11-17: 📊 Roster, 📋 Attendance and the 🗡️ Swordland card work for nxs too). Still one request per
       // player — only the include list grew, so it costs no extra calls.
-      const fm = fa.body.members, fp = await getMany(fm.map((m) => `/players/${m.governor_id}?include=base,ranks,heroes,troops,gov_gear`), "Academy");
+      const fm = fa.body.members, fp = await getMany(fm.map((m) => `/players/${m.governor_id}?include=base,ranks,heroes,troops,gov_gear${FRESH}`), "Academy");
       const fal = fa.body.alliance || {};
       acadOut = fm.map((m, i) => { const p = fp[i], ok = p.status === 200 && p.body, pl = (ok && p.body.player) || {}, r = (ok && p.body.ranks) || {};
           return { id: m.governor_id, uid: (ok && p.body.uid) || m.uid || null, name: pl.nick_name || m.nick_name, power: pl.power ?? m.power ?? null, tc: pl.town_center_level ?? m.town_center_level ?? null,
