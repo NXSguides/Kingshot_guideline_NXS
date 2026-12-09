@@ -17,7 +17,8 @@ const logLines = [];
 const log = (m) => { console.log(m); logLines.push(m); };
 const TOP = 20, POOL = 40, ALLIANCES = 8, GAP_MS = 1100;
 const HOME = 2189;   // our kingdom: its overview is saved too, for the 🏰 side-by-side
-const INTEL_BOARDS = ["hero_equip", "gov_gear", "gov_charm", "master_power", "single_hero", "troop_power", "hero_total", "pet_power", "kills", "personal_power"];
+const INTEL_BOARDS = ["hero_equip", "gov_gear", "gov_charm", "master_power", "single_hero", "troop_power", "hero_total", "pet_power", "kills", "personal_power", "research_power",
+  "rebel_conquest", "coliseum", "forest_of_life", "crystal_cave", "knowledge_nexus", "molten_fort", "radiant_spire"];   // + research and 7 more boards (2026-12-09: every board the source has, for the raw-data table)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function get(path) {

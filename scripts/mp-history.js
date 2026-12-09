@@ -14,7 +14,8 @@ const KEY = process.env.MIGHTPULSE_API_KEY, BASE = "https://api.mightpulse.com/v
 // players we have real battle stats for (analysis chat, 10/30): ch0s3n, Thorintus, Scottish alex 85 (RED), Kurdo (333)
 const EXTRA = ["347589790", "346654883", "346884943", "345147572"];
 const BOARDS = ["alliance_power", "alliance_kills", "personal_power", "kills", "single_hero", "hero_total", "troop_power", "building_power", "research_power",
-  "hero_no_equip", "hero_equip", "gov_gear", "gov_charm", "pet_power", "island_prosperity", "migrant_score", "mystic_trial", "master_power"];
+  "hero_no_equip", "hero_equip", "gov_gear", "gov_charm", "pet_power", "island_prosperity", "migrant_score", "mystic_trial", "master_power",
+  "town_center", "rebel_conquest", "coliseum", "forest_of_life", "crystal_cave", "knowledge_nexus", "molten_fort", "radiant_spire"];   // the last 8: the boards the daily file did not have before 2026-12-09 (a board the source does not answer is simply left out)
 const COMBAT = ["gov_gear", "gov_charm", "research_power", "hero_equip", "pet_power", "master_power", "troop_power", "single_hero", "hero_total"];
 const OPP_MAX = 150, GAP_MS = 1100;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

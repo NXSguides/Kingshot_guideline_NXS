@@ -6,7 +6,7 @@
 (function () {
 const $ = (id) => document.getElementById(id);
 const esc = OFFICER.util.esc;
-const HOME = 2189, B3 = ["gov_gear", "hero_equip", "master_power"];
+const HOME = 2189;
 const T = {
   en: { title: "🎯 KvK opponent intel", pick: "Opponent:", none: "No other kingdom scouted yet. Use 🔭 Scout below: type their kingdom number → Fetch now.",
     old: "This kingdom was scouted before the intel parts existed — press 🔄 Fetch again in 🔭 Scout below (2–3 min) to fill everything in.",
@@ -15,10 +15,8 @@ const T = {
       hero_power: "Heroes", troop_power: "Troops", hero_equip: "Hero gear", governor_gear_power: "Governor gear", governor_charm_power: "Governor charms", pet_power: "Pets",
       master_power: "Masters", research_power: "Research", kills: "Kills", power_gain_7d: "Power gained (7 days)", tc_pushers_7d: "TC upgrades (7 days)", age_days: "Kingdom age (days)" },
     ahead: "us ahead", behind: "them ahead",
-    mT: "⚔️ Main fighters, rank by rank", mNote: "Strength = Governor gear + Hero gear + Master power (millions), the same number ⚔️ uses. Only players in the top 100 of all three boards.",
-    mH: ["#", "Them", "Us", "Gap"],
     dT: "📋 Their main fighters in detail", dNote: "Millions; the small number = their kingdom rank on that board.",
-    dH: ["Player", "Strength", "Hero gear", "Gov gear", "Charms", "Master", "Troops", "Best hero", "Pets"],
+    dH: ["Player", "Hero gear", "Gov gear", "Charms", "Master", "Troops", "Best hero", "Pets"],
     hT: "🦸 Their main fighters' heroes", hNote: "Level · ★ stars · ⚙️ exclusive gear (Widget) level. From each player's own record (the top players of 🔭 Scout).",
     hCommon: "Most used:", hNone: "No hero data yet — press 🔄 Fetch in 🔭 Scout.",
     aT: "🛡️ Their alliances", aH: ["Alliance", "Power", "Members", "TC max / avg"], aLead: "R4 / R5:",
@@ -31,10 +29,8 @@ const T = {
       hero_power: "英雄", troop_power: "部隊", hero_equip: "英雄裝備", governor_gear_power: "領主裝備", governor_charm_power: "領主魅力", pet_power: "寵物",
       master_power: "大師", research_power: "研究", kills: "擊殺", power_gain_7d: "7 天戰力成長", tc_pushers_7d: "7 天升城鎮中心人數", age_days: "開服天數" },
     ahead: "我們領先", behind: "對方領先",
-    mT: "⚔️ 主力逐名對照", mNote: "強度 = 領主裝備 + 英雄裝備 + 大師戰力（百萬），跟 ⚔️ 用的同一個數字。只算三個排行榜都在前 100 名的人。",
-    mH: ["#", "對方", "我們", "差距"],
     dT: "📋 對方主力明細", dNote: "單位百萬；小數字 = 他在自己王國那個排行榜的名次。",
-    dH: ["玩家", "強度", "英雄裝備", "領主裝備", "魅力", "大師", "部隊", "單一英雄", "寵物"],
+    dH: ["玩家", "英雄裝備", "領主裝備", "魅力", "大師", "部隊", "單一英雄", "寵物"],
     hT: "🦸 對方主力的英雄", hNote: "等級 · ★ 星級 · ⚙️ 專屬裝備（零件）等級。來自每個人自己的資料（🔭 偵察抓的前段玩家）。",
     hCommon: "最常帶：", hNone: "還沒有英雄資料——在 🔭 偵察按 🔄 重新抓取。",
     aT: "🛡️ 對方聯盟", aH: ["聯盟", "戰力", "人數", "城鎮中心 最高／平均"], aLead: "R4／R5：",
@@ -47,10 +43,8 @@ const T = {
       hero_power: "Heróis", troop_power: "Tropas", hero_equip: "Equip. de heróis", governor_gear_power: "Equip. do governador", governor_charm_power: "Amuletos do governador", pet_power: "Mascotes",
       master_power: "Mestres", research_power: "Pesquisa", kills: "Abates", power_gain_7d: "Poder ganho (7 dias)", tc_pushers_7d: "Upgrades de CC (7 dias)", age_days: "Idade do reino (dias)" },
     ahead: "nós na frente", behind: "eles na frente",
-    mT: "⚔️ Lutadores principais, posição a posição", mNote: "Força = Equip. do governador + Equip. de heróis + Poder de mestre (milhões), o mesmo número do ⚔️. Só quem está no top 100 dos três rankings.",
-    mH: ["#", "Eles", "Nós", "Diferença"],
     dT: "📋 Os lutadores principais deles", dNote: "Milhões; o número pequeno = a posição no reino deles nesse ranking.",
-    dH: ["Jogador", "Força", "Equip. heróis", "Equip. gov.", "Amuletos", "Mestre", "Tropas", "Melhor herói", "Mascotes"],
+    dH: ["Jogador", "Equip. heróis", "Equip. gov.", "Amuletos", "Mestre", "Tropas", "Melhor herói", "Mascotes"],
     hT: "🦸 Heróis dos lutadores principais", hNote: "Nível · ★ estrelas · ⚙️ nível da Ferramenta. Do registro de cada jogador (os primeiros do 🔭 Espiar).",
     hCommon: "Mais usados:", hNone: "Ainda sem heróis — aperte 🔄 Buscar no 🔭 Espiar.",
     aT: "🛡️ Alianças deles", aH: ["Aliança", "Poder", "Membros", "CC máx / média"], aLead: "R4 / R5:",
@@ -63,10 +57,8 @@ const T = {
       hero_power: "الأبطال", troop_power: "القوات", hero_equip: "معدات الأبطال", governor_gear_power: "معدات الحاكم", governor_charm_power: "تمائم الحاكم", pet_power: "الحيوانات",
       master_power: "الأساتذة", research_power: "الأبحاث", kills: "القتلى", power_gain_7d: "القوة المكتسبة (7 أيام)", tc_pushers_7d: "ترقيات مركز المدينة (7 أيام)", age_days: "عمر المملكة (أيام)" },
     ahead: "نحن متقدمون", behind: "هم متقدمون",
-    mT: "⚔️ المقاتلون الرئيسيون مرتبة بمرتبة", mNote: "القوة = معدات الحاكم + معدات الأبطال + قوة الأستاذ (بالملايين)، الرقم نفسه في ⚔️. فقط من هم في أفضل 100 في القوائم الثلاث.",
-    mH: ["#", "هم", "نحن", "الفرق"],
     dT: "📋 مقاتلوهم الرئيسيون بالتفصيل", dNote: "بالملايين؛ الرقم الصغير = ترتيبه في مملكته في تلك القائمة.",
-    dH: ["اللاعب", "القوة", "معدات الأبطال", "معدات الحاكم", "التمائم", "الأستاذ", "القوات", "أفضل بطل", "الحيوانات"],
+    dH: ["اللاعب", "معدات الأبطال", "معدات الحاكم", "التمائم", "الأستاذ", "القوات", "أفضل بطل", "الحيوانات"],
     hT: "🦸 أبطال مقاتليهم الرئيسيين", hNote: "المستوى · ★ النجوم · ⚙️ مستوى الأداة. من سجل كل لاعب (أوائل 🔭 الاستطلاع).",
     hCommon: "الأكثر استخدامًا:", hNone: "لا توجد بيانات أبطال بعد — اضغط 🔄 اجلب في 🔭 الاستطلاع.",
     aT: "🛡️ تحالفاتهم", aH: ["التحالف", "القوة", "الأعضاء", "مركز المدينة أعلى / متوسط"], aLead: "R4 / R5:",
@@ -79,10 +71,8 @@ const T = {
       hero_power: "영웅", troop_power: "병력", hero_equip: "영웅 장비", governor_gear_power: "영주 장비", governor_charm_power: "영주 매력", pet_power: "펫",
       master_power: "마스터", research_power: "연구", kills: "처치", power_gain_7d: "7일 전투력 증가", tc_pushers_7d: "7일 도시센터 업그레이드", age_days: "왕국 나이 (일)" },
     ahead: "우리가 앞섬", behind: "상대가 앞섬",
-    mT: "⚔️ 주력 순위별 비교", mNote: "강도 = 영주 장비 + 영웅 장비 + 마스터 전투력 (백만), ⚔️와 같은 숫자. 세 랭킹 모두 상위 100위 안인 사람만.",
-    mH: ["#", "상대", "우리", "차이"],
     dT: "📋 상대 주력 상세", dNote: "단위 백만; 작은 숫자 = 그 랭킹의 자기 왕국 순위.",
-    dH: ["플레이어", "강도", "영웅 장비", "영주 장비", "매력", "마스터", "병력", "최고 영웅", "펫"],
+    dH: ["플레이어", "영웅 장비", "영주 장비", "매력", "마스터", "병력", "최고 영웅", "펫"],
     hT: "🦸 상대 주력의 영웅", hNote: "레벨 · ★ 별 · ⚙️ 전용 장비(부속품) 레벨. 각자 기록에서 (🔭 정찰의 상위 플레이어).",
     hCommon: "가장 많이 씀:", hNone: "아직 영웅 데이터 없음 — 🔭 정찰에서 🔄 가져오기.",
     aT: "🛡️ 상대 연맹", aH: ["연맹", "전투력", "인원", "도시센터 최고 / 평균"], aLead: "R4 / R5:",
@@ -122,8 +112,8 @@ function boardPlayers(snap, kid, scBoards) {
   for (const [board, rows] of Object.entries(scBoards || {})) for (const [rank, id, name, al, score] of rows) put(board, rank, id, name, al, score);
   return P;
 }
-const sOf = (p) => p && B3.every((b) => p.b[b] != null) ? B3.reduce((s, b) => s + p.b[b] / 1e6, 0) : null;
-const ranked = (P) => Object.values(P).filter(sOf).sort((a, b) => sOf(b) - sOf(a));
+/* their players, largest Power first (those not on the Power board follow, by Hero Gear) — an order for reading, not a rating (2026-12-09: no "Strength") */
+const ranked = (P) => Object.values(P).sort((a, b) => (b.b.personal_power || 0) - (a.b.personal_power || 0) || (b.b.hero_equip || 0) - (a.b.hero_equip || 0));
 
 function html(snap) {
   lang = OFFICER.lang || lang;
@@ -150,16 +140,12 @@ function html(snap) {
       <div class="muted" style="font-size:12px;margin-top:4px"><span class="in-good">■</span> ${esc(t("ahead"))} · <span class="in-bad">■</span> ${esc(t("behind"))}</div>`);
   }
 
-  /* ⚔️ rank by rank + 📋 details */
-  const TP = boardPlayers(snap, kid, K.boards), UP = boardPlayers(snap, HOME, null);
-  const tl = ranked(TP), ul = ranked(UP);
+  /* 📋 their players on the boards: each board's own score */
+  const TP = boardPlayers(snap, kid, K.boards);
+  const tl = ranked(TP);
   if (tl.length) {
-    const n = Math.min(20, tl.length);
-    const rows = Array.from({ length: n }, (_, i) => { const a = tl[i], b = ul[i], d = b ? sOf(b) - sOf(a) : null;
-      return `<tr><td>${i + 1}</td><td><bdi data-card="${esc(a.id)}">${esc(a.name)}</bdi> <span class="muted">[${esc(a.al)}]</span> <b>${sOf(a).toFixed(1)}</b></td><td>${b ? `<bdi data-card="${esc(b.id)}">${esc(b.name)}</bdi> <b>${sOf(b).toFixed(1)}</b>` : "—"}</td><td class="${d == null ? "" : d >= 0 ? "in-good" : "in-bad"}">${d == null ? "—" : (d >= 0 ? "+" : "") + d.toFixed(1)}</td></tr>`; }).join("");
-    out += det("in_m", t("mT"), `<div class="muted" style="font-size:12px;margin-bottom:4px">${esc(t("mNote"))}</div><div class="ak-tw"><table class="ak-t in-t"><thead><tr>${t("mH").map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`);
     const cols = ["hero_equip", "gov_gear", "gov_charm", "master_power", "troop_power", "single_hero", "pet_power"];
-    const drow = (p) => `<tr><td><bdi data-card="${esc(p.id)}">${esc(p.name)}</bdi> <span class="muted">[${esc(p.al)}]</span></td><td><b>${sOf(p).toFixed(1)}</b></td>${cols.map((c) => `<td>${M(p.b[c])}${p.rank[c] ? `<small class="muted"> #${p.rank[c]}</small>` : ""}</td>`).join("")}</tr>`;
+    const drow = (p) => `<tr><td><bdi data-card="${esc(p.id)}">${esc(p.name)}</bdi> <span class="muted">[${esc(p.al)}]</span></td>${cols.map((c) => `<td>${M(p.b[c])}${p.rank[c] ? `<small class="muted"> #${p.rank[c]}</small>` : ""}</td>`).join("")}</tr>`;
     out += det("in_d", t("dT"), `<div class="muted" style="font-size:12px;margin-bottom:4px">${esc(t("dNote"))}</div><div class="ak-tw"><table class="ak-t in-t"><thead><tr>${t("dH").map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${tl.slice(0, 20).map(drow).join("")}</tbody></table></div>`);
   }
 
@@ -177,7 +163,7 @@ function html(snap) {
     const chip = (h) => `<span class="in-h">${pic(h)}<b><bdi>${esc(hname(h.name))}</bdi></b><small>Lv${h.level ?? "?"} · ★${h.stars ?? h.star ?? "?"}${h.exclusive_gear_level ? ` · ⚙️${h.exclusive_gear_level}` : ""}</small></span>`;
     out += det("in_h", t("hT"), `<div class="muted" style="font-size:12px;margin-bottom:6px">${esc(t("hNote"))}</div>
       <div class="in-common"><b>${esc(t("hCommon"))}</b> ${common.map(([k, n]) => `<span class="in-tag">${esc(lang === "zh" && HZH[k] ? HZH[k] : k)} ×${n}</span>`).join(" ")}</div>
-      ${withH.slice(0, 15).map(([id, r]) => `<div class="in-hrow"><div class="in-hname"><bdi data-card="${esc(id)}">${esc(r.name)}</bdi> <span class="muted">[${esc(r.al)}]</span>${sOf(TP[id]) ? ` · <b>${sOf(TP[id]).toFixed(1)}</b>` : ""}</div>
+      ${withH.slice(0, 15).map(([id, r]) => `<div class="in-hrow"><div class="in-hname"><bdi data-card="${esc(id)}">${esc(r.name)}</bdi> <span class="muted">[${esc(r.al)}]</span></div>
         <div class="in-hs">${[...r.heroes].sort((a, b) => (a.position ?? 9) - (b.position ?? 9)).map(chip).join("")}</div></div>`).join("")}`);
   } else if (fresh) out += det("in_h", t("hT"), `<div class="muted">${esc(t("hNone"))}</div>`);
 
