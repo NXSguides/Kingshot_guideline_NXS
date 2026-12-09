@@ -21,6 +21,8 @@ function shape(v, d = 0) {
       if (body && Array.isArray(body.heroes) && body.heroes[0]) console.log("   hero gear (item values only, no player): " + JSON.stringify((body.heroes[0].gear || []).slice(0, 2)).slice(0, 1500) + " · exclusive: " + JSON.stringify(body.heroes[0].exclusive_gear || null).slice(0, 600));
       if (body && Array.isArray(body.heroes)) console.log("   hero positions: " + body.heroes.map((h) => h.position).join(",") + " · gear slots: " + body.heroes.map((h) => (h.gear || []).length).join(","));
       if (body && body.troops) console.log("   troops (no name, no id): " + JSON.stringify(body.troops).slice(0, 600));
+      if (body && body.stage != null) console.log(`   kvk (public game schedule): season ${body.season}, stage ${body.stage}, bye ${body.bye}, days ${JSON.stringify((body.days || []).map((d) => [d.day, d.status, d.begin_ts, d.end_ts]))}`);
+      if (body && body.age_seconds != null) console.log(`   age ${body.age_seconds} s, fresh ${body.fresh}, refresh ${body.refresh}`);
       if (body && (body.error || body.message)) console.log(`   message: ${String(body.error || body.message).slice(0, 200)}`);
       if (body && body.board) console.log(`   board ${body.board.key}: limit ${body.board.limit}, count ${body.board.count}, rows ${(body.board.rows || []).length}, captured ${new Date(body.board.captured_at * (body.board.captured_at < 1e12 ? 1000 : 1)).toISOString()}, NXS rows ${(body.board.rows || []).filter((r) => r.alliance_abbr === "NXS").length}`);
       if (body && body.kingdom && Array.isArray(body.kingdom.board_totals)) console.log("   boards: " + body.kingdom.board_totals.map((b) => `${b.type}/${b.key}=${b.label}`).join(" · "));
