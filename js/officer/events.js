@@ -388,6 +388,10 @@ EVENTS["kingdom-transfer"] = { emoji: "🧳", en: "Kingdom Transfer", zh: "王�
   note: "Phase I Pre-Transfer → II Invitational Transfer → III Transfer Opens · Leading Kingdoms take up to 30, Ordinary Kingdoms up to 55", noteZh: "移民前奏 → 移民邀請 → 自由移民 · 強盛王國最多收 30 人、普通王國最多 55 人" };
 /* one-off events with a guide on the site (Sherry 2026-12-02): cycle not known yet → "every" stays 100000 until the next run is seen */
 EVENTS["blizzard-brawl"] = { emoji: "❄️", en: "Blizzard Brawl", zh: "雪域大亂鬥", start: "2026-12-03", every: 100000, days: 2 };
+/* 🐺 Desert Trial (荒野的試煉): first seen 2026-12-09 – 12-11 in the game calendar (Sherry 2026-12-09: wants it on the calendar); cycle not known yet */
+EVENTS["desert-trial"] = { emoji: "🐺", en: "Desert Trial", zh: "荒野的試煉", noGuide: true, start: "2026-12-09", every: 100000, days: 3,
+  note: "Beasts can drop a Clawshard · use it to find the Dreadwolf and rally it (Stamina) to recruit Diana · up to 50 rally rewards a day · mission: initiate 10 event rallies",
+  noteZh: "擊敗野獸有機會掉斷爪 · 用斷爪找出恐狼，發起集結（消耗體力）擊殺可招募狄安娜 · 參與集結的獎勵每天最多 50 次 · 任務：發起 10 次活動集結" };
 EVENTS["governor-duel"] = { emoji: "🤺", en: "Governor Duel", zh: "領主對決", start: "2026-11-15", every: 100000, days: 7,
   note: "Season 1: 11/15 – 11/21 UTC · sign-up on Sunday", noteZh: "第一季：11/15 – 11/21 UTC · 週日報名" };
 /* ⚒️ 軍備競演 / 🎖️ 士官計畫 — cycles from Sherry's ranking mails (2026-11-18; a mail arrives at 00:00 UTC right after the 2 days):

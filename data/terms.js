@@ -545,8 +545,8 @@ const TERMS = [
  {
   "cat": "Desert Trial",
   "rows": [
-   ["Desert Trial", "荒野的試煉", "황야의 시련", "Wüsten Prüfung", "Épreuve du Désert", "Provação do Deserto", "Bozkır İmtihanı", "Desert Trial", "Испытание пустыни", "บททดสอบทะเลทราย", "اختبار الصحراء", "Prueba del Desierto", "German writes it with a space ('Wüsten Prüfung'), as in the game. Chinese 荒野 also appears as Badland in the Viking rules. ES: seen in brackets inside the Clawshard tooltip."],
-   ["Dreadwolf", "恐狼", "스케어 울프", "Höllenwolf", "Loup Redoutable", "Lobo Medonho", "Korkunç Kurt", "Netherfiend", "Ужасный волк", "หมาป่าสยองขวัญ", "الذئب المخيف", "Lobo Aterrador", "Indonesian text says [Netherfiend]. ES: seen in brackets inside the Clawshard tooltip."],
+   ["Desert Trial", "荒野的試煉", "황야의 시련", "Wüsten Prüfung", "Épreuve du Désert", "Provação do Deserto", "Bozkır İmtihanı", "Tantangan Gurun", "Испытание пустыни", "บททดสอบทะเลทราย", "اختبار الصحراء", "Prueba del Desierto", "German writes it with a space ('Wüsten Prüfung'), as in the game. Chinese 荒野 also appears as Badland in the Viking rules. ES: seen in brackets inside the Clawshard tooltip."],
+   ["Dreadwolf", "恐狼", "스케어 울프", "Höllenwolf", "Loup Redoutable", "Lobo Medonho", "Korkunç Kurt", "Dreadwolf", "Ужасный волк", "หมาป่าสยองขวัญ", "الذئب المخيف", "Lobo Aterrador", "Indonesian: the button says Dreadwolf (Temukan Dreadwolf), the rules text says Netherfiend. ES: seen in brackets inside the Clawshard tooltip. All 12 checked on the event page 2026-12-09."],
    ["Nightmare", "夢魘", "나이트메어", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Seen only in the Chinese and Korean descriptions."]
   ]
  },
