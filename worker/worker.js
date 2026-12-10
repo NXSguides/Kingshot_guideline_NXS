@@ -521,6 +521,7 @@ NEWER TOOLS (officers)
 [move] - 🚚 Move (搬家, its own tab): only admins see it unless the 👥 table gives it. Load the moving plan: Kingshot Mapper (ksmapper.pages.dev) → Export → CSV file, cities labelled with member names (a .json from another planner also works; with several alliances in one file, ours is found by colour), "🧭 Move steps" (搬家步驟) and the moving table: each member's current X:Y → new spot (tap to copy), ✓ Moved, progress bar, "Only not moved yet". A member whose current position in 👥 Member positions already equals the new spot gets ✅ automatically. "➕ Add / change a spot" gives someone a spot or moves them; their old spot becomes free. "🧭 Move steps" lists the plan in order from the banner labels in the CSV: road R1… → early hive banners P1… / take down KILL banners → move the HQ → stage 1 S1-… → BT2-side members move → stage 2 S2-… → BT1-side members move → Bear Traps last; ▶ marks the current step. ✅ comes by itself when the map already shows it (our banner standing at that X Y on 🗺️ Map, the HQ / a Bear Trap / a member already at the new X Y); officers with the move edit right tap an item to tick it by hand, then 💾 Save. Under the steps: banners standing + blueprint banners still to build against the 285 limit, with a warning to take down old banners first when it is over. Blueprint CSV labels on banners: R1… road, P1… early hive banners, S1-1… stage 1, S2-1… stage 2, "KILL TTT" = another alliance's banner to take down; Bear Traps labelled "Bear Trap 1" / "Bear Trap 2".
 [board] - 💬 Board: in a post, the reader's own @name and @all show in a different colour from the other mentions, so a person finds their own name in a long list.
 [board] - 🗄️ BOARD BACKUP (留言板備份, 2026-12-10, Sherry: the board is stored on the site's server, not on GitHub, so it gets its own safety net): (1) SENDING: a message is cleared from the box only after the server confirmed it — if sending fails the text stays in the box with the error, and an unsent draft is also kept on that device. (2) DAILY COPY: once a day the server copies every topic and message (text), kept 30 days. (3) DELETED ITEMS: a deleted message or a whole deleted topic (with its pictures) is kept 400 days. Admins have a folded "🗄️ Deleted (kept 400 days)" card under the topic list: each entry shows the topic title or the start of the message, who wrote it and when it was deleted, with ↩︎ Restore (asks once more). A single message whose topic was deleted too cannot go back alone — restore the topic. Non-admins who lost something: ask an admin.
+[board] - 😀 REACTIONS (表情符號, 2026-12-10, Sherry): every message has a small "😀＋" button; it opens a panel of emoji (faces, hands, hearts, ✅ ❌ 💯 🔥, game ones like ⚔️ 🛡️ 🏹 🐻 👑 …) — tap one to put it on the message. The reactions show under the message as chips with a count ("👍 3"); your own are highlighted, tap a chip to add yours or take it off, and hold / hover a chip to see who reacted. Everyone who can read the board may react, view-only officers too. A reaction does not notify anyone, does not mark the topic unread and does not move it up — it is a quick "seen / agree" without writing a reply. Up to 20 different emoji on one message.
 [board] - 🟢 IN PROGRESS + TOPIC DESCRIPTION (2026-12-10, Sherry): (1) IN PROGRESS: open a topic (or sub-topic) → "🟢 Mark as in progress" under its title = "we still need to discuss this". It then shows a 🟢 In progress badge in the topic list, in the big topic's Sub-topics card (in-progress ones are listed first, 🔨 decided ones last) and next to its own title; several can be in progress at the same time. "Remove in progress" takes it off; setting a 🔨 decision takes it off by itself. Anyone who may post can set it. (2) DESCRIPTION: the opening message of a topic is shown directly under the title as the topic's description — above the pins, the decision and the Sub-topics card — and the replies come below. It is still an ordinary message (edit, translate, pin work the same).
 [board] - 🗂️ SUB-TOPICS (小主題, 2026-12-10, Sherry: a big subject like "GEN 4" splits into several discussions running at the same time): a topic can hold sub-topics, one level deep. Open the big topic → the "Sub-topics" card lists them (still open ones first, 🔨 decided ones last; each shows its reply count and a dot when unread) with "➕ New sub-topic". An existing topic can be moved: open it → "Move under…" → pick the big topic (or "— top level —" to take it out); a topic that has sub-topics cannot be moved under another. The topic list shows only big topics, with "N sub-topics" on the line; it is marked unread and moves up when any of its sub-topics has something new. Inside a sub-topic the back button goes to its big topic. Sub-topics marked 🟢 in progress come first. Deleting a big topic puts its sub-topics back on the top level. Anyone who may post can create and move.
 [board] - 📌 PINS (釘選, 2026-12-10, Sherry): two kinds. (1) PIN A TOPIC: open the topic → "📌 Pin topic to top" under its title; pinned topics stay at the top of the topic list with a 📌 in front of the title, above the others whatever their last activity ("Unpin topic" puts it back). (2) PIN A MESSAGE: every message has "📌 Pin"; pinned messages (up to 5 per topic — unpin one to pin another) are shown as small 📌 lines right under the topic title (one line each, since 2026-12-10 — no longer a big card), for what is being worked on right now; tap a line to jump to the message, the ✕ at its end unpins it. Anyone who may post can pin and unpin; view-only officers see the pins. This is separate from "🔨 Set as decision" (one message per topic, the final outcome; its sign changed from 📌 to 🔨 on 2026-12-10 so 📌 only means a pin: 🔨 Decided on a topic in the list; inside the topic the decided message itself gets a 🔨 frame with "🔨 Decision · set by …" on top — it is not copied into a separate card any more — and one small 🔨 line under the title jumps to it). A deleted message leaves the pins by itself.
@@ -1285,6 +1286,7 @@ export class PushTimers extends DurableObject {
     try { this.sql.exec(`ALTER TABLE bt ADD COLUMN pins TEXT`); } catch (e) {}
     try { this.sql.exec(`ALTER TABLE bt ADD COLUMN par TEXT`); } catch (e) {}
     try { this.sql.exec(`ALTER TABLE bt ADD COLUMN act INTEGER`); } catch (e) {}   // 🟢 in progress (2026-12-10): when someone marked the topic "we still need to discuss this" (0 / null = not); setting a 🔨 decision clears it   // 🗂️ sub-topics (2026-12-10): the id of the big topic this one sits under (one level only)
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS brx (pid TEXT, uid TEXT, emo TEXT, at INTEGER, PRIMARY KEY (pid, uid, emo))`);   // 😀 reactions on board messages (2026-12-10): who put which emoji on which message
     this.sql.exec(`CREATE TABLE IF NOT EXISTS bimg (id TEXT PRIMARY KEY, data TEXT, at INTEGER)`);   // 🖼️ board pictures (data URLs, made small on the phone first)
     // 📊 shared Ranking plans (moved off GitHub 2026-10-30): one row per plan + every saved version (newest 150 per plan)
     this.sql.exec(`CREATE TABLE IF NOT EXISTS rp (id TEXT PRIMARY KEY, data TEXT, v INTEGER, at INTEGER)`);
@@ -1339,6 +1341,9 @@ export class PushTimers extends DurableObject {
     const t = [...this.sql.exec(`SELECT * FROM bt WHERE id = ?`, id)][0];
     if (!t) return null;
     const posts = [...this.sql.exec(`SELECT * FROM bp WHERE tid = ? ORDER BY at`, id)].map((r) => { let m = null; try { m = r.meta ? JSON.parse(r.meta) : null; } catch (e) {} return { id: r.id, by: JSON.parse(r.by), at: r.at, txt: JSON.parse(r.txt), ed: r.ed || 0, ...(m ? { meta: m } : {}) }; });
+    /* 😀 reactions: rx = { emoji: [user id, …] } on each message that has any, in the order the emoji was first used there */
+    const rx = {}; for (const r of this.sql.exec(`SELECT x.pid, x.uid, x.emo FROM brx x JOIN bp p ON p.id = x.pid WHERE p.tid = ? ORDER BY x.at`, id)) ((rx[r.pid] = rx[r.pid] || {})[r.emo] = rx[r.pid][r.emo] || []).push(r.uid);
+    for (const p of posts) if (rx[p.id]) p.rx = rx[p.id];
     let pins = []; try { pins = (JSON.parse(t.pins || "[]") || []).filter((id) => posts.some((p) => p.id === id)); } catch (e) {}   // a deleted message drops out of the pins by itself
     return { id: t.id, title: JSON.parse(t.title), by: JSON.parse(t.by), at: t.at, last: t.last, dec: t.dec || null, dby: t.dby ? JSON.parse(t.dby) : null, dat: t.dat || 0, pin: t.pin || 0, act: t.act || 0, pins, posts,
       par: t.par || null, parTitle: t.par ? (() => { const p = [...this.sql.exec(`SELECT title FROM bt WHERE id = ?`, t.par)][0]; return p ? JSON.parse(p.title) : null; })() : null,
@@ -1397,6 +1402,14 @@ export class PushTimers extends DurableObject {
     this.sql.exec(`UPDATE bt SET par = ? WHERE id = ?`, par ? String(par) : null, tid); return this.boardThread(tid);
   }
   /* 📌 pin a topic to the top of the list / pin up to 5 messages at the top of their topic (Sherry 2026-12-10). Returns the topic, null when gone, "max" at 5. */
+  /* 😀 put an emoji on a message / take it off. At most 20 different emoji on one message. Does not count as activity (the topic's "last" and unread dots stay as they are). */
+  boardReact(pid, uid, emo, on) {
+    const p = this.boardPost(pid); if (!p) return null;
+    if (!on) this.sql.exec(`DELETE FROM brx WHERE pid = ? AND uid = ? AND emo = ?`, pid, uid, emo);
+    else { const kinds = [...this.sql.exec(`SELECT DISTINCT emo FROM brx WHERE pid = ?`, pid)].map((r) => r.emo); if (!kinds.includes(emo) && kinds.length >= 20) return "max";
+      this.sql.exec(`INSERT OR IGNORE INTO brx (pid, uid, emo, at) VALUES (?, ?, ?, ?)`, pid, uid, emo, Date.now()); }
+    return this.boardThread(p.tid);
+  }
   boardAct(tid, on) { this.sql.exec(`UPDATE bt SET act = ? WHERE id = ?`, on ? Date.now() : 0, tid); return this.boardThread(tid); }   // 🟢 in progress on / off
   boardPinTopic(tid, on) { this.sql.exec(`UPDATE bt SET pin = ? WHERE id = ?`, on ? Date.now() : 0, tid); return this.boardThread(tid); }
   boardPinPost(tid, pid, on) {
@@ -1460,11 +1473,13 @@ export class PushTimers extends DurableObject {
     if (first && first.id === pid) {   // the opening message → the whole topic goes
       this.boardKeep([...this.sql.exec(`SELECT * FROM bt WHERE id = ?`, p.tid)][0], [...this.sql.exec(`SELECT * FROM bp WHERE tid = ?`, p.tid)]);   // 🗄️ kept 400 days
       this.boardImgDrop([...this.sql.exec(`SELECT meta FROM bp WHERE tid = ?`, p.tid)].map((r) => { try { return JSON.parse(r.meta); } catch (e) { return null; } }));
+      this.sql.exec(`DELETE FROM brx WHERE pid IN (SELECT id FROM bp WHERE tid = ?)`, p.tid);
       this.sql.exec(`DELETE FROM bp WHERE tid = ?`, p.tid); this.sql.exec(`DELETE FROM bt WHERE id = ?`, p.tid); this.sql.exec(`UPDATE bt SET par = NULL WHERE par = ?`, p.tid); return { gone: true };   // its sub-topics go back to the top level
     }
     this.boardKeep(null, [...this.sql.exec(`SELECT * FROM bp WHERE id = ?`, pid)]);   // 🗄️ kept 400 days
     this.boardImgDrop([p.meta]);
     this.sql.exec(`DELETE FROM bp WHERE id = ?`, pid);
+    this.sql.exec(`DELETE FROM brx WHERE pid = ?`, pid);
     this.sql.exec(`UPDATE bt SET n = n - 1, dec = CASE WHEN dec = ? THEN NULL ELSE dec END WHERE id = ?`, pid, p.tid);
     return { topic: this.boardThread(p.tid) };
   }
@@ -2348,6 +2363,14 @@ async function boardRoute(env, ctx, stub, user, body, token, mayPost, perms) {
   const since = +body.since || 0, stamp = await boardStamp(env);
   if ((op === "list" || op === "get") && since && stamp && stamp <= since) return ok({ unchanged: true, stamp });
   if (op === "img") { const d = await stub.boardImg(String(body.id || "")); return d ? ok({ data: d }) : json({ error: "gone", token }, 404); }   // 🖼️ anyone who can read
+  /* 😀 reactions: everyone who can read the board may react, view-only officers too */
+  if (op === "react") { try {   // (stands before "write" and "p" of this function are declared → its own lookup and try / catch)
+    const emo = String(body.emo || ""), p = body.post ? await stub.boardPost(String(body.post)) : null; if (!p) return json({ error: "gone" }, 404);
+    if (!emo || emo.length > 16 || !/^(?:\p{Extended_Pictographic}|\p{Emoji_Component}|\u200d|\ufe0f)+$/u.test(emo) || !/\p{Extended_Pictographic}/u.test(emo)) return json({ error: "bad request", token }, 400);
+    const t = await stub.boardReact(p.id, user.id, emo, !!body.on);
+    if (t === "max") return json({ error: "rx_max", token }, 400);
+    return t ? ok({ topic: t, stamp: await boardTouch(env) }) : json({ error: "gone" }, 404);
+  } catch (e) { return json({ error: /limit|exceed|quota|allow/i.test(String(e && e.message)) ? "db_limit" : "db", token }, 500); } }
   if (!mayPost && op !== "list" && op !== "get" && op !== "tr") {
     // 💬 (switch on the 👥 tab) a view-only officer may reply in a topic where someone @'d or assigned them
     let okReply = false;

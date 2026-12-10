@@ -22,6 +22,7 @@ const board = (b) => { const ok = (o) => ({ ok: true, token: "t", stamp: ++stamp
   if (b.op === "get") { const t = thread(b.id); return t ? ok({ topic: t }) : { error: "gone" }; }
   if (b.op === "new") { const id = rid(), now = Date.now() + seq; const up = b.par && T.get(b.par); T.set(id, { id, title: tx(b.title), by: ME, at: now, last: now, dec: null, dby: null, dat: 0, pin: 0, act: 0, pins: [], par: up && !up.par ? up.id : null, posts: [{ id: rid(), by: ME, at: now, txt: tx(b.text), ed: 0, meta: null }] }); return ok({ topic: thread(id), translated: true }); }
   if (b.op === "reply") { const t = T.get(b.id); t.posts.push({ id: rid(), by: ME, at: Date.now() + seq, txt: tx(b.text), ed: 0, meta: null }); t.last = Date.now() + seq; return ok({ topic: thread(b.id), translated: true }); }
+  if (b.op === "react") { const t = find(b.post), p = t.posts.find((x) => x.id === b.post); p.rx = p.rx || {}; const l = (p.rx[b.emo] || []).filter((x) => x !== ME.id); if (b.on) l.push(ME.id); if (l.length) p.rx[b.emo] = l; else delete p.rx[b.emo]; return ok({ topic: thread(t.id) }); }
   if (b.op === "active") { T.get(b.id).act = b.on ? Date.now() : 0; return ok({ topic: thread(b.id) }); }
   if (b.op === "pintopic") { T.get(b.id).pin = b.on ? Date.now() : 0; return ok({ topic: thread(b.id) }); }
   if (b.op === "pinpost") { const t = find(b.post); t.pins = t.pins.filter((x) => x !== b.post); if (b.on) t.pins.push(b.post); return ok({ topic: thread(t.id) }); }
@@ -50,6 +51,9 @@ const newTopic = async (title, text) => { await page.fill("#bd_newTitle", title)
 await page.goto(BASE + "/officer-x7k2p9.html#board", { waitUntil: "load" }); await page.waitForTimeout(1500);
 await must("new topic opens", async () => { await page.click("#bd_newBtn"); await newTopic("GEN 4", "Arrives around Dec 21."); return (await txt("#bd_tTitle")) === "GEN 4"; });
 await must("reply shows", async () => { await page.fill("#bd_replyText", "second message"); await page.click("#bd_replyPost"); await page.waitForTimeout(500); return (await page.locator("#bd_first .bd-post").count()) === 1 && (await page.locator("#bd_posts .bd-post").count()) === 1; });
+await must("react: open the panel, pick 👍 → a chip with 1; tap the chip → gone", async () => { await page.click("#bd_first .bd-rxadd"); await page.waitForTimeout(300); await page.click('#bd_first .bd-rxpanel [data-emo="👍"]'); await page.waitForTimeout(500);
+  if ((await page.locator("#bd_first .bd-rxc.on").count()) !== 1 || !/👍\s*1/.test(await txt("#bd_first .bd-rxc.on")) || (await page.locator("#bd_first .bd-rxpanel").count()) !== 0) return false;
+  await page.click("#bd_first .bd-rxc.on"); await page.waitForTimeout(500); return (await page.locator("#bd_first .bd-rxc.on").count()) === 0; });
 await must("pin a message → Pinned card", async () => { await page.locator("#bd_posts [data-pin]").last().click(); await page.waitForTimeout(500); return (await page.locator("#bd_pins .bd-pin").count()) === 1; });
 await must("unpin from the card", async () => { await page.click("#bd_pins [data-pin]"); await page.waitForTimeout(500); return (await page.locator("#bd_pins").count()) === 0; });
 await must("pin the topic", async () => { await page.click("#bd_tpin"); await page.waitForTimeout(500); return (await page.locator("#bd_tpin.on").count()) === 1; });
