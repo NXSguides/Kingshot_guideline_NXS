@@ -1411,6 +1411,10 @@ const timersOn = () => true;   // ⏰ open to everyone (2026-10-16)
 const timersOnOld = () => { try { return !!localStorage.getItem("nxs-timers-beta") || !!localStorage.getItem("nxs-discord-v1") || !!(JSON.parse(localStorage.getItem("nxs-post-v1") || "{}").pw); } catch (e) { return false; } };
 const BT_LINK = { en: "🧮 BT calculator", zh: "🧮 BT 計算器", ko: "🧮 BT 계산기", de: "🧮 BT-Rechner", fr: "🧮 Calculateur BT", pt: "🧮 Calculadora BT", es: "🧮 Calculadora BT",
   tr: "🧮 BT hesaplayıcı", id: "🧮 Kalkulator BT", ru: "🧮 Калькулятор BT", th: "🧮 เครื่องคำนวณ BT", ar: "🧮 حاسبة BT" };
+/* 🧮 the rally calculator (bear-calculator.html: 🐻 Bear Hunt + 🪓 Viking Vengeance tabs, 2026-12-10): linked from both guides and from the Viking row of This week */
+const CALC_LINK = { en: "🧮 Rally calculator", zh: "🧮 集結計算機", ko: "🧮 집결 계산기", de: "🧮 Rally-Rechner", fr: "🧮 Calculateur de ralliement", pt: "🧮 Calculadora de rally", es: "🧮 Calculadora de ataque conjunto",
+  tr: "🧮 Seferberlik hesaplayıcı", id: "🧮 Kalkulator reli", ru: "🧮 Калькулятор рейда", th: "🧮 เครื่องคำนวณทีมระดมพล", ar: "🧮 حاسبة الحشد" };
+const CALC_TAB = { "bear-hunt": "bear", "viking-vengeance": "viking" };
 function todayCardHtml() {
   const DAY = 86400000, now = Date.now(), today = Math.floor(now / DAY) * DAY;
   const fill = (str, v) => str.replace(/\{(\w+)\}/g, (m, k) => (v[k] ?? m));
@@ -1457,12 +1461,12 @@ function todayCardHtml() {
       <span class="td-main"><b dir="auto">${escapeHtml(it.name)}</b><span class="td-meta">${meta}</span></span><span class="arrow">›</span></button>`;
     const g = GUIDES[it.key];
     return `<button type="button" class="td-row" onclick="switchGuide('${it.key}')"><span class="emoji">${it.repair ? REPAIR_EMOJI : it.prep ? g.emoji : (PHASED[it.key] || {}).fight || g.emoji}</span>
-      <span class="td-main"><b dir="auto">${escapeHtml(t(g.name))}</b><span class="td-meta">${meta}${it.repair ? " · " + escapeHtml(t(CAL_TXT.repair)) : it.prep ? " · " + escapeHtml(t(CAL_TXT.prepPhase)) : ""}</span>${it.repair || it.prep ? "" : times(it.key, it.day)}${it.bt ? `<span class="td-bt" role="link" tabindex="0" onclick="event.stopPropagation();location.href='./bear-calculator.html'">${escapeHtml(t(BT_LINK))}</span>` : ""}</span><span class="arrow">›</span></button>`; };
+      <span class="td-main"><b dir="auto">${escapeHtml(t(g.name))}</b><span class="td-meta">${meta}${it.repair ? " · " + escapeHtml(t(CAL_TXT.repair)) : it.prep ? " · " + escapeHtml(t(CAL_TXT.prepPhase)) : ""}</span>${it.repair || it.prep ? "" : times(it.key, it.day)}${it.bt ? `<span class="td-bt" role="link" tabindex="0" onclick="event.stopPropagation();location.href='./bear-calculator.html#${CALC_TAB[it.key] || "bear"}'">${escapeHtml(t(it.key === "viking-vengeance" ? CALC_LINK : BT_LINK))}</span>` : ""}</span><span class="arrow">›</span></button>`; };
   const when = (u) => u === 1 ? t(TODAY_TXT.tomorrow) : fill(t(TODAY_TXT.inDays), { n: u });
   let h = `<div class="today-card"><div class="td-title">${escapeHtml(t(TODAY_TXT.title))}</div>`;
   if (!nowItems.length && !soon.length) h += `<div class="td-none">${escapeHtml(t(TODAY_TXT.none))}</div>`;
   // 🧮 on a Bear Hunt day its row also links to the bear calculator (for now: browsers that have ⏰ timers; later everyone)
-  if (nowItems.length) h += `<div class="td-h">${escapeHtml(t(TODAY_TXT.now))}</div>` + nowItems.map((it) => row({ ...it, bt: it.key === "bear-hunt" && timersOn() }, it.days > 1 ? escapeHtml(fill(t(TODAY_TXT.day), { n: it.day, d: it.days })) : escapeHtml(t(TODAY_TXT.today)))).join("");
+  if (nowItems.length) h += `<div class="td-h">${escapeHtml(t(TODAY_TXT.now))}</div>` + nowItems.map((it) => row({ ...it, bt: !!CALC_TAB[it.key] && timersOn() }, it.days > 1 ? escapeHtml(fill(t(TODAY_TXT.day), { n: it.day, d: it.days })) : escapeHtml(t(TODAY_TXT.today)))).join("");
   if (also.length) h += `<div class="td-also">${escapeHtml(t(TODAY_TXT.also))} ${also.map((it) => `<span class="td-chip">${it.emoji} ${escapeHtml(it.name)} <small>${it.day}/${it.days}</small></span>`).join(" ")}</div>`;
   // coming up: one line per day, events starting that day side by side (short — the 📆 calendar has the details)
   const chip = (it) => { const name = it.note ? it.name : it.ann !== undefined ? it.name : t(GUIDES[it.key].name), em = it.note || it.ann !== undefined ? it.emoji : GUIDES[it.key].emoji;
@@ -1489,7 +1493,7 @@ function renderDoc() {
     ${back ? `<span class="arrow" style="margin:0">‹</span>` : ""}<span class="emoji">${g.emoji}</span><span dir="auto">${escapeHtml(t(g.name))}</span>${back ? "" : `<span class="arrow">›</span>`}</button>`; };
   const kids = Object.keys(GUIDES).filter((k) => GUIDES[k].parent === currentGuide);
   const back = guide.parent && GUIDES[guide.parent] ? btn(guide.parent, true) : "";
-  doc.innerHTML = (currentGuide === HOME_GUIDE ? todayCardHtml() : "") + back + `<div class="doc-title"><span class="emoji">${currentGuide === HOME_GUIDE ? "📢" : guide.emoji}</span><span>${escapeHtml(s.title)}</span></div>` + kids.map((k) => btn(k)).join("") + keyPointsHtml() + (currentGuide === "formations-rally-tips" ? ratioCardHtml() : "");
+  doc.innerHTML = (currentGuide === HOME_GUIDE ? todayCardHtml() : "") + back + `<div class="doc-title"><span class="emoji">${currentGuide === HOME_GUIDE ? "📢" : guide.emoji}</span><span>${escapeHtml(s.title)}</span></div>` + (CALC_TAB[currentGuide] ? `<a class="kvk-plan-link" id="calcLink" href="bear-calculator.html#${CALC_TAB[currentGuide]}" dir="auto">${escapeHtml(t(CALC_LINK))}</a>` : "") + kids.map((k) => btn(k)).join("") + keyPointsHtml() + (currentGuide === "formations-rally-tips" ? ratioCardHtml() : "");
   // General Tips: the daily checklist sits on top as a card you can tick (cleared at 00:00 UTC)
   const daily = currentGuide === DAILY_GUIDE ? dailySection(s) : null;
   if (daily) doc.insertAdjacentHTML("beforeend", dailyCardHtml(daily));

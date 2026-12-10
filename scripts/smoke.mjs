@@ -73,6 +73,16 @@ if (chip) { await chip.click().catch(() => {}); await page.waitForTimeout(400); 
 /* 2. bear calculator (the KvK calculators were replaced by a link to Kingshot Optimizer, 2026-12-05) */
 await open("/bear-calculator.html");
 if (!(await page.$eval("#bt_title", (e) => e.textContent.trim()).catch(() => ""))) errors.push("bear calculator: no title (bt.js did not start)");
+/* 🧮 the calculator must give the spreadsheet's own numbers (AUTO BEAR RALLY v2, the values saved in the file) — its logic is copied cell by cell */
+{ const bad = await page.evaluate(() => { const c = OFFICER_PAGES.bt.calc, near = (a, b) => Math.abs(a - b) < 0.01;
+    const r = c({ tr: [[253609, 47448, 0], [254209, 47487, 0], [323808, 86931, 0]], trainCap: 874, trainN: "", noHero: 84800, heroInc: 13470, dance: 10, savage: 9, rallyBuff: false, castle: false, castleInc: 2500, rally: 966910,
+      bear: { main: true, join: 4, heroes: [3, 3, 3, 3, 3, 0, 0], minInf: 3, minCav: 5, max: "" }, vik: { hq: true, join: 6, heroes: [3, 3, 3, 3, 3, 2], hqHeroes: 1, maxInf: 60, max: "", hqMax: 76000 } });
+    const want = [[r.bearRally, 1266910], [r.bear.rows.length, 5], [r.bear.rows[0].M, 152210], [r.bear.rows[0].q[0], 4566.3], [r.bear.rows[0].q[1], 60884], [r.bear.rows[0].q[2], 82193.4], [r.bear.sum[0], 22831.5], [r.bear.sum[1], 304420], [r.bear.sum[2], 410967],
+      [r.vik.rows[0].M, 125210], [r.vik.rows[0].q[0], 51336.1], [r.vik.rows[5].M, 111740], [r.vik.rows[5].q[1], 50283], [r.vik.sum[0], 306963.5], [r.vik.hq.N, 76000], [r.vik.hq.q[0], 45204.2], [r.vik.hq.q[1], 30365.43]];
+    return want.filter(([a, b]) => !near(a, b)).map(([a, b]) => a + "≠" + b).join(" "); }).catch((e) => String(e));
+  if (bad) errors.push("rally calculator: not the spreadsheet's numbers — " + bad); }
+await open("/bear-calculator.html#viking");
+if (!(await page.$eval("#bt_tabVik", (e) => e.classList.contains("primary")).catch(() => false))) errors.push("rally calculator: #viking did not open the Viking tab");
 
 /* 3. officer page: every tab must at least render without throwing (the data stays locked — no password in CI) */
 await open("/officer-x7k2p9.html");

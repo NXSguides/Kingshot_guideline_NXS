@@ -1,288 +1,239 @@
-/* 🐻 Bear calculator — used by the public page bear-calculator.html (which gives it OFFICER.lang / OFFICER.util / OFFICER_PAGES);
-   the officer page's old #bt link now opens that page. */
-/* ===== 🐻 Bear calc: split your troops between your Bear Hunt rally and your marches.
-   Manual: % sliders per formation (rally = your rally capacity, marches = the join limit); a slider stops when its
-   formation is full or that troop type runs out. Auto fills the formations, and they stay adjustable by hand.
-   Only on this device (browser storage); nothing is uploaded. ===== */
+/* 🧮 Rally calculator (🐻 Bear Hunt + 🪓 Viking Vengeance) — the public page bear-calculator.html, which gives it OFFICER.lang / OFFICER.util / OFFICER_PAGES.
+   2026-12-10 (Sherry): the whole calculator was replaced by the method of a member's spreadsheet ("AUTO BEAR RALLY v2"). Its logic is copied
+   EXACTLY — cell by cell, the cell names are in the comments of calc() — including the things we still have to ask its author about (ratios are
+   rounded UP, so a type can come out slightly above what you own; "training" adds the same number to all three troop types; the Viking totals do
+   not count the HQ squad). Change the maths only after that talk. The old calculator (sliders, auto split, generation presets) is gone.
+   Everything stays in this browser (localStorage); nothing is uploaded. */
 (function () {
 const $ = (id) => document.getElementById(id);
 const esc = OFFICER.util.esc;
-const LS = "nxs-bt-v2";
-const DEF = { troops: ["", "", ""], rally: "", join: 90000,   // rally: everyone's own number (no default); join limit 90,000
-  auto: { rr: [20, 40, 40], fixN: 1, fix: [10, 10, 80], hero: 2, noHero: 2, minPct: 5, tot: "" },
-  f: [{ k: "rally", c: [0, 0, 0] }] };
-let S = JSON.parse(JSON.stringify(DEF));
-fetch("data/limits.json?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => {   // Bear Hunt join limit from the Troop limits setting
-  if (!d || !(+d.bear > 0)) return; DEF.join = +d.bear;
-  let saved = null; try { saved = JSON.parse(localStorage.getItem(LS)); } catch (e) {}
-  if (!saved || !saved.join || +saved.join === 90000) { S.join = +d.bear; if ($("bt_join")) { $("bt_join").value = S.join; } }
-}).catch(() => {});
-try { const o = JSON.parse(localStorage.getItem(LS)); if (o && o.f) S = { ...S, ...o, auto: { ...DEF.auto, ...(o.auto || {}) } }; } catch (e) {}
-try { const old = JSON.parse(localStorage.getItem("nxs-bt-v1")); if (old && !localStorage.getItem(LS)) { S.troops = old.troops || S.troops; S.rally = old.rally || S.rally; S.join = old.march || S.join; } } catch (e) {}
-if (!S.f.length || S.f[0].k !== "rally") S.f.unshift({ k: "rally", c: [0, 0, 0] });
+const LS = "nxs-bt-v3";
+const DEF = { tab: "bear",
+  tr: [["", "", ""], ["", "", ""], ["", "", ""]],   // infantry / cavalry / archers × T10 / T9 / other
+  trainCap: "", trainN: "",                          // C9 × C10 → "EXTRA", added to each of the three types
+  noHero: "", heroInc: "",                           // C13, C14
+  dance: 0, savage: 0,                               // Valora: Dance of the Hunt (rally +30,000 / Lv → C15), Savage Advantage (own squad +3,000 / Lv → C16)
+  rallyBuff: false, castle: false, castleInc: 2500,  // C17, C18, C19
+  rally: "",                                         // C12 (only shown: Bear rally size = C12 + C15)
+  bear: { main: true, join: 4, heroes: [3, 3, 3, 3, 3, 3, 3], minInf: 3, minCav: 5, max: "" },                 // K3, K4, L7:L13, T3, T4, W3
+  vik: { hq: true, join: 6, heroes: [3, 3, 3, 3, 3, 3], hqHeroes: 1, maxInf: 60, max: "", hqMax: 76000 } };    // K17, K18, L21:L26, L29, T17, W17, W18
+let S = JSON.parse(JSON.stringify(DEF)), LIM = {};
+try { const o = JSON.parse(localStorage.getItem(LS)); if (o && o.tr) S = { ...S, ...o, bear: { ...DEF.bear, ...(o.bear || {}) }, vik: { ...DEF.vik, ...(o.vik || {}) } }; } catch (e) {}
+try { if (!localStorage.getItem(LS)) { const old = JSON.parse(localStorage.getItem("nxs-bt-v2"));   // the old calculator's numbers: troop totals go to "other", rally number and Valora level stay
+  if (old) { (old.troops || []).forEach((v, i) => { if (+v > 0 && S.tr[i]) S.tr[i][2] = +v; }); if (+old.rally > 0) S.rally = +old.rally; if (+old.savage > 0) S.savage = +old.savage; } } } catch (e) {}
+fetch("data/limits.json?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => { if (d) { LIM = d; if ($("bt_out")) render(); } }).catch(() => {});
 let lang = OFFICER.lang;
-const TX = { ko: {"title": "🐻 자이언트 베어 사냥 부대 편성", "sub": "내 병력을 집결과 행군 부대에 나눠 배치합니다. 이 기기에만 저장됩니다.", "hTroops": "내 병력과 한도", "inf": "보병", "cav": "기병", "arc": "궁병", "rally": "내 집결에 들어가는 내 병력 (베라 제외)", "join": "집결 참여: 최대 병력", "hVal": "베라 (자이언트 베어 사냥 거장) — 위 집결 수치에 베라가 포함되지 않은 경우에만", "savage": "베라 스킬: 자이언트 베어 사냥 행군 수용량 (집결 내 내 부대에 레벨당 +3,000 — 참여자까지 포함하는 전체 집결 규모가 아님)", "locked": "미해금", "eff": "아래에 적용되는 자이언트 베어 사냥 규모: 집결 {r} · 행군 부대당 {j}", "hAuto": "⚡ 자동 분배", "autoNote": "아래 편성을 채웁니다 (기존 편성을 대체). 이후에도 모두 직접 드래그할 수 있습니다.", "rr": "집결 비율", "fix": "고정 비율 부대", "fixAuto": "가능한 만큼", "pre": "집결 대장 구성 (자이언트 베어 사냥 가이드)", "preNone": "— 내 비율 —", "preGen": "제{n}세대", "tag_best": "최적", "tag_alt": "대안", "tag_f2p": "F2P", "preHeroes": "영웅", "preHint": "영웅 세대와 구성을 고르면 집결 비율이 채워집니다 — 직접 입력해도 됩니다.", "hero": "영웅이 있는 부대 (가득, 혼합)", "rest": "영웅이 없는 부대 (모두 동일, 남은 병력을 전부 나눔)", "tot": "내 행군 대열 수 (내 집결도 하나 사용) — 전부 채움; 비우면 제한 없음", "totNote": "→ 집결 + 고정 비율 {f} + 영웅 있음 {h} + 영웅 없음 {n}", "min": "이후 각 부대의 병종별 최소 비율", "run": "⚡ 지금 자동 분배", "ran": "완료 — 필요하면 아래에서 직접 조정하세요.", "fitN": "집결을 가득 채운 뒤 {r} 비율로 {n}개 부대를 채울 수 있습니다 — {t}이(가) 가장 먼저 부족해집니다.", "fitMore": "한 부대를 더 채우려면 {t} {x}명이 더 필요합니다: 집결에서 빼고 (집결의 {t} −{p}%) 다른 병종으로 집결을 채우세요.", "fitNo": "한 부대를 더 채우려면 집결에서 빼더라도 {t}이(가) {x}명 부족합니다.", "notRatio": "{r} 비율이 아님 — 한 병종이 부족해 다른 병종으로 채웠습니다.", "use": "사용", "left": "남음", "fRally": "👑 집결 (내가 주도)", "fMarch": "부대 {n}", "tFix": "고정 비율", "tHero": "영웅", "tNo": "영웅 없음", "total": "합계", "full": "가득", "of": "/", "add": "+ 부대 추가", "copy": "📋 복사", "copied": "복사됨 ✓", "del": "삭제", "over": "⚠️ 보유 병력 초과", "hHow": "사용 방법", "how": ["각 편성에는 병종마다 슬라이더가 있고, 단위는 해당 편성 규모 대비 %입니다: 집결은 내 집결 수용량, 각 부대는 집결 참여 한도 기준. 세 병종의 합은 100%를 넘을 수 없습니다.", "편성이 가득 차거나 해당 병종이 바닥나면 슬라이더가 멈춥니다 — 맨 위 막대에 사용량과 남은 양이 표시됩니다.", "슬라이더 옆 칸에 %를 입력하면 정확한 수치를 맞출 수 있고, 오른쪽에 병력 수가 표시됩니다.", "⚡ 자동 분배: 집결 (가득, 설정 비율) → 고정 비율 부대 (가득) → 영웅 부대 (가득, 남은 병력과 같은 비율) → 영웅 없는 부대가 남은 병력을 모두 똑같이 나눔. 이후 모든 부대는 병종별로 설정한 % 이상을 유지하므로 궁병 없이 출발하는 부대가 없습니다.", "영웅 없는 부대까지 참여 한도를 넘을 때만 병력이 성에 남습니다 — 보병부터, 다음은 기병."]},
- ar: {"title": "🐻 تشكيلات صيد الدببة", "sub": "وزّع قواتك بين حشدك وزحوفك. يُحفظ على هذا الجهاز فقط.", "hTroops": "قواتك وحدودك", "inf": "المشاة", "cav": "الفرسان", "arc": "الرماة", "rally": "قواتك الخاصة في حشدك (بدون Valora)", "join": "الانضمام إلى حشد: الحد الأقصى للقوات", "hVal": "Valora (سيدة صيد الدببة) — فقط إذا كان رقم الحشد أعلاه لا يشملها", "savage": "مهارة Valora: سعة زحف صيد الدببة (+3,000 / مستوى لزحفك الخاص في الحشد — وليس حجم الحشد كله الذي يشمل المنضمين)", "locked": "غير مفتوح", "eff": "أحجام صيد الدببة المستخدمة أدناه: الحشد {r} · كل زحف {j}", "hAuto": "⚡ توزيع تلقائي", "autoNote": "يملأ التشكيلات أدناه (يستبدلها). يمكنك سحب كل شيء بعد ذلك.", "rr": "نسبة الحشد", "fix": "زحوف بنسبة ثابتة", "fixAuto": "أكبر عدد ممكن", "pre": "إعداد قائد الحشد (دليل صيد الدببة)", "preNone": "— نسبتي الخاصة —", "preGen": "الجيل {n}", "tag_best": "الأفضل", "tag_alt": "بديل", "tag_f2p": "F2P", "preHeroes": "الأبطال", "preHint": "اختر جيل الأبطال والإعداد لملء نسبة الحشد — ويمكنك كتابة نسبتك الخاصة.", "hero": "زحوف مع بطل (كاملة، مختلطة)", "rest": "زحوف بدون بطل (متطابقة، تتقاسم كل الباقي)", "tot": "عدد طابور القوات المتقدمة لديك (حشدك يستخدم واحدًا) — يملؤها كلها؛ فارغ = بلا حد", "totNote": "← الحشد + {f} بنسبة ثابتة + {h} مع بطل + {n} بدون بطل", "min": "كل زحف لاحق يحتفظ من كل نوع بما لا يقل عن", "run": "⚡ وزّع تلقائيًا الآن", "ran": "تم — عدّل يدويًا أدناه إن أردت.", "fitN": "بعد حشد كامل يمكنك ملء {n} زحف بنسبة {r} — {t} تنفد أولًا.", "fitMore": "زحف إضافي يحتاج {x} من {t} إضافية: خذها من الحشد ({t} فيه −{p}%) واملأ الحشد بقوات أخرى.", "fitNo": "زحف إضافي يحتاج {x} من {t} أكثر مما لديك، حتى مع أخذها من الحشد.", "notRatio": "ليست {r} — لا يكفي أحد الأنواع، فتم سد النقص بأنواع أخرى.", "use": "مستخدم", "left": "متبقٍ", "fRally": "👑 الحشد (أنت القائد)", "fMarch": "الزحف {n}", "tFix": "نسبة ثابتة", "tHero": "بطل", "tNo": "بلا بطل", "total": "المجموع", "full": "كامل", "of": "من", "add": "+ إضافة زحف", "copy": "📋 نسخ", "copied": "تم النسخ ✓", "del": "إزالة", "over": "⚠️ أكثر مما لديك", "hHow": "طريقة العمل", "how": ["لكل تشكيل شريط تمرير لكل نوع من القوات، بنسبة % من حجمه: سعة حشدك للحشد، وحد الانضمام لكل زحف. لا يمكن أن يتجاوز مجموع الثلاثة 100%.", "يتوقف شريط التمرير عندما يمتلئ التشكيل أو ينفد ذلك النوع من القوات — يوضح الشريط في الأعلى ما استُخدم وما تبقى.", "اكتب % في الخانة بجانب شريط التمرير للحصول على أرقام دقيقة؛ ويظهر عدد القوات على اليمين.", "⚡ التوزيع التلقائي: الحشد (كامل، بنسبته) ← زحوف النسبة الثابتة (كاملة) ← زحوف الأبطال (كاملة، بنفس مزيج الباقي) ← الزحوف بلا بطل تتقاسم كل الباقي، وكلها متطابقة. كل زحف لاحق يحتفظ على الأقل بالنسبة % المحددة من كل نوع، فلا يخرج أي زحف بدون رماة.", "فقط إذا كانت حتى الزحوف بلا بطل ستتجاوز حد الانضمام تبقى بعض القوات في المدينة — المشاة أولًا، ثم الفرسان."]},
- pt: {"title": "🐻 Formações da Caça ao Urso", "sub": "Divida suas tropas entre o seu rally e as suas marchas. Salvo só neste aparelho.", "hTroops": "Suas tropas e limites", "inf": "Infantaria", "cav": "Cavalaria", "arc": "Arquearia", "rally": "Suas próprias tropas no seu rally (sem a Valora)", "join": "Entrar num rally: máximo de tropas", "hVal": "Valora (Mestre da Caça ao Urso) — só se o número do seu rally acima não a incluir", "savage": "Habilidade da Valora: capacidade da marcha na Caça ao Urso (+3.000 / Nv na sua própria marcha dentro do rally — não no tamanho total do rally, que conta quem entra)", "locked": "Não desbloqueada", "eff": "Tamanhos da Caça ao Urso usados abaixo: rally {r} · cada marcha {j}", "hAuto": "⚡ Divisão automática", "autoNote": "Preenche as formações abaixo (substitui o que houver). Depois você ainda pode arrastar tudo.", "rr": "Proporção do rally", "fix": "Marchas com proporção fixa", "fixAuto": "quantas couberem", "pre": "Configuração do líder do rally (guia da Caça ao Urso)", "preNone": "— minha própria proporção —", "preGen": "Ger {n}", "tag_best": "Melhor", "tag_alt": "Alternativa", "tag_f2p": "F2P", "preHeroes": "Heróis", "preHint": "Escolha a geração dos seus heróis e a configuração para preencher a proporção do rally — você ainda pode digitar a sua.", "hero": "Marchas com herói (cheias, mistas)", "rest": "Marchas sem herói (iguais, dividem TODO o resto)", "tot": "Suas Filas de Marcha (seu próprio rally usa uma) — preenche todas; vazio = sem limite", "totNote": "→ rally + {f} de proporção fixa + {h} com herói + {n} sem herói", "min": "Cada marcha seguinte mantém cada tipo em pelo menos", "run": "⚡ Dividir agora", "ran": "Pronto — ajuste à mão abaixo se quiser.", "fitN": "Depois de um rally cheio você consegue encher {n} marcha(s) em {r} — {t} acaba primeiro.", "fitMore": "Mais uma precisaria de mais {x} de {t}: tire do rally (o {t} dele −{p}%) e complete o rally com outras tropas.", "fitNo": "Mais uma precisaria de mais {x} de {t} do que você tem, mesmo tirando do rally.", "notRatio": "Não é {r} — faltou um tipo, então o espaço foi completado com outros.", "use": "Usado", "left": "restante", "fRally": "👑 Rally (você lidera)", "fMarch": "Marcha {n}", "tFix": "proporção fixa", "tHero": "herói", "tNo": "sem herói", "total": "Total", "full": "cheia", "of": "de", "add": "+ Adicionar marcha", "copy": "📋 Copiar", "copied": "Copiado ✓", "del": "Remover", "over": "⚠️ Mais do que você tem", "hHow": "Como funciona", "how": ["Cada formação tem um controle deslizante por tipo de tropa, em % do tamanho dela: a capacidade do seu rally para o rally, o limite de entrada para cada marcha. Os três não podem somar mais de 100%.", "Um controle para de mexer quando a formação está cheia ou quando aquele tipo de tropa acabou — a barra no topo mostra o que foi usado e o que sobrou.", "Digite um % na caixa ao lado de um controle para números exatos; a quantidade de tropas aparece à direita.", "⚡ Divisão automática: rally (cheio, na proporção dele) → marchas com proporção fixa (cheias) → marchas com herói (cheias, com a mesma mistura do que sobrou) → as marchas sem herói dividem tudo o que sobrou, todas iguais. Cada marcha seguinte mantém pelo menos o % definido de cada tipo, então nenhuma sai sem arqueiros.", "Só se até as marchas sem herói passarem do limite de entrada é que tropas ficam em casa — primeiro infantaria, depois cavalaria."]},
 
-  en: { title: "🐻 Bear Hunt formations", sub: "Split your troops between your rally and your marches. Saved on this device only.",
-    hTroops: "Your troops & limits", inf: "Infantry", cav: "Cavalry", arc: "Archers", rally: "Your own troops in your rally (without Valora)", join: "Joining a rally: max troops",
-    hVal: "Valora (Bear Hunt Master) — only if your rally number above doesn't include her", savage: "Valora skill: Bear Hunt march capacity (+3,000 / Lv to your own march in the rally — not the whole rally's size, which counts the joiners)", locked: "Not unlocked",
-    eff: "Bear Hunt sizes used below: rally {r} · each march {j}",
-    hAuto: "⚡ Auto split", autoNote: "Fills the formations below (replaces them). You can still drag everything afterwards.",
-    rr: "Rally ratio", fix: "Fixed-ratio marches", fixAuto: "as many as fit",
-    pre: "Rally leader setup (Bear Hunt guide)", preNone: "— my own ratio —", preGen: "Gen {n}", tag_best: "Best", tag_alt: "Alternative", tag_f2p: "F2P",
-    preHeroes: "Heroes", preHint: "Pick your hero generation and setup to fill the rally ratio — you can still type your own.", hero: "Marches with a hero (full, mixed)", rest: "Marches without a hero (identical, share ALL the rest)", tot: "Your March Queues (your own rally uses one) — fills them all; empty = no limit", totNote: "→ rally + {f} fixed-ratio + {h} with a hero + {n} without a hero", min: "Each later march keeps each type at least",
-    run: "⚡ Auto split now", ran: "Done — adjust by hand below if you like.",
-    fitN: "After a full rally you can fill {n} march(es) at {r} — {t} run out first.", fitMore: "One more would need {x} more {t}: take them out of the rally (its {t} −{p}%) and fill the rally with other troops.",
-    fitNo: "One more would need {x} more {t} than you have, even taking them out of the rally.", notRatio: "Not {r} — not enough of one type, so the gap was filled with others.",
-    use: "Used", left: "left", fRally: "👑 Rally (you lead)", fMarch: "March {n}", tFix: "fixed ratio", tHero: "hero", tNo: "no hero",
-    total: "Total", full: "full", of: "of", add: "+ Add march", copy: "📋 Copy", copied: "Copied ✓", del: "Remove",
-    over: "⚠️ More than you have", hHow: "How it works",
-    how: ["Each formation has one slider per troop type, in % of its size: your rally capacity for the rally, the join limit for every march. The three can't add up to more than 100%.",
-      "A slider stops moving when the formation is full or that troop type has run out — the bar at the top shows what is used and what is left.",
-      "Type a % in the box next to a slider for exact numbers; the troop count is shown on the right.",
-      "⚡ Auto split: rally (full, its ratio) → fixed-ratio marches (full) → hero marches (full, same mix as what is left) → no-hero marches share everything left, all identical. Every later march keeps at least the set % of each type, so none goes out without archers.",
-      "Only if even the no-hero marches would be over the join limit do troops stay home — infantry first, then cavalry."] },
-  zh: { title: "🐻 狩獵巨熊部隊編組", sub: "把你的士兵分配到自己發的集結和其他隊伍。只存在這台裝置。",
-    hTroops: "你的士兵和上限", inf: "步兵", cav: "騎兵", arc: "弓兵", rally: "你自己能帶進集結的兵數（不含維拉）", join: "參與集結的人數上限",
-    hVal: "維拉（狩獵巨熊大師）— 上面的集結人數沒算到她才需要填", savage: "維拉技能：參與狩獵巨熊時的出征部隊容量（你自己帶進集結的兵 +3,000／級；不是整個集結的人數，那個包含別人）", locked: "未解鎖",
-    eff: "下面實際用的狩獵巨熊人數：集結 {r} · 每隊 {j}",
-    hAuto: "⚡ 全自動分配", autoNote: "會把下面的編組全部重新填好（取代原本的），之後還是可以手動拉。",
-    rr: "集結比例", fix: "固定比例的隊伍", fixAuto: "能湊幾隊就幾隊",
-    pre: "集結隊長陣容（狩獵巨熊攻略）", preNone: "— 自己填比例 —", preGen: "第 {n} 代", tag_best: "最佳", tag_alt: "替代", tag_f2p: "F2P",
-    preHeroes: "英雄", preHint: "選英雄世代和陣容會自動填好集結比例，也可以自己改。", hero: "有英雄的隊伍（滿編，混合）", rest: "沒英雄的隊伍（一模一樣，平分全部剩下的）", tot: "你有幾個行軍隊伍（你自己的集結也佔一個）— 自動全部填滿；空白＝不限", totNote: "→ 集結 + 固定比例 {f} 隊 + 有英雄 {h} 隊 + 沒英雄 {n} 隊", min: "後面每隊每種兵至少",
-    run: "⚡ 立即自動分配", ran: "好了 — 可以在下面再手動調整。",
-    fitN: "集結填滿之後，還能湊 {n} 隊滿編的 {r} — {t}最先不夠。", fitMore: "要多湊 1 隊，還差 {x} {t}：從集結裡拿出來（集結的{t} −{p}%），集結改用其他兵種補滿。",
-    fitNo: "要多湊 1 隊還差 {x} {t}，就算從集結拿出來也不夠。", notRatio: "不是 {r} — 某種兵不夠，缺的用其他兵種補上了。",
-    use: "已用", left: "剩", fRally: "👑 集結（你發的）", fMarch: "隊伍 {n}", tFix: "固定比例", tHero: "有英雄", tNo: "沒英雄",
-    total: "合計", full: "滿", of: "／", add: "＋ 加一隊", copy: "📋 複製", copied: "已複製 ✓", del: "刪除",
-    over: "⚠️ 超過你有的兵", hHow: "怎麼用",
-    how: ["每一組每種兵各有一條拉條，單位是那一組人數的 %：集結用你能發出的集結人數，其他隊伍用參與集結上限。三種加起來不能超過 100%。",
-      "某一組滿了、或某種兵用完了，拉條就拉不動 — 最上面會即時顯示每種兵用了多少、剩多少。",
-      "拉條旁邊的格子可以直接輸入 %，右邊會顯示實際兵數。",
-      "⚡ 全自動：集結（滿，照比例）→ 固定比例的隊伍（滿）→ 有英雄的隊伍（滿，照剩下的比例）→ 沒英雄的隊伍平分全部剩下的，每隊一模一樣。後面每隊每種兵至少留設定的 %，所以每隊都有弓兵。",
-      "只有沒英雄的隊伍也超過參與上限時才會有兵留在家 — 先留步兵，再留騎兵。"] },
+/* ---------- the spreadsheet, cell by cell ---------- */
+const num = (v) => { const n = +String(v == null ? "" : v).replace(/[,\s]/g, ""); return isFinite(n) && n > 0 ? n : 0; };
+const RU = (x, d) => { const m = 10 ** d; return Math.ceil(x * m - 1e-9) / m; };   // Excel ROUNDUP
+const RD = (x, d) => { const m = 10 ** d; return Math.round(x * m + 1e-9) / m; };  // Excel ROUND
+function calc(s) {
+  const extra = num(s.trainCap) * num(s.trainN);                                             // F5:F7 = C9 * C10
+  const G = s.tr.map((r) => r.reduce((a, v) => a + num(v), 0) + extra), GT = G[0] + G[1] + G[2];   // G5:G7, G9
+  const C13 = num(s.noHero), C14 = num(s.heroInc), C15 = 30000 * (+s.dance || 0), C16 = 3000 * (+s.savage || 0);
+  const buff = s.rallyBuff ? 0.1 : 0, cb = s.castle ? num(s.castleInc) : 0;
+  const out = { G, GT, pct: G.map((g) => (GT ? g / GT : 0)), extra, bearRally: num(s.rally) + C15, C15, C16 };   // H5:H7, C21 = C12 + C15
+  /* 🐻 BEAR HUNT (rows 7–13): MR = my own rally, BT1…BT6 = the rallies I join */
+  { const b = s.bear, T3 = num(b.minInf) / 100, T4 = num(b.minCav) / 100, W4 = 1 - T4 - T3, W3 = num(b.max);   // W4 = 1 − T4 − T3
+    const n = (b.main ? 1 : 0) + Math.min(6, Math.max(0, +b.join || 0)), rows = [];
+    for (let i = 0; i < 7; i++) {
+      if (!(i === 0 ? b.main : (+b.join || 0) >= i)) continue;                             // K7 / K8:K13
+      const L = Math.min(3, Math.max(0, +b.heroes[i] || 0));
+      const M = (C13 + C14 * L + C16 + cb) * (1 + buff);                                   // M
+      const N = W3 || M, O = M ? N / M : 0;                                                // N, O
+      const P = T3;                                                                        // P
+      const R = N && n ? Math.min(W4, RU(G[2] / n / N, 2)) : 0;                            // R
+      const Q = N && n ? Math.min(1 - R - P, RU(G[1] / n / N, 2)) : 0;                     // Q
+      const pc = [RD(O * P, 2), RD(O * Q, 2), RD(O * R, 2)];                               // S, U, W
+      rows.push({ k: i === 0 ? "mr" : "bt", n: i, i, L, M, N, pc, q: pc.map((p) => M * p) });   // T, V, X
+    }
+    out.bear = { rows, sum: [0, 1, 2].map((t) => rows.reduce((a, r) => a + r.q[t], 0)) };  // T14, V14, X14
+  }
+  /* 🪓 VIKING VENGEANCE (rows 21–26 + 29): VK1…VK6 = the squads I send out, HQ = my squad in the Alliance HQ. No archers (column R is empty). */
+  { const v = s.vik, T17 = num(v.maxInf) / 100, W17 = num(v.max), W18 = num(v.hqMax), K18 = Math.min(6, Math.max(0, +v.join || 0)), rows = [];
+    const one = (L, lim, hq) => { const M = (C13 + C14 * L + cb) * (1 + buff), N = lim || M, O = M ? N / M : 0;   // M (no Valora here), N, O
+      const P = N && K18 ? Math.min(T17, RU(G[0] / K18 / N, 2)) : 0;                       // P
+      const Q = N && K18 ? Math.min(1 - 0 - P, RU(G[1] / K18 / N, 2)) : 0;                 // Q (R = 0)
+      const pc = [RD(O * P, 2), RD(O * Q, 3), 0];                                          // S (2 places), U (3 places)
+      return { L, M, N, pc, q: [M * pc[0], M * pc[1], 0], hq }; };
+    for (let i = 1; i <= 6; i++) if (K18 >= i) rows.push({ k: "vk", n: i, i: i - 1, ...one(Math.min(3, Math.max(0, +v.heroes[i - 1] || 0)), W17, false) });
+    const hq = v.hq ? { k: "hq", n: 0, i: -1, ...one(Math.min(3, Math.max(0, +v.hqHeroes || 0)), W18, true) } : null;   // row 29
+    out.vik = { rows, hq, sum: [0, 1, 2].map((t) => rows.reduce((a, r) => a + r.q[t], 0)) };   // T27, V27, X27 — the HQ squad is NOT in these sums
+  }
+  return out;
+}
+
+/* ---------- words ---------- */
+const TX = {
+  en: { title: "🧮 Rally calculator", sub: "How many of each troop type to put in every squad. Saved on this device only.", tBear: "🐻 Bear Hunt", tVik: "🪓 Viking Vengeance",
+    hTroops: "My troops", inf: "Infantry", cav: "Cavalry", arc: "Archers", other: "Other", total: "Total", all: "All troops",
+    hCap: "My squad size", noHero: "Squad size without heroes", heroInc: "Added by each hero", rallyBuff: "Rally buff (+10%)", castle: "Castle buff (+{n})",
+    capHint: "Take one squad, remove all heroes and read the size; add one hero and see how much it grows.",
+    hVal: "Valora", dance: "Dance of the Hunt (my Bear rally +30,000 / Lv)", savage: "Savage Advantage (my own squad in Bear Hunt +3,000 / Lv)", locked: "Not unlocked",
+    hBear: "My rallies", main: "I open a rally", join: "Rallies I join", rally: "My rally capacity", bearRally: "Bear rally size with Valora: {n}",
+    hVik: "My squads", hq: "I put a squad in the Alliance HQ", vjoin: "Squads I send out",
+    hOut: "Put this in each squad", mr: "👑 My rally", bt: "Join {n}", vk: "Squad {n}", hqName: "🏰 Alliance HQ", heroes: "Heroes", size: "Squad size", limit: "limit {n}",
+    sum: "{a} of {b}", empty: "Fill in your troops and your squad size to see the squads.", none: "No squads — turn on a rally or raise the number.",
+    use: "Used", ofMine: "of mine", over: "{n} more than you have", left: "{n} left", hqNot: "The Alliance HQ squad is not counted in the bars above.",
+    hAdv: "⚙️ Fine tuning", minInf: "Infantry in each squad", minCav: "Cavalry at least", maxArc: "Archers at most: {n}%", max: "Most troops in one squad", maxNone: "no limit",
+    useLim: "Use the alliance limit ({n})", maxInf: "Infantry at most", hqMax: "Most troops in the HQ squad", castleInc: "Castle buff adds",
+    trainCap: "Troops per training", trainN: "Trainings before the event", trainNote: "Adds {n} to each of the three troop types.",
+    copy: "📋 Copy", copied: "Copied ✓",
+    hHow: "How it works", how: ["Archers are shared evenly over all your Bear squads, up to the most archers a squad may hold.", "Infantry is kept at the small share set in Fine tuning; cavalry fills what is left, as far as your cavalry goes.", "Viking Vengeance: no archers. Infantry and cavalry are shared evenly over the squads you send out.", "A squad's size = (size without heroes + heroes × added by each hero + Valora + castle buff) × rally buff.", "Shares are rounded up to whole percent, so a total can come out a little above what you own."] },
+  zh: { title: "🧮 集結計算機", sub: "每支部隊各放多少兵。只存在這台裝置上。", tBear: "🐻 狩獵巨熊", tVik: "🪓 維京人的掠奪",
+    hTroops: "我的兵力", inf: "步兵", cav: "騎兵", arc: "弓兵", other: "其他", total: "合計", all: "全部兵力",
+    hCap: "我的部隊容量", noHero: "沒有英雄時的部隊容量", heroInc: "每位英雄增加", rallyBuff: "集結加成（+10%）", castle: "城堡加成（+{n}）",
+    capHint: "拿一支部隊，把英雄全部拿掉看容量；再放一位英雄，看增加多少。",
+    hVal: "維拉", dance: "狩獵之舞（我開的巨熊集結 +30,000／級）", savage: "人數優勢（我自己在狩獵巨熊的部隊 +3,000／級）", locked: "未解鎖",
+    hBear: "我的集結", main: "我自己開集結", join: "我參加幾個集結", rally: "我的集結容量", bearRally: "加上維拉後的巨熊集結容量：{n}",
+    hVik: "我的部隊", hq: "我派一支部隊進聯盟總部", vjoin: "我派出幾支部隊",
+    hOut: "每支部隊這樣放", mr: "👑 我的集結", bt: "參加 {n}", vk: "部隊 {n}", hqName: "🏰 聯盟總部", heroes: "英雄", size: "部隊容量", limit: "上限 {n}",
+    sum: "{a} / {b}", empty: "填好兵力和部隊容量，就會算出每支部隊。", none: "沒有部隊——打開集結或把數量調高。",
+    use: "已用", ofMine: "（我有的）", over: "比你有的多 {n}", left: "剩 {n}", hqNot: "聯盟總部那支部隊沒有算進上面的用量。",
+    hAdv: "⚙️ 細部調整", minInf: "每支部隊的步兵", minCav: "騎兵最少", maxArc: "弓兵最多：{n}%", max: "每支部隊最多兵數", maxNone: "不限",
+    useLim: "用聯盟上限（{n}）", maxInf: "步兵最多", hqMax: "總部那支部隊最多兵數", castleInc: "城堡加成增加",
+    trainCap: "每次訓練的兵數", trainN: "活動前再訓練幾次", trainNote: "三種兵各加 {n}。",
+    copy: "📋 複製", copied: "已複製 ✓",
+    hHow: "怎麼算的", how: ["弓兵平均分給所有巨熊部隊，放到一支部隊能放的弓兵上限為止。", "步兵維持在「細部調整」設定的小比例；騎兵補滿剩下的空間，補到你的騎兵用完為止。", "維京人的掠奪：不放弓兵。步兵和騎兵平均分給派出去的部隊。", "部隊容量 =（沒有英雄的容量 + 英雄數 × 每位英雄增加 + 維拉 + 城堡加成）× 集結加成。", "比例會無條件進位到整數 %，所以合計可能比你實際有的兵多一點。"] },
+  ko: { title: "🧮 집결 계산기", sub: "부대마다 병종을 얼마나 넣을지 계산해. 이 기기에만 저장돼.", tBear: "🐻 자이언트 베어 사냥", tVik: "🪓 바이킹의 약탈",
+    hTroops: "내 병력", inf: "보병", cav: "기병", arc: "궁병", other: "기타", total: "합계", all: "전체 병력",
+    hCap: "내 부대 수용량", noHero: "영웅 없을 때 부대 수용량", heroInc: "영웅 1명당 증가", rallyBuff: "집결 버프 (+10%)", castle: "캐슬 버프 (+{n})",
+    capHint: "부대 하나에서 영웅을 모두 빼고 수용량을 봐. 영웅 한 명을 넣고 얼마나 늘어나는지 확인해.",
+    hVal: "베라", dance: "사냥의 춤 (내 베어 집결 +30,000 / Lv)", savage: "수적 우위 (자이언트 베어 사냥에서 내 부대 +3,000 / Lv)", locked: "미해제",
+    hBear: "내 집결", main: "내가 집결을 연다", join: "참여하는 집결 수", rally: "내 집결 수용량", bearRally: "베라 포함 베어 집결 규모: {n}",
+    hVik: "내 부대", hq: "연맹 본부에 부대 하나를 넣는다", vjoin: "내보내는 부대 수",
+    hOut: "부대마다 이렇게 넣어", mr: "👑 내 집결", bt: "참여 {n}", vk: "부대 {n}", hqName: "🏰 연맹 본부", heroes: "영웅", size: "부대 수용량", limit: "한도 {n}",
+    sum: "{a} / {b}", empty: "병력과 부대 수용량을 입력하면 부대별로 계산돼.", none: "부대가 없어 — 집결을 켜거나 수를 늘려.",
+    use: "사용", ofMine: "(내 병력 중)", over: "가진 것보다 {n} 많음", left: "{n} 남음", hqNot: "연맹 본부 부대는 위 사용량에 들어가지 않아.",
+    hAdv: "⚙️ 세부 조정", minInf: "부대마다 보병", minCav: "기병 최소", maxArc: "궁병 최대: {n}%", max: "부대 하나의 최대 병력", maxNone: "제한 없음",
+    useLim: "연맹 한도 사용 ({n})", maxInf: "보병 최대", hqMax: "본부 부대의 최대 병력", castleInc: "캐슬 버프 증가량",
+    trainCap: "훈련 1회 병력", trainN: "이벤트 전 훈련 횟수", trainNote: "세 병종에 각각 {n} 추가.",
+    copy: "📋 복사", copied: "복사됨 ✓",
+    hHow: "계산 방식", how: ["궁병은 모든 베어 부대에 고르게 나누고, 한 부대가 담을 수 있는 궁병 한도까지 넣어.", "보병은 세부 조정에서 정한 작은 비율로 두고, 남는 자리는 기병으로 채워. 기병이 다 떨어질 때까지.", "바이킹의 약탈: 궁병은 넣지 않아. 보병과 기병을 내보내는 부대에 고르게 나눠.", "부대 수용량 = (영웅 없는 수용량 + 영웅 수 × 영웅 1명당 증가 + 베라 + 캐슬 버프) × 집결 버프.", "비율은 % 단위로 올림하기 때문에 합계가 가진 병력보다 조금 많게 나올 수 있어."] },
+  pt: { title: "🧮 Calculadora de rally", sub: "Quantas tropas de cada tipo colocar em cada esquadrão. Salvo só neste aparelho.", tBear: "🐻 Caça ao Urso", tVik: "🪓 Vingança Viking",
+    hTroops: "Minhas tropas", inf: "Infantaria", cav: "Cavalaria", arc: "Arquearia", other: "Outras", total: "Total", all: "Todas as tropas",
+    hCap: "Tamanho do meu esquadrão", noHero: "Tamanho do esquadrão sem heróis", heroInc: "Cada herói acrescenta", rallyBuff: "Bônus de rally (+10%)", castle: "Bônus do castelo (+{n})",
+    capHint: "Pegue um esquadrão, tire todos os heróis e veja o tamanho; coloque um herói e veja quanto aumenta.",
+    hVal: "Valora", dance: "Dança da Caçada (meu rally do Urso +30.000 / Nv)", savage: "Vantagem Selvagem (meu próprio esquadrão na Caça ao Urso +3.000 / Nv)", locked: "Não liberada",
+    hBear: "Meus rallies", main: "Eu abro um rally", join: "Rallies em que eu entro", rally: "Capacidade do meu rally", bearRally: "Tamanho do rally do Urso com a Valora: {n}",
+    hVik: "Meus esquadrões", hq: "Coloco um esquadrão no QG da Aliança", vjoin: "Esquadrões que eu envio",
+    hOut: "Coloque isto em cada esquadrão", mr: "👑 Meu rally", bt: "Entrada {n}", vk: "Esquadrão {n}", hqName: "🏰 QG da Aliança", heroes: "Heróis", size: "Tamanho do esquadrão", limit: "limite {n}",
+    sum: "{a} de {b}", empty: "Preencha suas tropas e o tamanho do esquadrão para ver os esquadrões.", none: "Nenhum esquadrão — ative um rally ou aumente o número.",
+    use: "Usado", ofMine: "das minhas", over: "{n} a mais do que você tem", left: "sobram {n}", hqNot: "O esquadrão do QG da Aliança não entra nas barras acima.",
+    hAdv: "⚙️ Ajuste fino", minInf: "Infantaria em cada esquadrão", minCav: "Cavalaria no mínimo", maxArc: "Arquearia no máximo: {n}%", max: "Máximo de tropas em um esquadrão", maxNone: "sem limite",
+    useLim: "Usar o limite da aliança ({n})", maxInf: "Infantaria no máximo", hqMax: "Máximo de tropas no esquadrão do QG", castleInc: "O bônus do castelo acrescenta",
+    trainCap: "Tropas por treinamento", trainN: "Treinamentos antes do evento", trainNote: "Soma {n} a cada um dos três tipos de tropa.",
+    copy: "📋 Copiar", copied: "Copiado ✓",
+    hHow: "Como funciona", how: ["A arquearia é dividida por igual entre todos os seus esquadrões do Urso, até o máximo de arquearia que um esquadrão pode levar.", "A infantaria fica na pequena parte definida no Ajuste fino; a cavalaria preenche o resto, até onde a sua cavalaria alcança.", "Vingança Viking: sem arquearia. Infantaria e cavalaria são divididas por igual entre os esquadrões enviados.", "Tamanho do esquadrão = (tamanho sem heróis + heróis × acréscimo por herói + Valora + bônus do castelo) × bônus de rally.", "As partes são arredondadas para cima em % inteiros, então um total pode sair um pouco acima do que você tem."] },
+  ar: { title: "🧮 حاسبة الحشد", sub: "كم تضع من كل نوع من القوات في كل فرقة. يُحفظ على هذا الجهاز فقط.", tBear: "🐻 صيد الدببة", tVik: "🪓 انتقام الفايكنغ",
+    hTroops: "قواتي", inf: "المشاة", cav: "الفرسان", arc: "الرماة", other: "أخرى", total: "المجموع", all: "كل القوات",
+    hCap: "حجم فرقتي", noHero: "حجم الفرقة بدون أبطال", heroInc: "ما يضيفه كل بطل", rallyBuff: "تعزيز الحشد (+10%)", castle: "تعزيز القلعة (+{n})",
+    capHint: "خذ فرقة واحدة، أزل كل الأبطال واقرأ الحجم؛ ثم أضف بطلاً واحداً وانظر كم يزيد.",
+    hVal: "فالورا", dance: "رقصة الصيد (حشدي على الدب +30,000 / مستوى)", savage: "الأفضلية الوحشية (فرقتي أنا في صيد الدببة +3,000 / مستوى)", locked: "غير مفتوحة",
+    hBear: "حشودي", main: "أفتح حشداً بنفسي", join: "الحشود التي أنضم إليها", rally: "سعة حشدي", bearRally: "حجم حشد الدب مع فالورا: {n}",
+    hVik: "فرقي", hq: "أضع فرقة في مقر التحالف", vjoin: "الفرق التي أرسلها",
+    hOut: "ضع هذا في كل فرقة", mr: "👑 حشدي", bt: "انضمام {n}", vk: "الفرقة {n}", hqName: "🏰 مقر التحالف", heroes: "الأبطال", size: "حجم الفرقة", limit: "الحد {n}",
+    sum: "{a} من {b}", empty: "أدخل قواتك وحجم فرقتك لترى الفرق.", none: "لا توجد فرق — فعّل حشداً أو ارفع العدد.",
+    use: "المستخدم", ofMine: "من قواتي", over: "أكثر مما تملك بـ {n}", left: "يتبقى {n}", hqNot: "فرقة مقر التحالف غير محسوبة في الأشرطة أعلاه.",
+    hAdv: "⚙️ ضبط دقيق", minInf: "المشاة في كل فرقة", minCav: "الفرسان على الأقل", maxArc: "الرماة على الأكثر: {n}%", max: "أقصى قوات في الفرقة الواحدة", maxNone: "بلا حد",
+    useLim: "استخدم حد التحالف ({n})", maxInf: "المشاة على الأكثر", hqMax: "أقصى قوات في فرقة المقر", castleInc: "تعزيز القلعة يضيف",
+    trainCap: "القوات في كل تدريب", trainN: "عدد التدريبات قبل الحدث", trainNote: "يضيف {n} إلى كل نوع من الأنواع الثلاثة.",
+    copy: "📋 نسخ", copied: "تم النسخ ✓",
+    hHow: "كيف تعمل", how: ["يُوزَّع الرماة بالتساوي على كل فرقك في صيد الدببة، حتى أقصى ما تحمله الفرقة من الرماة.", "تبقى المشاة عند النسبة الصغيرة المحددة في الضبط الدقيق؛ والفرسان يملؤون الباقي بقدر ما لديك من فرسان.", "انتقام الفايكنغ: بلا رماة. تُوزَّع المشاة والفرسان بالتساوي على الفرق التي ترسلها.", "حجم الفرقة = (الحجم بدون أبطال + عدد الأبطال × ما يضيفه كل بطل + فالورا + تعزيز القلعة) × تعزيز الحشد.", "تُقرَّب النسب إلى الأعلى بالنسبة المئوية الصحيحة، لذلك قد يزيد المجموع قليلاً عما تملك."] },
 };
-const tr = (k, v = {}) => { const s = (TX[lang] || TX.en)[k]; return typeof s === "string" ? s.replace(/\{(\w+)\}/g, (m, x) => v[x] ?? m) : s; };
-const fmtN = (n) => Number(n).toLocaleString("en-US");
+const tr = (k, o) => { let s = (TX[lang] && TX[lang][k]) ?? TX.en[k] ?? k; if (o && typeof s === "string") for (const [a, b] of Object.entries(o)) s = s.replace("{" + a + "}", b); return s; };
+const fmt = (n) => Math.round(n).toLocaleString("en-US");
+const TYPES = ["inf", "cav", "arc"], TCLS = ["t0", "t1", "t2"];
+
+/* ---------- page ---------- */
 const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
-const owned = () => S.troops.map((x) => Math.max(0, Math.floor(+x || 0)));
-/* Valora (Bear Hunt Master) skill: +3,000 per level on YOUR Bear Hunt rally (the big one). The join limit (90,000) never changes. */
-const effRally = () => (+S.rally || 0) + 3000 * (+S.savage || 0), effJoin = () => +S.join || 0;
-const size = (f) => f.k === "rally" ? effRally() : effJoin();
-const used = (skip) => { const u = [0, 0, 0]; S.f.forEach((f, j) => { if (j !== skip) f.c.forEach((n, i) => (u[i] += n)); }); return u; };
+const stepper = (key, v, min, max) => `<span class="bt-step" data-step="${key}" data-min="${min}" data-max="${max}"><button type="button" class="btn small" data-d="-1"${v <= min ? " disabled" : ""}>−</button><b>${v}</b><button type="button" class="btn small" data-d="1"${v >= max ? " disabled" : ""}>＋</button></span>`;
+const numIn = (key, v, ph) => `<input class="inp" data-k="${key}" type="text" inputmode="numeric" autocomplete="off" value="${v === "" || v == null ? "" : esc(String(v))}"${ph ? ` placeholder="${esc(ph)}"` : ""}>`;
+const toggle = (key, on, label) => `<label class="bt-tg"><input type="checkbox" data-t="${key}"${on ? " checked" : ""}><span>${esc(label)}</span></label>`;
+const lvSel = (key, v) => `<select class="inp" data-k="${key}">${Array.from({ length: 11 }, (_, i) => `<option value="${i}"${+v === i ? " selected" : ""}>${i ? "Lv." + i : esc(tr("locked"))}</option>`).join("")}</select>`;
+const get = (path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), S);
+const set = (path, v) => { const ks = path.split("."), last = ks.pop(); ks.reduce((o, k) => o[k], S)[last] = v; };
 
-/* ---- auto split (same rules as before, with any number of fixed-ratio marches) ---- */
-/* rally-leader formations from the Bear Hunt guide (data/content.js → GUIDES["bear-hunt"].leaders): Gen → Best / Alternative / F2P */
-let PRESETS = [];
-function loadPresets() {
-  try { const L = GUIDES["bear-hunt"].leaders;
-    PRESETS = L.map((g, gi) => ({ gen: gi + 1, rows: g.rows.filter((r) => r.ratio).map((r) => ({ tag: r.tag, heroes: r.heroes.filter(Boolean), ratio: r.ratio.split("-").map(Number) })) })).filter((g) => g.rows.length);
-  } catch (e) { PRESETS = []; }
-}
-const heroName = (h) => { try { return (HEROES[h] && (HEROES[h][lang] || HEROES[h].en)) || h; } catch (e) { return h; } };
-function renderPresets() {
-  const gs = $("bt_preGen"), ts = $("bt_preTag"); if (!gs) return;
-  const box = gs.closest(".bt-pre"); box.hidden = !PRESETS.length; if (!PRESETS.length) return;
-  const [g0, t0] = String(S.auto.preset || "").split("-");
-  gs.innerHTML = `<option value="">${esc(tr("preNone"))}</option>` + PRESETS.map((g) => `<option value="${g.gen}"${+g0 === g.gen ? " selected" : ""}>${esc(tr("preGen", { n: g.gen }))}</option>`).join("");
-  const G = PRESETS.find((g) => g.gen === +g0);
-  ts.hidden = !G;
-  ts.innerHTML = G ? G.rows.map((r) => `<option value="${r.tag}"${r.tag === t0 ? " selected" : ""}>${esc(tr("tag_" + r.tag))} · ${r.ratio.join(":")}</option>`).join("") : "";
-  const R = G && (G.rows.find((r) => r.tag === t0) || G.rows[0]);
-  $("bt_preHeroes").textContent = R ? `${tr("preHeroes")}: ${R.heroes.map(heroName).join(" + ")} → ${tr("rr")} ${R.ratio.join(":")}` : tr("preHint");
-}
-function applyPreset() {
-  const g = +$("bt_preGen").value, G = PRESETS.find((x) => x.gen === g);
-  if (!G) { S.auto.preset = ""; save(); renderPresets(); return; }
-  let t = $("bt_preTag").value; if (!G.rows.some((r) => r.tag === t)) t = G.rows[0].tag;
-  const R = G.rows.find((r) => r.tag === t);
-  S.auto.preset = g + "-" + t; S.auto.rr = R.ratio.slice();
-  ["bt_r0", "bt_r1", "bt_r2"].forEach((id, i) => ($(id).value = R.ratio[i]));
-  save(); renderPresets(); readTop(); renderFit();
-}
-/* the most full fixed-ratio marches that fit after a full rally, keeping each later march's minimum % of every type */
-function maxFix(k = S.auto.hero + S.auto.noHero) {
-  const A = S.auto, L = effJoin(), per = Math.floor(L * Math.max(0, A.minPct || 0) / 100), R = effRally();
-  const own = owned(), avail = own.map((x) => x - Math.min(x, k * per));
-  const rs = A.rr.reduce((a, b) => a + b, 0) || 1, want = A.rr.map((r) => Math.floor(R * r / rs)); want[2] += R - want.reduce((a, b) => a + b, 0);
-  const rally = want.map((w, i) => Math.min(w, avail[i])); let gap = R - rally.reduce((a, b) => a + b, 0);
-  for (const i of [2, 1, 0]) { if (gap <= 0) break; const add = Math.min(gap, avail[i] - rally[i]); if (add > 0) { rally[i] += add; gap -= add; } }
-  const fs = A.fix.reduce((a, b) => a + b, 0) || 1, need = A.fix.map((r) => Math.floor(L * r / fs)); need[2] += L - need.reduce((a, b) => a + b, 0);
-  let n = 10; need.forEach((w, i) => { if (w > 0) n = Math.min(n, Math.floor((avail[i] - rally[i]) / w)); });
-  return Math.max(0, n);
-}
-/* how many of each kind of march: with a March Queue total, fixed-ratio marches take what fits (or the number typed),
-   hero marches as set, and no-hero marches fill the remaining queues */
-function counts() {
-  const A = S.auto, T = A.tot === "" || A.tot == null ? "" : Math.max(0, A.tot - 1);   // your own rally uses one March Queue
-  if (T === "") return { fixN: A.fixAuto ? maxFix() : A.fixN, hero: A.hero, noHero: A.noHero };
-  const hero = Math.min(A.hero, T); let fixN = 0;
-  if (A.fixAuto) { for (let f = T - hero; f >= 0; f--) if (maxFix(T - f) >= f) { fixN = f; break; } }
-  else fixN = Math.min(A.fixN, T - hero);
-  return { fixN, hero, noHero: T - hero - fixN };
-}
-function showCounts() {
-  const A = S.auto, on = !(A.tot === "" || A.tot == null), C = counts();
-  if (A.fixAuto) $("bt_fixN").value = C.fixN;
-  if (on) $("bt_rest").value = C.noHero; else if ($("bt_rest").disabled) $("bt_rest").value = A.noHero;
-  $("bt_rest").disabled = on;
-  $("bt_totNote").textContent = on ? tr("totNote", { f: C.fixN, h: C.hero, n: C.noHero }) : "";
-}
-function autoSplit() {
-  const A = S.auto, C = counts(), L = effJoin(), h = C.hero, n = C.noHero, k = h + n, per = Math.floor(L * Math.max(0, A.minPct || 0) / 100);
-  const pool = owned(), res = pool.map((x) => Math.min(x, k * per)), avail = pool.map((x, i) => x - res[i]);
-  const fixed = (cap, ratio) => {
-    const s = ratio.reduce((a, b) => a + b, 0) || 1, want = ratio.map((r) => Math.floor(cap * r / s)); want[2] += cap - want.reduce((a, b) => a + b, 0);
-    const take = want.map((w, i) => Math.min(w, avail[i])); let gap = cap - take.reduce((a, b) => a + b, 0);
-    for (const i of [2, 1, 0]) { if (gap <= 0) break; const add = Math.min(gap, avail[i] - take[i]); if (add > 0) { take[i] += add; gap -= add; } }
-    take.forEach((x, i) => (avail[i] -= x)); return take; };
-  const out = [{ k: "rally", c: fixed(effRally(), A.rr) }];
-  for (let j = 0; j < C.fixN; j++) out.push({ k: "m", tag: "tFix", r: A.fix.slice(), c: fixed(L, A.fix) });
-  const left = avail.map((x, i) => x + res[i]), sumL = () => left.reduce((a, b) => a + b, 0), take = (t) => { t.forEach((x, i) => (left[i] -= x)); return t; };
-  const mix = (sz) => { const tot = sumL(); if (!tot) return [0, 0, 0]; const t = left.map((x) => Math.floor(sz * x / tot)); let gap = sz - t.reduce((a, b) => a + b, 0);
-    for (const i of [2, 1, 0]) { const add = Math.min(gap, left[i] - t[i]); if (add > 0) { t[i] += add; gap -= add; } } return t; };
-  const even = (cnt) => left.map((x) => (cnt ? Math.floor(x / cnt) : 0));
-  const hero = [], no = [];
-  if (sumL() <= h * L) { const t = even(h); for (let j = 0; j < h; j++) hero.push(take(t.slice())); for (let j = 0; j < n; j++) no.push([0, 0, 0]); }
-  else if (sumL() - h * L <= n * L) { const t = mix(L); for (let j = 0; j < h; j++) hero.push(take(t.slice())); const u = even(n); for (let j = 0; j < n; j++) no.push(take(u.slice())); }
-  else { const o = left.slice(); let over = sumL() - k * L;
-    for (const i of [0, 1, 2]) { if (over <= 0) break; const cut = Math.min(over, o[i] - k * per); if (cut > 0) { o[i] -= cut; over -= cut; } }
-    const t = o.map((x) => Math.floor(x / k)); let gap = L - t.reduce((a, b) => a + b, 0);
-    for (const i of [2, 1, 0]) { const add = Math.min(gap, Math.floor((left[i] - t[i] * k) / k)); if (add > 0) { t[i] += add; gap -= add; } }
-    for (let j = 0; j < h; j++) hero.push(take(t.slice())); for (let j = 0; j < n; j++) no.push(take(t.slice())); }
-  hero.forEach((c) => out.push({ k: "m", tag: "tHero", c })); no.forEach((c) => out.push({ k: "m", tag: "tNo", c }));
-  S.f = out; save(); renderForms(); $("bt_autoMsg").className = "msg okmsg"; $("bt_autoMsg").textContent = tr("ran");
+function shell() {
+  const bear = S.tab !== "vik";
+  $("bt_title").textContent = tr("title"); $("bt_sub").textContent = tr("sub");
+  $("bt_tabs").innerHTML = `<button type="button" class="btn${bear ? " primary" : ""}" id="bt_tabBear" data-tab="bear">${esc(tr("tBear"))}</button><button type="button" class="btn${bear ? "" : " primary"}" id="bt_tabVik" data-tab="vik">${esc(tr("tVik"))}</button>`;
+  $("bt_in").innerHTML = `
+    <div class="card" id="bt_troops"><h3>${esc(tr("hTroops"))}</h3>
+      <div class="bt-tb"><span></span><span>T10</span><span>T9</span><span>${esc(tr("other"))}</span><span class="r">${esc(tr("total"))}</span>
+        ${TYPES.map((k, i) => `<b class="${TCLS[i]}">${esc(tr(k))}</b>${[0, 1, 2].map((j) => numIn(`tr.${i}.${j}`, S.tr[i][j])).join("")}<span class="r" id="bt_g${i}"></span>`).join("")}
+      </div><div class="muted" id="bt_gAll" style="margin-top:6px"></div></div>
+    <div class="card" id="bt_cap"><h3>${esc(tr("hCap"))}</h3>
+      <div class="bt-two"><label><span>${esc(tr("noHero"))}</span>${numIn("noHero", S.noHero)}</label><label><span>${esc(tr("heroInc"))}</span>${numIn("heroInc", S.heroInc)}</label></div>
+      <div class="muted" style="font-size:12.5px;margin-top:6px">${esc(tr("capHint"))}</div>
+      <div class="bt-tgs">${toggle("rallyBuff", S.rallyBuff, tr("rallyBuff"))}${toggle("castle", S.castle, tr("castle", { n: fmt(num(S.castleInc)) }))}</div>
+      ${bear ? `<div class="bt-val" id="bt_val"><b>${esc(tr("hVal"))}</b>
+        <label><span>${esc(tr("savage"))}</span>${lvSel("savage", S.savage)}</label>
+        <label><span>${esc(tr("dance"))}</span>${lvSel("dance", S.dance)}</label></div>` : ""}</div>
+    <div class="card" id="bt_set"><h3>${esc(tr(bear ? "hBear" : "hVik"))}</h3>
+      ${bear ? `<div class="bt-line">${toggle("bear.main", S.bear.main, tr("main"))}</div>
+        <div class="bt-line" id="bt_joinRow"><span>${esc(tr("join"))}</span>${stepper("bear.join", +S.bear.join || 0, 0, 6)}</div>
+        <div class="bt-line"><label class="bt-inl"><span>${esc(tr("rally"))}</span>${numIn("rally", S.rally, "—")}</label></div><div class="muted" id="bt_bearRally" style="font-size:12.5px"></div>`
+      : `<div class="bt-line">${toggle("vik.hq", S.vik.hq, tr("hq"))}</div>
+        <div class="bt-line" id="bt_joinRow"><span>${esc(tr("vjoin"))}</span>${stepper("vik.join", +S.vik.join || 0, 0, 6)}</div>`}</div>`;
+  $("bt_adv").innerHTML = `<summary id="bt_hAdv">${esc(tr("hAdv"))}</summary><div class="bt-set">
+      ${bear ? `<div><span>${esc(tr("minInf"))}</span>${numIn("bear.minInf", S.bear.minInf)}%</div><div><span>${esc(tr("minCav"))}</span>${numIn("bear.minCav", S.bear.minCav)}%</div><div class="muted" id="bt_maxArc"></div>
+        <div><span>${esc(tr("max"))}</span>${numIn("bear.max", S.bear.max, tr("maxNone"))}${+LIM.bear > 0 ? ` <button type="button" class="btn small" data-lim="bear.max" data-v="${+LIM.bear}">${esc(tr("useLim", { n: fmt(+LIM.bear) }))}</button>` : ""}</div>`
+      : `<div><span>${esc(tr("maxInf"))}</span>${numIn("vik.maxInf", S.vik.maxInf)}%</div>
+        <div><span>${esc(tr("max"))}</span>${numIn("vik.max", S.vik.max, tr("maxNone"))}</div>
+        <div><span>${esc(tr("hqMax"))}</span>${numIn("vik.hqMax", S.vik.hqMax, tr("maxNone"))}</div>`}
+      <div><span>${esc(tr("castleInc"))}</span>${numIn("castleInc", S.castleInc)}</div>
+      <div><span>${esc(tr("trainCap"))}</span>${numIn("trainCap", S.trainCap)}</div><div><span>${esc(tr("trainN"))}</span>${numIn("trainN", S.trainN)}</div><div class="muted" id="bt_trainNote"></div></div>`;
+  $("bt_hOut").textContent = tr("hOut"); $("bt_copy").textContent = tr("copy");
+  $("bt_hHow").textContent = tr("hHow"); $("bt_how").innerHTML = tr("how").map((x) => `<li>${esc(x)}</li>`).join("");
+  render();
 }
 
-/* ---- manual: set one type of one formation, clamped by its size (sum ≤ 100%) and by the troops still free ---- */
-function setCount(j, i, want) {
-  const f = S.f[j], sz = size(f), free = owned()[i] - used(j)[i];
-  const room = sz - f.c.reduce((a, b, x) => a + (x === i ? 0 : b), 0);
-  f.c[i] = Math.max(0, Math.min(Math.round(want), room, Math.max(0, free)));
-  return f.c[i];
-}
-const pctOf = (f, i) => { const sz = size(f); return sz ? Math.round(f.c[i] * 1000 / sz) / 10 : 0; };
-const TYPES = ["inf", "cav", "arc"];
-function renderUse() {
-  if ($("bt_eff")) $("bt_eff").textContent = tr("eff", { r: fmtN(effRally()), j: fmtN(effJoin()) });
-  const o = owned(), u = used(-1);
-  $("bt_use").innerHTML = TYPES.map((t, i) => { const p = o[i] ? Math.min(100, u[i] * 100 / o[i]) : 0, bad = u[i] > o[i];
-    return `<div class="bt-u${bad ? " bad" : ""}"><div class="bt-ut"><b>${esc(tr(t))}</b><span>${esc(tr("use"))} ${fmtN(u[i])} / ${fmtN(o[i])}</span></div>
-      <div class="bt-bar"><i style="width:${p}%"></i></div><div class="bt-ul">${bad ? esc(tr("over")) : `${esc(tr("left"))} ${fmtN(o[i] - u[i])}`}</div></div>`; }).join("");
-}
-/* how many full fixed-ratio marches (e.g. 10:10:80) are left after a full rally — and what one more would take */
-function renderFit() {
-  const el = $("bt_fit"); if (!el) return;
-  const A = S.auto, own = owned(), L = effJoin(), R = effRally();
-  if (!own.some((x) => x > 0) || !L) { el.innerHTML = ""; return; }
-  const rs = A.rr.reduce((a, b) => a + b, 0) || 1, want = A.rr.map((r) => Math.floor(R * r / rs)); want[2] += R - want.reduce((a, b) => a + b, 0);
-  const rally = want.map((w, i) => Math.min(w, own[i])); let gap = R - rally.reduce((a, b) => a + b, 0);
-  for (const i of [2, 1, 0]) { if (gap <= 0) break; const add = Math.min(gap, own[i] - rally[i]); if (add > 0) { rally[i] += add; gap -= add; } }
-  const left = own.map((x, i) => x - rally[i]), fs = A.fix.reduce((a, b) => a + b, 0) || 1, per = A.fix.map((r) => L * r / fs);
-  let n = Infinity, lim = 2; per.forEach((w, i) => { if (w > 0) { const k = Math.floor(left[i] / w); if (k < n) { n = k; lim = i; } } });
-  if (!isFinite(n)) { el.innerHTML = ""; return; }
-  const short = Math.ceil((n + 1) * per[lim] - left[lim]), t = tr(["inf", "cav", "arc"][lim]);
-  const lines = [tr("fitN", { n, r: A.fix.join(":"), t })];
-  if (short > 0 && rally[lim] >= short) lines.push(tr("fitMore", { x: fmtN(short), t, p: (Math.round(short * 1000 / R) / 10) }));
-  else if (short > 0) lines.push(tr("fitNo", { x: fmtN(short), t }));
-  el.innerHTML = lines.map((x) => `<div>${esc(x)}</div>`).join("");
-}
-function formHead(f, j) {
-  const sum = f.c.reduce((a, b) => a + b, 0), sz = size(f), n = S.f.slice(0, j).filter((x) => x.k === "m").length + 1;
-  const name = f.k === "rally" ? tr("fRally") : tr("fMarch", { n: n + 1 }) + (f.tag ? ` · ${tr(f.tag)}` : "");
-  const rs = f.r ? f.r.reduce((a, b) => a + b, 0) : 0;
-  const off = rs && sum && f.c.some((x, i) => Math.abs(x * 100 / sum - f.r[i] * 100 / rs) > 0.5);
-  return `${off ? `<div class="bt-warn2">⚠️ ${esc(tr("notRatio", { r: f.r.join(":") }))}</div>` : ""}<div class="bt-fh"><b>${esc(name)}</b><span class="bt-ft" data-tot="${j}"><b>${fmtN(sum)}</b> ${esc(tr("of"))} ${fmtN(sz)}${sum >= sz && sz ? ` <span class="bt-ok">✓ ${esc(tr("full"))}</span>` : ""}</span>${f.k === "rally" ? "" : `<button type="button" class="btn mini" data-del="${j}" title="${esc(tr("del"))}">✕</button>`}</div>`;
-}
-function renderForms() {
-  $("bt_forms").innerHTML = S.f.map((f, j) => `<div class="card bt-f" data-j="${j}">${formHead(f, j)}
-    ${TYPES.map((t, i) => `<div class="bt-sl"><span class="bt-sn">${esc(tr(t))}</span>
-      <input type="range" min="0" max="100" step="0.1" value="${pctOf(f, i)}" data-j="${j}" data-i="${i}" class="bt-r t${i}">
-      <input type="number" class="inp bt-p" min="0" max="100" step="0.1" value="${pctOf(f, i)}" data-j="${j}" data-i="${i}">%
-      <span class="bt-c" data-c="${j}-${i}">${fmtN(f.c[i])}</span></div>`).join("")}</div>`).join("");
-  renderUse();
-}
-function refreshForm(j) {   // update one card in place while dragging (keeps the slider under the finger)
-  const card = $("bt_forms").querySelector(`.bt-f[data-j="${j}"]`), f = S.f[j]; if (!card) return;
-  card.querySelector(".bt-fh").outerHTML = formHead(f, j);
-  TYPES.forEach((_, i) => { const p = pctOf(f, i);
-    card.querySelectorAll(`[data-i="${i}"]`).forEach((el) => { if (document.activeElement !== el || el.type === "range") el.value = p; });
-    card.querySelector(`[data-c="${j}-${i}"]`).textContent = fmtN(f.c[i]); });
-  renderUse();
+let last = null;
+function render() {
+  const R = last = calc(S), bear = S.tab !== "vik", V = bear ? R.bear : R.vik;
+  R.G.forEach((g, i) => { $("bt_g" + i).innerHTML = `${fmt(g)}<small>${R.GT ? Math.round(R.pct[i] * 100) + "%" : ""}</small>`; });
+  $("bt_gAll").textContent = `${tr("all")}: ${fmt(R.GT)}`;
+  if (bear) { $("bt_bearRally").textContent = num(S.rally) ? tr("bearRally", { n: fmt(R.bearRally) }) : ""; $("bt_maxArc").textContent = tr("maxArc", { n: Math.round((1 - num(S.bear.minInf) / 100 - num(S.bear.minCav) / 100) * 100) }); }
+  $("bt_trainNote").textContent = R.extra ? tr("trainNote", { n: fmt(R.extra) }) : "";
+  const ready = R.GT > 0 && num(S.noHero) > 0, rows = V.rows.concat(!bear && V.hq ? [V.hq] : []);
+  /* how much of what I own the squads use (the sheet's row 14 / row 27) */
+  $("bt_use").hidden = !ready || !V.rows.length;
+  $("bt_use").innerHTML = TYPES.map((k, i) => { if (!bear && i === 2) return ""; const used = V.sum[i], own = R.G[i], p = own ? used / own : (used ? 9 : 0), d = Math.round(used) - Math.round(own);
+    return `<div class="bt-u${d > 0 ? " bad" : ""}"><div class="bt-ut"><b class="${TCLS[i]}">${esc(tr(k))}</b><span>${fmt(used)} / ${fmt(own)}</span></div><div class="bt-bar"><i style="width:${Math.min(100, p * 100).toFixed(1)}%"></i></div>
+      <div class="bt-ul">${(p * 100).toFixed(1)}% · ${esc(d > 0 ? tr("over", { n: fmt(d) }) : tr("left", { n: fmt(-d) }))}</div></div>`; }).join("");
+  $("bt_out").innerHTML = !ready ? `<div class="card muted">${esc(tr("empty"))}</div>` : !rows.length ? `<div class="card muted">${esc(tr("none"))}</div>`
+    : rows.map((r) => { const tot = r.q[0] + r.q[1] + r.q[2], hk = r.k === "hq" ? "vik.hqHeroes" : (bear ? "bear" : "vik") + ".heroes." + r.i;
+      return `<div class="card bt-f" data-f="${r.k}${r.n}"><div class="bt-fh"><b>${esc(r.k === "hq" ? tr("hqName") : tr(r.k, { n: r.n }))}</b><span class="bt-hs">${esc(tr("heroes"))} ${stepper(hk, r.L, 0, 3)}</span></div>
+        <div class="bt-q">${TYPES.map((k, i) => (!bear && i === 2 ? "" : `<div class="bt-qc ${TCLS[i]}"><span>${esc(tr(k))}</span><b>${fmt(r.q[i])}</b><small>${Math.round(r.pc[i] * 1000) / 10}%</small></div>`)).join("")}</div>
+        <div class="bt-ft muted">${esc(tr("size"))}: ${fmt(r.M)}${r.N < r.M ? " · " + esc(tr("limit", { n: fmt(r.N) })) : ""} · ${esc(tr("sum", { a: fmt(tot), b: fmt(r.M) }))}</div></div>`; }).join("")
+      + (!bear && V.hq && V.rows.length ? `<div class="muted" style="font-size:12.5px;margin:-6px 2px 10px">${esc(tr("hqNot"))}</div>` : "");
+  $("bt_copy").hidden = !ready || !rows.length;
 }
 function copyText() {
-  let n = 1;
-  return S.f.map((f) => { const name = f.k === "rally" ? tr("fRally") : tr("fMarch", { n: ++n }) + (f.tag ? ` · ${tr(f.tag)}` : "");
-    return `${name}: ${TYPES.map((t, i) => `${tr(t)} ${fmtN(f.c[i])}`).join(" / ")} (${fmtN(f.c.reduce((a, b) => a + b, 0))})`; }).join("\n");
+  if (!last) return ""; const bear = S.tab !== "vik", V = bear ? last.bear : last.vik, rows = V.rows.concat(!bear && V.hq ? [V.hq] : []);
+  return tr(bear ? "tBear" : "tVik") + "\n" + rows.map((r) => `${r.k === "hq" ? tr("hqName") : tr(r.k, { n: r.n })}: ` + TYPES.map((k, i) => (!bear && i === 2 ? null : `${tr(k)} ${fmt(r.q[i])}`)).filter(Boolean).join(" · ")).join("\n");
 }
-function fill() {
-  ["bt_inf", "bt_cav", "bt_arc"].forEach((id, i) => ($(id).value = S.troops[i] ?? ""));
-  $("bt_rally").value = S.rally; $("bt_join").value = S.join;
+function setTab(t, push) { S.tab = t === "vik" ? "vik" : "bear"; save(); if (push) { try { history.replaceState(null, "", S.tab === "vik" ? "#viking" : "#bear"); } catch (e) {} } shell(); }
 
-  const A = S.auto; ["bt_r0", "bt_r1", "bt_r2"].forEach((id, i) => ($(id).value = A.rr[i])); ["bt_m0", "bt_m1", "bt_m2"].forEach((id, i) => ($(id).value = A.fix[i]));
-  $("bt_fixN").value = A.fixN; $("bt_fixAuto").checked = !!A.fixAuto; $("bt_fixN").disabled = !!A.fixAuto; $("bt_hero").value = A.hero; $("bt_rest").value = A.noHero; $("bt_min").value = A.minPct; $("bt_tot").value = A.tot ?? "";
-}
-function readTop() {
-  const n = (id, d) => { const v = $(id).value.trim(); return v === "" ? d : Math.max(0, Number(v) || 0); };
-  S.troops = ["bt_inf", "bt_cav", "bt_arc"].map((id) => $(id).value.trim());
-  { const v = $("bt_rally").value.trim(); S.rally = v === "" ? "" : Math.max(0, Number(v) || 0); }
-  S.join = n("bt_join", DEF.join);
-  S.savage = +$("bt_savage").value || 0;
-  const A = S.auto, d = DEF.auto;
-  A.rr = ["bt_r0", "bt_r1", "bt_r2"].map((id, i) => n(id, d.rr[i])); A.fix = ["bt_m0", "bt_m1", "bt_m2"].map((id, i) => n(id, d.fix[i]));
-  A.fixAuto = $("bt_fixAuto").checked; $("bt_fixN").disabled = A.fixAuto;
-  A.fixN = A.fixAuto ? maxFix() : Math.min(10, Math.round(n("bt_fixN", d.fixN)));
-  if (A.fixAuto) $("bt_fixN").value = A.fixN; A.hero = Math.min(6, Math.round(n("bt_hero", d.hero))); if (!$("bt_rest").disabled) A.noHero = Math.min(6, Math.round(n("bt_rest", d.noHero)));
-  { const v = $("bt_tot").value.trim(); A.tot = v === "" ? "" : Math.min(10, Math.max(1, Math.round(Number(v) || 0))); }
-  A.minPct = Math.min(30, n("bt_min", d.minPct));
-  if (A.fixAuto) A.fixN = counts().fixN;   // recount once every setting is read
-  showCounts();
-  // a smaller size / fewer troops: trim what no longer fits
-  S.f.forEach((f, j) => { TYPES.forEach((_, i) => setCount(j, i, f.c[i])); });
-  save();
-}
-function applyTexts() {
-  const lv = (sel) => Array.from({ length: 11 }, (_, i) => `<option value="${i}"${+sel === i ? " selected" : ""}>${i ? "Lv." + i : tr("locked")}</option>`).join("");
-  $("bt_savage").innerHTML = lv(S.savage);   // Lv.0 = not unlocked → base capacity
-  const set = (id, k) => { $(id).textContent = tr(k); };
-  [["bt_title", "title"], ["bt_sub", "sub"], ["bt_hTroops", "hTroops"], ["bt_lInf", "inf"], ["bt_lCav", "cav"], ["bt_lArc", "arc"], ["bt_lRally", "rally"], ["bt_lJoin", "join"], ["bt_hVal", "hVal"], ["bt_lSavage", "savage"],
-   ["bt_hAuto", "hAuto"], ["bt_autoNote", "autoNote"], ["bt_lRR", "rr"], ["bt_lPre", "pre"], ["bt_lFix", "fix"], ["bt_lFixAuto", "fixAuto"], ["bt_lHero", "hero"], ["bt_lRest", "rest"], ["bt_lMin", "min"], ["bt_lTot", "tot"],
-   ["bt_run", "run"], ["bt_add", "add"], ["bt_copy", "copy"], ["bt_hHow", "hHow"]].forEach(([id, k]) => set(id, k));
-  $("bt_how").innerHTML = tr("how").map((x) => `<li>${esc(x)}</li>`).join("");
-  if ($("bt_autoMsg").textContent) $("bt_autoMsg").textContent = tr("ran");
-  renderPresets();   // the "done" line follows the language button too
-  renderForms(); renderFit(); showCounts();
-}
 function init() {
-  fill(); applyTexts();
-  $("pg-bt").querySelector(".card").addEventListener("input", () => { readTop(); renderForms(); renderFit(); });
-  $("bt_autoBox").addEventListener("input", (e) => {
-    if (e.target.id === "bt_preGen" || e.target.id === "bt_preTag") return applyPreset();
-    if (/^bt_r[012]$/.test(e.target.id) && S.auto.preset) { S.auto.preset = ""; renderPresets(); }   // typed your own ratio → no longer the preset
-    readTop(); renderFit(); });
-  loadScripts(["data/content.js"]).then(() => { loadPresets(); renderPresets(); }, () => {});
-  $("bt_run").onclick = () => { readTop(); autoSplit(); };
-  $("bt_add").onclick = () => { S.f.push({ k: "m", c: [0, 0, 0] }); save(); renderForms(); };
-  $("bt_copy").onclick = async () => { try { await navigator.clipboard.writeText(copyText()); $("bt_copy").textContent = tr("copied"); setTimeout(() => ($("bt_copy").textContent = tr("copy")), 1500); } catch (e) {} };
-  $("bt_forms").addEventListener("input", (e) => {
-    const el = e.target, j = +el.dataset.j, i = +el.dataset.i; if (isNaN(j) || isNaN(i)) return;
-    const f = S.f[j], want = (+el.value || 0) * size(f) / 100;
-    const got = setCount(j, i, want);
-    if (el.type === "range") el.value = pctOf(f, i);   // can't go past full / what is left → the slider stays put
-    save(); refreshForm(j);
-  });
-  $("bt_forms").addEventListener("change", (e) => { if (e.target.classList.contains("bt-p")) refreshForm(+e.target.dataset.j); });
-  $("bt_forms").addEventListener("click", (e) => { const d = e.target.closest("[data-del]"); if (!d) return; S.f.splice(+d.dataset.del, 1); save(); renderForms(); });
+  const root = $("pg-bt");
+  if (/^#vik/i.test(location.hash)) S.tab = "vik"; else if (/^#bear/i.test(location.hash)) S.tab = "bear";   // a reminder or a guide opens the right tab
+  window.addEventListener("hashchange", () => { if (/^#vik/i.test(location.hash)) setTab("vik"); else if (/^#bear/i.test(location.hash)) setTab("bear"); });
+  root.addEventListener("input", (e) => { const k = e.target.dataset && e.target.dataset.k; if (!k || e.target.tagName === "SELECT") return;
+    const v = e.target.value.replace(/[^\d.]/g, ""); set(k, v === "" ? "" : +v || 0); save(); render();
+    if (k === "castleInc") { const s = root.querySelector('[data-t="castle"] + span'); if (s) s.textContent = tr("castle", { n: fmt(num(S.castleInc)) }); } });
+  root.addEventListener("change", (e) => { const d = e.target.dataset || {};
+    if (d.t) { set(d.t, e.target.checked); save(); return render(); }
+    if (d.k && e.target.tagName === "SELECT") { set(d.k, +e.target.value || 0); save(); return render(); } });
+  root.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.tab) return setTab(b.dataset.tab, true);
+    if (b.dataset.lim) { set(b.dataset.lim, +b.dataset.v); save(); return shell(); }
+    const st = b.closest("[data-step]"); if (st) { const k = st.dataset.step, v = Math.min(+st.dataset.max, Math.max(+st.dataset.min, (+get(k) || 0) + +b.dataset.d)); set(k, v); save();
+      if (k === "bear.join" || k === "vik.join") { const row = $("bt_joinRow"); row.querySelector(".bt-step").outerHTML = stepper(k, v, 0, 6); } return render(); }
+    if (b.id === "bt_copy") { const txt = copyText(); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { b.textContent = tr("copied"); setTimeout(() => { b.textContent = tr("copy"); }, 1500); }).catch(() => {}); } });
+  shell();
 }
-function setLang(l) { lang = l; applyTexts(); }
-OFFICER_PAGES.bt = { init, applyTexts, setLang };
-/* no tab for it: open with #bt, or tap the Bear Hunt title on the Events tab 3 times quickly */
-let taps = [];
-document.addEventListener("click", (e) => {
-  if (!e.target.closest('.todo[data-ev="bear-hunt"] .txt, .evrow[data-id="bear-hunt"] summary')) return;
-  const now = Date.now(); taps = taps.filter((t) => now - t < 1500); taps.push(now);
-  if (taps.length >= 3) { taps = []; e.preventDefault(); location.hash = "#bt"; }
-});
+OFFICER_PAGES.bt = { init, setLang: (l) => { lang = l; shell(); }, calc, state: () => S };
 })();
