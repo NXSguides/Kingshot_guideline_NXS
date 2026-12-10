@@ -522,6 +522,7 @@ NEWER TOOLS (officers)
 [board] - 💬 Board: in a post, the reader's own @name and @all show in a different colour from the other mentions, so a person finds their own name in a long list.
 [board] - 🗄️ BOARD BACKUP (留言板備份, 2026-12-10, Sherry: the board is stored on the site's server, not on GitHub, so it gets its own safety net): (1) SENDING: a message is cleared from the box only after the server confirmed it — if sending fails the text stays in the box with the error, and an unsent draft is also kept on that device. (2) DAILY COPY: once a day the server copies every topic and message (text), kept 30 days. (3) DELETED ITEMS: a deleted message or a whole deleted topic (with its pictures) is kept 400 days. Admins have a folded "🗄️ Deleted (kept 400 days)" card under the topic list: each entry shows the topic title or the start of the message, who wrote it and when it was deleted, with ↩︎ Restore (asks once more). A single message whose topic was deleted too cannot go back alone — restore the topic. Non-admins who lost something: ask an admin.
 [board] - ↕️ ORDER BY HAND (排順序, 2026-12-10, Sherry): small ▲ ▼ buttons move a topic one place. (1) PINNED TOPICS in the topic list: ▲ ▼ on each pinned topic set which pinned one comes first (pinned topics stay above the rest; un-pinned topics are always by newest activity and cannot be arranged). (2) SUB-TOPICS: in a big topic's Sub-topics card, ▲ ▼ on each row. The groups keep their order — 🟢 in progress first, then the plain ones, 🔨 decided last — and ▲ ▼ arrange within a group. A newly pinned topic or a new sub-topic goes after the arranged ones until someone moves it. "Move under…" is a different thing: it puts a topic inside a big topic (or takes it out), it is not an order. Anyone who may post can arrange.
+[board] - ☑️ TO DECIDE (待決定事項, 2026-12-10): every topic (big or sub-topic) has a "☑️ To decide" list right under its description — one line per question the topic has to settle, with a tick box. Anyone who may post can add a line (type it, ➕ Add or Enter), tick it when it is settled (the line shows who ticked it and when; ticking again takes it off), write a short result next to a ticked line with ✍️ (for example "stays 02:00 UTC"), and remove a line with ✕ (tap twice). The card title and the topic list show the count, e.g. "☑️ 3/9" (in the list a big topic counts its sub-topics too). This is separate from 🔨 Decision (one message that is the topic's final decision) and from 🟢 In progress (which nobody's ticks change). Lines are shown in the language they were written in; they are not translated. At most 40 lines per topic.
 [board] - 🌐 EDITING: TRANSLATE AGAIN OR NOT (2026-12-10): the edit box of a message has its own "🌐 Translate for everyone" tick next to Save (it starts the way the writer's tick for new messages is set). Ticked: after saving, the message is translated again into all 5 languages in the background. Not ticked: nothing is translated — the translations the message already had stay exactly as they were and everyone who reads the message in a translation sees a note above it: "✏️ This message was edited after it was translated. The translation below is the old one." with a 🔁 Translate again button that anyone may press (it translates all languages again). The note goes away once the message is translated again or the writer pastes new translations. A changed title is shown in its original until it is translated again. Before this, editing a message that had translations always translated it again.
 [board] - 🖼️ EDITING WITHOUT CHANGING THE WORDS KEEPS THE TRANSLATIONS (2026-12-10): when a message is edited and only pictures were added, removed or moved (the words and the title are the same), its translations — pasted ones included — stay exactly as they were and nothing is translated again; pictures placed at the very top of the text also appear at the top of each translation. Only when the words change are the translations made again.
 [board] - 😀 REACTIONS (表情符號, 2026-12-10, Sherry): every message has a small "😀＋" button; it opens a panel of emoji (faces, hands, hearts, ✅ ❌ 💯 🔥, game ones like ⚔️ 🛡️ 🏹 🐻 👑 …) — tap one to put it on the message. The reactions show under the message as chips with a count ("👍 3"); your own are highlighted, tap a chip to add yours or take it off, and hold / hover a chip to see who reacted. Everyone who can read the board may react, view-only officers too. A reaction sends no push notification; instead, the next time the author has the officer page open, a small note pops up at the bottom for two seconds — "<name> reacted 👍 to your message: <start of the message>" — and goes away by itself (it does not have to be closed; tapping it while it shows opens that message; one note per reaction, the newest 6 at most, each shown once on that device; up to 14 days back). It also does not mark the topic unread and does not move it up — it is a quick "seen / agree" without writing a reply. Up to 20 different emoji on one message.
@@ -1289,6 +1290,7 @@ export class PushTimers extends DurableObject {
     try { this.sql.exec(`ALTER TABLE bt ADD COLUMN pins TEXT`); } catch (e) {}
     try { this.sql.exec(`ALTER TABLE bt ADD COLUMN par TEXT`); } catch (e) {}
     try { this.sql.exec(`ALTER TABLE bt ADD COLUMN ord INTEGER`); } catch (e) {}   // ↕️ hand-set order (2026-12-10) among the pinned topics of the list and among the sub-topics of a big topic; null = not arranged yet → after the arranged ones
+    try { this.sql.exec(`ALTER TABLE bt ADD COLUMN chk TEXT`); } catch (e) {}   // ☑️ things to decide (2026-12-10): JSON list [{ id, t, at, by, d, dby, note, x, xby }] — d = when it was ticked, x = when it was removed (kept, not shown)
     try { this.sql.exec(`ALTER TABLE bt ADD COLUMN act INTEGER`); } catch (e) {}   // 🟢 in progress (2026-12-10): when someone marked the topic "we still need to discuss this" (0 / null = not); setting a 🔨 decision clears it   // 🗂️ sub-topics (2026-12-10): the id of the big topic this one sits under (one level only)
     this.sql.exec(`CREATE TABLE IF NOT EXISTS brx (pid TEXT, uid TEXT, emo TEXT, at INTEGER, PRIMARY KEY (pid, uid, emo))`);   // 😀 reactions on board messages (2026-12-10): who put which emoji on which message
     this.sql.exec(`CREATE TABLE IF NOT EXISTS bimg (id TEXT PRIMARY KEY, data TEXT, at INTEGER)`);   // 🖼️ board pictures (data URLs, made small on the phone first)
@@ -1349,7 +1351,7 @@ export class PushTimers extends DurableObject {
   boardList() {
     // lastBy = who wrote the newest message (the page shows no "unread" dot for your own)
     return [...this.sql.exec(`SELECT t.*, (SELECT by FROM bp WHERE tid = t.id ORDER BY at DESC LIMIT 1) AS lb FROM bt t ORDER BY (COALESCE(pin, 0) > 0) DESC, last DESC LIMIT 200`)]
-      .map((r) => ({ id: r.id, title: JSON.parse(r.title), by: JSON.parse(r.by), at: r.at, last: r.last, n: r.n, dec: r.dec || null, pin: r.pin || 0, par: r.par || null, act: r.act || 0, ord: r.ord ?? null, lastBy: r.lb ? JSON.parse(r.lb).id : null }));
+      .map((r) => ({ id: r.id, title: JSON.parse(r.title), by: JSON.parse(r.by), at: r.at, last: r.last, n: r.n, dec: r.dec || null, pin: r.pin || 0, par: r.par || null, act: r.act || 0, ord: r.ord ?? null, ck: boardCk(r.chk), lastBy: r.lb ? JSON.parse(r.lb).id : null }));
   }
   boardThread(id) {
     const t = [...this.sql.exec(`SELECT * FROM bt WHERE id = ?`, id)][0];
@@ -1359,9 +1361,9 @@ export class PushTimers extends DurableObject {
     const rx = {}; for (const r of this.sql.exec(`SELECT x.pid, x.uid, x.emo FROM brx x JOIN bp p ON p.id = x.pid WHERE p.tid = ? ORDER BY x.at`, id)) ((rx[r.pid] = rx[r.pid] || {})[r.emo] = rx[r.pid][r.emo] || []).push(r.uid);
     for (const p of posts) if (rx[p.id]) p.rx = rx[p.id];
     let pins = []; try { pins = (JSON.parse(t.pins || "[]") || []).filter((id) => posts.some((p) => p.id === id)); } catch (e) {}   // a deleted message drops out of the pins by itself
-    return { id: t.id, title: JSON.parse(t.title), by: JSON.parse(t.by), at: t.at, last: t.last, dec: t.dec || null, dby: t.dby ? JSON.parse(t.dby) : null, dat: t.dat || 0, pin: t.pin || 0, act: t.act || 0, pins, posts,
+    return { id: t.id, title: JSON.parse(t.title), by: JSON.parse(t.by), at: t.at, last: t.last, dec: t.dec || null, dby: t.dby ? JSON.parse(t.dby) : null, dat: t.dat || 0, pin: t.pin || 0, act: t.act || 0, pins, posts, chk: boardChkList(t.chk).filter((c) => !c.x),
       par: t.par || null, parTitle: t.par ? (() => { const p = [...this.sql.exec(`SELECT title FROM bt WHERE id = ?`, t.par)][0]; return p ? JSON.parse(p.title) : null; })() : null,
-      subs: [...this.sql.exec(`SELECT id, title, n, last, dec, act FROM bt WHERE par = ? ORDER BY (COALESCE(act, 0) > 0) DESC, (dec IS NOT NULL) ASC, (ord IS NULL) ASC, ord ASC, last DESC`, t.id)].map((r) => ({ id: r.id, title: JSON.parse(r.title), n: r.n, last: r.last, dec: r.dec || null, act: r.act || 0 })) };   // 🟢 in progress first, 🔨 decided last
+      subs: [...this.sql.exec(`SELECT id, title, n, last, dec, act, chk FROM bt WHERE par = ? ORDER BY (COALESCE(act, 0) > 0) DESC, (dec IS NOT NULL) ASC, (ord IS NULL) ASC, ord ASC, last DESC`, t.id)].map((r) => ({ id: r.id, title: JSON.parse(r.title), n: r.n, last: r.last, dec: r.dec || null, act: r.act || 0, ck: boardCk(r.chk) })) };   // 🟢 in progress first, 🔨 decided last
   }
   boardNew(id, title, by, pid, txt, meta, par) {
     const now = Date.now();
@@ -1437,6 +1439,20 @@ export class PushTimers extends DurableObject {
     ids.forEach((id, k) => this.sql.exec(`UPDATE bt SET ord = ? WHERE id = ?`, k, id));
     return { par: t.par || null };
   }
+  /* ☑️ THINGS TO DECIDE (2026-12-10, Sherry: a topic with many open questions needs a tick per question, not one "decided" for all).
+     a.do = add {text} · tick {item, on, note} · note {item, note} · del {item}. Anyone who may post may do all four. A removed line is kept (x), not shown. */
+  boardChk(tid, a, uid) {
+    const t = [...this.sql.exec(`SELECT chk FROM bt WHERE id = ?`, tid)][0]; if (!t) return null;
+    const L = boardChkList(t.chk), now = Date.now(), it = L.find((c) => c.id === String(a.item || "") && !c.x), cut = (x, n) => String(x == null ? "" : x).replace(/\s+/g, " ").trim().slice(0, n);
+    if (a.do === "add") { const text = cut(a.text, 200); if (!text) return { error: "empty" }; if (L.filter((c) => !c.x).length >= 40) return { error: "chk_max" }; L.push({ id: now.toString(36) + Math.random().toString(36).slice(2, 6), t: text, at: now, by: uid }); }
+    else if (!it) return { error: "gone" };
+    else if (a.do === "tick") { if (a.on) { it.d = now; it.dby = uid; if (a.note != null) it.note = cut(a.note, 200); } else { delete it.d; delete it.dby; } }
+    else if (a.do === "note") it.note = cut(a.note, 200);
+    else if (a.do === "del") { it.x = now; it.xby = uid; }
+    else return { error: "bad" };
+    this.sql.exec(`UPDATE bt SET chk = ? WHERE id = ?`, JSON.stringify(L.slice(-120)), tid);
+    return this.boardThread(tid);
+  }
   boardAct(tid, on) { this.sql.exec(`UPDATE bt SET act = ? WHERE id = ?`, on ? Date.now() : 0, tid); return this.boardThread(tid); }   // 🟢 in progress on / off
   boardPinTopic(tid, on) { this.sql.exec(`UPDATE bt SET pin = ? WHERE id = ?`, on ? Date.now() : 0, tid); return this.boardThread(tid); }
   boardPinPost(tid, pid, on) {
@@ -1485,7 +1501,7 @@ export class PushTimers extends DurableObject {
     const rows = [...this.sql.exec(`SELECT kind, id, data FROM bbk WHERE day = ?`, String(day))]; if (!rows.length || !/^del:/.test(String(day))) return { error: "gone" };
     const T = rows.filter((r) => r.kind === "t").map((r) => JSON.parse(r.data)), P = rows.filter((r) => r.kind === "p").map((r) => JSON.parse(r.data));
     if (!T.length && P.length && ![...this.sql.exec(`SELECT 1 FROM bt WHERE id = ?`, P[0].tid)].length) return { error: "no_topic" };   // its topic was deleted too: restore the topic instead
-    for (const t of T) this.sql.exec(`INSERT OR IGNORE INTO bt (id, title, by, at, last, n, dec, dby, dat, pin, pins, par) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, t.id, t.title, t.by, t.at, t.last, t.n, t.dec ?? null, t.dby ?? null, t.dat ?? null, t.pin ?? null, t.pins ?? null, t.par ?? null);
+    for (const t of T) this.sql.exec(`INSERT OR IGNORE INTO bt (id, title, by, at, last, n, dec, dby, dat, pin, pins, par, chk) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, t.id, t.title, t.by, t.at, t.last, t.n, t.dec ?? null, t.dby ?? null, t.dat ?? null, t.pin ?? null, t.pins ?? null, t.par ?? null, t.chk ?? null);
     let put = 0;
     for (const p of P) { if ([...this.sql.exec(`SELECT 1 FROM bp WHERE id = ?`, p.id)].length) continue;
       this.sql.exec(`INSERT INTO bp (id, tid, by, at, txt, ed, meta) VALUES (?, ?, ?, ?, ?, ?, ?)`, p.id, p.tid, p.by, p.at, p.txt, p.ed ?? null, p.meta ?? null); put++; }
@@ -1985,6 +2001,8 @@ function boardSrc(text, pageLang) {
   return pageLang === "pt" ? "pt" : "en";
 }
 /* 🌐 a post sent with "Translate for everyone": saved at once, translated into all languages in the background (the page picks it up on its next look) */
+const boardChkList = (raw) => { try { const L = JSON.parse(raw || "[]"); return Array.isArray(L) ? L.filter((c) => c && c.id && c.t) : []; } catch (e) { return []; } };
+const boardCk = (raw) => { const L = boardChkList(raw).filter((c) => !c.x); return L.length ? [L.filter((c) => c.d).length, L.length] : null; };   // ☑️ [ticked, all] for the list
 function boardTxLater(env, ctx, stub, pid, title, text) {
   const job = (async () => {
     const tr = await boardTranslate(env, title, text);
@@ -2542,6 +2560,11 @@ async function boardRoute(env, ctx, stub, user, body, token, mayPost, perms) {
     const t = await stub.boardMove(String(body.id || ""), body.par ? String(body.par) : "");
     if (t === "bad") return json({ error: "move_bad", token }, 400);
     return t ? ok({ topic: t, stamp: await boardTouch(env) }) : json({ error: "gone" }, 404);
+  });
+  if (op === "chk") return write(async () => {   // ☑️ things to decide: add / tick / result note / remove (anyone who may post)
+    const t = await stub.boardChk(String(body.id || ""), { do: String(body.do || ""), item: body.item, on: !!body.on, text: body.text, note: body.note }, user.id);
+    if (!t) return json({ error: "gone" }, 404);
+    return t.error ? json({ error: t.error, token }, t.error === "gone" ? 404 : 400) : ok({ topic: t, stamp: await boardTouch(env) });
   });
   if (op === "active") return write(async () => {   // 🟢 mark a topic "in progress" / take the mark off (anyone who may post)
     const t = await stub.boardAct(String(body.id || ""), !!body.on);

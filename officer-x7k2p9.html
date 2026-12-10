@@ -1104,6 +1104,14 @@
   #pg-board .bd-rxpanel button:hover, #pg-board .bd-rxpanel button[data-on="0"] { background: color-mix(in srgb, var(--accent) 16%, transparent); }
   /* 🗂️ sub-topics (2026-12-10) */
   #pg-board .bd-subs h3 { margin: 0 0 6px; font-size: 14px; }
+  #pg-board .bd-chk { margin-top: 10px; } #pg-board .bd-chk h3 { margin: 0 0 6px; font-size: 14px; }
+  #pg-board .bd-ck { padding: 7px 0; border-top: 1px solid var(--line); }
+  #pg-board .bd-ck label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; } #pg-board .bd-ck input[type=checkbox] { margin-top: 3px; flex: none; width: 18px; height: 18px; }
+  #pg-board .bd-ckt { min-width: 0; overflow-wrap: anywhere; } #pg-board .bd-ck.on .bd-ckt { opacity: .6; text-decoration: line-through; }
+  #pg-board .bd-cknote { margin: 2px 0 0 26px; font-weight: 600; overflow-wrap: anywhere; }
+  #pg-board .bd-ckmeta { margin-left: 26px; font-size: 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; } #pg-board .bd-ckctl { display: inline-flex; gap: 10px; margin-left: auto; }
+  #pg-board .bd-ckform { display: flex; gap: 8px; margin-top: 8px; } #pg-board .bd-ckform .inp { flex: 1; min-width: 0; } #pg-board form.bd-ckctl { margin-left: 0; }
+  #pg-board.view-only .bd-ckctl, #pg-board.pw-only .bd-ckctl { display: none !important; } #pg-board.view-only .bd-ck input, #pg-board.pw-only .bd-ck input { pointer-events: none; }
   #pg-board .bd-sub { display: block; padding: 8px 0; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
   #pg-board .bd-sub:first-of-type { border-top: 0; }
   #pg-board .bd-sub.unread b { color: var(--accent); }
@@ -1942,6 +1950,7 @@
       <div class="muted" id="bd_tMeta" style="font-size:13px"></div>
       <div id="bd_pinline"></div>
       <div id="bd_first"></div>
+      <div id="bd_chk"></div>
       <div id="bd_decision"></div>
       <div id="bd_posts"></div>
       <div class="card bd-form" id="bd_replyForm">

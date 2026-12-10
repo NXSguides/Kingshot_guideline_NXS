@@ -142,6 +142,7 @@ const FEATURES = [
   ["Board: 🗂️ sub-topics under a big topic (new, move, list)", /🗂️ SUB-TOPICS \(小主題, 2026-12-10/, /{ s: "#bd_subs", k: "bd12s", e: 1 }/],
   ["Board: 📌 pin a topic to the top / pin messages in a topic", /📌 PINS \(釘選, 2026-12-10/, /{ s: "#bd_tpin", k: "bd12p" }/],
   ["Board: 🌐 Translate for everyone / Translate to …", /Translate for everyone/, /bd08t:/],
+  ["Board: ☑️ To decide — a tick list of questions in each topic", /☑️ TO DECIDE \(待決定事項, 2026-12-10/, /{ s: "#bd_chk .bd-chk", k: "bd12c" }/],
   ["Board: 🌐 editing a message — translate again or not", /🌐 EDITING: TRANSLATE AGAIN OR NOT \(2026-12-10/, /bd08e:/],
   ["Ranking: Swordland rules draft", /Swordland rules draft/, /Swordland rules draft/],
   ["Ranking: version history", /Version history/, /🕘/],
