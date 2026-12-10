@@ -81,7 +81,8 @@ if (!(await page.$eval("#bt_title", (e) => e.textContent.trim()).catch(() => "")
       [r.vik.rows[0].M, 125210], [r.vik.rows[0].q[0], 51336.1], [r.vik.rows[5].M, 111740], [r.vik.rows[5].q[1], 50283], [r.vik.sum[0], 306963.5], [r.vik.hq.N, 76000], [r.vik.hq.q[0], 45204.2], [r.vik.hq.q[1], 30365.43]];
     return want.filter(([a, b]) => !near(a, b)).map(([a, b]) => a + "≠" + b).join(" "); }).catch((e) => String(e));
   if (bad) errors.push("rally calculator: not the spreadsheet's numbers — " + bad); }
-await open("/bear-calculator.html#viking");
+await open("/bear-calculator.html?lang=ko#viking");
+if ((await page.$eval("#bc_lang", (e) => e.value).catch(() => "")) !== "ko") errors.push("rally calculator: ?lang=ko did not set the language");
 if (!(await page.$eval("#bt_tabVik", (e) => e.classList.contains("primary")).catch(() => false))) errors.push("rally calculator: #viking did not open the Viking tab");
 
 /* 3. officer page: every tab must at least render without throwing (the data stays locked — no password in CI) */

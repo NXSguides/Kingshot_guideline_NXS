@@ -616,8 +616,8 @@
       if (!H.length || (d.kind === "event" && !evSched(k))) return "";
       const any = H.some((h, i) => isOn(a, i, h)), bf = beforeOf(d);
       const lab = (h) => h === 24 ? `${esc(T("reset"))} <span class="tm-a">(${loc(0)})</span>` : `${fmtH(h)} UTC <span class="tm-a">(${loc(h)})</span>`;
-      const btLink = k === "bear-hunt" ? ` <a class="tm-link" href="./bear-calculator.html#bear">${esc(T("btLink"))}</a>`
-        : k === "viking-vengeance" ? ` <a class="tm-link" href="./bear-calculator.html#viking">${esc(T("btLink").replace(/\s?BT[-\s]?/, " ").replace(/\s+/g, " ").trim())}</a>` : "";   // 🪓 the same calculator page, Viking tab (the label without "BT")
+      const btLink = k === "bear-hunt" ? ` <a class="tm-link" href="./bear-calculator.html?lang=${lang()}#bear">${esc(T("btLink"))}</a>`
+        : k === "viking-vengeance" ? ` <a class="tm-link" href="./bear-calculator.html?lang=${lang()}#viking">${esc(T("btLink").replace(/\s?BT[-\s]?/, " ").replace(/\s+/g, " ").trim())}</a>` : "";   // 🪓 the same calculator page, Viking tab (the label without "BT")
       return `<div class="tm-ev"><div><b>${evEmoji(k)} ${esc(evName(k))}</b>${btLink}</div><div class="tm-cats">
         ${H.map((h, i) => `<button type="button" class="tm-btn${isOn(a, i, h) ? " on" : ""}" aria-pressed="${isOn(a, i, h)}" data-al="${k}:${i}" data-h="${h}">${lab(h)}</button>`).join("")}
         <select class="tm-sel" data-before="${k}">${BEFORE.map((m) => `<option value="${m}"${bf === m ? " selected" : ""}>${esc(m ? T("before").replace("{n}", m) : T("atTime"))}</option>`).join("")}</select></div>${nextOf(k, d, any)}</div>`;

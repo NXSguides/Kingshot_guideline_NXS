@@ -82,7 +82,10 @@ function nxsBack(e) {
   /* what js/officer/bt.js needs from the officer page */
   try { const th = localStorage.getItem("ks-theme"); if (th === "light" || th === "dark") document.documentElement.setAttribute("data-theme", th); } catch (e) {}
   const BC_LANGS = ["en", "zh", "ko", "de", "fr", "pt", "es", "tr", "id", "ru", "th", "ar"];
-  const bcLang = (() => { let l = ""; try { l = localStorage.getItem("nxs-bc-lang") || localStorage.getItem("ks-lang") || ""; } catch (e) {} l = String(l).toLowerCase().slice(0, 2); return BC_LANGS.includes(l) ? l : (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en"; })();
+  /* language: ?lang= (the site's links carry the language the site is in — Sherry 2026-12-10: the Chinese site opened this page in another language because an
+     older choice made on this page won) → then the choice made on this page → then the site's language */
+  const bcLang = (() => { let l = ""; try { l = new URLSearchParams(location.search).get("lang") || ""; if (l) localStorage.setItem("nxs-bc-lang", l.toLowerCase().slice(0, 2)); } catch (e) {}
+    try { l = l || localStorage.getItem("nxs-bc-lang") || localStorage.getItem("ks-lang") || ""; } catch (e) {} l = String(l).toLowerCase().slice(0, 2); return BC_LANGS.includes(l) ? l : (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en"; })();
   const OFFICER = { lang: bcLang, util: { esc: (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])) } };
   const OFFICER_PAGES = {};
   const loadedScripts = {};
