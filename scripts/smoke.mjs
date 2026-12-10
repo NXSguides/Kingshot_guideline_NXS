@@ -78,7 +78,7 @@ if (!(await page.$eval("#bt_title", (e) => e.textContent.trim()).catch(() => "")
     const r = c({ tr: [[253609, 47448, 0], [254209, 47487, 0], [323808, 86931, 0]], trainCap: 874, trainN: "", noHero: 84800, heroInc: 13470, dance: 10, savage: 9, rallyBuff: false, castle: false, castleInc: 2500, rally: 966910,
       bear: { main: true, join: 4, heroes: [3, 3, 3, 3, 3, 0, 0], minInf: 3, minCav: 5, max: "" }, vik: { hq: true, join: 6, heroes: [3, 3, 3, 3, 3, 2], hqHeroes: 1, maxInf: 60, max: "", hqMax: 76000 } });
     const want = [[r.bearRally, 1266910], [r.bear.rows.length, 5], [r.bear.rows[0].M, 152210], [r.bear.rows[0].q[0], 4566.3], [r.bear.rows[0].q[1], 60884], [r.bear.rows[0].q[2], 82193.4], [r.bear.sum[0], 22831.5], [r.bear.sum[1], 304420], [r.bear.sum[2], 410967],
-      [r.vik.rows[0].M, 125210], [r.vik.rows[0].q[0], 51336.1], [r.vik.rows[5].M, 111740], [r.vik.rows[5].q[1], 50283], [r.vik.sum[0], 306963.5], [r.vik.hq.N, 76000], [r.vik.hq.q[0], 45204.2], [r.vik.hq.q[1], 30365.43]];
+      [r.vik.rows[0].M, 125210], [r.vik.rows[0].q[0], 51336.1], [r.vik.rows[5].M, 111740], [r.vik.rows[5].q[1], 50283], [r.vik.sum[0], 306963.5], [r.vik.hq.N, 76000], [r.vik.hq.q[0], 45204.2], [r.vik.hq.q[1], 30463.7]   /* the file says 30365.43 (30.9%): its author asked for whole percent here too, 31% */];
     return want.filter(([a, b]) => !near(a, b)).map(([a, b]) => a + "≠" + b).join(" "); }).catch((e) => String(e));
   if (bad) errors.push("rally calculator: not the spreadsheet's numbers — " + bad); }
 { const bad = await page.evaluate(() => { const st = (mode) => ({ tr: [[300000, 0, 0], [300000, 0, 0], [400000, 0, 0]], noHero: 84800, heroInc: 13470, savage: 9, deploy: 0, castle: false, castleInc: 3750,
