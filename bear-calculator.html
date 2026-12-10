@@ -57,7 +57,7 @@
 <!-- 🧮 Rally calculator for everyone: 🐻 Bear Hunt + 🪓 Viking Vengeance tabs (#bear / #viking open one directly; js/officer/bt.js).
      Everything stays in this browser; nothing is uploaded. -->
 <div class="wrap">
-  <div class="shbar"><a class="btn" href="./" id="bc_home" onclick="nxsBack(event)">←</a><select class="btn" id="bc_lang" aria-label="Language"><option value="en">English</option><option value="zh">中文</option><option value="ko">한국어</option><option value="pt">Português</option><option value="ar">العربية</option></select></div>
+  <div class="shbar"><a class="btn" href="./" id="bc_home" onclick="nxsBack(event)">←</a><select class="btn" id="bc_lang" aria-label="Language"><option value="en">English</option><option value="zh">中文</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português</option><option value="es">Español</option><option value="tr">Türkçe</option><option value="id">Bahasa Indonesia</option><option value="ru">Русский</option><option value="th">ไทย</option><option value="ar">العربية</option></select></div>
 <section id="pg-bt">
   <div class="top"><div><h1 id="bt_title"></h1><div class="muted" id="bt_sub"></div></div></div>
   <div class="bt-tabs" id="bt_tabs"></div>
@@ -81,7 +81,7 @@ function nxsBack(e) {
 }
   /* what js/officer/bt.js needs from the officer page */
   try { const th = localStorage.getItem("ks-theme"); if (th === "light" || th === "dark") document.documentElement.setAttribute("data-theme", th); } catch (e) {}
-  const BC_LANGS = ["en", "zh", "ko", "pt", "ar"];
+  const BC_LANGS = ["en", "zh", "ko", "de", "fr", "pt", "es", "tr", "id", "ru", "th", "ar"];
   const bcLang = (() => { let l = ""; try { l = localStorage.getItem("nxs-bc-lang") || localStorage.getItem("ks-lang") || ""; } catch (e) {} l = String(l).toLowerCase().slice(0, 2); return BC_LANGS.includes(l) ? l : (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en"; })();
   const OFFICER = { lang: bcLang, util: { esc: (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])) } };
   const OFFICER_PAGES = {};
@@ -90,7 +90,7 @@ function nxsBack(e) {
     return list.reduce((p, src) => p.then(() => loadedScripts[src] || (loadedScripts[src] = new Promise((res, rej) => {
       const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error(src)); document.head.appendChild(s); }))), Promise.resolve());
   }
-  const HOME = { en: "← Guides", zh: "← 回指南", ko: "← 가이드", pt: "← Guias", ar: "→ الأدلة" };
+  const HOME = { en: "← Guides", zh: "← 回指南", ko: "← 가이드", de: "← Guides", fr: "← Guides", pt: "← Guias", es: "← Guías", tr: "← Rehberler", id: "← Panduan", ru: "← Гайды", th: "← คู่มือ", ar: "→ الأدلة" };
   function bcDir(l) { document.documentElement.lang = l === "zh" ? "zh-Hant" : l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; document.getElementById("bc_home").textContent = HOME[l] || HOME.en; document.title = l === "zh" ? "集結計算機" : "Rally Calculator"; }
 </script>
 <script src="js/officer/bt.js"></script>
