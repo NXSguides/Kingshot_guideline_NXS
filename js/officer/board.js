@@ -450,7 +450,7 @@ async function pinDo(b) { const d = b.dataset;
     renderTopic();
   } catch (e) { b.disabled = false; $("bd_replyMsg").textContent = e.code === "pin_max" ? t("pinMax") : errText(e); } }
 /* ☑️ THINGS TO DECIDE (2026-12-10): a list of questions under the topic's description, one tick each — anyone who may post adds, ticks, notes a result, removes */
-let chkArm = null, chkNoteOn = null;
+let chkArm = null, chkNoteOn = null, chkTrBusy = false;
 const ckTxt = (ck) => ck && ck[1] ? `☑️ ${ck[0]}/${ck[1]}` : "";
 function chkRender() {
   const box = $("bd_chk"); if (!box || !cur) return;
@@ -458,10 +458,11 @@ function chkRender() {
   const keep = (sel) => { const e = box.querySelector(sel); return e ? { v: e.value, f: document.activeElement === e } : null; }, kAdd = keep("#bd_chkNew"), kNote = keep("[data-cknote-in]");   // a refresh while typing keeps what was typed
   box.innerHTML = `<div class="card bd-chk"><h3>${esc(t("chkT"))}${L.length ? ` <span class="muted">${done}/${L.length}</span>` : ""}</h3>
     ${L.length ? "" : `<div class="muted" style="font-size:13px">${esc(t("chkHint"))}</div>`}
-    ${L.map((c) => `<div class="bd-ck${c.d ? " on" : ""}" data-ck="${esc(c.id)}"><label><input type="checkbox" data-cktick${c.d ? " checked" : ""}><span class="bd-ckt">${esc(c.t)}</span></label>
-      ${c.d && c.note && chkNoteOn !== c.id ? `<div class="bd-cknote">→ ${esc(c.note)}</div>` : ""}
+    ${L.map((c) => `<div class="bd-ck${c.d ? " on" : ""}" data-ck="${esc(c.id)}"><label><input type="checkbox" data-cktick${c.d ? " checked" : ""}><span class="bd-ckt">${esc((c.tr && c.tr[lang]) || c.t)}</span></label>
+      ${c.d && c.note && chkNoteOn !== c.id ? `<div class="bd-cknote">→ ${esc((c.ntr && c.ntr[lang]) || c.note)}</div>` : ""}
       ${chkNoteOn === c.id ? `<form class="bd-ckform" data-cknote-form><input class="inp" data-cknote-in maxlength="200" placeholder="${esc(t("chkNotePh"))}" value="${esc(c.note || "")}"><button class="btn primary" type="submit">${esc(t("save"))}</button></form>` : ""}
       <div class="bd-ckmeta muted">${c.d ? esc(t("chkBy", { name: userName(c.dby), t: when(c.d) })) : ""}<span class="bd-ckctl">${c.d && chkNoteOn !== c.id ? `<button class="bd-link" data-cknote>${esc(t("chkNote"))}</button>` : ""}<button class="bd-link" data-ckdel title="${esc(t("chkDel"))}" aria-label="${esc(t("chkDel"))}">${chkArm === c.id ? esc(t("chkDelAsk")) : "✕"}</button></span></div></div>`).join("")}
+    ${L.some((c) => ((c.src || "en") !== lang && !(c.tr && c.tr[lang])) || (c.note && (c.nsrc || "en") !== lang && !(c.ntr && c.ntr[lang]))) ? `<div style="margin-top:6px"><button class="bd-link" data-cktr${chkTrBusy ? " disabled" : ""}>${esc(chkTrBusy ? t("trIng") : t("trBtn", { l: LANG_LABEL[lang] || lang }))}</button></div>` : ""}
     <form class="bd-ckform bd-ckctl" id="bd_chkAdd"><input class="inp" id="bd_chkNew" maxlength="200" placeholder="${esc(t("chkPh"))}"><button class="btn" type="submit">${esc(t("chkAdd"))}</button></form><div class="msg" id="bd_chkMsg"></div></div>`;
   const back = (sel, k) => { const e = box.querySelector(sel); if (e && k) { e.value = k.v; if (k.f) e.focus(); } };
   back("#bd_chkNew", kAdd); back("[data-cknote-in]", kNote);
@@ -474,6 +475,8 @@ async function chkDo(o) {
 $("bd_chk").addEventListener("change", (ev) => { const cb = ev.target.closest("[data-cktick]"); if (!cb) return; const id = cb.closest("[data-ck]").dataset.ck; cb.disabled = true; chkArm = null; chkDo({ do: "tick", item: id, on: cb.checked }); });
 $("bd_chk").addEventListener("click", (ev) => {
   const b = ev.target.closest("button"); if (!b) return; const row = b.closest("[data-ck]"), id = row && row.dataset.ck;
+  if (b.dataset.cktr !== undefined) { if (chkTrBusy || !cur) return; chkTrBusy = true; chkRender();   // 🌐 all lines into my language, kept for everyone
+    return api("chktr", { id: cur.id, to: lang }).then((j) => { cur = j.topic; }).catch((e) => { setTimeout(() => { const m = $("bd_chkMsg"); if (m) m.textContent = e.code === "tr_failed" ? t("trFail") : errText(e); }, 0); }).finally(() => { chkTrBusy = false; chkRender(); }); }
   if (b.dataset.cknote !== undefined) { chkNoteOn = id; chkArm = null; chkRender(); const i = $("bd_chk").querySelector("[data-cknote-in]"); if (i) i.focus(); return; }
   if (b.dataset.ckdel !== undefined) { if (chkArm !== id) { chkArm = id; return chkRender(); } chkArm = null; b.disabled = true; return chkDo({ do: "del", item: id }); }
 });

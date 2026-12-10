@@ -522,7 +522,7 @@ NEWER TOOLS (officers)
 [board] - 💬 Board: in a post, the reader's own @name and @all show in a different colour from the other mentions, so a person finds their own name in a long list.
 [board] - 🗄️ BOARD BACKUP (留言板備份, 2026-12-10, Sherry: the board is stored on the site's server, not on GitHub, so it gets its own safety net): (1) SENDING: a message is cleared from the box only after the server confirmed it — if sending fails the text stays in the box with the error, and an unsent draft is also kept on that device. (2) DAILY COPY: once a day the server copies every topic and message (text), kept 30 days. (3) DELETED ITEMS: a deleted message or a whole deleted topic (with its pictures) is kept 400 days. Admins have a folded "🗄️ Deleted (kept 400 days)" card under the topic list: each entry shows the topic title or the start of the message, who wrote it and when it was deleted, with ↩︎ Restore (asks once more). A single message whose topic was deleted too cannot go back alone — restore the topic. Non-admins who lost something: ask an admin.
 [board] - ↕️ ORDER BY HAND (排順序, 2026-12-10, Sherry): small ▲ ▼ buttons move a topic one place. (1) PINNED TOPICS in the topic list: ▲ ▼ on each pinned topic set which pinned one comes first (pinned topics stay above the rest; un-pinned topics are always by newest activity and cannot be arranged). (2) SUB-TOPICS: in a big topic's Sub-topics card, ▲ ▼ on each row. The groups keep their order — 🟢 in progress first, then the plain ones, 🔨 decided last — and ▲ ▼ arrange within a group. A newly pinned topic or a new sub-topic goes after the arranged ones until someone moves it. "Move under…" is a different thing: it puts a topic inside a big topic (or takes it out), it is not an order. Anyone who may post can arrange.
-[board] - ☑️ TO DECIDE (待決定事項, 2026-12-10): every topic (big or sub-topic) has a "☑️ To decide" list right under its description — one line per question the topic has to settle, with a tick box. Anyone who may post can add a line (type it, ➕ Add or Enter), tick it when it is settled (the line shows who ticked it and when; ticking again takes it off), write a short result next to a ticked line with ✍️ (for example "stays 02:00 UTC"), and remove a line with ✕ (tap twice). The card title and the topic list show the count, e.g. "☑️ 3/9" (in the list a big topic counts its sub-topics too). This is separate from 🔨 Decision (one message that is the topic's final decision) and from 🟢 In progress (which nobody's ticks change). Lines are shown in the language they were written in; they are not translated. At most 40 lines per topic.
+[board] - ☑️ TO DECIDE (待決定事項, 2026-12-10): every topic (big or sub-topic) has a "☑️ To decide" list right under its description — one line per question the topic has to settle, with a tick box. Anyone who may post can add a line (type it, ➕ Add or Enter), tick it when it is settled (the line shows who ticked it and when; ticking again takes it off), write a short result next to a ticked line with ✍️ (for example "stays 02:00 UTC"), and remove a line with ✕ (tap twice). The card title and the topic list show the count, e.g. "☑️ 3/9" (in the list a big topic counts its sub-topics too). This is separate from 🔨 Decision (one message that is the topic's final decision) and from 🟢 In progress (which nobody's ticks change). Translation: when some lines or results are not in the reader's language, the card shows "🌐 Translate to …" — one tap translates all of them into that language at once and keeps it for everyone who reads that language (view-only officers may press it too). A result that is changed loses its translation and can be translated again the same way. At most 40 lines per topic.
 [board] - 🌐 EDITING: TRANSLATE AGAIN OR NOT (2026-12-10): the edit box of a message has its own "🌐 Translate for everyone" tick next to Save (it starts the way the writer's tick for new messages is set). Ticked: after saving, the message is translated again into all 5 languages in the background. Not ticked: nothing is translated — the translations the message already had stay exactly as they were and everyone who reads the message in a translation sees a note above it: "✏️ This message was edited after it was translated. The translation below is the old one." with a 🔁 Translate again button that anyone may press (it translates all languages again). The note goes away once the message is translated again or the writer pastes new translations. A changed title is shown in its original until it is translated again. Before this, editing a message that had translations always translated it again.
 [board] - 🖼️ EDITING WITHOUT CHANGING THE WORDS KEEPS THE TRANSLATIONS (2026-12-10): when a message is edited and only pictures were added, removed or moved (the words and the title are the same), its translations — pasted ones included — stay exactly as they were and nothing is translated again; pictures placed at the very top of the text also appear at the top of each translation. Only when the words change are the translations made again.
 [board] - 😀 REACTIONS (表情符號, 2026-12-10, Sherry): every message has a small "😀＋" button; it opens a panel of emoji (faces, hands, hearts, ✅ ❌ 💯 🔥, game ones like ⚔️ 🛡️ 🏹 🐻 👑 …) — tap one to put it on the message. The reactions show under the message as chips with a count ("👍 3"); your own are highlighted, tap a chip to add yours or take it off, and hold / hover a chip to see who reacted. Everyone who can read the board may react, view-only officers too. A reaction sends no push notification; instead, the next time the author has the officer page open, a small note pops up at the bottom for two seconds — "<name> reacted 👍 to your message: <start of the message>" — and goes away by itself (it does not have to be closed; tapping it while it shows opens that message; one note per reaction, the newest 6 at most, each shown once on that device; up to 14 days back). It also does not mark the topic unread and does not move it up — it is a quick "seen / agree" without writing a reply. Up to 20 different emoji on one message.
@@ -1444,13 +1444,24 @@ export class PushTimers extends DurableObject {
   boardChk(tid, a, uid) {
     const t = [...this.sql.exec(`SELECT chk FROM bt WHERE id = ?`, tid)][0]; if (!t) return null;
     const L = boardChkList(t.chk), now = Date.now(), it = L.find((c) => c.id === String(a.item || "") && !c.x), cut = (x, n) => String(x == null ? "" : x).replace(/\s+/g, " ").trim().slice(0, n);
-    if (a.do === "add") { const text = cut(a.text, 200); if (!text) return { error: "empty" }; if (L.filter((c) => !c.x).length >= 40) return { error: "chk_max" }; L.push({ id: now.toString(36) + Math.random().toString(36).slice(2, 6), t: text, at: now, by: uid }); }
+    if (a.do === "add") { const text = cut(a.text, 200); if (!text) return { error: "empty" }; if (L.filter((c) => !c.x).length >= 40) return { error: "chk_max" }; L.push({ id: now.toString(36) + Math.random().toString(36).slice(2, 6), t: text, src: boardSrc(text, a.lang), at: now, by: uid }); }
     else if (!it) return { error: "gone" };
-    else if (a.do === "tick") { if (a.on) { it.d = now; it.dby = uid; if (a.note != null) it.note = cut(a.note, 200); } else { delete it.d; delete it.dby; } }
-    else if (a.do === "note") it.note = cut(a.note, 200);
+    else if (a.do === "tick") { if (a.on) { it.d = now; it.dby = uid; } else { delete it.d; delete it.dby; } }
+    else if (a.do === "note") { const n = cut(a.note, 200); if (n !== (it.note || "")) { it.note = n; it.nsrc = boardSrc(n, a.lang); delete it.ntr; } }   // a changed result loses its translations
     else if (a.do === "del") { it.x = now; it.xby = uid; }
     else return { error: "bad" };
     this.sql.exec(`UPDATE bt SET chk = ? WHERE id = ?`, JSON.stringify(L.slice(-120)), tid);
+    return this.boardThread(tid);
+  }
+  /* 🌐 translations of the ☑️ lines into one language, kept for every reader of that language. got = [{ id, k: "t" | "n", from, text }] — "from" is the
+     text that was translated: a line or result that changed in the meantime is skipped. */
+  boardChkTr(tid, to, got) {
+    const t = [...this.sql.exec(`SELECT chk FROM bt WHERE id = ?`, tid)][0]; if (!t) return null;
+    const L = boardChkList(t.chk);
+    for (const g of got || []) { const it = L.find((c) => c.id === g.id && !c.x), tx = String(g.text || "").trim().slice(0, 400); if (!it || !tx) continue;
+      if (g.k === "t" && it.t === g.from) it.tr = { ...(it.tr || {}), [to]: tx };
+      if (g.k === "n" && it.note === g.from) it.ntr = { ...(it.ntr || {}), [to]: tx }; }
+    this.sql.exec(`UPDATE bt SET chk = ? WHERE id = ?`, JSON.stringify(L), tid);
     return this.boardThread(tid);
   }
   boardAct(tid, on) { this.sql.exec(`UPDATE bt SET act = ? WHERE id = ?`, on ? Date.now() : 0, tid); return this.boardThread(tid); }   // 🟢 in progress on / off
@@ -2416,7 +2427,7 @@ async function boardRoute(env, ctx, stub, user, body, token, mayPost, perms) {
     if (t === "max") return json({ error: "rx_max", token }, 400);
     return t ? ok({ topic: t, stamp: await boardTouch(env) }) : json({ error: "gone" }, 404);
   } catch (e) { return json({ error: /limit|exceed|quota|allow/i.test(String(e && e.message)) ? "db_limit" : "db", token }, 500); } }
-  if (!mayPost && op !== "list" && op !== "get" && op !== "tr") {
+  if (!mayPost && op !== "list" && op !== "get" && op !== "tr" && op !== "chktr") {
     // 💬 (switch on the 👥 tab) a view-only officer may reply in a topic where someone @'d or assigned them
     let okReply = false;
     if (op === "reply" && perms && perms.cfg && perms.cfg.mReply) { const t = await stub.boardThread(String(body.id || "")); okReply = !!(t && t.posts.some((q) => q.meta && ((q.meta.m || []).includes(user.id) || (q.meta.to || []).includes(user.id)))); }
@@ -2562,9 +2573,25 @@ async function boardRoute(env, ctx, stub, user, body, token, mayPost, perms) {
     return t ? ok({ topic: t, stamp: await boardTouch(env) }) : json({ error: "gone" }, 404);
   });
   if (op === "chk") return write(async () => {   // ☑️ things to decide: add / tick / result note / remove (anyone who may post)
-    const t = await stub.boardChk(String(body.id || ""), { do: String(body.do || ""), item: body.item, on: !!body.on, text: body.text, note: body.note }, user.id);
+    const t = await stub.boardChk(String(body.id || ""), { do: String(body.do || ""), item: body.item, on: !!body.on, text: body.text, note: body.note, lang }, user.id);
     if (!t) return json({ error: "gone" }, 404);
     return t.error ? json({ error: t.error, token }, t.error === "gone" ? 404 : 400) : ok({ topic: t, stamp: await boardTouch(env) });
+  });
+  /* 🌐 chktr {id, to}: every ☑️ line and result of this topic that is not in language "to" yet, in ONE AI call (numbered lines); if the answer does not
+     come back with the same number of lines, nothing is kept and the page says it failed. Any reader may ask (like "tr" for a message). */
+  if (op === "chktr") return write(async () => {
+    const to = BOARD_LANGS.includes(body.to) ? body.to : lang, t0 = await stub.boardThread(String(body.id || ""));
+    if (!t0 || !to) return json({ error: "gone" }, 404);
+    const need = [];
+    for (const c of t0.chk || []) { if ((c.src || "en") !== to && !(c.tr && c.tr[to])) need.push({ id: c.id, k: "t", from: c.t });
+      if (c.note && (c.nsrc || "en") !== to && !(c.ntr && c.ntr[to])) need.push({ id: c.id, k: "n", from: c.note }); }
+    if (!need.length) return ok({ topic: t0 });
+    const part = need.slice(0, 40), r = await boardTranslate1(env, "message", part.map((x, i) => `${i + 1}. ${x.from}`).join("\n"), to);
+    if (!r.ok) return json({ error: "tr_failed", detail: [r.err] }, 503);
+    const lines = String(r.text || "").split(/\n+/).map((x) => x.trim()).filter(Boolean).map((x) => x.replace(/^\d+\s*[.．、)]\s*/, ""));
+    if (lines.length !== part.length) return json({ error: "tr_failed", detail: ["lines " + lines.length + "/" + part.length] }, 503);
+    const t = await stub.boardChkTr(t0.id, to, part.map((x, i) => ({ ...x, text: lines[i] })));
+    return t ? ok({ topic: t, stamp: await boardTouch(env) }) : json({ error: "gone" }, 404);
   });
   if (op === "active") return write(async () => {   // 🟢 mark a topic "in progress" / take the mark off (anyone who may post)
     const t = await stub.boardAct(String(body.id || ""), !!body.on);
