@@ -253,7 +253,7 @@ function postHtml(p, i) {
          ${me ? `<button class="btn" data-edit="${esc(p.id)}">${esc(t("edit"))}</button><button class="btn" data-del="${esc(p.id)}">${esc(armed === p.id ? (i === 0 ? t("delTopic") : t("delAsk")) : t("del"))}</button>` : ""}
        </div>`;
   const myId = VID(), mt = p.meta || {}, toMe = (mt.to || []).includes(myId), atMe = (mt.m || []).includes(myId);
-  return `<div class="card bd-post${isDec ? " is-dec" : ""}${isPin ? " is-pin" : ""}${toMe || atMe ? " bd-forme" : ""}" id="bdp-${esc(p.id)}">
+  return `<div class="card bd-post${isDec ? " is-dec" : ""}${isPin ? " is-pin" : ""}${toMe || atMe ? " bd-forme" : ""}" id="bdp-${esc(p.id)}">${isDec ? `<div class="bd-dechead"><b>${esc(t("decision"))}</b> <span class="muted">· ${esc(t("decBy", { name: cur.dby ? cur.dby.name : "?", t: when(cur.dat) }))}</span></div>` : ""}
     <div class="bd-head">${av(p.by)}<b>${esc(p.by.name)}</b><span class="muted">${esc(when(p.at))}${p.ed ? " " + esc(t("edited")) : ""}</span>${toMe ? `<span class="bd-forme-tag">📋 ${esc(t("forMeTask"))}</span>` : atMe ? `<span class="bd-forme-tag">@ ${esc(t("forMeAt"))}</span>` : ""}</div>${body}</div>`;
 }
 function taskHtml(p) {
@@ -269,12 +269,14 @@ function renderTopic0() {
   const bk = $("bd_back"); bk.href = cur.par ? "#board?t=" + cur.par : "#board"; bk.textContent = cur.par && cur.parTitle ? t("backTo", { t: pick(cur.parTitle) }) : t("back");
   $("bd_tMeta").textContent = `${t("by", { name: cur.by.name })} · ${when(cur.at)}`;
   const d = cur.dec && cur.posts.find((p) => p.id === cur.dec);
-  $("bd_decision").innerHTML = d ? `<div class="card bd-dec"><h3>${esc(t("decision"))}</h3><div class="bd-text" style="margin-top:4px">${linkify(esc(pick(d.txt)))}</div>
-      <div class="muted" style="font-size:12px">${esc(d.by.name)} · ${esc(t("decBy", { name: cur.dby ? cur.dby.name : "?", t: when(cur.dat) }))}</div></div>` : "";
+  /* 🔨 the decision is not repeated in a card of its own (Sherry 2026-12-10): the message itself gets the 🔨 look (frame + "🔨 Decision · set by …" on top),
+     and one small line under the title jumps to it */
+  $("bd_decision").innerHTML = "";
   /* 📌 pins (2026-12-10): a button to keep this topic at the top of the list, and the pinned messages (what is being worked on now) */
   const pins = (cur.pins || []).map((id) => cur.posts.find((p) => p.id === id)).filter(Boolean);
-  $("bd_decision").innerHTML += `<div class="bd-acts bd-pinbar"><button class="btn${cur.act ? " on" : ""}" id="bd_tact" data-tact="${cur.act ? "0" : "1"}">${esc(t(cur.act ? "actOff" : "actOn"))}</button> <button class="btn${cur.pin ? " on" : ""}" id="bd_tpin" data-tpin="${cur.pin ? "0" : "1"}">${esc(t(cur.pin ? "unpinTopic" : "pinTopic"))}</button></div>`
-    + (pins.length ? `<div class="card bd-pins" id="bd_pins"><h3>${esc(t("pinned"))}</h3>${pins.map((p) => `<div class="bd-pin"><a href="#board?t=${esc(cur.id)}&p=${esc(p.id)}" data-jump="${esc(p.id)}"><div class="bd-text">${linkify(esc(pick(p.txt)))}</div><div class="muted" style="font-size:12px">${esc(p.by.name)} · ${esc(when(p.at))}</div></a><button class="btn" data-pin="${esc(p.id)}" data-on="0">${esc(t("unpinPost"))}</button></div>`).join("")}</div>` : "");
+  $("bd_decision").innerHTML += `<div class="bd-acts bd-pinbar"><button class="btn${cur.act ? " on" : ""}" id="bd_tact" data-tact="${cur.act ? "0" : "1"}">${esc(t(cur.act ? "actOff" : "actOn"))}</button> <button class="btn${cur.pin ? " on" : ""}" id="bd_tpin" data-tpin="${cur.pin ? "0" : "1"}">${esc(t(cur.pin ? "unpinTopic" : "pinTopic"))}</button></div>`;
+  /* 📌 pinned messages: small lines right under the title (Sherry 2026-12-10: not a big card) — one line each, tap to jump, ✕ to unpin */
+  $("bd_pinline").innerHTML = (d ? `<div class="bd-pinl" id="bd_decline"><div class="bd-pin"><a href="#board?t=${esc(cur.id)}&p=${esc(d.id)}" data-jump="${esc(d.id)}">${esc(t("decision"))}: ${esc(pick(d.txt)).replace(/\s+/g, " ").slice(0, 200)}</a></div></div>` : "") + (!pins.length ? "" : `<div id="bd_pins" class="bd-pinl">${pins.map((p) => `<div class="bd-pin"><a href="#board?t=${esc(cur.id)}&p=${esc(p.id)}" data-jump="${esc(p.id)}">📌 ${esc(pick(p.txt)).replace(/\s+/g, " ").slice(0, 200)} <span class="muted">· ${esc(p.by.name)}</span></a><button class="bd-link" data-pin="${esc(p.id)}" data-on="0" title="${esc(t("unpinPost"))}" aria-label="${esc(t("unpinPost"))}">✕</button></div>`).join("")}</div>`);
   /* 🗂️ sub-topics of this big topic (open ones first, 🔨 decided last) + new sub-topic; and "Move under…" for a topic without sub-topics */
   const subs = cur.subs || [];
   if (!cur.par) $("bd_decision").innerHTML += `<div class="card bd-subs" id="bd_subs"><h3>${esc(t("subs"))}</h3>${subs.map((y) => ({ ...(topics.find((z) => z.id === y.id) || y), act: y.act, dec: y.dec })).map((x) => `<a class="bd-sub${unread(x) ? " unread" : ""}" href="#board?t=${esc(x.id)}">${unread(x) ? '<span class="bd-dot"></span>' : ""}${x.dec ? "🔨 " : ""}<b>${esc(pick(x.title))}</b>${x.act ? ` <span class="bd-badge bd-act">${esc(t("act"))}</span>` : ""} <span class="muted">· ${esc(t("replies", { n: x.n }))} · ${esc(when(x.last))}</span></a>`).join("")}
@@ -298,10 +300,10 @@ async function loadList(quiet) {
   catch (e) { if (!quiet) { lastErr = e; renderList(); } if (e.code === "logged_out") showLogin(); }
 }
 async function loadTopic(id, quiet) {
-  if (!quiet) { $("bd_posts").innerHTML = `<div class="muted">${esc(t("loading"))}</div>`; $("bd_tTitle").textContent = ""; $("bd_decision").innerHTML = ""; $("bd_first").innerHTML = ""; }
+  if (!quiet) { $("bd_posts").innerHTML = `<div class="muted">${esc(t("loading"))}</div>`; $("bd_tTitle").textContent = ""; $("bd_decision").innerHTML = ""; $("bd_first").innerHTML = ""; $("bd_pinline").innerHTML = ""; }
   try { const j = await api("get", { id, ...(quiet ? { since: stamp } : {}) }); if (j.unchanged) return; cur = j.topic; lastErr = null; if (editing && !quiet) editing = null; if (!editing) renderTopic(); markSeen(cur.id, cur.last); const tp = topics.find((x) => x.id === cur.id); if (tp) tp.last = cur.last;
     const pp = postParam(); if (!quiet && pp && $("bdp-" + pp)) $("bdp-" + pp).scrollIntoView({ behavior: "smooth", block: "center" }); }
-  catch (e) { if (e.code === "gone") { $("bd_first").innerHTML = ""; $("bd_decision").innerHTML = ""; $("bd_posts").innerHTML = `<div class="card">${esc(t("gone"))}</div>`; cur = null; } else if (!quiet) { lastErr = e; $("bd_posts").innerHTML = `<div class="card msg warn">${esc(errText(e))}</div>`; } }
+  catch (e) { if (e.code === "gone") { $("bd_first").innerHTML = ""; $("bd_decision").innerHTML = ""; $("bd_pinline").innerHTML = ""; $("bd_posts").innerHTML = `<div class="card">${esc(t("gone"))}</div>`; cur = null; } else if (!quiet) { lastErr = e; $("bd_posts").innerHTML = `<div class="card msg warn">${esc(errText(e))}</div>`; } }
 }
 function showLogin() { $("bd_login").hidden = false; $("bd_app").hidden = true; }
 // 👁️ preview on / off (👥 tab): load again with the other person's tasks and @s
@@ -406,11 +408,12 @@ async function pinDo(b) { const d = b.dataset;
     else cur = (await api("pinpost", { post: d.pin, on: d.on === "1" })).topic;
     renderTopic();
   } catch (e) { b.disabled = false; $("bd_replyMsg").textContent = e.code === "pin_max" ? t("pinMax") : errText(e); } }
-$("bd_decision").addEventListener("click", (ev) => {
+const topClick = (ev) => {
   const j = ev.target.closest("[data-jump]"); if (j && !ev.target.closest("a[href^=http]")) { ev.preventDefault(); const el = $("bdp-" + j.dataset.jump); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
   const b = ev.target.closest("button"); if (b && cur && (b.dataset.tpin !== undefined || b.dataset.tact !== undefined || b.dataset.pin)) return pinDo(b);
   if (b && b.id === "bd_newSub" && cur) { newPar = { id: cur.id, title: pick(cur.title) }; location.hash = "#board"; }   // the new-topic form opens, marked as a sub-topic of this one
-});
+};
+$("bd_decision").addEventListener("click", topClick); $("bd_pinline").addEventListener("click", topClick);
 $("bd_decision").addEventListener("change", async (ev) => { const sel = ev.target.closest("#bd_move"); if (!sel || !cur || sel.value === "-") return;
   try { sel.disabled = true; cur = (await api("move", { id: cur.id, par: sel.value })).topic; stamp = 0; await loadList(true); renderTopic(); }
   catch (e) { sel.disabled = false; sel.value = "-"; $("bd_replyMsg").textContent = e.code === "move_bad" ? t("moveBad") : errText(e); } });
