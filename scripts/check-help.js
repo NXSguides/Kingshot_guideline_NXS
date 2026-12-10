@@ -136,6 +136,7 @@ const FEATURES = [
   ["Events: battle-day times (@)", /22:00@1/, /@1/],
   ["Events: exact 🔔 reminder time on an action item", /Remind at exact UTC time/, /exact 🔔 reminder time/],
   ["Board: 🗄️ backup — daily copy, deleted items kept 400 days, admin restore", /🗄️ BOARD BACKUP \(留言板備份, 2026-12-10/, /{ s: "#bd_bk", k: "bd09k", e: 1 }/],
+  ["Board: 🗂️ sub-topics under a big topic (new, move, list)", /🗂️ SUB-TOPICS \(小主題, 2026-12-10/, /{ s: "#bd_subs", k: "bd12s", e: 1 }/],
   ["Board: 📌 pin a topic to the top / pin messages in a topic", /📌 PINS \(釘選, 2026-12-10/, /{ s: "#bd_tpin", k: "bd12p" }/],
   ["Board: 🌐 Translate for everyone / Translate to …", /Translate for everyone/, /bd08t:/],
   ["Ranking: Swordland rules draft", /Swordland rules draft/, /Swordland rules draft/],

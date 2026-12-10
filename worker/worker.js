@@ -521,6 +521,7 @@ NEWER TOOLS (officers)
 [move] - 🚚 Move (搬家, its own tab): only admins see it unless the 👥 table gives it. Load the moving plan: Kingshot Mapper (ksmapper.pages.dev) → Export → CSV file, cities labelled with member names (a .json from another planner also works; with several alliances in one file, ours is found by colour), "🧭 Move steps" (搬家步驟) and the moving table: each member's current X:Y → new spot (tap to copy), ✓ Moved, progress bar, "Only not moved yet". A member whose current position in 👥 Member positions already equals the new spot gets ✅ automatically. "➕ Add / change a spot" gives someone a spot or moves them; their old spot becomes free. "🧭 Move steps" lists the plan in order from the banner labels in the CSV: road R1… → early hive banners P1… / take down KILL banners → move the HQ → stage 1 S1-… → BT2-side members move → stage 2 S2-… → BT1-side members move → Bear Traps last; ▶ marks the current step. ✅ comes by itself when the map already shows it (our banner standing at that X Y on 🗺️ Map, the HQ / a Bear Trap / a member already at the new X Y); officers with the move edit right tap an item to tick it by hand, then 💾 Save. Under the steps: banners standing + blueprint banners still to build against the 285 limit, with a warning to take down old banners first when it is over. Blueprint CSV labels on banners: R1… road, P1… early hive banners, S1-1… stage 1, S2-1… stage 2, "KILL TTT" = another alliance's banner to take down; Bear Traps labelled "Bear Trap 1" / "Bear Trap 2".
 [board] - 💬 Board: in a post, the reader's own @name and @all show in a different colour from the other mentions, so a person finds their own name in a long list.
 [board] - 🗄️ BOARD BACKUP (留言板備份, 2026-12-10, Sherry: the board is stored on the site's server, not on GitHub, so it gets its own safety net): (1) SENDING: a message is cleared from the box only after the server confirmed it — if sending fails the text stays in the box with the error, and an unsent draft is also kept on that device. (2) DAILY COPY: once a day the server copies every topic and message (text), kept 30 days. (3) DELETED ITEMS: a deleted message or a whole deleted topic (with its pictures) is kept 400 days. Admins have a folded "🗄️ Deleted (kept 400 days)" card under the topic list: each entry shows the topic title or the start of the message, who wrote it and when it was deleted, with ↩︎ Restore (asks once more). A single message whose topic was deleted too cannot go back alone — restore the topic. Non-admins who lost something: ask an admin.
+[board] - 🗂️ SUB-TOPICS (小主題, 2026-12-10, Sherry: a big subject like "GEN 4" splits into several discussions running at the same time): a topic can hold sub-topics, one level deep. Open the big topic → the "Sub-topics" card lists them (still open ones first, 🔨 decided ones last; each shows its reply count and a dot when unread) with "➕ New sub-topic". An existing topic can be moved: open it → "Move under…" → pick the big topic (or "— top level —" to take it out); a topic that has sub-topics cannot be moved under another. The topic list shows only big topics, with "N sub-topics" on the line; it is marked unread and moves up when any of its sub-topics has something new. Inside a sub-topic the back button goes to its big topic. There is no "current" marker: every sub-topic counts as in progress until someone sets a 🔨 decision in it. Deleting a big topic puts its sub-topics back on the top level. Anyone who may post can create and move.
 [board] - 📌 PINS (釘選, 2026-12-10, Sherry): two kinds. (1) PIN A TOPIC: open the topic → "📌 Pin topic to top" under its title; pinned topics stay at the top of the topic list with a 📌 in front of the title, above the others whatever their last activity ("Unpin topic" puts it back). (2) PIN A MESSAGE: every message has "📌 Pin"; pinned messages (up to 5 per topic — unpin one to pin another) are shown in a "📌 Pinned" card at the top of that topic, for what is being worked on right now; tap one there to jump to the message, "Unpin" takes it off. Anyone who may post can pin and unpin; view-only officers see the pins. This is separate from "🔨 Set as decision" (one message per topic, the final outcome; its sign changed from 📌 to 🔨 on 2026-12-10 so 📌 only means a pin: 🔨 Decided on a topic in the list, 🔨 Decision card at the top of the topic). A deleted message leaves the pins by itself.
 [board] - 💬 Board (討論板): a message is posted at once with only the original. "🌐 Translate for everyone" (翻譯給所有人, a tick box next to Post / Reply, off by default, remembered on that device) translates it into 中文 / English / 한국어 in the background (Português and العربية are off for now, since 2026-12-03: readers in those languages use the 🌐 Translate to … button under the post). The language picker at the top of the officer page also shows only 中文 / English / 한국어 for now (someone already using Português or العربية keeps it) — the post appears at once and switches to each reader's language by itself when done. Without it, readers whose language differs see "🌐 Translate to …" (翻成…) under the post: it translates that one post into their language and keeps it, so the next reader of that language sees it at once. Editing a post that had translations translates it again in the background. If a post stays on "being translated" or shows that it was not translated, 🔁 Translate again (重新翻譯) under it starts the translation again without touching the text. (Sparrow only: ✍️ Paste translations (貼上翻譯) under her own posts puts in translations written outside, without using the translator.) Messages from before this change keep all their translations; @ mentions, 📋 Assign to (makes a task with ✅ Done), 🖼️ pictures, 🔨 Set as decision. "Tasks for you" lists what you were assigned or @'d in.
 [ranking] - 📊 Ranking → ② Participants & ranking → ✅ Registration (報名確認, from Nia's SS & TAC Registration Tracker): next to each ticked name tap ⏳ to cycle ✅ confirmed → ❌ can't come → ⏳ no reply; 🟡 = safe player, registered without waiting for a reply (Nia's yellow; one list remembered for every plan). The line above the list counts ✅ confirmed + 🟡 safe with no reply = can be registered; "📋 Copy list" can copy only those, or only the not-replied names (to ping them). Replies are saved with the shared plan.
@@ -1281,6 +1282,7 @@ export class PushTimers extends DurableObject {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS bbk (day TEXT, kind TEXT, id TEXT, data TEXT, at INTEGER, PRIMARY KEY (day, kind, id))`);   // 🗄️ board backup: every topic (kind t) and message (p) once each UTC day (30 days) + every deleted topic / message with its pictures (i) under day 'del:<time>' (400 days)
     try { this.sql.exec(`ALTER TABLE bt ADD COLUMN pin INTEGER`); } catch (e) {}
     try { this.sql.exec(`ALTER TABLE bt ADD COLUMN pins TEXT`); } catch (e) {}
+    try { this.sql.exec(`ALTER TABLE bt ADD COLUMN par TEXT`); } catch (e) {}   // 🗂️ sub-topics (2026-12-10): the id of the big topic this one sits under (one level only)
     this.sql.exec(`CREATE TABLE IF NOT EXISTS bimg (id TEXT PRIMARY KEY, data TEXT, at INTEGER)`);   // 🖼️ board pictures (data URLs, made small on the phone first)
     // 📊 shared Ranking plans (moved off GitHub 2026-10-30): one row per plan + every saved version (newest 150 per plan)
     this.sql.exec(`CREATE TABLE IF NOT EXISTS rp (id TEXT PRIMARY KEY, data TEXT, v INTEGER, at INTEGER)`);
@@ -1329,18 +1331,21 @@ export class PushTimers extends DurableObject {
   boardList() {
     // lastBy = who wrote the newest message (the page shows no "unread" dot for your own)
     return [...this.sql.exec(`SELECT t.*, (SELECT by FROM bp WHERE tid = t.id ORDER BY at DESC LIMIT 1) AS lb FROM bt t ORDER BY (COALESCE(pin, 0) > 0) DESC, last DESC LIMIT 200`)]
-      .map((r) => ({ id: r.id, title: JSON.parse(r.title), by: JSON.parse(r.by), at: r.at, last: r.last, n: r.n, dec: r.dec || null, pin: r.pin || 0, lastBy: r.lb ? JSON.parse(r.lb).id : null }));
+      .map((r) => ({ id: r.id, title: JSON.parse(r.title), by: JSON.parse(r.by), at: r.at, last: r.last, n: r.n, dec: r.dec || null, pin: r.pin || 0, par: r.par || null, lastBy: r.lb ? JSON.parse(r.lb).id : null }));
   }
   boardThread(id) {
     const t = [...this.sql.exec(`SELECT * FROM bt WHERE id = ?`, id)][0];
     if (!t) return null;
     const posts = [...this.sql.exec(`SELECT * FROM bp WHERE tid = ? ORDER BY at`, id)].map((r) => { let m = null; try { m = r.meta ? JSON.parse(r.meta) : null; } catch (e) {} return { id: r.id, by: JSON.parse(r.by), at: r.at, txt: JSON.parse(r.txt), ed: r.ed || 0, ...(m ? { meta: m } : {}) }; });
     let pins = []; try { pins = (JSON.parse(t.pins || "[]") || []).filter((id) => posts.some((p) => p.id === id)); } catch (e) {}   // a deleted message drops out of the pins by itself
-    return { id: t.id, title: JSON.parse(t.title), by: JSON.parse(t.by), at: t.at, last: t.last, dec: t.dec || null, dby: t.dby ? JSON.parse(t.dby) : null, dat: t.dat || 0, pin: t.pin || 0, pins, posts };
+    return { id: t.id, title: JSON.parse(t.title), by: JSON.parse(t.by), at: t.at, last: t.last, dec: t.dec || null, dby: t.dby ? JSON.parse(t.dby) : null, dat: t.dat || 0, pin: t.pin || 0, pins, posts,
+      par: t.par || null, parTitle: t.par ? (() => { const p = [...this.sql.exec(`SELECT title FROM bt WHERE id = ?`, t.par)][0]; return p ? JSON.parse(p.title) : null; })() : null,
+      subs: [...this.sql.exec(`SELECT id, title, n, last, dec FROM bt WHERE par = ? ORDER BY (dec IS NOT NULL) ASC, last DESC`, t.id)].map((r) => ({ id: r.id, title: JSON.parse(r.title), n: r.n, last: r.last, dec: r.dec || null })) };
   }
-  boardNew(id, title, by, pid, txt, meta) {
+  boardNew(id, title, by, pid, txt, meta, par) {
     const now = Date.now();
-    this.sql.exec(`INSERT INTO bt (id, title, by, at, last, n) VALUES (?, ?, ?, ?, ?, 1)`, id, JSON.stringify(title), JSON.stringify(by), now, now);
+    const up = par ? [...this.sql.exec(`SELECT id, par FROM bt WHERE id = ?`, String(par))][0] : null;   // a sub-topic only under a big topic that exists and is not a sub-topic itself
+    this.sql.exec(`INSERT INTO bt (id, title, by, at, last, n, par) VALUES (?, ?, ?, ?, ?, 1, ?)`, id, JSON.stringify(title), JSON.stringify(by), now, now, up && !up.par ? up.id : null);
     this.sql.exec(`INSERT INTO bp (id, tid, by, at, txt, ed, meta) VALUES (?, ?, ?, ?, ?, 0, ?)`, pid, id, JSON.stringify(by), now, JSON.stringify(txt), meta ? JSON.stringify(meta) : null);
     return this.boardThread(id);
   }
@@ -1381,6 +1386,13 @@ export class PushTimers extends DurableObject {
     if (on) m.done[uid] = Date.now(); else delete m.done[uid];
     this.sql.exec(`UPDATE bp SET meta = ? WHERE id = ?`, JSON.stringify(m), pid);
     return this.boardThread(p.tid);
+  }
+  /* 🗂️ move a topic under a big topic, or back to the top level (par ""). One level only: the target must not be a sub-topic, and a topic that has sub-topics cannot become one. */
+  boardMove(tid, par) {
+    const t = [...this.sql.exec(`SELECT id FROM bt WHERE id = ?`, tid)][0]; if (!t) return null;
+    if (par) { const up = [...this.sql.exec(`SELECT id, par FROM bt WHERE id = ?`, String(par))][0];
+      if (!up || up.par || up.id === tid || [...this.sql.exec(`SELECT 1 FROM bt WHERE par = ? LIMIT 1`, tid)].length) return "bad"; }
+    this.sql.exec(`UPDATE bt SET par = ? WHERE id = ?`, par ? String(par) : null, tid); return this.boardThread(tid);
   }
   /* 📌 pin a topic to the top of the list / pin up to 5 messages at the top of their topic (Sherry 2026-12-10). Returns the topic, null when gone, "max" at 5. */
   boardPinTopic(tid, on) { this.sql.exec(`UPDATE bt SET pin = ? WHERE id = ?`, on ? Date.now() : 0, tid); return this.boardThread(tid); }
@@ -1429,7 +1441,7 @@ export class PushTimers extends DurableObject {
     const rows = [...this.sql.exec(`SELECT kind, id, data FROM bbk WHERE day = ?`, String(day))]; if (!rows.length || !/^del:/.test(String(day))) return { error: "gone" };
     const T = rows.filter((r) => r.kind === "t").map((r) => JSON.parse(r.data)), P = rows.filter((r) => r.kind === "p").map((r) => JSON.parse(r.data));
     if (!T.length && P.length && ![...this.sql.exec(`SELECT 1 FROM bt WHERE id = ?`, P[0].tid)].length) return { error: "no_topic" };   // its topic was deleted too: restore the topic instead
-    for (const t of T) this.sql.exec(`INSERT OR IGNORE INTO bt (id, title, by, at, last, n, dec, dby, dat, pin, pins) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, t.id, t.title, t.by, t.at, t.last, t.n, t.dec ?? null, t.dby ?? null, t.dat ?? null, t.pin ?? null, t.pins ?? null);
+    for (const t of T) this.sql.exec(`INSERT OR IGNORE INTO bt (id, title, by, at, last, n, dec, dby, dat, pin, pins, par) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, t.id, t.title, t.by, t.at, t.last, t.n, t.dec ?? null, t.dby ?? null, t.dat ?? null, t.pin ?? null, t.pins ?? null, t.par ?? null);
     let put = 0;
     for (const p of P) { if ([...this.sql.exec(`SELECT 1 FROM bp WHERE id = ?`, p.id)].length) continue;
       this.sql.exec(`INSERT INTO bp (id, tid, by, at, txt, ed, meta) VALUES (?, ?, ?, ?, ?, ?, ?)`, p.id, p.tid, p.by, p.at, p.txt, p.ed ?? null, p.meta ?? null); put++; }
@@ -1444,7 +1456,7 @@ export class PushTimers extends DurableObject {
     if (first && first.id === pid) {   // the opening message → the whole topic goes
       this.boardKeep([...this.sql.exec(`SELECT * FROM bt WHERE id = ?`, p.tid)][0], [...this.sql.exec(`SELECT * FROM bp WHERE tid = ?`, p.tid)]);   // 🗄️ kept 400 days
       this.boardImgDrop([...this.sql.exec(`SELECT meta FROM bp WHERE tid = ?`, p.tid)].map((r) => { try { return JSON.parse(r.meta); } catch (e) { return null; } }));
-      this.sql.exec(`DELETE FROM bp WHERE tid = ?`, p.tid); this.sql.exec(`DELETE FROM bt WHERE id = ?`, p.tid); return { gone: true };
+      this.sql.exec(`DELETE FROM bp WHERE tid = ?`, p.tid); this.sql.exec(`DELETE FROM bt WHERE id = ?`, p.tid); this.sql.exec(`UPDATE bt SET par = NULL WHERE par = ?`, p.tid); return { gone: true };   // its sub-topics go back to the top level
     }
     this.boardKeep(null, [...this.sql.exec(`SELECT * FROM bp WHERE id = ?`, pid)]);   // 🗄️ kept 400 days
     this.boardImgDrop([p.meta]);
@@ -2364,7 +2376,7 @@ async function boardRoute(env, ctx, stub, user, body, token, mayPost, perms) {
     const src = boardSrc(title + "\n" + text, lang), now = Date.now();
     const txt = { orig: text, src, ...(body.tx ? { pend: 1, pt: now } : {}) }, ttl = { orig: title, src };
     const meta = metaOf(body, null, await saveImgs()), pid = rid();
-    const t = await stub.boardNew(rid(), ttl, by, pid, txt, meta);
+    const t = await stub.boardNew(rid(), ttl, by, pid, txt, meta, body.par ? String(body.par) : "");
     notify(t, txt, meta);
     if (body.tx) boardTxLater(env, ctx, stub, pid, title, text);
     return ok({ topic: t, translated: true, stamp: await boardTouch(env) });
@@ -2454,6 +2466,11 @@ async function boardRoute(env, ctx, stub, user, body, token, mayPost, perms) {
   if (op === "bk" || op === "bkput") { if (roleOf(perms, user.id) !== "admin") return json({ error: "forbidden", token }, 403);
     if (op === "bk") return ok({ list: await stub.boardBkList() });
     return write(async () => { const r = await stub.boardBkRestore(String(body.day || "")); return r.ok ? ok({ ...r, stamp: await boardTouch(env) }) : json({ error: r.error, token }, 400); }); }
+  if (op === "move") return write(async () => {   // 🗂️ put a topic under a big topic / back to the top level (anyone who may post)
+    const t = await stub.boardMove(String(body.id || ""), body.par ? String(body.par) : "");
+    if (t === "bad") return json({ error: "move_bad", token }, 400);
+    return t ? ok({ topic: t, stamp: await boardTouch(env) }) : json({ error: "gone" }, 404);
+  });
   if (op === "pintopic") return write(async () => {   // 📌 topic to the top of the list (anyone who may post)
     const t = await stub.boardPinTopic(String(body.id || ""), !!body.on);
     return t ? ok({ topic: t, stamp: await boardTouch(env) }) : json({ error: "gone" }, 404);

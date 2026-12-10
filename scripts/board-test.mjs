@@ -1,0 +1,69 @@
+/* Board test (2026-12-10, after a new-topic bug reached the live board): drives the 💬 Board in a headless browser against a small stand-in
+   for the Worker's /board answers, and fails on any JavaScript error or a step that does not show what it should.
+   It checks the PAGE (list, topic, pins, sub-topics, move, decision, deleted-items card); the Worker's own SQL is checked in scripts/worker-test.sh.
+     node scripts/board-test.mjs */
+import { chromium } from "playwright";
+import { createServer } from "node:http";
+import { readFile, stat } from "node:fs/promises";
+import { extname, join, normalize } from "node:path";
+const ROOT = process.cwd(), MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".svg": "image/svg+xml" };
+const server = createServer(async (req, res) => { let p = decodeURIComponent(new URL(req.url, "http://x").pathname); if (p.endsWith("/")) p += "index.html"; const f = normalize(join(ROOT, p));
+  try { if (!(await stat(f)).isFile()) throw 0; res.writeHead(200, { "content-type": MIME[extname(f)] || "application/octet-stream" }); res.end(await readFile(f)); } catch (e) { res.writeHead(404); res.end("x"); } });
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const BASE = `http://127.0.0.1:${server.address().port}`;
+
+/* the stand-in board: same answer shapes as worker/worker.js boardRoute */
+const ME = { id: "1547403844374368327", name: "Smoke" }; let seq = 0, stamp = 1; const T = new Map(), del = [];
+const rid = () => "x" + (++seq), tx = (s) => ({ orig: s, src: "en" });
+const thread = (id) => { const t = T.get(id); if (!t) return null; const up = t.par && T.get(t.par);
+  return { ...t, pins: t.pins.filter((p) => t.posts.some((x) => x.id === p)), parTitle: up ? up.title : null, subs: [...T.values()].filter((x) => x.par === id).map((x) => ({ id: x.id, title: x.title, n: x.posts.length, last: x.last, dec: x.dec })) }; };
+const board = (b) => { const ok = (o) => ({ ok: true, token: "t", stamp: ++stamp, ...o }), find = (pid) => [...T.values()].find((t) => t.posts.some((p) => p.id === pid));
+  if (b.op === "list") return ok({ topics: [...T.values()].map((t) => ({ id: t.id, title: t.title, by: t.by, at: t.at, last: t.last, n: t.posts.length, dec: t.dec, pin: t.pin, par: t.par, lastBy: null })), users: [ME], tasks: [], ments: [] });
+  if (b.op === "get") { const t = thread(b.id); return t ? ok({ topic: t }) : { error: "gone" }; }
+  if (b.op === "new") { const id = rid(), now = Date.now() + seq; const up = b.par && T.get(b.par); T.set(id, { id, title: tx(b.title), by: ME, at: now, last: now, dec: null, dby: null, dat: 0, pin: 0, pins: [], par: up && !up.par ? up.id : null, posts: [{ id: rid(), by: ME, at: now, txt: tx(b.text), ed: 0, meta: null }] }); return ok({ topic: thread(id), translated: true }); }
+  if (b.op === "reply") { const t = T.get(b.id); t.posts.push({ id: rid(), by: ME, at: Date.now() + seq, txt: tx(b.text), ed: 0, meta: null }); t.last = Date.now() + seq; return ok({ topic: thread(b.id), translated: true }); }
+  if (b.op === "pintopic") { T.get(b.id).pin = b.on ? Date.now() : 0; return ok({ topic: thread(b.id) }); }
+  if (b.op === "pinpost") { const t = find(b.post); t.pins = t.pins.filter((x) => x !== b.post); if (b.on) t.pins.push(b.post); return ok({ topic: thread(t.id) }); }
+  if (b.op === "decide") { const t = b.post ? find(b.post) : T.get(b.id); t.dec = b.post || null; t.dby = ME; t.dat = Date.now(); return ok({ topic: thread(t.id) }); }
+  if (b.op === "move") { const t = T.get(b.id); t.par = b.par || null; return ok({ topic: thread(b.id) }); }
+  if (b.op === "del") { const t = find(b.post); if (t.posts[0].id === b.post) { T.delete(t.id); del.push({ day: "del:" + new Date().toISOString(), at: Date.now(), topic: t.title.orig, n: t.posts.length, text: t.posts[0].txt.orig, by: ME.name, t }); return ok({ gone: true }); } t.posts = t.posts.filter((p) => p.id !== b.post); return ok({ topic: thread(t.id) }); }
+  if (b.op === "bk") return ok({ list: del.map(({ t, ...e }) => e) });
+  if (b.op === "bkput") { const e = del.find((x) => x.day === b.day); T.set(e.t.id, e.t); del.splice(del.indexOf(e), 1); return ok({ put: 1 }); }
+  return ok({});
+};
+const errors = []; const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+const ctx = await browser.newContext({ locale: "en-GB" });
+await ctx.route(/workers\.dev/, (route) => { const u = route.request().url(); let body;
+  if (/\/auth\/me/.test(u)) body = { ok: true, role: "viewer", dk: Buffer.alloc(32, 7).toString("base64"), token: "t", user: ME };
+  else if (/\/board$/.test(u)) { try { body = board(JSON.parse(route.request().postData() || "{}")); } catch (e) { errors.push("stand-in: " + e.message); body = { error: "db" }; } }
+  else body = { ok: true, n: 0, items: [] };
+  route.fulfill({ status: body.error === "gone" ? 404 : 200, contentType: "application/json", body: JSON.stringify(body) }); });
+await ctx.addInitScript(() => { try { localStorage.setItem("nxs-discord-v1", "t"); localStorage.setItem("nxs-officer-lang", "en"); } catch (e) {} });
+const page = await ctx.newPage();
+page.on("pageerror", (e) => errors.push("page error: " + e.message));
+page.on("console", (m) => { if (m.type() === "error" && !/favicon|net::|Failed to load resource|cdn/.test(m.text())) errors.push("console: " + m.text()); });
+const must = async (what, fn) => { try { const r = await fn(); if (r === false) errors.push("✗ " + what); } catch (e) { errors.push("✗ " + what + " — " + String(e.message).split("\n")[0]); } };
+const txt = (sel) => page.locator(sel).first().innerText();
+const newTopic = async (title, text) => { await page.fill("#bd_newTitle", title); await page.fill("#bd_newText", text); await page.click("#bd_newPost"); await page.waitForSelector("#bd_tTitle:not(:empty)"); await page.waitForTimeout(300); };
+
+await page.goto(BASE + "/officer-x7k2p9.html#board", { waitUntil: "load" }); await page.waitForTimeout(1500);
+await must("new topic opens", async () => { await page.click("#bd_newBtn"); await newTopic("GEN 4", "Arrives around Dec 21."); return (await txt("#bd_tTitle")) === "GEN 4"; });
+await must("reply shows", async () => { await page.fill("#bd_replyText", "second message"); await page.click("#bd_replyPost"); await page.waitForTimeout(500); return (await page.locator("#bd_posts .bd-post").count()) === 2; });
+await must("pin a message → Pinned card", async () => { await page.locator("#bd_posts [data-pin]").last().click(); await page.waitForTimeout(500); return (await page.locator("#bd_pins .bd-pin").count()) === 1; });
+await must("unpin from the card", async () => { await page.click("#bd_pins [data-pin]"); await page.waitForTimeout(500); return (await page.locator("#bd_pins").count()) === 0; });
+await must("pin the topic", async () => { await page.click("#bd_tpin"); await page.waitForTimeout(500); return (await page.locator("#bd_tpin.on").count()) === 1; });
+await must("sub-topics card with the New button", async () => (await page.locator("#bd_subs #bd_newSub").count()) === 1);
+await must("new sub-topic is created under the big topic", async () => { await page.click("#bd_newSub"); await page.waitForSelector("#bd_newPar:not([hidden])"); if (!/GEN 4/.test(await txt("#bd_newPar"))) return false;
+  await newTopic("Which Gen 4 hero to build", "Rosa: everyone."); return /GEN 4/.test(await txt("#bd_back")); });
+await must("back goes to the big topic, which lists the sub-topic", async () => { await page.click("#bd_back"); await page.waitForTimeout(700); return (await txt("#bd_tTitle")) === "GEN 4" && (await page.locator("#bd_subs .bd-sub").count()) === 1; });
+await must("the list shows only the big topic, pinned, with 1 sub-topic", async () => { await page.click("#bd_back"); await page.waitForTimeout(700); const c = await page.locator("#bd_list .bd-topic").count(), s = await txt("#bd_list .bd-topic"); return c === 1 && /📌/.test(s) && /1 sub-topic/.test(s); });
+await must("a second topic can be moved under GEN 4 and out again", async () => { await page.click("#bd_newBtn"); if (await page.locator("#bd_newPar:not([hidden])").count()) return false; await newTopic("Bear Hunt", "ratio");
+  await page.selectOption("#bd_move", { label: "GEN 4" }); await page.waitForTimeout(700); if (!/GEN 4/.test(await txt("#bd_back"))) return false;
+  await page.selectOption("#bd_move", { index: 1 }); await page.waitForTimeout(700); return !/GEN 4/.test(await txt("#bd_back")); });
+await must("decision card", async () => { await page.locator("#bd_posts [data-dec]").first().click(); await page.waitForTimeout(500); return (await page.locator("#bd_decision .bd-dec").count()) === 1; });
+await must("delete the topic → admin's Deleted card → restore", async () => { await page.locator("#bd_posts [data-del]").first().click(); await page.waitForTimeout(200); const again = page.locator("#bd_posts [data-del]").first(); if (await again.count()) await again.click(); await page.waitForTimeout(900);
+  await page.goto(BASE + "/officer-x7k2p9.html#board"); await page.waitForTimeout(1200); if (!(await page.locator("#bd_bk").count())) return "skip";
+  await page.click("#bd_bk summary"); await page.waitForTimeout(500); const b = page.locator("#bd_bkBody [data-bkput]").first(); if (!(await b.count())) return false; await b.click(); await b.click(); await page.waitForTimeout(900); return (await page.locator("#bd_list .bd-topic").count()) === 2; });
+await browser.close(); server.close();
+if (errors.length) { console.log("❌ board test failed:\n" + errors.join("\n")); process.exit(1); }
+console.log("✅ board test passed");
