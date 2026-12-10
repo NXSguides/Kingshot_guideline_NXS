@@ -1086,6 +1086,10 @@
   /* 🟢 in progress badge · 📝 the opening message as the topic's description (2026-12-10) */
   #pg-board .bd-badge.bd-act { background: rgba(60, 180, 90, .18); color: #58c878; border-color: rgba(60, 180, 90, .45); }
   #pg-board #bd_first .bd-post { margin-top: 10px; border-color: var(--line); }
+  /* ↕️ ▲ ▼ order buttons (2026-12-10) */
+  #pg-board .bd-ord { display: inline-flex; gap: 2px; margin-inline-end: 8px; vertical-align: middle; }
+  #pg-board .bd-ord button { font-size: 10px; line-height: 1; padding: 4px 5px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; opacity: .75; }
+  #pg-board .bd-ord button:disabled { opacity: .25; cursor: default; }
   /* 😀 reactions (2026-12-10) */
   #pg-board .bd-rx { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   #pg-board .bd-rxc { font: inherit; font-size: 13px; line-height: 1; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }

@@ -136,6 +136,7 @@ const FEATURES = [
   ["Events: battle-day times (@)", /22:00@1/, /@1/],
   ["Events: exact 🔔 reminder time on an action item", /Remind at exact UTC time/, /exact 🔔 reminder time/],
   ["Board: 🗄️ backup — daily copy, deleted items kept 400 days, admin restore", /🗄️ BOARD BACKUP \(留言板備份, 2026-12-10/, /{ s: "#bd_bk", k: "bd09k", e: 1 }/],
+  ["Board: ↕️ ▲ ▼ order of pinned topics and of sub-topics", /↕️ ORDER BY HAND \(排順序, 2026-12-10/, /{ s: "#bd_subs .bd-ord", k: "bd12o", e: 1 }/],
   ["Board: 😀 emoji reactions on messages", /😀 REACTIONS \(表情符號, 2026-12-10/, /{ s: "#bd_first .bd-rxadd", k: "bd11r" }/],
   ["Board: 🟢 in progress mark + the opening message as the topic description", /🟢 IN PROGRESS \+ TOPIC DESCRIPTION \(2026-12-10/, /{ s: "#bd_tact", k: "bd12a" }/],
   ["Board: 🗂️ sub-topics under a big topic (new, move, list)", /🗂️ SUB-TOPICS \(小主題, 2026-12-10/, /{ s: "#bd_subs", k: "bd12s", e: 1 }/],

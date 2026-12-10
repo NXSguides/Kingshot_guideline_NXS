@@ -521,6 +521,7 @@ NEWER TOOLS (officers)
 [move] - 🚚 Move (搬家, its own tab): only admins see it unless the 👥 table gives it. Load the moving plan: Kingshot Mapper (ksmapper.pages.dev) → Export → CSV file, cities labelled with member names (a .json from another planner also works; with several alliances in one file, ours is found by colour), "🧭 Move steps" (搬家步驟) and the moving table: each member's current X:Y → new spot (tap to copy), ✓ Moved, progress bar, "Only not moved yet". A member whose current position in 👥 Member positions already equals the new spot gets ✅ automatically. "➕ Add / change a spot" gives someone a spot or moves them; their old spot becomes free. "🧭 Move steps" lists the plan in order from the banner labels in the CSV: road R1… → early hive banners P1… / take down KILL banners → move the HQ → stage 1 S1-… → BT2-side members move → stage 2 S2-… → BT1-side members move → Bear Traps last; ▶ marks the current step. ✅ comes by itself when the map already shows it (our banner standing at that X Y on 🗺️ Map, the HQ / a Bear Trap / a member already at the new X Y); officers with the move edit right tap an item to tick it by hand, then 💾 Save. Under the steps: banners standing + blueprint banners still to build against the 285 limit, with a warning to take down old banners first when it is over. Blueprint CSV labels on banners: R1… road, P1… early hive banners, S1-1… stage 1, S2-1… stage 2, "KILL TTT" = another alliance's banner to take down; Bear Traps labelled "Bear Trap 1" / "Bear Trap 2".
 [board] - 💬 Board: in a post, the reader's own @name and @all show in a different colour from the other mentions, so a person finds their own name in a long list.
 [board] - 🗄️ BOARD BACKUP (留言板備份, 2026-12-10, Sherry: the board is stored on the site's server, not on GitHub, so it gets its own safety net): (1) SENDING: a message is cleared from the box only after the server confirmed it — if sending fails the text stays in the box with the error, and an unsent draft is also kept on that device. (2) DAILY COPY: once a day the server copies every topic and message (text), kept 30 days. (3) DELETED ITEMS: a deleted message or a whole deleted topic (with its pictures) is kept 400 days. Admins have a folded "🗄️ Deleted (kept 400 days)" card under the topic list: each entry shows the topic title or the start of the message, who wrote it and when it was deleted, with ↩︎ Restore (asks once more). A single message whose topic was deleted too cannot go back alone — restore the topic. Non-admins who lost something: ask an admin.
+[board] - ↕️ ORDER BY HAND (排順序, 2026-12-10, Sherry): small ▲ ▼ buttons move a topic one place. (1) PINNED TOPICS in the topic list: ▲ ▼ on each pinned topic set which pinned one comes first (pinned topics stay above the rest; un-pinned topics are always by newest activity and cannot be arranged). (2) SUB-TOPICS: in a big topic's Sub-topics card, ▲ ▼ on each row. The groups keep their order — 🟢 in progress first, then the plain ones, 🔨 decided last — and ▲ ▼ arrange within a group. A newly pinned topic or a new sub-topic goes after the arranged ones until someone moves it. "Move under…" is a different thing: it puts a topic inside a big topic (or takes it out), it is not an order. Anyone who may post can arrange.
 [board] - 😀 REACTIONS (表情符號, 2026-12-10, Sherry): every message has a small "😀＋" button; it opens a panel of emoji (faces, hands, hearts, ✅ ❌ 💯 🔥, game ones like ⚔️ 🛡️ 🏹 🐻 👑 …) — tap one to put it on the message. The reactions show under the message as chips with a count ("👍 3"); your own are highlighted, tap a chip to add yours or take it off, and hold / hover a chip to see who reacted. Everyone who can read the board may react, view-only officers too. A reaction does not notify anyone, does not mark the topic unread and does not move it up — it is a quick "seen / agree" without writing a reply. Up to 20 different emoji on one message.
 [board] - 🟢 IN PROGRESS + TOPIC DESCRIPTION (2026-12-10, Sherry): (1) IN PROGRESS: open a topic (or sub-topic) → "🟢 Mark as in progress" under its title = "we still need to discuss this". It then shows a 🟢 In progress badge in the topic list, in the big topic's Sub-topics card (in-progress ones are listed first, 🔨 decided ones last) and next to its own title; several can be in progress at the same time. "Remove in progress" takes it off; setting a 🔨 decision takes it off by itself. Anyone who may post can set it. (2) DESCRIPTION: the opening message of a topic is shown directly under the title as the topic's description — above the pins, the decision and the Sub-topics card — and the replies come below. It is still an ordinary message (edit, translate, pin work the same).
 [board] - 🗂️ SUB-TOPICS (小主題, 2026-12-10, Sherry: a big subject like "GEN 4" splits into several discussions running at the same time): a topic can hold sub-topics, one level deep. Open the big topic → the "Sub-topics" card lists them (still open ones first, 🔨 decided ones last; each shows its reply count and a dot when unread) with "➕ New sub-topic". An existing topic can be moved: open it → "Move under…" → pick the big topic (or "— top level —" to take it out); a topic that has sub-topics cannot be moved under another. The topic list shows only big topics, with "N sub-topics" on the line; it is marked unread and moves up when any of its sub-topics has something new. Inside a sub-topic the back button goes to its big topic. Sub-topics marked 🟢 in progress come first. Deleting a big topic puts its sub-topics back on the top level. Anyone who may post can create and move.
@@ -1285,6 +1286,7 @@ export class PushTimers extends DurableObject {
     try { this.sql.exec(`ALTER TABLE bt ADD COLUMN pin INTEGER`); } catch (e) {}
     try { this.sql.exec(`ALTER TABLE bt ADD COLUMN pins TEXT`); } catch (e) {}
     try { this.sql.exec(`ALTER TABLE bt ADD COLUMN par TEXT`); } catch (e) {}
+    try { this.sql.exec(`ALTER TABLE bt ADD COLUMN ord INTEGER`); } catch (e) {}   // ↕️ hand-set order (2026-12-10) among the pinned topics of the list and among the sub-topics of a big topic; null = not arranged yet → after the arranged ones
     try { this.sql.exec(`ALTER TABLE bt ADD COLUMN act INTEGER`); } catch (e) {}   // 🟢 in progress (2026-12-10): when someone marked the topic "we still need to discuss this" (0 / null = not); setting a 🔨 decision clears it   // 🗂️ sub-topics (2026-12-10): the id of the big topic this one sits under (one level only)
     this.sql.exec(`CREATE TABLE IF NOT EXISTS brx (pid TEXT, uid TEXT, emo TEXT, at INTEGER, PRIMARY KEY (pid, uid, emo))`);   // 😀 reactions on board messages (2026-12-10): who put which emoji on which message
     this.sql.exec(`CREATE TABLE IF NOT EXISTS bimg (id TEXT PRIMARY KEY, data TEXT, at INTEGER)`);   // 🖼️ board pictures (data URLs, made small on the phone first)
@@ -1335,7 +1337,7 @@ export class PushTimers extends DurableObject {
   boardList() {
     // lastBy = who wrote the newest message (the page shows no "unread" dot for your own)
     return [...this.sql.exec(`SELECT t.*, (SELECT by FROM bp WHERE tid = t.id ORDER BY at DESC LIMIT 1) AS lb FROM bt t ORDER BY (COALESCE(pin, 0) > 0) DESC, last DESC LIMIT 200`)]
-      .map((r) => ({ id: r.id, title: JSON.parse(r.title), by: JSON.parse(r.by), at: r.at, last: r.last, n: r.n, dec: r.dec || null, pin: r.pin || 0, par: r.par || null, act: r.act || 0, lastBy: r.lb ? JSON.parse(r.lb).id : null }));
+      .map((r) => ({ id: r.id, title: JSON.parse(r.title), by: JSON.parse(r.by), at: r.at, last: r.last, n: r.n, dec: r.dec || null, pin: r.pin || 0, par: r.par || null, act: r.act || 0, ord: r.ord ?? null, lastBy: r.lb ? JSON.parse(r.lb).id : null }));
   }
   boardThread(id) {
     const t = [...this.sql.exec(`SELECT * FROM bt WHERE id = ?`, id)][0];
@@ -1347,7 +1349,7 @@ export class PushTimers extends DurableObject {
     let pins = []; try { pins = (JSON.parse(t.pins || "[]") || []).filter((id) => posts.some((p) => p.id === id)); } catch (e) {}   // a deleted message drops out of the pins by itself
     return { id: t.id, title: JSON.parse(t.title), by: JSON.parse(t.by), at: t.at, last: t.last, dec: t.dec || null, dby: t.dby ? JSON.parse(t.dby) : null, dat: t.dat || 0, pin: t.pin || 0, act: t.act || 0, pins, posts,
       par: t.par || null, parTitle: t.par ? (() => { const p = [...this.sql.exec(`SELECT title FROM bt WHERE id = ?`, t.par)][0]; return p ? JSON.parse(p.title) : null; })() : null,
-      subs: [...this.sql.exec(`SELECT id, title, n, last, dec, act FROM bt WHERE par = ? ORDER BY (COALESCE(act, 0) > 0) DESC, (dec IS NOT NULL) ASC, last DESC`, t.id)].map((r) => ({ id: r.id, title: JSON.parse(r.title), n: r.n, last: r.last, dec: r.dec || null, act: r.act || 0 })) };   // 🟢 in progress first, 🔨 decided last
+      subs: [...this.sql.exec(`SELECT id, title, n, last, dec, act FROM bt WHERE par = ? ORDER BY (COALESCE(act, 0) > 0) DESC, (dec IS NOT NULL) ASC, (ord IS NULL) ASC, ord ASC, last DESC`, t.id)].map((r) => ({ id: r.id, title: JSON.parse(r.title), n: r.n, last: r.last, dec: r.dec || null, act: r.act || 0 })) };   // 🟢 in progress first, 🔨 decided last
   }
   boardNew(id, title, by, pid, txt, meta, par) {
     const now = Date.now();
@@ -1409,6 +1411,19 @@ export class PushTimers extends DurableObject {
     else { const kinds = [...this.sql.exec(`SELECT DISTINCT emo FROM brx WHERE pid = ?`, pid)].map((r) => r.emo); if (!kinds.includes(emo) && kinds.length >= 20) return "max";
       this.sql.exec(`INSERT OR IGNORE INTO brx (pid, uid, emo, at) VALUES (?, ?, ?, ?)`, pid, uid, emo, Date.now()); }
     return this.boardThread(p.tid);
+  }
+  /* ↕️ move a topic one place up (dir -1) or down (+1) among its neighbours: the pinned topics of the list, or the sub-topics of the same big topic that are in the
+     same group (🟢 in progress / plain / 🔨 decided — the groups themselves keep their order). The whole row of neighbours gets ord 0, 1, 2 … so the order is kept. */
+  boardOrder(tid, dir) {
+    const t = [...this.sql.exec(`SELECT id, par, pin, act, dec FROM bt WHERE id = ?`, tid)][0]; if (!t) return null;
+    const rows = t.par
+      ? [...this.sql.exec(`SELECT id FROM bt WHERE par = ? AND (COALESCE(act, 0) > 0) = ? AND (dec IS NOT NULL) = ? ORDER BY (ord IS NULL) ASC, ord ASC, last DESC`, t.par, (t.act || 0) > 0 ? 1 : 0, t.dec ? 1 : 0)]
+      : (t.pin || 0) > 0 ? [...this.sql.exec(`SELECT id FROM bt WHERE par IS NULL AND COALESCE(pin, 0) > 0 ORDER BY (ord IS NULL) ASC, ord ASC, last DESC`)] : [];
+    const ids = rows.map((r) => r.id), i = ids.indexOf(tid), j = i + (dir < 0 ? -1 : 1);
+    if (i < 0 || j < 0 || j >= ids.length) return { par: t.par || null };
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+    ids.forEach((id, k) => this.sql.exec(`UPDATE bt SET ord = ? WHERE id = ?`, k, id));
+    return { par: t.par || null };
   }
   boardAct(tid, on) { this.sql.exec(`UPDATE bt SET act = ? WHERE id = ?`, on ? Date.now() : 0, tid); return this.boardThread(tid); }   // 🟢 in progress on / off
   boardPinTopic(tid, on) { this.sql.exec(`UPDATE bt SET pin = ? WHERE id = ?`, on ? Date.now() : 0, tid); return this.boardThread(tid); }
@@ -2493,6 +2508,11 @@ async function boardRoute(env, ctx, stub, user, body, token, mayPost, perms) {
   if (op === "bk" || op === "bkput") { if (roleOf(perms, user.id) !== "admin") return json({ error: "forbidden", token }, 403);
     if (op === "bk") return ok({ list: await stub.boardBkList() });
     return write(async () => { const r = await stub.boardBkRestore(String(body.day || "")); return r.ok ? ok({ ...r, stamp: await boardTouch(env) }) : json({ error: r.error, token }, 400); }); }
+  if (op === "order") return write(async () => {   // ↕️ one place up / down (pinned topics; sub-topics) — anyone who may post
+    const r = await stub.boardOrder(String(body.id || ""), +body.dir < 0 ? -1 : 1);
+    if (!r) return json({ error: "gone" }, 404);
+    return ok({ topic: r.par ? await stub.boardThread(r.par) : null, stamp: await boardTouch(env) });
+  });
   if (op === "move") return write(async () => {   // 🗂️ put a topic under a big topic / back to the top level (anyone who may post)
     const t = await stub.boardMove(String(body.id || ""), body.par ? String(body.par) : "");
     if (t === "bad") return json({ error: "move_bad", token }, 400);
