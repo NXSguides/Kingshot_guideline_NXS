@@ -285,7 +285,7 @@ function postHtml(p, i) {
          <div class="bd-acts"><button class="btn primary" data-truse="${esc(p.id)}">${esc(t("trUse"))}</button><button class="btn" data-trcancel>${esc(t("cancel"))}</button></div></div>` : ""}
        ${needTr && !pending ? `<button class="bd-link" data-tr="${esc(p.id)}"${trBusy.has(p.id) ? " disabled" : ""}>${esc(trBusy.has(p.id) ? t("trIng") : t("trBtn", { l: LANG_LABEL[lang] || lang }))}</button>` : ""}
        ${!sameLang && translated ? `<button class="bd-link" data-orig="${esc(p.id)}">${esc(showOrig ? t("hideOrig") : t("orig"))}</button>` : ""}
-       ${showOrig && !sameLang ? `<div class="bd-orig"><div class="muted" style="font-size:12px">${esc(t("origLang", { l: LANG_LABEL[src] || src || "?" }))}</div>${linkify(esc(p.txt.orig))}<pre class="muted" style="white-space:pre-wrap;font-size:11px;margin:8px 0 0">${esc(JSON.stringify(p.txt, null, 1))}</pre></div>` : ""}
+       ${showOrig && !sameLang ? `<div class="bd-orig"><div class="muted" style="font-size:12px">${esc(t("origLang", { l: LANG_LABEL[src] || src || "?" }))}</div>${linkify(esc(p.txt.orig))}</div>` : ""}
        ${rxHtml(p)}
        <div class="bd-acts">
          <button class="btn" data-dec="${esc(isDec ? "" : p.id)}">${esc(isDec ? t("clearDec") : t("setDec"))}</button>
