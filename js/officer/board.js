@@ -211,7 +211,7 @@ function applyTexts() {
   chipsRender("new"); chipsRender("reply");
 }
 /* 😀 new reactions on MY messages (2026-12-10, Sherry: no push, nothing to click — when the person comes to the page a small note pops up,
-   "Nia reacted 👍 to your message: …", stays two seconds and goes away). The server sends those newer than "seen" (kept on this device);
+   "Nia reacted 👍 to your message: …", stays two seconds and goes away; tapping it opens that message). The server sends those newer than "seen" (kept on this device);
    each is shown once, one after the other (at most 6 in a row, the newest ones), and is then counted as seen. */
 const RXSEEN_LS = "nxs-board-rxseen";
 const rxSeen = () => { try { return +localStorage.getItem(RXSEEN_LS) || 0; } catch (e) { return 0; } };
@@ -219,8 +219,8 @@ let rxBusy = false;
 async function rxGot(list) {
   const fresh = (list || []).filter((x) => x.at > rxSeen()).sort((a, b) => a.at - b.at).slice(-6); if (!fresh.length || PV() || rxBusy || document.hidden) return;
   rxBusy = true; try { localStorage.setItem(RXSEEN_LS, String(Math.max(...(list || []).map((x) => x.at)))); } catch (e) {}
-  let box = document.getElementById("bd_toast"); if (!box) { box = document.createElement("div"); box.id = "bd_toast"; box.setAttribute("role", "status"); document.body.appendChild(box); }
-  for (const x of fresh) { box.textContent = t("rxToast", { name: userName(x.uid), emo: x.emo, txt: x.txt }); box.classList.add("on"); await new Promise((r) => setTimeout(r, 2000)); box.classList.remove("on"); await new Promise((r) => setTimeout(r, 350)); }
+  let box = document.getElementById("bd_toast"); if (!box) { box = document.createElement("a"); box.id = "bd_toast"; box.setAttribute("role", "status"); document.body.appendChild(box); }   // a link: tapping it goes to the message; left alone it just goes away
+  for (const x of fresh) { box.textContent = t("rxToast", { name: userName(x.uid), emo: x.emo, txt: x.txt }); box.href = `#board?t=${x.tid}&p=${x.pid}`; box.classList.add("on"); await new Promise((r) => setTimeout(r, 2000)); box.classList.remove("on"); await new Promise((r) => setTimeout(r, 350)); }
   rxBusy = false;
 }
 /* ↕️ ▲ ▼ (2026-12-10): one place up / down among the pinned topics (list) or among the sub-topics of a group (big topic) */

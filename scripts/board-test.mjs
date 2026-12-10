@@ -72,7 +72,7 @@ await must("▼ moves the first sub-topic below the second", async () => { await
   const names = async () => (await page.locator("#bd_subs .bd-sub b").allInnerTexts()).join("|"); const before = await names(); await page.locator('#bd_subs .bd-ord [data-dir="1"]').first().click(); await page.waitForTimeout(900); const after = await names();
   return before.split("|").length === 2 && after === before.split("|").reverse().join("|"); });
 await must("new reaction on my message: a small note pops up, then goes away by itself, and is not shown again", async () => { const t = [...T.values()][0]; RXNEW.push({ pid: t.posts[0].id, tid: t.id, uid: ME.id, emo: "👍", at: Date.now(), txt: "Arrives" }); stamp++;
-  await page.goto(BASE + "/officer-x7k2p9.html#board"); await page.waitForSelector("#bd_toast.on", { timeout: 6000 }); if (!/👍/.test(await txt("#bd_toast")) || !/Arrives/.test(await txt("#bd_toast"))) return false;
+  await page.goto(BASE + "/officer-x7k2p9.html#board"); await page.waitForSelector("#bd_toast.on", { timeout: 6000 }); if (!/👍/.test(await txt("#bd_toast")) || !/Arrives/.test(await txt("#bd_toast"))) return false; if (!/#board\?t=.+&p=/.test(await page.getAttribute("#bd_toast", "href"))) return false;
   await page.waitForTimeout(2800); if (await page.locator("#bd_toast.on").count()) return false;
   await page.goto(BASE + "/officer-x7k2p9.html#board"); await page.waitForTimeout(1800); if (await page.locator("#bd_toast.on").count()) return false;
   await page.locator("#bd_list .bd-topic").first().click(); await page.waitForTimeout(800); return true; });
