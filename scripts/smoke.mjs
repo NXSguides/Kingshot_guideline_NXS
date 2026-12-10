@@ -81,10 +81,15 @@ if (!(await page.$eval("#bt_title", (e) => e.textContent.trim()).catch(() => "")
       [r.vik.rows[0].M, 125210], [r.vik.rows[0].q[0], 51336.1], [r.vik.rows[5].M, 111740], [r.vik.rows[5].q[1], 50283], [r.vik.sum[0], 306963.5], [r.vik.hq.N, 76000], [r.vik.hq.q[0], 45204.2], [r.vik.hq.q[1], 30365.43]];
     return want.filter(([a, b]) => !near(a, b)).map(([a, b]) => a + "≠" + b).join(" "); }).catch((e) => String(e));
   if (bad) errors.push("rally calculator: not the spreadsheet's numbers — " + bad); }
-{ const ok = await page.evaluate(() => { const r = OFFICER_PAGES.bt.calc({ tr: [[300000, 0, 0], [300000, 0, 0], [400000, 0, 0]], noHero: 84800, heroInc: 13470, savage: 9, deploy: 0, castle: false, castleInc: 3750,
-    bear: { main: true, join: 2, heroes: [3, 3, 3, 3, 3, 3, 3], minInf: 3, minCav: 5, max: 90000 }, vik: { hq: false, join: 0, heroes: [], hqHeroes: 1, maxInf: 60, max: "", hqMax: 76000 } });
-    return r.bear.rows[0].N === r.bear.rows[0].M && r.bear.rows[1].N === 90000; }).catch(() => false);
-  if (!ok) errors.push("rally calculator: the join limit must cap the joining squads only, never my own rally"); }
+{ const bad = await page.evaluate(() => { const st = (mode) => ({ tr: [[300000, 0, 0], [300000, 0, 0], [400000, 0, 0]], noHero: 84800, heroInc: 13470, savage: 9, deploy: 0, castle: false, castleInc: 3750,
+      bear: { main: true, mode, ratio: [10, 10, 80], join: 2, heroes: [3, 3, 3, 3, 3, 3, 3], minInf: 3, minCav: 5, max: 90000 }, vik: { hq: false, join: 0, heroes: [], hqHeroes: 1, maxInf: 60, max: "", hqMax: 76000 } });
+    const c = OFFICER_PAGES.bt.calc, eq = c(st("eq")).bear.rows, own = c(st("own")).bear.rows, one = c(st("one")).bear.rows, M = 84800 + 13470 * 3 + 27000, out = [];
+    if (!(eq.length === 3 && eq[0].N === 90000)) out.push("eq: my rally is one more squad under the limit");
+    if (!(own.length === 3 && own[0].N === M && Math.abs(own[0].q[2] - M * 0.8) < 1 && own[1].N === 90000)) out.push("own: my rally at its full size and my ratio, joiners under the limit");
+    if (!(Math.abs(own[1].q[2] - M * Math.round(90000 / M * Math.min(0.92, Math.ceil((400000 - M * 0.8) / 2 / 90000 * 100 - 1e-9) / 100) * 100 + 1e-9) / 100) < 1)) out.push("own: joiners share what is left");
+    if (!(one.length === 3 && one[0].q.join() === "1,0,0" && one[1].q[2] === c({ ...st("eq"), bear: { ...st("eq").bear, main: false } }).bear.rows[0].q[2])) out.push("one: 1 infantry + the same as main rally off");
+    return out.join("; "); }).catch((e) => String(e));
+  if (bad) errors.push("rally calculator: " + bad); }
 await open("/bear-calculator.html?lang=ko#viking");
 if ((await page.$eval("#bc_lang", (e) => e.value).catch(() => "")) !== "ko") errors.push("rally calculator: ?lang=ko did not set the language");
 if (!(await page.$eval("#bt_tabVik", (e) => e.classList.contains("primary")).catch(() => false))) errors.push("rally calculator: #viking did not open the Viking tab");
