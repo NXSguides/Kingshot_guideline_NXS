@@ -14,11 +14,12 @@ const BASE = `http://127.0.0.1:${server.address().port}`;
 
 /* the stand-in board: same answer shapes as worker/worker.js boardRoute */
 const ME = { id: "1547403844374368327", name: "Smoke" }; let seq = 0, stamp = 1; const T = new Map(), del = [];
+const RXNEW = [];   // reactions "someone else" put on my messages (filled by the test)
 const rid = () => "x" + (++seq), tx = (s) => ({ orig: s, src: "en" });
 const thread = (id) => { const t = T.get(id); if (!t) return null; const up = t.par && T.get(t.par);
   return { ...t, pins: t.pins.filter((p) => t.posts.some((x) => x.id === p)), parTitle: up ? up.title : null, subs: [...T.values()].filter((x) => x.par === id).sort((x, y) => (!!y.act - !!x.act) || (!!x.dec - !!y.dec) || ((x.ord ?? 1e9) - (y.ord ?? 1e9)) || y.last - x.last).map((x) => ({ id: x.id, title: x.title, n: x.posts.length, last: x.last, dec: x.dec, act: x.act })) }; };
 const board = (b) => { const ok = (o) => ({ ok: true, token: "t", stamp: ++stamp, ...o }), find = (pid) => [...T.values()].find((t) => t.posts.some((p) => p.id === pid));
-  if (b.op === "list") return ok({ topics: [...T.values()].map((t) => ({ id: t.id, title: t.title, by: t.by, at: t.at, last: t.last, n: t.posts.length, dec: t.dec, pin: t.pin, act: t.act, ord: t.ord ?? null, par: t.par, lastBy: null })), users: [ME], tasks: [], ments: [] });
+  if (b.op === "list") return ok({ topics: [...T.values()].map((t) => ({ id: t.id, title: t.title, by: t.by, at: t.at, last: t.last, n: t.posts.length, dec: t.dec, pin: t.pin, act: t.act, ord: t.ord ?? null, par: t.par, lastBy: null })), users: [ME], tasks: [], ments: [], rx: RXNEW.filter((x) => x.at > (b.rxSince || 0)) });
   if (b.op === "get") { const t = thread(b.id); return t ? ok({ topic: t }) : { error: "gone" }; }
   if (b.op === "new") { const id = rid(), now = Date.now() + seq; const up = b.par && T.get(b.par); T.set(id, { id, title: tx(b.title), by: ME, at: now, last: now, dec: null, dby: null, dat: 0, pin: 0, act: 0, pins: [], par: up && !up.par ? up.id : null, posts: [{ id: rid(), by: ME, at: now, txt: tx(b.text), ed: 0, meta: null }] }); return ok({ topic: thread(id), translated: true }); }
   if (b.op === "reply") { const t = T.get(b.id); t.posts.push({ id: rid(), by: ME, at: Date.now() + seq, txt: tx(b.text), ed: 0, meta: null }); t.last = Date.now() + seq; return ok({ topic: thread(b.id), translated: true }); }
@@ -70,6 +71,10 @@ await must("back goes to the big topic, which lists the sub-topic", async () => 
 await must("▼ moves the first sub-topic below the second", async () => { await page.click("#bd_newSub"); await page.waitForSelector("#bd_newPar:not([hidden])"); await newTopic("Second sub", "x"); await page.click("#bd_back"); await page.waitForTimeout(700);
   const names = async () => (await page.locator("#bd_subs .bd-sub b").allInnerTexts()).join("|"); const before = await names(); await page.locator('#bd_subs .bd-ord [data-dir="1"]').first().click(); await page.waitForTimeout(900); const after = await names();
   return before.split("|").length === 2 && after === before.split("|").reverse().join("|"); });
+await must("new reactions on my messages: a card in the list, gone after Got it", async () => { const t = [...T.values()][0]; RXNEW.push({ pid: t.posts[0].id, tid: t.id, uid: "999", emo: "👍", at: Date.now(), txt: "Arrives" }); stamp++;
+  await page.goto(BASE + "/officer-x7k2p9.html#board"); await page.waitForTimeout(1500); if ((await page.locator("#bd_rxnew a").count()) !== 1) return false;
+  await page.click("#bd_rxok"); await page.waitForTimeout(300); await page.goto(BASE + "/officer-x7k2p9.html#board"); await page.waitForTimeout(1500); if ((await page.locator("#bd_rxnew").count()) !== 0) return false;
+  await page.locator("#bd_list .bd-topic").first().click(); await page.waitForTimeout(800); return true; });
 await must("the list shows only the big topic, pinned, with 1 sub-topic", async () => { await page.click("#bd_back"); await page.waitForTimeout(700); const c = await page.locator("#bd_list .bd-topic").count(), s = await txt("#bd_list .bd-topic"); return c === 1 && /📌/.test(s) && /2 sub-topics/.test(s) && /In progress/.test(s); });
 await must("a second topic can be moved under GEN 4 and out again", async () => { await page.click("#bd_newBtn"); if (await page.locator("#bd_newPar:not([hidden])").count()) return false; await newTopic("Bear Hunt", "ratio");
   await page.selectOption("#bd_move", { label: "GEN 4" }); await page.waitForTimeout(700); if (!/GEN 4/.test(await txt("#bd_back"))) return false;
