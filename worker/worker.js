@@ -2695,6 +2695,9 @@ async function opLiveFetch(env) {
   for (const p of r.body.outposts) o[p.x + "," + p.y] = [p.verified === false ? "unknown" : p.state || "unknown", (p.owner && p.owner.abbr) || "", p.end_time || 0, (p.owner && p.owner.name) || ""];
   let old = {}; try { old = JSON.parse((await env.LIMITS.get("op-live")) || "{}"); } catch (e) {}
   const now = new Date().toISOString(), same = JSON.stringify(o) === JSON.stringify(old.o || {});
+  /* KV allows 1,000 writes a day on the free plan (shared with AI question counts, board and plan stamps). At a 10-minute cron an unconditional write
+     here was 144 of them a day; now it writes only when an Outpost changed, or once an hour so "checked" still shows the reading is alive (2026-12-10). */
+  if (same && old.checked && Date.now() - Date.parse(old.checked) < 3600000) return;
   await env.LIMITS.put("op-live", JSON.stringify({ at: same ? old.at || now : now, checked: now, o }));
 }
 
