@@ -228,7 +228,7 @@ function render() {
   $("bt_out").innerHTML = !ready ? `<div class="card muted">${esc(tr("empty"))}</div>` : !rows.length ? `<div class="card muted">${esc(tr("none"))}</div>`
     : rows.map((r) => { const tot = r.q[0] + r.q[1] + r.q[2], hk = r.k === "hq" ? "vik.hqHeroes" : (bear ? "bear" : "vik") + ".heroes." + r.i;
       return `<div class="card bt-f" data-f="${r.k}${r.n}"><div class="bt-fh"><b>${esc(r.k === "hq" ? tr("hqName") : tr(r.k, { n: r.n }))}</b>${r.one ? "" : `<span class="bt-hs">${esc(tr("heroes"))} ${stepper(hk, r.L, 0, 3)}</span>`}</div>
-        <div class="bt-q">${TYPES.map((k, i) => (!bear && i === 2 ? "" : `<div class="bt-qc ${TCLS[i]}"><span>${esc(tr(k))}</span><b>${fmt(r.q[i])}</b><small>${r.one ? "" : Math.round(r.pc[i] * 1000) / 10 + "%"}</small></div>`)).join("")}</div>
+        <div class="bt-q">${TYPES.map((k, i) => (!bear && i === 2 ? "" : `<div class="bt-qc ${TCLS[i]}"><span>${esc(tr(k))}</span>${r.one ? `<b>${fmt(r.q[i])}</b>` : `<b class="bt-pc">${Math.round(r.pc[i] * 1000) / 10}%</b><small>${fmt(r.q[i])}</small>`}</div>`)).join("")}</div>
         ${r.need ? `<div class="bt-ft warn">${esc(tr("ratioHint"))}</div>` : r.one ? `<div class="bt-ft muted">${esc(tr("oneNote"))}</div>` : `<div class="bt-ft muted">${esc(tr("size"))}: ${fmt(r.M)}${r.N < r.M ? " · " + esc(tr("limit", { n: fmt(r.N) })) : ""} · ${esc(tr("sum", { a: fmt(tot), b: fmt(r.M) }))}</div>`}</div>`; }).join("")
       + (!bear && V.hq && V.rows.length ? `<div class="muted" style="font-size:12.5px;margin:-6px 2px 10px">${esc(tr("hqNot"))}</div>` : "");
   $("bt_copy").hidden = !ready || !rows.length;
