@@ -14,6 +14,7 @@ const BASE = `http://127.0.0.1:${server.address().port}`;
 
 /* the stand-in board: same answer shapes as worker/worker.js boardRoute */
 const ME = { id: "1547403844374368327", name: "Smoke" }; let seq = 0, stamp = 1; const T = new Map(), del = [];
+const EDITS = [];   // what each edit asked for (translate again or not)
 const RXNEW = [];   // reactions "someone else" put on my messages (filled by the test)
 const rid = () => "x" + (++seq), tx = (s) => ({ orig: s, src: "en" });
 const thread = (id) => { const t = T.get(id); if (!t) return null; const up = t.par && T.get(t.par);
@@ -25,6 +26,7 @@ const board = (b) => { const ok = (o) => ({ ok: true, token: "t", stamp: ++stamp
   if (b.op === "reply") { const t = T.get(b.id); t.posts.push({ id: rid(), by: ME, at: Date.now() + seq, txt: tx(b.text), ed: 0, meta: null }); t.last = Date.now() + seq; return ok({ topic: thread(b.id), translated: true }); }
   if (b.op === "order") { const t = T.get(b.id); const sib = [...T.values()].filter((x) => t.par ? x.par === t.par && !!x.act === !!t.act && !!x.dec === !!t.dec : !x.par && x.pin).sort((x, y) => ((x.ord ?? 1e9) - (y.ord ?? 1e9)) || y.last - x.last);
     const i = sib.indexOf(t), j = i + (b.dir < 0 ? -1 : 1); if (j >= 0 && j < sib.length) { [sib[i], sib[j]] = [sib[j], sib[i]]; sib.forEach((x, k) => { x.ord = k; }); } return ok({ topic: t.par ? thread(t.par) : null }); }
+  if (b.op === "edit") { const t = find(b.post), p = t.posts.find((x) => x.id === b.post); p.txt = b.tx ? { orig: b.text, src: "en" } : { orig: b.text, src: "zh", en: b.text, old: 1 }; p.ed = 1;   /* not translated again → as if it had an old translation the reader sees */ EDITS.push({ tx: b.tx, txc: b.txc }); return ok({ topic: thread(t.id), translated: true }); }
   if (b.op === "react") { const t = find(b.post), p = t.posts.find((x) => x.id === b.post); p.rx = p.rx || {}; const l = (p.rx[b.emo] || []).filter((x) => x !== ME.id); if (b.on) l.push(ME.id); if (l.length) p.rx[b.emo] = l; else delete p.rx[b.emo]; return ok({ topic: thread(t.id) }); }
   if (b.op === "active") { T.get(b.id).act = b.on ? Date.now() : 0; return ok({ topic: thread(b.id) }); }
   if (b.op === "pintopic") { T.get(b.id).pin = b.on ? Date.now() : 0; return ok({ topic: thread(b.id) }); }
@@ -54,6 +56,11 @@ const newTopic = async (title, text) => { await page.fill("#bd_newTitle", title)
 await page.goto(BASE + "/officer-x7k2p9.html#board", { waitUntil: "load" }); await page.waitForTimeout(1500);
 await must("new topic opens", async () => { await page.click("#bd_newBtn"); await newTopic("GEN 4", "Arrives around Dec 21."); return (await txt("#bd_tTitle")) === "GEN 4"; });
 await must("reply shows", async () => { await page.fill("#bd_replyText", "second message"); await page.click("#bd_replyPost"); await page.waitForTimeout(500); return (await page.locator("#bd_first .bd-post").count()) === 1 && (await page.locator("#bd_posts .bd-post").count()) === 1; });
+await must("edit: the box has its own 🌐 tick (off), saving asks for no translation and readers get the \"edited after translation\" note; ticked asks for one and the note is gone", async () => {
+  await page.click("#bd_first [data-edit]"); await page.waitForTimeout(300); const cb = await page.$("#bd_first [data-edtx]"); if (!cb || await cb.isChecked()) return false;
+  await page.click("#bd_first [data-save]"); await page.waitForTimeout(500); if (!EDITS.length || EDITS.at(-1).tx !== false || EDITS.at(-1).txc !== 1) return false; if (!(await page.$("#bd_first [data-edold] [data-retx]"))) return false;
+  await page.click("#bd_first [data-edit]"); await page.waitForTimeout(300); await page.check("#bd_first [data-edtx]"); await page.click("#bd_first [data-save]"); await page.waitForTimeout(500);
+  return EDITS.at(-1).tx === true && EDITS.at(-1).txc === 1 && !(await page.$("#bd_first [data-edold]")); });
 await must("react: open the panel, pick 👍 → a chip with 1; tap the chip → gone", async () => { await page.click("#bd_first .bd-rxadd"); await page.waitForTimeout(300); await page.click('#bd_first .bd-rxpanel [data-emo="👍"]'); await page.waitForTimeout(500);
   if ((await page.locator("#bd_first .bd-rxc.on").count()) !== 1 || !/👍\s*1/.test(await txt("#bd_first .bd-rxc.on")) || (await page.locator("#bd_first .bd-rxpanel").count()) !== 0) return false;
   await page.click("#bd_first .bd-rxc.on"); await page.waitForTimeout(500); return (await page.locator("#bd_first .bd-rxc.on").count()) === 0; });
