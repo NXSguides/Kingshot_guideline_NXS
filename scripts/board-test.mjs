@@ -29,6 +29,7 @@ const board = (b) => { const ok = (o) => ({ ok: true, token: "t", stamp: ++stamp
   if (b.op === "chk") { const t = T.get(b.id); t.chk = t.chk || []; const it = t.chk.find((c) => c.id === b.item);
     if (b.do === "add") t.chk.push({ id: rid(), t: b.text, at: 1, by: ME.id }); else if (b.do === "tick") { if (b.on) { it.d = Date.now(); it.dby = ME.id; } else { delete it.d; delete it.dby; } } else if (b.do === "note") it.note = b.note; else if (b.do === "del") t.chk = t.chk.filter((c) => c !== it);
     return ok({ topic: thread(b.id) }); }
+  if (b.op === "chkset") { const t = T.get(b.id); for (const [l, m] of Object.entries(b.tr)) for (const [k, v] of Object.entries(m)) { const c = (t.chk || []).find((x) => x.id === k); if (c) { c.tr = { ...(c.tr || {}), [l]: v }; if (b.src) c.src = b.src; } } return ok({ topic: thread(b.id) }); }
   if (b.op === "chktr") { const t = T.get(b.id); for (const c of t.chk || []) if (c.src && c.src !== b.to) c.tr = { ...(c.tr || {}), [b.to]: "TR " + c.t }; return ok({ topic: thread(b.id) }); }
   if (b.op === "edit") { const t = find(b.post), p = t.posts.find((x) => x.id === b.post); p.txt = b.tx ? { orig: b.text, src: "en" } : { orig: b.text, src: "zh", en: b.text, old: 1 }; p.ed = 1;   /* not translated again → as if it had an old translation the reader sees */ EDITS.push({ tx: b.tx, txc: b.txc }); return ok({ topic: thread(t.id), translated: true }); }
   if (b.op === "react") { const t = find(b.post), p = t.posts.find((x) => x.id === b.post); p.rx = p.rx || {}; const l = (p.rx[b.emo] || []).filter((x) => x !== ME.id); if (b.on) l.push(ME.id); if (l.length) p.rx[b.emo] = l; else delete p.rx[b.emo]; return ok({ topic: thread(t.id) }); }
@@ -78,7 +79,11 @@ await must("to decide: add two lines, tick one (1/2 + who), note a result, remov
   if (await page.$("#bd_chk [data-cktr]")) return false;   /* lines in my language: no translate button */
   [...T.values()].forEach((t) => (t.chk || []).forEach((c) => { c.src = "zh"; })); await page.fill("#bd_chkNew", "third"); await page.click("#bd_chkAdd button"); await page.waitForTimeout(400);
   await page.click("#bd_chk [data-cktr]"); await page.waitForTimeout(500);
-  return /^TR L2 time/.test(await txt("#bd_chk .bd-ck.on .bd-ckt")) && !(await page.$("#bd_chk [data-cktr]")); });
+  if (!(/^TR L2 time/.test(await txt("#bd_chk .bd-ck.on .bd-ckt")) && !(await page.$("#bd_chk [data-cktr]")))) return false;
+  /* ✍️ the owner pastes translations for the whole list */
+  await page.click("#bd_chk [data-ckpaste]"); await page.waitForTimeout(200); const first = [...T.values()].find((t) => (t.chk || []).length).chk[0];
+  await page.fill("#bd_chk [data-cktrtext]", "NXS-LIST-TR\n" + JSON.stringify({ src: "zh", en: { [first.id]: "PASTED line" } })); await page.click("#bd_chk [data-ckuse]"); await page.waitForTimeout(500);
+  return /^PASTED line/.test(await txt("#bd_chk .bd-ck.on .bd-ckt")) && !(await page.$("#bd_chk [data-cktrtext]")); });
 await must("react: open the panel, pick 👍 → a chip with 1; tap the chip → gone", async () => { await page.click("#bd_first .bd-rxadd"); await page.waitForTimeout(300); await page.click('#bd_first .bd-rxpanel [data-emo="👍"]'); await page.waitForTimeout(500);
   if ((await page.locator("#bd_first .bd-rxc.on").count()) !== 1 || !/👍\s*1/.test(await txt("#bd_first .bd-rxc.on")) || (await page.locator("#bd_first .bd-rxpanel").count()) !== 0) return false;
   await page.click("#bd_first .bd-rxc.on"); await page.waitForTimeout(500); return (await page.locator("#bd_first .bd-rxc.on").count()) === 0; });
