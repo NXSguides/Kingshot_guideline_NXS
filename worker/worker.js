@@ -70,7 +70,7 @@ const json = (obj, status = 200) => Response.json(obj, { status, headers: cors }
 export default {
   /* ⏱️ one timed job (Cloudflare cron, wrangler.jsonc): every 10 min read who holds each Outpost (GitHub's own 30-min schedule skipped runs
      for 12 h on 2026-12-07). The 🎯 blacklist is still looked up only when an officer presses ↻ Reload. */
-  async scheduled(ev, env, ctx) { ctx.waitUntil(opLiveFetch(env).catch(() => {})); ctx.waitUntil(ghJobs(env).catch(() => {})); if (env.TIMERS) ctx.waitUntil((async () => { await attRescue(env).catch(() => {}); await env.TIMERS.get(env.TIMERS.idFromName("all")).attSnap(); })().catch(() => {})); },
+  async scheduled(ev, env, ctx) { ctx.waitUntil(opLiveFetch(env).catch(() => {})); ctx.waitUntil(ghJobs(env).catch(() => {})); if (env.TIMERS) ctx.waitUntil((async () => { await attRescue(env).catch(() => {}); const st = env.TIMERS.get(env.TIMERS.idFromName("all")); await st.attSnap(); await st.boardSnap(); })().catch(() => {})); },
   async fetch(req, env, ctx) {
     if (req.method === "POST" && env.LIMITS) { try { if (await env.LIMITS.get("rescue-lock")) return json({ error: "maintenance" }, 503); } catch (e) {} }   // 🛟 a few seconds while lost attendance lists are read back (attRescue)
     try { return await handle(req, env, ctx); }
@@ -520,6 +520,7 @@ NEWER TOOLS (officers)
 [watch] - 🕵️ Watch → "🔄 Update roster now" (立即更新名單, under the update time): fetches every member from MightPulse again right away (power, Mystic Trial, castle X:Y…) — the same job as the automatic update (4 times a day: 02:10, 08:10, 14:10, 20:10 UTC); about 5 minutes, then the table updates by itself. Shared with the same button on 🚚 Move (one request, both pages get the new roster).
 [move] - 🚚 Move (搬家, its own tab): only admins see it unless the 👥 table gives it. Load the moving plan: Kingshot Mapper (ksmapper.pages.dev) → Export → CSV file, cities labelled with member names (a .json from another planner also works; with several alliances in one file, ours is found by colour), "🧭 Move steps" (搬家步驟) and the moving table: each member's current X:Y → new spot (tap to copy), ✓ Moved, progress bar, "Only not moved yet". A member whose current position in 👥 Member positions already equals the new spot gets ✅ automatically. "➕ Add / change a spot" gives someone a spot or moves them; their old spot becomes free. "🧭 Move steps" lists the plan in order from the banner labels in the CSV: road R1… → early hive banners P1… / take down KILL banners → move the HQ → stage 1 S1-… → BT2-side members move → stage 2 S2-… → BT1-side members move → Bear Traps last; ▶ marks the current step. ✅ comes by itself when the map already shows it (our banner standing at that X Y on 🗺️ Map, the HQ / a Bear Trap / a member already at the new X Y); officers with the move edit right tap an item to tick it by hand, then 💾 Save. Under the steps: banners standing + blueprint banners still to build against the 285 limit, with a warning to take down old banners first when it is over. Blueprint CSV labels on banners: R1… road, P1… early hive banners, S1-1… stage 1, S2-1… stage 2, "KILL TTT" = another alliance's banner to take down; Bear Traps labelled "Bear Trap 1" / "Bear Trap 2".
 [board] - 💬 Board: in a post, the reader's own @name and @all show in a different colour from the other mentions, so a person finds their own name in a long list.
+[board] - 🗄️ BOARD BACKUP (留言板備份, 2026-12-10, Sherry: the board is stored on the site's server, not on GitHub, so it gets its own safety net): (1) SENDING: a message is cleared from the box only after the server confirmed it — if sending fails the text stays in the box with the error, and an unsent draft is also kept on that device. (2) DAILY COPY: once a day the server copies every topic and message (text), kept 30 days. (3) DELETED ITEMS: a deleted message or a whole deleted topic (with its pictures) is kept 400 days. Admins have a folded "🗄️ Deleted (kept 400 days)" card under the topic list: each entry shows the topic title or the start of the message, who wrote it and when it was deleted, with ↩︎ Restore (asks once more). A single message whose topic was deleted too cannot go back alone — restore the topic. Non-admins who lost something: ask an admin.
 [board] - 📌 PINS (釘選, 2026-12-10, Sherry): two kinds. (1) PIN A TOPIC: open the topic → "📌 Pin topic to top" under its title; pinned topics stay at the top of the topic list with a 📌 in front of the title, above the others whatever their last activity ("Unpin topic" puts it back). (2) PIN A MESSAGE: every message has "📌 Pin"; pinned messages (up to 5 per topic — unpin one to pin another) are shown in a "📌 Pinned" card at the top of that topic, for what is being worked on right now; tap one there to jump to the message, "Unpin" takes it off. Anyone who may post can pin and unpin; view-only officers see the pins. This is separate from "🔨 Set as decision" (one message per topic, the final outcome; its sign changed from 📌 to 🔨 on 2026-12-10 so 📌 only means a pin: 🔨 Decided on a topic in the list, 🔨 Decision card at the top of the topic). A deleted message leaves the pins by itself.
 [board] - 💬 Board (討論板): a message is posted at once with only the original. "🌐 Translate for everyone" (翻譯給所有人, a tick box next to Post / Reply, off by default, remembered on that device) translates it into 中文 / English / 한국어 in the background (Português and العربية are off for now, since 2026-12-03: readers in those languages use the 🌐 Translate to … button under the post). The language picker at the top of the officer page also shows only 中文 / English / 한국어 for now (someone already using Português or العربية keeps it) — the post appears at once and switches to each reader's language by itself when done. Without it, readers whose language differs see "🌐 Translate to …" (翻成…) under the post: it translates that one post into their language and keeps it, so the next reader of that language sees it at once. Editing a post that had translations translates it again in the background. If a post stays on "being translated" or shows that it was not translated, 🔁 Translate again (重新翻譯) under it starts the translation again without touching the text. (Sparrow only: ✍️ Paste translations (貼上翻譯) under her own posts puts in translations written outside, without using the translator.) Messages from before this change keep all their translations; @ mentions, 📋 Assign to (makes a task with ✅ Done), 🖼️ pictures, 🔨 Set as decision. "Tasks for you" lists what you were assigned or @'d in.
 [ranking] - 📊 Ranking → ② Participants & ranking → ✅ Registration (報名確認, from Nia's SS & TAC Registration Tracker): next to each ticked name tap ⏳ to cycle ✅ confirmed → ❌ can't come → ⏳ no reply; 🟡 = safe player, registered without waiting for a reply (Nia's yellow; one list remembered for every plan). The line above the list counts ✅ confirmed + 🟡 safe with no reply = can be registered; "📋 Copy list" can copy only those, or only the not-replied names (to ping them). Replies are saved with the shared plan.
@@ -1277,6 +1278,7 @@ export class PushTimers extends DurableObject {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, at INTEGER)`);   // small shared settings (👥 officer table)   // 📋 attendance: one row per event (JSON)
     try { this.sql.exec(`ALTER TABLE bp ADD COLUMN meta TEXT`); } catch (e) {}
     // 📌 pins (2026-12-10): bt.pin = when the topic was pinned to the top of the list (0 / null = not); bt.pins = JSON list of pinned message ids of that topic (up to 5)
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS bbk (day TEXT, kind TEXT, id TEXT, data TEXT, at INTEGER, PRIMARY KEY (day, kind, id))`);   // 🗄️ board backup: every topic (kind t) and message (p) once each UTC day (30 days) + every deleted topic / message with its pictures (i) under day 'del:<time>' (400 days)
     try { this.sql.exec(`ALTER TABLE bt ADD COLUMN pin INTEGER`); } catch (e) {}
     try { this.sql.exec(`ALTER TABLE bt ADD COLUMN pins TEXT`); } catch (e) {}
     this.sql.exec(`CREATE TABLE IF NOT EXISTS bimg (id TEXT PRIMARY KEY, data TEXT, at INTEGER)`);   // 🖼️ board pictures (data URLs, made small on the phone first)
@@ -1338,7 +1340,7 @@ export class PushTimers extends DurableObject {
   }
   boardNew(id, title, by, pid, txt, meta) {
     const now = Date.now();
-    this.sql.exec(`INSERT INTO bt VALUES (?, ?, ?, ?, ?, 1, NULL, NULL, NULL)`, id, JSON.stringify(title), JSON.stringify(by), now, now);
+    this.sql.exec(`INSERT INTO bt (id, title, by, at, last, n) VALUES (?, ?, ?, ?, ?, 1)`, id, JSON.stringify(title), JSON.stringify(by), now, now);
     this.sql.exec(`INSERT INTO bp (id, tid, by, at, txt, ed, meta) VALUES (?, ?, ?, ?, ?, 0, ?)`, pid, id, JSON.stringify(by), now, JSON.stringify(txt), meta ? JSON.stringify(meta) : null);
     return this.boardThread(id);
   }
@@ -1395,13 +1397,56 @@ export class PushTimers extends DurableObject {
   boardImgPut(id, data) { this.sql.exec(`INSERT OR REPLACE INTO bimg VALUES (?, ?, ?)`, id, data, Date.now()); }
   boardImg(id) { const r = [...this.sql.exec(`SELECT data FROM bimg WHERE id = ?`, id)][0]; return r ? r.data : null; }
   boardImgDrop(metas) { for (const m of metas) for (const id of (m && m.img) || []) this.sql.exec(`DELETE FROM bimg WHERE id = ?`, id); }
+  /* 🗄️ BOARD BACKUP (2026-12-10, Sherry: the board only lives here, not on GitHub — nothing may just vanish). boardSnap = once per UTC day a copy
+     of every topic and message (text, not pictures), kept 30 days. boardKeep = right before a delete, the rows AND their pictures are copied under
+     day 'del:<time>' and kept 400 days. boardBkList / boardBkRestore = what an admin sees and puts back (🗄️ card under the topic list). */
+  boardSnap() {
+    const day = new Date().toISOString().slice(0, 10);
+    if ([...this.sql.exec(`SELECT 1 FROM bbk WHERE day = ? LIMIT 1`, day)].length) return false;
+    for (const r of [...this.sql.exec(`SELECT * FROM bt`)]) this.sql.exec(`INSERT OR REPLACE INTO bbk VALUES (?, 't', ?, ?, ?)`, day, r.id, JSON.stringify(r), Date.now());
+    for (const r of [...this.sql.exec(`SELECT * FROM bp`)]) this.sql.exec(`INSERT OR REPLACE INTO bbk VALUES (?, 'p', ?, ?, ?)`, day, r.id, JSON.stringify(r), Date.now());
+    const cut = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), cutDel = "del:" + new Date(Date.now() - 400 * 864e5).toISOString();
+    this.sql.exec(`DELETE FROM bbk WHERE (day NOT LIKE 'del:%' AND day < ?) OR (day LIKE 'del:%' AND day < ?)`, cut, cutDel); return true;
+  }
+  boardKeep(topicRow, postRows) {
+    const day = "del:" + new Date().toISOString(), now = Date.now();
+    if (topicRow) this.sql.exec(`INSERT OR REPLACE INTO bbk VALUES (?, 't', ?, ?, ?)`, day, topicRow.id, JSON.stringify(topicRow), now);
+    for (const r of postRows) { this.sql.exec(`INSERT OR REPLACE INTO bbk VALUES (?, 'p', ?, ?, ?)`, day, r.id, JSON.stringify(r), now);
+      let m = null; try { m = r.meta ? JSON.parse(r.meta) : null; } catch (e) {}
+      for (const id of (m && m.img) || []) { const d = this.boardImg(id); if (d) this.sql.exec(`INSERT OR REPLACE INTO bbk VALUES (?, 'i', ?, ?, ?)`, day, id, d, now); } }
+  }
+  boardBkList() {
+    const by = new Map();
+    for (const r of this.sql.exec(`SELECT day, kind, id, data FROM bbk WHERE day LIKE 'del:%' AND kind != 'i' ORDER BY day DESC`)) {
+      const e = by.get(r.day) || { day: r.day, at: Date.parse(r.day.slice(4)) || 0, topic: null, n: 0, text: "", by: "", tid: null }; by.set(r.day, e);
+      let d = null; try { d = JSON.parse(r.data); } catch (x) { continue; }
+      if (r.kind === "t") { try { e.topic = JSON.parse(d.title).orig || ""; } catch (x) { e.topic = ""; } e.tid = d.id; }
+      else { e.n++; if (!e.text) { try { e.text = String(JSON.parse(d.txt).orig || "").slice(0, 160); e.by = JSON.parse(d.by).name || ""; } catch (x) {} } if (!e.tid) e.tid = d.tid; }
+    }
+    return [...by.values()].slice(0, 100).map((e) => ({ ...e, there: e.topic == null ? [...this.sql.exec(`SELECT 1 FROM bt WHERE id = ?`, e.tid || "")].length > 0 : false }));
+  }
+  boardBkRestore(day) {
+    const rows = [...this.sql.exec(`SELECT kind, id, data FROM bbk WHERE day = ?`, String(day))]; if (!rows.length || !/^del:/.test(String(day))) return { error: "gone" };
+    const T = rows.filter((r) => r.kind === "t").map((r) => JSON.parse(r.data)), P = rows.filter((r) => r.kind === "p").map((r) => JSON.parse(r.data));
+    if (!T.length && P.length && ![...this.sql.exec(`SELECT 1 FROM bt WHERE id = ?`, P[0].tid)].length) return { error: "no_topic" };   // its topic was deleted too: restore the topic instead
+    for (const t of T) this.sql.exec(`INSERT OR IGNORE INTO bt (id, title, by, at, last, n, dec, dby, dat, pin, pins) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, t.id, t.title, t.by, t.at, t.last, t.n, t.dec ?? null, t.dby ?? null, t.dat ?? null, t.pin ?? null, t.pins ?? null);
+    let put = 0;
+    for (const p of P) { if ([...this.sql.exec(`SELECT 1 FROM bp WHERE id = ?`, p.id)].length) continue;
+      this.sql.exec(`INSERT INTO bp (id, tid, by, at, txt, ed, meta) VALUES (?, ?, ?, ?, ?, ?, ?)`, p.id, p.tid, p.by, p.at, p.txt, p.ed ?? null, p.meta ?? null); put++; }
+    for (const r of rows.filter((r) => r.kind === "i")) this.sql.exec(`INSERT OR IGNORE INTO bimg VALUES (?, ?, ?)`, r.id, r.data, Date.now());
+    if (!T.length && put) this.sql.exec(`UPDATE bt SET n = n + ? WHERE id = ?`, put, P[0].tid);
+    this.sql.exec(`DELETE FROM bbk WHERE day = ?`, String(day));
+    return { ok: true, put, tid: (T[0] && T[0].id) || (P[0] && P[0].tid) || null };
+  }
   boardDelete(pid) {
     const p = this.boardPost(pid); if (!p) return null;
     const first = [...this.sql.exec(`SELECT id FROM bp WHERE tid = ? ORDER BY at LIMIT 1`, p.tid)][0];
     if (first && first.id === pid) {   // the opening message → the whole topic goes
+      this.boardKeep([...this.sql.exec(`SELECT * FROM bt WHERE id = ?`, p.tid)][0], [...this.sql.exec(`SELECT * FROM bp WHERE tid = ?`, p.tid)]);   // 🗄️ kept 400 days
       this.boardImgDrop([...this.sql.exec(`SELECT meta FROM bp WHERE tid = ?`, p.tid)].map((r) => { try { return JSON.parse(r.meta); } catch (e) { return null; } }));
       this.sql.exec(`DELETE FROM bp WHERE tid = ?`, p.tid); this.sql.exec(`DELETE FROM bt WHERE id = ?`, p.tid); return { gone: true };
     }
+    this.boardKeep(null, [...this.sql.exec(`SELECT * FROM bp WHERE id = ?`, pid)]);   // 🗄️ kept 400 days
     this.boardImgDrop([p.meta]);
     this.sql.exec(`DELETE FROM bp WHERE id = ?`, pid);
     this.sql.exec(`UPDATE bt SET n = n - 1, dec = CASE WHEN dec = ? THEN NULL ELSE dec END WHERE id = ?`, pid, p.tid);
@@ -2405,6 +2450,10 @@ async function boardRoute(env, ctx, stub, user, body, token, mayPost, perms) {
     }
     return ok({ topic: await stub.boardEdit(p.id, tr.text, title ? tr.title : null, meta), translated: true, stamp: await boardTouch(env) });
   });
+  // 🗄️ deleted topics / messages (kept 400 days): admins see the list and put one back
+  if (op === "bk" || op === "bkput") { if (roleOf(perms, user.id) !== "admin") return json({ error: "forbidden", token }, 403);
+    if (op === "bk") return ok({ list: await stub.boardBkList() });
+    return write(async () => { const r = await stub.boardBkRestore(String(body.day || "")); return r.ok ? ok({ ...r, stamp: await boardTouch(env) }) : json({ error: r.error, token }, 400); }); }
   if (op === "pintopic") return write(async () => {   // 📌 topic to the top of the list (anyone who may post)
     const t = await stub.boardPinTopic(String(body.id || ""), !!body.on);
     return t ? ok({ topic: t, stamp: await boardTouch(env) }) : json({ error: "gone" }, 404);
