@@ -135,6 +135,7 @@ const FEATURES = [
   ["Events: one-event game post", /Game post/, /Game post/],
   ["Events: battle-day times (@)", /22:00@1/, /@1/],
   ["Events: exact 🔔 reminder time on an action item", /Remind at exact UTC time/, /exact 🔔 reminder time/],
+  ["Board: 📌 pin a topic to the top / pin messages in a topic", /📌 PINS \(釘選, 2026-12-10/, /{ s: "#bd_tpin", k: "bd12p" }/],
   ["Board: 🌐 Translate for everyone / Translate to …", /Translate for everyone/, /bd08t:/],
   ["Ranking: Swordland rules draft", /Swordland rules draft/, /Swordland rules draft/],
   ["Ranking: version history", /Version history/, /🕘/],

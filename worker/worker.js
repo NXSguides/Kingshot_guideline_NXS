@@ -520,6 +520,7 @@ NEWER TOOLS (officers)
 [watch] - 🕵️ Watch → "🔄 Update roster now" (立即更新名單, under the update time): fetches every member from MightPulse again right away (power, Mystic Trial, castle X:Y…) — the same job as the automatic update (4 times a day: 02:10, 08:10, 14:10, 20:10 UTC); about 5 minutes, then the table updates by itself. Shared with the same button on 🚚 Move (one request, both pages get the new roster).
 [move] - 🚚 Move (搬家, its own tab): only admins see it unless the 👥 table gives it. Load the moving plan: Kingshot Mapper (ksmapper.pages.dev) → Export → CSV file, cities labelled with member names (a .json from another planner also works; with several alliances in one file, ours is found by colour), "🧭 Move steps" (搬家步驟) and the moving table: each member's current X:Y → new spot (tap to copy), ✓ Moved, progress bar, "Only not moved yet". A member whose current position in 👥 Member positions already equals the new spot gets ✅ automatically. "➕ Add / change a spot" gives someone a spot or moves them; their old spot becomes free. "🧭 Move steps" lists the plan in order from the banner labels in the CSV: road R1… → early hive banners P1… / take down KILL banners → move the HQ → stage 1 S1-… → BT2-side members move → stage 2 S2-… → BT1-side members move → Bear Traps last; ▶ marks the current step. ✅ comes by itself when the map already shows it (our banner standing at that X Y on 🗺️ Map, the HQ / a Bear Trap / a member already at the new X Y); officers with the move edit right tap an item to tick it by hand, then 💾 Save. Under the steps: banners standing + blueprint banners still to build against the 285 limit, with a warning to take down old banners first when it is over. Blueprint CSV labels on banners: R1… road, P1… early hive banners, S1-1… stage 1, S2-1… stage 2, "KILL TTT" = another alliance's banner to take down; Bear Traps labelled "Bear Trap 1" / "Bear Trap 2".
 [board] - 💬 Board: in a post, the reader's own @name and @all show in a different colour from the other mentions, so a person finds their own name in a long list.
+[board] - 📌 PINS (釘選, 2026-12-10, Sherry): two kinds. (1) PIN A TOPIC: open the topic → "📌 Pin topic to top" under its title; pinned topics stay at the top of the topic list with a 📌 in front of the title, above the others whatever their last activity ("Unpin topic" puts it back). (2) PIN A MESSAGE: every message has "📌 Pin"; pinned messages (up to 5 per topic — unpin one to pin another) are shown in a "📌 Pinned" card at the top of that topic, for what is being worked on right now; tap one there to jump to the message, "Unpin" takes it off. Anyone who may post can pin and unpin; view-only officers see the pins. This is separate from "📌 Set as decision" (one message per topic, the final outcome). A deleted message leaves the pins by itself.
 [board] - 💬 Board (討論板): a message is posted at once with only the original. "🌐 Translate for everyone" (翻譯給所有人, a tick box next to Post / Reply, off by default, remembered on that device) translates it into 中文 / English / 한국어 in the background (Português and العربية are off for now, since 2026-12-03: readers in those languages use the 🌐 Translate to … button under the post). The language picker at the top of the officer page also shows only 中文 / English / 한국어 for now (someone already using Português or العربية keeps it) — the post appears at once and switches to each reader's language by itself when done. Without it, readers whose language differs see "🌐 Translate to …" (翻成…) under the post: it translates that one post into their language and keeps it, so the next reader of that language sees it at once. Editing a post that had translations translates it again in the background. If a post stays on "being translated" or shows that it was not translated, 🔁 Translate again (重新翻譯) under it starts the translation again without touching the text. (Sparrow only: ✍️ Paste translations (貼上翻譯) under her own posts puts in translations written outside, without using the translator.) Messages from before this change keep all their translations; @ mentions, 📋 Assign to (makes a task with ✅ Done), 🖼️ pictures, 📌 Set as decision. "Tasks for you" lists what you were assigned or @'d in.
 [ranking] - 📊 Ranking → ② Participants & ranking → ✅ Registration (報名確認, from Nia's SS & TAC Registration Tracker): next to each ticked name tap ⏳ to cycle ✅ confirmed → ❌ can't come → ⏳ no reply; 🟡 = safe player, registered without waiting for a reply (Nia's yellow; one list remembered for every plan). The line above the list counts ✅ confirmed + 🟡 safe with no reply = can be registered; "📋 Copy list" can copy only those, or only the not-replied names (to ping them). Replies are saved with the shared plan.
 [ranking] - 📊 Roster has NO 🐻 BT groups any more (taken off 2026-11-11, Sherry: not needed there). BT1 / BT2 marks are ticked only in 🚚 Move → the moving table.
@@ -1275,6 +1276,9 @@ export class PushTimers extends DurableObject {
     this.sql.exec(`CREATE TABLE IF NOT EXISTS attbk (day TEXT, id TEXT, data TEXT, at INTEGER, PRIMARY KEY (day, id))`);   // 🗄️ attendance backup: a copy of every list each UTC day (60 days) + every deleted list (day 'del:<time>', 400 days)
     this.sql.exec(`CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT, at INTEGER)`);   // small shared settings (👥 officer table)   // 📋 attendance: one row per event (JSON)
     try { this.sql.exec(`ALTER TABLE bp ADD COLUMN meta TEXT`); } catch (e) {}
+    // 📌 pins (2026-12-10): bt.pin = when the topic was pinned to the top of the list (0 / null = not); bt.pins = JSON list of pinned message ids of that topic (up to 5)
+    try { this.sql.exec(`ALTER TABLE bt ADD COLUMN pin INTEGER`); } catch (e) {}
+    try { this.sql.exec(`ALTER TABLE bt ADD COLUMN pins TEXT`); } catch (e) {}
     this.sql.exec(`CREATE TABLE IF NOT EXISTS bimg (id TEXT PRIMARY KEY, data TEXT, at INTEGER)`);   // 🖼️ board pictures (data URLs, made small on the phone first)
     // 📊 shared Ranking plans (moved off GitHub 2026-10-30): one row per plan + every saved version (newest 150 per plan)
     this.sql.exec(`CREATE TABLE IF NOT EXISTS rp (id TEXT PRIMARY KEY, data TEXT, v INTEGER, at INTEGER)`);
@@ -1322,14 +1326,15 @@ export class PushTimers extends DurableObject {
   }
   boardList() {
     // lastBy = who wrote the newest message (the page shows no "unread" dot for your own)
-    return [...this.sql.exec(`SELECT t.*, (SELECT by FROM bp WHERE tid = t.id ORDER BY at DESC LIMIT 1) AS lb FROM bt t ORDER BY last DESC LIMIT 200`)]
-      .map((r) => ({ id: r.id, title: JSON.parse(r.title), by: JSON.parse(r.by), at: r.at, last: r.last, n: r.n, dec: r.dec || null, lastBy: r.lb ? JSON.parse(r.lb).id : null }));
+    return [...this.sql.exec(`SELECT t.*, (SELECT by FROM bp WHERE tid = t.id ORDER BY at DESC LIMIT 1) AS lb FROM bt t ORDER BY (COALESCE(pin, 0) > 0) DESC, last DESC LIMIT 200`)]
+      .map((r) => ({ id: r.id, title: JSON.parse(r.title), by: JSON.parse(r.by), at: r.at, last: r.last, n: r.n, dec: r.dec || null, pin: r.pin || 0, lastBy: r.lb ? JSON.parse(r.lb).id : null }));
   }
   boardThread(id) {
     const t = [...this.sql.exec(`SELECT * FROM bt WHERE id = ?`, id)][0];
     if (!t) return null;
     const posts = [...this.sql.exec(`SELECT * FROM bp WHERE tid = ? ORDER BY at`, id)].map((r) => { let m = null; try { m = r.meta ? JSON.parse(r.meta) : null; } catch (e) {} return { id: r.id, by: JSON.parse(r.by), at: r.at, txt: JSON.parse(r.txt), ed: r.ed || 0, ...(m ? { meta: m } : {}) }; });
-    return { id: t.id, title: JSON.parse(t.title), by: JSON.parse(t.by), at: t.at, last: t.last, dec: t.dec || null, dby: t.dby ? JSON.parse(t.dby) : null, dat: t.dat || 0, posts };
+    let pins = []; try { pins = (JSON.parse(t.pins || "[]") || []).filter((id) => posts.some((p) => p.id === id)); } catch (e) {}   // a deleted message drops out of the pins by itself
+    return { id: t.id, title: JSON.parse(t.title), by: JSON.parse(t.by), at: t.at, last: t.last, dec: t.dec || null, dby: t.dby ? JSON.parse(t.dby) : null, dat: t.dat || 0, pin: t.pin || 0, pins, posts };
   }
   boardNew(id, title, by, pid, txt, meta) {
     const now = Date.now();
@@ -1374,6 +1379,13 @@ export class PushTimers extends DurableObject {
     if (on) m.done[uid] = Date.now(); else delete m.done[uid];
     this.sql.exec(`UPDATE bp SET meta = ? WHERE id = ?`, JSON.stringify(m), pid);
     return this.boardThread(p.tid);
+  }
+  /* 📌 pin a topic to the top of the list / pin up to 5 messages at the top of their topic (Sherry 2026-12-10). Returns the topic, null when gone, "max" at 5. */
+  boardPinTopic(tid, on) { this.sql.exec(`UPDATE bt SET pin = ? WHERE id = ?`, on ? Date.now() : 0, tid); return this.boardThread(tid); }
+  boardPinPost(tid, pid, on) {
+    const t = this.boardThread(tid); if (!t || !t.posts.some((p) => p.id === pid)) return null;
+    let pins = t.pins.filter((x) => x !== pid); if (on) { if (pins.length >= 5) return "max"; pins.push(pid); }
+    this.sql.exec(`UPDATE bt SET pins = ? WHERE id = ?`, JSON.stringify(pins), tid); return this.boardThread(tid);
   }
   boardDecide(tid, pid, by) {
     if (pid && !this.boardPost(pid)) return null;
@@ -2392,6 +2404,15 @@ async function boardRoute(env, ctx, stub, user, body, token, mayPost, perms) {
       if (!["m", "to", "img"].some((k) => (meta[k] || []).length) && !meta.done) meta = null;
     }
     return ok({ topic: await stub.boardEdit(p.id, tr.text, title ? tr.title : null, meta), translated: true, stamp: await boardTouch(env) });
+  });
+  if (op === "pintopic") return write(async () => {   // 📌 topic to the top of the list (anyone who may post)
+    const t = await stub.boardPinTopic(String(body.id || ""), !!body.on);
+    return t ? ok({ topic: t, stamp: await boardTouch(env) }) : json({ error: "gone" }, 404);
+  });
+  if (op === "pinpost") return write(async () => {   // 📌 a message to the top of its topic (up to 5)
+    const t = p ? await stub.boardPinPost(p.tid, p.id, !!body.on) : null;
+    if (t === "max") return json({ error: "pin_max", token }, 400);
+    return t ? ok({ topic: t, stamp: await boardTouch(env) }) : json({ error: "gone" }, 404);
   });
   if (op === "decide") return write(async () => {   // 📌 any officer can mark (or clear) the decision of a topic
     const t = await stub.boardDecide(String(body.id || ""), p ? p.id : null, by);
