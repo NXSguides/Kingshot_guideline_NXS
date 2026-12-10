@@ -1091,6 +1091,8 @@
   #pg-board .bd-ord button { font-size: 10px; line-height: 1; padding: 4px 5px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; opacity: .75; }
   #pg-board .bd-ord button:disabled { opacity: .25; cursor: default; }
   /* 😀 reactions (2026-12-10) */
+  #bd_toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 12px); max-width: min(92vw, 460px); padding: 10px 14px; border-radius: 12px; border: 1px solid var(--accent); background: var(--panel); color: var(--text, inherit); font-size: 14px; line-height: 1.4; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 9000; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  #bd_toast.on { opacity: 1; transform: translate(-50%, 0); }
   #pg-board .bd-rx { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   #pg-board .bd-rxc { font: inherit; font-size: 13px; line-height: 1; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; }
   #pg-board .bd-rxc span { font-variant-numeric: tabular-nums; opacity: .85; }

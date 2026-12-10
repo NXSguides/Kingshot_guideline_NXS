@@ -71,9 +71,10 @@ await must("back goes to the big topic, which lists the sub-topic", async () => 
 await must("▼ moves the first sub-topic below the second", async () => { await page.click("#bd_newSub"); await page.waitForSelector("#bd_newPar:not([hidden])"); await newTopic("Second sub", "x"); await page.click("#bd_back"); await page.waitForTimeout(700);
   const names = async () => (await page.locator("#bd_subs .bd-sub b").allInnerTexts()).join("|"); const before = await names(); await page.locator('#bd_subs .bd-ord [data-dir="1"]').first().click(); await page.waitForTimeout(900); const after = await names();
   return before.split("|").length === 2 && after === before.split("|").reverse().join("|"); });
-await must("new reactions on my messages: a card in the list, gone after Got it", async () => { const t = [...T.values()][0]; RXNEW.push({ pid: t.posts[0].id, tid: t.id, uid: "999", emo: "👍", at: Date.now(), txt: "Arrives" }); stamp++;
-  await page.goto(BASE + "/officer-x7k2p9.html#board"); await page.waitForTimeout(1500); if ((await page.locator("#bd_rxnew a").count()) !== 1) return false;
-  await page.click("#bd_rxok"); await page.waitForTimeout(300); await page.goto(BASE + "/officer-x7k2p9.html#board"); await page.waitForTimeout(1500); if ((await page.locator("#bd_rxnew").count()) !== 0) return false;
+await must("new reaction on my message: a small note pops up, then goes away by itself, and is not shown again", async () => { const t = [...T.values()][0]; RXNEW.push({ pid: t.posts[0].id, tid: t.id, uid: ME.id, emo: "👍", at: Date.now(), txt: "Arrives" }); stamp++;
+  await page.goto(BASE + "/officer-x7k2p9.html#board"); await page.waitForSelector("#bd_toast.on", { timeout: 6000 }); if (!/👍/.test(await txt("#bd_toast")) || !/Arrives/.test(await txt("#bd_toast"))) return false;
+  await page.waitForTimeout(2800); if (await page.locator("#bd_toast.on").count()) return false;
+  await page.goto(BASE + "/officer-x7k2p9.html#board"); await page.waitForTimeout(1800); if (await page.locator("#bd_toast.on").count()) return false;
   await page.locator("#bd_list .bd-topic").first().click(); await page.waitForTimeout(800); return true; });
 await must("the list shows only the big topic, pinned, with 1 sub-topic", async () => { await page.click("#bd_back"); await page.waitForTimeout(700); const c = await page.locator("#bd_list .bd-topic").count(), s = await txt("#bd_list .bd-topic"); return c === 1 && /📌/.test(s) && /2 sub-topics/.test(s) && /In progress/.test(s); });
 await must("a second topic can be moved under GEN 4 and out again", async () => { await page.click("#bd_newBtn"); if (await page.locator("#bd_newPar:not([hidden])").count()) return false; await newTopic("Bear Hunt", "ratio");
