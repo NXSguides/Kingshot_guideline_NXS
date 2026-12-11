@@ -23,8 +23,10 @@ const DEF = { tab: "bear",
 let S = JSON.parse(JSON.stringify(DEF)), LIM = {};
 try { const o = JSON.parse(localStorage.getItem(LS)); if (o && o.tr) S = { ...S, ...o, bear: { ...DEF.bear, ...(o.bear || {}) }, vik: { ...DEF.vik, ...(o.vik || {}) } }; } catch (e) {}
 if (S.heroInc === "" || S.heroInc == null) S.heroInc = 13470; if (S.rallyBuff) { S.deploy = 10; } delete S.rallyBuff; if (+S.castleInc === 2500) S.castleInc = 3750;   // first version of this page: yes/no +10%, and the old Marshal number
-try { if (!localStorage.getItem(LS)) { const old = JSON.parse(localStorage.getItem("nxs-bt-v2"));   // the old calculator's numbers: troop totals go to "other", rally number and Valora level stay
-  if (old) { (old.troops || []).forEach((v, i) => { if (+v > 0 && S.tr[i]) S.tr[i][2] = +v; }); if (+old.rally > 0) S.rally = +old.rally; if (+old.savage > 0) S.savage = +old.savage; } } } catch (e) {}
+/* Nothing is carried over from the old calculator (Sherry 2026-12-11: people type their own troops). The first day of this page did copy the old
+   troop totals into "other": those copies are taken out once (only where T10 / T9 are still empty and "other" is exactly the old number). */
+try { const old = JSON.parse(localStorage.getItem("nxs-bt-v2")); if (old && !S.v2off) { (old.troops || []).forEach((v, i) => { const r = S.tr[i]; if (r && +v > 0 && r[0] === "" && r[1] === "" && +r[2] === +v) r[2] = ""; });
+  S.v2off = 1; if (localStorage.getItem(LS)) localStorage.setItem(LS, JSON.stringify(S)); } } catch (e) {}
 fetch("data/limits.json?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((d) => { if (d) { LIM = d; if ($("bt_out")) render(); } }).catch(() => {});
 let lang = OFFICER.lang;
 
