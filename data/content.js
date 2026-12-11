@@ -3550,7 +3550,7 @@ const GUIDES = {
       { hero: "Chenko", role: "lethality", img: "figures/chenko.png" },
       { hero: "Yeonwoo", role: "lethality", img: "figures/yeonwoo.png" },
       { hero: "Amane", role: "attack", img: "figures/amene.png" },
-      { hero: "Hilde" }
+      { hero: "Hilde", img: "figures/hilde.png" }
     ],
     /* 主將陣容（各語言共用）；說明文字在各語言 blocks 的 leaders 區塊 */
     leaders: [
