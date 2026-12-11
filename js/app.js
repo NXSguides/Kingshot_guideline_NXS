@@ -540,7 +540,7 @@ const BLOCKS = {
       return `<div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="${escapeHtml(b.alt || "Video")}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>${cap}`;
     }
     if (b.src) {
-      return `<video class="fig" controls playsinline preload="metadata" src="${escapeHtml(b.src)}"></video>${cap}`;
+      return `<video class="fig${b.poster && !b.wide ? " clip" : ""}" controls playsinline preload="${b.poster ? "none" : "metadata"}"${b.poster ? ` poster="${escapeHtml(b.poster)}"` : ""} src="${escapeHtml(b.src)}"></video>${cap}`;   // with a poster picture nothing of the video is fetched until it is played (the Bear Hunt guide has 15 clips)
     }
     return "";
   },
@@ -649,6 +649,8 @@ const BLOCKS = {
     }).join("");
     return `<div class="gen-card"><div class="gen-label">${escapeHtml((b.gens && b.gens[i]) || "")}</div>${rows}</div>`;
   }).join(""),
+  /* 🌊 Bear Hunt wave assignments: the names are in the guide's own data (g.waves), the same for every language */
+  waves: (b, g) => (g.waves || []).map((w) => `<h4 class="sub-h" dir="ltr">${escapeHtml(w.bt)}</h4><ul>${w.rows.map((r) => `<li><b dir="ltr">${escapeHtml(r[0])}</b> — <span dir="auto">${escapeHtml(r[1])}${r[2] && b.else ? escapeHtml((currentLang === "zh" ? "、" : currentLang === "ar" ? "، " : ", ") + b.else) : ""}</span></li>`).join("")}</ul>`).join(""),
   joiners: (b, g) => `<div class="joiner-list">${(g.joiners || []).map((j) => {
     const name = heroName(j.hero || j.name);
     const role = (UI.roles[j.role] && t(UI.roles[j.role])) || "";

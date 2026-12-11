@@ -286,38 +286,17 @@ As atualizações são automáticas — não é preciso reinstalar.
 Os nomes dos botões podem variar um pouco conforme o celular e a versão do sistema.
 
 ### GUIDE #bear-hunt — Caça ao Urso
-🐻 Caça ao Urso NXS — como a NXS faz a Caça ao Urso: heróis fortes, rallies coordenados, tempo preciso e dano máximo da aliança.
-1. Heróis da Armadilha de Caça — Gen 3
-Líderes de rally — formações das tropas aprovadas
-GEN 1
-GEN 2
-GEN 3
-GEN 4
-GEN 5
-Formação de tropas: 30-30-40%. Na maioria dos casos, você terá os melhores atributos na Infantaria por causa dos atributos base do Amadeus, então uma formação super equilibrada com um pouco mais de Arquearia funciona melhor.
-Formação de tropas: 20-40-40%. Principalmente para quem ainda não investiu no Amadeus, e mantém a possibilidade de usar o Amadeus para entrar em rallies.
-Formação de tropas: 30-30-40%. Para F2P, recomenda-se usar sempre os 3 heróis que você tiver para liderar um rally.
-Formação de tropas: 20-30-50%. O Peixe Peixe Marlin aumenta muito o dano por causa do equipamento exclusivo de rally dele. A partir da Gen 2, a Infantaria será sempre o Amadeus ou a Helga — são os únicos heróis de Infantaria com equipamento exclusivo de rally (bônus de Letalidade). Você envia menos Infantaria, então o herói de Infantaria cobre o dano dos Arquearia por meio desse equipamento, e não igualando os atributos de Infantaria.
-Formação de tropas: 20-30-50%. Outra alternativa é trocar o Quinn pelo Peixe Peixe Marlin, se ele ainda não for melhor. Use a Helga na Gen 2+ apenas se o Amadeus não estiver com 5 estrelas + equipamento exclusivo no nível máximo; também é uma chance de usar o Amadeus para entrar em rallies.
-Formação de tropas: 30-30-40%. Ainda não há herói F2P com equipamento exclusivo de rally, então novamente uma formação equilibrada com um pouco mais de Arquearia, já que os atributos dos Arquearia serão os mais baixos sem um herói de Arquearia SSR.
-Formação de tropas: 10-20-70%. Só se Helga e o Ferramenta dela estiverem no máximo.
-Formação de tropas: 10-10-80%. Force o máximo de Arquearia possível, principalmente se forem T10. Com um pouco de sorte, a 3ª habilidade da Rosa fará o trabalho por você (aumenta o Ataque total dos Arquearia em 30%).
-Formação de tropas: 10-10-80%. Use a Helga como alternativa se ela tiver mais estrelas e um nível de equipamento exclusivo melhor que o do Amadeus. Continue forçando o máximo de Arquearia possível, principalmente T10, para a 3ª habilidade da Rosa (aumenta o Ataque total dos Arquearia em 30%).
-Formação de tropas: 10-10-80%. Igual aos melhores heróis alternativos — os bônus da 3ª habilidade da Rosa rendem mais se você focar em formações pesadas de Arquearia (aumenta o Ataque total dos Arquearia em 30%).
-Os demais espaços de líder ainda não foram divulgados.
-Participantes — primeiros heróis aprovados
-❌ Não mande Petra como participante. Use um herói aprovado no primeiro espaço ou mande sem herói.
-Líderes de rally: os atributos e equipamentos dos 3 heróis importam.
-Participantes: só conta a habilidade de expedição do seu primeiro herói, quanto maior o nível, melhor. O equipamento dela não importa, nem seus próprios atributos. O que importa é tipo de tropa, nível e proporção.
-Com o limite de 90,000, você pode mandar só o primeiro herói e deixar os outros espaços vazios. Os outros heróis só aumentam a capacidade de implantação.
-2. Tropas dos participantes
-Todos os participantes mandam exatamente 90,000 tropas por rally. A proporção ideal é 10:10:80 quando possível, com foco na arquearia.
-Infantaria 9.000 (10%) · Cavalaria 9.000 (10%) · Arquearia 72.000 (80%)
-90,000 tropas é obrigatório. A proporção 10:10:80 é ideal, não obrigatória.
-Salve suas formações de participação antes da Caça ao Urso para entrar nos rallies de forma rápida e eficiente.
-3. Regras para líderes de rally escolhidos
-⏱️ A NXS escolhe líderes de rally para cada Armadilha de Caça. Eles ficam no círculo interno em volta da armadilha, em duas ondas: Onda 1 em 0:00 (no início) e Onda 2 em 0:45 (45 segundos depois).
-Comece seu rally no horário marcado com uma formação aprovada e o máximo de tropas. Ao entrar no rally de outra pessoa, siga o limite de 90,000 como todo mundo.
+🐻 NXS Caça ao Urso — a estratégia da esteira. Todos abrem um rally em um horário definido e entram nos outros rallies na ordem em que aparecem. Assim as marchas de Chenko e de arquearia voltam mais cedo, entram em mais rallies e causam mais dano.
+🎬 O guia inteiro em vídeo (3:26, inglês e coreano).
+1. Tirar as estrelas dos líderes de rally
+Antes da Caça ao Urso, desligue a ★ de todos os líderes de rally. O rally de um líder com estrela vai para o topo da lista, e a ordem de lançamento se perde.
+★ ligada: o rally vai para o topo. ☆ desligada: a lista mantém a ordem de lançamento.
+2. O seu próprio rally
+Heróis: Amadeus, Zoe ou uma Helga totalmente melhorada, mais Petra e Peixe Marlin.
+Equipamento: o seu melhor.
+Tropas: sem limite no seu próprio rally.
+Faltam arqueiros?
+Só no seu próprio rally: 3 heróis e 1 de infantaria, sem cavalaria e sem arquearia. A sua arquearia fica livre para entrar em outros rallies.
 Gerenciando seu rally
 Confira os heróis e o número de tropas de todos que entrarem:
 Primeiro herói errado: expulse o jogador e peça para entrar de novo do jeito certo.
@@ -330,22 +309,48 @@ Toque na linha do jogador para ver os detalhes.
 Aperte a seta turquesa para cima para subir esse jogador para o topo.
 Continue subindo os outros prioritários. O último a subir fica acima dos outros.
 Confira os 4 primeiros: o objetivo é dois Chenko fortes e dois Amane fortes.
-4. Regras para todos os participantes
-Exatamente 90,000 tropas em cada marcha de participação.
-Proporção ideal 10:10:80 quando possível: 9.000 infantaria, 9.000 cavalaria, 72.000 arquearia (ideal, não obrigatória).
-Primeiro herói: Chenko, Amane, Yeonwoo, Amadeus ou nenhum herói. Não mande Petra como participante.
-Salve suas formações antes de a Caça ao Urso começar.
-Líderes escolhidos: máximo de tropas no seu rally, mas o limite de 90,000 ao entrar no de outra pessoa.
-Nada de rallies próprios na fase principal: entre nos rallies NXS escolhidos em vez de abrir o seu.
-⏰ Faltando 6:30 — fase final: todos os participantes podem abrir o próprio rally com os 3 heróis mais fortes. É a única exceção à regra de não abrir outros rallies.
+3. Entrar em um rally — 90,000 tropas
+No máximo um herói por marcha: Chenko, Yeonwoo, Amane, Hilde, ou sem herói.
+Infantaria 9.000 (10%) · Cavalaria 9.000 (10%) · Arquearia 72.000 (80%)
+A Vantagem Selvagem de Valora aumenta o seu esquadrão só durante a Caça ao Urso. Defina o número de tropas e a proporção para a Caça ao Urso separadamente, ou a marcha passa de 90,000.
+4. Salvar as suas formações
+Monte suas formações de participação (BT2–BT5): primeiro herói da lista aprovada, depois exatamente 9.000 infantaria, 9.000 cavalaria e 72.000 arquearia.
+Ao salvar, marque Save by Troop Quantity (por quantidade, não por proporção), para cada marcha ter exatamente 90,000.
+Salve também uma formação sem heróis, por quantidade de tropas, para os números ficarem exatos.
 Salve sua formação de líder
 🧮 Use o Frakinator (https://frakinator.streamlit.app/) para achar sua proporção ideal como líder. Ele também considera o Talento da Valora (pontos de danos adicionais para a caça ao urso, eficaz apenas para si mesmo).
 💡 Por que salvar por proporção e não por quantidade: a Valora aumenta sua capacidade conforme a Afinidade sobe (Vantagem Selvagem: capacidade de implantação +3.000 a +30.000; Dança da Caçada: capacidade de rally contra o urso +30.000 a +300.000). Uma formação salva por proporção sempre preenche seu máximo atual; uma salva por quantidade fica presa nos números antigos.
 Monte sua formação de líder de rally (por exemplo BT1): herói principal, 2º e 3º herói e suas tropas.
 Ao salvar, marque Save by Troop Ratio (salvar por proporção de tropas).
-Salve suas formações de participante
-Monte suas formações de participação (BT2–BT5): primeiro herói da lista aprovada, depois exatamente 9.000 infantaria, 9.000 cavalaria e 72.000 arquearia.
-Ao salvar, marque Save by Troop Quantity (por quantidade, não por proporção), para cada marcha ter exatamente 90,000.
+5. Ondas (W1–W4) — quando abrir o seu próprio rally
+A sua onda é o horário em que você abre o seu próprio rally. Ela não limita onde você entra: entre nos rallies de todas as ondas. Os 45 segundos entre as ondas deixam as marchas que voltam entrar de novo.
+W1 · 30:00
+W2 · 29:15
+W3 · 28:30
+W4 · 27:45
+Os horários são o tempo restante da Caça ao Urso. BT2 e BT3 usam só W1–W3.
+Abrindo o próprio rally. A gravação é uma demonstração, não o horário exato da onda.
+Distribuição das ondas
+todos os outros
+6. Entrar na ordem e continuar girando
+Abra a lista de rallies e veja a ordem de lançamento.
+Entre no rally que sai em seguida.
+Espere a sua marcha voltar.
+Entre no próximo rally da ordem.
+❌ Não escolha líderes de rally e não pule nenhum rally. Os líderes removem as marchas que entram cedo ou fora da ordem — só do rally, nunca da aliança.
+Jogo real: abrir a lista de rallies, escolher um rally, ajustar a marcha, voltar à lista. A espera foi encurtada.
+Lista de rallies: ver a ordem de lançamento.
+Detalhes do rally: ver as marchas que entraram.
+Conferindo a ordem dos rallies.
+Entrando em outro rally.
+Removendo marchas do rally (só do rally).
+Uma marcha volta e entra de novo.
+7. Lista rápida
+Tirar as estrelas dos líderes de rally.
+Abrir o seu rally na sua onda.
+Entrar com 90,000 tropas, 10:10:80, no máximo um herói.
+Seguir a ordem dos rallies.
+Entrar de novo com cada marcha que volta.
 📚 Mais informações
 QUANDO
 A cada 2 dias, no horário marcado pela sua Aliança.
@@ -354,13 +359,10 @@ Principal fonte de materiais de Equipamento do Herói (Martelos de Forja) e XP d
 PREPARAÇÃO
 Atualize suas Formações das Tropas antes de cada Caça ao Urso.
 Revogue as tropas que estão coletando antes do início do evento.
-Lembre-se: nos últimos 5–7 minutos, todos devem iniciar um rally. Isso cria mais vagas para jogadores cujas tropas estão retornando, permitindo um último impulso de dano.
-Formação de tropas: 20-40-40%. Na Gen 3, os F2P recebem o primeiro herói com equipamento exclusivo de rally (Petra). Tente números equilibrados de Arquearia e Cavalaria, porque a Petra melhora muito os Arquearia. Os atributos dos Arquearia continuam os mais baixos sem uma Arquearia SSR. Se você desbloquear a Cavalaria T10, a habilidade T10 combina bem com os atributos da Petra. Se você desbloquear a Cavalaria T3, Petra fica ainda mais forte, porque a 3ª habilidade dela combina muito bem com os atributos deles.
 (see guide #formations-rally-tips)
-USE COM CUIDADO
-⚠️ Heróis de dano baseado em chance: efeitos fortes, mas NÃO acumulam. Use apenas UM desses heróis no mesmo rally: Peixe Marlin, Zoe, Jaeger, Petra. ❌ Não mande Petra como participante.
-🔗 Saiba mais: https://www.kingshotguide.org/guide/kingshort-bear-hunt-rally-host-heroes
-[joiners] Chenko | lethality | Amane | attack | Yeonwoo | lethality | Amadeus | lethality
+👻 Estratégia, gravações e vídeo por BOO (NEXUS · Reino 2189).
+[waves] BT1 | W1 · 30:00 | Nia, Hades, Onion, Freez Toon, Kyking | W2 · 29:15 | BigBen, Luffy, Boo, Scervany, ELR | W3 · 28:30 | Queen, Purpand, Mark, Percival, Meow | W4 · 27:45 | Kayster, Raccoon | BT2 | W1 · 30:00 | Mamba, Garnet, Noctis, Blues, Firebaugh | W2 · 29:15 | Flip, Conan, Anubis, Otoki, Dawn, Lord Ellie | W3 · 28:30 | Sparrow, L, kuja jay, Zoe, W@rmhug | BT3 | W1 · 30:00 | Almost, Aloha, ARMADA, Cheggy, ASHISH | W2 · 29:15 | Ezio, Dante, Cap Toon, Uigu, Thor | W3 · 28:30 | ZYA, ABUOmar, LTown070, MARKysss
+[joiners] Chenko | lethality | Yeonwoo | lethality | Amane | attack | Hilde
 [leaders] best | Amadeus | Jabel | Quinn | 30-30-40 | alt | Helga | Jabel | Quinn | 20-40-40 | f2p | Howard | Jabel | Quinn | 30-30-40 | best | Amadeus | Hilde | Peixe Marlin | 20-30-50 | alt | Helga | Jabel | Peixe Marlin | 20-30-50 | f2p | Zoe | Jabel | Quinn | 30-30-40 | n1 | Amadeus | Petra | Peixe Marlin | 20-30-50 | n2 | Zoe | Petra | Quinn | 20-40-40 | n3 | Helga | Petra | Peixe Marlin | 10-20-70 | best | Amadeus | Petra | Rosa | 10-10-80 | alt | Helga | Petra | Rosa | 10-10-80 | f2p | Zoe | Petra | Rosa | 10-10-80 | best | Amadeus
 
 ### GUIDE #swordland-showdown — Confronto entre Espadas

@@ -286,38 +286,17 @@ Las actualizaciones son automáticas; no hace falta reinstalar.
 Los nombres de los botones pueden variar un poco según el teléfono y la versión del sistema.
 
 ### GUIDE #bear-hunt — Cacería del Oso
-🐻 Cacería del Oso NXS — cómo hace NXS la Cacería del Oso: héroes fuertes, Ataques Conjuntos coordinados, tiempo preciso y máximo daño de alianza.
-1. Héroes de la Trampa de caza — Gen 3
-Líderes del Ataque Conjunto — formaciones de tropas aprobadas
-GEN 1
-GEN 2
-GEN 3
-GEN 4
-GEN 5
-Formación de tropas: 30-30-40%. En la mayoría de los casos tendrás las mejores estadísticas en infantería gracias a las estadísticas base de Amadeus, así que una formación casi equilibrada con un poco más de arqueros funciona mejor.
-Formación de tropas: 20-40-40%. Principalmente para quienes aún no han conseguido a Amadeus, y mantiene la posibilidad de usar a Amadeus para unirse a Ataques Conjuntos.
-Formación de tropas: 30-30-40%. Para F2P se recomienda usar siempre los 3 héroes que tengas para liderar un Ataque Conjunto.
-Formación de tropas: 20-30-50%. Marlin aumentará mucho el daño gracias a su Complemento. Desde la Gen 2 en adelante, la infantería siempre será Amadeus o Helga — son los únicos héroes de infantería con Complemento de Ataque Conjunto (bono de letalidad). Envías menos infantería, así que el héroe de infantería cubre el daño de los arqueros mediante el Complemento en lugar de igualar las estadísticas de infantería.
-Formación de tropas: 20-30-50%. Otra alternativa es cambiar Quinn por Marlin si aún no es mejor. Usa a Helga en Gen 2+ solo si Amadeus no tiene 5 estrellas + Complemento al máximo; también es una oportunidad para usar a Amadeus uniéndose a Ataques Conjuntos.
-Formación de tropas: 30-30-40%. Todavía no hay ningún héroe F2P con Complemento de Ataque Conjunto, así que de nuevo una formación equilibrada con un poco más de arqueros, ya que las estadísticas de arqueros serán las más bajas al no tener un héroe arquero SSR.
-Formación de tropas: 10-20-70%. Solo si Helga y su Complemento están ambos al máximo.
-Formación de tropas: 10-10-80%. Fuerza tantas tropas de arqueros como puedas, especialmente si son T10. Con algo de suerte, la 3ª habilidad de Rosa hará el resto del trabajo (aumenta el ataque total de los arqueros en un 30%).
-Formación de tropas: 10-10-80%. Usa a Helga como alternativa si tiene más estrellas y nivel de widget que Amadeus. Sigue forzando tantos arqueros como puedas, especialmente T10, para la 3ª habilidad de Rosa (aumenta el ataque total de los arqueros en un 30%).
-Formación de tropas: 10-10-80%. Igual que la alternativa de mejores héroes — la 3ª habilidad de Rosa rinde mejor si te enfocas en formaciones pesadas de arqueros (aumenta el ataque total de los arqueros en un 30%).
-Los demás puestos de líder aún no se han publicado.
-Participantes — primeros héroes aprobados
-❌ No envíes a Petra como participante. Usa un héroe aprobado en el primer puesto o envía sin héroe.
-Líderes del Ataque Conjunto: importan los atributos y el equipo de los 3 héroes.
-Participantes: solo cuenta la habilidad de expedición de tu primer héroe, cuanto más nivel, mejor. Su equipo no importa, ni tus propios atributos. Lo que importa es tipo de tropa, nivel y proporción.
-Con el límite de 90,000 puedes enviar solo el primer héroe y dejar vacíos los demás puestos. Los otros héroes solo suben la capacidad de despliegue.
-2. Tropas de los participantes
-Todos los participantes envían exactamente 90,000 tropas por Ataque Conjunto. La proporción ideal es 10:10:80 cuando se pueda, con énfasis en arqueros.
-Infantería 9.000 (10%) · Caballería 9.000 (10%) · Arquero 72.000 (80%)
-90,000 tropas es obligatorio. La proporción 10:10:80 es ideal, no obligatoria.
-Guarda tus formaciones para unirte antes de la Cacería del Oso, así te unes a los Ataques Conjuntos rápido y sin errores.
-3. Reglas para líderes asignados
-⏱️ NXS asigna líderes para cada Trampa de caza. Están en el círculo interior alrededor de la trampa y salen en dos oleadas: Oleada 1 en 0:00 (al inicio) y Oleada 2 en 0:45 (45 segundos después).
-Inicia tu Ataque Conjunto a la hora asignada con una formación aprobada y tus tropas máximas. Cuando te unas al de otro, respeta el límite de 90,000 como todos.
+🐻 NXS Cacería del Oso — la estrategia de la cinta transportadora. Todos abren un ataque conjunto a una hora asignada y se unen a los demás en el orden en que aparecen. Así las marchas de Chenko y de arqueros vuelven antes, se unen a más ataques conjuntos y hacen más daño.
+🎬 Toda la guía en vídeo (3:26, inglés y coreano).
+1. Quitar las estrellas de los líderes de ataque conjunto
+Antes de la Cacería del Oso, apaga la ★ de todos los líderes. El ataque conjunto de un líder con estrella salta arriba de la lista, y se pierde el orden de lanzamiento.
+★ encendida: el ataque conjunto sube arriba. ☆ apagada: la lista mantiene el orden de lanzamiento.
+2. Tu propio ataque conjunto
+Héroes: Amadeus, Zoe o una Helga totalmente mejorada, más Petra y Marlin.
+Equipo: el mejor que tengas.
+Tropas: sin límite en tu propio ataque conjunto.
+¿Te faltan arqueros?
+Solo en tu propio ataque conjunto: 3 héroes y 1 de infantería, sin caballería y sin arqueros. Tus arqueros quedan libres para unirte a otros.
 Gestionar tu Ataque Conjunto
 Revisa los héroes y la cantidad de tropas de todos los que se unen:
 Primer héroe equivocado: expulsa al jugador y pídele que vuelva a unirse correctamente.
@@ -330,22 +309,48 @@ Toca la fila del jugador para ver sus detalles.
 Pulsa la flecha turquesa hacia arriba para subir a ese jugador al primer puesto.
 Sigue subiendo a tus otros participantes prioritarios. El último que subes queda encima de los demás.
 Revisa el top 4 final: busca dos Chenko fuertes y dos Amane fuertes.
-4. Reglas para todos los participantes
-Exactamente 90,000 tropas en cada marcha de participación.
-Proporción ideal 10:10:80 cuando se pueda: 9.000 infantería, 9.000 caballería, 72.000 arqueros (ideal, no obligatoria).
-Primer héroe: Chenko, Amane, Yeonwoo, Amadeus o ningún héroe. No envíes a Petra como participante.
-Guarda tus formaciones antes de que empiece la Cacería del Oso.
-Líderes asignados: tropas máximas en tu propio Ataque Conjunto, pero el límite de 90,000 al unirte al de otro.
-Nada de Ataques Conjuntos propios en la fase principal: únete a los de NXS asignados en vez de lanzar el tuyo.
-⏰ Quedan 6:30 — fase final: todos los participantes pueden lanzar su propio Ataque Conjunto con sus 3 héroes más fuertes. Es la única excepción a la regla de no lanzar otros.
+3. Unirse a un ataque conjunto — 90,000 tropas
+Como máximo un héroe por marcha: Chenko, Yeonwoo, Amane, Hilde, o sin héroe.
+Infantería 9.000 (10%) · Caballería 9.000 (10%) · Arquero 72.000 (80%)
+La Ventaja salvaje de Valora agranda tu escuadrón solo durante la Cacería del Oso. Ajusta el número de tropas y la proporción para la Cacería del Oso aparte, o la marcha pasa de 90,000.
+4. Guardar tus formaciones
+Prepara tus formaciones para unirte (BT2–BT5): primer héroe de la lista aprobada y exactamente 9.000 infantería, 9.000 caballería y 72.000 arqueros.
+Al guardarlas, marca Save by Troop Quantity (por cantidad, no por proporción) para que cada marcha tenga exactamente 90,000.
+Guarda también una formación sin héroes, por cantidad de tropas, para que los números queden exactos.
 Guarda tu formación de líder
 🧮 Usa Frakinator (https://frakinator.streamlit.app/) para encontrar tu proporción ideal como líder. También tiene en cuenta el Talento de Valora (puntos de daño de Cacería del Oso adicionales, efectivo solo para sí misma).
 💡 Por qué guardar por proporción y no por cantidad: Valora sube tu capacidad a medida que sube su Afinidad (Ventaja salvaje: capacidad de despliegue +3.000 a +30.000; Danza de la cacería: capacidad del Ataque Conjunto contra el oso +30.000 a +300.000). Una formación guardada por proporción siempre llena tu máximo actual; una guardada por cantidad se queda con los números viejos.
 Prepara tu formación de líder (por ejemplo BT1): héroe principal, 2.º y 3.er héroe y tus tropas.
 Al guardarla, marca Save by Troop Ratio (guardar por proporción de tropas).
-Guarda tus formaciones de participante
-Prepara tus formaciones para unirte (BT2–BT5): primer héroe de la lista aprobada y exactamente 9.000 infantería, 9.000 caballería y 72.000 arqueros.
-Al guardarlas, marca Save by Troop Quantity (por cantidad, no por proporción) para que cada marcha tenga exactamente 90,000.
+5. Oleadas (W1–W4) — cuándo abrir tu propio ataque conjunto
+Tu oleada es la hora a la que abres tu propio ataque conjunto. No limita a cuáles te unes: únete a los de todas las oleadas. Los 45 segundos entre oleadas dejan que las marchas que vuelven se unan otra vez.
+W1 · 30:00
+W2 · 29:15
+W3 · 28:30
+W4 · 27:45
+Las horas son el tiempo restante de la Cacería del Oso. BT2 y BT3 usan solo W1–W3.
+Abrir tu propio ataque conjunto. La grabación es una demostración, no la hora exacta de la oleada.
+Reparto de oleadas
+todos los demás
+6. Unirse en orden y seguir rotando
+Abre la lista de ataques conjuntos y mira el orden de lanzamiento.
+Únete al que sale a continuación.
+Espera a que vuelva tu marcha.
+Únete al siguiente del orden.
+❌ No elijas líderes y no te saltes ningún ataque conjunto. Los líderes sacan las marchas que se unen antes de tiempo o fuera de orden — solo del ataque conjunto, nunca de la alianza.
+Juego real: abrir la lista, elegir un ataque conjunto, ajustar la marcha, volver a la lista. La espera está acortada.
+Lista de ataques conjuntos: mirar el orden de lanzamiento.
+Detalles del ataque conjunto: mirar las marchas que se unieron.
+Comprobar el orden.
+Unirse a otro ataque conjunto.
+Sacar marchas del ataque conjunto (solo de él).
+Una marcha vuelve y se une otra vez.
+7. Lista rápida
+Quitar las estrellas de los líderes.
+Abrir tu ataque conjunto en tu oleada.
+Unirse con 90,000 tropas, 10:10:80, un héroe como máximo.
+Seguir el orden.
+Unirse otra vez con cada marcha que vuelve.
 📚 Más información
 CUÁNDO
 Cada 2 días, según el horario programado por tu alianza.
@@ -354,13 +359,10 @@ Fuente principal de materiales de equipo de héroe (Martillos de Forja) y XP de 
 PREPARACIÓN
 Actualiza tus formaciones antes de cada Cacería del Oso.
 Recupera las tropas de recolección antes de que comience el evento.
-Recuerda: en los últimos 5–7 minutos, todos deben lanzar un Ataque Conjunto. Esto crea más espacios para los jugadores cuyas tropas están regresando, permitiendo un empuje final de daño.
-Formación de tropas: 20-40-40%. En la Gen 3, los F2P consiguen su primer héroe con Complemento de Ataque Conjunto (Petra). Prueba números equilibrados de arqueros/caballería porque Petra mejora mucho a las tropas de arqueros. Las estadísticas de arqueros siguen siendo las más bajas sin un héroe arquero SSR. Si desbloqueas caballería T10, su habilidad combina bien con las estadísticas de Petra. Si desbloqueas la Caballería T3, Petra se vuelve aún más fuerte, porque su 3.ª habilidad encaja muy bien con sus atributos.
 (see guide #formations-rally-tips)
-ÚSALOS CON CUIDADO
-⚠️ Héroes de daño por probabilidad: efectos fuertes, pero NO se acumulan. Usa solo UNO de estos héroes en el mismo ataque conjunto: Marlin, Zoe, Jaeger, Petra. ❌ No envíes a Petra como participante.
-🔗 Más información: https://www.kingshotguide.org/guide/kingshort-bear-hunt-rally-host-heroes
-[joiners] Chenko | lethality | Amane | attack | Yeonwoo | lethality | Amadeus | lethality
+👻 Estrategia, grabaciones y vídeo de BOO (NEXUS · Reino 2189).
+[waves] BT1 | W1 · 30:00 | Nia, Hades, Onion, Freez Toon, Kyking | W2 · 29:15 | BigBen, Luffy, Boo, Scervany, ELR | W3 · 28:30 | Queen, Purpand, Mark, Percival, Meow | W4 · 27:45 | Kayster, Raccoon | BT2 | W1 · 30:00 | Mamba, Garnet, Noctis, Blues, Firebaugh | W2 · 29:15 | Flip, Conan, Anubis, Otoki, Dawn, Lord Ellie | W3 · 28:30 | Sparrow, L, kuja jay, Zoe, W@rmhug | BT3 | W1 · 30:00 | Almost, Aloha, ARMADA, Cheggy, ASHISH | W2 · 29:15 | Ezio, Dante, Cap Toon, Uigu, Thor | W3 · 28:30 | ZYA, ABUOmar, LTown070, MARKysss
+[joiners] Chenko | lethality | Yeonwoo | lethality | Amane | attack | Hilde
 [leaders] best | Amadeus | Jabel | Quinn | 30-30-40 | alt | Helga | Jabel | Quinn | 20-40-40 | f2p | Howard | Jabel | Quinn | 30-30-40 | best | Amadeus | Hilde | Marlin | 20-30-50 | alt | Helga | Jabel | Marlin | 20-30-50 | f2p | Zoe | Jabel | Quinn | 30-30-40 | n1 | Amadeus | Petra | Marlin | 20-30-50 | n2 | Zoe | Petra | Quinn | 20-40-40 | n3 | Helga | Petra | Marlin | 10-20-70 | best | Amadeus | Petra | Rosa | 10-10-80 | alt | Helga | Petra | Rosa | 10-10-80 | f2p | Zoe | Petra | Rosa | 10-10-80 | best | Amadeus
 
 ### GUIDE #swordland-showdown — Enfrentamiento en Tierra de espadas

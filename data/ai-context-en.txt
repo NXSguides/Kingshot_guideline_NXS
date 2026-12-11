@@ -286,38 +286,17 @@ Updates are automatic — no need to reinstall.
 Button names may differ slightly depending on your phone and system version.
 
 ### GUIDE #bear-hunt — Bear Hunt
-🐻 NXS Bear Hunt — how NXS does Bear Hunt: strong heroes, coordinated rallies, precise timing and maximum alliance damage.
-1. Hunting Trap Heroes — Gen 3
-Rally Leaders — Approved Formations
-GEN 1
-GEN 2
-GEN 3
-GEN 4
-GEN 5
-Troop formation: 30-30-40%. In most cases you will have best stats on infantry due to Amadeus's raw stats, so an ultra-equal formation with slightly more archer troops works best.
-Troop formation: 20-40-40%. Mainly for people that didn't go for Amadeus yet, and keeps the opportunity to use Amadeus for joining rallies.
-Troop formation: 30-30-40%. For F2P it is recommended to always use the 3 heroes you have for hosting a rally.
-Troop formation: 20-30-50%. Marlin will boost damage a lot due to his widget. From Gen 2 up, infantry will always be Amadeus or Helga — they are the only infantry heroes with rally widgets (lethality bonus). You send fewer infantry, so the infantry hero covers archer damage via the widget rather than matching infantry stats.
-Troop formation: 20-30-50%. Other alternative is swapping Quinn for Marlin if he isn't better yet. Use Helga in Gen 2+ only if Amadeus isn't 5-star + max widget level; also an opportunity to use Amadeus for joining rallies.
-Troop formation: 30-30-40%. Still no F2P hero with a rally widget, so again an even formation with slightly more archers, as archer stats will be lowest due to not having an SSR archer hero.
-Troop formation: 10-20-70%. Only if Helga and her Widget are both maxed.
-Troop formation: 10-10-80%. Force as many archer troops as you can, especially if they are T10. With a bit of luck Rosa's 3rd skill will do the work for you (Increasing Archers' total Attack by 30%).
-Troop formation: 10-10-80%. Use Helga as alternative if she has better stars and widget level than Amadeus. Still force as many archers as you can, especially T10, for Rosa's 3rd skill (Increasing Archers' total Attack by 30%).
-Troop formation: 10-10-80%. Same as alternative best heroes — Rosa's 3rd skill bonuses best if you focus on heavy archer formations (Increasing Archers' total Attack by 30%).
-Remaining host slots not released yet.
-Joiners — Approved First-Slot Heroes
-❌ Do not send Petra as a joiner. Use an approved hero in the first slot, or send no hero.
-Rally leaders: the stats and gear of all 3 heroes matter.
-Joiners: only your first hero's expedition skill counts, and the higher its level the better. Her gear doesn't matter, and neither do your own stats. What matters is your troop type, tier and ratio.
-With the 90,000 limit you can send just the first hero and leave the other slots empty. The other heroes only add deployment capacity.
-2. Joiner Troop Requirements
-All joiners must send exactly 90,000 troops per rally. The ideal ratio is 10:10:80 wherever possible, with an emphasis on archers.
-Infantry 9,000 (10%) · Cavalry 9,000 (10%) · Archer 72,000 (80%)
-90,000 troops is mandatory. The 10:10:80 ratio is ideal, not compulsory.
-Pre-save your joining formations before Bear Hunt so you can join rallies quickly and efficiently.
-3. Rules for Assigned Rally Leaders
-⏱️ NXS assigns rally leaders for each Hunting Trap. Assigned leaders sit in the inner circle around the trap, split into two launch waves: Wave 1 at 0:00 (the start) and Wave 2 at 0:45 (45 seconds later).
-Start your rally at your assigned time with an approved formation and your maximum troops. When you join someone else's rally, follow the 90,000 limit like everyone else.
+🐻 NXS Bear Hunt — the Conveyor Belt strategy. Everyone opens a rally at an assigned time and joins the other rallies in the order they appear, so Chenko and archer marches come back sooner, join more rallies and deal more damage.
+🎬 The whole guide as a video (3:26, English and Korean).
+1. Remove the stars from rally leaders
+Before Bear Hunt, turn off the ★ on every rally leader. A starred leader's rally jumps to the top of the list, and the launch order is lost.
+★ on: the rally moves to the top. ☆ off: the list keeps the launch order.
+2. Your own rally
+Heroes: Amadeus, Zoe or a fully upgraded Helga, plus Petra and Marlin.
+Gear: your best.
+Troops: no limit in your own rally.
+Not enough archers?
+In your own rally only: 3 heroes and 1 infantry, no cavalry and no archers. Your archers stay free for joining other rallies.
 Managing your rally
 Check the heroes and troop numbers of everyone who joins:
 Wrong first-slot hero: kick the player and ask them to rejoin correctly.
@@ -330,22 +309,48 @@ Tap a player's row to open their details.
 Press the turquoise up-arrow to bump that player to the top.
 Keep bumping your other priority joiners. The last one bumped goes above the others.
 Check the final top four: aim for two strong Chenkos and two strong Amanes.
-4. Rules for All Joiners
-Exactly 90,000 troops in every joining march.
-Ideal ratio 10:10:80 where possible: 9,000 infantry, 9,000 cavalry, 72,000 archers (ideal, not compulsory).
-First-slot hero: Chenko, Amane, Yeonwoo, Amadeus, or no hero. Do not send Petra as a joiner.
-Pre-save your formations before Bear Hunt starts.
-Assigned rally leaders: maximum troops in your own rally, but the 90,000 limit when joining someone else's.
-No independent rallies in the main phase: join the assigned NXS rallies instead of launching your own.
-⏰ 6:30 remaining — final rally phase: all joiners may now start their own rallies with their 3 strongest heroes. This is the only exception to the no-other-rallies rule.
+3. Joining a rally — 90,000 troops
+At most one hero per march: Chenko, Yeonwoo, Amane, Hilde, or no hero.
+Infantry 9,000 (10%) · Cavalry 9,000 (10%) · Archer 72,000 (80%)
+Valora's Savage Advantage makes your squad bigger only during Bear Hunt. Set the troop numbers and ratio for Bear Hunt separately, or the march goes over 90,000.
+4. Save your formations
+Set your joining formations (BT2–BT5): first-slot hero from the approved list, then exactly 9,000 infantry, 9,000 cavalry and 72,000 archers.
+When you save them, tick Save by Troop Quantity (not by ratio), so every march is exactly 90,000.
+Also save one formation without heroes, by troop quantity, so the numbers stay exact.
 Save your rally leader formation
 🧮 Use Frakinator (https://frakinator.streamlit.app/) to find your ideal ratio for leading. It also counts Valora's Talent (Bear Hunt Damage Points, effective for self only).
 💡 Why save by ratio, not by quantity: Valora raises your capacity as her Affinity grows (Savage Advantage: deployment capacity +3,000 to +30,000; Dance of the Hunt: rally capacity against the bear +30,000 to +300,000). A formation saved by ratio always fills your current maximum. One saved by quantity stays stuck at the old numbers.
 Set your rally leader formation (for example BT1): lead, 2nd and 3rd hero, and your troops.
 When you save it, tick Save by Troop Ratio.
-Save your joiner formations
-Set your joining formations (BT2–BT5): first-slot hero from the approved list, then exactly 9,000 infantry, 9,000 cavalry and 72,000 archers.
-When you save them, tick Save by Troop Quantity (not by ratio), so every march is exactly 90,000.
+5. Waves (W1–W4) — when to open your own rally
+Your wave is the time you open your own rally. It does not limit what you join: join the rallies of every wave. The 45 seconds between waves let returning marches join again.
+W1 · 30:00
+W2 · 29:15
+W3 · 28:30
+W4 · 27:45
+The times are the Bear Hunt time remaining. BT2 and BT3 use W1–W3 only.
+Opening your own rally. The recording is a demonstration, not the exact wave time.
+Wave assignments
+everyone else
+6. Join in order and keep cycling
+Open the rally list and check the launch order.
+Join the rally that launches next.
+Wait for your march to return.
+Join the next rally in the order.
+❌ Do not pick rally leaders and do not skip a rally. Rally leaders remove marches that join early or out of order — from the rally only, never from the alliance.
+Real gameplay: open the rally list, pick a rally, set your march, go back to the list. The waiting is cut short.
+Rally list: check the launch order.
+Rally details: check the marches that joined.
+Checking the rally order.
+Joining another rally.
+Removing marches from the rally (the rally only).
+A march returns and joins again.
+7. Quick checklist
+Remove the stars from rally leaders.
+Open your rally at your wave.
+Join with 90,000 troops, 10:10:80, at most one hero.
+Follow the rally order.
+Join again with every march that returns.
 📚 More info
 WHEN
 Every 2 days at your Alliance's scheduled time.
@@ -354,13 +359,10 @@ Major source of Hero Gear materials (Forge Hammers), Enhancement XP.
 PREP
 Update your formations before every Bear Hunt.
 Recall gathering troops before the event starts.
-Remember: In the final 5–7 minutes, everyone should launch a rally. This creates more spots for players whose troops are returning, allowing for a final damage push.
-Troop formation: 20-40-40%. In Gen 3, F2P get their first hero with a rally widget (Petra). Try even archer/cav numbers because Petra improves archer troops a lot. Archer stats are still lowest without an SSR archer. If you unlock T10 cavalry, the T10 skill pairs well with Petra's stats. If you unlock T3 Cavalry, Petra becomes even stronger, because her 3rd skill works very well with their stats.
 (see guide #formations-rally-tips)
-USE WITH CAUTION
-⚠️ Chance-based damage heroes: strong effects, but they do NOT stack. Only use ONE of these heroes in the same rally: Marlin, Zoe, Jaeger, Petra. ❌ Do not send Petra as a joiner.
-🔗 More: https://www.kingshotguide.org/guide/kingshort-bear-hunt-rally-host-heroes
-[joiners] Chenko | lethality | Amane | attack | Yeonwoo | lethality | Amadeus | lethality
+👻 Strategy, recordings and video by BOO (NEXUS · Kingdom 2189).
+[waves] BT1 | W1 · 30:00 | Nia, Hades, Onion, Freez Toon, Kyking | W2 · 29:15 | BigBen, Luffy, Boo, Scervany, ELR | W3 · 28:30 | Queen, Purpand, Mark, Percival, Meow | W4 · 27:45 | Kayster, Raccoon | BT2 | W1 · 30:00 | Mamba, Garnet, Noctis, Blues, Firebaugh | W2 · 29:15 | Flip, Conan, Anubis, Otoki, Dawn, Lord Ellie | W3 · 28:30 | Sparrow, L, kuja jay, Zoe, W@rmhug | BT3 | W1 · 30:00 | Almost, Aloha, ARMADA, Cheggy, ASHISH | W2 · 29:15 | Ezio, Dante, Cap Toon, Uigu, Thor | W3 · 28:30 | ZYA, ABUOmar, LTown070, MARKysss
+[joiners] Chenko | lethality | Yeonwoo | lethality | Amane | attack | Hilde
 [leaders] best | Amadeus | Jabel | Quinn | 30-30-40 | alt | Helga | Jabel | Quinn | 20-40-40 | f2p | Howard | Jabel | Quinn | 30-30-40 | best | Amadeus | Hilde | Marlin | 20-30-50 | alt | Helga | Jabel | Marlin | 20-30-50 | f2p | Zoe | Jabel | Quinn | 30-30-40 | n1 | Amadeus | Petra | Marlin | 20-30-50 | n2 | Zoe | Petra | Quinn | 20-40-40 | n3 | Helga | Petra | Marlin | 10-20-70 | best | Amadeus | Petra | Rosa | 10-10-80 | alt | Helga | Petra | Rosa | 10-10-80 | f2p | Zoe | Petra | Rosa | 10-10-80 | best | Amadeus
 
 ### GUIDE #swordland-showdown — Swordland Showdown

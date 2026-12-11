@@ -286,38 +286,17 @@ Güncellemeler otomatiktir — yeniden yüklemeye gerek yok.
 Düğme adları telefona ve sistem sürümüne göre biraz farklı olabilir.
 
 ### GUIDE #bear-hunt — Ayı Avı
-🐻 NXS Ayı Avı — NXS'in Ayı Avı yöntemi: güçlü kahramanlar, koordineli seferberlikler, doğru zamanlama ve en yüksek ittifak hasarı.
-1. Av Tuzağı Kahramanları — 3. Nesil
-Seferberlik liderleri — onaylı birlik dizilişleri
-GEN 1
-GEN 2
-GEN 3
-GEN 4
-GEN 5
-Birlik dizilişi: %30-30-40. Çoğu durumda Amadeus'un ham nitelikleri sayesinde en iyi niteliklere Piyade'de sahip olacaksınız; bu yüzden biraz daha fazla Okçu içeren, neredeyse eşit bir dizilim en iyi sonucu verir.
-Birlik dizilişi: %20-40-40. Amadeus'u henüz tercih etmemiş oyuncular için; ayrıca Amadeus'u seferberliklere katılmak için kullanma imkânı bırakır.
-Birlik dizilişi: %30-30-40. F2P için seferberlik başlatırken her zaman elinizdeki 3 kahramanı kullanmanız önerilir.
-Birlik dizilişi: %20-30-50. Marlin, seferberliğe özel donanımı sayesinde hasarı çok artırır. 2. Nesil'den itibaren Piyade her zaman Amadeus veya Helga olacaktır — seferberliğe özel donanımı (Öldürücülük bonusu) olan tek Piyade kahramanları onlardır. Daha az Piyade gönderirsiniz; bu yüzden Piyade kahramanı, Piyade niteliklerine denk gelmek yerine bu donanım sayesinde Okçu hasarını karşılar.
-Birlik dizilişi: %20-30-50. Diğer alternatif, Marlin henüz daha iyi değilse Quinn yerine onu koymaktır. Helga'yı 2. Nesil ve sonrasında yalnızca Amadeus 5 yıldızlı + özel donanım azami seviyede değilse kullanın; ayrıca Amadeus'u seferberliklere katılmak için kullanma fırsatıdır.
-Birlik dizilişi: %30-30-40. Seferberliğe özel donanımı olan bir F2P kahraman hâlâ yok; bu yüzden yine biraz daha fazla Okçu içeren dengeli bir dizilim kullanın, çünkü SSR Okçu kahramanı olmadığı için Okçu nitelikleri en düşük olacaktır.
-Asker dizilişi: %10-20-70. Sadece Helga ve Alet'ı ikisi de maks ise.
-Birlik dizilişi: %10-10-80. Özellikle T10 iseler, olabildiğince fazla Okçu koyun. Biraz şansla Rosa'nın 3. becerisi işi sizin yerinize halleder (Okçuların toplam Saldırısını %30 artırır).
-Birlik dizilişi: %10-10-80. Helga'nın yıldızı ve özel donanım seviyesi Amadeus'tan iyiyse alternatif olarak kullanın. Rosa'nın 3. becerisi için yine olabildiğince fazla Okçu, özellikle T10 koyun (Okçuların toplam Saldırısını %30 artırır).
-Birlik dizilişi: %10-10-80. Alternatif en iyi kahramanlarla aynı — Rosa'nın 3. becerisi, ağırlıklı Okçu dizilişlerine odaklanırsanız en iyi bonusu verir (Okçuların toplam Saldırısını %30 artırır).
-Kalan lider slotları henüz açıklanmadı.
-Katılımcılar — onaylı ilk kahramanlar
-❌ Petra'yı katılımcı olarak gönderme. İlk sıraya onaylı bir kahraman koy ya da kahramansız gönder.
-Seferberlik liderleri: 3 kahramanın da nitelikleri ve donanımı önemlidir.
-Katılımcılar: sadece ilk kahramanının sefer yeteneği sayılır, seviyesi ne kadar yüksekse o kadar iyi. Onun donanımı da, senin kendi niteliklerin de etkilemez. Önemli olan asker türü, seviye ve oran.
-90,000 sınırıyla sadece ilk kahramanı gönderip diğer yerleri boş bırakabilirsin. Diğer kahramanlar sadece konuşlanma kapasitesini artırır.
-2. Katılımcı asker şartları
-Tüm katılımcılar her seferberliğe tam 90,000 asker gönderir. Mümkünse ideal oran 10:10:80, okçu ağırlıklı.
-Piyade 9.000 (%10) · Süvari 9.000 (%10) · Okçu 72.000 (%80)
-90,000 asker zorunlu. 10:10:80 oranı ideal, zorunlu değil.
-Seferberliklere hızlı ve verimli katılmak için katılım dizilişlerini Ayı Avı'ndan önce kaydet.
-3. Atanan seferberlik liderleri için kurallar
-⏱️ NXS her Av Tuzağı için seferberlik liderleri atar. Atanan liderler tuzağın etrafındaki iç çemberde durur ve iki dalgada çıkar: 1. dalga 0:00 (başlangıçta) ve 2. dalga 0:45 (45 saniye sonra).
-Seferberliğini sana atanan zamanda, onaylı bir dizilişle ve maksimum askerle başlat. Başkasının seferberliğine katılırken herkes gibi 90,000 sınırına uy.
+🐻 NXS Ayı Avı — taşıma bandı stratejisi. Herkes belirlenen zamanda bir seferberlik açar ve diğer seferberliklere listede göründükleri sırayla katılır. Böylece Chenko ve okçu yürüyüşleri daha erken döner, daha çok seferberliğe katılır ve daha çok hasar verir.
+🎬 Rehberin tamamı video olarak (3:26, İngilizce ve Korece).
+1. Seferberlik liderlerinden yıldızları kaldır
+Ayı Avı öncesinde her seferberlik liderinin ★ işaretini kapat. Yıldızlı liderin seferberliği listenin en üstüne çıkar ve başlatma sırası kaybolur.
+★ açık: seferberlik en üste çıkar. ☆ kapalı: liste başlatma sırasını korur.
+2. Kendi seferberliğin
+Kahramanlar: Amadeus, Zoe ya da tam geliştirilmiş Helga; yanında Petra ve Marlin.
+Ekipman: en iyisi.
+Birlik: kendi seferberliğinde sınır yok.
+Okçun yetmiyor mu?
+Yalnızca kendi seferberliğinde: 3 kahraman ve 1 piyade, süvari ve okçu yok. Okçuların diğer seferberliklere katılmak için kalır.
 Seferberliğini yönetmek
 Katılan herkesin kahramanlarını ve asker sayısını kontrol et:
 Yanlış ilk kahraman: oyuncuyu at ve doğru şekilde tekrar katılmasını iste.
@@ -330,22 +309,48 @@ Ayrıntılar için oyuncunun satırına dokun.
 Oyuncuyu en üste taşımak için turkuaz yukarı oka bas.
 Diğer öncelikli katılımcıları da taşımaya devam et. En son taşınan diğerlerinin üstüne geçer.
 Son ilk 4'ü kontrol et: hedef iki güçlü Chenko ve iki güçlü Amane.
-4. Tüm katılımcılar için kurallar
-Her katılım yürüyüşünde tam 90,000 asker.
-Mümkünse ideal oran 10:10:80: 9.000 piyade, 9.000 süvari, 72.000 okçu (ideal, zorunlu değil).
-İlk kahraman: Chenko, Amane, Yeonwoo, Amadeus veya kahramansız. Petra'yı katılımcı olarak gönderme.
-Ayı Avı başlamadan dizilişlerini önceden kaydet.
-Atanan seferberlik liderleri: kendi seferberliğinde maksimum asker, başkasınınkine katılırken 90,000 sınırı.
-Ana aşamada kendi seferberliğini açma: kendi seferberliğini başlatmak yerine atanan NXS seferberliklerine katıl.
-⏰ 6:30 kala — son seferberlik aşaması: tüm katılımcılar artık en güçlü 3 kahramanıyla kendi seferberliğini başlatabilir. Bu, kendi seferberliğini açmama kuralının tek istisnasıdır.
+3. Seferberliğe katılma — 90,000 birlik
+Yürüyüş başına en fazla bir kahraman: Chenko, Yeonwoo, Amane, Hilde ya da kahramansız.
+Piyade 9.000 (%10) · Süvari 9.000 (%10) · Okçu 72.000 (%80)
+Valora'nın Vahşi Avantaj yeteneği ekibini yalnızca Ayı Avı sırasında büyütür. Ayı Avı için birlik sayısını ve oranı ayrı ayarla, yoksa yürüyüş 90,000 sınırını aşar.
+4. Dizilişlerini kaydet
+Katılım dizilişlerini ayarla (BT2–BT5): onaylı listeden ilk kahraman, sonra tam 9.000 piyade, 9.000 süvari ve 72.000 okçu.
+Kaydederken Save by Troop Quantity (orana göre değil, sayıya göre) seçeneğini işaretle; böylece her yürüyüş tam 90,000 olur.
+Ayrıca kahramansız bir diziliş de kaydet; birlik sayısına göre kaydet ki sayılar tam kalsın.
 Seferberlik lideri dizilişini kaydet
 🧮 Lider olarak ideal oranını bulmak için Frakinator'ı (https://frakinator.streamlit.app/) kullan. Valora'nın Yeteneğini (Ayı Avı Hasar Puanı, yalnızca kendi için geçerlidir) de hesaba katar.
 💡 Neden sayıya göre değil orana göre kaydetmeli: Valora'nın Yakınlığı arttıkça kapasiten artar (Vahşi Avantaj: konuşlanma kapasitesi +3.000 ile +30.000; Av Dansı: ayıya karşı seferberlik kapasitesi +30.000 ile +300.000). Orana göre kaydedilen diziliş her zaman güncel maksimumunu doldurur; sayıya göre kaydedilen eski rakamlarda kalır.
 Seferberlik lideri dizilişini ayarla (örneğin BT1): ana, 2. ve 3. kahraman ve askerlerin.
 Kaydederken Save by Troop Ratio (asker oranına göre kaydet) seçeneğini işaretle.
-Katılım dizilişlerini kaydet
-Katılım dizilişlerini ayarla (BT2–BT5): onaylı listeden ilk kahraman, sonra tam 9.000 piyade, 9.000 süvari ve 72.000 okçu.
-Kaydederken Save by Troop Quantity (orana göre değil, sayıya göre) seçeneğini işaretle; böylece her yürüyüş tam 90,000 olur.
+5. Dalgalar (W1–W4) — kendi seferberliğini ne zaman açacağın
+Dalgan, kendi seferberliğini açtığın zamandır. Neye katılacağını sınırlamaz: her dalganın seferberliklerine katıl. Dalgalar arasındaki 45 saniye, dönen yürüyüşlerin yeniden katılmasını sağlar.
+W1 · 30:00
+W2 · 29:15
+W3 · 28:30
+W4 · 27:45
+Saatler Ayı Avı için kalan süredir. BT2 ve BT3 yalnızca W1–W3 kullanır.
+Kendi seferberliğini açma. Kayıt bir gösterimdir, tam dalga zamanı değildir.
+Dalga dağılımı
+diğer herkes
+6. Sırayla katıl ve döndürmeye devam et
+Seferberlik listesini aç ve başlatma sırasına bak.
+Sıradaki seferberliğe katıl.
+Yürüyüşünün dönmesini bekle.
+Sıradaki bir sonraki seferberliğe katıl.
+❌ Lider seçme ve seferberlik atlama. Erken ya da sıra dışı katılan yürüyüşleri liderler çıkarır — yalnızca seferberlikten, ittifaktan asla.
+Gerçek oyun: seferberlik listesini aç, bir seferberlik seç, yürüyüşünü ayarla, listeye dön. Bekleme kısaltıldı.
+Seferberlik listesi: başlatma sırasına bak.
+Seferberlik ayrıntıları: katılan yürüyüşlere bak.
+Seferberlik sırasını kontrol etme.
+Başka bir seferberliğe katılma.
+Yürüyüşleri seferberlikten çıkarma (yalnızca seferberlikten).
+Bir yürüyüş döner ve yeniden katılır.
+7. Hızlı kontrol listesi
+Seferberlik liderlerinden yıldızları kaldır.
+Kendi dalganda seferberliğini aç.
+90,000 birlik, 10:10:80 ve en fazla bir kahramanla katıl.
+Seferberlik sırasını izle.
+Dönen her yürüyüşle yeniden katıl.
 📚 Daha fazla bilgi
 NE ZAMAN
 2 günde bir, İttifakınızın belirlediği saatte.
@@ -354,13 +359,10 @@ Kahraman Donanımı malzemelerinin (Demirci Çekiçleri) ve Geliştirme TP'sinin
 HAZIRLIK
 Her Ayı Avı'ndan önce birlik dizilişlerinizi güncelleyin.
 Etkinlik başlamadan önce kaynak toplayan birlikleri geri çağırın.
-Unutmayın: son 5–7 dakikada herkes bir seferberlik başlatmalı. Bu, birlikleri geri dönen oyuncular için daha fazla yer açar ve son bir hasar atağına olanak tanır.
-Birlik dizilişi: %20-40-40. 3. Nesil'de F2P oyuncular seferberliğe özel donanımı olan ilk kahramanlarını (Petra) alır. Okçu ve Süvari sayılarını dengeli tutmayı deneyin; çünkü Petra Okçuları çok güçlendirir. SSR Okçu olmadan Okçu nitelikleri hâlâ en düşüktür. T10 Süvari açarsanız, T10 becerisi Petra'nın nitelikleriyle iyi uyum sağlar. T3 Süvari'nin kilidini açarsan Petra daha da güçlenir, çünkü 3. yeteneği onların nitelikleriyle çok iyi çalışır.
 (see guide #formations-rally-tips)
-DİKKATLİ KULLANIN
-⚠️ Şansa bağlı hasar veren kahramanlar: güçlü etkiler, ama birikmezler. Aynı seferberlikte bunlardan yalnızca BİRİNİ kullanın: Marlin, Zoe, Jaeger, Petra. ❌ Petra'yı katılımcı olarak gönderme.
-🔗 Daha fazlası: https://www.kingshotguide.org/guide/kingshort-bear-hunt-rally-host-heroes
-[joiners] Chenko | lethality | Amane | attack | Yeonwoo | lethality | Amadeus | lethality
+👻 Strateji, kayıtlar ve video: BOO (NEXUS · Krallık 2189).
+[waves] BT1 | W1 · 30:00 | Nia, Hades, Onion, Freez Toon, Kyking | W2 · 29:15 | BigBen, Luffy, Boo, Scervany, ELR | W3 · 28:30 | Queen, Purpand, Mark, Percival, Meow | W4 · 27:45 | Kayster, Raccoon | BT2 | W1 · 30:00 | Mamba, Garnet, Noctis, Blues, Firebaugh | W2 · 29:15 | Flip, Conan, Anubis, Otoki, Dawn, Lord Ellie | W3 · 28:30 | Sparrow, L, kuja jay, Zoe, W@rmhug | BT3 | W1 · 30:00 | Almost, Aloha, ARMADA, Cheggy, ASHISH | W2 · 29:15 | Ezio, Dante, Cap Toon, Uigu, Thor | W3 · 28:30 | ZYA, ABUOmar, LTown070, MARKysss
+[joiners] Chenko | lethality | Yeonwoo | lethality | Amane | attack | Hilde
 [leaders] best | Amadeus | Jabel | Quinn | 30-30-40 | alt | Helga | Jabel | Quinn | 20-40-40 | f2p | Howard | Jabel | Quinn | 30-30-40 | best | Amadeus | Hilde | Marlin | 20-30-50 | alt | Helga | Jabel | Marlin | 20-30-50 | f2p | Zoe | Jabel | Quinn | 30-30-40 | n1 | Amadeus | Petra | Marlin | 20-30-50 | n2 | Zoe | Petra | Quinn | 20-40-40 | n3 | Helga | Petra | Marlin | 10-20-70 | best | Amadeus | Petra | Rosa | 10-10-80 | alt | Helga | Petra | Rosa | 10-10-80 | f2p | Zoe | Petra | Rosa | 10-10-80 | best | Amadeus
 
 ### GUIDE #swordland-showdown — Kılıçdiyarı Hesaplaşması

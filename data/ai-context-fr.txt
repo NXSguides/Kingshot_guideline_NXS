@@ -286,38 +286,17 @@ Les mises à jour sont automatiques — pas besoin de réinstaller.
 Le nom des boutons peut varier légèrement selon le téléphone et la version du système.
 
 ### GUIDE #bear-hunt — Chasse à l'Ours
-🐻 Chasse à l'Ours NXS — comment NXS fait la Chasse à l'Ours : héros forts, ralliements coordonnés, timing précis et dégâts d'alliance maximum.
-1. Héros du Piège de Chasse — Gén 3
-Chefs de ralliement — formations de troupe approuvées
-GEN 1
-GEN 2
-GEN 3
-GEN 4
-GEN 5
-Formation de troupe : 30-30-40 %. Dans la plupart des cas, l'Infanterie aura les meilleures stats grâce aux stats brutes d'Amadeus, donc une formation ultra-équilibrée avec un peu plus d'Archers fonctionne le mieux.
-Formation de troupe : 20-40-40 %. Principalement pour ceux qui n'ont pas encore misé sur Amadeus, et cela permet d'utiliser Amadeus pour rejoindre des ralliements.
-Formation de troupe : 30-30-40 %. Pour les F2P, il est recommandé d'utiliser toujours les 3 héros dont vous disposez pour lancer un ralliement.
-Formation de troupe : 20-30-50 %. Marlin augmentera fortement les dégâts grâce à son équipement exclusif de ralliement. À partir de la Gen 2, l'Infanterie sera toujours Amadeus ou Helga : ce sont les seuls héros d'Infanterie avec un équipement exclusif de ralliement (bonus de Létalité). Vous envoyez moins d'Infanterie, donc le héros d'Infanterie compense les dégâts des Archers grâce à cet équipement plutôt qu'en égalant les stats d'Infanterie.
-Formation de troupe : 20-30-50 %. Autre option : remplacer Quinn par Marlin s'il n'est pas encore meilleur. N'utilisez Helga à partir de la Gen 2 que si Amadeus n'est pas à 5 étoiles avec l'équipement exclusif au niveau maximum ; c'est aussi l'occasion d'utiliser Amadeus pour rejoindre des ralliements.
-Formation de troupe : 30-30-40 %. Toujours aucun héros F2P avec un équipement exclusif de ralliement, donc encore une formation équilibrée avec un peu plus d'Archers, car les stats d'Archer seront les plus basses faute de héros Archer SSR.
-Formation des troupes : 10-20-70 %. Seulement si Helga et son Composant sont tous deux au max.
-Formation de troupe : 10-10-80 %. Alignez autant d'Archers que possible, surtout s'ils sont T10. Avec un peu de chance, la 3e compétence de Rosa fera le travail pour vous (augmente l'Attaque totale des Archers de 30 %).
-Formation de troupe : 10-10-80 %. Utilisez Helga en alternative si elle a plus d'étoiles et un meilleur niveau d'équipement exclusif qu'Amadeus. Alignez toujours autant d'Archers que possible, surtout T10, pour la 3e compétence de Rosa (augmente l'Attaque totale des Archers de 30 %).
-Formation de troupe : 10-10-80 %. Comme pour les héros alternatifs — les bonus de la 3e compétence de Rosa sont meilleurs si vous misez sur des formations très orientées Archers (augmente l'Attaque totale des Archers de 30 %).
-Les autres emplacements de leader ne sont pas encore disponibles.
-Participants — premiers héros approuvés
-❌ N'envoie pas Petra en participant. Mets un héros approuvé en premier, ou envoie sans héros.
-Chefs de ralliement : les stats et l'équipement des 3 héros comptent.
-Participants : seule la compétence d'expédition de ton premier héros compte, plus son niveau est haut, mieux c'est. Son équipement ne compte pas, tes propres stats non plus. Ce qui compte : type de troupe, niveau et ratio.
-Avec la limite de 90,000, tu peux envoyer seulement le premier héros et laisser les autres places vides. Les autres héros n'augmentent que la capacité de déploiement.
-2. Troupes des participants
-Tous les participants envoient exactement 90,000 troupes par ralliement. Le ratio idéal est 10:10:80 si possible, surtout des archers.
-Infanterie 9 000 (10 %) · Cavalerie 9 000 (10 %) · Archer 72 000 (80 %)
-90,000 troupes est obligatoire. Le ratio 10:10:80 est idéal, pas obligatoire.
-Pré-enregistre tes formations de participation avant la Chasse à l'Ours pour rejoindre les ralliements vite et efficacement.
-3. Règles pour les chefs de ralliement désignés
-⏱️ NXS désigne des chefs de ralliement pour chaque Piège de Chasse. Ils sont dans le cercle intérieur autour du piège et partent en deux vagues : Vague 1 à 0:00 (au début) et Vague 2 à 0:45 (45 secondes plus tard).
-Lance ton ralliement à l'heure prévue avec une formation approuvée et tes troupes maximales. Quand tu rejoins le ralliement d'un autre, respecte la limite de 90,000 comme tout le monde.
+🐻 NXS Chasse à l'Ours — la stratégie du tapis roulant. Chacun ouvre un ralliement à une heure fixée et rejoint les autres ralliements dans l'ordre où ils apparaissent. Les marches de Chenko et d'archers reviennent plus vite, rejoignent plus de ralliements et font plus de dégâts.
+🎬 Tout le guide en vidéo (3:26, anglais et coréen).
+1. Retirer les étoiles des chefs de ralliement
+Avant la Chasse à l'Ours, désactive l'★ de chaque chef de ralliement. Le ralliement d'un chef avec étoile passe en haut de la liste, et l'ordre de lancement est perdu.
+★ activée : le ralliement monte en haut. ☆ désactivée : la liste garde l'ordre de lancement.
+2. Ton propre ralliement
+Héros : Amadeus, Zoé ou une Helga entièrement améliorée, plus Petra et Marlin.
+Équipement : ton meilleur.
+Troupes : aucune limite dans ton propre ralliement.
+Pas assez d'archers ?
+Dans ton propre ralliement seulement : 3 héros et 1 infanterie, pas de cavalerie ni d'archers. Tes archers restent libres pour rejoindre d'autres ralliements.
 Gérer ton ralliement
 Vérifie les héros et le nombre de troupes de chaque participant :
 Mauvais premier héros : expulse le joueur et demande-lui de revenir correctement.
@@ -330,22 +309,48 @@ Touche la ligne d'un joueur pour voir ses détails.
 Appuie sur la flèche turquoise vers le haut pour le remonter en tête.
 Continue avec tes autres participants prioritaires. Le dernier remonté passe au-dessus des autres.
 Vérifie le top 4 final : vise deux Chenko forts et deux Amane forts.
-4. Règles pour tous les participants
-Exactement 90,000 troupes dans chaque marche de participation.
-Ratio idéal 10:10:80 si possible : 9 000 infanterie, 9 000 cavalerie, 72 000 archers (idéal, pas obligatoire).
-Premier héros : Chenko, Amane, Yeonwoo, Amadeus, ou aucun héros. N'envoie pas Petra en participant.
-Pré-enregistre tes formations avant le début de la Chasse à l'Ours.
-Chefs de ralliement désignés : troupes maximales dans ton ralliement, mais la limite de 90,000 quand tu rejoins celui d'un autre.
-Pas de ralliement perso pendant la phase principale : rejoins les ralliements NXS désignés au lieu de lancer le tien.
-⏰ 6:30 restantes — phase finale : tous les participants peuvent lancer leur propre ralliement avec leurs 3 meilleurs héros. C'est la seule exception à la règle « pas d'autres ralliements ».
+3. Rejoindre un ralliement — 90,000 troupes
+Au plus un héros par marche : Chenko, Yeonwoo, Amane, Hilde, ou aucun héros.
+Infanterie 9 000 (10 %) · Cavalerie 9 000 (10 %) · Archer 72 000 (80 %)
+« Avantage primitif » de Valora agrandit ton escouade seulement pendant la Chasse à l'Ours. Règle le nombre de troupes et le ratio pour la Chasse à l'Ours à part, sinon la marche dépasse 90,000.
+4. Enregistrer tes formations
+Prépare tes formations de participation (BT2–BT5) : premier héros de la liste approuvée, puis exactement 9 000 infanterie, 9 000 cavalerie et 72 000 archers.
+En les enregistrant, coche Save by Troop Quantity (par nombre, pas par ratio) pour que chaque marche fasse exactement 90,000.
+Enregistre aussi une formation sans héros, par quantité de troupes, pour que les nombres restent exacts.
 Enregistrer ta formation de chef de ralliement
 🧮 Utilise Frakinator (https://frakinator.streamlit.app/) pour trouver ton ratio idéal en tant que chef. Il prend aussi en compte le Talent de Valora (points de dégâts supplémentaires lors de la chasse à l'ours, valable uniquement pour elle-même).
 💡 Pourquoi enregistrer par ratio et non par quantité : Valora augmente ta capacité quand son Affinité monte (Avantage primitif : capacité de déploiement +3 000 à +30 000 ; Danse de la chasse : capacité de ralliement contre l'ours +30 000 à +300 000). Une formation enregistrée par ratio remplit toujours ton maximum actuel, une enregistrée par quantité reste bloquée aux anciens chiffres.
 Prépare ta formation de chef (par exemple BT1) : héros principal, 2e et 3e héros, et tes troupes.
 En enregistrant, coche Save by Troop Ratio (enregistrer par ratio de troupes).
-Enregistrer tes formations de participant
-Prépare tes formations de participation (BT2–BT5) : premier héros de la liste approuvée, puis exactement 9 000 infanterie, 9 000 cavalerie et 72 000 archers.
-En les enregistrant, coche Save by Troop Quantity (par nombre, pas par ratio) pour que chaque marche fasse exactement 90,000.
+5. Vagues (W1–W4) — quand ouvrir ton propre ralliement
+Ta vague est l'heure à laquelle tu ouvres ton propre ralliement. Elle ne limite pas ce que tu rejoins : rejoins les ralliements de toutes les vagues. Les 45 secondes entre les vagues permettent aux marches qui reviennent de rejoindre à nouveau.
+W1 · 30:00
+W2 · 29:15
+W3 · 28:30
+W4 · 27:45
+Les heures sont le temps restant de la Chasse à l'Ours. BT2 et BT3 n'utilisent que W1–W3.
+Ouvrir son propre ralliement. L'enregistrement est une démonstration, pas l'heure exacte de la vague.
+Répartition des vagues
+tous les autres
+6. Rejoindre dans l'ordre et continuer à tourner
+Ouvre la liste des ralliements et vérifie l'ordre de lancement.
+Rejoins le ralliement qui part ensuite.
+Attends le retour de ta marche.
+Rejoins le ralliement suivant dans l'ordre.
+❌ Ne choisis pas les chefs de ralliement et ne saute aucun ralliement. Les chefs retirent les marches qui rejoignent trop tôt ou dans le désordre — du ralliement seulement, jamais de l'alliance.
+En jeu : ouvrir la liste des ralliements, choisir un ralliement, régler la marche, revenir à la liste. L'attente est raccourcie.
+Liste des ralliements : vérifier l'ordre de lancement.
+Détails du ralliement : vérifier les marches qui ont rejoint.
+Vérifier l'ordre des ralliements.
+Rejoindre un autre ralliement.
+Retirer des marches du ralliement (du ralliement seulement).
+Une marche revient et rejoint à nouveau.
+7. Liste de contrôle rapide
+Retirer les étoiles des chefs de ralliement.
+Ouvrir ton ralliement à ta vague.
+Rejoindre avec 90,000 troupes, 10:10:80, un héros au plus.
+Suivre l'ordre des ralliements.
+Rejoindre à nouveau avec chaque marche qui revient.
 📚 Plus d'infos
 QUAND
 Tous les 2 jours, à l'heure prévue par votre Alliance.
@@ -354,13 +359,10 @@ Source principale de matériaux d'Équipement de héros (Marteaux de Forge) et d
 PRÉPARATION
 Mettez à jour vos formations de troupe avant chaque Chasse à l'Ours.
 Rappelez les troupes en collecte avant le début de l'événement.
-N'oubliez pas : pendant les 5 à 7 dernières minutes, tout le monde devrait lancer un ralliement. Cela libère davantage de places pour les joueurs dont les troupes reviennent et permet un dernier coup de collier de dégâts.
-Formation de troupe : 20-40-40 %. En Gen 3, les F2P obtiennent leur premier héros avec un équipement exclusif de ralliement (Petra). Essayez des nombres équilibrés d'Archers et de Cavalerie, car Petra améliore beaucoup les Archers. Les stats d'Archer restent les plus basses sans Archer SSR. Si vous débloquez la Cavalerie T10, la compétence T10 s'accorde bien avec les stats de Petra. Si vous débloquez la Cavalerie T3, Petra devient encore plus forte, car sa 3e compétence fonctionne très bien avec leurs stats.
 (see guide #formations-rally-tips)
-À UTILISER AVEC PRUDENCE
-⚠️ Héros à dégâts basés sur une probabilité : effets puissants, mais ils ne se cumulent PAS. N'utilisez qu'UN SEUL de ces héros dans un même ralliement : Marlin, Zoé, Jaeger, Petra. ❌ N'envoie pas Petra en participant.
-🔗 En savoir plus : https://www.kingshotguide.org/guide/kingshort-bear-hunt-rally-host-heroes
-[joiners] Chenko | lethality | Amane | attack | Yeonwoo | lethality | Amadeus | lethality
+👻 Stratégie, enregistrements et vidéo par BOO (NEXUS · Royaume 2189).
+[waves] BT1 | W1 · 30:00 | Nia, Hades, Onion, Freez Toon, Kyking | W2 · 29:15 | BigBen, Luffy, Boo, Scervany, ELR | W3 · 28:30 | Queen, Purpand, Mark, Percival, Meow | W4 · 27:45 | Kayster, Raccoon | BT2 | W1 · 30:00 | Mamba, Garnet, Noctis, Blues, Firebaugh | W2 · 29:15 | Flip, Conan, Anubis, Otoki, Dawn, Lord Ellie | W3 · 28:30 | Sparrow, L, kuja jay, Zoe, W@rmhug | BT3 | W1 · 30:00 | Almost, Aloha, ARMADA, Cheggy, ASHISH | W2 · 29:15 | Ezio, Dante, Cap Toon, Uigu, Thor | W3 · 28:30 | ZYA, ABUOmar, LTown070, MARKysss
+[joiners] Chenko | lethality | Yeonwoo | lethality | Amane | attack | Hilde
 [leaders] best | Amadeus | Jabel | Quinn | 30-30-40 | alt | Helga | Jabel | Quinn | 20-40-40 | f2p | Howard | Jabel | Quinn | 30-30-40 | best | Amadeus | Hilde | Marlin | 20-30-50 | alt | Helga | Jabel | Marlin | 20-30-50 | f2p | Zoé | Jabel | Quinn | 30-30-40 | n1 | Amadeus | Petra | Marlin | 20-30-50 | n2 | Zoé | Petra | Quinn | 20-40-40 | n3 | Helga | Petra | Marlin | 10-20-70 | best | Amadeus | Petra | Rosa | 10-10-80 | alt | Helga | Petra | Rosa | 10-10-80 | f2p | Zoé | Petra | Rosa | 10-10-80 | best | Amadeus
 
 ### GUIDE #swordland-showdown — Choc du Glaive

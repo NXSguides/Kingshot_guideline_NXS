@@ -286,38 +286,17 @@ Updates kommen automatisch – keine Neuinstallation nötig.
 Je nach Handy und Systemversion können die Tasten etwas anders heißen.
 
 ### GUIDE #bear-hunt — Bärenjagd
-🐻 NXS-Bärenjagd — so macht NXS die Bärenjagd: starke Helden, koordinierte Rallys, genaues Timing und maximaler Allianzschaden.
-1. Helden für die Jagdfalle — Gen 3
-Rally-Leiter — freigegebene Trupp Formationen
-GEN 1
-GEN 2
-GEN 3
-GEN 4
-GEN 5
-Infanterie ist hier oft am stärksten, weil Amadeus stark ist; eine etwa gleiche Aufteilung mit etwas mehr Bogenschützen funktioniert am besten.
-Für Spieler ohne Amadeus — so bleibt Amadeus frei, um fremde Rallys zu joinen.
-F2P-Spieler sollten immer ihre drei stärksten verfügbaren Helden als Anführer nehmen.
-Marlin steigert den Schaden durch seine Rally-exklusive Tödlichkeitsausrüstung; Infanterie bleibt Amadeus oder Helga.
-Quinn statt Marlin, wenn Marlin noch nicht stark genug ist; Helga nur, wenn Amadeus noch nicht voll ausgerüstet ist.
-Noch kein F2P-Bogenschützenheld mit Rally-Ausrüstung, daher bleiben Bogenschützen der schwächste Stat.
-Truppenaufstellung: 10-20-70%. Nur wenn Helga und ihr Element beide maximiert sind.
-So viele (idealerweise maxed) Bogenschützen wie möglich; Rosas 3. Skill kann den Bogenschützen-Gesamtschaden um 30% steigern.
-Helga nehmen, wenn ihr Stern-/Ausrüstungsgrad über Amadeus liegt.
-Gleiche Idee wie die Alternative — Rosas 3. Skill glänzt am stärksten in bogenschützenlastigen Formationen.
-Die übrigen Anführer-Plätze sind noch nicht veröffentlicht.
-Teilnehmer — freigegebene erste Helden
-❌ Schick Petra nicht als Teilnehmer. Setz einen freigegebenen Helden auf den ersten Platz oder schick keinen Helden.
-Rally-Leiter: Werte und Ausrüstung aller 3 Helden zählen.
-Teilnehmer: Nur die Expeditionsfähigkeit deines ersten Helden zählt, je höher die Stufe, desto besser. Ihre Ausrüstung zählt nicht, deine eigenen Werte auch nicht. Wichtig sind Truppentyp, Stufe und Verhältnis.
-Mit dem Limit von 90,000 kannst du nur den ersten Helden schicken und die anderen Plätze leer lassen. Die anderen Helden erhöhen nur die Einsatzkapazität.
-2. Truppen für Teilnehmer
-Alle Teilnehmer schicken pro Rally genau 90,000 Truppen. Ideal ist 10:10:80, wenn möglich, mit Schwerpunkt auf Bogenschützen.
-Infanterie 9.000 (10 %) · Kavallerie 9.000 (10 %) · Bogenschütze 72.000 (80 %)
-90,000 Truppen sind Pflicht. 10:10:80 ist ideal, aber keine Pflicht.
-Speichere deine Teilnahme-Formationen vor der Bärenjagd, damit du Rallys schnell und effizient beitreten kannst.
-3. Regeln für eingeteilte Rally-Leiter
-⏱️ NXS teilt für jede Jagdfalle Rally-Leiter ein. Sie stehen im inneren Kreis um die Falle und starten in zwei Wellen: Welle 1 bei 0:00 (zum Start) und Welle 2 bei 0:45 (45 Sekunden später).
-Starte dein Rally zu deiner Zeit mit einer freigegebenen Formation und deinen maximalen Truppen. Wenn du bei anderen mitmachst, gilt wie für alle das Limit von 90,000.
+🐻 NXS Bärenjagd — die Fließband-Strategie. Jeder eröffnet zu einer festen Zeit eine Rally und tritt den anderen Rallys in der Reihenfolge bei, in der sie erscheinen. So kommen Chenko- und Bogenschützen-Märsche schneller zurück, treten mehr Rallys bei und machen mehr Schaden.
+🎬 Der ganze Guide als Video (3:26, Englisch und Koreanisch).
+1. Sterne bei den Rally-Anführern entfernen
+Schalte vor der Bärenjagd den ★ bei jedem Rally-Anführer aus. Die Rally eines Anführers mit Stern springt an die Spitze der Liste, und die Startreihenfolge geht verloren.
+★ an: Die Rally rückt nach oben. ☆ aus: Die Liste behält die Startreihenfolge.
+2. Deine eigene Rally
+Helden: Amadeus, Zoe oder eine voll ausgebaute Helga, dazu Petra und Marlin.
+Ausrüstung: deine beste.
+Truppen: kein Limit in deiner eigenen Rally.
+Nicht genug Bogenschützen?
+Nur in deiner eigenen Rally: 3 Helden und 1 Infanterie, keine Kavallerie und keine Bogenschützen. Deine Bogenschützen bleiben frei für andere Rallys.
 Dein Rally verwalten
 Prüfe Helden und Truppenzahl aller Teilnehmer:
 Falscher erster Held: Spieler kicken und bitten, richtig neu beizutreten.
@@ -330,22 +309,48 @@ Tippe auf die Zeile eines Spielers, um Details zu öffnen.
 Drück den türkisen Pfeil nach oben, um den Spieler ganz nach oben zu schieben.
 Schieb weitere wichtige Teilnehmer nach oben. Der zuletzt geschobene steht ganz oben.
 Prüfe die finalen Top 4: Ziel sind zwei starke Chenko und zwei starke Amane.
-4. Regeln für alle Teilnehmer
-Genau 90,000 Truppen in jedem Teilnahme-Marsch.
-Ideales Verhältnis 10:10:80, wenn möglich: 9.000 Infanterie, 9.000 Kavallerie, 72.000 Bogenschützen (ideal, keine Pflicht).
-Erster Held: Chenko, Amane, Yeonwoo, Amadeus oder kein Held. Schick Petra nicht als Teilnehmer.
-Formationen vorher speichern, bevor die Bärenjagd beginnt.
-Eingeteilte Rally-Leiter: maximale Truppen im eigenen Rally, aber 90,000 beim Mitmachen bei anderen.
-Keine eigenen Rallys in der Hauptphase: tritt den eingeteilten NXS-Rallys bei, statt selbst zu starten.
-⏰ 6:30 übrig — letzte Rally-Phase: Alle Teilnehmer dürfen jetzt eigene Rallys mit ihren 3 stärksten Helden starten. Das ist die einzige Ausnahme von der Regel, keine eigenen Rallys zu starten.
+3. Einer Rally beitreten — 90,000 Truppen
+Höchstens ein Held pro Marsch: Chenko, Yeonwoo, Amane, Hilde oder kein Held.
+Infanterie 9.000 (10 %) · Kavallerie 9.000 (10 %) · Bogenschütze 72.000 (80 %)
+Valoras „Vorteil des Wilden“ vergrößert deine Schwadron nur während der Bärenjagd. Stelle Truppenzahl und Verhältnis für die Bärenjagd separat ein, sonst liegt der Marsch über 90,000.
+4. Formationen speichern
+Stell deine Teilnahme-Formationen ein (BT2–BT5): erster Held aus der freigegebenen Liste, dann genau 9.000 Infanterie, 9.000 Kavallerie und 72.000 Bogenschützen.
+Hak beim Speichern Save by Troop Quantity an (nach Truppenzahl, nicht nach Verhältnis), damit jeder Marsch genau 90,000 hat.
+Speichere zusätzlich eine Formation ohne Helden, nach Truppenanzahl, damit die Zahlen genau bleiben.
 Rally-Leiter-Formation speichern
 🧮 Nutze Frakinator (https://frakinator.streamlit.app/), um dein ideales Verhältnis als Leiter zu finden. Er berücksichtigt auch Valoras Talent (Bärenjagd-Schadenspunkte, wirkt nur für sich selbst).
 💡 Warum nach Verhältnis statt nach Menge speichern: Valora erhöht deine Kapazität mit steigender Affinität (Vorteil des Wilden: Einsatzkapazität +3.000 bis +30.000; Tanz der Jagd: Rally-Kapazität gegen den Bären +30.000 bis +300.000). Nach Verhältnis gespeichert füllt die Formation immer dein aktuelles Maximum, nach Menge bleibt sie bei den alten Zahlen.
 Stell deine Rally-Leiter-Formation ein (z. B. BT1): Anführer, 2. und 3. Held und deine Truppen.
 Hak beim Speichern Save by Troop Ratio (nach Truppenverhältnis speichern) an.
-Teilnahme-Formationen speichern
-Stell deine Teilnahme-Formationen ein (BT2–BT5): erster Held aus der freigegebenen Liste, dann genau 9.000 Infanterie, 9.000 Kavallerie und 72.000 Bogenschützen.
-Hak beim Speichern Save by Troop Quantity an (nach Truppenzahl, nicht nach Verhältnis), damit jeder Marsch genau 90,000 hat.
+5. Wellen (W1–W4) — wann du deine eigene Rally eröffnest
+Deine Welle ist die Zeit, zu der du deine eigene Rally eröffnest. Sie begrenzt nicht, wo du beitrittst: Tritt den Rallys jeder Welle bei. Die 45 Sekunden zwischen den Wellen lassen zurückkehrende Märsche wieder beitreten.
+W1 · 30:00
+W2 · 29:15
+W3 · 28:30
+W4 · 27:45
+Die Zeiten sind die verbleibende Zeit der Bärenjagd. BT2 und BT3 nutzen nur W1–W3.
+Die eigene Rally eröffnen. Die Aufnahme ist eine Vorführung, nicht die genaue Wellenzeit.
+Wellen-Zuteilung
+alle anderen
+6. Der Reihe nach beitreten und weiter rotieren
+Öffne die Rally-Liste und prüfe die Startreihenfolge.
+Tritt der Rally bei, die als nächste startet.
+Warte, bis dein Marsch zurück ist.
+Tritt der nächsten Rally in der Reihenfolge bei.
+❌ Such dir keine Rally-Anführer aus und überspringe keine Rally. Rally-Anführer entfernen Märsche, die zu früh oder außer der Reihe beitreten — nur aus der Rally, nie aus der Allianz.
+Echtes Spiel: Rally-Liste öffnen, Rally wählen, Marsch einstellen, zurück zur Liste. Die Wartezeit ist gekürzt.
+Rally-Liste: Startreihenfolge prüfen.
+Rally-Details: beigetretene Märsche prüfen.
+Die Rally-Reihenfolge prüfen.
+Einer weiteren Rally beitreten.
+Märsche aus der Rally entfernen (nur aus der Rally).
+Ein Marsch kehrt zurück und tritt wieder bei.
+7. Kurze Checkliste
+Sterne bei den Rally-Anführern entfernen.
+Die eigene Rally in deiner Welle eröffnen.
+Mit 90,000 Truppen, 10:10:80 und höchstens einem Helden beitreten.
+Die Rally-Reihenfolge einhalten.
+Mit jedem zurückkehrenden Marsch wieder beitreten.
 📚 Mehr Infos
 WANN
 Alle 2 Tage zur geplanten Zeit eurer Allianz.
@@ -354,13 +359,10 @@ Hauptquelle für Heldenausrüstungs-Material (Forgehammer) und Verbesserungs-XP.
 VORBEREITUNG
 Aktualisiert eure Trupp Formationen vor jeder Bärenjagd.
 Ruft sammelnde Truppen vor Eventbeginn zurück.
-In den letzten 5–7 Minuten sollte jeder einen Rally starten. So entstehen mehr Plätze für Spieler, deren Truppen zurückkehren — für den finalen Schadensschub.
-Erster F2P-Held mit Rally-Ausrüstung (Petra); Bogenschützen bleiben am schwächsten, maxed Kavallerie passt aber gut zu Petra. Wenn du T3-Kavallerie freischaltest, wird Petra noch stärker, weil ihre 3. Fertigkeit sehr gut zu deren Werten passt.
 (see guide #formations-rally-tips)
-MIT VORSICHT VERWENDEN
-⚠️ Helden mit zufallsbasiertem Schaden: starke Effekte, aber sie stapeln sich NICHT. Setze nur EINEN dieser Helden in derselben Rally ein: Marlin, Zoe, Jaeger, Petra. ❌ Schick Petra nicht als Teilnehmer.
-🔗 Mehr dazu: https://www.kingshotguide.org/guide/kingshort-bear-hunt-rally-host-heroes
-[joiners] Chenko | lethality | Amane | attack | Yeonwoo | lethality | Amadeus | lethality
+👻 Strategie, Aufnahmen und Video von BOO (NEXUS · Königreich 2189).
+[waves] BT1 | W1 · 30:00 | Nia, Hades, Onion, Freez Toon, Kyking | W2 · 29:15 | BigBen, Luffy, Boo, Scervany, ELR | W3 · 28:30 | Queen, Purpand, Mark, Percival, Meow | W4 · 27:45 | Kayster, Raccoon | BT2 | W1 · 30:00 | Mamba, Garnet, Noctis, Blues, Firebaugh | W2 · 29:15 | Flip, Conan, Anubis, Otoki, Dawn, Lord Ellie | W3 · 28:30 | Sparrow, L, kuja jay, Zoe, W@rmhug | BT3 | W1 · 30:00 | Almost, Aloha, ARMADA, Cheggy, ASHISH | W2 · 29:15 | Ezio, Dante, Cap Toon, Uigu, Thor | W3 · 28:30 | ZYA, ABUOmar, LTown070, MARKysss
+[joiners] Chenko | lethality | Yeonwoo | lethality | Amane | attack | Hilde
 [leaders] best | Amadeus | Jabel | Quinn | 30-30-40 | alt | Helga | Jabel | Quinn | 20-40-40 | f2p | Howard | Jabel | Quinn | 30-30-40 | best | Amadeus | Hilde | Marlin | 20-30-50 | alt | Helga | Jabel | Marlin | 20-30-50 | f2p | Zoe | Jabel | Quinn | 30-30-40 | n1 | Amadeus | Petra | Marlin | 20-30-50 | n2 | Zoe | Petra | Quinn | 20-40-40 | n3 | Helga | Petra | Marlin | 10-20-70 | best | Amadeus | Petra | Rosa | 10-10-80 | alt | Helga | Petra | Rosa | 10-10-80 | f2p | Zoe | Petra | Rosa | 10-10-80 | best | Amadeus
 
 ### GUIDE #swordland-showdown — Schwertland-Showdown
