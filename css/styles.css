@@ -238,6 +238,7 @@ select.lang-sel option { color: #1f1a14; background: #fff; }
 }
 
 .callout a { color: var(--accent); }
+a.xlink { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }   /* links inside guide text: the site's own colour, readable in the dark theme too (was the browser's blue) */
 
 /* fold block: details most readers don't need yet, closed until tapped */
 details.fold { border: 1px solid var(--rule); border-radius: 12px; margin: 12px 0; background: var(--panel-2); }

@@ -314,10 +314,13 @@ function richRaw(str) {
     .replace(/\[\[table:([\w./-]+\.json)\]\]/g, (m, src) => `<div class="ann-bt" data-src="${src}"></div>`)   // ⚔️🔱 battle table in the reader's language (js/battle-table.js)
     .replace(/\[\[video:([\w./-]+\.mp4)\]\]/g, (m, src) => `<video class="ann-img" controls playsinline preload="metadata" src="${src}" style="display:block;max-width:100%;max-height:70vh;margin:8px 0;background:#000"></video>`)
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-    .replace(/(https?:\/\/[^\s<]+)/g, (m, url) => {
+    .replace(/https?:\/\/[A-Za-z0-9\-._~:\/?#@!$&'()*+,;=%]+/g, (m) => {
+      /* A link is ASCII only and ends before closing punctuation (2026-12-11: in Chinese text "（https://…/）算出…" the bracket and the whole rest of the
+         sentence became part of the link, because Chinese has no space after it). */
+      const cut = (m.match(/[.,;:!?'"]+$|\)+$/) || [""])[0], tail = cut && !(cut[0] === ")" && m.includes("(")) ? cut : "", url = tail ? m.slice(0, -tail.length) : m;
       // Long links wrap instead of running off the screen; "https://" and the trailing "/" are hidden
       const shown = url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
-      return `<a href="${url}" target="_blank" rel="noopener" style="overflow-wrap:anywhere;word-break:break-word">${shown}</a>`;
+      return `<a class="xlink" href="${url}" target="_blank" rel="noopener" style="overflow-wrap:anywhere;word-break:break-word">${shown}</a>${tail}`;
     });
 }
 
