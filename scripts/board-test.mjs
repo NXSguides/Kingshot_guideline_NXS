@@ -27,7 +27,7 @@ const board = (b) => { const ok = (o) => ({ ok: true, token: "t", stamp: ++stamp
   if (b.op === "order") { const t = T.get(b.id); const sib = [...T.values()].filter((x) => t.par ? x.par === t.par && !!x.act === !!t.act && !!x.dec === !!t.dec : !x.par && x.pin).sort((x, y) => ((x.ord ?? 1e9) - (y.ord ?? 1e9)) || y.last - x.last);
     const i = sib.indexOf(t), j = i + (b.dir < 0 ? -1 : 1); if (j >= 0 && j < sib.length) { [sib[i], sib[j]] = [sib[j], sib[i]]; sib.forEach((x, k) => { x.ord = k; }); } return ok({ topic: t.par ? thread(t.par) : null }); }
   if (b.op === "chk") { const t = T.get(b.id); t.chk = t.chk || []; const it = t.chk.find((c) => c.id === b.item);
-    if (b.do === "add") t.chk.push({ id: rid(), t: b.text, at: 1, by: ME.id }); else if (b.do === "tick") { if (b.on) { it.d = Date.now(); it.dby = ME.id; } else { delete it.d; delete it.dby; } } else if (b.do === "note") it.note = b.note; else if (b.do === "del") t.chk = t.chk.filter((c) => c !== it);
+    if (b.do === "add") t.chk.push({ id: rid(), t: b.text, at: 1, by: ME.id }); else if (b.do === "tick") { if (b.on) { it.d = Date.now(); it.dby = ME.id; } else { delete it.d; delete it.dby; } } else if (b.do === "note") it.note = b.note; else if (b.do === "edit") { it.t = b.text; delete it.tr; } else if (b.do === "del") t.chk = t.chk.filter((c) => c !== it);
     return ok({ topic: thread(b.id) }); }
   if (b.op === "chkset") { const t = T.get(b.id); for (const [l, m] of Object.entries(b.tr)) for (const [k, v] of Object.entries(m)) { const c = (t.chk || []).find((x) => x.id === k); if (c) { c.tr = { ...(c.tr || {}), [l]: v }; if (b.src) c.src = b.src; } } return ok({ topic: thread(b.id) }); }
   if (b.op === "chktr") { const t = T.get(b.id); for (const c of t.chk || []) if (c.src && c.src !== b.to) c.tr = { ...(c.tr || {}), [b.to]: "TR " + c.t }; return ok({ topic: thread(b.id) }); }
@@ -66,13 +66,17 @@ await must("edit: the box has its own 🌐 tick (off), saving asks for no transl
   await page.click("#bd_first [data-save]"); await page.waitForTimeout(500); if (!EDITS.length || EDITS.at(-1).tx !== false || EDITS.at(-1).txc !== 1) return false; if (!(await page.$("#bd_first [data-edold] [data-retx]"))) return false;
   await page.click("#bd_first [data-edit]"); await page.waitForTimeout(300); await page.check("#bd_first [data-edtx]"); await page.click("#bd_first [data-save]"); await page.waitForTimeout(500);
   return EDITS.at(-1).tx === true && EDITS.at(-1).txc === 1 && !(await page.$("#bd_first [data-edold]")); });
-await must("to decide: add two lines, tick one (1/2 + who), note a result, remove the other (twice); a line in another language gets 🌐 and is translated", async () => {
+await must("to decide: add two lines, tick one (1/2 + who), note a result, edit a line, remove the other (twice); a line in another language gets 🌐 and is translated", async () => {
   for (const x of ["L2 time", "Who coordinates"]) { await page.fill("#bd_chkNew", x); await page.click("#bd_chkAdd button"); await page.waitForTimeout(400); }
   if ((await page.$$("#bd_chk .bd-ck")).length !== 2) return false;
   await page.check("#bd_chk .bd-ck:nth-of-type(1) [data-cktick]"); await page.waitForTimeout(500);
   if (!/1\/2/.test(await txt("#bd_chk h3")) || !/Smoke/.test(await txt("#bd_chk .bd-ck.on .bd-ckmeta"))) return false;
   await page.click("#bd_chk .bd-ck.on [data-cknote]"); await page.fill("#bd_chk [data-cknote-in]", "stays 02:00 UTC"); await page.press("#bd_chk [data-cknote-in]", "Enter"); await page.waitForTimeout(500);
   if (!/stays 02:00 UTC/.test(await txt("#bd_chk .bd-cknote"))) return false;
+  await page.click("#bd_chk .bd-ck.on [data-ckedit]"); await page.fill("#bd_chk [data-ckedit-in]", "L2 time"); await page.press("#bd_chk [data-ckedit-in]", "Enter"); await page.waitForTimeout(400);
+  await page.click("#bd_chk .bd-ck:not(.on) [data-ckedit]"); if ((await page.inputValue("#bd_chk [data-ckedit-in]")) !== "Who coordinates") return false;
+  await page.fill("#bd_chk [data-ckedit-in]", "Who is the coordinator"); await page.press("#bd_chk [data-ckedit-in]", "Enter"); await page.waitForTimeout(500);
+  if (!/Who is the coordinator/.test(await txt("#bd_chk .bd-ck:not(.on) .bd-ckt"))) return false;
   await page.click("#bd_chk .bd-ck:not(.on) [data-ckdel]"); await page.waitForTimeout(200); if ((await page.$$("#bd_chk .bd-ck")).length !== 2) return false;
   await page.click("#bd_chk .bd-ck:not(.on) [data-ckdel]"); await page.waitForTimeout(500);
   if (!((await page.$$("#bd_chk .bd-ck")).length === 1 && /1\/1/.test(await txt("#bd_chk h3")))) return false;
