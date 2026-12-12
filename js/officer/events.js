@@ -404,23 +404,20 @@ EVENTS["officer-project"] = { emoji: "🎖️", en: "Officer Project", zh: "士�
    running again 11/17–11/18 (Sherry 2026-11-18) → every 14 days, 2 days. Points: a beast 1, a Terror rally 3 (guide site). */
 EVENTS["defeat-nearby-beasts"] = { emoji: "🐺", en: "Defeat nearby beasts", zh: "清理野獸", noGuide: true, start: "2026-11-03", every: 14, days: 2,
   note: "Every 2 weeks, 2 days · 1 point per beast (10 stamina), 3 per Terror rally (25 stamina)", noteZh: "每 2 週一次，2 天 · 打一隻野獸 1 分（10 體力），集結打恐怖獸 3 分（25 體力）" };
+/* Sign-up flow for Swordland Showdown and Tri-Alliance Clash (R4 meeting 2026-12-12, Sherry: "the old flow becomes this, nothing more"):
+   days 1–2 members vote for the time · days 3–4 members submit a Battle Request · deadline 3 hours before reset, after it R4 add no more combatants.
+   Times: Swordland 14 UTC and 19 UTC · Tri-Alliance Clash 14 UTC and 2 UTC. The old lists (legion assignment by R4, attendance reminder, role planning) are gone. */
 const SWORDLAND_TODO = [
-  { due: 0, post: 1, en: "Voting phase: set up an alliance poll to confirm 100% attendance for the fixed time windows.",
-            zh: "投票階段：發聯盟投票，確認誰在固定的時段 100% 能參加。" },
-  { due: 2, en: "Registration phase: based on the voting, assign each confirmed member to a Legion.",
-            zh: "報名階段：依投票結果，把每位確認參加的成員分到軍團。" },
-  { due: 3, post: 1, en: "Reminder: ask everyone to check their assigned Legion and time and confirm 100% attendance — it affects matchmaking and roles.",
-            zh: "提醒：請大家確認自己被分到的軍團和時間，並確認 100% 能參加，這會影響配對和職責分配。" },
-  { due: 4, ranking: 1, post: 1, en: "Planning phase: assign roles (Attacker, Defender, Joiner) to Legion 1 and Legion 2.",
-                                  zh: "規劃階段：分配軍團 1 和軍團 2 的職責（Attacker、Defender、Joiner）。" },
+  { due: 0, post: 1, en: "Days 1–2, vote: remind all members to vote for the time (14 UTC and 19 UTC).",
+            zh: "第 1–2 天，投票：提醒所有成員投票選時間（UTC 14:00 和 19:00）。" },
+  { due: 2, post: 1, en: "Days 3–4, Battle Request: remind all members to submit their Battle Request. Deadline: 3 hours before reset — after that R4 will not add any more combatants.",
+            zh: "第 3–4 天，參戰申請：提醒所有成員送出參戰申請。截止時間：重置前 3 小時，之後 R4 不再加人。" },
 ];
 const TAC_TODO = [
-  { due: 0, post: 1, en: "Voting phase: set up an alliance poll to find out who can 100% attend.", zh: "投票階段：發聯盟投票，確認誰 100% 能參加。" },
-  { due: 2, en: "Sign-up phase: split confirmed players into Legion 1 and Legion 2 (separate time slots) so both have enough reliable players — don't put every strong account in one group.",
-            zh: "報名階段：把確認參加的人分到軍團 1、軍團 2（不同時段），兩邊都要有足夠可靠的人，不要把強的帳號全放同一組。" },
-  { due: 3, post: 1, en: "Reminder: ask everyone to check their assigned Legion and time and confirm 100% attendance — it affects matchmaking and roles.",
-            zh: "提醒：請大家確認自己的軍團和時間，並確認 100% 能參加，這會影響配對和職責分配。" },
-  { due: 4, ranking: 1, post: 1, en: "Planning phase: assign roles to Legion 1 and Legion 2 and post the plan.", zh: "規劃階段：分配軍團 1、軍團 2 的職責並發公告。" },
+  { due: 0, post: 1, en: "Days 1–2, vote: remind all members to vote for the time (14 UTC and 2 UTC).",
+            zh: "第 1–2 天，投票：提醒所有成員投票選時間（UTC 14:00 和 02:00）。" },
+  { due: 2, post: 1, en: "Days 3–4, Battle Request: remind all members to submit their Battle Request. Deadline: 3 hours before reset — after that R4 will not add any more combatants.",
+            zh: "第 3–4 天，參戰申請：提醒所有成員送出參戰申請。截止時間：重置前 3 小時，之後 R4 不再加人。" },
 ];
 const VV_TODO = [
   { due: -1, post: 1, en: "R4/R5 start Viking Vengeance: pick a time that suits members and announce it beforehand (UTC), so everyone can return troops, prepare reinforcements and stay online for the important waves.",
@@ -439,7 +436,7 @@ const MOBILIZATION_TODO = [
 ];
 const BEAR_TODO = [];   // Bear Hunt repeats by itself — nothing for officers to do unless the time changes
 /* built-in lists that replace an already-saved list once (bump the number to push a new version) */
-const TODO_PUSH = { "call-of-sovereign": [1, () => TODO["call-of-sovereign"]], "swordland-showdown": [8, () => SWORDLAND_TODO], "tri-alliance-clash": [1, () => TAC_TODO], "viking-vengeance": [1, () => VV_TODO],
+const TODO_PUSH = { "call-of-sovereign": [1, () => TODO["call-of-sovereign"]], "swordland-showdown": [9, () => SWORDLAND_TODO], "tri-alliance-clash": [2, () => TAC_TODO], "viking-vengeance": [1, () => VV_TODO],
   "sanctuary-battle": [1, () => SANCTUARY_TODO], "alliance-mobilization": [1, () => MOBILIZATION_TODO], "bear-hunt": [2, () => BEAR_TODO], "wavebound-voyage": [1, () => VOYAGE_TODO] };
 // What officers need to do. due: days relative to the event's first day (−1 = the day before).
 const VOYAGE_TODO = [
@@ -448,7 +445,7 @@ const VOYAGE_TODO = [
 const TODO = {
   "wavebound-voyage": VOYAGE_TODO,
   "viking-vengeance": VV_TODO,
-  // in-game phases: voting 2 days (day 0–1) · registration 2 days (day 2–3, R4 picks time + roster) · matchmaking 2 days (day 4–5) · battle 1 h (day 6)
+  // in-game phases: voting 2 days (day 0–1) · registration 2 days (day 2–3: members submit a Battle Request) · matchmaking 2 days (day 4–5) · battle 1 h (day 6)
   "swordland-showdown": SWORDLAND_TODO,
   "tri-alliance-clash": TAC_TODO,
   "cesares-fury": [
