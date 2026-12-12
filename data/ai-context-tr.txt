@@ -77,6 +77,7 @@ IDN/idn
 🪖 Topyekün sırasında (istisna): çadırlardaki (kamplardaki) NAP birliklerine saldırılabilir. Kaynak toplayan NAP birliklerine saldırılamaz.
 🏳️ Karakollar için savaşılabilir — ama şehir yakmak, kaynak noktalarına vurmak ve karakol bölgesine geçişi engellemek yok.
 🏛️ Tapınaklar ve Kaleler NAP 5 arasında paylaşılır veya sırayla kullanılır.
+🔀 Savaşlar için başka ittifaka geçmek yok. Kendi farm ve akademi ittifakların bunun dışındadır.
 ⚠️ İHLALLER
 1.: yönetimden uyarı.
 2. (uyarıdan sonra yeni ihlal): ittifaktan atılma.

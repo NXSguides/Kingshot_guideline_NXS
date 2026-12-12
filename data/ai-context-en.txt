@@ -77,6 +77,7 @@ IDN/idn
 🪖 During All Out (exception): NAP troops in tents (encampments) can be attacked. NAP troops that are gathering cannot.
 🏳️ Outposts can be fought over — but no city burning, no hitting resource nodes, and no blocking access to an outpost zone.
 🏛️ Sanctuarys and Fortresses are shared or rotated among NAP 5.
+🔀 No hopping to another alliance for battles. Your own farm and academy alliances are exempt.
 ⚠️ VIOLATIONS
 1st: a warning from leadership.
 2nd (another violation after a warning): kicked from the alliance.

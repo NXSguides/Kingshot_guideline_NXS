@@ -77,6 +77,7 @@ IDN/idn
 🪖 Während Aufs Ganze (Ausnahme): NAP-Truppen in Zelten (Lagern) dürfen angegriffen werden. Sammelnde NAP-Truppen nicht.
 🏳️ Außenposten dürfen umkämpft werden — aber keine Städte verbrennen, keine Ressourcenfelder angreifen und den Zugang zu einer Außenpostenzone nicht blockieren.
 🏛️ Heiligtümer und Festungen werden unter den NAP 5 geteilt oder abwechselnd genutzt.
+🔀 Kein Wechsel in eine andere Allianz für Kämpfe. Die eigenen Farm- und Akademie-Allianzen sind ausgenommen.
 ⚠️ VERSTÖSSE
 1.: Verwarnung durch die Leitung.
 2. (erneuter Verstoß nach Verwarnung): Rauswurf aus der Allianz.

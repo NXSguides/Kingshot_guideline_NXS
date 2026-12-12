@@ -77,6 +77,7 @@ IDN/idn
 🪖 Selama Serangan Penuh (pengecualian): pasukan NAP di tenda (perkemahan) boleh diserang. Pasukan NAP yang sedang mengumpulkan tidak boleh.
 🏳️ Pos Terdepan boleh diperebutkan — tapi tidak boleh membakar kota, menyerang titik sumber daya, atau menghalangi akses ke zona Pos Terdepan.
 🏛️ Sanctuary dan Benteng dibagi atau digilir di antara NAP 5.
+🔀 Dilarang pindah-pindah aliansi untuk pertempuran. Aliansi farm dan akademi milik sendiri dikecualikan.
 ⚠️ PELANGGARAN
 Ke-1: peringatan dari pimpinan.
 Ke-2 (melanggar lagi setelah diperingatkan): dikeluarkan dari aliansi.

@@ -77,6 +77,7 @@ IDN/idn
 🪖 Durante o Vai com Tudo (exceção): tropas do NAP em tendas (acampamentos) podem ser atacadas. Tropas do NAP que estão coletando, não.
 🏳️ Postos Avançados podem ser disputados — mas sem queimar cidades, sem atacar pontos de recursos e sem bloquear o acesso a uma zona de Posto Avançado.
 🏛️ Santuários e Fortalezas são compartilhados ou revezados entre o NAP 5.
+🔀 Nada de trocar de aliança para batalhas. As suas próprias alianças de farm e academia são exceção.
 ⚠️ PUNIÇÕES
 1ª: aviso da liderança.
 2ª (nova violação após aviso): expulso da aliança.

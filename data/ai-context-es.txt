@@ -77,6 +77,7 @@ IDN/idn
 🪖 Durante A la batalla (excepción): se puede atacar a las tropas del NAP en tiendas (campamentos). A las tropas del NAP que están recolectando, no.
 🏳️ Los Puestos de Avanzada se pueden disputar — pero sin quemar ciudades, sin atacar puntos de recursos y sin bloquear el acceso a una zona de Puesto de Avanzada.
 🏛️ Los santuarios y los Fuertes se comparten o se rotan entre el NAP 5.
+🔀 No se permite cambiar de alianza para las batallas. Tus propias alianzas de granja y academia quedan exentas.
 ⚠️ SANCIONES
 1.ª: advertencia de los líderes.
 2.ª (otra infracción tras la advertencia): expulsión de la alianza.

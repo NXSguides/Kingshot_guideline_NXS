@@ -77,6 +77,7 @@ IDN/idn
 🪖 Pendant Tous dehors (exception) : les troupes NAP dans des tentes (campements) peuvent être attaquées. Les troupes NAP en train de récolter, non.
 🏳️ Les avant-postes peuvent être disputés — mais pas de ville brûlée, pas d'attaque sur les points de ressources, et pas de blocage de l'accès à une zone d'avant-poste.
 🏛️ Les Sanctuaires et les Forteresses sont partagés ou attribués à tour de rôle entre les NAP 5.
+🔀 Pas de changement d'alliance pour les combats. Vos propres alliances ferme et académie sont exemptées.
 ⚠️ SANCTIONS
 1re : avertissement de la direction.
 2e (nouvelle infraction après avertissement) : exclusion de l'alliance.
