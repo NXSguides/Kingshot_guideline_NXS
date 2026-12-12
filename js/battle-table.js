@@ -73,6 +73,12 @@
     if (!ns.length) return "";
     return `<label class="bt-who">🙋 ${esc(tr("Who are you?", lang))} <select><option value="">${esc(tr("Show everyone", lang))}</option>${ns.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join("")}</select><button type="button" class="bt-all" hidden>👀 ${esc(tr("Show everyone", lang))}</button></label>`;
   }
+  /* 🔥 Tanks (Armada 2026-12-12): one roaming group, not on a building — their names and the explanation */
+  function tkHtml(T, lang) {
+    const L = (Array.isArray(T.tanks) ? T.tanks : []).filter((x) => typeof x === "string" && x);
+    if (!L.length) return "";
+    return `<div class="bt-phase"><div class="bt-pht">🔥 ${esc(tr("Tanks", lang))}</div><div class="bt-grid"><div class="bt-card" data-n="${esc("|" + L.join("|") + "|")}" style="--c:#e9c9b8"><div class="bt-r"><span class="bt-ps">${pills(L, lang)}</span></div>${String(T.tankNote || "").trim() ? `<div class="bt-n">${esc(tr(T.tankNote, lang))}</div>` : ""}</div></div></div>`;
+  }
   function remHtml(rem, lang, title) {
     const L = String(rem || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
     if (!L.length) return "";
@@ -119,8 +125,8 @@
   function html(T, lang) {
     if (!T || !Array.isArray(T.groups)) return "";
     const ev = tr(T.ev === "tri" ? "Tri-Alliance Clash" : "Swordland Showdown", lang);
-    return `<div class="bt-title">${T.ev === "tri" ? "🔱" : "⚔️"} ${esc(ev)}${T.name ? ` <span class="bt-plan">${esc(T.name)}</span>` : ""}</div>` + pickHtml(T.groups, lang)
-      + (T.ev === "tri" ? triHtml(T, lang) : ssHtml(T, lang)) + remHtml(T.rem, lang, tr("Important reminders", lang));
+    return `<div class="bt-title">${T.ev === "tri" ? "🔱" : "⚔️"} ${esc(ev)}${T.name ? ` <span class="bt-plan">${esc(T.name)}</span>` : ""}</div>` + pickHtml([...T.groups, { att: Array.isArray(T.tanks) ? T.tanks : [] }], lang)
+      + (T.ev === "tri" ? triHtml(T, lang) : ssHtml(T, lang) + tkHtml(T, lang)) + remHtml(T.rem, lang, tr("Important reminders", lang));
   }
 
   /* ---- loading: the word list only when a table is on the page ---- */
