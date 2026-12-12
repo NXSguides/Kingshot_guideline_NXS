@@ -90,6 +90,6 @@ function render() {
 }
 async function init() { applyTexts(); $("vw_days").onchange = load; $("vw_reload").onclick = load; await load(); }
 function setLang(l) { lang = l; render(); }
-// guide names for the Pages list come from data/content.js (shared with the Post tab, loaded once)
-OFFICER_PAGES.views = { init: () => loadScripts(["data/content.js"]).then(init, init), applyTexts, setLang };
+// guide names for the Pages list come from data/content-core.js (small; shared with the Post tab, loaded once)
+OFFICER_PAGES.views = { init: () => loadScripts(["data/content-core.js"]).then(init, init), applyTexts, setLang };
 })();

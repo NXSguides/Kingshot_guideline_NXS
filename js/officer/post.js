@@ -1112,6 +1112,12 @@ $("dataKeyBtn").onclick = async () => {
 
 
 
-OFFICER_PAGES.post = { init: () => loadScripts(["data/content.js", "https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"]).then(init), applyTexts, setLang, onShow: () => { if (!$("po_app").hidden) takeCarriedImage(); } };
+/* guide names come from the small data/content-core.js (49 KB), not the whole data/content.js (1.9 MB: on a phone the tab stayed empty, Sherry 2026-12-13);
+   a script that fails to load no longer leaves the tab blank — the page still opens */
+/* {tokens} in the preview: the game words of English + the language being written in (one language file each, ~100 KB, loaded when picked) */
+const langFile = (l) => loadScripts(["data/content-" + (/^[a-z]{2}$/.test(l) ? l : "en") + ".js"]).catch((e) => console.error(e));
+$("srcLang").addEventListener("change", () => langFile($("srcLang").value).then(renderPreview));
+OFFICER_PAGES.post = { init: () => loadScripts(["data/content-core.js"]).catch((e) => console.error(e))
+  .then(() => Promise.all([langFile("en"), langFile(store.lang || "en"), loadScripts(["https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"]).catch((e) => console.error(e))])).then(init), applyTexts, setLang, onShow: () => { if (!$("po_app").hidden) takeCarriedImage(); } };
 
 })();
