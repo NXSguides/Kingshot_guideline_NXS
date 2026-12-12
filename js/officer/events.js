@@ -405,19 +405,19 @@ EVENTS["officer-project"] = { emoji: "🎖️", en: "Officer Project", zh: "士�
 EVENTS["defeat-nearby-beasts"] = { emoji: "🐺", en: "Defeat nearby beasts", zh: "清理野獸", noGuide: true, start: "2026-11-03", every: 14, days: 2,
   note: "Every 2 weeks, 2 days · 1 point per beast (10 stamina), 3 per Terror rally (25 stamina)", noteZh: "每 2 週一次，2 天 · 打一隻野獸 1 分（10 體力），集結打恐怖獸 3 分（25 體力）" };
 /* Sign-up flow for Swordland Showdown and Tri-Alliance Clash (R4 meeting 2026-12-12, Sherry: "the old flow becomes this, nothing more"):
-   days 1–2 members vote for the time · days 3–4 members submit a Battle Request · deadline 3 hours before reset, after it R4 add no more combatants.
+   days 1–2 members vote for the time · days 3–4 members submit a Battle Request · deadline day 4, 3 hours before reset (= 21:00 UTC; Sherry 2026-12-12), after it R4 add no more combatants. Battle Request = 出戰申請 in the game.
    Times: Swordland 14 UTC and 19 UTC · Tri-Alliance Clash 14 UTC and 2 UTC. The old lists (legion assignment by R4, attendance reminder, role planning) are gone. */
 const SWORDLAND_TODO = [
   { due: 0, post: 1, en: "Days 1–2, vote: remind all members to vote for the time (14 UTC and 19 UTC).",
             zh: "第 1–2 天，投票：提醒所有成員投票選時間（UTC 14:00 和 19:00）。" },
-  { due: 2, post: 1, en: "Days 3–4, Battle Request: remind all members to submit their Battle Request. Deadline: 3 hours before reset — after that R4 will not add any more combatants.",
-            zh: "第 3–4 天，參戰申請：提醒所有成員送出參戰申請。截止時間：重置前 3 小時，之後 R4 不再加人。" },
+  { due: 2, post: 1, en: "Days 3–4, Battle Request: remind all members to submit their Battle Request. Deadline: day 4, 3 hours before reset (21:00 UTC) — after that R4 will not add any more combatants.",
+            zh: "第 3–4 天，出戰申請：提醒所有成員送出出戰申請。截止時間：第 4 天重置前 3 小時（UTC 21:00），之後 R4 不再加人。" },
 ];
 const TAC_TODO = [
   { due: 0, post: 1, en: "Days 1–2, vote: remind all members to vote for the time (14 UTC and 2 UTC).",
             zh: "第 1–2 天，投票：提醒所有成員投票選時間（UTC 14:00 和 02:00）。" },
-  { due: 2, post: 1, en: "Days 3–4, Battle Request: remind all members to submit their Battle Request. Deadline: 3 hours before reset — after that R4 will not add any more combatants.",
-            zh: "第 3–4 天，參戰申請：提醒所有成員送出參戰申請。截止時間：重置前 3 小時，之後 R4 不再加人。" },
+  { due: 2, post: 1, en: "Days 3–4, Battle Request: remind all members to submit their Battle Request. Deadline: day 4, 3 hours before reset (21:00 UTC) — after that R4 will not add any more combatants.",
+            zh: "第 3–4 天，出戰申請：提醒所有成員送出出戰申請。截止時間：第 4 天重置前 3 小時（UTC 21:00），之後 R4 不再加人。" },
 ];
 const VV_TODO = [
   { due: -1, post: 1, en: "R4/R5 start Viking Vengeance: pick a time that suits members and announce it beforehand (UTC), so everyone can return troops, prepare reinforcements and stay online for the important waves.",
@@ -436,7 +436,7 @@ const MOBILIZATION_TODO = [
 ];
 const BEAR_TODO = [];   // Bear Hunt repeats by itself — nothing for officers to do unless the time changes
 /* built-in lists that replace an already-saved list once (bump the number to push a new version) */
-const TODO_PUSH = { "call-of-sovereign": [1, () => TODO["call-of-sovereign"]], "swordland-showdown": [9, () => SWORDLAND_TODO], "tri-alliance-clash": [2, () => TAC_TODO], "viking-vengeance": [1, () => VV_TODO],
+const TODO_PUSH = { "call-of-sovereign": [1, () => TODO["call-of-sovereign"]], "swordland-showdown": [10, () => SWORDLAND_TODO], "tri-alliance-clash": [3, () => TAC_TODO], "viking-vengeance": [1, () => VV_TODO],
   "sanctuary-battle": [1, () => SANCTUARY_TODO], "alliance-mobilization": [1, () => MOBILIZATION_TODO], "bear-hunt": [2, () => BEAR_TODO], "wavebound-voyage": [1, () => VOYAGE_TODO] };
 // What officers need to do. due: days relative to the event's first day (−1 = the day before).
 const VOYAGE_TODO = [
