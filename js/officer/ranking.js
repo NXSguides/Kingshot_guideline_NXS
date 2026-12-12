@@ -848,14 +848,14 @@ function tbRender() {
       <div class="tb-cols">${COL_KEYS.filter((k) => k !== "stage").map((k) => `<label><input type="checkbox" data-show="${k}" ${TB.show[k] ? "checked" : ""}><input type="text" data-col="${k}" value="${esc(TB.cols[k])}"></label>`).join("")}</div>
       <label class="row" style="margin-top:8px"><input type="checkbox" data-set="short" ${TB.short ? "checked" : ""}> ${esc(tt("shortNames"))}</label>
     </details>
+    ${tkHtml()}
+    ${togHtml()}
     <div class="row" style="margin:10px 0">
       ${tri ? `<button class="btn" data-act="triDraft">${esc(tt("triDraft"))}</button> <label class="tb-ver">${esc(tt("ssVer"))} <select data-trivver="1"><option value="1"${TB.triVer === "2" ? "" : " selected"}>${esc(tt("triV1"))}</option><option value="2"${TB.triVer === "2" ? " selected" : ""}>${esc(tt("triV2"))}</option></select></label>` : `<button class="btn" data-act="ssDraft">${esc(tt("ssDraft"))}</button>`}
     </div>
     <div class="muted" style="font-size:12px;margin:-4px 0 8px">${esc(tt(tri ? "triNote" : "ssNote"))}</div>
     ${(() => { const bad = [...new Set(TB.groups.flatMap((g) => PEOPLE_COLS.flatMap((k) => g.rows[0][k])).filter((x) => x.kind === "p" && !confirmed(x.id)).map((x) => String(x.id)))];
       return bad.length ? `<div class="mv-warn tb-ncwarn" style="margin:0 0 10px">⚠️ ${esc(tt("ncWarn").replace("{n}", bad.length))}: ${esc(bad.map((id) => chipLabel({ kind: "p", id: Number(id) || id })).join(", "))} <button class="btn small" data-act="ncDel">${esc(tt("ncDel"))}</button></div>` : ""; })()}
-    ${togHtml()}
-    ${tkHtml()}
     <div class="tb-sticky"><div class="tb-pool-h">${esc(tt("pool"))}${tbPick ? ` · <b>${esc(tt("picked"))} ${esc(chipLabel(tbPick))}</b>` : ""}</div>
     <div class="tb-counts">${swPreset.groups.map((g, gi) => g.count == null ? "" : `<label>${esc(g.name[lang] || ptOf(g.name.en))} <input type="number" min="0" max="99" data-rolecount="${gi}" value="${groupCount(swPreset, gi)}"></label>`).join("")}</div>
     <div class="tb-pool">${pool.length ? roleGroups.map(({ g, list }, ri) => list.length ? `<div class="tb-role r${ri}"><div class="tb-role-h">${esc(g.name[lang] || ptOf(g.name.en))} <span>(${list.length})</span></div>${list.map((m) => `<span class="tb-chip pool r${ri}${tbPick && tbPick.kind === "p" && String(tbPick.id) === String(m.id) ? " on" : ""}" draggable="true" data-pid="${m.id}">${esc(TB.short ? shortName(m.name) : m.name)}${counts[m.id] ? `<i>${counts[m.id]}</i>` : ""}</span>`).join("")}</div>` : "").join("") : `<span class="muted">${esc(tt("poolEmpty"))}</span>`}${subPool.length ? `<div class="tb-role rsub"><div class="tb-role-h">${esc(tt("unc"))} <span>(${subPool.length})</span></div>${subPool.map((m) => `<span class="tb-chip pool rsub${tbPick && tbPick.kind === "p" && String(tbPick.id) === String(m.id) ? " on" : ""}" draggable="true" data-pid="${m.id}">${confirmed(m.id) ? "" : "⏳ "}${esc(TB.short ? shortName(m.name) : m.name)}${subs.has(m.id) ? ` <b class="tb-subtag">${esc(tr("sub"))}</b>` : ""}${counts[m.id] ? `<i>${counts[m.id]}</i>` : ""}</span>`).join("")}</div>` : ""}</div></div>

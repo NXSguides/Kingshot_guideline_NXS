@@ -123,7 +123,7 @@ const FEATURES = [
   ["Compare tab: three small tabs (KvK, our kingdom, Swordland)", /🗂️ THREE SMALL TABS \(2026-11-29/, /{ s: "#ak_tabs", k: "ak12" }/],
   ["Battle: 🎯 KvK opponent intel", /🎯 KvK opponent intel \(KvK 對手情報/, /{ s: "#ak_intel", k: "ak05"/],
   ["Ranking: 💾 Save now (plan)", /💾 Save now \(立即儲存/, /{ s: "#planSaveNow", k: "rk01s" }/],
-  ["Ranking: ④ 🔗 Keep together (same building / team in drafts)", /🔗 Keep together \(排在一起/, /{ s: "#tbCard \.tb-tog", k: "rk19g" }/],
+  ["Ranking: ④ 🔗 Keep together (same building / team in drafts)", /🔗 Keep together \(排在一起/, /{ s: "#tbCard \.tb-tog:not\(\.tb-tk\)", k: "rk19g" }/],
   ["Ranking: ④ 🔥 Tanks (picked before the draft, out of the ranking)", /🔥 Tanks \(坦克/, /{ s: "#tbCard \.tb-tk", k: "rk19k", e: 1 }/],
   // [name, AI (worker OFFICER_HELP or scripts/build-ai-context.js), Little Sparrow (js/sparrow.js)]
   ["Post: formatting toolbar", /Word-like toolbar/, /po02b:/],
