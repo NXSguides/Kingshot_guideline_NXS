@@ -1155,7 +1155,7 @@ const ANN_AUTO = { en: "▶ Auto-switch", zh: "▶ 自動切換", ko: "▶ 자�
 let annPinned = safeGet("nxs-ann-pin") === "1";
 function annPinToggle() {
   annPinned = !annPinned; safeSet("nxs-ann-pin", annPinned ? "1" : "0"); annShown = 0;
-  document.querySelectorAll(".ann-pin").forEach((b) => { b.classList.toggle("on", annPinned); b.textContent = t(annPinned ? ANN_AUTO : ANN_STAY); });
+  document.querySelectorAll("button.ann-pin:not(.ann-link)").forEach((b) => { b.classList.toggle("on", annPinned); b.textContent = t(annPinned ? ANN_AUTO : ANN_STAY); });   // only the ⏸/▶ button: the 🔒 mark and 🔗 copy-link share the class (2026-12-13: all three turned into ▶)
 }
 window.annPinToggle = annPinToggle;
 let annShown = 0, annLast = Date.now(), annIdx = -1;
