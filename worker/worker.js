@@ -1984,13 +1984,8 @@ async function secretRoute(env, stub, user, body, token, mayPost, role) {
     await stub.kvSet("sec-" + id, x); await stub.kvSet("secrets", [...ids, id]);
     return json({ ok: true, token, item: secRow(x), langs: SEC_LANGS });
   }
-  const id = String(body.id || ""); if (!SEC_ID.test(id)) return json({ error: "bad id", token }, 400);
-  if (op === "del") {
-    await stub.kvSet("sec-" + id, null); await stub.kvSet("secrets", ((await stub.kvGet("secrets")) || []).filter((v) => v !== id));
-    return json({ ok: true, token, list: await secretList(stub) });
-  }
   /* ⚔️🔱 a battle table's own lines (notes, Stay-behind text, Tanks text, extra reminders) for a new announcement (Sherry 2026-12-13): the fixed words
-     come from data/battle-terms.js; these lines are translated here once, one language per call, and stored in the table file as tx before upload */
+     come from data/battle-terms.js; these lines are translated here once, one language per call, and stored in the table file as tx before upload. Before the id check: it has no announcement id (2026-12-13: it was after it, so every call got "bad id" and nothing was translated) */
   if (op === "txlines") {
     const to = String(body.to || ""); if (!LANG_NAMES[to] || to === "en") return json({ error: "bad lang", token }, 400);
     const lines = (Array.isArray(body.lines) ? body.lines : []).slice(0, 80).map((l) => String(l || "").slice(0, 2000));
@@ -1999,6 +1994,11 @@ async function secretRoute(env, stub, user, body, token, mayPost, role) {
     if (!r.ok) return json({ error: "translate", detail: [r.err || ""], token }, 502);
     const out = new Array(lines.length).fill(""); String(r.text).split(/\n/).forEach((t) => { const m = t.match(/^\s*(\d+)\.\s?(.*)$/); if (m && +m[1] >= 1 && +m[1] <= lines.length && !out[+m[1] - 1]) out[+m[1] - 1] = m[2].trim(); });
     return json({ ok: true, token, lines: out });
+  }
+  const id = String(body.id || ""); if (!SEC_ID.test(id)) return json({ error: "bad id", token }, 400);
+  if (op === "del") {
+    await stub.kvSet("sec-" + id, null); await stub.kvSet("secrets", ((await stub.kvGet("secrets")) || []).filter((v) => v !== id));
+    return json({ ok: true, token, list: await secretList(stub) });
   }
   if (op === "tr") {   // one language per call (the page asks for each in turn and shows the progress)
     const to = String(body.to || ""); if (!LANG_NAMES[to]) return json({ error: "bad lang", token }, 400);
