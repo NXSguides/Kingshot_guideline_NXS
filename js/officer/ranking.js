@@ -849,7 +849,7 @@ function nsHtml() {
     ${nsRes && nsRes.length ? `<div class="muted" style="font-size:12px;margin:6px 0">${esc(tt("nsCheck"))}</div>` : ""}
     ${nsRes ? (nsRes.length ? `<div class="tb-nsres">${nsRes.map((x, i) => `<div style="border-top:1px solid var(--rule);padding:6px 0"><div style="font-size:13px">${esc(x.s)}</div>
       <div style="margin-top:4px">${[...x.t].map((k) => `<span class="tb-tc">${esc(lab(k))}<b data-act="nsTog" data-i="${i}" data-k="${k}">×</b></span>`).join("")}
-      <select class="inp" data-nsadd="${i}" style="font-size:12px;width:auto;max-width:100%;padding:2px 6px"><option value="">${esc(tt("nsAdd"))}</option>${all.filter((k) => !x.t.has(k)).map((k) => `<option value="${k}">${esc(lab(k))}</option>`).join("")}</select></div></div>`).join("")}</div>
+      <select class="inp" data-nsadd="${i}" style="font-size:13px;display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:4px;padding:4px 8px"><option value="">${esc(tt("nsAdd"))}</option>${all.filter((k) => !x.t.has(k)).map((k) => `<option value="${k}">${esc(lab(k))}</option>`).join("")}</select></div></div>`).join("")}</div>
       <div class="row" style="margin:6px 0"><button class="btn primary small" data-act="nsApply">${esc(tt("nsApply"))}</button> <button class="btn small" data-act="nsCancel">${esc(tt("nsCancel"))}</button></div>` : `<div class="muted">${esc(tt("nsNone"))}</div>`) : ""}
   </details>`;
 }
