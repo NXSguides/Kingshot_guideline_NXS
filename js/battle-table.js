@@ -176,6 +176,7 @@
     // the four Abbeys one by one (table "4-1" … "4-4" = map 4.1 … 4.4); a plain "4" still uses the shared abbey box
     a41: [18, 700, 262, 300, 625], a42: [18, 905, 262, 505, 935], a43: [1196, 300, 248, 1135, 440], a44: [1130, 18, 300, 940, 110] } };
   const ssKey = (g, seen) => { const t = String(g.target || "").trim(), l = String(g.tl || "");
+    if (g.mapAt && SSM.at[g.mapAt]) return g.mapAt;   // set when the table was made (an open "4.2/4.4" Abbey: the stronger team nearer the enemy)
     const a4 = /^4\s*[-.]\s*([1-4])$/.exec(t); if (a4) return "a4" + a4[1];
     if (!t) {   // no # given (2026-12-13: the 12/13 table left # empty and the map had no names): read the building from its name
       if (/abbey|abbeys/i.test(l)) { const ns = [...l.matchAll(/4\s*[-.]\s*([1-4])/g)].map((m) => "a4" + m[1]); return ns.find((k) => !seen[k]) || ns[0] || "abbey"; }

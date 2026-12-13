@@ -1639,7 +1639,22 @@ function tbExport() {
   const ch = (l) => (l || []).map((c) => c.kind === "t" ? { t: c.text } : chipLabel(c));
   return { v: 1, ev: TB.ev === "tri" ? "tri" : "swordland", name: (typeof tbPlanName === "function" && tbPlanName()) || "", cols: { ...TB.cols }, show: { ...TB.show },
     stages: stList(), teams: TB.ev === "tri" ? teamList() : [], rem: TB.rem || "", ...(tkNames().length ? { tanks: tkNames(), tankNote: tkNote() } : {}), ...(rlList().length ? { roles: rlList() } : {}), ...((Array.isArray(TB.secNotes) && TB.secNotes.some((x) => String(x || "").trim())) ? { secNotes: stList().map((n, i) => String(TB.secNotes[i] || "").trim()) } : {}),
-    groups: TB.groups.map((g) => { const r = g.rows[0] || {}; return { sec: g.sec || 0, team: g.team || 0, color: g.color, target: String(r.target || "").trim(), tl: r.tl || "", att: ch(r.att), def: ch(r.def), join: ch(r.join), note: r.note || "" }; }) };
+    groups: tbAbbeyMap(TB.groups.map((g) => { const r = g.rows[0] || {}; return { sec: g.sec || 0, team: g.team || 0, color: g.color, target: String(r.target || "").trim(), tl: r.tl || "", att: ch(r.att), def: ch(r.def), join: ch(r.join), note: r.note || "" }; }), TB.groups) };
+}
+/* 🗺️ Abbey rows that leave the choice open ("4.2/4.4 pick one", no #): on the announcement's map the stronger team goes to the Abbey nearer the enemy
+   (Sherry 2026-12-13: "第一個的那兩個人誰比較強 強的在敵方"). Strength = place in the ranking of the row's first Attacker. Only the map uses it (mapAt); the table text stays. */
+const ABBEY_ENEMY = ["3", "4", "2", "1"];   // 4.3 is next to the enemy's safe zone, then 4.4; 4.2 and 4.1 are on our side
+function tbAbbeyMap(out, src) {
+  if (TB.ev === "tri") return out;
+  let pos = null; try { pos = new Map(ranking(true, true, true).map((m, i) => [String(m.id), i])); } catch (e) { return out; }
+  const sets = {};
+  out.forEach((g, i) => { if (g.sec || g.target || !/abbey/i.test(g.tl)) return; const ns = [...new Set([...g.tl.matchAll(/4\s*[-.]\s*([1-4])/g)].map((m) => m[1]))]; if (ns.length < 2) return; (sets[ns.sort().join()] = sets[ns.sort().join()] || []).push(i); });
+  Object.entries(sets).forEach(([k, idx]) => {
+    const opts = k.split(",").sort((a, b) => ABBEY_ENEMY.indexOf(a) - ABBEY_ENEMY.indexOf(b));
+    const first = (i) => { const c = ((src[i].rows[0] || {}).att || []).find((x) => x.kind === "p"); return c && pos.has(String(c.id)) ? pos.get(String(c.id)) : 1e9; };
+    idx.slice().sort((a, b) => first(a) - first(b)).forEach((i, n) => { if (opts[n]) out[i].mapAt = "a4" + opts[n]; });
+  });
+  return out;
 }
 function tbShowImg(url) {
   const m = document.createElement("div");
