@@ -157,7 +157,10 @@
     const teams = new Set(cards.filter((c) => c.dataset.team != null && (c.dataset.n || "").includes(key)).map((c) => c.dataset.team));   // 🔱 your team, every stage
     const none = (c) => !/[^|]/.test(c.dataset.n || "");   // ⚔️ a building nobody is named in (Sherry 2026-11-15): it concerns everyone, so it stays whoever is picked
     const named = new Set(cards.filter((c) => c.dataset.team != null && !none(c)).map((c) => c.dataset.team));   // 🔱 teams that have at least one name; a team with none concerns everyone too
-    cards.forEach((c) => { c.hidden = !!me && !(c.dataset.team != null ? teams.has(c.dataset.team) || !named.has(c.dataset.team) : none(c) || c.dataset.all === "1" || (c.dataset.n || "").includes(key)); });
+    // 🔥 named in a card's note only (Sherry 2026-12-13: "ELR and Sparrow are scouting…" in the Tanks text) — that card concerns them too
+    const re = me ? new RegExp("(?:^|[^\\p{L}\\p{N}])" + me.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\p{L}\\p{N}])", "iu") : null;
+    const inNote = (c) => !!re && [...c.querySelectorAll(".bt-n")].some((n) => re.test(n.textContent));
+    cards.forEach((c) => { c.hidden = !!me && !(c.dataset.team != null ? teams.has(c.dataset.team) || !named.has(c.dataset.team) : none(c) || c.dataset.all === "1" || (c.dataset.n || "").includes(key) || inNote(c)); });
     el.querySelectorAll(".bt-phase").forEach((p) => { p.hidden = !!me && !p.querySelector(".bt-card:not([hidden])"); });
     el.querySelectorAll(".bt-p").forEach((p) => p.classList.toggle("bt-me", !!me && p.textContent === me));
     const all = el.querySelector(".bt-all"); if (all) all.hidden = !me;
