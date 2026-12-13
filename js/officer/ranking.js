@@ -840,7 +840,7 @@ function nsApply() {
     if (k.startsWith("role:")) { const n = k.slice(5); if (!Array.isArray(TB.roles)) TB.roles = []; let e = TB.roles.find((x) => String(x.n || "").trim().toLowerCase() === n.toLowerCase());
       if (!e) { e = { n, t: "" }; TB.roles.push(e); } if (!String(e.t || "").includes(sn)) e.t = e.t ? String(e.t).trim() + " " + sn : sn; return; }
     const g = TB.groups[+k.slice(1)], r = g && g.rows[0]; if (!r) return;
-    if (!String(r.note || "").includes(sn)) r.note = r.note ? r.note.trim() + " " + sn : sn;
+    if (!String(r.note || "").includes(sn)) r.note = r.note ? r.note.trim() + "\n" + sn : sn;   // on its own line: older notes may not end with a full stop
   }));
   if (rem.length) TB.rem = (String(TB.rem || "").trim() ? String(TB.rem).trim() + "\n" : "") + rem.join("\n");
   const notes = new Set(), roles = new Set(); (nsRes || []).forEach((x) => x.t.forEach((k) => { if (k.startsWith("role:")) roles.add(k); else if (k !== "rem") notes.add(k); }));   // phase notes count as notes
