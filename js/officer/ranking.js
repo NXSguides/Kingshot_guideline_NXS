@@ -901,11 +901,14 @@ function chipLabel(c) {
 }
 const listOf = (s) => String(s || "").split(/[,，]/).map((x) => x.trim()).filter(Boolean);
 
+/* how many places each person has in the WHOLE table: every phase and every building, copied ones (Abbeys, Stay behind) too (Armada 2026-12-13: "how many times did we use a player throughout the whole roster"). tbUseBy = the same per phase, for the chip's tooltip */
+let tbUseBy = {};
 function tbCounts() {
-  const c = {};
-  TB.groups.filter((g) => !g.sec && !g.follow).forEach((g) => g.rows.slice(0, 1).forEach((r) => PEOPLE_COLS.forEach((k) => r[k].forEach((x) => { if (x.kind === "p") c[x.id] = (c[x.id] || 0) + 1; }))));   // rows of a group = the same people
+  const c = {}; tbUseBy = {};
+  TB.groups.forEach((g) => g.rows.slice(0, 1).forEach((r) => PEOPLE_COLS.forEach((k) => (r[k] || []).forEach((x) => { if (x.kind !== "p") return; c[x.id] = (c[x.id] || 0) + 1; const b = tbUseBy[x.id] = tbUseBy[x.id] || {}; b[g.sec || 0] = (b[g.sec || 0] || 0) + 1; }))));   // rows of a group = the same people
   return c;
 }
+const tbUseTip = (id) => { const b = tbUseBy[id]; if (!b) return ""; const st = stList(); return Object.keys(b).sort((x, y) => x - y).map((si) => `${st[si] || "#" + (+si + 1)} ×${b[si]}`).join(" · "); };
 
 function tbRender() {
   const host = $("tbCard"); if (!host || !data) return;
@@ -952,7 +955,7 @@ function tbRender() {
       return bad.length ? `<div class="mv-warn tb-ncwarn" style="margin:0 0 10px">⚠️ ${esc(tt("ncWarn").replace("{n}", bad.length))}: ${esc(bad.map((id) => chipLabel({ kind: "p", id: Number(id) || id })).join(", "))} <button class="btn small" data-act="ncDel">${esc(tt("ncDel"))}</button></div>` : ""; })()}
     <div class="tb-stickwrap"><div class="tb-sticky"><div class="tb-pool-h">${esc(tt("pool"))}${tbPick ? ` · <b>${esc(tt("picked"))} ${esc(chipLabel(tbPick))}</b>` : ""}</div>
     <div class="tb-counts">${swPreset.groups.map((g, gi) => g.count == null ? "" : `<label>${esc(g.name[lang] || ptOf(g.name.en))} <input type="number" min="0" max="99" data-rolecount="${gi}" value="${groupCount(swPreset, gi)}"></label>`).join("")}</div>
-    <div class="tb-pool">${pool.length ? roleGroups.map(({ g, list }, ri) => list.length ? `<div class="tb-role r${ri}"><div class="tb-role-h">${esc(g.name[lang] || ptOf(g.name.en))} <span>(${list.length})</span></div>${list.map((m) => `<span class="tb-chip pool r${ri}${tbPick && tbPick.kind === "p" && String(tbPick.id) === String(m.id) ? " on" : ""}" draggable="true" data-pid="${m.id}">${esc(TB.short ? shortName(m.name) : m.name)}${counts[m.id] ? `<i>${counts[m.id]}</i>` : ""}</span>`).join("")}</div>` : "").join("") : `<span class="muted">${esc(tt("poolEmpty"))}</span>`}${subPool.length ? `<div class="tb-role rsub"><div class="tb-role-h">${esc(tt("unc"))} <span>(${subPool.length})</span></div>${subPool.map((m) => `<span class="tb-chip pool rsub${tbPick && tbPick.kind === "p" && String(tbPick.id) === String(m.id) ? " on" : ""}" draggable="true" data-pid="${m.id}">${confirmed(m.id) ? "" : "⏳ "}${esc(TB.short ? shortName(m.name) : m.name)}${subs.has(m.id) ? ` <b class="tb-subtag">${esc(tr("sub"))}</b>` : ""}${counts[m.id] ? `<i>${counts[m.id]}</i>` : ""}</span>`).join("")}</div>` : ""}</div></div>
+    <div class="tb-pool">${pool.length ? roleGroups.map(({ g, list }, ri) => list.length ? `<div class="tb-role r${ri}"><div class="tb-role-h">${esc(g.name[lang] || ptOf(g.name.en))} <span>(${list.length})</span></div>${list.map((m) => `<span class="tb-chip pool r${ri}${tbPick && tbPick.kind === "p" && String(tbPick.id) === String(m.id) ? " on" : ""}" draggable="true" data-pid="${m.id}">${esc(TB.short ? shortName(m.name) : m.name)}${counts[m.id] ? `<i title="${esc(tbUseTip(m.id))}">${counts[m.id]}</i>` : ""}</span>`).join("")}</div>` : "").join("") : `<span class="muted">${esc(tt("poolEmpty"))}</span>`}${subPool.length ? `<div class="tb-role rsub"><div class="tb-role-h">${esc(tt("unc"))} <span>(${subPool.length})</span></div>${subPool.map((m) => `<span class="tb-chip pool rsub${tbPick && tbPick.kind === "p" && String(tbPick.id) === String(m.id) ? " on" : ""}" draggable="true" data-pid="${m.id}">${confirmed(m.id) ? "" : "⏳ "}${esc(TB.short ? shortName(m.name) : m.name)}${subs.has(m.id) ? ` <b class="tb-subtag">${esc(tr("sub"))}</b>` : ""}${counts[m.id] ? `<i title="${esc(tbUseTip(m.id))}">${counts[m.id]}</i>` : ""}</span>`).join("")}</div>` : ""}</div></div>
     <div class="row tb-edit" style="margin:8px 0 4px"><button class="btn small" data-act="clear">${esc(tt("clear"))}</button> <button class="btn small" data-act="undo" ${hist.length ? "" : "disabled"}>${esc(tt("undo"))}</button></div>
     ${tri ? tbTriGrid(cell) : `${stList().map((sn, si) => `<h3 class="tb-sec">${esc(sn)}</h3><label class="tb-cell tb-notel tb-secnote" style="display:flex;margin:0 0 8px"><span class="tb-lab">📝 ${esc(tt("secNote"))}:</span><input class="tb-note" data-secnote="${si}" value="${esc((Array.isArray(TB.secNotes) ? TB.secNotes : [])[si] || "")}"></label>${TB.groups.map((g, gi) => g.sec !== si ? "" : `
       <div class="tb-group" style="border-color:${g.color};background:color-mix(in srgb, ${g.color} 22%, var(--panel))">
