@@ -91,7 +91,7 @@ async function handle(req, env, ctx) {
     if (path === "/outposts-live") {   // 🎮 who holds each Outpost (alliances only, same shape as data/outposts-live.json); no login: the repo file is public too
       const v = await env.LIMITS.get("op-live"); return new Response(v || "{}", { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
     }
-    if (path.startsWith("/auth/") || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws") return authRoute(req, env, path, ctx);   // 🔑 officer login with Discord
+    if (path.startsWith("/auth/") || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/ssres" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws") return authRoute(req, env, path, ctx);   // 🔑 officer login with Discord
     if (path === "/push/save" || path === "/push/test") {
       if (req.method !== "POST" || req.headers.get("Origin") !== SITE_ORIGIN) return json({ error: "forbidden" }, 403);
       return pushRoute(req, env, path);
@@ -538,6 +538,7 @@ NEWER TOOLS (officers)
 [ranking] - 📊 Roster has NO 🐻 BT groups any more (taken off 2026-11-11, Sherry: not needed there). BT1 / BT2 marks are ticked only in 🚚 Move → the moving table.
 [attend] - 📋 Attendance → ① Registration (only lists made from a plan between 2026-10-30 and 2026-12-12; since 2026-12-13 we no longer ask who will come, so new lists are plain "① Confirmed" lists where everyone on the plan counts): shows each person's reply and 🟡 from the Ranking plan (set there; 🔄 Update from the plan brings changes in), with the same counts and copy buttons. Only registered people (✅, or 🟡 not ❌) appear in ② and can count as a miss.
 [attend] - 📋 Attendance (出席): sheets made from a shared Ranking plan; ① Confirmed (tap = sub), add people by pasting names, 📷 voter screenshots or by hand; ② after the battle tap ✓ showed up → X no-show → 🛌 excused; repeat misses turn orange (2nd) and red (3rd). Save / Copy for Discord.
+[ranking] - ⚔️ BATTLE RESULTS (2026-12-14, Armada via Sherry): under the Swordland map in ② (📊 Roster, Swordland Showdown picked) a card keeps each battle's in-game result screen: both sides' total score, Control, Gathering, Loot, KO and Swordshrine hold time, plus the screenshot, per Legion (L1 / L2) and per alliance (NXS / nxs). The latest shows by itself; any other can be picked from the list; "Earlier vs this opponent" links other battles against the same kingdom. 📊 Our share = ours ÷ both for every row, averaged over all saved battles; the two lowest rows are marked ⚠️ as where we are weakest. Editors of 📊 Roster add one with "➕ Add a result": upload the screenshot, the numbers are read automatically, check them, pick the Legion, save; ✏️ Edit / 🗑 Delete too. Stored on the Worker, never in the repo.
 [ranking] - 🗺️ OPEN ABBEY ROWS ON THE ANNOUNCEMENT MAP (2026-12-13, Sherry): when Phase 1 has Abbey rows with no # that leave the choice open (e.g. "Abbey Home Side 4.2/4.4 pick one…"), the Swordland map in the announcement puts the team whose first Attacker ranks higher (the stronger one) on the Abbey nearer the enemy (4.3, then 4.4; 4.2 and 4.1 are on our side) and the other on the next one. Only the map placement changes; the table text stays as written. Buildings with no # are placed on the map by their name.
 [ranking] - 🔢 THE NUMBER ON A PERSON IN THE BATTLE TABLE'S PEOPLE BOX (2026-12-13, Armada): how many places that person has in the WHOLE table — every phase and every building, the copied ones (Abbeys 1-4, Stay behind) included; hover it for the count per phase. (Before, it counted only Phase 1 buildings.)
 [attend] - 📜 OLD LISTS (2026-12-13, Sherry): "＋ Add an old list" at the top of 📋 Attendance (editors) makes a list for a battle from before the page kept lists (back to 2026-09-20). It records only who was put in, has no attendance marks, never counts as a miss and is left out of the attendance rate; the sheet shows it with 📜 and the number of people. The first pasted line ("10/4 SS Legion 2") fills in the date, event and Legion.
@@ -2430,6 +2431,52 @@ async function attendRoute(env, stub, user, body, token, mayEdit, perms) {
   }
   return json({ error: "bad op" }, 400);
 }
+/* ⚔️ Swordland battle results (2026-12-14, Armada via Sherry): the in-game result screen of each battle, kept under the map on 📊 Roster.
+   ssres = the list (numbers only), ssres-img:<id> = the screenshot. Officers who may open 📊 Roster read; its editors add / change / delete.
+   op "read": Gemini reads the numbers off the screenshot, the officer checks them before saving. Never given to the AI context. */
+const SSRES_K = ["total", "control", "gather", "loot", "ko", "shrine"];
+async function ssresRoute(env, stub, user, body, token, perms) {
+  const op = String(body.op || "list"), u = perms && perms.users && perms.users[user.id], admin = roleOf(perms, user.id) === "admin";
+  if (!admin && !(u && u.perms && u.perms.ranking && u.perms.ranking !== "none")) return json({ error: "no_access", token }, 403);
+  const W = body.w === "f" ? "f" : "";
+  const all = (await stub.kvGet("ssres")) || [];
+  if (op === "list") return json({ ok: true, token, list: all.filter((x) => (x.w || "") === W) });
+  if (op === "img") { const id = String(body.id || ""); if (!/^[\w-]{1,40}$/.test(id)) return json({ error: "bad request", token }, 400); return json({ ok: true, token, img: (await stub.kvGet("ssres-img:" + id)) || "" }); }
+  if (!canEdit(perms, user.id, "ranking")) return json({ error: "view_only", token }, 403);
+  const write = async (fn) => { try { return await fn(); } catch (e) { return json({ error: /limit|exceed|quota|allow/i.test(String(e && e.message)) ? "db_limit" : "db", detail: [String(e && e.message || e)] }, 503); } };
+  if (op === "read") {
+    const m = String(body.img || "").match(/^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/);
+    if (!m) return json({ error: "no_image", token }, 400);
+    if (m[2].length > 4_500_000) return json({ error: "too_big", token }, 413);
+    const sys = "You read the result screen of the Swordland Showdown battle in the mobile game Kingshot (any UI language). Top: Victory/Failed (勝利 = victory). Two sides: LEFT (blue) and RIGHT (red), each with a kingdom number like #2189, an alliance like [NXS]NEXUS (tag in brackets, then name) and a big total score. Then five rows, left value / label / right value: Control Rewards (控制建築獲得), Gathering Rewards (採集獲得), Loot Rewards (拾取獲得), KO Rewards (擊殺敵軍獲得), Swordshrine control duration (控制聖劍祭壇時間, hh:mm:ss). Reply ONLY with JSON: {\"win\": true|false (from the LEFT side's view), \"left\": {\"kingdom\": \"2189\", \"tag\": \"NXS\", \"name\": \"NEXUS\", \"total\": 0, \"control\": 0, \"gather\": 0, \"loot\": 0, \"ko\": 0, \"shrine\": \"00:00:00\"}, \"right\": {same}}. Numbers without commas.";
+    const r = await gemini(env, MODELS[0], sys, [{ role: "user", parts: [{ inlineData: { mimeType: m[1], data: m[2] } }, { text: "Read this result screen as JSON." }] }], { responseMimeType: "application/json", maxOutputTokens: 1024, temperature: 0 });
+    if (r.error) return json({ error: "ai", detail: [r.error], token }, 502);
+    let d = null; try { d = JSON.parse(r.answer); } catch (e) { const x = String(r.answer || "").match(/\{[\s\S]*\}/); try { d = x ? JSON.parse(x[0]) : null; } catch (y) {} }
+    return d ? json({ ok: true, token, read: d }) : json({ error: "ai", detail: ["unreadable"], token }, 502);
+  }
+  const num = (x) => Math.max(0, Math.min(1e12, Math.round(+String(x ?? "").replace(/[^\d.]/g, "") || 0)));
+  const side = (s) => Object.fromEntries(SSRES_K.map((k) => [k, num(s && s[k])]));
+  if (op === "save") return write(async () => {
+    const it = body.item && typeof body.item === "object" ? body.item : null; if (!it) return json({ error: "bad request", token }, 400);
+    const id = /^[\w-]{1,40}$/.test(String(it.id || "")) ? String(it.id) : "r" + Date.now().toString(36);
+    const o = it.opp || {};
+    const clean = { id, w: W, date: /^\d{4}-\d{2}-\d{2}$/.test(String(it.date)) ? String(it.date) : new Date().toISOString().slice(0, 10), leg: ["1", "2"].includes(String(it.leg)) ? String(it.leg) : "1",
+      opp: { k: String(o.k || "").replace(/\D/g, "").slice(0, 6), tag: String(o.tag || "").slice(0, 8), name: String(o.name || "").slice(0, 40) }, win: it.win ? 1 : 0,
+      us: side(it.us), them: side(it.them), note: String(it.note || "").slice(0, 300), by: { id: user.id, name: user.name }, at: Date.now() };
+    const old = all.find((x) => x.id === id);
+    const img = String(body.img || "");
+    if (img) { if (!/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(img) || img.length > 900_000) return json({ error: "too_big", token }, 413); await stub.kvSet("ssres-img:" + id, img); clean.img = 1; }
+    else if (old && old.img) clean.img = 1;
+    const next = [clean, ...all.filter((x) => x.id !== id)].sort((a, b) => b.date.localeCompare(a.date) || a.leg.localeCompare(b.leg)).slice(0, 300);
+    await stub.kvSet("ssres", next); return json({ ok: true, token, list: next.filter((x) => (x.w || "") === W), id });
+  });
+  if (op === "del") return write(async () => {
+    const id = String(body.id || ""); const next = all.filter((x) => x.id !== id);
+    await stub.kvSet("ssres", next); try { await stub.kvSet("ssres-img:" + id, ""); } catch (e) {}
+    return json({ ok: true, token, list: next.filter((x) => (x.w || "") === W) });
+  });
+  return json({ error: "bad op", token }, 400);
+}
 async function boardRoute(env, ctx, stub, user, body, token, mayPost, perms) {
   const op = body.op, lang = BOARD_LANGS.includes(body.lang) ? body.lang : null;
   const by = { id: user.id, name: user.name, avatar: user.avatar || "" };
@@ -2803,7 +2850,7 @@ async function authRoute(req, env, path, ctx) {
       return back("login=" + session);
     } catch (e) { return back("login_error=discord"); }
   }
-  if (path === "/auth/me" || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws") {
+  if (path === "/auth/me" || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/ssres" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws") {
     if (req.method !== "POST" || req.headers.get("Origin") !== SITE_ORIGIN) return json({ error: "forbidden" }, 403);
     let body; try { body = await req.json(); } catch (e) { return json({ error: "bad request" }, 400); }
     const c = await sessionCheck(req, env, body.token);   // Discord login only (the officer password alone no longer opens anything)
@@ -2834,6 +2881,7 @@ async function authRoute(req, env, path, ctx) {
     }
     if (!stub) return json({ error: "push_not_set_up" }, 503);
     if (path === "/board") return boardRoute(env, ctx, stub, u, body, token, canEdit(perms, s.u.id, "board"), perms);
+    if (path === "/ssres") return ssresRoute(env, stub, u, body, token, perms);
     if (path === "/attend") return attendRoute(env, stub, u, body, token, canEdit(perms, s.u.id, "attend"), perms);
     if (path === "/plans") return plansRoute(env, stub, u, body, token, perms);
     if (path === "/rewards") return rewardsRoute(stub, u, body, token, perms);

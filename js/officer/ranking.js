@@ -333,12 +333,14 @@ function renderPresets() {
   /* 🔱 TAC: one map for both versions since 2026-11-28 (Sherry: "直接用這個就好") — the labelled A / B / C map from cafe.naver.com/kingshot1, watermark kept.
      The older maps (figures/tri-v1.webp, figures/tri.webp) stay in the repo. */
   const img = pr.id === "tri" ? "figures/tri-v3.webp" : pr.img;
-  const pic = pr.id === "tri" ? tacPic() : img ? `<a class="grp-img" href="${img}" target="_blank" rel="noopener"><img src="${img}" alt="${esc(pr.name[lang] || pr.name.en)}" loading="lazy"></a>` : "";
-  if (!picked.size) { $("presetOut").innerHTML = `<p class="empty">${tr("empty")}</p>` + pic; if (pr.id === "tri") tacDraw(); return; }
+  const pic = pr.id === "tri" ? tacPic() : pr.id === "swordland" ? `<div class="grp-img" style="position:static"><a href="${img}" target="_blank" rel="noopener"><img src="${img}" alt="${esc(pr.name[lang] || pr.name.en)}" loading="lazy"></a><div id="ssRes"></div></div>`   // ⚔️ battle results under the map
+    : img ? `<a class="grp-img" href="${img}" target="_blank" rel="noopener"><img src="${img}" alt="${esc(pr.name[lang] || pr.name.en)}" loading="lazy"></a>` : "";
+  if (!picked.size) { $("presetOut").innerHTML = `<p class="empty">${tr("empty")}</p>` + pic; if (pr.id === "tri") tacDraw(); if (pr.id === "swordland") srDraw(); return; }
   $("presetOut").innerHTML = `<div class="grp-wrap"><div class="grp-out">` + presetGroups(pr).map(({ g, list }) => `
     <h3>${esc(g.name[lang] || ptOf(g.name.en))} <span class="muted">(${tr("n", { n: list.length })})</span></h3>
     ${list.length ? `<ol>${list.map((m) => `<li><bdi>${esc(m.name)}</bdi> <span class="muted">· ${m.score.toFixed(mode === "w" ? 1 : 0)}</span></li>`).join("")}</ol>` : `<div class="muted">—</div>`}`).join("") + `</div>${pic}</div>`;
   if (pr.id === "tri") tacDraw();
+  if (pr.id === "swordland") srDraw();
 }
 /* 🔱 TAC corner labels (2026-11-28, ELR via Sherry: "people don't know their directions"): officers pick our corner from the game's
    Tri-Alliance Clash screen and the map gets US on our corner and CLOCKWISE / COUNTER-CLOCKWISE on the two enemies, black & white
@@ -2153,6 +2155,123 @@ async function freshPlans() {
   return plans;
 }
 OFFICER.cardFrom((id) => { const m = data && (data.members || []).find((x) => String(x.id) === String(id)); return m ? { ...m, alliance: m.allianceNow || (data.alliance && data.alliance.tag) || "" } : null; });   // 🪪 member card
+/* ⚔️ Battle results under the Swordland map (2026-12-14, Armada: "I want us to have this file when we are done with battle… together with the map";
+   "the last one can be visible automatically", "pull any file we want", "a statistic… where are we weak at like loot and hold time from swordshrine").
+   One saved result = the in-game result screen of one battle (both sides' total and five rows) + the screenshot, per Legion, stored on the Worker (/ssres).
+   📊 = our share (ours ÷ both) of every row, averaged over the saved battles — the lowest rows are where we are weakest. */
+const SR_T = {
+  en: { t: "⚔️ Battle results", none: "No results saved yet.", add: "➕ Add a result", pick: "Battle", win: "Win", loss: "Loss", us: "Us", them: "Them", share: "Our share", total: "Total score", control: "Control", gather: "Gathering", loot: "Loot", ko: "KO", shrine: "Swordshrine hold", stats: "📊 Our share over {n} battles (lowest = weakest)", avg: "Average", low: "Lowest", same: "Earlier vs this opponent:", shot: "Result screenshot", reading: "Reading the screenshot…", readOk: "Read — please check the numbers.", readErr: "Couldn't read it — fill in by hand.", date: "Date (UTC)", leg: "Legion", opp: "Opponent", k: "Kingdom #", tag: "Tag", name: "Name", res: "Result", note: "Note", save: "💾 Save", cancel: "Cancel", edit: "✏️ Edit", del: "🗑 Delete", delQ: "Delete this result? Tap again to confirm.", saved: "Saved.", err: "Error: {e}", load: "Loading…", sec: "hh:mm:ss" },
+  zh: { t: "⚔️ 戰績", none: "還沒有存任何戰績。", add: "➕ 加一場", pick: "場次", win: "勝", loss: "敗", us: "我們", them: "對方", share: "我們佔", total: "總分", control: "佔領", gather: "採集", loot: "戰利品", ko: "擊殺", shrine: "聖劍神殿佔領時間", stats: "📊 {n} 場的我方佔比（越低＝越弱）", avg: "平均", low: "最低", same: "以前對上這個對手：", shot: "結算截圖", reading: "讀取截圖中…", readOk: "讀好了，請核對數字。", readErr: "讀不出來，請手動填。", date: "日期（UTC）", leg: "軍團", opp: "對手", k: "王國 #", tag: "縮寫", name: "名稱", res: "結果", note: "備註", save: "💾 儲存", cancel: "取消", edit: "✏️ 修改", del: "🗑 刪除", delQ: "要刪除這場嗎？再按一次確認。", saved: "已儲存。", err: "錯誤：{e}", load: "讀取中…", sec: "時:分:秒" },
+  pt: { t: "⚔️ Resultados", none: "Nenhum resultado salvo ainda.", add: "➕ Adicionar resultado", pick: "Batalha", win: "Vitória", loss: "Derrota", us: "Nós", them: "Eles", share: "Nossa parte", total: "Pontuação total", control: "Controle", gather: "Coleta", loot: "Saque", ko: "Abates", shrine: "Tempo no Swordshrine", stats: "📊 Nossa parte em {n} batalhas (menor = mais fraco)", avg: "Média", low: "Menor", same: "Antes contra este adversário:", shot: "Print do resultado", reading: "Lendo o print…", readOk: "Lido — confira os números.", readErr: "Não deu para ler — preencha à mão.", date: "Data (UTC)", leg: "Legião", opp: "Adversário", k: "Reino #", tag: "Tag", name: "Nome", res: "Resultado", note: "Nota", save: "💾 Salvar", cancel: "Cancelar", edit: "✏️ Editar", del: "🗑 Apagar", delQ: "Apagar este resultado? Toque de novo para confirmar.", saved: "Salvo.", err: "Erro: {e}", load: "Carregando…", sec: "hh:mm:ss" },
+  ar: { t: "⚔️ نتائج المعارك", none: "لا توجد نتائج محفوظة بعد.", add: "➕ إضافة نتيجة", pick: "المعركة", win: "فوز", loss: "خسارة", us: "نحن", them: "هم", share: "حصتنا", total: "المجموع", control: "السيطرة", gather: "الجمع", loot: "الغنائم", ko: "القتل", shrine: "مدة السيطرة على Swordshrine", stats: "📊 حصتنا في {n} معارك (الأقل = الأضعف)", avg: "المتوسط", low: "الأدنى", same: "سابقًا ضد هذا الخصم:", shot: "لقطة النتيجة", reading: "جارٍ قراءة اللقطة…", readOk: "تمت القراءة — راجع الأرقام.", readErr: "تعذرت القراءة — املأ يدويًا.", date: "التاريخ (UTC)", leg: "الفيلق", opp: "الخصم", k: "المملكة #", tag: "الوسم", name: "الاسم", res: "النتيجة", note: "ملاحظة", save: "💾 حفظ", cancel: "إلغاء", edit: "✏️ تعديل", del: "🗑 حذف", delQ: "حذف هذه النتيجة؟ اضغط مرة أخرى للتأكيد.", saved: "تم الحفظ.", err: "خطأ: {e}", load: "جارٍ التحميل…", sec: "ساعة:دقيقة:ثانية" },
+  ko: { t: "⚔️ 전투 결과", none: "아직 저장된 결과가 없어요.", add: "➕ 결과 추가", pick: "전투", win: "승", loss: "패", us: "우리", them: "상대", share: "우리 비율", total: "총점", control: "점령", gather: "채집", loot: "전리품", ko: "처치", shrine: "성검 제단 점령 시간", stats: "📊 {n}전의 우리 비율 (낮을수록 약함)", avg: "평균", low: "최저", same: "이 상대와 예전 전투:", shot: "결과 스크린샷", reading: "스크린샷 읽는 중…", readOk: "읽었어요 — 숫자를 확인해 주세요.", readErr: "읽지 못했어요 — 직접 입력해 주세요.", date: "날짜 (UTC)", leg: "군단", opp: "상대", k: "왕국 #", tag: "태그", name: "이름", res: "결과", note: "메모", save: "💾 저장", cancel: "취소", edit: "✏️ 수정", del: "🗑 삭제", delQ: "이 결과를 삭제할까요? 한 번 더 누르면 삭제돼요.", saved: "저장했어요.", err: "오류: {e}", load: "불러오는 중…", sec: "시:분:초" },
+};
+const srt = (k, v = {}) => String((SR_T[lang] || SR_T.en)[k] || SR_T.en[k]).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
+const SR_ROWS = ["total", "control", "gather", "loot", "ko", "shrine"];
+const SR = { list: null, sel: "", imgs: {}, form: null, delArm: "", msg: "" };
+async function srApi(op, extra = {}) {
+  const r = await fetch(AUTH_API + "/ssres", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...OFFICER.authBody(), ...W_BODY, op, ...extra }), cache: "no-store" });
+  const j = await r.json().catch(() => ({ error: "network" }));
+  if (j.token) { try { localStorage.setItem(DISCORD_LS, j.token); } catch (e) {} }
+  if (!r.ok || j.error) throw new Error(j.error || "HTTP " + r.status);
+  return j;
+}
+const srHms = (s) => { s = +s || 0; return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((x) => String(x).padStart(2, "0")).join(":"); };
+const srSec = (v) => { const p = String(v || "").trim().split(":").map((x) => +x || 0); return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p.length === 2 ? p[0] * 60 + p[1] : +p[0] || 0; };
+const srVal = (k, v) => (k === "shrine" ? srHms(v) : Number(v || 0).toLocaleString("en-US"));
+const srShare = (a, b) => (a + b > 0 ? a / (a + b) : null);
+const srPct = (x) => (x == null ? "—" : Math.round(x * 100) + "%");
+const srLabel = (r) => `${r.date.slice(5).replace("-", "/")} · L${r.leg} · ${r.opp.tag ? "[" + r.opp.tag + "] " : ""}${r.opp.k ? "#" + r.opp.k : ""} · ${r.win ? srt("win") : srt("loss")}`;
+function srDraw() {
+  const box = $("ssRes"); if (!box) return;
+  if (SR.form && $("srDate")) srFormRead();   // the page redraws ② now and then: keep what is being typed
+  if (SR.list == null) { box.innerHTML = `<div class="muted" style="margin-top:10px">${esc(srt("load"))}</div>`; srApi("list").then((j) => { SR.list = j.list || []; srDraw(); }).catch((e) => { box.innerHTML = `<div class="muted" style="margin-top:10px">${esc(srt("err", { e: e.message }))}</div>`; }); return; }
+  const ed = OFFICER.can("ranking", "edit"), L = SR.list;
+  if (!SR.sel || !L.find((r) => r.id === SR.sel)) SR.sel = L[0] ? L[0].id : "";
+  const cur = L.find((r) => r.id === SR.sel);
+  let h = `<div class="card" style="margin-top:12px;padding:10px 12px"><h4 style="margin:0 0 8px">${esc(srt("t"))}</h4>`;
+  if (SR.form) h += srFormHtml();
+  else {
+    if (!L.length) h += `<div class="muted">${esc(srt("none"))}</div>`;
+    else {
+      h += `<select class="inp" id="srSel" style="display:block;width:100%;box-sizing:border-box;margin-bottom:8px">${L.map((r) => `<option value="${esc(r.id)}"${r.id === SR.sel ? " selected" : ""}>${esc(srLabel(r))}</option>`).join("")}</select>`;
+      if (cur) {
+        h += `<div style="font-size:13px;margin-bottom:6px"><b>${esc(cur.win ? "🏆 " + srt("win") : "❌ " + srt("loss"))}</b> · ${esc(srt("opp"))}: <bdi>${esc([cur.opp.k && "#" + cur.opp.k, cur.opp.tag && "[" + cur.opp.tag + "]" + (cur.opp.name || "")].filter(Boolean).join(" "))}</bdi>${cur.note ? `<div class="muted" style="white-space:pre-wrap">${esc(cur.note)}</div>` : ""}</div>`;
+        h += `<div class="tbl-wrap"><table><thead><tr><th></th><th class="num">${esc(srt("us"))}</th><th class="num">${esc(srt("them"))}</th><th class="num">${esc(srt("share"))}</th></tr></thead><tbody>${SR_ROWS.map((k) => `<tr><td>${esc(srt(k))}</td><td class="num">${esc(srVal(k, cur.us[k]))}</td><td class="num">${esc(srVal(k, cur.them[k]))}</td><td class="num"><b>${srPct(srShare(+cur.us[k], +cur.them[k]))}</b></td></tr>`).join("")}</tbody></table></div>`;
+        const same = cur.opp.k ? L.filter((r) => r.id !== cur.id && r.opp.k === cur.opp.k) : [];
+        if (same.length) h += `<div style="font-size:12.5px;margin-top:6px">${esc(srt("same"))} ${same.map((r) => `<button type="button" class="btn small" data-srgo="${esc(r.id)}">${esc(srLabel(r))}</button>`).join(" ")}</div>`;
+        if (cur.img) h += `<div id="srImg" style="margin-top:8px">${SR.imgs[cur.id] ? `<a href="${SR.imgs[cur.id]}" target="_blank" rel="noopener"><img src="${SR.imgs[cur.id]}" alt="${esc(srt("shot"))}" style="max-height:420px;width:auto;max-width:100%"></a>` : `<span class="muted">${esc(srt("load"))}</span>`}</div>`;
+        if (ed) h += `<div class="row" style="gap:6px;margin-top:8px"><button type="button" class="btn small" data-sract="edit">${esc(srt("edit"))}</button><button type="button" class="btn small" data-sract="del">${esc(SR.delArm === cur.id ? srt("delQ") : srt("del"))}</button></div>`;
+      }
+      if (L.length > 1) {   // 📊 average share per row over every saved battle; the lowest two marked
+        const av = SR_ROWS.map((k) => { const v = L.map((r) => srShare(+r.us[k], +r.them[k])).filter((x) => x != null); return { k, a: v.length ? v.reduce((s, x) => s + x, 0) / v.length : null, lo: v.length ? Math.min(...v) : null }; });
+        const weak = av.filter((x) => x.k !== "total" && x.a != null).sort((a, b) => a.a - b.a).slice(0, 2).map((x) => x.k);
+        h += `<details style="margin-top:10px" open><summary><b>${esc(srt("stats", { n: L.length }))}</b></summary><div class="tbl-wrap"><table><thead><tr><th></th><th class="num">${esc(srt("avg"))}</th><th class="num">${esc(srt("low"))}</th></tr></thead><tbody>${av.map((x) => `<tr${weak.includes(x.k) ? ' style="color:var(--bad,#e57373)"' : ""}><td>${weak.includes(x.k) ? "⚠️ " : ""}${esc(srt(x.k))}</td><td class="num"><b>${srPct(x.a)}</b></td><td class="num">${srPct(x.lo)}</td></tr>`).join("")}</tbody></table></div></details>`;
+      }
+    }
+    if (ed) h += `<div style="margin-top:10px"><button type="button" class="btn" data-sract="add">${esc(srt("add"))}</button></div>`;
+  }
+  if (SR.msg) h += `<div class="muted" style="margin-top:6px">${esc(SR.msg)}</div>`;
+  box.innerHTML = h + `</div>`;
+  if (cur && cur.img && !SR.imgs[cur.id] && !SR.form) srApi("img", { id: cur.id }).then((j) => { if (j.img) { SR.imgs[cur.id] = j.img; if (SR.sel === cur.id) srDraw(); } }).catch(() => {});
+  const sel = $("srSel"); if (sel) sel.onchange = () => { SR.sel = sel.value; SR.delArm = ""; SR.msg = ""; srDraw(); };
+  box.querySelectorAll("[data-srgo]").forEach((b) => b.onclick = () => { SR.sel = b.dataset.srgo; srDraw(); });
+  box.querySelectorAll("[data-sract]").forEach((b) => b.onclick = () => srAct(b.dataset.sract, cur));
+  if (SR.form) srFormWire();
+}
+const srBlank = () => ({ id: "", date: new Date().toISOString().slice(0, 10), leg: "1", opp: { k: "", tag: "", name: "" }, win: 0, us: {}, them: {}, note: "", img: "" });
+async function srAct(a, cur) {
+  SR.msg = "";
+  if (a === "add") { SR.form = srBlank(); return srDraw(); }
+  if (a === "edit" && cur) { SR.form = JSON.parse(JSON.stringify(cur)); SR.form.img = ""; return srDraw(); }
+  if (a === "del" && cur) {
+    if (SR.delArm !== cur.id) { SR.delArm = cur.id; return srDraw(); }
+    try { const j = await srApi("del", { id: cur.id }); SR.list = j.list || []; SR.delArm = ""; SR.sel = ""; } catch (e) { SR.msg = srt("err", { e: e.message }); }
+    return srDraw();
+  }
+}
+function srFormHtml() {
+  const f = SR.form, inp = (id, v, ph = "", ty = "text") => `<input class="inp" id="${id}" type="${ty}" value="${esc(v ?? "")}" placeholder="${esc(ph)}" style="width:100%;box-sizing:border-box">`;
+  const nv = (s, k) => (s[k] == null || s[k] === "" ? "" : k === "shrine" ? srHms(s[k]) : String(s[k]));
+  return `<div style="display:grid;gap:8px">
+    <label>${esc(srt("shot"))} <input type="file" id="srFile" accept="image/*"></label><div class="muted" id="srRead"></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><label>${esc(srt("date"))} ${inp("srDate", f.date, "", "date")}</label>
+      <label>${esc(srt("leg"))} <select class="inp" id="srLeg"><option value="1"${f.leg === "1" ? " selected" : ""}>L1</option><option value="2"${f.leg === "2" ? " selected" : ""}>L2</option></select></label>
+      <label>${esc(srt("res"))} <select class="inp" id="srWin"><option value="1"${f.win ? " selected" : ""}>${esc(srt("win"))}</option><option value="0"${!f.win ? " selected" : ""}>${esc(srt("loss"))}</option></select></label></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><b>${esc(srt("opp"))}</b> <label>${esc(srt("k"))} ${inp("srOk", f.opp.k)}</label><label>${esc(srt("tag"))} ${inp("srOt", f.opp.tag)}</label><label>${esc(srt("name"))} ${inp("srOn", f.opp.name)}</label></div>
+    <div class="tbl-wrap"><table><thead><tr><th></th><th>${esc(srt("us"))}</th><th>${esc(srt("them"))}</th></tr></thead><tbody>${SR_ROWS.map((k) => `<tr><td>${esc(srt(k))}</td><td>${inp("srU_" + k, nv(f.us, k), k === "shrine" ? srt("sec") : "")}</td><td>${inp("srT_" + k, nv(f.them, k), k === "shrine" ? srt("sec") : "")}</td></tr>`).join("")}</tbody></table></div>
+    <label>${esc(srt("note"))} <textarea class="inp" id="srNote" rows="2" style="width:100%;box-sizing:border-box">${esc(f.note || "")}</textarea></label>
+    <div class="row" style="gap:6px"><button type="button" class="btn" id="srSave">${esc(srt("save"))}</button><button type="button" class="btn" id="srCancel">${esc(srt("cancel"))}</button></div></div>`;
+}
+function srShrink(file) { return new Promise((res, rej) => { const img = new Image(); img.onload = () => { const k = Math.min(1, 1100 / Math.max(img.width, img.height)); const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src); res(c.toDataURL("image/jpeg", 0.72)); }; img.onerror = rej; img.src = URL.createObjectURL(file); }); }
+function srFormRead() {   // what is typed now → SR.form (so a redraw keeps it)
+  const f = SR.form, v = (id) => ($(id) ? $(id).value : "");
+  f.date = v("srDate") || f.date; f.leg = v("srLeg") || "1"; f.win = v("srWin") === "1" ? 1 : 0; f.opp = { k: v("srOk"), tag: v("srOt"), name: v("srOn") }; f.note = v("srNote");
+  SR_ROWS.forEach((k) => { const a = v("srU_" + k), b = v("srT_" + k); f.us[k] = k === "shrine" ? (a ? srSec(a) : "") : a.replace(/[^\d]/g, ""); f.them[k] = k === "shrine" ? (b ? srSec(b) : "") : b.replace(/[^\d]/g, ""); });
+}
+function srFormWire() {
+  $("srCancel").onclick = () => { SR.form = null; srDraw(); };
+  $("srFile").onchange = async () => {
+    const file = $("srFile").files[0]; if (!file) return; srFormRead();
+    const out = $("srRead"); out.textContent = srt("reading");
+    try {
+      SR.form.img = await srShrink(file);
+      const j = await srApi("read", { img: SR.form.img }); const d = j.read || {}, L = d.left || {}, R = d.right || {};
+      const ours = /NXS/i.test(L.tag || "") || String(L.kingdom || "") === "2189" || !(/NXS/i.test(R.tag || "")), A = ours ? L : R, B = ours ? R : L;
+      SR.form.win = (ours ? !!d.win : !d.win) ? 1 : 0;
+      SR.form.opp = { k: String(B.kingdom || "").replace(/\D/g, ""), tag: String(B.tag || "").replace(/[[\]]/g, ""), name: String(B.name || "") };
+      SR_ROWS.forEach((k) => { SR.form.us[k] = k === "shrine" ? srSec(A.shrine) : +A[k] || 0; SR.form.them[k] = k === "shrine" ? srSec(B.shrine) : +B[k] || 0; });
+      srDraw(); if ($("srRead")) $("srRead").textContent = srt("readOk");
+    } catch (e) { srDraw(); if ($("srRead")) $("srRead").textContent = srt("readErr"); }
+  };
+  $("srSave").onclick = async () => {
+    srFormRead(); const f = SR.form, b = $("srSave"); b.disabled = true;
+    try { const j = await srApi("save", { item: { id: f.id, date: f.date, leg: f.leg, win: f.win, opp: f.opp, us: f.us, them: f.them, note: f.note }, img: f.img || "" });
+      SR.list = j.list || []; SR.sel = j.id; if (f.img) SR.imgs[j.id] = f.img; SR.form = null; SR.msg = srt("saved"); }
+    catch (e) { b.disabled = false; SR.msg = srt("err", { e: e.message }); }
+    srDraw();
+  };
+}
 OFFICER_PAGES.ranking = { init, applyTexts, setLang, freshPlans };
 
 
