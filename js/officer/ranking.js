@@ -155,11 +155,11 @@ function renderList() {
       head = `<tr class="grp" data-r="${lastRank}"><td class="ck main"><input type="checkbox" tabindex="-1" ${on === grp.length ? "checked" : ""}></td><td class="ck"></td><td colspan="20"><b>${esc(rankLabel(m))}</b> <span class="muted">· ${on} / ${grp.length}</span></td></tr>`;
     }
     return head + `
-    <tr class="member${btCls(m)}${picked.has(m.id) ? " on" : ""}${subs.has(m.id) ? " is-sub" : ""}${topN > 0 && num.get(m.id) > topN ? " rk-cut" : ""}${picked.has(m.id) && rep[m.id] ? " r-" + rep[m.id] : ""}" data-id="${m.id}">
+    <tr class="member${btCls(m)}${picked.has(m.id) ? " on" : ""}${subs.has(m.id) ? " is-sub" : ""}${topN > 0 && num.get(m.id) > topN ? " rk-cut" : ""}" data-id="${m.id}">
       <td class="ck main"><input type="checkbox" ${picked.has(m.id) && !subs.has(m.id) ? "checked" : ""} tabindex="-1" aria-label="${esc(tr("colMain"))}"></td>
       <td class="ck"><input type="checkbox" class="ck-sub" ${subs.has(m.id) ? "checked" : ""} tabindex="-1" aria-label="${esc(tr("sub"))}"></td>
       <td class="num rk-no">${num.has(m.id) ? num.get(m.id) : ""}</td>
-      <td class="name">${btBoxes(m)}${regBtns(m)}<span class="nm" data-card="${m.id}"><bdi>${esc(m.name)}</bdi></span>${isTank(m.id) ? ' <span class="rk-tk" title="Tank">🔥</span>' : ""}${missTag(m)}${safeBtn(m)}</td>${mode === "w" ? `<td class="num">${scoreOf.has(m.id) ? scoreOf.get(m.id).toFixed(1) : ""}</td>` : ""}
+      <td class="name">${btBoxes(m)}${regBtns(m)}<span class="nm" data-card="${m.id}"><bdi>${esc(m.name)}</bdi></span>${isTank(m.id) ? ' <span class="rk-tk" title="Tank">🔥</span>' : ""}${missTag(m)}</td>${mode === "w" ? `<td class="num">${scoreOf.has(m.id) ? scoreOf.get(m.id).toFixed(1) : ""}</td>` : ""}
       <td>${esc(rankLabel(m))}</td>
       <td class="num">${tcText(m.tc)}</td>
       <td class="num">${big(m.power)}</td>
@@ -189,7 +189,9 @@ const rg = (k, v = {}) => String((RG[lang] || RG.en)[k] ?? RG.en[k]).replace(/\{
 const isSafe = (id) => SAFE.has(String(id));
 /* "confirmed" = everyone ticked who is NOT ❌ can't come (Sherry 2026-11-28: the reply is for reference only — waiting for ✅ misled people).
    Before: only ✅ or 🟡 were ranked and placed (2026-11-01). ❌ still gets no rank, no ③ group, no ④ place. */
-const confirmed = (id) => rep[id] !== "n";
+/* 2026-12-13 (Sherry): we no longer ask who will come — the ⏳ / ✅ / ❌ replies and 🟡 safe buttons are gone. Everyone ticked is ranked and placed;
+   old ❌ marks in saved plans are ignored and cleared on the next save. */
+const confirmed = () => true;
 /* 🚪 ticked, but no longer on the roster: kept in the plan (and on the 📋 Attendance list made from it), never ranked, grouped or placed */
 let RIDS = null, GONE_N = null;
 const inRoster = (id) => { if (!data) return true; if (!RIDS || RIDS.d !== data) RIDS = { d: data, s: new Set(data.members.map((m) => String(m.id))) }; return RIDS.s.has(String(id)); };
@@ -199,19 +201,19 @@ function goneHtml() {
   if (!GONE_N) { GONE_N = { names: new Map(), now: new Map() }; OFFICER.gone.load().then((x) => { GONE_N = x; renderReg(); }).catch(() => {}); }
   const ed = OFFICER.can("ranking", "edit");
   return `<div class="rk-gone"><b>${esc(rg("gone", { n: g.length }))}</b> <span class="muted">${esc(rg("goneNote"))}</span><div class="chips" style="margin-top:4px">${g.map((id) => { const k = String(id), r = rep[id];
-    return `<span class="chip">${r === "y" ? "✅" : r === "n" ? "❌" : isSafe(id) ? "🟡" : "⏳"} <bdi>${esc(GONE_N.names.get(k) || "ID " + k)}</bdi>${GONE_N.now.get(k) ? ` <small class="muted">→ ${esc(GONE_N.now.get(k))}</small>` : ""}${ed ? ` <button type="button" class="rk-gx" data-gone="${esc(k)}" aria-label="×">×</button>` : ""}</span>`; }).join("")}</div></div>`;
+    return `<span class="chip"><bdi>${esc(GONE_N.names.get(k) || "ID " + k)}</bdi>${GONE_N.now.get(k) ? ` <small class="muted">→ ${esc(GONE_N.now.get(k))}</small>` : ""}${ed ? ` <button type="button" class="rk-gx" data-gone="${esc(k)}" aria-label="×">×</button>` : ""}</span>`; }).join("")}</div></div>`;
 }
 function regOf() {
   let y = 0, n = 0, s = 0, w = 0;
   for (const id of picked) { if (!inRoster(id)) continue; const r = rep[id]; if (r === "y") y++; else if (r === "n") n++; else if (isSafe(id)) s++; else w++; }
   return { y, n, s, w, r: y + s + w };
 }
-const regBtns = (m) => !picked.has(m.id) ? "" : `<button type="button" class="rk-rb" data-rep="1" title="${esc(rg("rep"))}">${rep[m.id] === "y" ? "✅" : rep[m.id] === "n" ? "❌" : "⏳"}</button>`;
+const regBtns = () => "";
 const safeBtn = (m) => !picked.has(m.id) ? "" : `<button type="button" class="rk-rb sf${isSafe(m.id) ? " on" : ""}" data-safe="1" title="${esc(rg(isSafe(m.id) ? "safeOn" : "safeOff"))}" aria-label="${esc(rg(isSafe(m.id) ? "safeOn" : "safeOff"))}">🟡</button>`;
 function renderReg() {
   const el = $("rk_reg"); if (!el || !data) return;
-  el.hidden = false;   // always there (also before anyone is ticked), so Little Sparrow can point at it
-  el.innerHTML = `<div class="muted" style="font-size:12.5px${picked.size ? ";margin-bottom:4px" : ""}">${esc(rg("note"))}</div>${picked.size ? `<b>${esc(rg("count", regOf()))}</b>` : ""}${goneHtml()}`;
+  const g = goneHtml(); el.hidden = !g;   // only the 🚪 left-the-alliance line now (the registration line was removed 2026-12-13)
+  el.innerHTML = g;
   el.querySelectorAll("[data-gone]").forEach((b) => b.onclick = () => { for (const id of [...picked]) if (String(id) === b.dataset.gone) { picked.delete(id); subs.delete(id); delete rep[id]; } persist(); renderList(); });
 }
 async function setSafe(id, on) {
@@ -399,7 +401,7 @@ document.addEventListener("click", (e) => {
   TB.side = b.dataset.tacside || ""; tbSave(); renderPresets();
 });
 function renderAll() { applyTexts(); renderResult(); }
-function persist() { for (const k of Object.keys(rep)) if (!picked.has(Number(k) || k)) delete rep[k]; store.rep = { ...rep }; store.wts = wts; store.picked = [...picked]; store.subs = [...picked].filter((id) => subs.has(id)); store.wPower = wPower; store.topN = topN; store.mode = mode; store.sortKey = sortKey; store.sortDir = sortDir; store.lang = lang; save(); }
+function persist() { for (const k of Object.keys(rep)) delete rep[k]; store.rep = {}; store.wts = wts; store.picked = [...picked]; store.subs = [...picked].filter((id) => subs.has(id)); store.wPower = wPower; store.topN = topN; store.mode = mode; store.sortKey = sortKey; store.sortDir = sortDir; store.lang = lang; save(); }
 
 function renderWeights() {
   if (!$("rk_wRow") || (document.activeElement && document.activeElement.closest && document.activeElement.closest("#rk_wRow"))) return;
@@ -532,7 +534,7 @@ $("pasteBtn").onclick = () => {
 /* 📋 Copy list: pick who, which columns and the format (text / table for Sheets / aligned Discord table). Choices remembered on this device. */
 const CP = {"zh": {"title": "📋 複製名單", "who": "要複製誰", "whoAll": "勾選的人（照排名）", "whoTop": "只有前 {n} 名", "whoReg": "會排入的人（沒有 ❌）", "whoWait": "還沒回覆的人", "withSubs": "包含替補", "fields": "要複製的資訊", "fNo": "名次", "fRep": "回覆", "fmt": "格式", "fmtText": "文字（一行一人）", "fmtTsv": "表格（貼到 Google 試算表 / Excel）", "fmtDiscord": "Discord 表格（對齊）", "preview": "預覽", "copy": "複製", "copied": "已複製！", "close": "關閉", "none": "沒有符合的人。"}, "en": {"title": "📋 Copy list", "who": "Who", "whoAll": "Ticked people (in ranking order)", "whoTop": "Only the top {n}", "whoReg": "Everyone ranked (no ❌)", "whoWait": "Not replied yet", "withSubs": "Include subs", "fields": "What to copy", "fNo": "Place", "fRep": "Reply", "fmt": "Format", "fmtText": "Text (one person per line)", "fmtTsv": "Table (paste into Google Sheets / Excel)", "fmtDiscord": "Discord table (aligned)", "preview": "Preview", "copy": "Copy", "copied": "Copied!", "close": "Close", "none": "Nobody matches."}, "pt": {"title": "📋 Copiar lista", "who": "Quem", "whoAll": "Marcados (na ordem do ranking)", "whoTop": "Só os {n} primeiros", "whoReg": "Todos no ranking (sem ❌)", "whoWait": "Ainda sem resposta", "withSubs": "Incluir reservas", "fields": "O que copiar", "fNo": "Posição", "fRep": "Resposta", "fmt": "Formato", "fmtText": "Texto (uma pessoa por linha)", "fmtTsv": "Tabela (colar no Google Planilhas / Excel)", "fmtDiscord": "Tabela para Discord (alinhada)", "preview": "Prévia", "copy": "Copiar", "copied": "Copiado!", "close": "Fechar", "none": "Ninguém corresponde."}, "ar": {"title": "📋 نسخ القائمة", "who": "من", "whoAll": "المحددون (بترتيب الترتيب)", "whoTop": "أول {n} فقط", "whoReg": "كل من في الترتيب (بلا ❌)", "whoWait": "لم يردّوا بعد", "withSubs": "تضمين البدلاء", "fields": "ما الذي يُنسخ", "fNo": "المركز", "fRep": "الرد", "fmt": "التنسيق", "fmtText": "نص (شخص في كل سطر)", "fmtTsv": "جدول (للصق في Google Sheets / Excel)", "fmtDiscord": "جدول Discord (محاذى)", "preview": "معاينة", "copy": "نسخ", "copied": "تم النسخ!", "close": "إغلاق", "none": "لا أحد يطابق."}, "ko": {"title": "📋 명단 복사", "who": "누구", "whoAll": "체크한 사람 (순위대로)", "whoTop": "상위 {n}명만", "whoReg": "순위에 든 사람 (❌ 제외)", "whoWait": "아직 미응답", "withSubs": "후보 포함", "fields": "복사할 정보", "fNo": "순위", "fRep": "응답", "fmt": "형식", "fmtText": "텍스트 (한 줄에 한 명)", "fmtTsv": "표 (Google 스프레드시트 / Excel에 붙여넣기)", "fmtDiscord": "Discord 표 (정렬)", "preview": "미리보기", "copy": "복사", "copied": "복사됨!", "close": "닫기", "none": "해당하는 사람이 없어요."}};
 const cp = (k, v = {}) => String((CP[lang] || CP.en)[k] ?? CP.en[k]).replace(/\{(\w+)\}/g, (m, x) => v[x] ?? m);
-const CP_FIELDS = ["no", "name", "id", "rep", "rank", "tc", "power", "mystic", "sp", "migrant", "troops", "heroes", "score", "sub"];
+const CP_FIELDS = ["no", "name", "id", "rank", "tc", "power", "mystic", "sp", "migrant", "troops", "heroes", "score", "sub"];
 function cpLabel(f) { return { no: cp("fNo"), name: tr("colName"), id: "ID", rep: cp("fRep"), rank: tr("colRank"), tc: tr("colTc"), power: tr("power"), mystic: tr("mystic"), sp: tr("colSp"), migrant: tr("colMigrant"), troops: tr("colTroops"), heroes: tr("colHeroes"), score: tr(mode === "w" ? "colScoreW" : "colScore"), sub: tr("sub") }[f]; }
 const cpFields = () => CP_FIELDS.filter((f) => f !== "sp" || (mode === "w" && spOn()));   // Squad Power mode: the score IS the Squad Power
 function cpRows(o) {
@@ -576,10 +578,11 @@ function cpText(o) {
 }
 $("rk_copyBtn").onclick = () => {
   const o = Object.assign({ who: "all", subs: true, f: ["no", "name", "id", "score", "sub"], fmt: "text" }, store.copyOpt || {});
+  if (o.who === "reg" || o.who === "wait") o.who = "all"; o.f = o.f.filter((f) => f !== "rep");   // reply filters / column removed 2026-12-13
   const m = document.createElement("div"); m.className = "tb-modal";
   const rad = (name, v, label) => `<label><input type="radio" name="${name}" value="${v}"${o[name] === v ? " checked" : ""}> ${esc(label)}</label>`;
   m.innerHTML = `<div class="card" style="width:min(640px,96vw);max-height:90vh;overflow:auto"><b>${esc(cp("title"))}</b>
-    <div class="muted" style="margin-top:8px">${esc(cp("who"))}</div><div class="rk-cpo">${rad("who", "all", cp("whoAll"))}${topN > 0 ? rad("who", "top", cp("whoTop", { n: topN })) : ""}${rad("who", "reg", cp("whoReg"))}${rad("who", "wait", cp("whoWait"))}<label><input type="checkbox" data-subs="1"${o.subs ? " checked" : ""}> ${esc(cp("withSubs"))}</label></div>
+    <div class="muted" style="margin-top:8px">${esc(cp("who"))}</div><div class="rk-cpo">${rad("who", "all", cp("whoAll"))}${topN > 0 ? rad("who", "top", cp("whoTop", { n: topN })) : ""}<label><input type="checkbox" data-subs="1"${o.subs ? " checked" : ""}> ${esc(cp("withSubs"))}</label></div>
     <div class="muted">${esc(cp("fields"))}</div><div class="rk-cpo">${cpFields().map((f) => `<label><input type="checkbox" data-f="${f}"${o.f.includes(f) ? " checked" : ""}> ${esc(cpLabel(f))}</label>`).join("")}</div>
     <div class="muted">${esc(cp("fmt"))}</div><div class="rk-cpo">${rad("fmt", "text", cp("fmtText"))}${rad("fmt", "tsv", cp("fmtTsv"))}${rad("fmt", "discord", cp("fmtDiscord"))}</div>
     <div class="muted">${esc(cp("preview"))}</div><textarea readonly data-prev="1" style="width:100%;min-height:180px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;white-space:pre;overflow:auto"></textarea>
@@ -791,7 +794,7 @@ function tkNames() { return tkIds().map((id) => { const m = data && data.members
 function tkNote() { return String(TB.tankNote || "").trim(); }   // empty until the officer writes it (Armada 2026-12-13: "just leave it blank and give me an option to fill it")
 function tkHtml() {
   if (!tkOn()) return "";
-  const ids = tkIds(), pool = ranking(true, false, true).filter((m) => rep[m.id] !== "n");
+  const ids = tkIds(), pool = ranking(true, false, true);
   const nm = (id) => { const m = data.members.find((x) => String(x.id) === String(id)); return m ? chipLabel({ kind: "p", id: m.id }) : String(id); };
   return `<div class="tb-tog tb-tk"><b>${esc(tt("tkT"))}</b><div class="muted" style="font-size:12px;margin-top:2px">${esc(tt("tkHelp"))}</div>
     <div class="tb-togrow">${ids.map((id) => `<span class="tb-tc">${esc(nm(id))}<b data-act="tkRm" data-id="${esc(String(id))}">×</b></span>`).join("")}
@@ -818,7 +821,7 @@ function tbRender() {
   const counts = tbCounts();
   const pool = ranking(), inPool = new Set(pool.map((m) => String(m.id)));
   // ⏳ not confirmed yet + 🔁 subs: never in a draft, but can be placed by hand when people are short (Sherry 2026-11-15); ❌ can't come: never listed
-  const subPool = ranking(true, true, true).filter((m) => !inPool.has(String(m.id)) && rep[m.id] !== "n" && (subs.has(m.id) || !confirmed(m.id)));
+  const subPool = ranking(true, true, true).filter((m) => !inPool.has(String(m.id)) && subs.has(m.id));
   const swPreset = PRESETS.find((x) => x.id === (TB.ev === "tri" ? "tri" : "swordland"));   // suggested roles: the table's own event (🔱 Teams A–D)
   const roleGroups = presetGroups(swPreset);   // suggested Attackers / Defenders / Joiners by score
   const stageOpts = listOf(TB.stages), targetOpts = listOf(TB.targets);
@@ -1616,7 +1619,7 @@ async function planFetch(force) {
   return true;
 }
 const planLabel = (p) => { const n = String((p && p.name) || "").trim(); return n && n !== "?" ? n : `(${pl("noName")}${p && p.by ? " · " + p.by : ""})`; };
-function planSnapshot() { return { picked: [...picked], subs: [...picked].filter((id) => subs.has(id)), rep: Object.fromEntries([...picked].filter((id) => rep[id]).map((id) => [id, rep[id]])), wPower, wts: { ...wts }, counts: JSON.parse(JSON.stringify(store.counts || {})), tb: JSON.parse(JSON.stringify(TB)) }; }
+function planSnapshot() { return { picked: [...picked], subs: [...picked].filter((id) => subs.has(id)), rep: {}, wPower, wts: { ...wts }, counts: JSON.parse(JSON.stringify(store.counts || {})), tb: JSON.parse(JSON.stringify(TB)) }; }
 const PJ = (v) => JSON.stringify(v === undefined ? null : v);
 const psort = (a) => [...new Set(a || [])].sort((x, y) => String(x).localeCompare(String(y)));
 /* a plan in one fixed shape (same as the screen gives), so "did this change here?" compares like with like */

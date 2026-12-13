@@ -76,7 +76,7 @@ function matchNames(names) {
 }
 /* 🟡 safe players: registered without waiting for their reply (Nia's yellow). One list for all events, kept on the Worker. */
 let SAFE = new Set();
-/* registration step (lists made since 2026-10-30 have reg: 1): rep "y" confirmed · "n" can't come · none = no reply yet.
+/* registration step (lists made 2026-10-30 – 2026-12-12 have reg: 1; new lists reg: 0 again since we stopped asking who will come, Sherry 2026-12-13): rep "y" confirmed · "n" can't come · none = no reply yet.
    Who counts (is registered, and can miss): confirmed, or safe and not "can't". Older lists: everyone on them had confirmed. */
 const isSafe = (m) => m.safe || SAFE.has(S(m.id));
 const inList = (ev, m) => !ev.reg || m.rep === "y" || ((ev === cur ? isSafe(m) : !!m.safe) && m.rep !== "n");   // saved lists keep the 🟡 they were saved with
@@ -234,7 +234,7 @@ function createFromPlan(pid) {
   const m = String(p.name || "").match(/(\d{1,2})[\/.](\d{1,2})/);
   if (m) { const d = new Date(Date.UTC(now.getUTCFullYear(), +m[1] - 1, +m[2])); if (d.getTime() < now.getTime() - 200 * 864e5) d.setUTCFullYear(d.getUTCFullYear() + 1); date = d.toISOString().slice(0, 10); }
   const k = kindByTitle(p.name) || KINDS[0];
-  cur = { id: rid(), plan: pid, reg: 1, title: k, sheet: k, date, slots: [{ name: p.name || "", confirmed: planPeople(p), present: [], excused: [] }] };
+  cur = { id: rid(), plan: pid, reg: 0, title: k, sheet: k, date, slots: [{ name: p.name || "", confirmed: planPeople(p), present: [], excused: [] }] };
   render();
 }
 function reloadFromPlan() {
@@ -243,7 +243,7 @@ function reloadFromPlan() {
   { const pd = planDay(p); if (pd && pd !== dayOf(cur)) { if (msg) msg.textContent = t("planOther", { p: pd, l: dayOf(cur) }); return; } }
   const old = new Map(sl.confirmed.map((m) => [S(m.id), m]));
   const fresh = planPeople(p, old), keep = new Set(fresh.map((m) => m.id));
-  sl.confirmed = fresh.map((m) => { const o = old.get(m.id); return o && o.safe ? { ...m, safe: 1 } : m; });   // replies come from the plan; 🟡 stays
+  sl.confirmed = fresh.map((m) => { const o = old.get(m.id); let x = o && o.safe ? { ...m, safe: 1 } : m; if (cur.reg && !x.rep && o && o.rep) x = { ...x, rep: o.rep }; return x; });   // replies came from the plan; 🟡 stays. Plans no longer carry replies (2026-12-13), so an older list keeps the replies it has
   if (p.name) sl.name = p.name;   // a renamed plan renames the list too
   sl.present = sl.present.filter((x) => keep.has(S(x))); sl.excused = sl.excused.filter((x) => keep.has(S(x)));
   renderEdit(); $("at_msg").textContent = t("reloaded");
