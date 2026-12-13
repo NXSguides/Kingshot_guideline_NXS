@@ -407,6 +407,7 @@ const TCUP_T = {
 };
 const tct = (k, v = {}) => String((TCUP_T[lang] || TCUP_T.en)[k] || TCUP_T.en[k]).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
 let tcUpDone = false;
+const tcLv = (lv) => +lv >= 35 ? "TG" + Math.floor((+lv - 30) / 5) + ((+lv - 30) % 5 ? "-" + ((+lv - 30) % 5) : "") : "TC" + lv;   // with the step inside a TG level (TG2-3), else TG2 → TG2 says nothing
 function tcUpBox() {
   const box = $("wa_tcup"); if (!box) return;
   if (!tcUpDone) { box.innerHTML = `<summary><b>${esc(tct("t"))}</b></summary><div id="wa_tcupb" class="muted" style="margin-top:6px"></div>`; box.ontoggle = () => { if (box.open && !tcUpDone) tcUpLoad(); }; }
@@ -425,12 +426,12 @@ async function tcUpLoad() {
     const first = {}, last = {}, ups = {};
     for (const s of snaps) for (const [id, x] of s.m) { const lv = +x.tc; if (!lv) continue;
       if (first[id] == null) first[id] = lv;
-      else if (lv > (last[id] ?? first[id])) (ups[id] = ups[id] || []).push(`${String(s.at).slice(5, 10).replace("-", "/")} → ${OFFICER.tcText(lv)}`);
+      else if (lv > (last[id] ?? first[id])) (ups[id] = ups[id] || []).push(`${String(s.at).slice(5, 10).replace("-", "/")} → ${tcLv(lv)}`);
       last[id] = Math.max(last[id] ?? first[id], lv); }
     const now = snaps[snaps.length - 1].m;
     const list = Object.keys(ups).filter((id) => now.has(id)).map((id) => ({ id, name: now.get(id).name, a: first[id], b: last[id], days: ups[id] })).sort((x, y) => (y.b - y.a) - (x.b - x.a) || y.b - x.b || x.name.localeCompare(y.name));
     const head = `<div style="font-size:12.5px;margin-bottom:6px">${esc(tct("note", { d: String(snaps[0].at).slice(0, 16).replace("T", " ") + " UTC" }))}</div>`;
-    out.className = ""; out.innerHTML = head + (list.length ? `<div class="muted" style="margin-bottom:4px">${esc(tct("n", { n: list.length }))}</div><div class="tbl-wrap" style="max-height:50vh"><table><thead><tr><th>${esc(tct("name"))}</th><th class="num">${esc(tct("from"))}</th><th class="num">${esc(tct("to"))}</th><th>${esc(tct("day"))}</th></tr></thead><tbody>${list.map((r) => `<tr><td><div class="name" data-card="${esc(r.id)}"><bdi>${esc(r.name)}</bdi></div></td><td class="num">${esc(OFFICER.tcText(r.a))}</td><td class="num"><b>${esc(OFFICER.tcText(r.b))}</b></td><td>${esc(r.days.join(" · "))}</td></tr>`).join("")}</tbody></table></div>` : `<div class="muted">${esc(tct("none"))}</div>`);
+    out.className = ""; out.innerHTML = head + (list.length ? `<div class="muted" style="margin-bottom:4px">${esc(tct("n", { n: list.length }))}</div><div class="tbl-wrap" style="max-height:50vh"><table><thead><tr><th>${esc(tct("name"))}</th><th class="num">${esc(tct("from"))}</th><th class="num">${esc(tct("to"))}</th><th>${esc(tct("day"))}</th></tr></thead><tbody>${list.map((r) => `<tr><td><div class="name" data-card="${esc(r.id)}"><bdi>${esc(r.name)}</bdi></div></td><td class="num">${esc(tcLv(r.a))}</td><td class="num"><b>${esc(tcLv(r.b))}</b></td><td class="wrapc" style="white-space:nowrap">${r.days.map(esc).join("<br>")}</td></tr>`).join("")}</tbody></table></div>` : `<div class="muted">${esc(tct("none"))}</div>`);
   } catch (e) { tcUpDone = false; out.textContent = tct("err"); }
 }
 /* 🔄 Update roster now (shared with 🚚 Move — js/officer/core.js): the new roster and watch history come in by themselves */
