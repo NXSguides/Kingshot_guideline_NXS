@@ -60,5 +60,7 @@ async function get(path) {
     out.kvk = k;
   } else console.log(`kvk: ${m.status} ${(m.body && m.body.error) || ""}`);
   writeData(OUT, out);
+  // which events (game data, no member data): slug, start day, status, final, rows per board
+  for (const e of out.events) console.log(`  ${e.slug} ${new Date(e.begin * 1000).toISOString().slice(0, 10)} ${e.status}${e.final ? " final" : ""} rows ${e.boards.map((b) => b.rows.length).join("/")}`);
   console.log(`events: ${out.events.length} (boards ${out.events.reduce((a, e) => a + e.boards.length, 0)}), kvk: ${out.kvk ? `season ${out.kvk.season}, stage ${out.kvk.stage}, pairs ${(out.kvk.pairs || []).length}, player phases ${Object.keys(out.kvk.players).length}, alliance phases ${Object.keys(out.kvk.alliances).length}` : "none"}`);
 })();
