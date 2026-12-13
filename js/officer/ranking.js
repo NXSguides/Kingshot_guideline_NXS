@@ -839,7 +839,7 @@ function nsHtml() {
   if (!TB.groups.length) return "";
   const lab = (k) => k === "rem" ? tt("nsRem") : (() => { const g = TB.groups[+k.slice(1)]; return g ? `${stList()[g.sec] || ""} · ${bName(g.rows[0]) || "?"}` : "?"; })();
   const all = ["rem", ...TB.groups.map((g, gi) => "g" + gi)];
-  return `<details class="tb-ns" style="margin-top:14px"${nsRes || nsText ? " open" : ""}><summary><b>${esc(tt("nsT"))}</b></summary>
+  return `<details class="tb-ns" style="margin-top:14px" open><summary><b>${esc(tt("nsT"))}</b></summary>
     <div class="muted" style="font-size:12px;margin:4px 0">${esc(tt("nsHelp"))}</div>
     <textarea data-nstext="1" style="display:block;width:100%;box-sizing:border-box;min-height:90px;font:inherit;font-size:13px">${esc(nsText)}</textarea>
     <div class="row" style="margin:6px 0"><button class="btn small" data-act="nsGo">${esc(tt("nsGo"))}</button></div>
