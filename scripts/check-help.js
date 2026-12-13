@@ -183,6 +183,7 @@ const FEATURES = [
   ["Attack: ⚡ KvK week live boards (every 2 h)", /⚡ KvK week live boards/, /k: "ak07"/],
   ["Board", /💬 Board/, /bd01:/],
   ["Attendance", /📋 Attendance/, /at01:/],
+  ["Watchlist: 🏰 Town Center upgrades since KvK", /🏰 TOWN CENTER UPGRADES SINCE KVK \(2026-12-13/, /wa08: "🏰 Town Center upgrades since KvK/],
   ["Attendance: 📜 old lists (who was put in, no marks)", /📜 OLD LISTS \(2026-12-13/, /at23: "📜 ＋ Add an old list/],
   ["Attendance / Roster: 🚫 no-show blacklist (2+ misses)", /🚫 NO-SHOW BLACKLIST \(2026-12-08/, /at22: "🚫 No-show blacklist/],
   ["Attendance: 🗄️ daily backup + restore (admins)", /🗄️ ATTENDANCE BACKUP \(2026-12-08/, /at21: "🗄️ Backup/],
