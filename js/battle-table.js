@@ -52,8 +52,11 @@
     }
     return pre + out.join(SEP[lang] != null ? SEP[lang] : " ");
   }
+  /* TX = the table's own lines, machine-translated once by scripts/translate-announcements.js (T.tx); used before the word list. Set while a table is drawn. */
+  let TX = null;
+  const txOf = (l, lang) => { const m = TX && TX[lang], k = String(l).replace(/[ \t]+/g, " ").trim(); return m && typeof m[k] === "string" ? m[k] : null; };
   function tr(text, lang) {
-    return String(text || "").split(/\r?\n/).map((l) => { const x = trLine(l, lang); return x == null ? l : x; }).join("\n");
+    return String(text || "").split(/\r?\n/).map((l) => { const x = trLine(l, lang); if (x != null) return x; const y = lang !== "en" && txOf(l, lang); return y || l; }).join("\n");
   }
   const CIRC = "⓪①②③④⑤⑥⑦⑧⑨";
   const listOf = (s) => (Array.isArray(s) ? s : String(s || "").split(/[,，]/)).map((x) => String(x).trim()).filter(Boolean);
@@ -123,6 +126,7 @@
     }).join("");
   }
   function html(T, lang) {
+    TX = T && T.tx && typeof T.tx === "object" ? T.tx : null;
     if (!T || !Array.isArray(T.groups)) return "";
     const ev = tr(T.ev === "tri" ? "Tri-Alliance Clash" : "Swordland Showdown", lang);
     return `<div class="bt-title">${T.ev === "tri" ? "🔱" : "⚔️"} ${esc(ev)}${T.name ? ` <span class="bt-plan">${esc(T.name)}</span>` : ""}</div>` + pickHtml([...T.groups, { att: Array.isArray(T.tanks) ? T.tanks : [] }], lang)
@@ -166,6 +170,7 @@
     return t === "1" ? "stables" : t === "2" ? "bell" : t === "4" ? "abbey" : t === "5" ? "merc" : t === "6" ? "hall" : t === "7" ? "shrine" : t === "3" ? (/enemy/i.test(l) ? "s32" : /home/i.test(l) ? "s31" : seen.s31 ? "s32" : "s31") : ""; };
   const SS_COL = { att: "#c0262d", def: "#1d4ed8", join: "#15803d" };
   function ssBoxes(T, lang) {
+    TX = T && T.tx && typeof T.tx === "object" ? T.tx : null;
     const B = {}, st = listOf(T.stages), cols = T.cols || {}, show = T.show || {};
     /* only the opening (first phase), and only buildings with people of their own (Sherry 2026-11-15, from the map the alliance already uses): a row that
        says "Same as above" (the Abbeys) repeats names already on the map, and the later phases and "Stay behind" are read in the table below */
