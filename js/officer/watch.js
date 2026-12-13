@@ -399,11 +399,11 @@ async function init() {
    Compare the first version after KvK ended (2026-12-05) with each later one: who went up, from which level to which, on which day. Read in the browser (the file is encrypted), only when the card is opened. */
 const TCUP_FROM = "2026-12-06T00:00:00Z";
 const TCUP_T = {
-  en: { t: "🏰 Town Center upgrades since KvK", note: "Who raised their Town Center (TG included) after KvK ended on 12/05: the first daily roster after it ({d}) compared with each later one. Members who joined later are compared from their first day on the roster.", load: "Loading the daily rosters…", none: "Nobody has raised their Town Center since then.", err: "Couldn't read the older rosters.", name: "Member", from: "Then", to: "Now", day: "Upgraded (UTC) · events running", n: "{n} members", evNote: "A date range means the step happened somewhere between those two daily rosters; the events are the growth events running then (from the game calendar).", copy: "📋 Copy for Discord", copied: "Copied." },
-  zh: { t: "🏰 KvK 後升城堡的人", note: "KvK 在 12/05 結束後，誰升了城堡（TG 也算）：拿 KvK 後第一份每日名冊（{d}）跟之後每一份比對。之後才加入的人，從他第一天出現在名冊上開始比。", load: "讀取每日名冊中…", none: "從那之後沒有人升城堡。", err: "讀不到舊的名冊。", name: "成員", from: "當時", to: "現在", day: "升級日（UTC）· 當時的活動", n: "{n} 人", evNote: "寫成日期範圍的，代表是在那兩天的每日名冊之間升的；後面列的是當時正在進行的成長類活動（來自遊戲行事曆）。", copy: "📋 複製成 Discord 格式", copied: "已複製。" },
-  pt: { t: "🏰 Centro da Cidade melhorado depois do KvK", note: "Quem subiu o Centro da Cidade (TG incluído) depois que o KvK terminou em 12/05: a primeira lista diária depois dele ({d}) comparada com cada uma seguinte. Quem entrou depois é comparado a partir do primeiro dia na lista.", load: "Lendo as listas diárias…", none: "Ninguém subiu o Centro da Cidade desde então.", err: "Não deu para ler as listas antigas.", name: "Membro", from: "Antes", to: "Agora", day: "Subiu em (UTC) · eventos", n: "{n} membros", evNote: "Um intervalo de datas quer dizer que subiu entre essas duas listas diárias; os eventos são os de crescimento que estavam rolando (calendário do jogo).", copy: "📋 Copiar para o Discord", copied: "Copiado." },
-  ar: { t: "🏰 ترقيات مركز المدينة بعد KvK", note: "من رفع مركز المدينة (بما فيه TG) بعد انتهاء KvK في 12/05: أول قائمة يومية بعده ({d}) مقارنة بكل قائمة بعدها. من انضم لاحقًا يُقارن من أول يوم له في القائمة.", load: "جارٍ قراءة القوائم اليومية…", none: "لم يرفع أحد مركز المدينة منذ ذلك الحين.", err: "تعذّرت قراءة القوائم القديمة.", name: "العضو", from: "قبل", to: "الآن", day: "تاريخ الترقية (UTC) · الفعاليات", n: "{n} أعضاء", evNote: "نطاق التاريخ يعني أن الترقية حدثت بين هاتين القائمتين اليوميتين؛ والفعاليات هي فعاليات النمو التي كانت جارية حينها (من تقويم اللعبة).", copy: "📋 نسخ بتنسيق Discord", copied: "تم النسخ." },
-  ko: { t: "🏰 KvK 이후 도시센터를 올린 사람", note: "12/05 KvK가 끝난 뒤 도시센터(TG 포함)를 올린 사람: KvK 이후 첫 일일 명단({d})을 그 뒤의 명단 하나하나와 비교해요. 나중에 들어온 사람은 명단에 처음 나온 날부터 비교해요.", load: "일일 명단을 읽는 중…", none: "그 뒤로 도시센터를 올린 사람이 없어요.", err: "예전 명단을 읽지 못했어요.", name: "멤버", from: "그때", to: "지금", day: "올린 날 (UTC) · 진행 중 이벤트", n: "{n}명", evNote: "날짜가 범위로 나오면 그 두 일일 명단 사이에 올렸다는 뜻이고, 뒤에 나오는 건 그때 진행 중이던 성장 이벤트예요(게임 캘린더 기준).", copy: "📋 Discord 형식으로 복사", copied: "복사했어요." },
+  en: { t: "🏰 Town Center upgrades since KvK", note: "Who raised their Town Center (TG included) after KvK ended on 12/05: the first daily roster after it ({d}) compared with each later one. Members who joined later are compared from their first day on the roster.", load: "Loading the daily rosters…", none: "Nobody has raised their Town Center since then.", err: "Couldn't read the older rosters.", name: "Member", from: "Then", to: "Now", day: "Upgraded (UTC)", n: "{n} members", evNote: "A date range means the step happened somewhere between those two daily rosters.", evT: "Growth events in this period (game calendar, UTC):", copy: "📥 Excel" },
+  zh: { t: "🏰 KvK 後升城堡的人", note: "KvK 在 12/05 結束後，誰升了城堡（TG 也算）：拿 KvK 後第一份每日名冊（{d}）跟之後每一份比對。之後才加入的人，從他第一天出現在名冊上開始比。", load: "讀取每日名冊中…", none: "從那之後沒有人升城堡。", err: "讀不到舊的名冊。", name: "成員", from: "當時", to: "現在", day: "升級日（UTC）", n: "{n} 人", evNote: "寫成日期範圍的，代表是在那兩天的每日名冊之間升的。", evT: "這段期間的成長類活動（遊戲行事曆，UTC）：", copy: "📥 下載 Excel" },
+  pt: { t: "🏰 Centro da Cidade melhorado depois do KvK", note: "Quem subiu o Centro da Cidade (TG incluído) depois que o KvK terminou em 12/05: a primeira lista diária depois dele ({d}) comparada com cada uma seguinte. Quem entrou depois é comparado a partir do primeiro dia na lista.", load: "Lendo as listas diárias…", none: "Ninguém subiu o Centro da Cidade desde então.", err: "Não deu para ler as listas antigas.", name: "Membro", from: "Antes", to: "Agora", day: "Subiu em (UTC)", n: "{n} membros", evNote: "Um intervalo de datas quer dizer que subiu entre essas duas listas diárias.", evT: "Eventos de crescimento no período (calendário do jogo, UTC):", copy: "📥 Baixar Excel" },
+  ar: { t: "🏰 ترقيات مركز المدينة بعد KvK", note: "من رفع مركز المدينة (بما فيه TG) بعد انتهاء KvK في 12/05: أول قائمة يومية بعده ({d}) مقارنة بكل قائمة بعدها. من انضم لاحقًا يُقارن من أول يوم له في القائمة.", load: "جارٍ قراءة القوائم اليومية…", none: "لم يرفع أحد مركز المدينة منذ ذلك الحين.", err: "تعذّرت قراءة القوائم القديمة.", name: "العضو", from: "قبل", to: "الآن", day: "تاريخ الترقية (UTC)", n: "{n} أعضاء", evNote: "نطاق التاريخ يعني أن الترقية حدثت بين هاتين القائمتين اليوميتين.", evT: "فعاليات النمو في هذه الفترة (تقويم اللعبة، UTC):", copy: "📥 تنزيل Excel" },
+  ko: { t: "🏰 KvK 이후 도시센터를 올린 사람", note: "12/05 KvK가 끝난 뒤 도시센터(TG 포함)를 올린 사람: KvK 이후 첫 일일 명단({d})을 그 뒤의 명단 하나하나와 비교해요. 나중에 들어온 사람은 명단에 처음 나온 날부터 비교해요.", load: "일일 명단을 읽는 중…", none: "그 뒤로 도시센터를 올린 사람이 없어요.", err: "예전 명단을 읽지 못했어요.", name: "멤버", from: "그때", to: "지금", day: "올린 날 (UTC)", n: "{n}명", evNote: "날짜가 범위로 나오면 그 두 일일 명단 사이에 올렸다는 뜻이에요.", evT: "이 기간의 성장 이벤트 (게임 캘린더, UTC):", copy: "📥 Excel 받기" },
 };
 const tct = (k, v = {}) => String((TCUP_T[lang] || TCUP_T.en)[k] || TCUP_T.en[k]).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
 let tcUpDone = false;
@@ -413,17 +413,15 @@ function tcUpBox() {
   if (!tcUpDone) { box.innerHTML = `<summary><b>${esc(tct("t"))}</b></summary><div id="wa_tcupb" class="muted" style="margin-top:6px"></div>`; box.ontoggle = () => { if (box.open && !tcUpDone) tcUpLoad(); }; }
   else { box.querySelector("summary b").textContent = tct("t"); tcUpDraw(); }
 }
-/* which events were running while a step happened (data/game-events.json, the game's own calendar): the growth events only; Alliance Championship with its day */
+/* the growth events from data/game-events.json (the game's own calendar) */
 const TCUP_EVS = ["Alliance Championship", "Strongest Governor", "Armament Competition", "Officer Project", "Kingdom of Power"];
 let tcUpGE = null;
 const tcEvName = (k, lg) => (typeof EVENT_NAMES !== "undefined" && EVENT_NAMES[k] && EVENT_NAMES[k][lg]) || k;
-function tcUpEvents(fromIso, toIso, lg) {
-  const a = Date.parse(fromIso) / 1000, b = Date.parse(toIso) / 1000, out = [];
-  for (const k of TCUP_EVS) { const e = tcUpGE && tcUpGE[k]; if (!e) continue;
-    for (const [s, f] of e.runs || []) { if (f <= a || s >= b) continue;
-      const d1 = Math.floor((Math.max(a, s) - s) / 86400) + 1, d2 = Math.floor((Math.min(b, f) - 1 - s) / 86400) + 1;
-      out.push(tcEvName(k, lg) + (k === "Alliance Championship" || k === "Strongest Governor" ? " D" + d1 + (d2 > d1 ? "–" + d2 : "") : "")); break; } }
-  return out;
+/* the growth events in the whole period, listed once at the top (Sherry 2026-12-13: not on every person) */
+function tcUpEvList(lg) {
+  const a = Date.parse(tcUpFrom) / 1000, b = Date.parse(tcUpTo) / 1000, d = (t) => new Date(t * 1000).toISOString().slice(5, 10).replace("-", "/");
+  return TCUP_EVS.map((k) => { const e = tcUpGE && tcUpGE[k]; const runs = ((e && e.runs) || []).filter(([s, f]) => f > a && s < b);
+    return runs.length ? tcEvName(k, lg) + " " + runs.map(([s, f]) => d(s) + "–" + d(f - 1)).join(", ") : ""; }).filter(Boolean);
 }
 const tcDay = (iso) => String(iso).slice(5, 10).replace("-", "/");
 let tcUpList = null, tcUpFrom = "", tcUpTo = "";
@@ -450,18 +448,33 @@ async function tcUpLoad() {
     tcUpDraw();
   } catch (e) { tcUpDone = false; out.textContent = tct("err"); }
 }
+/* 📥 Excel (Sherry 2026-12-13: the Discord text was too long): one row per step, English headers and event names */
+async function tcUpExcel(list, btn) {
+  const old = btn.textContent; btn.textContent = "…";
+  try {
+    await loadScripts(["js/vendor/exceljs-4.4.0.min.js"]);
+    const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet("TC upgrades"), F = { name: "Arial" };
+    ws.columns = [{ width: 28 }, { width: 13 }, { width: 14 }, { width: 14 }, { width: 16 }, { width: 10 }];
+    ws.addRow([`Town Center upgrades since KvK (${tcDay(tcUpFrom)} – ${tcDay(tcUpTo)}, daily roster, UTC)`]).font = { ...F, bold: true, size: 12 };
+    const evs = tcUpEvList("en"); if (evs.length) { ws.addRow(["Growth events in this period:"]).font = { ...F, bold: true }; evs.forEach((x) => { ws.addRow([x]).font = F; }); }
+    ws.addRow([]);
+    const hr = ws.addRow(["Member", "ID", "Before (" + tcDay(tcUpFrom) + ")", "Now (" + tcDay(tcUpTo) + ")", "Step date (UTC)", "Step to"]), h = hr.number;
+    hr.eachCell((c) => { c.font = { ...F, bold: true }; c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFE8E8E8" } }; });
+    list.forEach((r) => r.steps.forEach((st, k) => { const row = ws.addRow([k ? "" : r.name, k ? "" : String(r.id), k ? "" : tcLv(r.a), k ? "" : tcLv(r.b), tcWhen(st), tcLv(st.lv)]); row.eachCell((c) => { c.font = F; c.alignment = { vertical: "top" }; }); }));
+    ws.views = [{ state: "frozen", ySplit: h }]; ws.autoFilter = { from: { row: h, column: 1 }, to: { row: h, column: 6 } };
+    const blob = new Blob([await wb.xlsx.writeBuffer()], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `TC upgrades since KvK ${String(tcUpTo).slice(0, 10)}.xlsx`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000); btn.textContent = "✓";
+  } catch (e) { btn.textContent = "⚠️"; }
+  setTimeout(() => (btn.textContent = old), 1500);
+}
 const tcWhen = (st) => (tcDay(st.from) === tcDay(st.at) ? tcDay(st.at) : tcDay(st.from) + "–" + tcDay(st.at));
 function tcUpDraw() {
   const out = $("wa_tcupb"); if (!out || !tcUpList) return; const list = tcUpList;
-  const step = (st, lg) => { const ev = tcUpEvents(st.from, st.at, lg); return `${tcWhen(st)} → ${tcLv(st.lv)}${ev.length ? " · " + ev.join(", ") : ""}`; };
-  const head = `<div style="font-size:12.5px;margin-bottom:6px">${esc(tct("note", { d: String(tcUpFrom).slice(0, 16).replace("T", " ") + " UTC" }))}<br>${esc(tct("evNote"))}</div>`;
-  out.className = ""; out.innerHTML = head + (list.length ? `<div class="row" style="gap:8px;align-items:center;margin-bottom:6px"><span class="muted">${esc(tct("n", { n: list.length }))}</span><button type="button" class="btn small" id="wa_tccp">${esc(tct("copy"))}</button><span class="muted" id="wa_tcmsg"></span></div><div class="tbl-wrap" style="max-height:50vh"><table><thead><tr><th>${esc(tct("name"))}</th><th class="num">${esc(tct("from"))}</th><th class="num">${esc(tct("to"))}</th><th>${esc(tct("day"))}</th></tr></thead><tbody>${list.map((r) => `<tr><td><div class="name" data-card="${esc(r.id)}"><bdi>${esc(r.name)}</bdi></div></td><td class="num">${esc(tcLv(r.a))}</td><td class="num"><b>${esc(tcLv(r.b))}</b></td><td class="wrapc">${r.steps.map((st) => esc(step(st, lang))).join("<br>")}</td></tr>`).join("")}</tbody></table></div>` : `<div class="muted">${esc(tct("none"))}</div>`);
-  if ($("wa_tccp")) $("wa_tccp").onclick = () => {   // 📋 for Discord, in English
-    const L = [`**Town Center upgrades since KvK** (${tcDay(tcUpFrom)} – ${tcDay(tcUpTo)}, daily roster, UTC)`, ""];
-    list.forEach((r) => { L.push(`**${r.name}**: ${tcLv(r.a)} → ${tcLv(r.b)}`); r.steps.forEach((st) => L.push(`- ${step(st, "en")}`)); });
-    const txt = L.join("\n"), msg = $("wa_tcmsg");
-    navigator.clipboard.writeText(txt).then(() => { msg.textContent = tct("copied"); }, () => { msg.textContent = "✗"; });
-  };
+  const step = (st) => `${tcWhen(st)} → ${tcLv(st.lv)}`, evs = tcUpEvList(lang);
+  const head = `<div style="font-size:12.5px;margin-bottom:6px">${esc(tct("note", { d: String(tcUpFrom).slice(0, 16).replace("T", " ") + " UTC" }))}<br>${esc(tct("evNote"))}</div>${evs.length ? `<div style="font-size:12.5px;margin-bottom:6px"><b>${esc(tct("evT"))}</b><br>${evs.map(esc).join("<br>")}</div>` : ""}`;
+  out.className = ""; out.innerHTML = head + (list.length ? `<div class="row" style="gap:8px;align-items:center;margin-bottom:6px"><span class="muted">${esc(tct("n", { n: list.length }))}</span><button type="button" class="btn small" id="wa_tccp">${esc(tct("copy"))}</button></div><div class="tbl-wrap" style="max-height:50vh"><table><thead><tr><th>${esc(tct("name"))}</th><th class="num">${esc(tct("from"))}</th><th class="num">${esc(tct("to"))}</th><th>${esc(tct("day"))}</th></tr></thead><tbody>${list.map((r) => `<tr><td><div class="name" data-card="${esc(r.id)}"><bdi>${esc(r.name)}</bdi></div></td><td class="num">${esc(tcLv(r.a))}</td><td class="num"><b>${esc(tcLv(r.b))}</b></td><td class="wrapc">${r.steps.map((st) => esc(step(st))).join("<br>")}</td></tr>`).join("")}</tbody></table></div>` : `<div class="muted">${esc(tct("none"))}</div>`);
+  if ($("wa_tccp")) $("wa_tccp").onclick = () => tcUpExcel(list, $("wa_tccp"));
 }
 /* 🔄 Update roster now (shared with 🚚 Move — js/officer/core.js): the new roster and watch history come in by themselves */
 function rosterNowBox() {
