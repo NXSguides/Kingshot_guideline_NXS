@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T14:52:06.127Z",
+ "updated": "2026-12-13T13:32:30.404Z",
  "events": {
   "Buccaneer Bounty": {
    "cat": "Buccaneer Bounty",
@@ -288,6 +288,15 @@
     [
      1797292800,
      1797552000
+    ]
+   ]
+  },
+  "Governor Duel": {
+   "cat": "Events",
+   "runs": [
+    [
+     1797120000,
+     1797724800
     ]
    ]
   }
