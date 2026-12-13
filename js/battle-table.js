@@ -113,7 +113,8 @@
       const body = runs.map((r) => r.gs.length > 1
         ? `${r.gs.map((g) => card(g, false)).join("")}<div class="bt-shared" data-n="${esc(r.gs.map((g) => W.get(g).n).join(""))}"${r.gs.some((g) => W.get(g).all) ? ' data-all="1"' : ""}><div class="bt-sh">📝 ${esc(r.gs.map((g) => { const t = String(g.target || "").trim(); return /^[0-9]$/.test(t) ? CIRC[+t] : t ? "#" + t : ""; }).filter((x, i, a) => a.indexOf(x) === i).join(" "))}</div>${noteHtml(r.gs[0].note, lang, names)}</div>`
         : card(r.gs[0], true)).join("");
-      return `<div class="bt-phase"><div class="bt-pht">${esc(tr(sn, lang))}</div><div class="bt-grid">${body}</div></div>`;
+      const sn2 = String((Array.isArray(T.secNotes) ? T.secNotes : [])[si] || "").trim();   // 📝 the phase's own note (Sherry 2026-12-13)
+      return `<div class="bt-phase"><div class="bt-pht">${esc(tr(sn, lang))}</div>${sn2 ? `<div class="bt-n" style="margin:0 0 8px">📝 ${esc(tr(sn2, lang))}</div>` : ""}<div class="bt-grid">${body}</div></div>`;
     }).join("");
   }
   /* 🔱 TAC: per stage a card for each team (its members only where they are listed — the top stage), the place and the task */

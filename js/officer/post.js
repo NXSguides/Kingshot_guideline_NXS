@@ -980,7 +980,7 @@ async function txTables(paths, msgId) {
       const T = JSON.parse(await pendingImgs[path].blob.text()); if (!T || typeof T !== "object") continue;
       if (window.BattleTable && BattleTable.load) await BattleTable.load();
       const L = [], add = (t) => String(t || "").split(/\r?\n/).forEach((l) => { l = l.replace(/[ \t]+/g, " ").trim(); if (/\p{L}{2}/u.test(l) && !L.includes(l)) L.push(l); });
-      (Array.isArray(T.stages) ? T.stages : String(T.stages || "").split(/[,，]/)).forEach(add); Object.values(T.cols || {}).forEach(add); add(T.rem); add(T.tankNote); (Array.isArray(T.roles) ? T.roles : []).forEach((r) => r && add(r.t));
+      (Array.isArray(T.stages) ? T.stages : String(T.stages || "").split(/[,，]/)).forEach(add); Object.values(T.cols || {}).forEach(add); add(T.rem); add(T.tankNote); (Array.isArray(T.roles) ? T.roles : []).forEach((r) => r && add(r.t)); (Array.isArray(T.secNotes) ? T.secNotes : []).forEach(add);
       (T.groups || []).forEach((g) => { add(g.note); add(g.tl); ["att", "def", "join"].forEach((k) => (g[k] || []).forEach((x) => { if (x && typeof x === "object") add(x.t); })); });
       const need = L.filter((l) => TX_LANGS.some((lg) => BattleTable.missing(l, lg).length)).slice(0, 80);
       if (!need.length) continue;
