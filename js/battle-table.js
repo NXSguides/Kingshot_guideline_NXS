@@ -177,6 +177,10 @@
     a41: [18, 700, 262, 300, 625], a42: [18, 905, 262, 505, 935], a43: [1196, 300, 248, 1135, 440], a44: [1130, 18, 300, 940, 110] } };
   const ssKey = (g, seen) => { const t = String(g.target || "").trim(), l = String(g.tl || "");
     const a4 = /^4\s*[-.]\s*([1-4])$/.exec(t); if (a4) return "a4" + a4[1];
+    if (!t) {   // no # given (2026-12-13: the 12/13 table left # empty and the map had no names): read the building from its name
+      if (/abbey|abbeys/i.test(l)) { const ns = [...l.matchAll(/4\s*[-.]\s*([1-4])/g)].map((m) => "a4" + m[1]); return ns.find((k) => !seen[k]) || ns[0] || "abbey"; }
+      return /stable/i.test(l) ? "stables" : /bell/i.test(l) ? "bell" : /merc/i.test(l) ? "merc" : /hall/i.test(l) ? "hall" : /shrine/i.test(l) ? "shrine" : /sanctum/i.test(l) ? (/enemy/i.test(l) ? "s32" : /home/i.test(l) ? "s31" : seen.s31 ? "s32" : "s31") : "";
+    }
     return t === "1" ? "stables" : t === "2" ? "bell" : t === "4" ? "abbey" : t === "5" ? "merc" : t === "6" ? "hall" : t === "7" ? "shrine" : t === "3" ? (/enemy/i.test(l) ? "s32" : /home/i.test(l) ? "s31" : seen.s31 ? "s32" : "s31") : ""; };
   const SS_COL = { att: "#c0262d", def: "#1d4ed8", join: "#15803d" };
   function ssBoxes(T, lang) {
