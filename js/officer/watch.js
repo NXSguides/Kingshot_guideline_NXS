@@ -399,11 +399,11 @@ async function init() {
    Compare the first version after KvK ended (2026-12-05) with each later one: who went up, from which level to which, on which day. Read in the browser (the file is encrypted), only when the card is opened. */
 const TCUP_FROM = "2026-12-06T00:00:00Z";
 const TCUP_T = {
-  en: { t: "🏰 Town Center upgrades since KvK", note: "Who raised their Town Center (TG included) after KvK ended on 12/05: the first daily roster after it ({d}) compared with each later one. Members who joined later are compared from their first day on the roster.", load: "Loading the daily rosters…", none: "Nobody has raised their Town Center since then.", err: "Couldn't read the older rosters.", name: "Member", from: "Then", to: "Now", day: "Upgraded (UTC)", n: "{n} members", evNote: "A date range means the step happened somewhere between those two daily rosters.", evT: "Growth events in this period (game calendar, UTC):", copy: "📥 Excel" },
-  zh: { t: "🏰 KvK 後升城堡的人", note: "KvK 在 12/05 結束後，誰升了城堡（TG 也算）：拿 KvK 後第一份每日名冊（{d}）跟之後每一份比對。之後才加入的人，從他第一天出現在名冊上開始比。", load: "讀取每日名冊中…", none: "從那之後沒有人升城堡。", err: "讀不到舊的名冊。", name: "成員", from: "當時", to: "現在", day: "升級日（UTC）", n: "{n} 人", evNote: "寫成日期範圍的，代表是在那兩天的每日名冊之間升的。", evT: "這段期間的成長類活動（遊戲行事曆，UTC）：", copy: "📥 下載 Excel" },
-  pt: { t: "🏰 Centro da Cidade melhorado depois do KvK", note: "Quem subiu o Centro da Cidade (TG incluído) depois que o KvK terminou em 12/05: a primeira lista diária depois dele ({d}) comparada com cada uma seguinte. Quem entrou depois é comparado a partir do primeiro dia na lista.", load: "Lendo as listas diárias…", none: "Ninguém subiu o Centro da Cidade desde então.", err: "Não deu para ler as listas antigas.", name: "Membro", from: "Antes", to: "Agora", day: "Subiu em (UTC)", n: "{n} membros", evNote: "Um intervalo de datas quer dizer que subiu entre essas duas listas diárias.", evT: "Eventos de crescimento no período (calendário do jogo, UTC):", copy: "📥 Baixar Excel" },
-  ar: { t: "🏰 ترقيات مركز المدينة بعد KvK", note: "من رفع مركز المدينة (بما فيه TG) بعد انتهاء KvK في 12/05: أول قائمة يومية بعده ({d}) مقارنة بكل قائمة بعدها. من انضم لاحقًا يُقارن من أول يوم له في القائمة.", load: "جارٍ قراءة القوائم اليومية…", none: "لم يرفع أحد مركز المدينة منذ ذلك الحين.", err: "تعذّرت قراءة القوائم القديمة.", name: "العضو", from: "قبل", to: "الآن", day: "تاريخ الترقية (UTC)", n: "{n} أعضاء", evNote: "نطاق التاريخ يعني أن الترقية حدثت بين هاتين القائمتين اليوميتين.", evT: "فعاليات النمو في هذه الفترة (تقويم اللعبة، UTC):", copy: "📥 تنزيل Excel" },
-  ko: { t: "🏰 KvK 이후 도시센터를 올린 사람", note: "12/05 KvK가 끝난 뒤 도시센터(TG 포함)를 올린 사람: KvK 이후 첫 일일 명단({d})을 그 뒤의 명단 하나하나와 비교해요. 나중에 들어온 사람은 명단에 처음 나온 날부터 비교해요.", load: "일일 명단을 읽는 중…", none: "그 뒤로 도시센터를 올린 사람이 없어요.", err: "예전 명단을 읽지 못했어요.", name: "멤버", from: "그때", to: "지금", day: "올린 날 (UTC)", n: "{n}명", evNote: "날짜가 범위로 나오면 그 두 일일 명단 사이에 올렸다는 뜻이에요.", evT: "이 기간의 성장 이벤트 (게임 캘린더, UTC):", copy: "📥 Excel 받기" },
+  en: { t: "🏰 Town Center upgrades since KvK", note: "Who raised their Town Center (TG included) after KvK ended on 12/05: the first daily roster after it ({d}) compared with each later one. Members who joined later are compared from their first day on the roster.", load: "Loading the daily rosters…", none: "Nobody has raised their Town Center since then.", err: "Couldn't read the older rosters.", name: "Member", from: "Then", to: "Now", day: "Upgraded (UTC)", n: "{n} members", evNote: "A date range means the step happened somewhere between those two daily rosters.", evT: "Events in this period (game calendar, UTC):", copy: "📥 Excel" },
+  zh: { t: "🏰 KvK 後升城堡的人", note: "KvK 在 12/05 結束後，誰升了城堡（TG 也算）：拿 KvK 後第一份每日名冊（{d}）跟之後每一份比對。之後才加入的人，從他第一天出現在名冊上開始比。", load: "讀取每日名冊中…", none: "從那之後沒有人升城堡。", err: "讀不到舊的名冊。", name: "成員", from: "當時", to: "現在", day: "升級日（UTC）", n: "{n} 人", evNote: "寫成日期範圍的，代表是在那兩天的每日名冊之間升的。", evT: "這段期間的活動（遊戲行事曆，UTC）：", copy: "📥 下載 Excel" },
+  pt: { t: "🏰 Centro da Cidade melhorado depois do KvK", note: "Quem subiu o Centro da Cidade (TG incluído) depois que o KvK terminou em 12/05: a primeira lista diária depois dele ({d}) comparada com cada uma seguinte. Quem entrou depois é comparado a partir do primeiro dia na lista.", load: "Lendo as listas diárias…", none: "Ninguém subiu o Centro da Cidade desde então.", err: "Não deu para ler as listas antigas.", name: "Membro", from: "Antes", to: "Agora", day: "Subiu em (UTC)", n: "{n} membros", evNote: "Um intervalo de datas quer dizer que subiu entre essas duas listas diárias.", evT: "Eventos no período (calendário do jogo, UTC):", copy: "📥 Baixar Excel" },
+  ar: { t: "🏰 ترقيات مركز المدينة بعد KvK", note: "من رفع مركز المدينة (بما فيه TG) بعد انتهاء KvK في 12/05: أول قائمة يومية بعده ({d}) مقارنة بكل قائمة بعدها. من انضم لاحقًا يُقارن من أول يوم له في القائمة.", load: "جارٍ قراءة القوائم اليومية…", none: "لم يرفع أحد مركز المدينة منذ ذلك الحين.", err: "تعذّرت قراءة القوائم القديمة.", name: "العضو", from: "قبل", to: "الآن", day: "تاريخ الترقية (UTC)", n: "{n} أعضاء", evNote: "نطاق التاريخ يعني أن الترقية حدثت بين هاتين القائمتين اليوميتين.", evT: "الفعاليات في هذه الفترة (تقويم اللعبة، UTC):", copy: "📥 تنزيل Excel" },
+  ko: { t: "🏰 KvK 이후 도시센터를 올린 사람", note: "12/05 KvK가 끝난 뒤 도시센터(TG 포함)를 올린 사람: KvK 이후 첫 일일 명단({d})을 그 뒤의 명단 하나하나와 비교해요. 나중에 들어온 사람은 명단에 처음 나온 날부터 비교해요.", load: "일일 명단을 읽는 중…", none: "그 뒤로 도시센터를 올린 사람이 없어요.", err: "예전 명단을 읽지 못했어요.", name: "멤버", from: "그때", to: "지금", day: "올린 날 (UTC)", n: "{n}명", evNote: "날짜가 범위로 나오면 그 두 일일 명단 사이에 올렸다는 뜻이에요.", evT: "이 기간의 이벤트 (게임 캘린더, UTC):", copy: "📥 Excel 받기" },
 };
 const tct = (k, v = {}) => String((TCUP_T[lang] || TCUP_T.en)[k] || TCUP_T.en[k]).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
 let tcUpDone = false;
@@ -414,14 +414,14 @@ function tcUpBox() {
   else { box.querySelector("summary b").textContent = tct("t"); tcUpDraw(); }
 }
 /* the growth events from data/game-events.json (the game's own calendar) */
-const TCUP_EVS = ["Alliance Championship", "Strongest Governor", "Armament Competition", "Officer Project", "Kingdom of Power"];
 let tcUpGE = null;
 const tcEvName = (k, lg) => (typeof EVENT_NAMES !== "undefined" && EVENT_NAMES[k] && EVENT_NAMES[k][lg]) || k;
 /* the growth events in the whole period, listed once at the top (Sherry 2026-12-13: not on every person) */
-function tcUpEvList(lg) {
+function tcUpEvList(lg) {   // every event of the game calendar in the period, by start (Sherry 2026-12-14: all of them, not only five)
   const a = Date.parse(tcUpFrom) / 1000, b = Date.parse(tcUpTo) / 1000, d = (t) => new Date(t * 1000).toISOString().slice(5, 10).replace("-", "/");
-  return TCUP_EVS.map((k) => { const e = tcUpGE && tcUpGE[k]; const runs = ((e && e.runs) || []).filter(([s, f]) => f > a && s < b);
-    return runs.length ? tcEvName(k, lg) + " " + runs.map(([s, f]) => d(s) + "–" + d(f - 1)).join(", ") : ""; }).filter(Boolean);
+  return Object.keys(tcUpGE || {}).map((k) => ({ k, runs: (tcUpGE[k].runs || []).filter(([s, f]) => f > a && s < b) })).filter((x) => x.runs.length)
+    .sort((x, y) => x.runs[0][0] - y.runs[0][0] || x.k.localeCompare(y.k))
+    .map((x) => tcEvName(x.k, lg) + " " + x.runs.map(([s, f]) => d(s) + "–" + d(f - 1)).join(", "));
 }
 const tcDay = (iso) => String(iso).slice(5, 10).replace("-", "/");
 let tcUpList = null, tcUpFrom = "", tcUpTo = "";
@@ -456,7 +456,7 @@ async function tcUpExcel(list, btn) {
     const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet("TC upgrades"), F = { name: "Arial" };
     ws.columns = [{ width: 28 }, { width: 13 }, { width: 14 }, { width: 14 }, { width: 16 }, { width: 10 }];
     ws.addRow([`Town Center upgrades since KvK (${tcDay(tcUpFrom)} – ${tcDay(tcUpTo)}, daily roster, UTC)`]).font = { ...F, bold: true, size: 12 };
-    const evs = tcUpEvList("en"); if (evs.length) { ws.addRow(["Growth events in this period:"]).font = { ...F, bold: true }; evs.forEach((x) => { ws.addRow([x]).font = F; }); }
+    const evs = tcUpEvList("en"); if (evs.length) { ws.addRow(["Events in this period (game calendar, UTC):"]).font = { ...F, bold: true }; evs.forEach((x) => { ws.addRow([x]).font = F; }); }
     ws.addRow([]);
     const hr = ws.addRow(["Member", "ID", "Before (" + tcDay(tcUpFrom) + ")", "Now (" + tcDay(tcUpTo) + ")", "Step date (UTC)", "Step to"]), h = hr.number;
     hr.eachCell((c) => { c.font = { ...F, bold: true }; c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFE8E8E8" } }; });
