@@ -171,6 +171,7 @@ function render() {
       <div class="ms-b"><i style="width:${(v * 100).toFixed(1)}%"></i></div>
       <div class="ms-v"><b>${esc(txt || String(v))}</b></div>
       ${c === "mid" ? `<span class="ms-c ${c}">${esc(t("conf")[c])}</span>` : "<span></span>"}</div>`).join("")}</div></div>
+  <div class="card"><h3>${esc(t("tcH"))}</h3><p class="ms-p">${esc(t("tcP"))}</p></div>
   <div class="card"><h3>${esc(t("whatH"))}</h3>
     <ul class="ms-ul">${t("what").map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
   `;
