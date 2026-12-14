@@ -2439,7 +2439,13 @@ async function ssresRoute(env, stub, user, body, token, perms) {
   const op = String(body.op || "list"), u = perms && perms.users && perms.users[user.id], admin = roleOf(perms, user.id) === "admin";
   if (!admin && !(u && u.perms && u.perms.ranking && u.perms.ranking !== "none")) return json({ error: "no_access", token }, 403);
   const W = body.w === "f" ? "f" : "";
-  const all = (await stub.kvGet("ssres")) || [];
+  let all = await stub.kvGet("ssres");
+  if (all == null) {   // first use: the two battles of 2026-12-13 Sherry sent in chat (numbers only; the screenshots are added with ✏️ Edit)
+    const S = (total, control, gather, loot, ko, shrine) => ({ total, control, gather, loot, ko, shrine });
+    all = [{ id: "r20261213l1", w: "", date: "2026-12-13", leg: "1", opp: { k: "2219", tag: "DHX", name: "DivineHorizonX" }, win: 0, us: S(236957, 113962, 80480, 42515, 12027160, 234), them: S(259322, 159318, 33464, 66540, 13593200, 2123), note: "", by: { id: "", name: "Sparrow" }, at: 1797120000000 },
+      { id: "r20261213l2", w: "", date: "2026-12-13", leg: "2", opp: { k: "2198", tag: "ASH", name: "BannerofVictor" }, win: 1, us: S(415743, 320375, 82752, 12616, 10052400, 2612), them: S(89743, 39817, 22040, 27886, 5219920, 0), note: "", by: { id: "", name: "Sparrow" }, at: 1797120000000 }];
+    try { await stub.kvSet("ssres", all); } catch (e) {}
+  }
   if (op === "list") return json({ ok: true, token, list: all.filter((x) => (x.w || "") === W) });
   if (op === "img") { const id = String(body.id || ""); if (!/^[\w-]{1,40}$/.test(id)) return json({ error: "bad request", token }, 400); return json({ ok: true, token, img: (await stub.kvGet("ssres-img:" + id)) || "" }); }
   if (!canEdit(perms, user.id, "ranking")) return json({ error: "view_only", token }, 403);
