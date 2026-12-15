@@ -1030,7 +1030,7 @@ function renderCal() {
   const sc = cal.firstElementChild;
   sc.scrollLeft = keepScroll !== null ? keepScroll : (CAL_BACK - 1) * COLW;
   /* a bar that starts left of the visible part keeps its name in view, just right of the group-name column */
-  const bars = [...cal.querySelectorAll(".ev.bar:not(.dot)")];
+  const bars = [...cal.querySelectorAll(".ev.bar:not(.dot):not(.short)")];   // a short pill is never pushed (its name would leave the pill)
   const pinNames = () => { const L = sc.getBoundingClientRect().left + CAL_NW;
     for (const b of bars) { const off = L - b.getBoundingClientRect().left; b.style.paddingInlineStart = off > 0 ? Math.max(0, Math.min(off, b.offsetWidth - 60)) + 8 + "px" : ""; } };
   sc.addEventListener("scroll", pinNames, { passive: true }); pinNames();
