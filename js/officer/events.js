@@ -1625,7 +1625,10 @@ OFFICER_PAGES.events = { init, applyTexts, setLang,
     count: (id) => ((byId(id) || {}).ingame || []).length,
     html: (id) => ((byId(id) || {}).ingame || []).map((g) => igRow(g).replace('class="sub ig-ed"', `class="sub ig-ed" data-orig="${esc(g.title || "")}"`)).join(""),
     row: () => igRow({}),
-    wire: (box) => box.addEventListener("click", (ev) => { const r = ev.target.closest("[data-rm]"); if (r) r.closest(".sub").remove(); }),
+    wire: (box) => { const fit = (x) => { x.style.height = "auto"; x.style.height = (x.scrollHeight + 2) + "px"; };   // the guide box grows with its text
+      box.querySelectorAll(".ig-ed textarea").forEach(fit); box.addEventListener("input", (ev) => { if (ev.target.matches(".ig-ed textarea")) fit(ev.target); });
+      new MutationObserver(() => box.querySelectorAll(".ig-ed textarea").forEach(fit)).observe(box, { childList: true });
+      box.addEventListener("click", (ev) => { const r = ev.target.closest("[data-rm]"); if (r) r.closest(".sub").remove(); }); },
     save: async (id, box) => { const e = byId(id); if (!e) return false;
       const rows = [...box.querySelectorAll(".ig-ed")].map((r) => ({ orig: r.dataset.orig || "", title: r.querySelector('[data-k="title"]').value.trim(), text: r.querySelector('[data-k="text"]').value.replace(/\r/g, "").trimEnd() })).filter((g) => g.text);
       const ren = {}, kept = new Set(rows.map((g) => g.title)); for (const g of rows) if (g.orig && g.orig !== g.title) ren[g.orig] = g.title;
