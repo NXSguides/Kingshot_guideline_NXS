@@ -398,6 +398,7 @@ EVENTS["governor-duel"] = { emoji: "🤺", en: "Governor Duel", zh: "領主對�
    Armament mails 09/30, 10/14 (+14 d); seen running 11/09–11/10 = 2 × 14 d later (no mails for 10/28 and 11/11: she skipped those) → every 14 days.
    Officer Project mails 10/02, 10/16, 10/30, 11/13 → every 14 days, runs the 2 days before (11/11–11/12).
    (Before 10/02 both sat 4 days earlier in the cycle: mails 09/20 and 09/22.) */
+EVENTS["treasure-raiders"] = { emoji: "🪙", en: "Treasure Raiders", zh: "奪寶奇兵", noGuide: true, start: "2026-12-15", every: 0, days: 5 };   // Sherry 2026-12-15: on our calendar too. Dates come from the game calendar (first run 12/15–12/19 UTC); the cycle is not known yet
 EVENTS["armament-competition"] = { emoji: "⚒️", en: "Armament Competition", zh: "軍備競演", noGuide: true, start: "2026-11-09", every: 14, days: 2 };
 EVENTS["officer-project"] = { emoji: "🎖️", en: "Officer Project", zh: "士官計畫", noGuide: true, start: "2026-11-11", every: 14, days: 2 };
 /* 🐺 清理野獸 (in-game names EN / ZH / KO / DE from the ranking mails, 2026-11-18): ranking mail 2026-11-05 00:00 UTC → ran 11/03–11/04;
@@ -552,7 +553,7 @@ function defaultList(sched) {
    Events the game calendar has never shown (Bear Hunt, Viking Vengeance …) keep their own schedule. */
 let GAME = null;
 const gkey = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-const GAME_ALIAS = { kingdomofpower: ["kvk", 2] };   // game name → [our event id, days from the game's start to our day 1] (the game's bar starts with 2 days of matchmaking)
+const GAME_ALIAS = { kingdomofpower: ["kvk", 2], treasurenotes: ["treasure-raiders", 0] };   // game name → [our event id, days from the game's start to our day 1] (the game's bar starts with 2 days of matchmaking)
 const GAME_PARTS = (name, cat) => cat && cat !== "Events" && cat !== "Deals" && cat !== name;   // Harbor Drill, Emporium of Enigma: parts of Buccaneer Bounty, not shown on their own
 function gameMatch(name) {
   const k = gkey(name), al = GAME_ALIAS[k]; if (al) return { e: byId(al[0]), shift: al[1] };
@@ -563,7 +564,7 @@ function gameRunsOf(e) {   // the real runs of one of our events, oldest first: 
   const out = [];
   for (const [name, g] of Object.entries(GAME.events)) { const m = gameMatch(name); if (!m || m.e !== e) continue;
     for (const r of g.runs || []) { const st = utcDay(r[0] * 1000) + m.shift * DAY; out.push({ st, en: m.shift && e.days > 0 ? st + e.days * DAY : Math.ceil(r[1] * 1000 / DAY) * DAY }); } }
-  return out.sort((a, b) => a.st - b.st);
+  return out.sort((a, b) => a.st - b.st).filter((r, i, L) => !i || r.st !== L[i - 1].st);   // two game names for one event (Treasure Raiders + Treasure Notes) = one run
 }
 const GAME_FROM = Date.UTC(2026, 11, 7);   // first day the daily game-calendar job covered
 const GAME_ONLY = new Set(["wavebound-voyage"]);
@@ -647,7 +648,7 @@ const OV = {
   "desert-trial": { all: { zh: "野獸掉爪片，用來找恐狼並集結。", en: "Beasts drop Clawshards; use them to find the Dreadwolf and rally it." } },
   "cesares-fury": { all: { zh: "要用體力，前一天先存。", en: "Uses Stamina: keep some the day before." } },
   "governor-duel": { all: { zh: "每天 10 次挑戰，三隊對三隊。", en: "10 challenges a day, three squads against three." } },
-  "game:Treasure Raiders": { name: { zh: "奪寶奇兵", en: "Treasure Raiders", ko: "레이더스", ar: "صائدو الكنوز", pt: "Caçadores de Tesouros" }, all: {
+  "treasure-raiders": { all: {
     zh: "用鐵鎬挖掘寶藏。尋寶筆記每日任務（00:00 UTC 重置）：訓練／晉升士兵提升實力、發起集結獵殺巨獸、聯盟捐獻、挖掘層數、儲值。",
     en: "Dig for treasure with Pickaxes. Treasure Notes daily missions (reset 00:00 UTC): raise Power by training / promoting troops, call a rally and hunt down a Terror, Alliance Contributions, floors dug, a purchase.",
     ko: "곡괭이로 보물을 발굴해. 보물찾기 노트 일일 임무 (UTC 0시 리셋): 병사 훈련/승급으로 전투력 증가, 괴수 사냥 집결 개시, 연맹 기부, 발굴 층수, 충전.",
