@@ -681,7 +681,7 @@ function render() {
       <div style="flex:1;min-width:0">
         <div class="txt"><b>${esc(name)}</b>${runTag(r) ? ` <span style="color:var(--accent);font-weight:600">🪖 ${esc(runTag(r))}</span>` : ""} <span class="when">· ${esc(when)}</span></div>
         ${tm ? `<div class="when">⏰ ${esc(tm)}</div>` : ""}${lines}
-        ${r.name ? "" : `<div class="acts">${["bear-hunt", "mystic-trial", "alliance-rules"].includes(r.k) ? "" : `<button type="button" class="btn small" data-anone="${esc(r.k)}" data-anst="${r.st}">${esc(tr("anOne"))}</button>`}${e.guide ? `<a class="btn small" href="./#/${lang}/${esc(e.guide)}">${esc(tr("toGuide"))}</a>` : ""}${(e.ingame || []).map((g, gi) => `<button type="button" class="btn small ig-copy" data-copy="${esc(r.k)}:${gi}" title="${esc(fillDates(r.k, g.text).slice(0, 200))}">📋 ${esc([...(g.title || tr("fIngame"))].slice(0, 28).join(""))}</button>`).join("")}</div>`}
+        ${r.name ? "" : `<div class="acts">${OFFICER.can("events", "edit") ? `<button type="button" class="btn small" data-edit="${esc(r.k)}">${esc(tr("edit"))}</button>` : ""}${["bear-hunt", "mystic-trial", "alliance-rules"].includes(r.k) ? "" : `<button type="button" class="btn small" data-anone="${esc(r.k)}" data-anst="${r.st}">${esc(tr("anOne"))}</button>`}${e.guide ? `<a class="btn small" href="./#/${lang}/${esc(e.guide)}">${esc(tr("toGuide"))}</a>` : ""}${(e.ingame || []).map((g, gi) => `<button type="button" class="btn small ig-copy" data-copy="${esc(r.k)}:${gi}" title="${esc(fillDates(r.k, g.text).slice(0, 200))}">📋 ${esc([...(g.title || tr("fIngame"))].slice(0, 28).join(""))}</button>`).join("")}</div>`}
       </div>
     </div>`; }).join("") : `<div class="none">${esc(tr("noTodo"))}</div>`;
   renderList();
