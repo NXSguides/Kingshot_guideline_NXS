@@ -180,8 +180,11 @@ const coHtml = (k) => { const L = MYCO[k] || []; return L.length ? `<details cla
 /* ✏️ an event's officer to-dos, edited here (Sherry 2026-12-15: the 📅 Events tab is an overview; to-dos are kept and edited in the workspace) */
 const TDE = () => { try { return EV().todoEd || null; } catch (e) { return null; } };
 const tdCan = () => !RO() && !!TDE() && TDE().can();
-const tdBtn = (k) => (tdCan() && TDED !== k ? `<button type="button" class="btn small" data-tded="${esc(k)}">${esc(t("tdEd"))}</button>` : "");
-const tdBox = (k) => (TDED === k && tdCan() ? `<div class="ws-tdbox" data-tdbox="${esc(k)}">${TDE().html(k) || `<div class="muted">${esc(t("tdNone"))}</div>`}</div>
+/* w = where the editor sits ("" = 🎯 My events, "all:" = 📋 All event to-dos): one event can be on both cards, and only one editor may be open —
+   two boxes with the same buttons saved the wrong one, so removals on 📋 were lost (Sherry 2026-12-15: "it won't let me delete") */
+const tdId = () => TDED.replace(/^all:/, "");
+const tdBtn = (k, w = "") => (tdCan() && TDED !== w + k ? `<button type="button" class="btn small" data-tded="${esc(w + k)}">${esc(t("tdEd"))}</button>` : "");
+const tdBox = (k, w = "") => (TDED === w + k && tdCan() ? `<div class="ws-tdbox" data-tdbox="${esc(k)}">${TDE().html(k) || `<div class="muted">${esc(t("tdNone"))}</div>`}</div>
   <div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap"><button type="button" class="btn small" id="ws_tdAdd">${esc(t("tdAdd"))}</button><button type="button" class="btn primary small" id="ws_tdSave">${esc(t("tdSave"))}</button><button type="button" class="btn small" id="ws_tdCancel">${esc(t("cancel"))}</button><span class="msg">${esc(TDMSG)}</span></div>` : "");
 function evCard() {
   const today = utcDay(Date.now()), rs = near(MYEV), canPick = !RO() || isOwner();
@@ -424,8 +427,8 @@ function tdAllCard() {
   if (!evs.length) return h + `<div class="muted">${esc(t("tdAllEmpty"))}</div></div>`;
   for (const e of evs) { const w = who(e.id);
     h += `<div class="ws-ev"><div class="ws-evh"><b>${esc(evName(e.id))}</b> <span class="muted">· ${esc(w.length ? w.join(", ") : t("tdAllNone"))}</span></div>`
-      + (TDED === e.id ? "" : [...e.todo].sort((a, b) => (+a.due || 0) - (+b.due || 0)).map((x) => `<div class="ws-evt">· <span class="muted">${esc(due(+x.due || 0))}</span> ${esc(tx(x))}</div>`).join(""))
-      + tdBox(e.id) + `<div style="margin-top:4px">${tdBtn(e.id)}</div></div>`; }
+      + (TDED === "all:" + e.id ? "" : [...e.todo].sort((a, b) => (+a.due || 0) - (+b.due || 0)).map((x) => `<div class="ws-evt">· <span class="muted">${esc(due(+x.due || 0))}</span> ${esc(tx(x))}</div>`).join(""))
+      + tdBox(e.id, "all:") + `<div style="margin-top:4px">${tdBtn(e.id, "all:")}</div></div>`; }
   return h + `</div>`;
 }
 function render() {
@@ -494,9 +497,9 @@ function wire(d) {
   on("[data-tded]", "onclick", (b) => { TDED = b.dataset.tded; TDMSG = ""; render(); });
   { const box = document.querySelector("[data-tdbox]");
     if (box && TDE()) { TDE().wire(box);
-      if ($("ws_tdAdd")) $("ws_tdAdd").onclick = () => { const m = box.querySelector(".muted"); if (m) m.remove(); box.insertAdjacentHTML("beforeend", TDE().row(TDED)); };
+      if ($("ws_tdAdd")) $("ws_tdAdd").onclick = () => { const m = box.querySelector(".muted"); if (m) m.remove(); box.insertAdjacentHTML("beforeend", TDE().row(tdId())); };
       if ($("ws_tdCancel")) $("ws_tdCancel").onclick = () => { TDED = ""; TDMSG = ""; render(); };
-      if ($("ws_tdSave")) $("ws_tdSave").onclick = async (ev) => { ev.target.disabled = true; const ok = await TDE().save(TDED, box); if (ok) { TDED = ""; TDMSG = ""; } else TDMSG = t("tdErr"); render(); }; } }
+      if ($("ws_tdSave")) $("ws_tdSave").onclick = async (ev) => { ev.target.disabled = true; const ok = await TDE().save(tdId(), box); if (ok) { TDED = ""; TDMSG = ""; } else TDMSG = t("tdErr"); render(); }; } }
   on("input[data-evd]", "onchange", (el) => { try { EV().setDone && EV().setDone(el.dataset.evd, el.checked); } catch (e) {} render(); });
   on("[data-cp]", "onclick", async (b) => { const it = D.items.find((x) => x.id === b.dataset.cp); if (!it) return; const old = b.textContent;
     try { await navigator.clipboard.writeText(b.dataset.ln != null ? cpLines(it)[+b.dataset.ln] || "" : it.text); b.textContent = t("copied"); } catch (e) { const r = document.createRange(), box = b.previousElementSibling; r.selectNodeContents(box); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); b.textContent = t("sel"); }
