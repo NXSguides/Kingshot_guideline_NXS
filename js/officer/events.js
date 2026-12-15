@@ -1006,7 +1006,7 @@ function renderCal() {
   /* a 1-day run: the pill grows to fit its name (Sherry 2026-12-15: an emoji-only pill with the name beside it looked broken); room for it is kept in the row */
   const isShort = (r) => r.k !== "bear-hunt" && !PTS_ROW2.includes(r.k) && Math.max(col(r.st) + 1, col(r.en)) - col(r.st) <= 2;
   const bar = (r) => { const a = col(r.st), b = Math.max(a + 1, col(r.en)), now = r.st <= today && today < r.en, dot = r.k === "bear-hunt", sh = isShort(r);
-    const tip = `${esc(evName(r.k))} · ${esc(fmt(r.st))} – ${esc(fmt(r.en - DAY))}${runTag(r) ? " · " + esc(runTag(r)) : ""}`;
+    const tip = `${esc(evName(r.k))} · ${esc(fmt(r.st))}${r.en - r.st > DAY ? " – " + esc(fmt(r.en - DAY)) : ""}${runTag(r) ? " · " + esc(runTag(r)) : ""}`;
     return `<span class="ev bar${dot ? " dot" : ""}${sh ? " short" : ""}${now ? " now" : ""}${r.st < from ? " cont" : ""}${r.en > to ? " more" : ""}" style="grid-column:${a + 2} / ${b + 2}" data-cal="${esc(r.k)}" data-st="${r.st}" title="${tip}">${dot ? "" : esc(evName(r.k)) + (runTag(r) && b - a > 2 ? " 🪖" : "")}</span>`; };   // Officer Project / Armament Competition follow each other on one row: their pills keep their own width (Sherry 2026-12-16: they overlapped)
   let evRows = "";
   for (const [g, icon, txt] of [["ally", "🤝", tr("cgAlly")], ["pts", "📈", tr("cgPts")], ["rest", "🎁", tr("cgRest")], ["game", "🎮", tr("cgGame")]]) {
@@ -1045,6 +1045,18 @@ function renderCal() {
     const d = $("msList"); d.open = true; const r = d.querySelector(`.ms-row[data-ms="${b.dataset.ms}"]`);
     if (r) { r.classList.remove("flash"); void r.offsetWidth; r.classList.add("flash"); r.scrollIntoView({ behavior: "smooth", block: "center" }); }
   });
+  /* 📱 long-press a bar = the same details a mouse shows on hover (name · dates) (Sherry 2026-12-16) */
+  let lpT = 0, lpTip = null, lpDone = false;
+  const lpHide = () => { clearTimeout(lpT); if (lpTip) { lpTip.remove(); lpTip = null; } };
+  cal.querySelectorAll("[data-cal][title], [data-ms][title]").forEach((b) => {
+    b.addEventListener("touchstart", (e) => { lpDone = false; lpHide(); lpT = setTimeout(() => { lpDone = true;
+      lpTip = document.createElement("div"); lpTip.className = "cal-tip"; lpTip.textContent = b.title; document.body.appendChild(lpTip);
+      const r = b.getBoundingClientRect(), w = lpTip.offsetWidth; lpTip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px"; lpTip.style.top = Math.max(8, r.top - lpTip.offsetHeight - 6) + "px"; }, 450); }, { passive: true });
+    b.addEventListener("touchmove", lpHide, { passive: true });
+    b.addEventListener("touchend", (e) => { clearTimeout(lpT); if (lpDone) { e.preventDefault(); setTimeout(lpHide, 1800); } });
+    b.addEventListener("contextmenu", (e) => { if (lpDone) e.preventDefault(); });
+  });
+  sc.addEventListener("scroll", lpHide, { passive: true });
   cal.querySelectorAll("[data-cal]").forEach((b) => b.onclick = () => {
     const id = b.dataset.cal, st = Number(b.dataset.st);
     {   // the run is in the week shown below → its overview card

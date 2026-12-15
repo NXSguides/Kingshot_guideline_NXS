@@ -1017,6 +1017,8 @@
   #wsTab[data-n]::after { content: attr(data-n); display: inline-block; min-width: 18px; padding: 0 5px; margin-inline-start: 6px; border-radius: 9px; background: #d9534f; color: #fff; font-size: 12px; line-height: 18px; text-align: center; font-weight: 700; }
   #evSet > details.card, #evSet > .card { box-shadow: none; margin: 10px 0 0; } #evOther > summary { cursor: pointer; font-weight: 600; } .ov-ig > summary { cursor: pointer; font-size: 13.5px; margin-top: 6px; }
   #pg-events .tl-live { color: var(--accent, #c0632b); font-weight: 700; }
+  .cal-tip { position: fixed; z-index: 9999; max-width: 80vw; padding: 6px 10px; border-radius: 8px; background: #222; color: #fff; font-size: 13px; line-height: 1.35; box-shadow: 0 4px 14px rgba(0,0,0,.3); pointer-events: none; }
+  #pg-events .cal-grid .ev, #pg-events .cal-grid .cn { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
   .ws-strip { display: block; margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--accent, #c0632b); background: color-mix(in srgb, var(--accent, #c0632b) 12%, transparent); color: inherit; text-decoration: none; font-weight: 600; } .ws-strip[hidden] { display: none; }
   #shBack:disabled, #shFwd:disabled { opacity: .35; cursor: default; }
   .shbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }
