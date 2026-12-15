@@ -388,7 +388,9 @@ function evnCard(d) {
   const ro = RO(), all = d.items.filter((x) => x.k === "once" && x.ev), cnt = {}; all.forEach((x) => { cnt[x.ev] = (cnt[x.ev] || 0) + 1; });
   const evs = evList().filter((e) => e.start && e.every > 0 || cnt[e.id]);
   if (ENEV == null || !evs.some((e) => e.id === ENEV)) ENEV = (evs.find((e) => cnt[e.id]) || evs.find((e) => MYEV.includes(e.id)) || evs[0] || {}).id || "";
-  const list = all.filter((x) => x.ev === ENEV);
+  /* in order (Sherry 2026-12-15): notes for every day first, then by the first day they are for, then NXS before nxs; same place → the order they were written */
+  const first = (x) => { const n = daysOf({ ...x, k: "once" }); return n.length ? Math.min(...n) : -99; }, alN = (x) => ({ N: 0, x: 1 })[x.al] ?? 2;
+  const list = all.map((x, i) => ({ x, i })).filter(({ x }) => x.ev === ENEV).sort((a, b) => first(a.x) - first(b.x) || alN(a.x) - alN(b.x) || a.i - b.i).map(({ x }) => x);
   const row = (it) => `<div class="ws-it"><span class="ws-tx" style="flex:1">${noteTx(it)}${it.note ? `<small>${esc(it.note)}</small>` : ""}</span>${ro ? "" : `<span class="ws-bt"><button type="button" class="btn small" data-edit="${esc(it.id)}">${t("edit")}</button><button type="button" class="btn small" data-del="${esc(it.id)}">${t("del")}</button></span>`}</div>`;
   return `<div class="card" id="ws_evn"><h2>${esc(t("evn"))}</h2><div class="muted ws-sub">${esc(t("evnSub"))}</div>
     <select class="inp" id="ws_enEv" aria-label="${esc(t("evnPick"))}" style="width:100%;box-sizing:border-box;font-size:16px;margin:8px 0">${evs.map((e) => `<option value="${esc(e.id)}"${e.id === ENEV ? " selected" : ""}>${esc(evName(e.id))}${cnt[e.id] ? " (" + cnt[e.id] + ")" : ""}</option>`).join("")}</select>
