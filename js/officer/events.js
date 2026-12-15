@@ -1044,8 +1044,9 @@ function renderTL() {
     if (on.some((x) => x.k === r.k)) continue;
     const n = Math.round((d - r.st) / DAY) + 1, last = r.en - DAY <= d;
     on.push({ k: r.k, txt: `${evName(r.k)}${runTag(r) ? " 🪖 " + runTag(r) : ""}`, sub: `${tr("day", { n, t: r.days })} · ${last ? tr("ends") : tr("tlEnds", { d: md(r.en - DAY) })}` });
-    if (r.st === d) rows.push({ at: d, txt: `${evName(r.k)} · ${tr("starts")}` });
-    if (!r.name) for (const t of tlTimes(r.k, n)) { const m = /^(\d{1,2}):(\d{2})$/.exec(t); if (m) rows.push({ at: d + (+m[1] * 60 + +m[2]) * 60000, txt: evName(r.k) }); }
+    const tms = r.name ? [] : tlTimes(r.k, n);
+    if (r.st === d && !tms.length) rows.push({ at: d, txt: `${evName(r.k)} · ${tr("starts")}` });   // an event with our own times that day shows only those (Sherry 2026-12-15)
+    for (const t of tms) { const m = /^(\d{1,2}):(\d{2})$/.exec(t); if (m) rows.push({ at: d + (+m[1] * 60 + +m[2]) * 60000, txt: evName(r.k) }); }
   }
   for (const t of TIMED) if (t.at >= d && t.at < d + DAY) rows.push({ at: t.at, txt: `🔔 ${evName(t.ev)}${t.label ? " · " + t.label : ""}` });
   rows.sort((a, b) => a.at - b.at);
