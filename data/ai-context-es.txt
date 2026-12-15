@@ -1544,6 +1544,7 @@ Por favor, inscríbete solo si estás 100 % seguro de que podrás asistir. ¡Tra
 ### GAME TERMS (English = official es name)
 Treasure Raiders = Saqueadores de tesoros
 Treasure Notes = Notas sobre tesoros
+Daily Missions = Misiones Diarias
 Pickaxe = Picos
 Raise 30,000 Power by training/promoting troops = Aumenta 30.000 Poder con entren./ascend. Tropas
 Make any purchase 1 time(s) = Haz cualquier compra 1 vez/veces

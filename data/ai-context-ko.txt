@@ -1570,6 +1570,7 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 ### GAME TERMS (English = official ko name)
 Treasure Raiders = 레이더스
 Treasure Notes = 보물찾기 노트
+Daily Missions = 일일 임무
 Pickaxe = 곡괭이
 Raise 30,000 Power by training/promoting troops = 병사 훈련/승급을 통해 전투력 30,000점 증가
 Make any purchase 1 time(s) = 임의의 충전 1회

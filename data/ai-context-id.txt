@@ -1544,6 +1544,7 @@ Harap hanya mendaftar jika kamu 100% yakin bisa hadir. Mari bekerja sama untuk m
 ### GAME TERMS (English = official id name)
 Treasure Raiders = Pemburu Harta Karun
 Treasure Notes = Catatan Harta
+Daily Missions = Misi harian
 Pickaxe = Beliung
 Raise 30,000 Power by training/promoting troops = Naikkan 30.000 Kekuatan dari latihan/promosi pasukan
 Make any purchase 1 time(s) = Lakukan pembelian apa pun 1 kali

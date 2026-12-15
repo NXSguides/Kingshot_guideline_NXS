@@ -1543,6 +1543,7 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 ### GAME TERMS (English = official zh name)
 Treasure Raiders = 奪寶奇兵
 Treasure Notes = 尋寶筆記
+Daily Missions = 每日任務
 Pickaxe = 鐵鎬
 Raise 30,000 Power by training/promoting troops = 透過訓練/晉升士兵提升30,000點實力
 Make any purchase 1 time(s) = 任意儲值1次

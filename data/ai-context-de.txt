@@ -1546,6 +1546,7 @@ Bitte melde dich nur an, wenn du dir 100% sicher bist, dass du teilnehmen kannst
 ### GAME TERMS (English = official de name)
 Treasure Raiders = Schatzplünderer
 Treasure Notes = Schatznotizen
+Daily Missions = Tägliche Missionen
 Pickaxe = Spitzhacken
 Raise 30,000 Power by training/promoting troops = Erhöhe 30.000 Kraft durch Truppausbildung/Beförderung
 Make any purchase 1 time(s) = Tätige einen Kauf 1 Mal

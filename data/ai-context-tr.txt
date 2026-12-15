@@ -1543,6 +1543,7 @@ Lütfen yalnızca katılabileceğinizden %100 eminseniz kaydolun. Adil eşleşme
 ### GAME TERMS (English = official tr name)
 Treasure Raiders = Hazine Yağmacıları
 Treasure Notes = Hazine Notları
+Daily Missions = Günlük Görevler
 Pickaxe = Kazmalar
 Raise 30,000 Power by training/promoting troops = Birlik eğiterek/terfi ederek 30.000 Güç yükselt
 Make any purchase 1 time(s) = 1 kez herhangi bir satın alım yap

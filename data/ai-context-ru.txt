@@ -1544,6 +1544,7 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 ### GAME TERMS (English = official ru name)
 Treasure Raiders = Охотники за сокровищами
 Treasure Notes = Заметки о сокровищах
+Daily Missions = Ежедневные миссии
 Pickaxe = кирки
 Raise 30,000 Power by training/promoting troops = Увеличьте силу войск на 30 000 через тренировки или повышения
 Make any purchase 1 time(s) = Совершите любую покупку 1 раз(а)

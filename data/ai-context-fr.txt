@@ -1545,6 +1545,7 @@ S'il vous plaît, ne vous inscrivez que si vous êtes sûr à 100 % de pouvoir v
 ### GAME TERMS (English = official fr name)
 Treasure Raiders = Pilleurs de Trésors
 Treasure Notes = Notes du Trésor
+Daily Missions = Missions Quotidiennes
 Pickaxe = Pioches
 Raise 30,000 Power by training/promoting troops = Augmente la puiss. de + 30 000 en formant/promouvant des troupes
 Make any purchase 1 time(s) = Fais 1 achat(s)

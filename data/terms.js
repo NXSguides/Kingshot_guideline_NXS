@@ -36,6 +36,21 @@ const TERMS = [
     "the daily-missions tab of Treasure Raiders"
    ],
    [
+   "Daily Missions",
+   "每日任務",
+   "일일 임무",
+   "Tägliche Missionen",
+   "Missions Quotidiennes",
+   "Missões Diárias",
+   "Günlük Görevler",
+   "Misi harian",
+   "Ежедневные миссии",
+   "ภารกิจประจำวัน",
+   "المهام اليومية",
+   "Misiones Diarias",
+   "from the Treasure Notes rules text (reset 00:00 UTC)"
+  ],
+   [
     "Pickaxe",
     "鐵鎬",
     "곡괭이",
