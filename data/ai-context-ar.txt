@@ -1541,6 +1541,14 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official ar name)
+Treasure Raiders = صائدو الكنوز
+Treasure Notes = ملاحظات الكنز
+Pickaxe = الفؤوس
+Raise 30,000 Power by training/promoting troops = رفع 30,000 قوة عن طريق تدريب/تعزيز القوات
+Make any purchase 1 time(s) = قم بإجراء أي عملية دفع 1 مرة
+Successfully dig through 3 floors in Treasure Raiders = احفر بنجاح عبر 3 طابقاً في صائدو الكنوز
+Call rally and hunt down 1 Terror(s) = استدعاء حشد لصيد 1 من الوحوش العملاقة
+Make 5 Alliance Contribution(s) = تقديم 5 من مساهمات التحالف
 Harvest Celebration = احتفال الحصاد
 Feast Preparations = تحضيرات الوليمة
 Alliance Fealty = ولاء التحالف

@@ -1543,6 +1543,14 @@ S'il vous plaît, ne vous inscrivez que si vous êtes sûr à 100 % de pouvoir v
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official fr name)
+Treasure Raiders = Pilleurs de Trésors
+Treasure Notes = Notes du Trésor
+Pickaxe = Pioches
+Raise 30,000 Power by training/promoting troops = Augmente la puiss. de + 30 000 en formant/promouvant des troupes
+Make any purchase 1 time(s) = Fais 1 achat(s)
+Successfully dig through 3 floors in Treasure Raiders = Passe avec succès 3 étages dans Pilleurs de Trésors
+Call rally and hunt down 1 Terror(s) = Appel au Ralliement et Chasse 1 Terreur(s)
+Make 5 Alliance Contribution(s) = Fais 5 Contribution(s) à l'Alliance
 Harvest Celebration = Célébration des Récoltes
 Feast Preparations = Préparatifs du Banquet
 Alliance Fealty = Fidélité à l'Alliance

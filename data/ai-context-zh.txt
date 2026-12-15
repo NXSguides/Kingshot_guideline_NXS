@@ -1541,6 +1541,14 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official zh name)
+Treasure Raiders = 奪寶奇兵
+Treasure Notes = 尋寶筆記
+Pickaxe = 鐵鎬
+Raise 30,000 Power by training/promoting troops = 透過訓練/晉升士兵提升30,000點實力
+Make any purchase 1 time(s) = 任意儲值1次
+Successfully dig through 3 floors in Treasure Raiders = 在奪寶奇兵中成功挖掘3層
+Call rally and hunt down 1 Terror(s) = 發起集結獵殺1隻巨獸
+Make 5 Alliance Contribution(s) = 完成聯盟捐獻5次
 Harvest Celebration = 豐收慶典
 Feast Preparations = 豐收盛宴籌備
 Alliance Fealty = 聯盟綁定

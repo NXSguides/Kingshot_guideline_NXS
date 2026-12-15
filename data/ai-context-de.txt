@@ -1544,6 +1544,14 @@ Bitte melde dich nur an, wenn du dir 100% sicher bist, dass du teilnehmen kannst
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official de name)
+Treasure Raiders = Schatzplünderer
+Treasure Notes = Schatznotizen
+Pickaxe = Spitzhacken
+Raise 30,000 Power by training/promoting troops = Erhöhe 30.000 Kraft durch Truppausbildung/Beförderung
+Make any purchase 1 time(s) = Tätige einen Kauf 1 Mal
+Successfully dig through 3 floors in Treasure Raiders = Grabe dich erfolgreich durch 3 Ebenen bei den Schatzplünderern
+Call rally and hunt down 1 Terror(s) = Berufe eine Rally ein und jage 1 Terror(s)
+Make 5 Alliance Contribution(s) = Mache 5 Allianzbeiträge
 Harvest Celebration = Erntefeier
 Feast Preparations = Festmahlvorbereitungen
 Alliance Fealty = Allianz-Treue

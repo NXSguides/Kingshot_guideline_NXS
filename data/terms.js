@@ -3,6 +3,127 @@
 const TERM_LANGS = ["en", "zh", "ko", "de", "fr", "pt", "tr", "id", "ru", "th", "ar", "es"];
 const TERMS = [
  {
+  "cat": "Treasure Raiders (event, 2026-12-15)",
+  "rows": [
+   [
+    "Treasure Raiders",
+    "奪寶奇兵",
+    "레이더스",
+    "Schatzplünderer",
+    "Pilleurs de Trésors",
+    "—",
+    "—",
+    "—",
+    "—",
+    "—",
+    "صائدو الكنوز",
+    "—",
+    "Sherry's screenshots 2026-12-15 (zh, en, ko, de, fr, ar)"
+   ],
+   [
+    "Treasure Notes",
+    "尋寶筆記",
+    "보물찾기 노트",
+    "Schatznotizen",
+    "Notes du Trésor",
+    "—",
+    "—",
+    "—",
+    "—",
+    "—",
+    "ملاحظات الكنز",
+    "—",
+    "the daily-missions tab of Treasure Raiders"
+   ],
+   [
+    "Pickaxe",
+    "鐵鎬",
+    "곡괭이",
+    "Spitzhacken",
+    "Pioches",
+    "—",
+    "—",
+    "—",
+    "—",
+    "—",
+    "الفؤوس",
+    "—",
+    "plural on the screens (Pickaxes, Spitzhacken, Pioches, الفؤوس)"
+   ],
+   [
+    "Raise 30,000 Power by training/promoting troops",
+    "透過訓練/晉升士兵提升30,000點實力",
+    "병사 훈련/승급을 통해 전투력 30,000점 증가",
+    "Erhöhe 30.000 Kraft durch Truppausbildung/Beförderung",
+    "Augmente la puiss. de + 30 000 en formant/promouvant des troupes",
+    "—",
+    "—",
+    "—",
+    "—",
+    "—",
+    "رفع 30,000 قوة عن طريق تدريب/تعزيز القوات",
+    "—"
+   ],
+   [
+    "Make any purchase 1 time(s)",
+    "任意儲值1次",
+    "임의의 충전 1회",
+    "Tätige einen Kauf 1 Mal",
+    "Fais 1 achat(s)",
+    "—",
+    "—",
+    "—",
+    "—",
+    "—",
+    "قم بإجراء أي عملية دفع 1 مرة",
+    "—"
+   ],
+   [
+    "Successfully dig through 3 floors in Treasure Raiders",
+    "在奪寶奇兵中成功挖掘3層",
+    "레이더스에서 3층 발굴 성공",
+    "Grabe dich erfolgreich durch 3 Ebenen bei den Schatzplünderern",
+    "Passe avec succès 3 étages dans Pilleurs de Trésors",
+    "—",
+    "—",
+    "—",
+    "—",
+    "—",
+    "احفر بنجاح عبر 3 طابقاً في صائدو الكنوز",
+    "—",
+    "also 1 / 6 / 10 / 15 floors"
+   ],
+   [
+    "Call rally and hunt down 1 Terror(s)",
+    "發起集結獵殺1隻巨獸",
+    "괴수 1마리 사냥 집결 개시",
+    "Berufe eine Rally ein und jage 1 Terror(s)",
+    "Appel au Ralliement et Chasse 1 Terreur(s)",
+    "—",
+    "—",
+    "—",
+    "—",
+    "—",
+    "استدعاء حشد لصيد 1 من الوحوش العملاقة",
+    "—"
+   ],
+   [
+    "Make 5 Alliance Contribution(s)",
+    "完成聯盟捐獻5次",
+    "연맹 기부 5회 완료",
+    "Mache 5 Allianzbeiträge",
+    "Fais 5 Contribution(s) à l'Alliance",
+    "—",
+    "—",
+    "—",
+    "—",
+    "—",
+    "تقديم 5 من مساهمات التحالف",
+    "—"
+   ]
+  ]
+ },
+ {
   "cat": "Harvest Celebration (event)",
   "rows": [
    ["Harvest Celebration", "豐收慶典", "수확 축제", "Erntefeier", "Célébration des Récoltes", "Celebração da Colheita", "Hasat Kutlaması", "Perayaan Panen", "Празднование урожая", "การเฉลิมฉลองเก็บเกี่ยว", "احتفال الحصاد", "Celebración de la Cosecha", "Harvest Celebration (event 2026-11-24 – 11-30), in-game screens 2026-11-24; the official preview and Discord posts call the whole event Harvest Festival"],
