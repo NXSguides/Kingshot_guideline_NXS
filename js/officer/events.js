@@ -992,8 +992,7 @@ function renderCal() {
     head += `<div class="cd${d === today ? " today" : ""}${wd === 0 ? " mon" : ""}">${dt.getUTCDate() === 1 || i === 0 ? `<em>${dt.getUTCMonth() + 1}/</em>` : ""}${esc(tr("wd")[wd])}<small>${dt.getUTCDate()}</small></div>`; }
   /* one row per event, always the same row (Sherry 2026-12-15: "it looks messy" — the same event used to jump between rows), in groups:
      ⚔️ battles · 🤝 alliance · 🎁 everything else · 🎮 only in the game calendar. The name sits in a column that stays put while you scroll; bars carry no text. */
-  const CAL_GRP = [["fight", "⚔️", ["castle-battle", "all-out", "blizzard-brawl"]],
-    ["ally", "🤝", ["alliance-championship", "swordland-showdown", "tri-alliance-clash", "sanctuary-battle", "viking-vengeance", "cesares-fury", "bear-hunt"]],   // alliance events (Sherry 2026-12-15)
+  const CAL_GRP = [["ally", "🤝", ["castle-battle", "alliance-championship", "swordland-showdown", "tri-alliance-clash", "sanctuary-battle", "viking-vengeance", "cesares-fury", "bear-hunt"]],   // alliance events (Sherry 2026-12-15)
     /* 📈 point events (Sherry 2026-12-15): the three point weeks of the 4-week cycle take turns on ONE row (KvK prep is the 4th, kept with KvK);
        Officer Project and Armament Competition (2 days each, inside those weeks) share the second row */
     ["pts", "📈", ["kvk", "strongest-governor", "alliance-brawl", "alliance-mobilization", "officer-project", "armament-competition"]]];   // KvK on top, right next to the point weeks (Sherry 2026-12-15)
@@ -1004,15 +1003,13 @@ function renderCal() {
   const order = (k) => { const g = CAL_GRP.find((x) => x[2].includes(k)); return g ? g[2].indexOf(k) : 0; };
   /* 📏 shorter (Sherry 2026-12-15: "tidy, but really too long"): inside each group, events that never overlap share a row — but an event keeps
      the SAME row on the whole strip (worked out over all its runs), so it never jumps around. The name is on the bar again; the group name on the left. */
-  /* a short run (1–2 days) has no room for its name: the bar shows the emoji and the name follows it in plain text (room for it is kept in the row) */
-  const nm2 = (k) => { const t = evName(k), m = t.match(/^(\S+)\s+(.*)$/); return m ? [m[1], m[2]] : ["", t]; };
-  const isShort = (r) => r.k !== "bear-hunt" && Math.max(col(r.st) + 1, col(r.en)) - col(r.st) <= 1;
-  const bar = (r) => { const a = col(r.st), b = Math.max(a + 1, col(r.en)), now = r.st <= today && today < r.en, dot = r.k === "bear-hunt", sh = isShort(r), [em, nm] = nm2(r.k);
+  /* a 1-day run: the pill grows to fit its name (Sherry 2026-12-15: an emoji-only pill with the name beside it looked broken); room for it is kept in the row */
+  const isShort = (r) => r.k !== "bear-hunt" && Math.max(col(r.st) + 1, col(r.en)) - col(r.st) <= 2;
+  const bar = (r) => { const a = col(r.st), b = Math.max(a + 1, col(r.en)), now = r.st <= today && today < r.en, dot = r.k === "bear-hunt", sh = isShort(r);
     const tip = `${esc(evName(r.k))} · ${esc(fmt(r.st))} – ${esc(fmt(r.en - DAY))}${runTag(r) ? " · " + esc(runTag(r)) : ""}`;
-    return `<span class="ev bar${dot ? " dot" : ""}${sh ? " short" : ""}${now ? " now" : ""}${r.st < from ? " cont" : ""}${r.en > to ? " more" : ""}" style="grid-column:${a + 2} / ${b + 2}" data-cal="${esc(r.k)}" data-st="${r.st}" title="${tip}">${dot ? "" : sh ? esc(em) : esc(evName(r.k)) + (runTag(r) ? " 🪖" : "")}</span>`
-      + (sh && b + 2 <= n ? `<span class="evl" style="grid-column:${b + 2} / ${Math.min(n, b + 3) + 2}" data-cal="${esc(r.k)}" data-st="${r.st}" title="${tip}">${esc(nm)}</span>` : ""); };
+    return `<span class="ev bar${dot ? " dot" : ""}${sh ? " short" : ""}${now ? " now" : ""}${r.st < from ? " cont" : ""}${r.en > to ? " more" : ""}" style="grid-column:${a + 2} / ${b + 2}" data-cal="${esc(r.k)}" data-st="${r.st}" title="${tip}">${dot ? "" : esc(evName(r.k)) + (runTag(r) ? " 🪖" : "")}</span>`; };
   let evRows = "";
-  for (const [g, icon, txt] of [["fight", "⚔️", tr("cgFight")], ["ally", "🤝", tr("cgAlly")], ["pts", "📈", tr("cgPts")], ["rest", "🎁", tr("cgRest")], ["game", "🎮", tr("cgGame")]]) {
+  for (const [g, icon, txt] of [["ally", "🤝", tr("cgAlly")], ["pts", "📈", tr("cgPts")], ["rest", "🎁", tr("cgRest")], ["game", "🎮", tr("cgGame")]]) {
     const ks = [...byK.keys()].filter((k) => grpOf(k) === g).sort((x, y) => order(x) - order(y) || byK.get(x)[0].st - byK.get(y)[0].st);
     if (!ks.length) continue;
     const lanes = [];   // each lane: the day columns taken [a, b) by its events
