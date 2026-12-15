@@ -62,6 +62,7 @@ const FEATURES = [
   ["Heroes: ⚖️ compare two heroes", /⚖️ Compare two heroes \(🦸 Heroes tab, card after/, /⚖️ Compare two heroes: pick a troop slot/],
   ["Heroes: 🎯 second uses (joiners & side jobs)", /🎯 Second uses \(🦸 Heroes tab, card after/, /🎯 Second uses: a joiner only uses/],
   ["Events: a to-do links several in-game guides (ig list)", /ig can also be a LIST of guide titles/, /A task can link several guides \(ig as a list\)/],
+  ["Events: 🎮 game calendar vs our list", /🎮 GAME CALENDAR VS OUR LIST \(2026-12-15/, /ev44: "🎮 Game calendar vs our list/],
   ["Events: 📋 event overview (no to-dos)", /📋 EVENT OVERVIEW \(2026-12-15/, /ev17: "📋 Event overview/],
   ["Workspace: ✏️ edit to-dos", /✏️ EDIT TO-DOS HERE \(2026-12-15/, /ws10: "✏️ Edit to-dos/],
   ["Events: 🪖 Officer Project Train Troops version", /🪖 OFFICER PROJECT VERSIONS \(2026-12-15/, /ev01: "[^\n]*🪖 on an Officer Project bar/],

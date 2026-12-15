@@ -441,6 +441,7 @@
       ev14v: "⏰ Our event times (UTC): the times we pick for alliance events. The home page and everyone's ⏰ Game reminders follow them; editors change them here.",
       ev15: "One line per event. Type one or more times, e.g. 13:00, 22:00. Battle day = which day of the event the fight is; 22:00@1, 13:00@3 sets a different day per time. Bear Hunt has Next Bear day instead — change it if the game moves Bear day and the whole site follows.",
       ev16: "💾 Save checks the times (HH:MM) and writes them to the site. Reminders use the new times within a few minutes.",
+      ev44: "🎮 Game calendar vs our list: what the game calendar shows next to our event list. 🆕 = in the game but not on our list (only a 🎮 bar on the strip, no times or overview — add it with + New event if we need it); ✅ = on both; 📌 = on our list but the game calendar has never shown it.",
       ev17: "📋 Event overview: every event of the week (Monday–Sunday, UTC), with its dates, our times and, day by day, what it is about and what it uses. This week / Next week switch the week.",
       ev18: "One card per event. Today's line is highlighted. Officer to-dos are not here any more — they are in 🗂️ My workspace, under 🎯 My events. ✏️ Edit on a card opens that event's editor, for its in-game messages and guides.",
       ev19: "✏️ Edit items opens the event editor straight at its action items, so you can change what's on the list.",
@@ -668,6 +669,7 @@
       ev14v: "⏰ 我們的活動時間（UTC）：我們幫聯盟活動選的時間。首頁和大家的 ⏰ 遊戲提醒都跟著這裡走；有編輯權限的人在這裡改。",
       ev15: "一個活動一行。輸入一個或多個時間，例如 13:00, 22:00。戰鬥日 = 打仗是活動的第幾天；22:00@1, 13:00@3 可以讓每個時間用不同的日子。狩獵巨熊則是「下一次巨熊日」——遊戲把巨熊日移了就在這裡改，整個網站會跟著變。",
       ev16: "💾 儲存會檢查時間（HH:MM）並寫到網站。幾分鐘內提醒就會改用新時間。",
+      ev44: "🎮 遊戲行事曆對照：把遊戲行事曆和我們的活動列表擺在一起比。🆕 = 遊戲有、我們沒有（行事曆上只有 🎮 長條，沒有我們的時間和總覽，需要的話用 + 新增活動加進來）；✅ = 兩邊都有；📌 = 我們有，但遊戲行事曆從沒出現過。",
       ev17: "📋 活動總覽：這週（週一到週日，UTC）的每個活動，列出日期、我們的時間，以及每天大概在做什麼、會用到什麼。本週／下週切換週次。",
       ev18: "每個活動一張卡片，今天那一行會標出來。幹部待辦不在這裡了，都在 🗂️ 我的工作區的 🎯 我負責的活動。卡片上的 ✏️ 編輯會打開那個活動的編輯器，可以改遊戲內訊息和攻略。",
       ev19: "✏️ 編輯項目會直接打開活動編輯器並跳到它的待辦事項，讓你改清單上的內容。",
@@ -895,6 +897,7 @@
       ev14v: "⏰ Nossos horários de eventos (UTC): os horários que escolhemos para os eventos da aliança. A página inicial e os ⏰ Lembretes do jogo de todo mundo seguem esses horários; os editores mudam aqui.",
       ev15: "Uma linha por evento. Digite um ou mais horários, ex.: 13:00, 22:00. Dia da batalha = em qual dia do evento é a luta; 22:00@1, 13:00@3 define um dia diferente por horário. A Caça ao Urso tem Próximo dia do Urso no lugar — mude se o jogo mover o dia do Urso e o site inteiro acompanha.",
       ev16: "💾 Salvar verifica os horários (HH:MM) e grava no site. Os lembretes passam a usar os novos horários em alguns minutos.",
+      ev44: "🎮 Calendário do jogo × nossa lista: o que o calendário do jogo mostra ao lado da nossa lista. 🆕 = no jogo, fora da nossa lista (só uma barra 🎮 na faixa, sem nossos horários nem visão geral — adicione com + Novo evento se precisarmos); ✅ = nos dois; 📌 = na nossa lista, mas o calendário do jogo nunca mostrou.",
       ev17: "📋 Visão geral dos eventos: cada evento da semana (segunda a domingo, UTC), com as datas, nossos horários e, dia a dia, do que se trata e o que usa. Esta semana / Próxima semana trocam a semana.",
       ev18: "Um cartão por evento. A linha de hoje fica destacada. As tarefas dos oficiais não ficam mais aqui — estão em 🗂️ Meu espaço, em 🎯 Meus eventos. ✏️ Editar num cartão abre o editor do evento, para as mensagens e guias do jogo.",
       ev19: "✏️ Editar itens abre o editor do evento direto nos itens de ação, para você mudar o que está na lista.",
@@ -1122,6 +1125,7 @@
       ev14v: "⏰ أوقات أحداثنا (UTC): الأوقات التي نختارها لأحداث التحالف. الصفحة الرئيسية و⏰ تذكيرات اللعبة عند الجميع تتبعها؛ المحررون يغيّرونها هنا.",
       ev15: "سطر واحد لكل حدث. اكتب وقتاً أو أكثر، مثل 13:00, 22:00. يوم المعركة = في أي يوم من الحدث يكون القتال؛ 22:00@1, 13:00@3 يحدد يوماً مختلفاً لكل وقت. صيد الدببة له يوم الدب القادم بدلاً من ذلك — غيّره إذا نقلت اللعبة يوم الدب فيتبعه الموقع كله.",
       ev16: "💾 حفظ يتحقق من الأوقات (HH:MM) ويكتبها في الموقع. تستخدم التذكيرات الأوقات الجديدة خلال دقائق قليلة.",
+      ev44: "🎮 تقويم اللعبة مقابل قائمتنا: ما يعرضه تقويم اللعبة بجانب قائمة أحداثنا. 🆕 = في اللعبة وليست في قائمتنا (شريط 🎮 فقط، بلا أوقاتنا ولا نظرة عامة — أضفه بزر + حدث جديد إن احتجناه)؛ ✅ = في الاثنين؛ 📌 = في قائمتنا لكن تقويم اللعبة لم يعرضه أبدًا.",
       ev17: "📋 نظرة عامة على الفعاليات: كل فعالية في الأسبوع (من الإثنين إلى الأحد، UTC)، مع تواريخها وأوقاتنا، ويومًا بيوم: عمّ هي وماذا تستخدم. هذا الأسبوع / الأسبوع القادم يبدّلان الأسبوع.",
       ev18: "بطاقة لكل فعالية. سطر اليوم مميَّز. مهام الضباط لم تعد هنا — أصبحت في 🗂️ مساحة عملي، تحت 🎯 أحداثي. زر ✏️ تعديل على البطاقة يفتح محرر الفعالية لتعديل رسائل اللعبة والأدلة.",
       ev19: "✏️ تعديل البنود يفتح محرر الحدث مباشرة عند بنود عمله، لتغيّر ما في القائمة.",
@@ -1349,6 +1353,7 @@
       ev14v: "⏰ 우리 이벤트 시간(UTC)이야. 연맹 이벤트에 우리가 고른 시간이야. 홈 화면과 모두의 ⏰ 게임 알림이 이걸 따라가. 편집자가 여기서 바꿔.",
       ev15: "이벤트마다 한 줄이야. 시간을 하나 이상 적어, 예를 들면 13:00, 22:00. 전투일 = 이벤트 며칠째에 싸우는지. 22:00@1, 13:00@3처럼 쓰면 시간마다 다른 날로 정할 수 있어. 자이언트 베어 사냥은 대신 다음 곰 날이 있어. 게임에서 곰 날이 옮겨지면 여기서 바꿔. 그럼 사이트 전체가 따라가.",
       ev16: "💾 저장은 시간(HH:MM)을 확인하고 사이트에 기록해. 알림은 몇 분 안에 새 시간을 써.",
+      ev44: "🎮 게임 달력과 우리 목록 비교: 게임 달력과 우리 이벤트 목록을 나란히 보여줍니다. 🆕 = 게임에는 있고 우리 목록에는 없음 (달력에 🎮 막대만 있고 우리 시간과 개요는 없음 — 필요하면 + 새 이벤트로 추가); ✅ = 양쪽 모두; 📌 = 우리 목록에는 있지만 게임 달력에 나온 적 없음.",
       ev17: "📋 이벤트 개요야. 이번 주(월~일, UTC)의 모든 이벤트를 날짜, 우리 시간, 그리고 날마다 무엇을 하고 무엇을 쓰는지와 함께 보여줘. 이번 주 / 다음 주로 주를 바꿔.",
       ev18: "이벤트마다 카드 하나야. 오늘 줄은 강조돼. 간부 할 일은 이제 여기 없고 🗂️ 내 작업 공간의 🎯 내 담당 이벤트에 있어. 카드의 ✏️ 수정은 그 이벤트 편집기를 열어. 게임 내 메시지와 가이드를 고칠 수 있어.",
       ev19: "✏️ 항목 편집은 이벤트 편집기를 할 일 항목 부분에서 바로 열어 줘. 목록 내용을 바꿀 수 있어.",
@@ -1548,7 +1553,7 @@
   const clickQ = (sel) => { const el = Q(sel); if (el) el.click(); };
   const OTOURS = {
     events: [
-      { s: "#cal", k: "ev01" }, { s: "#cal .ev.ms", k: "ev02" }, { s: "#msList", k: "ev03", pre: () => { const d = Q("#msList"); if (d) d.open = true; } },
+      { s: "#cal", k: "ev01" }, { s: "#cal .ev.ms", k: "ev02" }, { s: "#msList", k: "ev03", pre: () => { const d = Q("#msList"); if (d) d.open = true; } }, { s: "#gcCard > summary", k: "ev44", pre: () => { const d = Q("#gcCard"); if (d) d.open = true; } },
       { s: "#anCard > summary", k: "ev04", e: 1, pre: () => { const d = Q("#anCard"); if (d && !d.open) d.open = true; } }, { s: "#anDays", k: "ev05", e: 1 }, { s: "#anGen", k: "ev06", e: 1 }, { s: "#anPick", k: "ev07", e: 1 }, { s: "#anGuides", k: "ev38", e: 1 }, { s: "#anText", k: "ev08", e: 1 }, { s: "#anCopy", k: "ev09", e: 1 },
       { s: "#limCard > summary", k: "ev10", e: 1, pre: () => { const d = Q("#limCard"); if (d) d.open = true; } }, { s: "#limBear", k: "ev11", e: 1 }, { s: "#limRally", k: "ev12", e: 1 }, { s: "#limSave", k: "ev13", e: 1 },
       { s: "#etCard > summary", k: "ev14", e: 1, pre: () => { const d = Q("#etCard"); if (d) d.open = true; } }, { s: "#etGrid", k: "ev15", e: 1 }, { s: "#etSave", k: "ev16", e: 1 },
