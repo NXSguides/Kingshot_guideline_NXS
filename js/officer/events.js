@@ -1317,6 +1317,8 @@ $("thisW").onclick = () => { weekStart = mondayOf(Date.now()); render(); };
 /* ===== 📣 announcement draft: "UPCOMING KEY EVENTS" from the event list + our times (the game allows 300 characters) ===== */
 const AN_SKIP = new Set(["bear-hunt", "mystic-trial", "alliance-rules"]);   // every-other-day / no fixed date → not news
 const AN_FOOT = "\n\nFull Guides:\n• Website: https://tinyurl.com/NXS2189\n• Discord: https://discord.gg/5RakbEK5RS";
+/* events whose earlier days are only the officers' business (Sanctuary Battle: sign-up Tue–Thu is Sparrow's job; members only need Friday's battle — Sherry 2026-12-15) */
+const AN_LAST = new Set(["sanctuary-battle"]);
 const WDAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const anHour = (t) => { const [h, m] = t.split(":"); return +m ? `${+h}:${m}` : String(+h); };
 let anOn = null;   // event ids ticked for the draft (null = defaults)
@@ -1330,6 +1332,7 @@ function anLine(r) { return `• ${anName(r.k)}: ${anWhen(r)}.`; }
 function anWhen(r) {
   const T = ET[r.k] || [], td = (ET.timeDays || {})[r.k], fd = (ET.days || {})[r.k];
   const wd = (t) => WDAY[new Date(t).getUTCDay()];
+  if (AN_LAST.has(r.k)) return wd(r.en - DAY);
   let when;
   if (T.length && td) when = T.map((t, i) => [t, td[i]]).sort((a, b) => a[1] - b[1]).map(([t, d]) => `${wd(r.st + (d - 1) * DAY)} ${anHour(t)} UTC`).join(" & ");
   else if (T.length && T.length <= 2 && (fd > 0 || r.days === 1)) when = `${wd(r.st + ((fd > 0 ? fd : 1) - 1) * DAY)} ${T.map(anHour).join(" & ")} UTC`;
@@ -1355,6 +1358,7 @@ function anDayItems(d, keys) {   // what happens on UTC day d for the ticked eve
     if (T.length > 3) out.push({ at: T[0], txt: `${anHM(T[0])}-${anHM(T[T.length - 1])} ${name}` });   // many slots (Eternity's Reach): first–last
     else if (T.length) TT.forEach((t) => { const at = d + (+t.slice(0, 2) * 60 + +t.slice(3)) * 60000, g = etTag(r.k, t, n); out.push({ at, txt: `${anHM(at)} ${name}${g ? ` (${g})` : ""}` }); });
     else if (r.k === "alliance-championship") for (const [h, rn] of AC_FIX[new Date(d).getUTCDay()] || []) out.push({ at: d + h * 3600000, txt: `${anHM(d + h * 3600000)} ${name} ${rn > 0 ? "round " + rn : rn < 0 ? "sign-up closes" : "rewards"}` });
+    if (AN_LAST.has(r.k)) { if (r.en - DAY === d && !TIMED.some((t) => t.ev === r.k && t.at >= d && t.at < d + DAY)) out.push({ at: -1, txt: name }); continue; }   // only the battle day matters to members
     if (!T.length && r.st === d && r.k !== "alliance-championship") out.push({ at: -1, txt: r.days > 1 ? `${name} (until ${WDAY[new Date(r.en - DAY).getUTCDay()]})` : name });
   }
   for (const t of TIMED) if (t.at >= d && t.at < d + DAY && (!keys || keys.has(t.ev))) out.push({ at: t.at, txt: `${anHM(t.at)} ${anName(t.ev)}${t.label ? " " + t.label : ""}` });
