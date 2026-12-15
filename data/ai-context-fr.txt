@@ -1543,6 +1543,15 @@ S'il vous plaît, ne vous inscrivez que si vous êtes sûr à 100 % de pouvoir v
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official fr name)
+Governor Duel = Duel des Gouverneurs
+My Lineup = Ma formation
+Next Tally In = Prochain calcul dans
+My Points = Mes points
+My Ranking = Mon classement
+Today's Challenges Completed = Défis du jour terminés
+Battle Report = Rapport de Combat
+Edit Squad = Modifier l'Escouade
+Drag Formations to reorder! = Fais glisser les formations pour les réorganiser !
 Treasure Raiders = Pilleurs de Trésors
 Treasure Notes = Notes du Trésor
 Daily Missions = Missions Quotidiennes

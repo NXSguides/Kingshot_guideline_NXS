@@ -1542,6 +1542,16 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official ru name)
+Governor Duel = Дуэль губернаторов
+My Lineup = Мое построение
+Formation 1 = Формация 1
+Next Tally In = Следующий подсчет через
+My Points = Мои очки
+My Ranking = Моё место в рейтинге
+Today's Challenges Completed = Сегодняшние вызовы завершены
+Battle Report = Отчет о битве
+Edit Squad = Изменить отряд
+Drag Formations to reorder! = Перетаскивайте формации, чтобы изменить порядок!
 Treasure Raiders = Охотники за сокровищами
 Treasure Notes = Заметки о сокровищах
 Daily Missions = Ежедневные миссии
@@ -1865,7 +1875,6 @@ Honor Ranking = Рейтинг чести
 Stage 1: City Construction = Этап 1: Строительство города
 My Ranking = Мой рейтинг
 Unranked = Без рейтинга
-My Points = Мои очки
 Target Points = Цель по очкам
 Strongest Governor = Сильнейший губернатор
 Stage = этап

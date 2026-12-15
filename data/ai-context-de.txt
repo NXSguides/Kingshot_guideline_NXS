@@ -1544,6 +1544,15 @@ Bitte melde dich nur an, wenn du dir 100% sicher bist, dass du teilnehmen kannst
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official de name)
+Governor Duel = Gouverneursduell
+My Lineup = Meine Aufstellung
+Next Tally In = Nächste Auswertung in
+My Points = Meine Punkte
+My Ranking = Mein Rang
+Today's Challenges Completed = Heutige Herausforderungen abgeschlossen
+Battle Report = Kampfbericht
+Edit Squad = Schwadron bearbeiten
+Drag Formations to reorder! = Ziehe Formationen, um sie neu zu ordnen!
 Treasure Raiders = Schatzplünderer
 Treasure Notes = Schatznotizen
 Daily Missions = Tägliche Missionen
@@ -1819,9 +1828,7 @@ Sanctuary Teleport = Heiligtum-Umsiedlung
 Hero of the Season = Held der Saison
 Honor Ranking = Ehrenrang
 Stage 1: City Construction = Stufe 1: Stadtsbau
-My Ranking = Mein Rang
 Unranked = Kein Rang
-My Points = Meine Punkte
 Target Points = Zielpunkte
 Strongest Governor = Stärkster Gouverneur
 Stage = Stufe

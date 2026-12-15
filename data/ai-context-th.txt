@@ -1540,6 +1540,16 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official th name)
+Governor Duel = ศึกดวลเจ้าเมือง
+My Lineup = รายชื่อทีมของฉัน
+Formation 1 = รูปแบบทีม 1
+Next Tally In = สรุปผลครั้งถัดไปใน
+My Points = คะแนนของฉัน
+My Ranking = อันดับของฉัน
+Today's Challenges Completed = การท้าทายวันนี้เสร็จสิ้นแล้ว
+Battle Report = รายงานการต่อสู้
+Edit Squad = แก้ไขทีม
+Drag Formations to reorder! = ลากรูปแบบทีมเพื่อจัดลำดับใหม่!
 Treasure Raiders = นักล่าสมบัติ
 Treasure Notes = บันทึกการล่าสมบัติ
 Daily Missions = ภารกิจประจำวัน
@@ -1862,9 +1872,7 @@ Sanctuary Teleport = เทเลพอร์ตวิหารศักดิ�
 Hero of the Season = ฮีโร่แห่งฤดูกาล
 Honor Ranking = อันดับเกียรติยศ
 Stage 1: City Construction = ด่าน 1: การก่อสร้างค่ายอพยพ
-My Ranking = อันดับของฉัน
 Unranked = ไม่มีอันดับ
-My Points = คะแนนของฉัน
 Target Points = คะแนนเป้าหมาย
 Strongest Governor = เจ้าเมืองสุดแข็งแกร่ง
 Stage = ด่าน

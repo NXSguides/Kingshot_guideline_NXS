@@ -1568,6 +1568,16 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official ko name)
+Governor Duel = 영주 대결
+My Lineup = 나의 진영
+Formation 1 = 편대 1
+Next Tally In = 오늘 결산까지
+My Points = 나의 포인트
+My Ranking = 나의 랭킹
+Today's Challenges Completed = 오늘 도전 완료
+Battle Report = 전투 보고
+Edit Squad = 진영 변경
+Drag Formations to reorder! = 편대를 드래그하면 순서를 빠르게 변경할 수 있습니다.
 Treasure Raiders = 레이더스
 Treasure Notes = 보물찾기 노트
 Daily Missions = 일일 임무
@@ -1921,9 +1931,7 @@ Sanctuary Teleport = 유적 이전
 Hero of the Season = 이번 영웅
 Honor Ranking = 명예 랭킹
 Stage 1: City Construction = 1 단계: 도시 건설
-My Ranking = 나의 랭킹
 Unranked = 랭킹 없음
-My Points = 나의 포인트
 Target Points = 목표 포인트
 Strongest Governor = 지고의 영주
 Stage = 단계

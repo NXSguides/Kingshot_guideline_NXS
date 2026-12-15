@@ -1541,6 +1541,16 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official zh name)
+Governor Duel = 領主對決
+My Lineup = 我的陣容
+Formation 1 = 編隊1
+Next Tally In = 距離今日結算
+My Points = 我的積分
+My Ranking = 我的排名
+Today's Challenges Completed = 已完成今日挑戰
+Battle Report = 戰報
+Edit Squad = 修改陣容
+Drag Formations to reorder! = 拖曳編隊可快速更換順序
 Treasure Raiders = 奪寶奇兵
 Treasure Notes = 尋寶筆記
 Daily Missions = 每日任務
@@ -1902,9 +1912,7 @@ Sanctuary Teleport = 遺跡遷城
 Hero of the Season = 本期英雄
 Honor Ranking = 榮耀榜
 Stage 1: City Construction = 第1階段：城鎮建設
-My Ranking = 我的排名
 Unranked = 未上榜
-My Points = 我的積分
 Target Points = 目標積分
 Strongest Governor = 至高領主
 Stage = 階段

@@ -1541,6 +1541,16 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official ar name)
+Governor Duel = مبارزة الحكام
+My Lineup = تشكيلتي
+Formation 1 = تشكيل 1
+Next Tally In = الحصيلة التالية بعد
+My Points = نقاطي
+My Ranking = تصنيفي
+Today's Challenges Completed = تم إكمال تحديات اليوم
+Battle Report = تقرير المعركة
+Edit Squad = تعديل الفرقة
+Drag Formations to reorder! = اسحب التشكيلات لإعادة ترتيبها!
 Treasure Raiders = صائدو الكنوز
 Treasure Notes = ملاحظات الكنز
 Daily Missions = المهام اليومية
@@ -1895,9 +1905,7 @@ Sanctuary Teleport = الانتقال الفوري للمأوى
 Hero of the Season = بطل الموسم
 Honor Ranking = تصنيف الشرف
 Stage 1: City Construction = المرحلة 1: بناء المدينة
-My Ranking = تصنيفي
 Unranked = غير مصنف
-My Points = نقاطي
 Target Points = النقاط المستهدفة
 Strongest Governor = الحاكم الأقوى
 Stage = مرحلة

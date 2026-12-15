@@ -3,6 +3,154 @@
 const TERM_LANGS = ["en", "zh", "ko", "de", "fr", "pt", "tr", "id", "ru", "th", "ar", "es"];
 const TERMS = [
  {
+  "cat": "Governor Duel (event, 2026-12-15)",
+  "rows": [
+   [
+    "Governor Duel",
+    "領主對決",
+    "영주 대결",
+    "Gouverneursduell",
+    "Duel des Gouverneurs",
+    "Duelo dos Governadores",
+    "Vali Düellosu",
+    "Duel Gubernur",
+    "Дуэль губернаторов",
+    "ศึกดวลเจ้าเมือง",
+    "مبارزة الحكام",
+    "Duelo de gobernadores",
+    "Sherry's screenshots 2026-12-15, all 12 languages"
+   ],
+   [
+    "My Lineup",
+    "我的陣容",
+    "나의 진영",
+    "Meine Aufstellung",
+    "Ma formation",
+    "Minha escalação",
+    "Takım Düzenim",
+    "Lineup Saya",
+    "Мое построение",
+    "รายชื่อทีมของฉัน",
+    "تشكيلتي",
+    "Mi alineación"
+   ],
+   [
+    "Formation 1",
+    "編隊1",
+    "편대 1",
+    "Formation 1",
+    "Formation 1",
+    "Formação 1",
+    "Diziliş 1",
+    "Formasi 1",
+    "Формация 1",
+    "รูปแบบทีม 1",
+    "تشكيل 1",
+    "Formación 1",
+    "also 2 and 3"
+   ],
+   [
+    "Next Tally In",
+    "距離今日結算",
+    "오늘 결산까지",
+    "Nächste Auswertung in",
+    "Prochain calcul dans",
+    "Próxima Contagem em",
+    "Sonraki Hesaplamaya",
+    "Penghitungan Berikutnya Dalam",
+    "Следующий подсчет через",
+    "สรุปผลครั้งถัดไปใน",
+    "الحصيلة التالية بعد",
+    "Próximo Recuento En"
+   ],
+   [
+    "My Points",
+    "我的積分",
+    "나의 포인트",
+    "Meine Punkte",
+    "Mes points",
+    "Meus pontos",
+    "Puanım",
+    "Poinku",
+    "Мои очки",
+    "คะแนนของฉัน",
+    "نقاطي",
+    "Mis puntos"
+   ],
+   [
+    "My Ranking",
+    "我的排名",
+    "나의 랭킹",
+    "Mein Rang",
+    "Mon classement",
+    "Minha Classificação",
+    "Sıralamam",
+    "Peringkatku",
+    "Моё место в рейтинге",
+    "อันดับของฉัน",
+    "تصنيفي",
+    "Mi clasificación"
+   ],
+   [
+    "Today's Challenges Completed",
+    "已完成今日挑戰",
+    "오늘 도전 완료",
+    "Heutige Herausforderungen abgeschlossen",
+    "Défis du jour terminés",
+    "Desafios de hoje concluídos",
+    "Bugünün Mücadeleleri Tamamlandı",
+    "Tantangan Hari Ini Selesai",
+    "Сегодняшние вызовы завершены",
+    "การท้าทายวันนี้เสร็จสิ้นแล้ว",
+    "تم إكمال تحديات اليوم",
+    "Desafíos completados hoy"
+   ],
+   [
+    "Battle Report",
+    "戰報",
+    "전투 보고",
+    "Kampfbericht",
+    "Rapport de Combat",
+    "Relatório da Batalha",
+    "Savaş Raporu",
+    "Laporan Pertempuran",
+    "Отчет о битве",
+    "รายงานการต่อสู้",
+    "تقرير المعركة",
+    "Informe de batalla",
+    "button on the Governor Duel screen"
+   ],
+   [
+    "Edit Squad",
+    "修改陣容",
+    "진영 변경",
+    "Schwadron bearbeiten",
+    "Modifier l'Escouade",
+    "Editar Esquadrão",
+    "Ekibi Düzenle",
+    "Edit Skuad",
+    "Изменить отряд",
+    "แก้ไขทีม",
+    "تعديل الفرقة",
+    "Editar Escuadrón"
+   ],
+   [
+    "Drag Formations to reorder!",
+    "拖曳編隊可快速更換順序",
+    "편대를 드래그하면 순서를 빠르게 변경할 수 있습니다.",
+    "Ziehe Formationen, um sie neu zu ordnen!",
+    "Fais glisser les formations pour les réorganiser !",
+    "Arraste as formações para reordená-las!",
+    "Dizilişleri yeniden sıralamak için sürükle!",
+    "Geser Formasi untuk mengubah urutan!",
+    "Перетаскивайте формации, чтобы изменить порядок!",
+    "ลากรูปแบบทีมเพื่อจัดลำดับใหม่!",
+    "اسحب التشكيلات لإعادة ترتيبها!",
+    "¡Arrastra las formaciones para reordenarlas!"
+   ]
+  ]
+ },
+ {
   "cat": "Treasure Raiders (event, 2026-12-15)",
   "rows": [
    [
@@ -1507,7 +1655,7 @@ const TERMS = [
   "rows": [
    ["Champagne Fair", "香檳市集", "샴페인 시장", "Champagner-Messe", "Foire au Champagne", "Feira do Champanhe", "Şampanya Fuarı", "Champagne Fair", "Шипучая ярмарка", "เทศกาลแชมเปญ", "معرض العصير", "Feria del champán", "Events calendar. RU literally 'Sparkling Fair', AR 'Juice Fair'. Exchange unneeded items; shards of heroes not at max stars can't be exchanged. ID keeps the English name. ID keeps the English name."],
    ["Fair Vouchers", "市集商券", "시장 티켓", "Messe-Gutscheine", "coupons de foire", "Vouchers da Feira", "Fuar Kuponları", "Kupon Pameran", "купоны ярмарки", "บัตรกำนัลเทศกาล", "قسائم المعرض", "Cupones de la Feria", "Champagne Fair currency (rules text)."],
-   ["Hero Rally", "英雄集結", "영웅 집결", "Helden-Rally", "Ralliement de Héros", "Rally do Herói", "Kahraman Seferberliği", "Reli Pahlawan", "Героический рейд", "ทีมระดมพลฮีโร่", "حشد البطل", "—", "Events calendar bar. ES bar is cut off ('Ataque conjunto de…')."]
+   ["Hero Rally", "英雄集結", "영웅 집결", "Helden-Rally", "Ralliement de Héros", "Rally do Herói", "Kahraman Seferberliği", "Reli Pahlawan", "Героический рейд", "ทีมระดมพลฮีโร่", "حشد البطل", "Ataque conjunto de héroes", "Events calendar bar. ES full title from the event screen 2026-12-15."]
   ]
  },
  {

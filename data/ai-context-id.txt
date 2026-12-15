@@ -1542,6 +1542,16 @@ Harap hanya mendaftar jika kamu 100% yakin bisa hadir. Mari bekerja sama untuk m
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official id name)
+Governor Duel = Duel Gubernur
+My Lineup = Lineup Saya
+Formation 1 = Formasi 1
+Next Tally In = Penghitungan Berikutnya Dalam
+My Points = Poinku
+My Ranking = Peringkatku
+Today's Challenges Completed = Tantangan Hari Ini Selesai
+Battle Report = Laporan Pertempuran
+Edit Squad = Edit Skuad
+Drag Formations to reorder! = Geser Formasi untuk mengubah urutan!
 Treasure Raiders = Pemburu Harta Karun
 Treasure Notes = Catatan Harta
 Daily Missions = Misi harian
@@ -1799,7 +1809,6 @@ Rebel Cesares = Para Pemberontak
 Sanctuary Teleport = Teleportasi Sanctuary
 Honor Ranking = Peringkat
 Stage 1: City Construction = Babak 1: Konstruksi Pemukiman
-My Ranking = Peringkatku
 Unranked = Tidak Ada Peringkat
 My Points = Poin Saya
 Target Points = Poin Sasaran

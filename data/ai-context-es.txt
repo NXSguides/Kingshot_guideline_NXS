@@ -1542,6 +1542,16 @@ Por favor, inscríbete solo si estás 100 % seguro de que podrás asistir. ¡Tra
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official es name)
+Governor Duel = Duelo de gobernadores
+My Lineup = Mi alineación
+Formation 1 = Formación 1
+Next Tally In = Próximo Recuento En
+My Points = Mis puntos
+My Ranking = Mi clasificación
+Today's Challenges Completed = Desafíos completados hoy
+Battle Report = Informe de batalla
+Edit Squad = Editar Escuadrón
+Drag Formations to reorder! = ¡Arrastra las formaciones para reordenarlas!
 Treasure Raiders = Saqueadores de tesoros
 Treasure Notes = Notas sobre tesoros
 Daily Missions = Misiones Diarias
@@ -1841,8 +1851,6 @@ Rebel Cesares = Rebeldes Cesares
 Sanctuary Teleport = teletransporte al santuario
 Hero of the Season = Héroe de la Temporada
 Honor Ranking = Clasificación Honor
-My Ranking = Mi clasificación
-My Points = Mis puntos
 Target Points = Puntos objetivo
 Strongest Governor = Gobernador Más Poderoso
 Stage = Etapa
@@ -2516,6 +2524,7 @@ Ranking Rule = Regla de Clasificación
 Note (rules) = Nota
 Champagne Fair = Feria del champán
 Fair Vouchers = Cupones de la Feria
+Hero Rally = Ataque conjunto de héroes
 Governor Order = Orden del Gobernador
 Urgent Mobilization = Movilización Urgente
 Rush Job = Trabajo urgente
