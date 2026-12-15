@@ -1818,6 +1818,7 @@ Allocatable Rewards = Paylaştırılabilir Ödüller
 Control Rewards = Kontrol Ödülleri
 Sanctuary Rewards = Tapınak Ödülleri
 Garrisoned (Sanctuary Battle) = Birlik Eğitim Kapasitesi
+Troops Damage Up II (12hrs) = Birlik Öldürücülüğü Takviyesi II (12s)
 Troops Health Up II (12hrs) = Birlik Sağlığı Takviyesi II (12s)
 Deployment Capacity Boost II (12hrs) = Konuşlandırma Kapasitesi Takviyesi II (12s)
 Sanctuary / Sanctuaries = Tapınak / Tapınaklar
