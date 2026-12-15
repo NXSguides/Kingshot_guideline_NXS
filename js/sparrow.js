@@ -1650,7 +1650,7 @@
       { s: "#secChk", k: "po12", e: 1 }, { s: "#pg-post #reloadBtn", k: "po09", e: 1 }, { s: "#po_list [data-edit]", k: "po10", e: 1 }, { s: "#editLang", k: "po11", e: 1, pre: () => clickQ("#po_list [data-edit]") },
     ],
     watch: [{ s: "#pg-watch > .who-now", k: "wt05" }, { s: "#wa_rnb", k: "wa07" }, { s: "#wa_copyBtn", k: "wa01", e: 1 }, { s: "#wa_q", k: "wa02" }, { s: "#rivals", k: "wa03" }, { s: "#pg-watch #head", k: "wa04" }, { s: "#pg-watch #rows [data-edit], #pg-watch #rows tr", k: "wa05", e: 1 }, { s: "#wa_tcup", k: "wa08" }, { s: "#pg-watch #left", k: "wa06" }],
-    attack: [{ s: "#ak_tabs", k: "ak12" }, { s: "#ak_match", k: "ak14", pre: () => clickQ('[data-akt="kvk"]') }, { s: "#ak_intel", k: "ak05", pre: () => clickQ('[data-akt="kvk"]') }, { s: "#sc_kid", k: "sc01", e: 1 }, { s: "#sc_list", k: "sc02" }, { s: "#sc_sortKey", k: "sc03" }, { s: "#sc_kingdoms table", k: "sc04" }, { s: "#opp_card", k: "ak08" },
+    attack: [{ s: "#ak_tabs", k: "ak12" }, { s: "#ak_match", k: "ak14", pre: () => clickQ('[data-akt="kvk"]') }, { s: "#ak_intel", k: "ak05", pre: () => clickQ('[data-akt="kvk"]') }, { s: "#sc_kid", k: "sc01", e: 1 }, { s: "#sc_list", k: "sc02" }, { s: "#sc_sortKey", k: "sc03" }, { s: "#sc_kingdoms table", k: "sc04" },
       { s: "#ak_rawb", k: "ak02", pre: () => clickQ('[data-akt="home"]') }, { s: "#ak_rawb", k: "ak07" }, { s: "#ak_al", k: "ak09", pre: () => clickQ('[data-akt="ss"]') }],
     growth: [{ s: "#gr_title", k: "gr01" }, { s: "#gr_road", k: "gr04" }],
     hr: [{ s: "#hr_title", k: "hr01" }, { s: "#gr_cmp", k: "gr03" }, { s: "#gr_su", k: "gr02" }, { s: "#hr_g4", k: "hr02" }],

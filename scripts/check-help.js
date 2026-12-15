@@ -90,7 +90,6 @@ const FEATURES = [
   ["Site: 👑 Coming to our kingdom (timeline before the 3rd KvK)", /👑 Coming to our kingdom \(home page, under the 📆 calendar/, /\{ s: "#kingdomSoon", k: "h03k" \}/],
   ["Site: 📅 This week short lines + 📝 to-do days", /📅 This week card on the home page \(short version/, /📝 = something to do today/],
   ["Site: ⏰ KvK battle-day game reminders (10:00 / 12:00 UTC)", /KvK city attacks \(10:00 UTC\)/, /KvK city attacks \(10:00 UTC\)/],
-  ["Scout: ⚡ Opponents now (battle-time fetch, batches, find by name, download)", /⚡ OPPONENTS NOW/, /ak08: "⚡ Opponents now/],
   ["Move: 👆 city on a planned spot = planned person; 📌 keep where they are; 🏠 HQ follows", /TAP A CITY ON A PLANNED SPOT \(2026-11-11/, /mv12: "📌 Keep where they are/],
   ["Move: 📍 Update positions (positions only, ~10 s)", /📍 Where everyone is now" \(2026-11-11\)/, /📍 Where everyone is now: after members move/],
   ["Site: Irregular tag on one-off guides", /Guide list — a small “Irregular” tag/, /“Irregular” tag = a one-off event/],

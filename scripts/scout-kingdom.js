@@ -2,7 +2,7 @@
 // Which kingdoms: data/scout-config.json { kingdoms: [{ kid, auto }] } — written by the Scout tab of the officer page.
 //   - a push of that file (the "Fetch" button) scouts the kingdoms listed in "requested"
 //   - the daily schedule scouts the ones with auto: true
-// Per kingdom: the top 20 by Migrant Score AND the top 20 by power (union; usually 20–35 players).
+// Per kingdom: the top 100 by Migrant Score AND the top 100 by power (union; every player read is kept).
 // Migrant Score ≈ Squad Power × 317, a much better strength measure; power also hints at activity.
 // MightPulse has no player power board, so the pool = the POOL strongest players (by power) of the top alliances'
 // rosters (+ a migrant board if MightPulse has one), then 1 request per player. ~50–60 requests, about 1 min.
@@ -15,7 +15,7 @@ const CONFIG = "data/scout-config.json", OUT = "data/scout-x7k2p9.json", LOG = "
 // short public run log (counts and HTTP codes only, never player data) so problems can be checked without the Actions page
 const logLines = [];
 const log = (m) => { console.log(m); logLines.push(m); };
-const TOP = 20, POOL = 40, ALLIANCES = 8, GAP_MS = 1100;
+const TOP = 100, POOL = 100, ALLIANCES = 8, GAP_MS = 1100;   // 2026-12-15 (Sherry: "up to 100 is fine — may as well"): was 20 / 40; ~1 call per player
 const HOME = 2189;   // our kingdom: its overview is saved too, for the 🏰 side-by-side
 const INTEL_BOARDS = ["hero_equip", "gov_gear", "gov_charm", "master_power", "single_hero", "troop_power", "hero_total", "pet_power", "kills", "personal_power", "research_power",
   "rebel_conquest", "coliseum", "forest_of_life", "crystal_cave", "knowledge_nexus", "molten_fort", "radiant_spire"];   // + research and 7 more boards (2026-12-09: every board the source has, for the raw-data table)
@@ -126,11 +126,11 @@ async function scoutKingdom(kid) {
       raw: good ? { player: r.body.player, ranks: r.body.ranks, heroes: r.body.heroes, troops: r.body.troops ?? null, gov_gear: r.body.gov_gear ?? null } : null,   // everything MightPulse has, like the roster
     };
   });
-  // keep the top 20 by Migrant Score + the top 20 by power; "top" says which list(s) each one is in
+  // keep everyone read (2026-12-15: 41 were read but only 22 kept); "top" says which top-100 list(s) each one is in
   const ids = (arr) => new Set(arr.slice(0, TOP).map((p) => String(p.id)));
   const topM = ids([...all].filter((p) => p.migrant).sort((a, b) => b.migrant - a.migrant));
   const topP = ids([...all].sort((a, b) => (b.power || 0) - (a.power || 0)));
-  const players = all.filter((p) => topM.has(String(p.id)) || topP.has(String(p.id)))
+  const players = all.filter((p) => p.raw || topM.has(String(p.id)) || topP.has(String(p.id)))
     .map((p) => ({ ...p, top: [topM.has(String(p.id)) && "migrant", topP.has(String(p.id)) && "power"].filter(Boolean) }))
     .sort((a, b) => (b.migrant || 0) - (a.migrant || 0));
   log(`  kept ${players.length} (top ${TOP} by migrant: ${topM.size}, by power: ${topP.size})`);
