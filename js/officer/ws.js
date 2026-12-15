@@ -454,7 +454,7 @@ function render() {
   if (RO()) h += `<div class="card msg">${esc(t("ro").replace("{n}", ([...PEOPLE, ...OTHERS].find((o) => o.id === VIEW) || {}).name || ((OFFICER.perms.users || {})[VIEW] || {}).name || VIEW))}</div>`;
   h += `<div class="msg ${ERR ? "warn" : ""}" id="ws_msg">${esc(ERR)}</div>`;
   if (EDIT) h += formHtml();
-  else if (FULL()) h += todayCard(d) + (sbHot() ? sbCard(d) : "") + evCard() + evnCard(d) + (sbHot() ? "" : sbCard(d)) + tdAllCard() + sharedCard() + peekCard(d) + outboxCard() + listCard(d, "proj", "ws_proj", t("proj")) + listCard(d, "q", "ws_q", t("q")) + listCard(d, "once", "ws_all", t("once")) + annCard(d);
+  else if (FULL()) h += todayCard(d) + (sbHot() ? sbCard(d) : "") + evCard() + evnCard(d) + (sbHot() ? "" : sbCard(d)) + tdAllCard() + sharedCard() + peekCard(d) + outboxCard() + ["proj", "q", "once"].map((k) => (d.items.some((x) => x.k === k && !(k === "once" && x.date)) ? listCard(d, k, { proj: "ws_proj", q: "ws_q", once: "ws_all" }[k], t(k)) : "")).join("") + annCard(d);   // 🚧 / ❓ / 📝 only when they hold something (Sherry 2026-12-15: "these three aren't really needed")
   else h += evCard() + evnCard(d) + sharedCard() + inboxCard() + peekCard(d) + annCard(d) + listCard(d, "once", "ws_all", t("notes"), true);
   root.innerHTML = h; ERR = "";
   /* ▾ every card folds: tap its title. Which ones are folded is remembered on this device only. (Sherry 2026-12-03: the page is long) */
