@@ -1145,12 +1145,16 @@
   #pg-board .bd-post.is-pin { border-inline-start: 3px solid var(--accent); }
   #pg-board .bd-topic.is-pin { border-inline-start: 3px solid var(--accent); }
   #pg-board .bd-warn { font-size: 12px; color: #d9822b; }
-  /* phone: you (avatar · name · log out) on its own line, the buttons below — one row was too crowded */
+  /* phone: two rows (see below) — one row was too crowded */
   @media (max-width: 600px) {
-    .shbar { gap: 6px; justify-content: flex-start; } .shbar #shBack, .shbar #shFwd { padding: 0 8px; }   /* ‹ 🏠 › ↻ 🔗 ◐ on the left, language on the right (Sherry 2026-12-16: refresh on the Home row) */
+    .shbar { gap: 6px; justify-content: flex-start; } .shbar #shBack, .shbar #shFwd { padding: 0 8px; }
     .shbar .btn { padding: 0 10px; height: 34px; font-size: 13.5px; }
-    .shbar #meBox, .shbar #meIn { order: -1; flex-basis: 100%; justify-content: flex-end; margin-left: 0 !important; }
-    .shbar #meIn { flex-basis: auto; margin-left: auto !important; }
+    /* row 1: ‹ 🏠 › ↻ … you (log out) · row 2: 🔗 ◐ 🏰 language (Sherry 2026-12-16) */
+    .shbar #shBack, .shbar > a.btn[href="./"], .shbar #shFwd, .shbar #reloadBtn { order: 0; }
+    .shbar #meBox, .shbar #meIn { order: 1; margin-left: auto !important; min-width: 0; }
+    .shbar #meBox #meName { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .shbar::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
+    .shbar #copyUrlBtn, .shbar #themeBtn, .shbar #whoTop { order: 3; } .shbar #langBtn { order: 4; }
   }
   /* ===== Map tab ===== */
   :is(#pg-map, #pg-plan) .km-layers { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
