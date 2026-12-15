@@ -13,10 +13,12 @@ const $ = (id) => document.getElementById(id);
 const esc = OFFICER.util.esc;
 const DAY = 86400000;
 let lang = OFFICER.lang || "en";
+let IGED = "", IGMSG = "";   // 📋 the event whose in-game guides are being edited here (2026-12-15; "all:" prefix = on the 📋 All event to-dos card)
+const MYEV2 = () => [...new Set([...MYEV, ...((D && D.xev) || [])])];   // ➕ the events this person also follows (their own choice, 2026-12-15)
 let TDED = "", TDMSG = "";   // ✏️ the event whose to-dos are being edited here (2026-12-15)
 let D = null, MINE = null, VIEW = "", OTHERS = [], PEOPLE = [], OUT = {}, OWNERS = {}, INBOX = [], MYEV = [], MYPARTS = {}, MYDUTY = [], MYCO = {}, SHARED = [], TEAM = [], SHED = null, EDIT = null, ENEV = null, PICK = false, TO = "", BUSY = false, ERR = "";
 const T = {
-  en: { tdSpan: "{n} days in a row", tdAllT: "📋 All event to-dos", tdAllSub: "Every to-do on every event, with who is responsible. Tidy the old ones here; after that each owner keeps their own in 🎯 My events.", tdAllNone: "no one", tdAllEmpty: "No to-dos on any event.", tdB: "{n} d before", tdS: "start day", tdA: "start +{n} d", sbHot: "⚔️ Battle day: tap the final time of each one below — the message, the ⏰ reminders, the day timeline and the 🗺️ map follow.", title: "🗂️ My workspace", lead: "Only you can see this page. The site AI and Little Sparrow never read it.", leadO: "Sparrow can also open it (read only) to check that it works.",
+  en: { igEd: "📋 In-game guides ({n})", igAdd: "+ Add a guide", igNone: "No in-game guides yet.", xevT: "➕ Also remind me about", xevSub: "Events you don't run but want to follow: their to-dos show here too, and your 🛠️ reminders include them.", xevTag: "following", tdSpan: "{n} days in a row", tdAllT: "📋 All event to-dos", tdAllSub: "Every to-do on every event, with who is responsible. Tidy the old ones here; after that each owner keeps their own in 🎯 My events.", tdAllNone: "no one", tdAllEmpty: "No to-dos on any event.", tdB: "{n} d before", tdS: "start day", tdA: "start +{n} d", sbHot: "⚔️ Battle day: tap the final time of each one below — the message, the ⏰ reminders, the day timeline and the 🗺️ map follow.", title: "🗂️ My workspace", lead: "Only you can see this page. The site AI and Little Sparrow never read it.", leadO: "Sparrow can also open it (read only) to check that it works.",
     seeing: "Whose page", mine: "Mine", ro: "👁️ You are looking at {n}'s page. You can't change it.", utc: "UTC",
     tdEd: "✏️ Edit to-dos", tdAdd: "+ To-do", tdSave: "💾 Save to-dos", tdErr: "Could not save — try again (needs the officer GitHub key).", tdNone: "No to-dos yet.", ev: "🎯 My events", evNone: "None of your events is running today or starts in the next 2 days.", evLater: "Later", evOther: "Also on today:", evPick: "✏️ Choose my events", evPickFor: "Tick the events this person is responsible for.", evNoPick: "No events chosen yet.",
     duty: "📌 Standing duties", partPh: "their part of it (optional)", dutyPh: "Standing duties that are not an event — one per line",
@@ -27,7 +29,7 @@ const T = {
     peek: "🔮 Sneak peek", peekSub: "Official previews of coming events, from the Kingshot Wiki. Checked three times a day. Tick one once you have read it.", peekNew: "new", peekNone: "No preview in the last 30 days.", peekLast: "Last one:", todayC: "Today", none: "Nothing for today.", late: "late", rep: "+ Repeating item", daily: "🔁 Every day", event: "📅 With an event", once: "📝 My own", q: "❓ To look up", proj: "🚧 Ongoing", notes: "📝 My notes",
     addPh: "Add… (Enter)", save: "💾 Save", cancel: "Cancel", del: "🗑", edit: "✏️", kind: "Kind", text: "What", note: "Note / next step", evF: "Event", dayN: "Day of the event (1 = first day, 0 = the day before)", at: "Time (UTC, optional)", date: "Date (optional)", ans: "Answer", found: "Found",
     needText: "Write what it is first.", needEv: "Pick an event.", saved: "Saved ✓", saving: "Saving…", conflict: "This page was changed on another device. It has been reloaded — do the change again.", fail: "Could not save. Try again.", loadFail: "Could not load the page." },
-  zh: { tdSpan: "連續 {n} 天", tdAllT: "📋 全部待辦總覽", tdAllSub: "每個活動的每條待辦，和誰負責。舊的可以在這裡整理掉；之後各負責人在 🎯 我負責的活動裡自己維護。", tdAllNone: "沒人負責", tdAllEmpty: "所有活動都沒有待辦。", tdB: "開始前 {n} 天", tdS: "開始當天", tdA: "開始後 {n} 天", sbHot: "⚔️ 今天是戰鬥日：在下面點每個的最終時間——訊息、⏰ 提醒、當日時間表和 🗺️ 地圖都會跟著更新。", title: "🗂️ 我的工作區", lead: "這一頁只有你自己看得到。網站 AI 和小麻雀都不會讀這裡的內容。", leadO: "Sparrow 也能打開（只能看），用來確認有沒有問題。",
+  zh: { igEd: "📋 小攻略（{n}）", igAdd: "+ 新增小攻略", igNone: "還沒有小攻略。", xevT: "➕ 也要提醒我的活動", xevSub: "不是你負責、但想跟著的活動：它們的待辦也會出現在這裡，🛠️ 提醒也會算進去。", xevTag: "跟著", tdSpan: "連續 {n} 天", tdAllT: "📋 全部待辦總覽", tdAllSub: "每個活動的每條待辦，和誰負責。舊的可以在這裡整理掉；之後各負責人在 🎯 我負責的活動裡自己維護。", tdAllNone: "沒人負責", tdAllEmpty: "所有活動都沒有待辦。", tdB: "開始前 {n} 天", tdS: "開始當天", tdA: "開始後 {n} 天", sbHot: "⚔️ 今天是戰鬥日：在下面點每個的最終時間——訊息、⏰ 提醒、當日時間表和 🗺️ 地圖都會跟著更新。", title: "🗂️ 我的工作區", lead: "這一頁只有你自己看得到。網站 AI 和小麻雀都不會讀這裡的內容。", leadO: "Sparrow 也能打開（只能看），用來確認有沒有問題。",
     seeing: "看誰的", mine: "我的", ro: "👁️ 你正在看 {n} 的頁面，不能修改。", utc: "UTC",
     tdEd: "✏️ 編輯待辦", tdAdd: "＋ 待辦", tdSave: "💾 儲存待辦", tdErr: "沒有存成功，請再試一次（需要幹部的 GitHub 金鑰）。", tdNone: "還沒有待辦。", ev: "🎯 我負責的活動", evNone: "今天和未來 2 天沒有你負責的活動。", evLater: "之後", evOther: "今天還有：", evPick: "✏️ 選擇我負責的活動", evPickFor: "勾選這個人負責的活動。", evNoPick: "還沒選活動。",
     duty: "📌 固定職責", partPh: "負責的部分（可不填）", dutyPh: "不屬於活動的固定職責，一行一項",
@@ -38,7 +40,7 @@ const T = {
     peek: "🔮 活動搶先看", peekSub: "官方的活動預告，來源是 Kingshot Wiki，每天檢查三次。看過就打勾。", peekNew: "新", peekNone: "最近 30 天沒有新的預告。", peekLast: "上一篇：", todayC: "今天要做的", none: "今天沒有項目。", late: "逾期", rep: "＋ 重複的項目", daily: "🔁 每天", event: "📅 跟著活動", once: "📝 我自己的事", q: "❓ 待查問題", proj: "🚧 進行中的事", notes: "📝 我的筆記",
     addPh: "新增…（Enter）", save: "💾 儲存", cancel: "取消", del: "🗑", edit: "✏️", kind: "種類", text: "內容", note: "備註／下一步", evF: "活動", dayN: "活動的第幾天（1＝第一天，0＝前一天）", at: "時間（UTC，可不填）", date: "日期（可不填）", ans: "答案", found: "已查到",
     needText: "請先寫內容。", needEv: "請選一個活動。", saved: "已儲存 ✓", saving: "儲存中…", conflict: "這一頁在另一台裝置上改過，已重新載入，請再改一次。", fail: "儲存失敗，請再試一次。", loadFail: "讀取失敗。" },
-  pt: { tdSpan: "{n} dias seguidos", tdAllT: "📋 Todas as tarefas dos eventos", tdAllSub: "Todas as tarefas de cada evento e quem é o responsável. Arrume as antigas aqui; depois cada responsável cuida das suas em 🎯 Meus eventos.", tdAllNone: "ninguém", tdAllEmpty: "Nenhum evento tem tarefas.", tdB: "{n} d antes", tdS: "dia do início", tdA: "início +{n} d", sbHot: "⚔️ Dia da batalha: toque no horário final de cada um abaixo — a mensagem, os ⏰ lembretes, a linha do tempo do dia e o 🗺️ mapa acompanham.", title: "🗂️ Meu espaço", lead: "Só você vê esta página. A IA do site e o Pardalzinho nunca leem o que está aqui.", leadO: "Sparrow também pode abrir (só leitura) para ver se funciona.",
+  pt: { igEd: "📋 Guias do jogo ({n})", igAdd: "+ Adicionar guia", igNone: "Ainda sem guias.", xevT: "➕ Também me lembrar de", xevSub: "Eventos que você não comanda mas quer acompanhar: as tarefas deles aparecem aqui e entram nos seus lembretes 🛠️.", xevTag: "acompanhando", tdSpan: "{n} dias seguidos", tdAllT: "📋 Todas as tarefas dos eventos", tdAllSub: "Todas as tarefas de cada evento e quem é o responsável. Arrume as antigas aqui; depois cada responsável cuida das suas em 🎯 Meus eventos.", tdAllNone: "ninguém", tdAllEmpty: "Nenhum evento tem tarefas.", tdB: "{n} d antes", tdS: "dia do início", tdA: "início +{n} d", sbHot: "⚔️ Dia da batalha: toque no horário final de cada um abaixo — a mensagem, os ⏰ lembretes, a linha do tempo do dia e o 🗺️ mapa acompanham.", title: "🗂️ Meu espaço", lead: "Só você vê esta página. A IA do site e o Pardalzinho nunca leem o que está aqui.", leadO: "Sparrow também pode abrir (só leitura) para ver se funciona.",
     seeing: "Página de", mine: "Minha", ro: "👁️ Você está vendo a página de {n}. Não dá para mudar.", utc: "UTC",
     tdEd: "✏️ Editar tarefas", tdAdd: "+ Tarefa", tdSave: "💾 Salvar tarefas", tdErr: "Não foi possível salvar — tente de novo (precisa da chave do GitHub dos oficiais).", tdNone: "Ainda não há tarefas.", ev: "🎯 Meus eventos", evNone: "Nenhum evento seu está ativo hoje nem começa nos próximos 2 dias.", evLater: "Depois", evOther: "Hoje também:", evPick: "✏️ Escolher meus eventos", evPickFor: "Marque os eventos pelos quais esta pessoa é responsável.", evNoPick: "Nenhum evento escolhido ainda.",
     duty: "📌 Funções fixas", partPh: "a parte dela (opcional)", dutyPh: "Funções fixas que não são um evento — uma por linha",
@@ -49,7 +51,7 @@ const T = {
     peek: "🔮 Prévia de eventos", peekSub: "Prévias oficiais dos próximos eventos, da Kingshot Wiki. Verificado três vezes por dia. Marque quando tiver lido.", peekNew: "novo", peekNone: "Nenhuma prévia nos últimos 30 dias.", peekLast: "A última:", todayC: "Hoje", none: "Nada para hoje.", late: "atrasado", rep: "+ Item que se repete", daily: "🔁 Todo dia", event: "📅 Com um evento", once: "📝 Minhas coisas", q: "❓ Para pesquisar", proj: "🚧 Em andamento", notes: "📝 Minhas notas",
     addPh: "Adicionar… (Enter)", save: "💾 Salvar", cancel: "Cancelar", del: "🗑", edit: "✏️", kind: "Tipo", text: "O quê", note: "Nota / próximo passo", evF: "Evento", dayN: "Dia do evento (1 = primeiro dia, 0 = dia anterior)", at: "Hora (UTC, opcional)", date: "Data (opcional)", ans: "Resposta", found: "Encontrado",
     needText: "Escreva o que é primeiro.", needEv: "Escolha um evento.", saved: "Salvo ✓", saving: "Salvando…", conflict: "Esta página foi mudada em outro aparelho. Ela foi recarregada — faça a mudança de novo.", fail: "Não deu para salvar. Tente de novo.", loadFail: "Não deu para carregar a página." },
-  ar: { tdSpan: "{n} أيام متتالية", tdAllT: "📋 كل مهام الفعاليات", tdAllSub: "كل مهمة في كل فعالية ومن المسؤول عنها. رتّب القديمة هنا؛ بعد ذلك يحافظ كل مسؤول على مهامه في 🎯 فعالياتي.", tdAllNone: "لا أحد", tdAllEmpty: "لا توجد مهام في أي فعالية.", tdB: "قبل {n} أيام", tdS: "يوم البداية", tdA: "بعد البداية بـ {n} أيام", sbHot: "⚔️ يوم المعركة: اضغط على الوقت النهائي لكل واحد بالأسفل — الرسالة وتذكيرات ⏰ وجدول اليوم و🗺️ الخريطة تتبعه.", title: "🗂️ مساحتي", lead: "أنت فقط ترى هذه الصفحة. ذكاء الموقع والعصفور الصغير لا يقرآن ما فيها أبدًا.", leadO: "يستطيع Sparrow فتحها أيضًا (للعرض فقط) للتأكد من أنها تعمل.",
+  ar: { igEd: "📋 أدلة اللعبة ({n})", igAdd: "+ إضافة دليل", igNone: "لا توجد أدلة بعد.", xevT: "➕ ذكّرني أيضًا بـ", xevSub: "فعاليات لست مسؤولًا عنها لكن تريد متابعتها: تظهر مهامها هنا أيضًا وتدخل في تذكيرات 🛠️.", xevTag: "متابَعة", tdSpan: "{n} أيام متتالية", tdAllT: "📋 كل مهام الفعاليات", tdAllSub: "كل مهمة في كل فعالية ومن المسؤول عنها. رتّب القديمة هنا؛ بعد ذلك يحافظ كل مسؤول على مهامه في 🎯 فعالياتي.", tdAllNone: "لا أحد", tdAllEmpty: "لا توجد مهام في أي فعالية.", tdB: "قبل {n} أيام", tdS: "يوم البداية", tdA: "بعد البداية بـ {n} أيام", sbHot: "⚔️ يوم المعركة: اضغط على الوقت النهائي لكل واحد بالأسفل — الرسالة وتذكيرات ⏰ وجدول اليوم و🗺️ الخريطة تتبعه.", title: "🗂️ مساحتي", lead: "أنت فقط ترى هذه الصفحة. ذكاء الموقع والعصفور الصغير لا يقرآن ما فيها أبدًا.", leadO: "يستطيع Sparrow فتحها أيضًا (للعرض فقط) للتأكد من أنها تعمل.",
     seeing: "صفحة مَن", mine: "صفحتي", ro: "👁️ أنت تشاهد صفحة {n}. لا يمكنك تعديلها.", utc: "UTC",
     tdEd: "✏️ تعديل المهام", tdAdd: "+ مهمة", tdSave: "💾 حفظ المهام", tdErr: "تعذّر الحفظ — حاول مرة أخرى (يتطلب مفتاح GitHub للمسؤولين).", tdNone: "لا توجد مهام بعد.", ev: "🎯 أحداثي", evNone: "لا يوجد حدث من أحداثك اليوم ولا يبدأ خلال اليومين القادمين.", evLater: "لاحقًا", evOther: "اليوم أيضًا:", evPick: "✏️ اختيار أحداثي", evPickFor: "ضع علامة على الأحداث التي يتولاها هذا الشخص.", evNoPick: "لم تُختر أحداث بعد.",
     duty: "📌 مهام ثابتة", partPh: "الجزء الخاص به (اختياري)", dutyPh: "المهام الثابتة التي ليست حدثًا — واحدة في كل سطر",
@@ -60,7 +62,7 @@ const T = {
     peek: "🔮 معاينة الفعاليات", peekSub: "المعاينات الرسمية للفعاليات القادمة، من Kingshot Wiki. يتم التحقق ثلاث مرات يوميًا. ضع علامة بعد قراءتها.", peekNew: "جديد", peekNone: "لا توجد معاينة في آخر 30 يومًا.", peekLast: "آخر واحدة:", todayC: "اليوم", none: "لا شيء لليوم.", late: "متأخر", rep: "+ بند متكرر", daily: "🔁 كل يوم", event: "📅 مع حدث", once: "📝 أموري", q: "❓ للبحث عنه", proj: "🚧 قيد العمل", notes: "📝 ملاحظاتي",
     addPh: "أضف… (Enter)", save: "💾 حفظ", cancel: "إلغاء", del: "🗑", edit: "✏️", kind: "النوع", text: "ماذا", note: "ملاحظة / الخطوة التالية", evF: "الحدث", dayN: "يوم الحدث (1 = اليوم الأول، 0 = اليوم السابق)", at: "الوقت (UTC، اختياري)", date: "التاريخ (اختياري)", ans: "الإجابة", found: "وُجدت",
     needText: "اكتب ما هو أولًا.", needEv: "اختر حدثًا.", saved: "تم الحفظ ✓", saving: "جارٍ الحفظ…", conflict: "تم تعديل هذه الصفحة من جهاز آخر. أُعيد تحميلها — أعد التعديل.", fail: "تعذّر الحفظ. حاول مرة أخرى.", loadFail: "تعذّر تحميل الصفحة." },
-  ko: { tdSpan: "{n}일 연속", tdAllT: "📋 모든 이벤트 할 일", tdAllSub: "모든 이벤트의 모든 할 일과 담당자. 오래된 것은 여기서 정리하고, 그다음부터는 각 담당자가 🎯 내 이벤트에서 직접 관리합니다.", tdAllNone: "담당자 없음", tdAllEmpty: "어떤 이벤트에도 할 일이 없습니다.", tdB: "{n}일 전", tdS: "시작일", tdA: "시작 후 {n}일", sbHot: "⚔️ 전투일: 아래에서 각각의 최종 시간을 탭하세요 — 메시지, ⏰ 알림, 하루 일정표, 🗺️ 지도가 따라 바뀝니다.", title: "🗂️ 내 작업 공간", lead: "이 페이지는 본인만 볼 수 있어요. 사이트 AI와 작은 참새는 여기 내용을 읽지 않아요.", leadO: "Sparrow도 열어 볼 수 있어요(보기 전용). 문제가 없는지 확인하려는 거예요.",
+  ko: { igEd: "📋 게임 내 공략 ({n})", igAdd: "+ 공략 추가", igNone: "아직 공략이 없어요.", xevT: "➕ 이것도 알려 줘", xevSub: "담당은 아니지만 따라가고 싶은 이벤트: 그 할 일도 여기 나오고 🛠️ 알림에도 들어가요.", xevTag: "팔로우", tdSpan: "{n}일 연속", tdAllT: "📋 모든 이벤트 할 일", tdAllSub: "모든 이벤트의 모든 할 일과 담당자. 오래된 것은 여기서 정리하고, 그다음부터는 각 담당자가 🎯 내 이벤트에서 직접 관리합니다.", tdAllNone: "담당자 없음", tdAllEmpty: "어떤 이벤트에도 할 일이 없습니다.", tdB: "{n}일 전", tdS: "시작일", tdA: "시작 후 {n}일", sbHot: "⚔️ 전투일: 아래에서 각각의 최종 시간을 탭하세요 — 메시지, ⏰ 알림, 하루 일정표, 🗺️ 지도가 따라 바뀝니다.", title: "🗂️ 내 작업 공간", lead: "이 페이지는 본인만 볼 수 있어요. 사이트 AI와 작은 참새는 여기 내용을 읽지 않아요.", leadO: "Sparrow도 열어 볼 수 있어요(보기 전용). 문제가 없는지 확인하려는 거예요.",
     seeing: "누구 페이지", mine: "내 것", ro: "👁️ {n}의 페이지를 보고 있어요. 수정할 수 없어요.", utc: "UTC",
     tdEd: "✏️ 할 일 수정", tdAdd: "+ 할 일", tdSave: "💾 할 일 저장", tdErr: "저장하지 못했어요 — 다시 시도하세요 (간부 GitHub 키가 필요해요).", tdNone: "아직 할 일이 없어요.", ev: "🎯 내 담당 이벤트", evNone: "오늘과 앞으로 2일 동안 담당 이벤트가 없어요.", evLater: "이후", evOther: "오늘 다른 이벤트:", evPick: "✏️ 내 담당 이벤트 고르기", evPickFor: "이 사람이 담당하는 이벤트에 체크하세요.", evNoPick: "아직 고른 이벤트가 없어요.",
     duty: "📌 고정 담당", partPh: "맡은 부분 (선택)", dutyPh: "이벤트가 아닌 고정 담당 — 한 줄에 하나",
@@ -76,7 +78,7 @@ const KINDS = ["daily", "event", "once", "proj", "q"];
 const utcDay = (x) => Math.floor(x / DAY) * DAY, iso = (x) => new Date(x).toISOString().slice(0, 10), md = (x) => iso(x).slice(5);
 const EV = () => OFFICER_PAGES.events || {};
 const norm = (d) => { const o = d && typeof d === "object" ? d : {}; for (const it of Array.isArray(o.items) ? o.items : []) if (it && it.k === "once" && it.ev === "undefined") delete it.ev;   // left by the Worker for a few hours on 2026-12-02
-  return { v: 1, rev: +o.rev || 0, items: Array.isArray(o.items) ? o.items : [], done: o.done && typeof o.done === "object" ? o.done : {}, ann: o.ann && typeof o.ann === "object" ? o.ann : {}, targets: Array.isArray(o.targets) ? o.targets : [], sb: o.sb && typeof o.sb === "object" ? { w: +o.sb.w || 0, s: o.sb.s && typeof o.sb.s === "object" ? o.sb.s : {}, f: o.sb.f && typeof o.sb.f === "object" ? o.sb.f : {}, xs: o.sb.xs && typeof o.sb.xs === "object" ? o.sb.xs : {}, xf: o.sb.xf && typeof o.sb.xf === "object" ? o.sb.xf : {}, sh: Array.isArray(o.sb.sh) ? o.sb.sh : [] } : { w: 0, s: {}, f: {}, xs: {}, xf: {}, sh: [] } }; };
+  return { xev: Array.isArray(o.xev) ? o.xev.map(String) : [], v: 1, rev: +o.rev || 0, items: Array.isArray(o.items) ? o.items : [], done: o.done && typeof o.done === "object" ? o.done : {}, ann: o.ann && typeof o.ann === "object" ? o.ann : {}, targets: Array.isArray(o.targets) ? o.targets : [], sb: o.sb && typeof o.sb === "object" ? { w: +o.sb.w || 0, s: o.sb.s && typeof o.sb.s === "object" ? o.sb.s : {}, f: o.sb.f && typeof o.sb.f === "object" ? o.sb.f : {}, xs: o.sb.xs && typeof o.sb.xs === "object" ? o.sb.xs : {}, xf: o.sb.xf && typeof o.sb.xf === "object" ? o.sb.xf : {}, sh: Array.isArray(o.sb.sh) ? o.sb.sh : [] } : { w: 0, s: {}, f: {}, xs: {}, xf: {}, sh: [] } }; };
 const isOwner = () => !!(OFFICER.user && OFFICER.user.id === OFFICER.OWNER);
 const FULL = () => isOwner() && !VIEW;   // Sparrow's own page has the extra cards
 const RO = () => !!VIEW;
@@ -94,7 +96,7 @@ async function load(uid) {
   const j = await api("get", uid ? { uid } : {});
   if (!uid) { MINE = norm(j.ws); OTHERS = Array.isArray(j.others) ? j.others : []; PEOPLE = Array.isArray(j.people) ? j.people : []; OUT = j.out && typeof j.out === "object" ? j.out : {}; OWNERS = j.owners && typeof j.owners === "object" ? j.owners : {}; if (!TO || !PEOPLE.some((p) => p.id === TO)) TO = PEOPLE.length ? PEOPLE[0].id : ""; }
   D = uid ? norm(j.ws) : MINE; VIEW = uid || ""; MYEV = Array.isArray(j.mine) ? j.mine : []; MYPARTS = j.parts && typeof j.parts === "object" ? j.parts : {}; MYDUTY = Array.isArray(j.duties) ? j.duties : []; MYCO = j.co && typeof j.co === "object" ? j.co : {}; SHARED = Array.isArray(j.shared) ? j.shared : []; if (!uid) TEAM = Array.isArray(j.team) ? j.team : []; INBOX = Array.isArray(j.inbox) ? j.inbox : [];
-  if (!uid) sbLocal();
+  if (!uid) { sbLocal(); xevLocal(); }
   return D;
 }
 /* keep only the ticks that can still matter (daily and event ticks older than 45 days go; 🔮 "peek|date" ticks are not items and stay) */
@@ -187,8 +189,13 @@ const tdId = () => TDED.replace(/^all:/, "");
 const tdBtn = (k, w = "") => (tdCan() && TDED !== w + k ? `<button type="button" class="btn small" data-tded="${esc(w + k)}">${esc(t("tdEd"))}</button>` : "");
 const tdBox = (k, w = "") => (TDED === w + k && tdCan() ? `<div class="ws-tdbox" data-tdbox="${esc(k)}">${TDE().html(k) || `<div class="muted">${esc(t("tdNone"))}</div>`}</div>
   <div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap"><button type="button" class="btn small" id="ws_tdAdd">${esc(t("tdAdd"))}</button><button type="button" class="btn primary small" id="ws_tdSave">${esc(t("tdSave"))}</button><button type="button" class="btn small" id="ws_tdCancel">${esc(t("cancel"))}</button><span class="msg">${esc(TDMSG)}</span></div>` : "");
+const IGE = () => { try { return EV().igEd || null; } catch (e) { return null; } };
+const igCan = () => !RO() && !!IGE() && IGE().can();
+const igBtn = (k, w = "") => (igCan() && IGED !== w + k ? `<button type="button" class="btn small" data-iged="${esc(w + k)}">${esc(t("igEd").replace("{n}", IGE().count(k)))}</button>` : "");
+const igBox = (k, w = "") => (IGED === w + k && igCan() ? `<div class="ws-tdbox" data-igbox="${esc(k)}">${IGE().html(k) || `<div class="muted">${esc(t("igNone"))}</div>`}</div>
+  <div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap"><button type="button" class="btn small" id="ws_igAdd">${esc(t("igAdd"))}</button><button type="button" class="btn primary small" id="ws_igSave">${esc(t("tdSave"))}</button><button type="button" class="btn small" id="ws_igCancel">${esc(t("cancel"))}</button><span class="msg">${esc(IGMSG)}</span></div>` : "");
 function evCard() {
-  const today = utcDay(Date.now()), rs = near(MYEV), canPick = !RO() || isOwner();
+  const today = utcDay(Date.now()), rs = near(MYEV2()), canPick = !RO() || isOwner();
   let h = `<div class="card" id="ws_mine"><h2>${esc(t("ev"))}</h2>`;
   if (PICK) {
     h += `<div class="muted ws-sub">${esc(t("evPickFor"))}</div><div class="ws-pick">${evList().filter((e) => e.start && e.every > 0).map((e) => `<div class="ws-pr"><label><input type="checkbox" data-pk="${esc(e.id)}"${MYEV.includes(e.id) ? " checked" : ""}> ${esc(evName(e.id))}</label><input class="inp" data-pp="${esc(e.id)}" placeholder="${esc(t("partPh"))}" value="${esc(MYPARTS[e.id] || "")}"${MYEV.includes(e.id) ? "" : " hidden"}></div>`).join("")}</div>
@@ -198,7 +205,7 @@ function evCard() {
   }
   for (const r of rs) {
     const n = Math.round((today - r.st) / DAY) + 1, tm = timesOf(r.k), bl = bearLine(r);
-    h += `<div class="ws-ev"><div class="ws-evh"><b>${esc(evName(r.k))}</b> <span class="muted">${esc(r.st <= today ? t("day").replace("{a}", n).replace("{b}", r.days) : t("starts").replace("{n}", Math.round((r.st - today) / DAY)).replace("{d}", md(r.st)))}${tm.length ? " · " + esc(t("ours")) + " " + esc(tm.join(", ")) : ""}</span></div>${MYPARTS[r.k] ? `<div class="ws-part">${esc(MYPARTS[r.k])}</div>` : ""}${coHtml(r.k)}`;
+    h += `<div class="ws-ev"><div class="ws-evh"><b>${esc(evName(r.k))}</b>${MYEV.includes(r.k) ? "" : ` <span class="ws-who">${esc(t("xevTag"))}</span>`} <span class="muted">${esc(r.st <= today ? t("day").replace("{a}", n).replace("{b}", r.days) : t("starts").replace("{n}", Math.round((r.st - today) / DAY)).replace("{d}", md(r.st)))}${tm.length ? " · " + esc(t("ours")) + " " + esc(tm.join(", ")) : ""}</span></div>${MYPARTS[r.k] ? `<div class="ws-part">${esc(MYPARTS[r.k])}</div>` : ""}${coHtml(r.k)}`;
     // 📝 a note with a day of the event shows on that day only (under Today / Tomorrow), not in the list below
     const evNotes = (D ? D.items : []).filter((x) => x.k === "once" && x.ev === r.k && !x.done), evShared = SHARED.flatMap((g) => g.items.filter((x) => x.ev === r.k && !x.done).map((x) => ({ g, x })));
     const noteRow = (x) => `<div class="ws-evn">${noteTx(x)}${x.note ? `<small>${esc(x.note)}</small>` : ""}</div>`, shRow = ({ g, x }) => `<div class="ws-evn">${shTx(g, x)} <span class="ws-who">${esc(g.name)}</span>${x.note ? `<small>${esc(x.note)}</small>` : ""}</div>`;
@@ -208,17 +215,19 @@ function evCard() {
     if (bl) h += `<div class="ws-evd">${esc(bl)}</div>`;
     const nt = evNotes.filter((x) => !daysOf(x).length), sn = evShared.filter(({ x }) => !daysOf({ ...x, k: "once" }).length);
     if (nt.length + sn.length) h += `<div class="ws-evd"><span class="ws-k">${esc(t("nEvNotes"))}</span>${nt.map(noteRow).join("")}${sn.map(shRow).join("")}</div>`;
-    h += tdBox(r.k) + (tdBtn(r.k) ? `<div class="row" style="margin-top:4px">${tdBtn(r.k)}</div>` : "") + `</div>`;
+    h += tdBox(r.k) + igBox(r.k) + (tdBtn(r.k) || igBtn(r.k) ? `<div class="row" style="margin-top:4px;gap:6px;flex-wrap:wrap">${tdBtn(r.k)}${igBtn(r.k)}</div>` : "") + `</div>`;
   }
-  if (!rs.length) h += `<div class="muted">${esc(MYEV.length ? t("evNone") : t("evNoPick"))}</div>`;
+  if (!rs.length) h += `<div class="muted">${esc(MYEV2().length ? t("evNone") : t("evNoPick"))}</div>`;
   /* the person's other events: when each one comes next, with their part of it */
   const seen = new Set(rs.map((r) => r.k)), later = [];
-  for (const r of runsOf(today, today + 70 * DAY).sort((a, b) => a.st - b.st)) if (MYEV.includes(r.k) && !seen.has(r.k) && r.st > today) { seen.add(r.k); later.push(r); }
-  if (later.length) h += `<h3>${esc(t("evLater"))}</h3>` + later.map((r) => `<div class="ws-du"><b>${esc(md(r.st))}</b> ${esc(evName(r.k))} ${tdBtn(r.k)}${MYPARTS[r.k] ? `<div class="ws-part">${esc(MYPARTS[r.k])}</div>` : ""}${coHtml(r.k)}${tdBox(r.k)}</div>`).join("");
-  const other = runsOf(today, today + DAY).filter((r) => r.st <= today && r.en > today && !MYEV.includes(r.k));
+  for (const r of runsOf(today, today + 70 * DAY).sort((a, b) => a.st - b.st)) if (MYEV2().includes(r.k) && !seen.has(r.k) && r.st > today) { seen.add(r.k); later.push(r); }
+  if (later.length) h += `<h3>${esc(t("evLater"))}</h3>` + later.map((r) => `<div class="ws-du"><b>${esc(md(r.st))}</b> ${esc(evName(r.k))} ${tdBtn(r.k)} ${igBtn(r.k)}${MYPARTS[r.k] ? `<div class="ws-part">${esc(MYPARTS[r.k])}</div>` : ""}${coHtml(r.k)}${tdBox(r.k)}${igBox(r.k)}</div>`).join("");
+  const other = runsOf(today, today + DAY).filter((r) => r.st <= today && r.en > today && !MYEV2().includes(r.k));
   if (other.length) h += `<div class="muted ws-other">${esc(t("evOther"))} ${esc([...new Set(other.map((r) => evName(r.k)))].join(" · "))}</div>`;
   if (MYDUTY.length) h += `<div id="ws_duty"><h3>${esc(t("duty"))}</h3>${MYDUTY.map((x) => `<div class="ws-du">· ${esc(x)}${dutyLocal(x)}</div>`).join("")}</div>`;
   if (canPick) h += `<div class="row" style="margin-top:8px"><button type="button" class="btn small" id="ws_pk">${esc(t("evPick"))}</button></div>`;
+  if (!RO()) { const xev = (D && D.xev) || [], evs = evList().filter((e) => e.start && e.every > 0 && !MYEV.includes(e.id));
+    if (evs.length) h += `<details class="ws-co" id="ws_xev" style="margin-top:10px"${xev.length ? "" : ""}><summary>${esc(t("xevT"))}${xev.length ? ` (${xev.length})` : ""}</summary><div class="muted ws-sub">${esc(t("xevSub"))}</div><div class="ws-pick">${evs.map((e) => `<label style="display:inline-flex;gap:4px;margin:2px 10px 2px 0"><input type="checkbox" data-xev="${esc(e.id)}"${xev.includes(e.id) ? " checked" : ""}> ${esc(evName(e.id))}</label>`).join("")}</div></details>`; }
   return h + `</div>`;
 }
 /* the person's side: what Sparrow sent them */
@@ -288,7 +297,7 @@ function annCard(d) {
 }
 function todayCard(d) {
   const today = utcDay(Date.now()), due = dueOn(d, today);
-  const cal = runsOf(today - 40 * DAY, today + DAY).filter((r) => MYEV.includes(r.k) && r.st <= today && r.en > today).flatMap((r) => todosOn(r, today).map((x) => ({ cal: x, r, at: x.at })));
+  const cal = runsOf(today - 40 * DAY, today + DAY).filter((r) => MYEV2().includes(r.k) && r.st <= today && r.en > today).flatMap((r) => todosOn(r, today).map((x) => ({ cal: x, r, at: x.at })));
   const all = [...due, ...cal].sort((a, b) => (a.at || "99") < (b.at || "99") ? -1 : (a.at || "99") > (b.at || "99") ? 1 : 0);
   const row = (x) => { const it = x.it, on = isDone(d, x);
     return `<div class="ws-it${on ? " done" : ""}"><label class="ws-row" style="flex:1;border:0;padding:0"><input type="checkbox" data-tick="${esc(x.key || "")}" data-id="${esc(it.id)}"${on ? " checked" : ""}><span class="ws-tx">${x.at ? `<b>${esc(x.at)}</b> ` : ""}${it.k === "once" ? noteTx(it) : esc(it.text)}${it.k === "event" || (it.k === "once" && it.ev) ? ` <span class="muted">· ${esc(evName(it.ev))}</span>` : ""}${x.late ? ` <span class="ws-late">${esc(t("late"))} ${esc(it.date.slice(5))}</span>` : ""}${it.note ? `<small>${esc(it.note)}</small>` : ""}</span></label><span class="ws-bt"><button type="button" class="btn small" data-edit="${esc(it.id)}">${t("edit")}</button></span></div>`; };
@@ -429,9 +438,11 @@ function tdAllCard() {
   for (const e of evs) { const w = who(e.id);
     h += `<div class="ws-ev"><div class="ws-evh"><b>${esc(evName(e.id))}</b> <span class="muted">· ${esc(w.length ? w.join(", ") : t("tdAllNone"))}</span></div>`
       + (TDED === "all:" + e.id ? "" : [...e.todo].sort((a, b) => (+a.due || 0) - (+b.due || 0)).map((x) => `<div class="ws-evt">· <span class="muted">${esc(due(+x.due || 0))}${tdSpanW(x) > 1 ? " · " + esc(t("tdSpan").replace("{n}", tdSpanW(x))) : ""}</span> ${esc(tx(x))}</div>`).join(""))
-      + tdBox(e.id, "all:") + `<div style="margin-top:4px">${tdBtn(e.id, "all:")}</div></div>`; }
+      + tdBox(e.id, "all:") + igBox(e.id, "all:") + `<div class="row" style="margin-top:4px;gap:6px;flex-wrap:wrap">${tdBtn(e.id, "all:")}${igBtn(e.id, "all:")}</div></div>`; }
   return h + `</div>`;
 }
+/* ➕ followed events for the 🛠️ reminders on this device (timers.js reads it, like the 👥 table's assignments) */
+function xevLocal() { if (VIEW || !MINE) return; try { localStorage.setItem("nxs-ws-xev", JSON.stringify(MINE.xev || [])); } catch (e) {} }
 function render() {
   const root = $("ws_root"); if (!root) return;
   if (OFFICER.previewAs && !isOwner()) { root.innerHTML = `<div class="card muted">${esc(t("pvNo"))}</div>`; return; }   // another admin previewing someone: never their own page dressed as the other person's (2026-12-02)
@@ -495,7 +506,15 @@ function wire(d) {
     on("[data-sbf]", "onclick", async (b) => { const [k, x] = b.dataset.sbf.split("|"); sbTouch(); const f = FF(); if (f[k] === x) delete f[k]; else f[k] = x; render(); await save(); sbSync(); });
     on("[data-sbclr]", "onclick", async (b) => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "🧹 ?"; return; } sbTouch(); if (SBA === "x") { MINE.sb.xs = {}; MINE.sb.xf = {}; } else { MINE.sb.s = {}; MINE.sb.f = {}; } render(); await save(); sbSync(); });
   }
-  on("[data-tded]", "onclick", (b) => { TDED = b.dataset.tded; TDMSG = ""; render(); });
+  on("[data-tded]", "onclick", (b) => { TDED = b.dataset.tded; TDMSG = ""; IGED = ""; render(); });
+  on("[data-iged]", "onclick", (b) => { IGED = b.dataset.iged; IGMSG = ""; TDED = ""; render(); });
+  { const box = document.querySelector("[data-igbox]"), id = IGED.replace(/^all:/, "");
+    if (box && IGE()) { IGE().wire(box);
+      if ($("ws_igAdd")) $("ws_igAdd").onclick = () => { const m = box.querySelector(".muted"); if (m) m.remove(); box.insertAdjacentHTML("beforeend", IGE().row()); };
+      if ($("ws_igCancel")) $("ws_igCancel").onclick = () => { IGED = ""; IGMSG = ""; render(); };
+      if ($("ws_igSave")) $("ws_igSave").onclick = async (ev) => { ev.target.disabled = true; const ok = await IGE().save(id, box); if (ok) { IGED = ""; IGMSG = ""; } else IGMSG = t("tdErr"); render(); }; } }
+  on("[data-xev]", "onchange", async (el) => { if (RO() || !MINE) return; const s0 = new Set(MINE.xev || []); if (el.checked) s0.add(el.dataset.xev); else s0.delete(el.dataset.xev); MINE.xev = [...s0];
+    xevLocal(); render(); const d = $("ws_xev"); if (d) d.open = true; await save(); });
   { const box = document.querySelector("[data-tdbox]");
     if (box && TDE()) { TDE().wire(box);
       if ($("ws_tdAdd")) $("ws_tdAdd").onclick = () => { const m = box.querySelector(".muted"); if (m) m.remove(); box.insertAdjacentHTML("beforeend", TDE().row(tdId())); };

@@ -254,8 +254,11 @@
     { const o = JSON.parse(localStorage.getItem("nxs-post-v1") || "{}"); if (o.pw) { delete o.pw; localStorage.setItem("nxs-post-v1", JSON.stringify(o)); } }   // the old shared password counts for nothing now (Discord only) — wipe it
     const u = JSON.parse(localStorage.getItem("nxs-discord-user") || "{}"), p = JSON.parse(localStorage.getItem("nxs-perms-v1") || "{}");
     const x = u.id && p.users && p.users[u.id]; if (!x) return null;
-    if (Array.isArray(x.notify)) return x.notify.length ? new Set(x.notify) : null;
-    return x.admin ? "all" : null;   // view-only officers get nothing unless an admin picked events for them
+    let fx = []; try { fx = JSON.parse(localStorage.getItem("nxs-ws-xev") || "[]"); } catch (e) {}   // ➕ events they chose to follow in 🗂️ My workspace (2026-12-15)
+    fx = Array.isArray(fx) ? fx.map(String) : [];
+    if (Array.isArray(x.notify)) { const s0 = new Set([...x.notify, ...fx]); return s0.size ? s0 : null; }
+    if (x.admin) return "all";
+    return fx.length ? new Set(fx) : null;   // view-only officers get nothing unless an admin picked events for them or they follow some
   } catch (e) { return null; } };
   const isOfficerUser = () => !!myNotify();
   // on/off: their own choice once they tap it; until then ON for people an admin assigned events to

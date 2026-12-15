@@ -1619,6 +1619,19 @@ OFFICER_PAGES.events = { init, applyTexts, setLang,
     wire: (box) => { box.addEventListener("change", igPick); box.addEventListener("click", (ev) => { const r = ev.target.closest("[data-rm]"); if (r) r.closest(".sub").remove(); }); },
     save: async (id, box) => { const e = byId(id); if (!e) return false; const todo = readTodos(box);
       const ok = await saveList(LIST.map((x) => (x.id === id ? { ...x, todo } : x)), `To-dos: ${e.en || e.zh || id}`); if (ok) { try { render(); } catch (x) {} } return ok; } },
+  /* 📋 an event's in-game guides, edited in 🗂️ My workspace (Sherry 2026-12-15: "move the guides here, at least we can change their text here").
+     A renamed guide keeps its to-dos linked (their 📋 picks follow the new title); a removed guide drops out of the to-dos that pointed to it. */
+  igEd: { can: () => OFFICER.can("events", "edit") && !!LIST && !OFFICER.previewAs,
+    count: (id) => ((byId(id) || {}).ingame || []).length,
+    html: (id) => ((byId(id) || {}).ingame || []).map((g) => igRow(g).replace('class="sub ig-ed"', `class="sub ig-ed" data-orig="${esc(g.title || "")}"`)).join(""),
+    row: () => igRow({}),
+    wire: (box) => box.addEventListener("click", (ev) => { const r = ev.target.closest("[data-rm]"); if (r) r.closest(".sub").remove(); }),
+    save: async (id, box) => { const e = byId(id); if (!e) return false;
+      const rows = [...box.querySelectorAll(".ig-ed")].map((r) => ({ orig: r.dataset.orig || "", title: r.querySelector('[data-k="title"]').value.trim(), text: r.querySelector('[data-k="text"]').value.replace(/\r/g, "").trimEnd() })).filter((g) => g.text);
+      const ren = {}, kept = new Set(rows.map((g) => g.title)); for (const g of rows) if (g.orig && g.orig !== g.title) ren[g.orig] = g.title;
+      const todo = (e.todo || []).map((x) => { const l = igList(x.ig).map((t) => ren[t] || t).filter((t) => kept.has(t)), o = { ...x }; delete o.ig; if (l.length === 1) o.ig = l[0]; else if (l.length > 1) o.ig = l; return o; });
+      const ingame = rows.map(({ title, text }) => ({ title, text }));
+      const ok = await saveList(LIST.map((x) => (x.id === id ? { ...x, ingame, todo } : x)), `In-game guides: ${e.en || e.zh || id}`); if (ok) { try { render(); } catch (x) {} } return ok; } },
   runs: (a, b) => (LIST ? runs(a, b) : []), evName,
   /* 🗂️ My workspace ticks the same officer to-dos as this tab (one store: this device, synced across the person's own devices) */
   done: (id) => !!(store.done || {})[id], setDone: (id, on) => { store.done = store.done || {}; if (on) store.done[id] = 1; else delete store.done[id]; save(); try { if (LIST) render(); } catch (e) {} }, list: () => LIST || [], times: () => ET, milestones: () => MILESTONES,   // 🗂️ My workspace reads the calendar from here
