@@ -1310,6 +1310,15 @@ function applyTexts() {
   document.documentElement.lang = HTML_LANG(lang);
   ROOT.querySelectorAll("[data-t]").forEach((el) => { const v = tr(el.dataset.t); if (/UTC/.test(v)) el.innerHTML = localTimes(esc(v), lang); else el.textContent = v; });
   if ($("anGen")) { $("anGen").textContent = tr("anGen"); $("anCopy").textContent = tr("anCopy"); }
+  anRelabel();
+}
+/* 📣 the draft's menus, ticks, guide buttons and counter follow a language switch (the draft text itself stays English — it goes into the game) */
+function anRelabel() {
+  const f = $("anFmt"); if (!f) return;
+  f.options[0].text = tr("anFmtTL"); f.options[1].text = tr("anFmtList");
+  const dv = $("anDays").value; anDaysOpts(); $("anDays").value = dv;
+  if (anOn) { const n = +dv || (anFmt === "tl" ? 1 : 3), rs = anFmt === "tl" ? anRuns(n, true) : anRuns(n); anPickHtml(rs); anGuides(rs); }
+  if ($("anText").value) anCount();
 }
 function setLang(l) { lang = l; store.lang = lang; save(); applyTexts(); if (LIST) render(); };
 $("nextW").onclick = () => { weekStart = mondayOf(Date.now()) + 7 * DAY; render(); };
