@@ -972,7 +972,7 @@ function renderAi() {
 window.addEventListener("nxs-perms", () => { try { renderAi(); } catch (e) {} });
 
 /* ===== calendar: one continuous strip of days (2 weeks back, 10 ahead), scrolls sideways; one bar per event run ===== */
-const CAL_BACK = 14, CAL_AHEAD = 70, COLW = 44, CAL_NW = matchMedia("(max-width: 600px)").matches ? 62 : 84;   // CAL_NW: the name column
+const CAL_BACK = 14, CAL_AHEAD = 70, COLW = 60, CAL_NW = matchMedia("(max-width: 600px)").matches ? 62 : 84;   // CAL_NW: the name column
 /* 👑 Kingdom #2189 milestones (server-age unlocks, dates in UTC; English only). Shown as one row on the calendar strip. */
 const MILESTONES = (window.KINGDOM_TIMELINE || []).map((m) => ({ t: dayMs(m.d), l: m.en }));   // data/kingdom-timeline.js (also the public "👑 Coming to our kingdom" list)
 function renderMilestones() {
