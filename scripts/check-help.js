@@ -19,6 +19,7 @@ const core = R("js/officer/core.js");
 const tabs = JSON.parse(core.match(/OFFICER\.PERM_TABS = (\[[^\]]*\])/)[1]).concat("perms");
 
 const FEATURES = [
+  ["To-dos: 📆 days in a row", /📆 DAYS IN A ROW \(2026-12-15/, /Days in a row: 2 = the same to-do on two days running/],
   ["Main ⏰: 🛠️ admin reminders set per event by each officer", /⚙️ ADMIN REMINDERS PER EVENT \(2026-12-15/, /tm22: "⚙️ Per event/],
   ["Main ⏰: 🛠️ admin reminders at the same minute arrive as one", /SAME MINUTE → ONE NOTIFICATION \(2026-12-15/, /tm20: "🛠️ Admin reminders[^"]*one notification that lists them/],
   ["Map: target times become timed reminders; next target from there or from home", /⏰ TARGET TIMES BECOME REMINDERS \(2026-11-25[\s\S]*🧭 FROM ONE TARGET TO THE NEXT/, /mp66: "⏰ With ✏️ on 📅 Events/],
