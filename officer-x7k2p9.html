@@ -1012,10 +1012,10 @@
   .vw-row i { display: block; height: 3px; background: var(--accent); border-radius: 2px; margin-top: 3px; opacity: .7; }
   #wsTab[data-n]::after { content: attr(data-n); display: inline-block; min-width: 18px; padding: 0 5px; margin-inline-start: 6px; border-radius: 9px; background: #d9534f; color: #fff; font-size: 12px; line-height: 18px; text-align: center; font-weight: 700; }
   #evSet > details.card, #evSet > .card { box-shadow: none; margin: 10px 0 0; } #evOther > summary { cursor: pointer; font-weight: 600; } .ov-ig > summary { cursor: pointer; font-size: 13.5px; margin-top: 6px; }
-  #pg-events .tl-row { flex-wrap: wrap; } #pg-events .tl-row.tl-mid { background: color-mix(in srgb, var(--accent, #c0632b) 12%, transparent); border-radius: 8px; padding-inline: 6px; } #pg-events .tl-mid .tl-s { color: var(--accent, #c0632b); font-weight: 700; }
-  #pg-events .tl-bar { flex-basis: 100%; position: relative; height: 8px; margin-top: 4px; border-radius: 4px; background: color-mix(in srgb, currentColor 10%, transparent); }
-  #pg-events .tl-bar i, #pg-events .tl-bar b { position: absolute; top: 0; bottom: 0; border-radius: 4px; } #pg-events .tl-bar i { background: color-mix(in srgb, var(--accent, #c0632b) 35%, transparent); } #pg-events .tl-bar b { background: var(--accent, #c0632b); }
-  #pg-events .tl-bar u { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-inline-start: -1px; background: currentColor; text-decoration: none; }
+  #pg-events .tl-row, #pg-events .tl-now { position: relative; padding-inline-start: 16px; }
+  #pg-events .tl-rail { position: absolute; inset-inline-start: 3px; top: 0; bottom: 0; width: 5px; } #pg-events .tl-rail.on { background: color-mix(in srgb, var(--accent, #c0632b) 40%, transparent); }
+  #pg-events .tl-rail.on.st { top: 50%; border-radius: 3px 3px 0 0; } #pg-events .tl-rail.on.en { bottom: 50%; border-radius: 0 0 3px 3px; } #pg-events .tl-rail.on.live { background: var(--accent, #c0632b); }
+  #pg-events .tl-live { color: var(--accent, #c0632b); font-weight: 700; }
   .ws-strip { display: block; margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--accent, #c0632b); background: color-mix(in srgb, var(--accent, #c0632b) 12%, transparent); color: inherit; text-decoration: none; font-weight: 600; } .ws-strip[hidden] { display: none; }
   #shBack:disabled, #shFwd:disabled { opacity: .35; cursor: default; }
   .shbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }
