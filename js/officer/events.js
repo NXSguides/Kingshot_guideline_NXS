@@ -646,12 +646,12 @@ const OV = {
   "desert-trial": { all: { zh: "野獸掉爪片，用來找恐狼並集結。", en: "Beasts drop Clawshards; use them to find the Dreadwolf and rally it." } },
   "cesares-fury": { all: { zh: "要用體力，前一天先存。", en: "Uses Stamina: keep some the day before." } },
   "governor-duel": { all: { zh: "每天 10 次挑戰，三隊對三隊。", en: "10 challenges a day, three squads against three." } },
-  "game:Treasure Raiders": { name: { zh: "奪寶奇兵", en: "Treasure Raiders", ko: "레이더스", ar: "صائدو الكنوز" }, all: {
+  "game:Treasure Raiders": { name: { zh: "奪寶奇兵", en: "Treasure Raiders", ko: "레이더스", ar: "صائدو الكنوز", pt: "Caçadores de Tesouros" }, all: {
     zh: "用鐵鎬挖掘寶藏。尋寶筆記每日任務（00:00 UTC 重置）：訓練／晉升士兵提升實力、發起集結獵殺巨獸、聯盟捐獻、挖掘層數、儲值。",
     en: "Dig for treasure with Pickaxes. Treasure Notes daily missions (reset 00:00 UTC): raise Power by training / promoting troops, call a rally and hunt down a Terror, Alliance Contributions, floors dug, a purchase.",
     ko: "곡괭이로 보물을 발굴해. 보물찾기 노트 일일 임무 (UTC 0시 리셋): 병사 훈련/승급으로 전투력 증가, 괴수 사냥 집결 개시, 연맹 기부, 발굴 층수, 충전.",
     ar: "احفر بحثًا عن الكنوز بالفؤوس. المهام اليومية في ملاحظات الكنز (تُعاد عند 00:00 UTC): رفع القوة عن طريق تدريب/تعزيز القوات، استدعاء حشد لصيد وحش عملاق، مساهمات التحالف، عدد الطوابق المحفورة، عملية دفع.",
-    pt: "Cave tesouros com picaretas. Missões diárias das Treasure Notes (reiniciam 00:00 UTC): aumentar o Poder treinando / promovendo tropas, convocar um rally contra um Terror, contribuições à aliança, andares cavados, uma compra." } },
+    pt: "Cave tesouros com Picaretas. Missões diárias das Observações do Tesouro (reiniciam 00:00 UTC): aumentar o Poder treinando / promovendo tropas, convocar um rally e caçar um Terror, Contribuições à Aliança, andares escavados, uma compra." } },
 };
 const ovTx = (o) => (o ? o[lang] || o.en || o.zh || "" : "");
 function ovLines(r) {   // [{ d: day ms or null, t: text }]

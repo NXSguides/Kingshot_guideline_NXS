@@ -1542,6 +1542,14 @@ Harap hanya mendaftar jika kamu 100% yakin bisa hadir. Mari bekerja sama untuk m
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official id name)
+Treasure Raiders = Pemburu Harta Karun
+Treasure Notes = Catatan Harta
+Pickaxe = Beliung
+Raise 30,000 Power by training/promoting troops = Naikkan 30.000 Kekuatan dari latihan/promosi pasukan
+Make any purchase 1 time(s) = Lakukan pembelian apa pun 1 kali
+Successfully dig through 3 floors in Treasure Raiders = Berhasil menggali menembus 3 lantai di Pemburu Harta Karun
+Call rally and hunt down 1 Terror(s) = Panggil Reli dan buru 1 Teror
+Make 5 Alliance Contribution(s) = Buat 5 Kontribusi Aliansi
 Harvest Celebration = Perayaan Panen
 Feast Preparations = Persiapan Pesta
 Alliance Fealty = Kesetiaan Aliansi

@@ -1541,6 +1541,14 @@ Lütfen yalnızca katılabileceğinizden %100 eminseniz kaydolun. Adil eşleşme
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official tr name)
+Treasure Raiders = Hazine Yağmacıları
+Treasure Notes = Hazine Notları
+Pickaxe = Kazmalar
+Raise 30,000 Power by training/promoting troops = Birlik eğiterek/terfi ederek 30.000 Güç yükselt
+Make any purchase 1 time(s) = 1 kez herhangi bir satın alım yap
+Successfully dig through 3 floors in Treasure Raiders = Hazine Yağmacıları'nda 3 katı başarıyla kaz
+Call rally and hunt down 1 Terror(s) = Seferberlik düzenleyip 1 Dehşet avla
+Make 5 Alliance Contribution(s) = 5 kez İttifak Katkısı yap
 Harvest Celebration = Hasat Kutlaması
 Feast Preparations = Ziyafet Hazırlıkları
 Alliance Fealty = İttifak Sadakati

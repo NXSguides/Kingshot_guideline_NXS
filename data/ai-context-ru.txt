@@ -1542,6 +1542,14 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official ru name)
+Treasure Raiders = Охотники за сокровищами
+Treasure Notes = Заметки о сокровищах
+Pickaxe = кирки
+Raise 30,000 Power by training/promoting troops = Увеличьте силу войск на 30 000 через тренировки или повышения
+Make any purchase 1 time(s) = Совершите любую покупку 1 раз(а)
+Successfully dig through 3 floors in Treasure Raiders = Успешно прокопайтесь через столько этажей в «Охотниках за сокровищами»: 3
+Call rally and hunt down 1 Terror(s) = Начните сбор и уничтожьте Ужаса 1 раз(а)
+Make 5 Alliance Contribution(s) = Сделайте взносы в альянс: 5
 Harvest Celebration = Празднование урожая
 Feast Preparations = Приготовления к пиру
 Alliance Fealty = Верность альянсу

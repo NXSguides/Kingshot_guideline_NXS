@@ -1540,6 +1540,14 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official th name)
+Treasure Raiders = นักล่าสมบัติ
+Treasure Notes = บันทึกการล่าสมบัติ
+Pickaxe = จอบ
+Raise 30,000 Power by training/promoting troops = เพิ่มค่าพลัง 30,000 โดยการฝึกทหาร/เลื่อนขั้นทหาร
+Make any purchase 1 time(s) = ทำการซื้อ 1 ครั้ง
+Successfully dig through 3 floors in Treasure Raiders = ขุดผ่านสำเร็จ 3 ชั้น ในนักล่าสมบัติ
+Call rally and hunt down 1 Terror(s) = เรียกระดมพลและจัดการอสูรร้าย 1 ตัว
+Make 5 Alliance Contribution(s) = ให้ความอนุเคราะห์พันธมิตร 5 ครั้ง
 Harvest Celebration = การเฉลิมฉลองเก็บเกี่ยว
 Feast Preparations = การเตรียมงานเลี้ยง
 Alliance Fealty = ความภักดีพันธมิตร
