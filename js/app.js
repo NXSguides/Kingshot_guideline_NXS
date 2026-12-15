@@ -444,11 +444,42 @@ fetch("data/events-x7k2p9.json?t=" + Date.now(), { cache: "no-store" }).then((r)
 function isEventActive(key) {
   const sched = EVENT_SCHEDULES[key];
   if (!sched) return true; // 沒設定排程的攻略一律顯示
-  const msPerDay = 86400000;
-  const diffDays = Math.floor((Date.now() - sched.anchor) / msPerDay);
-  if (diffDays < 0) return false;
-  return (diffDays % sched.periodDays) < sched.activeDays;
+  return !!runAt(sched, Math.floor(Date.now() / 86400000) * 86400000, key);
 }
+
+/* 🎮 The game's own calendar (data/game-events.json, refreshed every day from the in-game calendar) corrects the fixed
+   "anchor + every N days" schedules (Sherry 2026-12-15: the calendar must follow the game — a Voyage that wasn't on, Officer
+   Project / Defeat nearby beasts missing). Same rules as the officer Events tab:
+   - a run the game has shown is used as it is;
+   - days the game calendar already covers (from 2026-12-07, its first day, to 3 days after the last fetch) show only what the game shows;
+   - later days repeat the game's newest runs every N days (every run inside the last period, so pairs like Armament Competition stay pairs);
+   - events the game calendar never lists (Bear Hunt, Castle Battle …) keep their own schedule. */
+let GAMECAL = null;
+const GAME_FROM = Date.UTC(2026, 11, 7);
+const GAME_NAME = { "eternity-reach": "Eternity's Reach", "viking-vengeance": "Viking Vengeance", "swordland-showdown": "Swordland Showdown", "all-out": "All Out",
+  "kvk": "Kingdom of Power", "hero-roulette": "Hero Roulette", "cesares-fury": "Cesares Fury", "governor-duel": "Governor Duel", "sanctuary-battle": "Sanctuary Battle" };
+const GAME_SHIFT = { "kvk": 2 };   // the game's Kingdom of Power bar starts with 2 days of matchmaking before our day 1
+const GAME_ONLY = new Set(["wavebound-voyage"]);   // renamed by the game every run: on covered days only the game can say it is on
+function runAt(sc, day, key, gname) {   // → { r: day index in the run (0 = first day), days } or null
+  const DAY = 86400000, per = sc.periodDays, act = sc.activeDays;
+  const sched = () => { const n = Math.floor((day - sc.anchor) / DAY); if (n < 0) return null; const r = n % per; return r < act ? { r, days: act } : null; };
+  if (!GAMECAL || !GAMECAL.events) return sched();
+  const known = Math.floor(Date.parse(GAMECAL.updated) / DAY) * DAY + 3 * DAY, name = gname || GAME_NAME[key], g = name && GAMECAL.events[name];
+  if (!g || !(g.runs || []).length) { const o = sched(); if (o && GAME_ONLY.has(key)) { const st = day - o.r * DAY; if (st >= GAME_FROM && st <= known) return null; } return o; }   // a whole run that would have started on covered days is not on
+  const sh = GAME_SHIFT[key] || 0;
+  const real = g.runs.map(([b, e]) => { const st = Math.floor(b * 1000 / DAY) * DAY + sh * DAY; return { st, en: sh ? st + act * DAY : Math.ceil(e * 1000 / DAY) * DAY }; }).sort((x, y) => x.st - y.st);
+  for (const x of real) if (day >= x.st && day < x.en) return { r: Math.round((day - x.st) / DAY), days: Math.round((x.en - x.st) / DAY) };
+  if (day < real[0].st - 3 * DAY) return sched();
+  const last = real[real.length - 1];
+  if (day <= known || day < last.en || per >= 1000) return null;
+  for (const x of real.filter((x) => x.st > last.st - per * DAY)) {
+    const k = Math.floor((day - x.st) / (per * DAY)); if (k < 1) continue;
+    const st = x.st + k * per * DAY; if (st > known && day < st + (x.en - x.st)) return { r: Math.round((day - st) / DAY), days: Math.round((x.en - x.st) / DAY) };
+  }
+  return null;
+}
+const noteSched = (ev) => ({ anchor: Date.parse(ev.start + "T00:00:00Z"), periodDays: ev.every || 100000, activeDays: ev.days });
+fetch("data/game-events.json?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j && j.events) { GAMECAL = j; if (langChosen) renderAll(); } }).catch(() => {});
 
 /* ---- Hero cards ---------------------------------------------------- */
 const hcFilter = { gen: 0, troop: "", role: "" };
@@ -1354,9 +1385,8 @@ function calEventsOn(day) {   // [{key|ann, emoji, name, day, days}] active on t
   const DAY = 86400000, out = [];
   for (const [key, sc] of Object.entries(EVENT_SCHEDULES).concat([["bear-hunt", BEAR_SCHED]])) {
     if (!GUIDES[key] || GUIDES[key].hidden) continue;
-    const n = Math.floor((day - sc.anchor) / DAY); if (n < 0) continue;
-    const r = n % sc.periodDays; if (r < sc.activeDays) { const rep = isRepairDay(key, r); const fight = !rep && isFightDay(key, r, sc.activeDays), ph = PHASED[key];
-      out.push({ key, emoji: rep ? REPAIR_EMOJI : fight && ph ? ph.fight : GUIDES[key].emoji, name: t(GUIDES[key].name), day: r + 1, days: sc.activeDays, fight: fight && !NO_FIGHT.has(key), plain: NO_FIGHT.has(key), repair: rep, prep: !!ph && !fight && !rep }); }
+    const o = runAt(sc, day, key); if (o) { const r = o.r, act = o.days; const rep = isRepairDay(key, r); const fight = !rep && isFightDay(key, r, act), ph = PHASED[key];
+      out.push({ key, emoji: rep ? REPAIR_EMOJI : fight && ph ? ph.fight : GUIDES[key].emoji, name: t(GUIDES[key].name), day: r + 1, days: act, fight: fight && !NO_FIGHT.has(key), plain: NO_FIGHT.has(key), repair: rep, prep: !!ph && !fight && !rep }); }
   }
   for (const ev of ANN_EVENTS) {
     const i = announcements.findIndex((a) => ((a.title && (a.title.en || "")) + " " + JSON.stringify(a.title || {})).includes(ev.match)); if (i < 0) continue;
@@ -1364,8 +1394,8 @@ function calEventsOn(day) {   // [{key|ann, emoji, name, day, days}] active on t
     if (n >= 0 && n < ev.days) out.push({ ann: i, emoji: ev.emoji, name: t(announcements[i].title) || ev.match, day: n + 1, days: ev.days, fight: true });
   }
   for (const ev of NOTE_EVENTS) {
-    let n = Math.floor((day - Date.parse(ev.start + "T00:00:00Z")) / DAY); if (ev.every && n >= 0) n %= ev.every;
-    if (n >= 0 && n < ev.days) { const fight = ev.fight === true || ev.fight === n + 1; out.push({ note: ev, emoji: ev.emoji, name: noteName(ev), day: n + 1, days: ev.days, fight, plain: !ev.fight, todo: (ev.todo || []).includes(n + 1) }); }
+    const o = runAt(noteSched(ev), day, "", ev.name), n = o ? o.r : -1, evd = o ? o.days : ev.days;
+    if (o) { const fight = ev.fight === true || ev.fight === n + 1; out.push({ note: ev, emoji: ev.emoji, name: noteName(ev), day: n + 1, days: evd, fight, plain: !ev.fight, todo: (ev.todo || []).includes(n + 1) }); }
   }
   return out;
 }
@@ -1427,14 +1457,13 @@ function todayCardHtml() {
   const scheds = Object.entries(EVENT_SCHEDULES).concat([["bear-hunt", BEAR_SCHED]]);
   for (const [key, sc] of scheds) {
     if (!GUIDES[key] || GUIDES[key].hidden) continue;           // only events with a guide on the site
-    const n = Math.floor((today - sc.anchor) / DAY);
-    if (n < 0) { if (-n <= 7) soon.push({ key, until: -n, start: sc.anchor }); continue; }   // schedule moved to a later start (e.g. Bear Hunt pushed back)
-    const inRun = n % sc.periodDays;
-    if (inRun < sc.activeDays && isRepairDay(key, inRun)) { nowItems.push({ key, day: inRun + 1, days: sc.activeDays, repair: true }); continue; }
-    if (inRun < sc.activeDays && PHASED[key] && !isFightDay(key, inRun, sc.activeDays)) { nowItems.push({ key, day: inRun + 1, days: sc.activeDays, prep: true }); continue; }
-    if (inRun < sc.activeDays && isFightDay(key, inRun, sc.activeDays)) { nowItems.push({ key, day: inRun + 1, days: sc.activeDays }); continue; }
+    const o = runAt(sc, today, key);
+    if (!o && today < sc.anchor && !(GAMECAL && GAMECAL.events && GAMECAL.events[GAME_NAME[key]])) { const n = Math.round((sc.anchor - today) / DAY); if (n <= 7) soon.push({ key, until: n, start: sc.anchor }); continue; }   // schedule moved to a later start (e.g. Bear Hunt pushed back)
+    if (o && isRepairDay(key, o.r)) { nowItems.push({ key, day: o.r + 1, days: o.days, repair: true }); continue; }
+    if (o && PHASED[key] && !isFightDay(key, o.r, o.days)) { nowItems.push({ key, day: o.r + 1, days: o.days, prep: true }); continue; }
+    if (o && isFightDay(key, o.r, o.days)) { nowItems.push({ key, day: o.r + 1, days: o.days }); continue; }
     // next battle day within 7 days (an event already running but not yet at its battle day counts too)
-    for (let u = 1; u <= 7; u++) { const r = (inRun + u) % sc.periodDays; if (r < sc.activeDays && isFightDay(key, r, sc.activeDays)) { soon.push({ key, until: u, start: today + u * DAY, day: r + 1 }); break; } }
+    for (let u = 1; u <= 7; u++) { const q = runAt(sc, today + u * DAY, key); if (q && isFightDay(key, q.r, q.days)) { soon.push({ key, until: u, start: today + u * DAY, day: q.r + 1 }); break; } }
   }
   for (const ev of ANN_EVENTS) {                                // announcement-only events
     const i = announcements.findIndex((a) => ((a.title && (a.title.en || "")) + " " + JSON.stringify(a.title || {})).includes(ev.match));
@@ -1445,12 +1474,11 @@ function todayCardHtml() {
     else if (n < 0 && -n <= 7) soon.push({ ...item, until: -n });
   }
   for (const ev of NOTE_EVENTS) {                               // in-game calendar events with no guide
-    const st = Date.parse(ev.start + "T00:00:00Z"); let n = Math.floor((today - st) / DAY);
-    if (ev.every && n >= 0) { const m = n % ev.every; n = m < ev.days ? m : m - ev.every; }   // this run, or a countdown to the next one
+    const sc = noteSched(ev), o = runAt(sc, today, "", ev.name);
     const item = { note: ev, emoji: ev.emoji, name: noteName(ev) };
-    if (n >= 0 && n < ev.days) { const fight = ev.fight === true || ev.fight === n + 1, todo = (ev.todo || []).includes(n + 1);
-      (fight || todo ? nowItems : also).push({ ...item, day: n + 1, days: ev.days, fight, todo }); }
-    else if (n < 0 && -n <= 7) soon.push({ ...item, until: -n });
+    if (o) { const n = o.r, fight = ev.fight === true || ev.fight === n + 1, todo = (ev.todo || []).includes(n + 1);
+      (fight || todo ? nowItems : also).push({ ...item, day: n + 1, days: o.days, fight, todo }); }
+    else for (let u = 1; u <= 7; u++) { const q = runAt(sc, today + u * DAY, "", ev.name); if (q && q.r === 0) { soon.push({ ...item, until: u }); break; } }   // a countdown to the next one
   }
   soon.sort((a, b) => a.until - b.until);
   const hh = hToHM;
