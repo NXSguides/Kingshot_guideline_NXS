@@ -122,12 +122,25 @@ function readHash() {
   if (guide) currentGuide = pickGuide(guide);
 }
 
+/* ‹ 🏠 › (Sherry 2026-12-15, a member's feedback: "back one page, forward one page, Home in the middle"): opening another guide is a new
+   history entry (it used to replace the old one, so there was nothing to go back to); a language switch still replaces. history.state.ix numbers
+   the entries, so ‹ / › show only when there is a guide of this site to go to. */
+let navCur = 0, navTop = 0;
+try { navTop = +sessionStorage.getItem("nxs-site-nav-top") || 0; } catch (e) {}
+function navSave() { try { sessionStorage.setItem("nxs-site-nav-top", navTop); } catch (e) {} }
 function writeHash() {
   const next = `#/${currentLang}/${currentGuide}`;
   if (location.hash !== next) {
-    try { history.replaceState(null, "", next); } catch (e) { /* ignore */ }
+    const was = (location.hash || "").replace(/^#\/?/, "").split("/")[1] || "";
+    try { if (was && was !== currentGuide && langChosen) { navCur++; navTop = navCur; navSave(); history.pushState({ ix: navCur }, "", next); }
+      else history.replaceState({ ...(history.state || {}), ix: navCur }, "", next); } catch (e) { /* ignore */ }
   }
 }
+(function () { const s = history.state && typeof history.state.ix === "number" ? history.state.ix : null;
+  if (s != null) { navCur = s; if (navTop < s) navTop = s; } else { try { history.replaceState({ ...(history.state || {}), ix: 0 }, ""); } catch (e) {} navTop = 0; navSave(); } })();
+window.addEventListener("popstate", () => { const s = history.state && typeof history.state.ix === "number" ? history.state.ix : null;
+  if (s != null) navCur = s; else { navCur++; navTop = navCur; try { history.replaceState({ ...(history.state || {}), ix: navCur }, ""); } catch (e) {} }
+  navSave(); try { renderGuideRow(); } catch (e) {} });
 
 /* true when opened from the home-screen app (PWA), not from a browser tab */
 function isInstalledApp() {
@@ -993,7 +1006,9 @@ function renderGuideRow() {
   keys.forEach((k) => { const grp = guideGroupOf(k); if (grp) members[grp].push(k); });
 
   let html = `<div class="guide-groups">`;
-  if (keys.includes(HOME_GUIDE)) html += guideChipHtml(HOME_GUIDE).replace('class="guide-chip', 'class="guide-chip guide-home');
+  if (keys.includes(HOME_GUIDE)) html += `<span class="nav-trio" id="navTrio"><button type="button" class="guide-chip nav-arrow" aria-label="Back" onclick="history.back()"${navCur > 0 ? "" : " hidden"}>‹</button>`
+    + guideChipHtml(HOME_GUIDE).replace('class="guide-chip', 'class="guide-chip guide-home')
+    + `<button type="button" class="guide-chip nav-arrow" aria-label="Forward" onclick="history.forward()"${navCur < navTop ? "" : " hidden"}>›</button></span>`;
   TOP_GUIDES.forEach((k) => { if (keys.includes(k)) html += guideChipHtml(k); });
   for (const id of ["events", "growth"]) {
     if (!members[id].length) continue;
@@ -1835,7 +1850,7 @@ function goJump(id, setUrl) {
   if (!el) return;
   el.scrollIntoView({ behavior: "smooth", block: "start" });
   el.classList.remove("jump-flash"); void el.offsetWidth; el.classList.add("jump-flash");
-  if (setUrl) { try { history.replaceState(null, "", `#/${currentLang}/${currentGuide}/${id}`); } catch (e) {} }
+  if (setUrl) { try { history.replaceState({ ...(history.state || {}), ix: navCur }, "", `#/${currentLang}/${currentGuide}/${id}`); } catch (e) {} }
 }
 
 /* The guide text comes in one file per language (data/content-<lang>.js, made from data/content.js).

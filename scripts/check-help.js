@@ -19,6 +19,7 @@ const core = R("js/officer/core.js");
 const tabs = JSON.parse(core.match(/OFFICER\.PERM_TABS = (\[[^\]]*\])/)[1]).concat("perms");
 
 const FEATURES = [
+  ["Site top row: ‹ 🏠 › back / forward", /‹ 🏠 › BACK \/ HOME \/ FORWARD/, /nv01: "‹ 🏠 ›: ‹ goes back/],
   ["Officer top bar: ‹ back one tab + 🏠 Home", /‹ BACK \+ 🏠 HOME \(2026-12-15/, /ob01: "🏠 Back to the main site[^"]*‹/],
   ["Events: Alliance Championship rounds as lane-change spans", /🏆 ROUND SPANS \(2026-12-15/, /ev45: "[^\n]*(00:00–11:00)/],
   ["Workspace: one to-do on several separate days", /📅 SEVERAL SEPARATE DAYS \(2026-12-15/, /ws10: "[^\n]*(0, 2|「0, 2」)/],
