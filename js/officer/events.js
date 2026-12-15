@@ -1654,7 +1654,7 @@ OFFICER_PAGES.events = { init, applyTexts, setLang,
     const ok = await saveList(LIST.map((x) => (x.id === id ? { ...x, todo, ingame } : x)), `To-dos + guides: ${e.en || e.zh || id}`); if (ok) { try { render(); } catch (x) {} } return ok; },
   runs: (a, b) => (LIST ? runs(a, b) : []), evName,
   /* 🗂️ My workspace ticks the same officer to-dos as this tab (one store: this device, synced across the person's own devices) */
-  done: (id) => !!(store.done || {})[id], setDone: (id, on) => { store.done = store.done || {}; if (on) store.done[id] = 1; else delete store.done[id]; save(); try { if (LIST) render(); } catch (e) {} }, list: () => LIST || [], times: () => ET, milestones: () => MILESTONES,   // 🗂️ My workspace reads the calendar from here
+  done: (id) => !!(store.done || {})[id], setDone: (id, on) => { store.done = store.done || {}; if (on) store.done[id] = 1; else delete store.done[id]; save(); try { if (LIST) render(); } catch (e) {} try { OFFICER.wsBadge && OFFICER.wsBadge(); } catch (e) {} }, list: () => LIST || [], times: () => ET, milestones: () => MILESTONES,   // 🗂️ My workspace reads the calendar from here
   ingame: (id) => { try { const e = byId(id); if (e && e.ingame) return e.ingame.map((g) => ({ ...g, text: fillDates(id, g.text) })); } catch (x) {} return INGAME_DEFAULTS[id] || []; } };   // ⑤ battle table reads the Swordland chat map from here
 
 

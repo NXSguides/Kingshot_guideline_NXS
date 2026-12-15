@@ -331,6 +331,7 @@ OFFICER.applyPerms = () => {
   for (const k of TABS) { const pg = document.getElementById("pg-" + k); if (pg) { pg.classList.toggle("readonly", !OFFICER.can(k, "edit")); pg.dataset.ro = ro; } }
   // links into a tab they can't open (📊 Ranking / 📢 Post buttons on the to-do cards…) disappear too: body.no-<tab> + CSS
   for (const k of TABS) document.body.classList.toggle("no-" + k, !OFFICER.can(k, "view"));
+  if (OFFICER.user && !OFFICER.previewAs && OFFICER.can("ws", "view")) setTimeout(() => OFFICER.ensure("ws"), 1200);   // 🗂️ load My workspace in the background, so its 🔴 count shows on the tab and on 📅 Events
   // 🔬 Research: shown when at least one of its reports may be opened; it leads to the first one
   for (const [g, ks] of Object.entries(GROUPS)) { const a = document.querySelector(`.tabs a[data-group="${g}"]`); if (!a) continue; const ok = ks.filter((k) => OFFICER.can(k, "view")); a.hidden = !ok.length; if (ok.length) a.href = "#" + ok[0]; }
   // only once someone is logged in: before that nobody can see anything, and a link like #map must survive until the login check is done
