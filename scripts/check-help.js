@@ -19,6 +19,7 @@ const core = R("js/officer/core.js");
 const tabs = JSON.parse(core.match(/OFFICER\.PERM_TABS = (\[[^\]]*\])/)[1]).concat("perms");
 
 const FEATURES = [
+  ["Events: Alliance Championship rounds as lane-change spans", /🏆 ROUND SPANS \(2026-12-15/, /ev45: "[^\n]*(00:00–11:00)/],
   ["Workspace: one to-do on several separate days", /📅 SEVERAL SEPARATE DAYS \(2026-12-15/, /ws10: "[^\n]*(0, 2|「0, 2」)/],
   ["Workspace: 📋 in-game guides edited here", /📋 IN-GAME GUIDES IN THE WORKSPACE \(2026-12-15/, /ws13: "📋 In-game guides: the same/],
   ["Workspace: ➕ also remind me about", /➕ ALSO REMIND ME ABOUT \(2026-12-15/, /ws14: "➕ Also remind me about/],
