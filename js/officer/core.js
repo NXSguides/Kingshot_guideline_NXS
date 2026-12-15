@@ -524,6 +524,19 @@ async function showTab() {
   lastTab = k;
 }
 window.addEventListener("hashchange", showTab);
+/* ‹ back one tab (2026-12-15, a member's feedback: "I still can't go back one page" — the home-screen app has no back button). Each tab visit is a history
+   entry; history.state.ix numbers them, so ‹ shows only when there is a tab to go back to on this page (never back out to another site) */
+(function () {
+  const b = document.getElementById("shBack"); if (!b) return;
+  let cur = 0, len = history.length;
+  const st = () => (history.state && typeof history.state.ix === "number" ? history.state.ix : null);
+  const mark = () => { const s = st(); if (s != null) cur = s; else { if (history.length > len) cur++; try { history.replaceState({ ...(history.state || {}), ix: cur }, ""); } catch (e) {} }
+    len = history.length; b.hidden = !(cur > 0); };
+  if (st() == null) { try { history.replaceState({ ...(history.state || {}), ix: 0 }, ""); } catch (e) {} } else cur = st();
+  b.hidden = !(cur > 0);
+  window.addEventListener("hashchange", mark); window.addEventListener("popstate", mark);
+  b.onclick = () => { if (cur > 0) history.back(); };
+})();
 /* password: one check for all tabs; the GitHub key (for saving) and the data key (for reading) are opened here */
 const b64dec_ = (b64) => Uint8Array.from(atob(b64.replace(/\s/g, "")), (c) => c.charCodeAt(0));
 async function officerDecrypt(pw, blob) {
