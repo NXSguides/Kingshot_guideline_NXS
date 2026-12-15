@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T14:17:29.165Z",
+ "updated": "2026-12-15T19:36:35.266Z",
  "events": {
   "Buccaneer Bounty": {
    "cat": "Buccaneer Bounty",
@@ -318,6 +318,24 @@
    "runs": [
     [
      1797292800,
+     1797724800
+    ]
+   ]
+  },
+  "Castle Battle": {
+   "cat": "Events",
+   "runs": [
+    [
+     1797681600,
+     1797699600
+    ]
+   ]
+  },
+  "Grand Defense": {
+   "cat": "Grand Defense",
+   "runs": [
+    [
+     1797465600,
      1797724800
     ]
    ]
