@@ -115,6 +115,7 @@
   #pg-events .weeknav .lbl { flex: 1; text-align: right; font-weight: 400; font-size: 13px; color: var(--text-muted); }
   #pg-events .weeknav .lbl { font-weight: 700; text-align: center; flex: 1; }
   #pg-events #cal { position: relative; }
+  #pg-events .tl-row { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; border-bottom: 1px dashed var(--line, rgba(127,127,127,.25)); font-size: 14px; } #pg-events .tl-row.past { opacity: .5; } #pg-events .tl-t { font-variant-numeric: tabular-nums; min-width: 3.2em; } #pg-events .tl-x { flex: 1; min-width: 0; } #pg-events .tl-s { font-size: 12.5px; white-space: nowrap; } #pg-events .tl-now { color: var(--accent); font-weight: 600; font-size: 13px; border-top: 2px solid var(--accent); padding: 3px 0; margin: 2px 0; }
   #pg-events .ov-l { font-size: 13.5px; margin: 3px 0; line-height: 1.45; } #pg-events .ov-l.today { color: var(--accent); font-weight: 600; }
   .ws-tdbox .todo-ed textarea { min-height: 0; }
   #pg-events .cal-today { position: absolute; top: 4px; right: 6px; z-index: 4; box-shadow: 0 2px 8px var(--shadow); background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
@@ -1492,6 +1493,12 @@
   <div id="ev_noData" class="card" hidden></div>
 
   <div id="ev_app" hidden>
+    <div class="card" id="tlCard">
+      <h2 data-t="tlTitle"></h2>
+      <div class="weeknav"><button class="btn" id="tlD0" data-t="tlToday"></button><button class="btn" id="tlD1" data-t="tlTomorrow"></button><div class="lbl" id="tlLbl"></div></div>
+      <div id="tlBody"></div>
+      <div class="muted msg" data-t="tlNote" style="margin-top:8px"></div>
+    </div>
     <div class="card">
       <h2 data-t="weekTitle"></h2>
       <div id="cal" class="cal"></div>
