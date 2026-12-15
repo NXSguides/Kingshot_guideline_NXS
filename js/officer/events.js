@@ -1635,6 +1635,17 @@ OFFICER_PAGES.events = { init, applyTexts, setLang,
       const todo = (e.todo || []).map((x) => { const l = igList(x.ig).map((t) => ren[t] || t).filter((t) => kept.has(t)), o = { ...x }; delete o.ig; if (l.length === 1) o.ig = l[0]; else if (l.length > 1) o.ig = l; return o; });
       const ingame = rows.map(({ title, text }) => ({ title, text }));
       const ok = await saveList(LIST.map((x) => (x.id === id ? { ...x, ingame, todo } : x)), `In-game guides: ${e.en || e.zh || id}`); if (ok) { try { render(); } catch (x) {} } return ok; } },
+  /* ✏️ to-dos and 📋 guides in ONE editor in 🗂️ My workspace (Sherry 2026-12-15: "editing the guides and the to-dos separately is hard to change").
+     sync: the to-dos' 📋 pickers follow the guides being typed (rename, add, remove) before saving; saveBoth: one save for both. */
+  bothSync: (tdBox, igBox) => { const rows = [...igBox.querySelectorAll(".ig-ed")], ren = {};
+    for (const r of rows) { const t = r.querySelector('[data-k="title"]').value.trim(), c = r.dataset.cur ?? r.dataset.orig ?? ""; if (c && c !== t) ren[c] = t; r.dataset.cur = t; }
+    edIgTitles = [...new Set(rows.map((r) => r.dataset.cur).filter(Boolean))];
+    tdBox.querySelectorAll('[data-k="ig"]').forEach((sel) => { let v = sel.value; if (v in ren) v = ren[v]; if (!edIgTitles.includes(v)) v = "";
+      sel.innerHTML = `<option value="">${esc(dayT("igNone"))}</option>` + edIgTitles.map((t) => `<option${t === v ? " selected" : ""}>${esc(t)}</option>`).join(""); sel.value = v; }); },
+  saveBoth: async (id, tdBox, igBox) => { const e = byId(id); if (!e) return false;
+    const ingame = [...igBox.querySelectorAll(".ig-ed")].map((r) => ({ title: r.querySelector('[data-k="title"]').value.trim(), text: r.querySelector('[data-k="text"]').value.replace(/\r/g, "").trimEnd() })).filter((g) => g.text);
+    const kept = new Set(ingame.map((g) => g.title)), todo = readTodos(tdBox).map((x) => { const l = igList(x.ig).filter((t) => kept.has(t)), o = { ...x }; delete o.ig; if (l.length === 1) o.ig = l[0]; else if (l.length > 1) o.ig = l; return o; });
+    const ok = await saveList(LIST.map((x) => (x.id === id ? { ...x, todo, ingame } : x)), `To-dos + guides: ${e.en || e.zh || id}`); if (ok) { try { render(); } catch (x) {} } return ok; },
   runs: (a, b) => (LIST ? runs(a, b) : []), evName,
   /* 🗂️ My workspace ticks the same officer to-dos as this tab (one store: this device, synced across the person's own devices) */
   done: (id) => !!(store.done || {})[id], setDone: (id, on) => { store.done = store.done || {}; if (on) store.done[id] = 1; else delete store.done[id]; save(); try { if (LIST) render(); } catch (e) {} }, list: () => LIST || [], times: () => ET, milestones: () => MILESTONES,   // 🗂️ My workspace reads the calendar from here

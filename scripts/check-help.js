@@ -19,7 +19,7 @@ const core = R("js/officer/core.js");
 const tabs = JSON.parse(core.match(/OFFICER\.PERM_TABS = (\[[^\]]*\])/)[1]).concat("perms");
 
 const FEATURES = [
-  ["Workspace: 📋 in-game guides edited here", /📋 IN-GAME GUIDES IN THE WORKSPACE \(2026-12-15/, /ws13: "📋 In-game guides/],
+  ["Workspace: 📋 in-game guides edited here", /📋 IN-GAME GUIDES IN THE WORKSPACE \(2026-12-15/, /ws13: "📋 In-game guides: the same/],
   ["Workspace: ➕ also remind me about", /➕ ALSO REMIND ME ABOUT \(2026-12-15/, /ws14: "➕ Also remind me about/],
   ["To-dos: 📆 days in a row", /📆 DAYS IN A ROW \(2026-12-15/, /Days in a row: 2 = the same to-do on two days running/],
   ["Main ⏰: 🛠️ admin reminders set per event by each officer", /⚙️ ADMIN REMINDERS PER EVENT \(2026-12-15/, /tm22: "⚙️ Per event/],
