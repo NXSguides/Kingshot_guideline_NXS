@@ -591,11 +591,11 @@ const gmWeek = () => Math.floor((Date.now() - RW_P1) / RW_WK), gmDay = () => RW_
 /* One store, two alliances (Sherry 2026-12-04: "you mixed NXS and nxs together"): t + s = NXS (t also written by 🗂️ My workspace, s = what it signed
    up for), tf = nxs (typed on this map only). GM_T is the table of the alliance being looked at; the sign-up list counts for NXS only.
    Older data kept nxs times inside t: whatever is not a signed-up one moves to tf once. */
-let GM_T = {}, GM_SU = [], GM_ALL = { t: {}, tf: {}, s: [] };
+let GM_T = {}, GM_SU = [], GM_ALL = { t: {}, tf: {}, s: [], sx: [] };   // sx = what nxs signed up for (🗂️ My workspace, since 2026-12-15)
 const gmLoad = () => { try { const v = JSON.parse(localStorage.getItem("nxs-ruins-times") || "{}") || {}, cur = v.w === gmWeek(), t = cur && v.t && typeof v.t === "object" ? v.t : {}, s = cur && Array.isArray(v.s) ? v.s : [];
   const tf = cur && v.tf && typeof v.tf === "object" ? v.tf : null, main = tf || !s.length ? t : Object.fromEntries(Object.entries(t).filter(([k]) => s.includes(k)));
-  GM_ALL = { t: main, tf: tf || (s.length ? Object.fromEntries(Object.entries(t).filter(([k]) => !s.includes(k))) : {}), s }; } catch (e) {}
-  const f = curW() === "f"; GM_T = f ? GM_ALL.tf : GM_ALL.t; GM_SU = f ? [] : GM_ALL.s; };
+  GM_ALL = { t: main, tf: tf || (s.length ? Object.fromEntries(Object.entries(t).filter(([k]) => !s.includes(k))) : {}), s, sx: cur && Array.isArray(v.sx) ? v.sx : [] }; } catch (e) {}
+  const f = curW() === "f"; GM_T = f ? GM_ALL.tf : GM_ALL.t; GM_SU = f ? GM_ALL.sx : GM_ALL.s; };
 const gmList = () => { gmLoad(); return B.filter((x) => !isOp(x) && (st(x) === "target" || GM_SU.includes(x.id))); };
 const gmAt = (b) => { const m = /^(\d\d):(\d\d)$/.exec(GM_T[b.id] || ""); return m ? gmDay() + (+m[1] * 60 + +m[2]) * 60000 : 0; };
 const gmSorted = (L) => L.filter((b) => GM_T[b.id]).sort((p, q) => (GM_T[p.id] < GM_T[q.id] ? -1 : GM_T[p.id] > GM_T[q.id] ? 1 : 0));
@@ -638,7 +638,7 @@ const gmHtml = (L) => !L.length ? "" : `<div id="km_gm" style="margin-top:10px">
   <pre id="km_gmOut" dir="ltr" style="white-space:pre-wrap;margin:8px 0 6px;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;font:inherit;user-select:all">${esc(gmText(L))}</pre>
   <button type="button" class="btn small" id="km_gmCp">${esc(pt("gmCopy"))}</button>
   <div class="muted" id="km_gmRm" style="font-size:12px;margin-top:6px">${esc(gmRmText(L))}</div><div id="km_gmHop">${gmHopHtml(L)}</div></div>`;
-const gmPut = (id, v) => { if (v) GM_T[id] = v; else delete GM_T[id]; try { localStorage.setItem("nxs-ruins-times", JSON.stringify({ w: gmWeek(), t: GM_ALL.t, tf: GM_ALL.tf, s: GM_ALL.s })); } catch (e) {} };
+const gmPut = (id, v) => { if (v) GM_T[id] = v; else delete GM_T[id]; try { localStorage.setItem("nxs-ruins-times", JSON.stringify({ w: gmWeek(), t: GM_ALL.t, tf: GM_ALL.tf, s: GM_ALL.s, sx: GM_ALL.sx })); } catch (e) {} };
 /* the time typed on the Sanctuary / Fortress itself (its own panel): same store, the 📣 card is redrawn and the reminders follow */
 function gmSet(id, v) { gmPut(id, v); const L = gmList();
   document.querySelectorAll(`[data-gmp="${id}"]`).forEach((el) => { el.outerHTML = gmPick(id); }); gmPickWire();
@@ -691,6 +691,10 @@ function drawPlan() {
     + B.filter((b) => PRIOABLE(b) && SP(b).p).map((b) => { const [X, Y] = P(b.x, b.y), o = b.kind === "fortress" ? 20 : 15;
       const w = SP(b).p >= 10 ? 34 : 27, x0 = X + o + 3;   // gold "★n" tag to the right, clear of the name above
       return `<g data-id="${b.id}" class="pl-mk" style="transform-origin:${X}px ${Y}px"><rect x="${x0}" y="${Y - 10}" width="${w}" height="20" rx="10" fill="#ffd34d" stroke="#5a3d00" stroke-width="2"/><text x="${x0 + w / 2}" y="${Y + 4.5}" text-anchor="middle" font-family="Arial" font-size="12.5" font-weight="800" fill="#3d2a00">★${SP(b).p}</text></g>`; }).join("");
+  /* 🏯 signed up in 🗂️ My workspace for the alliance shown (Sherry 2026-12-15: "the map should mark it by itself"): a dashed yellow ring unless already 🎯, and the final time above it */
+  gmLoad();
+  g.insertAdjacentHTML("beforeend", B.filter((b) => !isOp(b) && (GM_SU.includes(b.id) || GM_T[b.id])).map((b) => { const [X, Y] = P(b.x, b.y), r = (b.kind === "fortress" ? 27 : 21) + 5, tm = GM_T[b.id] || "";
+    return `<g data-id="${b.id}" class="pl-mk" style="transform-origin:${X}px ${Y}px">${st(b) === "target" ? "" : `<circle cx="${X}" cy="${Y}" r="${r}" fill="none" stroke="#ffe14d" stroke-width="3" stroke-dasharray="3 3"/>`}${tm ? `<text x="${X}" y="${Y + r + 15}" text-anchor="middle" font-family="Arial" font-size="13" font-weight="800" fill="#ffe14d" stroke="#000" stroke-width="3.5" paint-order="stroke">${tm}</text>` : ""}</g>`; }).join(""));
   g.insertAdjacentHTML("beforeend", lookHtml());   // 👀 on top of everything
 }
 const refreshPlan = () => { drawPlan(); applyHidden(); renderInfo(); renderList(); renderPlan(); };

@@ -16,7 +16,7 @@ let lang = OFFICER.lang || "en";
 let TDED = "", TDMSG = "";   // ✏️ the event whose to-dos are being edited here (2026-12-15)
 let D = null, MINE = null, VIEW = "", OTHERS = [], PEOPLE = [], OUT = {}, OWNERS = {}, INBOX = [], MYEV = [], MYPARTS = {}, MYDUTY = [], MYCO = {}, SHARED = [], TEAM = [], SHED = null, EDIT = null, ENEV = null, PICK = false, TO = "", BUSY = false, ERR = "";
 const T = {
-  en: { title: "🗂️ My workspace", lead: "Only you can see this page. The site AI and Little Sparrow never read it.", leadO: "Sparrow can also open it (read only) to check that it works.",
+  en: { tdAllT: "📋 All event to-dos", tdAllSub: "Every to-do on every event, with who is responsible. Tidy the old ones here; after that each owner keeps their own in 🎯 My events.", tdAllNone: "no one", tdAllEmpty: "No to-dos on any event.", tdB: "{n} d before", tdS: "start day", tdA: "start +{n} d", sbHot: "⚔️ Battle day: tap the final time of each one below — the message, the ⏰ reminders, the day timeline and the 🗺️ map follow.", title: "🗂️ My workspace", lead: "Only you can see this page. The site AI and Little Sparrow never read it.", leadO: "Sparrow can also open it (read only) to check that it works.",
     seeing: "Whose page", mine: "Mine", ro: "👁️ You are looking at {n}'s page. You can't change it.", utc: "UTC",
     tdEd: "✏️ Edit to-dos", tdAdd: "+ To-do", tdSave: "💾 Save to-dos", tdErr: "Could not save — try again (needs the officer GitHub key).", tdNone: "No to-dos yet.", ev: "🎯 My events", evNone: "None of your events is running today or starts in the next 2 days.", evLater: "Later", evOther: "Also on today:", evPick: "✏️ Choose my events", evPickFor: "Tick the events this person is responsible for.", evNoPick: "No events chosen yet.",
     duty: "📌 Standing duties", partPh: "their part of it (optional)", dutyPh: "Standing duties that are not an event — one per line",
@@ -27,7 +27,7 @@ const T = {
     peek: "🔮 Sneak peek", peekSub: "Official previews of coming events, from the Kingshot Wiki. Checked three times a day. Tick one once you have read it.", peekNew: "new", peekNone: "No preview in the last 30 days.", peekLast: "Last one:", todayC: "Today", none: "Nothing for today.", late: "late", rep: "+ Repeating item", daily: "🔁 Every day", event: "📅 With an event", once: "📝 My own", q: "❓ To look up", proj: "🚧 Ongoing", notes: "📝 My notes",
     addPh: "Add… (Enter)", save: "💾 Save", cancel: "Cancel", del: "🗑", edit: "✏️", kind: "Kind", text: "What", note: "Note / next step", evF: "Event", dayN: "Day of the event (1 = first day, 0 = the day before)", at: "Time (UTC, optional)", date: "Date (optional)", ans: "Answer", found: "Found",
     needText: "Write what it is first.", needEv: "Pick an event.", saved: "Saved ✓", saving: "Saving…", conflict: "This page was changed on another device. It has been reloaded — do the change again.", fail: "Could not save. Try again.", loadFail: "Could not load the page." },
-  zh: { title: "🗂️ 我的工作區", lead: "這一頁只有你自己看得到。網站 AI 和小麻雀都不會讀這裡的內容。", leadO: "Sparrow 也能打開（只能看），用來確認有沒有問題。",
+  zh: { tdAllT: "📋 全部待辦總覽", tdAllSub: "每個活動的每條待辦，和誰負責。舊的可以在這裡整理掉；之後各負責人在 🎯 我負責的活動裡自己維護。", tdAllNone: "沒人負責", tdAllEmpty: "所有活動都沒有待辦。", tdB: "開始前 {n} 天", tdS: "開始當天", tdA: "開始後 {n} 天", sbHot: "⚔️ 今天是戰鬥日：在下面點每個的最終時間——訊息、⏰ 提醒、當日時間表和 🗺️ 地圖都會跟著更新。", title: "🗂️ 我的工作區", lead: "這一頁只有你自己看得到。網站 AI 和小麻雀都不會讀這裡的內容。", leadO: "Sparrow 也能打開（只能看），用來確認有沒有問題。",
     seeing: "看誰的", mine: "我的", ro: "👁️ 你正在看 {n} 的頁面，不能修改。", utc: "UTC",
     tdEd: "✏️ 編輯待辦", tdAdd: "＋ 待辦", tdSave: "💾 儲存待辦", tdErr: "沒有存成功，請再試一次（需要幹部的 GitHub 金鑰）。", tdNone: "還沒有待辦。", ev: "🎯 我負責的活動", evNone: "今天和未來 2 天沒有你負責的活動。", evLater: "之後", evOther: "今天還有：", evPick: "✏️ 選擇我負責的活動", evPickFor: "勾選這個人負責的活動。", evNoPick: "還沒選活動。",
     duty: "📌 固定職責", partPh: "負責的部分（可不填）", dutyPh: "不屬於活動的固定職責，一行一項",
@@ -38,7 +38,7 @@ const T = {
     peek: "🔮 活動搶先看", peekSub: "官方的活動預告，來源是 Kingshot Wiki，每天檢查三次。看過就打勾。", peekNew: "新", peekNone: "最近 30 天沒有新的預告。", peekLast: "上一篇：", todayC: "今天要做的", none: "今天沒有項目。", late: "逾期", rep: "＋ 重複的項目", daily: "🔁 每天", event: "📅 跟著活動", once: "📝 我自己的事", q: "❓ 待查問題", proj: "🚧 進行中的事", notes: "📝 我的筆記",
     addPh: "新增…（Enter）", save: "💾 儲存", cancel: "取消", del: "🗑", edit: "✏️", kind: "種類", text: "內容", note: "備註／下一步", evF: "活動", dayN: "活動的第幾天（1＝第一天，0＝前一天）", at: "時間（UTC，可不填）", date: "日期（可不填）", ans: "答案", found: "已查到",
     needText: "請先寫內容。", needEv: "請選一個活動。", saved: "已儲存 ✓", saving: "儲存中…", conflict: "這一頁在另一台裝置上改過，已重新載入，請再改一次。", fail: "儲存失敗，請再試一次。", loadFail: "讀取失敗。" },
-  pt: { title: "🗂️ Meu espaço", lead: "Só você vê esta página. A IA do site e o Pardalzinho nunca leem o que está aqui.", leadO: "Sparrow também pode abrir (só leitura) para ver se funciona.",
+  pt: { tdAllT: "📋 Todas as tarefas dos eventos", tdAllSub: "Todas as tarefas de cada evento e quem é o responsável. Arrume as antigas aqui; depois cada responsável cuida das suas em 🎯 Meus eventos.", tdAllNone: "ninguém", tdAllEmpty: "Nenhum evento tem tarefas.", tdB: "{n} d antes", tdS: "dia do início", tdA: "início +{n} d", sbHot: "⚔️ Dia da batalha: toque no horário final de cada um abaixo — a mensagem, os ⏰ lembretes, a linha do tempo do dia e o 🗺️ mapa acompanham.", title: "🗂️ Meu espaço", lead: "Só você vê esta página. A IA do site e o Pardalzinho nunca leem o que está aqui.", leadO: "Sparrow também pode abrir (só leitura) para ver se funciona.",
     seeing: "Página de", mine: "Minha", ro: "👁️ Você está vendo a página de {n}. Não dá para mudar.", utc: "UTC",
     tdEd: "✏️ Editar tarefas", tdAdd: "+ Tarefa", tdSave: "💾 Salvar tarefas", tdErr: "Não foi possível salvar — tente de novo (precisa da chave do GitHub dos oficiais).", tdNone: "Ainda não há tarefas.", ev: "🎯 Meus eventos", evNone: "Nenhum evento seu está ativo hoje nem começa nos próximos 2 dias.", evLater: "Depois", evOther: "Hoje também:", evPick: "✏️ Escolher meus eventos", evPickFor: "Marque os eventos pelos quais esta pessoa é responsável.", evNoPick: "Nenhum evento escolhido ainda.",
     duty: "📌 Funções fixas", partPh: "a parte dela (opcional)", dutyPh: "Funções fixas que não são um evento — uma por linha",
@@ -49,7 +49,7 @@ const T = {
     peek: "🔮 Prévia de eventos", peekSub: "Prévias oficiais dos próximos eventos, da Kingshot Wiki. Verificado três vezes por dia. Marque quando tiver lido.", peekNew: "novo", peekNone: "Nenhuma prévia nos últimos 30 dias.", peekLast: "A última:", todayC: "Hoje", none: "Nada para hoje.", late: "atrasado", rep: "+ Item que se repete", daily: "🔁 Todo dia", event: "📅 Com um evento", once: "📝 Minhas coisas", q: "❓ Para pesquisar", proj: "🚧 Em andamento", notes: "📝 Minhas notas",
     addPh: "Adicionar… (Enter)", save: "💾 Salvar", cancel: "Cancelar", del: "🗑", edit: "✏️", kind: "Tipo", text: "O quê", note: "Nota / próximo passo", evF: "Evento", dayN: "Dia do evento (1 = primeiro dia, 0 = dia anterior)", at: "Hora (UTC, opcional)", date: "Data (opcional)", ans: "Resposta", found: "Encontrado",
     needText: "Escreva o que é primeiro.", needEv: "Escolha um evento.", saved: "Salvo ✓", saving: "Salvando…", conflict: "Esta página foi mudada em outro aparelho. Ela foi recarregada — faça a mudança de novo.", fail: "Não deu para salvar. Tente de novo.", loadFail: "Não deu para carregar a página." },
-  ar: { title: "🗂️ مساحتي", lead: "أنت فقط ترى هذه الصفحة. ذكاء الموقع والعصفور الصغير لا يقرآن ما فيها أبدًا.", leadO: "يستطيع Sparrow فتحها أيضًا (للعرض فقط) للتأكد من أنها تعمل.",
+  ar: { tdAllT: "📋 كل مهام الفعاليات", tdAllSub: "كل مهمة في كل فعالية ومن المسؤول عنها. رتّب القديمة هنا؛ بعد ذلك يحافظ كل مسؤول على مهامه في 🎯 فعالياتي.", tdAllNone: "لا أحد", tdAllEmpty: "لا توجد مهام في أي فعالية.", tdB: "قبل {n} أيام", tdS: "يوم البداية", tdA: "بعد البداية بـ {n} أيام", sbHot: "⚔️ يوم المعركة: اضغط على الوقت النهائي لكل واحد بالأسفل — الرسالة وتذكيرات ⏰ وجدول اليوم و🗺️ الخريطة تتبعه.", title: "🗂️ مساحتي", lead: "أنت فقط ترى هذه الصفحة. ذكاء الموقع والعصفور الصغير لا يقرآن ما فيها أبدًا.", leadO: "يستطيع Sparrow فتحها أيضًا (للعرض فقط) للتأكد من أنها تعمل.",
     seeing: "صفحة مَن", mine: "صفحتي", ro: "👁️ أنت تشاهد صفحة {n}. لا يمكنك تعديلها.", utc: "UTC",
     tdEd: "✏️ تعديل المهام", tdAdd: "+ مهمة", tdSave: "💾 حفظ المهام", tdErr: "تعذّر الحفظ — حاول مرة أخرى (يتطلب مفتاح GitHub للمسؤولين).", tdNone: "لا توجد مهام بعد.", ev: "🎯 أحداثي", evNone: "لا يوجد حدث من أحداثك اليوم ولا يبدأ خلال اليومين القادمين.", evLater: "لاحقًا", evOther: "اليوم أيضًا:", evPick: "✏️ اختيار أحداثي", evPickFor: "ضع علامة على الأحداث التي يتولاها هذا الشخص.", evNoPick: "لم تُختر أحداث بعد.",
     duty: "📌 مهام ثابتة", partPh: "الجزء الخاص به (اختياري)", dutyPh: "المهام الثابتة التي ليست حدثًا — واحدة في كل سطر",
@@ -60,7 +60,7 @@ const T = {
     peek: "🔮 معاينة الفعاليات", peekSub: "المعاينات الرسمية للفعاليات القادمة، من Kingshot Wiki. يتم التحقق ثلاث مرات يوميًا. ضع علامة بعد قراءتها.", peekNew: "جديد", peekNone: "لا توجد معاينة في آخر 30 يومًا.", peekLast: "آخر واحدة:", todayC: "اليوم", none: "لا شيء لليوم.", late: "متأخر", rep: "+ بند متكرر", daily: "🔁 كل يوم", event: "📅 مع حدث", once: "📝 أموري", q: "❓ للبحث عنه", proj: "🚧 قيد العمل", notes: "📝 ملاحظاتي",
     addPh: "أضف… (Enter)", save: "💾 حفظ", cancel: "إلغاء", del: "🗑", edit: "✏️", kind: "النوع", text: "ماذا", note: "ملاحظة / الخطوة التالية", evF: "الحدث", dayN: "يوم الحدث (1 = اليوم الأول، 0 = اليوم السابق)", at: "الوقت (UTC، اختياري)", date: "التاريخ (اختياري)", ans: "الإجابة", found: "وُجدت",
     needText: "اكتب ما هو أولًا.", needEv: "اختر حدثًا.", saved: "تم الحفظ ✓", saving: "جارٍ الحفظ…", conflict: "تم تعديل هذه الصفحة من جهاز آخر. أُعيد تحميلها — أعد التعديل.", fail: "تعذّر الحفظ. حاول مرة أخرى.", loadFail: "تعذّر تحميل الصفحة." },
-  ko: { title: "🗂️ 내 작업 공간", lead: "이 페이지는 본인만 볼 수 있어요. 사이트 AI와 작은 참새는 여기 내용을 읽지 않아요.", leadO: "Sparrow도 열어 볼 수 있어요(보기 전용). 문제가 없는지 확인하려는 거예요.",
+  ko: { tdAllT: "📋 모든 이벤트 할 일", tdAllSub: "모든 이벤트의 모든 할 일과 담당자. 오래된 것은 여기서 정리하고, 그다음부터는 각 담당자가 🎯 내 이벤트에서 직접 관리합니다.", tdAllNone: "담당자 없음", tdAllEmpty: "어떤 이벤트에도 할 일이 없습니다.", tdB: "{n}일 전", tdS: "시작일", tdA: "시작 후 {n}일", sbHot: "⚔️ 전투일: 아래에서 각각의 최종 시간을 탭하세요 — 메시지, ⏰ 알림, 하루 일정표, 🗺️ 지도가 따라 바뀝니다.", title: "🗂️ 내 작업 공간", lead: "이 페이지는 본인만 볼 수 있어요. 사이트 AI와 작은 참새는 여기 내용을 읽지 않아요.", leadO: "Sparrow도 열어 볼 수 있어요(보기 전용). 문제가 없는지 확인하려는 거예요.",
     seeing: "누구 페이지", mine: "내 것", ro: "👁️ {n}의 페이지를 보고 있어요. 수정할 수 없어요.", utc: "UTC",
     tdEd: "✏️ 할 일 수정", tdAdd: "+ 할 일", tdSave: "💾 할 일 저장", tdErr: "저장하지 못했어요 — 다시 시도하세요 (간부 GitHub 키가 필요해요).", tdNone: "아직 할 일이 없어요.", ev: "🎯 내 담당 이벤트", evNone: "오늘과 앞으로 2일 동안 담당 이벤트가 없어요.", evLater: "이후", evOther: "오늘 다른 이벤트:", evPick: "✏️ 내 담당 이벤트 고르기", evPickFor: "이 사람이 담당하는 이벤트에 체크하세요.", evNoPick: "아직 고른 이벤트가 없어요.",
     duty: "📌 고정 담당", partPh: "맡은 부분 (선택)", dutyPh: "이벤트가 아닌 고정 담당 — 한 줄에 하나",
@@ -76,7 +76,7 @@ const KINDS = ["daily", "event", "once", "proj", "q"];
 const utcDay = (x) => Math.floor(x / DAY) * DAY, iso = (x) => new Date(x).toISOString().slice(0, 10), md = (x) => iso(x).slice(5);
 const EV = () => OFFICER_PAGES.events || {};
 const norm = (d) => { const o = d && typeof d === "object" ? d : {}; for (const it of Array.isArray(o.items) ? o.items : []) if (it && it.k === "once" && it.ev === "undefined") delete it.ev;   // left by the Worker for a few hours on 2026-12-02
-  return { v: 1, rev: +o.rev || 0, items: Array.isArray(o.items) ? o.items : [], done: o.done && typeof o.done === "object" ? o.done : {}, ann: o.ann && typeof o.ann === "object" ? o.ann : {}, targets: Array.isArray(o.targets) ? o.targets : [], sb: o.sb && typeof o.sb === "object" ? { w: +o.sb.w || 0, s: o.sb.s && typeof o.sb.s === "object" ? o.sb.s : {}, f: o.sb.f && typeof o.sb.f === "object" ? o.sb.f : {}, sh: Array.isArray(o.sb.sh) ? o.sb.sh : [] } : { w: 0, s: {}, f: {}, sh: [] } }; };
+  return { v: 1, rev: +o.rev || 0, items: Array.isArray(o.items) ? o.items : [], done: o.done && typeof o.done === "object" ? o.done : {}, ann: o.ann && typeof o.ann === "object" ? o.ann : {}, targets: Array.isArray(o.targets) ? o.targets : [], sb: o.sb && typeof o.sb === "object" ? { w: +o.sb.w || 0, s: o.sb.s && typeof o.sb.s === "object" ? o.sb.s : {}, f: o.sb.f && typeof o.sb.f === "object" ? o.sb.f : {}, xs: o.sb.xs && typeof o.sb.xs === "object" ? o.sb.xs : {}, xf: o.sb.xf && typeof o.sb.xf === "object" ? o.sb.xf : {}, sh: Array.isArray(o.sb.sh) ? o.sb.sh : [] } : { w: 0, s: {}, f: {}, xs: {}, xf: {}, sh: [] } }; };
 const isOwner = () => !!(OFFICER.user && OFFICER.user.id === OFFICER.OWNER);
 const FULL = () => isOwner() && !VIEW;   // Sparrow's own page has the extra cards
 const RO = () => !!VIEW;
@@ -298,29 +298,35 @@ function todayCard(d) {
 const SB_ALL = [...Array.from({ length: 4 }, (_, i) => "F" + (i + 1)), ...Array.from({ length: 12 }, (_, i) => "S" + (i + 1))], SB_SLOTS = ["03:00", "09:00", "13:00", "14:00", "17:00"];
 const SB_P1 = Date.UTC(2026, 8, 26), SB_WK = 7 * DAY, sbWeek = () => Math.floor((Date.now() - SB_P1) / SB_WK), sbFri = () => SB_P1 + sbWeek() * SB_WK + 6 * DAY;
 const sbOrd = (a, b) => SB_ALL.indexOf(a) - SB_ALL.indexOf(b);
-const sbFinal = (d) => (d.sb.w === sbWeek() ? d.sb.f : {});   // final times belong to one week; the sign-ups carry over as a start
-function sbTexts(d0) {
-  const d = { sb: { w: +d0.sb.w || 0, s: d0.sb.s || {}, f: d0.sb.f || {} } };
-  const ks = Object.keys(d.sb.s).filter((k) => SB_ALL.includes(k)).sort(sbOrd), g = new Map();
-  for (const k of ks) { const h = [...(d.sb.s[k] || [])].sort().join(", "); if (!h) continue; if (!g.has(h)) g.set(h, []); g.get(h).push(k); }
-  const su = g.size ? ["Sanctuary Battle sign-up", ...[...g].flatMap(([h, list]) => [list.join(" "), h + " UTC"]), "Final times: Friday."].join("\n") : "";
-  const f = sbFinal(d), t = new Map();
+/* 🏯 two alliances (Sherry 2026-12-15: "I may also handle nxs, so let me pick which alliance, and sync that alliance's map"): NXS = s / f, nxs = xs / xf */
+let SBA = (() => { try { return localStorage.getItem("nxs-ws-sba") === "x" ? "x" : "m"; } catch (e) { return "m"; } })();
+const sbS = (d, a = SBA) => (a === "x" ? d.sb.xs || {} : d.sb.s || {});
+const sbFinal = (d, a = SBA) => (d.sb.w === sbWeek() ? (a === "x" ? d.sb.xf || {} : d.sb.f || {}) : {});   // final times belong to one week; the sign-ups carry over as a start
+const sbHot = () => { const x = Date.now() - (SB_P1 + sbWeek() * SB_WK); return x >= 3 * DAY && x < 7 * DAY; };   // Tue sign-up … Fri battle: the card goes to the top
+const sbBattle = () => utcDay(Date.now()) === sbFri();
+function sbTexts(d0, a = SBA) {
+  const d = { sb: { w: +d0.sb.w || 0, s: d0.sb.s || {}, f: d0.sb.f || {}, xs: d0.sb.xs || {}, xf: d0.sb.xf || {} } }, S0 = sbS(d, a), tag = a === "x" ? "nxs " : "";
+  const ks = Object.keys(S0).filter((k) => SB_ALL.includes(k)).sort(sbOrd), g = new Map();
+  for (const k of ks) { const h = [...(S0[k] || [])].sort().join(", "); if (!h) continue; if (!g.has(h)) g.set(h, []); g.get(h).push(k); }
+  const su = g.size ? [tag + "Sanctuary Battle sign-up", ...[...g].flatMap(([h, list]) => [list.join(" "), h + " UTC"]), "Final times: Friday."].join("\n") : "";
+  const f = sbFinal(d, a), t = new Map();
   for (const k of ks) if (f[k]) { if (!t.has(f[k])) t.set(f[k], []); t.get(f[k]).push(k); }
-  const fi = t.size ? ["Sanctuary Battle: final times (UTC)", ...[...t].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([h, list]) => h + " " + list.join(" "))].join("\n") : "";
+  const fi = t.size ? [tag + "Sanctuary Battle: final times (UTC)", ...[...t].sort((a2, b) => (a2[0] < b[0] ? -1 : 1)).map(([h, list]) => h + " " + list.join(" "))].join("\n") : "";
   return { su, fi, ks };
 }
 function sbCard(d) {
   if (!MYEV.includes("sanctuary-battle")) return "";
-  const { su, fi, ks } = sbTexts(d), ro = RO(), f = sbFinal(d);
+  const { su, fi, ks } = sbTexts(d), ro = RO(), f = sbFinal(d), S0 = sbS(d);
   const bt = (on, attr, tx) => `<button type="button" ${attr} class="ws-sbb${on ? " on" : ""}">${tx}</button>`;
   const out = (txt, k, lbl) => txt ? `<div class="ws-sub muted" style="margin-top:10px">${esc(lbl)}</div><div class="ws-cp" dir="ltr">${esc(txt)}</div><button type="button" class="btn small" data-sbcp="${k}">${esc(t("cpBtn"))}</button>` : "";
-  let h = `<div class="card" id="ws_sb"><h2>${esc(t("sbT"))}</h2>`;
+  let h = `<div class="card" id="ws_sb"><h2>${esc(t("sbT"))}</h2><div class="ws-sbr" style="margin-bottom:6px">${[["m", "NXS"], ["x", "nxs"]].map(([a, n]) => bt(SBA === a, `data-sba="${a}"`, n)).join("")}</div>`;
+  if (!ro && sbBattle() && su) h += `<div class="msg warn" style="margin:6px 0">${esc(t("sbHot"))}</div>`;
   if (!ro) {
-    h += `<div class="muted ws-sub">${esc(t("sbPick"))}</div><div class="ws-sbr">${SB_ALL.map((k) => bt(!!d.sb.s[k], `data-sbb="${k}"`, k)).join("")}</div>`;
-    h += ks.map((k) => `<div class="ws-sbr"><b class="ws-sbn">${k}</b>${SB_SLOTS.map((x) => bt((d.sb.s[k] || []).includes(x), `data-sbh="${k}|${x}"`, x)).join("")}</div>`).join("");
+    h += `<div class="muted ws-sub">${esc(t("sbPick"))}</div><div class="ws-sbr">${SB_ALL.map((k) => bt(!!S0[k], `data-sbb="${k}"`, k)).join("")}</div>`;
+    h += ks.map((k) => `<div class="ws-sbr"><b class="ws-sbn">${k}</b>${SB_SLOTS.map((x) => bt((S0[k] || []).includes(x), `data-sbh="${k}|${x}"`, x)).join("")}</div>`).join("");
   }
   h += out(su, "su", t("sbSu")) || (ro ? `<div class="muted">—</div>` : `<div class="muted">${esc(t("sbNone"))}</div>`);
-  if (!ro && su) h += `<h3>${esc(t("sbFin"))}</h3>` + ks.filter((k) => (d.sb.s[k] || []).length).map((k) => `<div class="ws-sbr"><b class="ws-sbn">${k}</b>${[...d.sb.s[k]].sort().map((x) => bt(f[k] === x, `data-sbf="${k}|${x}"`, x)).join("")}</div>`).join("") + `<div class="muted" style="font-size:12px">${esc(t("sbRm"))}</div>`;
+  if (!ro && su) h += `<h3>${esc(t("sbFin"))}</h3>` + ks.filter((k) => (S0[k] || []).length).map((k) => `<div class="ws-sbr"><b class="ws-sbn">${k}</b>${[...S0[k]].sort().map((x) => bt(f[k] === x, `data-sbf="${k}|${x}"`, x)).join("")}</div>`).join("") + `<div class="muted" style="font-size:12px">${esc(t("sbRm"))}</div>`;
   h += out(fi, "fi", t("sbFi"));
   if (!ro && ks.length) h += `<div class="row" style="margin-top:10px"><button type="button" class="btn small" data-sbclr="1">${esc(t("sbClr"))}</button></div>`;
   if (!ro && TEAM.length) h += `<details class="ws-sh"${d.sb.sh.length ? " open" : ""}><summary>${esc(t("shTo"))}${d.sb.sh.length ? ` (${d.sb.sh.length})` : ""}</summary><div class="muted" style="font-size:12px">${esc(t("shSee"))}</div>${TEAM.map((p) => `<label class="ws-shr" style="justify-content:flex-start"><input type="checkbox" data-sbsh="${esc(p.id)}"${d.sb.sh.includes(p.id) ? " checked" : ""}><span>${esc(p.name)}</span></label>`).join("")}</details>`;
@@ -331,15 +337,16 @@ function sbCard(d) {
    so the map follows on any device she opens the workspace on. Only her own page writes it. */
 function sbLocal() {
   if (!MINE || !MINE.sb || MINE.sb.w !== sbWeek()) return;
-  const f = sbFinal(MINE), tm = {}; for (const [k, v] of Object.entries(f)) tm[k.toLowerCase()] = v;
-  /* this sign-up is the main alliance's (NXS). nxs's own times, typed on the map, live in tf and are kept; older data had them inside t */
-  try { const su = Object.keys(MINE.sb.s).filter((k) => SB_ALL.includes(k) && (MINE.sb.s[k] || []).length).map((k) => k.toLowerCase()); let o = {}; try { o = JSON.parse(localStorage.getItem("nxs-ruins-times") || "{}") || {}; } catch (e) {}
-    const cur = o.w === sbWeek(), os = cur && Array.isArray(o.s) ? o.s : [], tf = cur && o.tf && typeof o.tf === "object" ? o.tf : cur && o.t && os.length ? Object.fromEntries(Object.entries(o.t).filter(([k]) => !os.includes(k))) : {};
-    localStorage.setItem("nxs-ruins-times", JSON.stringify({ w: sbWeek(), t: tm, tf, s: su })); } catch (e) {}
+  const low = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k.toLowerCase(), v])), su = (a) => Object.keys(sbS(MINE, a)).filter((k) => SB_ALL.includes(k) && (sbS(MINE, a)[k] || []).length).map((k) => k.toLowerCase());
+  /* t / s = NXS, tf / sx = nxs. nxs's times typed on the map stay as they are while nxs has no sign-up here */
+  try { let o = {}; try { o = JSON.parse(localStorage.getItem("nxs-ruins-times") || "{}") || {}; } catch (e) {}
+    const cur = o.w === sbWeek(), os = cur && Array.isArray(o.s) ? o.s : [], oldTf = cur && o.tf && typeof o.tf === "object" ? o.tf : cur && o.t && os.length ? Object.fromEntries(Object.entries(o.t).filter(([k]) => !os.includes(k))) : {};
+    const sx = su("x"), tf = sx.length ? low(sbFinal(MINE, "x")) : oldTf;
+    localStorage.setItem("nxs-ruins-times", JSON.stringify({ w: sbWeek(), t: low(sbFinal(MINE, "m")), tf, s: su("m"), sx })); } catch (e) {}
 }
-async function sbSync() {
-  const f = sbFinal(MINE); sbLocal();
-  try { if (OFFICER.timedFrom) await OFFICER.timedFrom("map", Object.entries(f).map(([k, v]) => ({ key: k.toLowerCase(), ev: "sanctuary-battle", label: k, at: sbFri() + (+v.slice(0, 2) * 60 + +v.slice(3)) * 60000 }))); } catch (e) {}
+async function sbSync(a = SBA) {
+  const f = sbFinal(MINE, a); sbLocal();
+  try { if (OFFICER.timedFrom) await OFFICER.timedFrom(a === "x" ? "mapx" : "map", Object.entries(f).map(([k, v]) => ({ key: k.toLowerCase(), ev: "sanctuary-battle", label: k + (a === "x" ? " (nxs)" : ""), at: sbFri() + (+v.slice(0, 2) * 60 + +v.slice(3)) * 60000 }))); } catch (e) {}
 }
 /* 👥 sharing (Sherry 2026-12-02): a note goes to chosen officers (👁️ see / ✏️ edit); the Sanctuary Battle sign-up only to see and copy.
    What others shared with this person comes with the page (SHARED = [{ from, name, items, sb }]). */
@@ -349,9 +356,9 @@ const shPick = (cur, attr) => TEAM.length ? `<details class="ws-sh"${Object.keys
 function sharedCard() {
   if (!SHARED.length) return "";
   const ro = RO();
-  return `<div class="card" id="ws_shared"><h2>${esc(t("shT"))}</h2>${SHARED.map((g) => { const x2 = g.sb ? sbTexts({ sb: g.sb }) : null;
+  return `<div class="card" id="ws_shared"><h2>${esc(t("shT"))}</h2>${SHARED.map((g) => { const x2 = g.sb ? sbTexts({ sb: g.sb }, "m") : null, x3 = g.sb ? sbTexts({ sb: g.sb }, "x") : null;
     const msg = (txt, k) => txt ? `<div class="ws-cp" dir="ltr">${esc(txt)}</div><button type="button" class="btn small" data-ssb="${esc(g.from)}|${k}">${esc(t("cpBtn"))}</button>` : "";
-    return `<div class="ws-shg"><h3>${esc(g.name)}</h3>${x2 && (x2.su || x2.fi) ? `<div class="ws-evd"><span class="ws-k">${esc(t("shSb"))}</span>${msg(x2.su, "su")}${msg(x2.fi, "fi")}</div>` : ""}
+    return `<div class="ws-shg"><h3>${esc(g.name)}</h3>${x2 && (x2.su || x2.fi) ? `<div class="ws-evd"><span class="ws-k">${esc(t("shSb"))}</span>${msg(x2.su, "su")}${msg(x2.fi, "fi")}</div>` : ""}${x3 && (x3.su || x3.fi) ? `<div class="ws-evd"><span class="ws-k">${esc(t("shSb"))} · nxs</span>${msg(x3.su, "xsu")}${msg(x3.fi, "xfi")}</div>` : ""}
       ${g.items.map((x) => SHED && SHED.from === g.from && SHED.id === x.id
         ? `<div class="ws-it" style="display:block"><textarea class="inp" id="ws_shText" rows="${x.cp ? 6 : 2}" style="width:100%;box-sizing:border-box;font-size:16px">${esc(x.text)}</textarea><div class="row" style="gap:8px;margin-top:6px"><button type="button" class="btn primary small" id="ws_shSave">${esc(t("save"))}</button><button type="button" class="btn small" id="ws_shCancel">${esc(t("cancel"))}</button></div></div>`
         : `<div class="ws-it${x.done ? " done" : ""}"><div class="ws-tx" style="flex:1">${shTx(g, x)}${x.ev ? ` <span class="ws-tag">${esc(evName(x.ev))}</span>` : ""}${x.note ? `<small>${esc(x.note)}</small>` : ""}</div>${x.edit && !ro ? `<span class="ws-bt"><button type="button" class="btn small" data-shed="${esc(g.from)}|${esc(x.id)}">${t("edit")}</button></span>` : ""}</div>`).join("")}</div>`; }).join("")}</div>`;
@@ -405,6 +412,22 @@ function formHtml() {
     ${f(t("note"), `<textarea class="inp" id="wf_note" rows="2">${esc(it.note || "")}</textarea>`)}
     <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button type="button" class="btn primary" id="wf_save">${esc(t("save"))}</button><button type="button" class="btn" id="wf_cancel">${esc(t("cancel"))}</button>${it.id ? `<button type="button" class="btn" data-del="${esc(it.id)}">${t("del")}</button>` : ""}<span class="msg" id="wf_msg"></span></div></div>`;
 }
+/* 📋 every event's to-dos in one list, Sparrow's page only (Sherry 2026-12-15: "I don't know how many to-dos there are or which steps changed") */
+function tdAllCard() {
+  let L = []; try { L = EV().list() || []; } catch (e) {}
+  const nameOf = (id) => (id === (OFFICER.user || {}).id ? (OFFICER.user || {}).name : (([...PEOPLE, ...OTHERS].find((o) => o.id === id) || {}).name || id));
+  const who = (k) => { const ids = Object.keys(OWNERS).filter((u) => (OWNERS[u] || []).includes(k)); if (MYEV.includes(k) && OFFICER.user && !ids.includes(OFFICER.user.id)) ids.unshift(OFFICER.user.id); return ids.map(nameOf); };
+  const tx = (x) => x[lang] || x.en || x.zh || OFFICER_LANGS.map((l) => x[l]).find(Boolean) || "";
+  const due = (n) => (n < 0 ? t("tdB").replace("{n}", -n) : n === 0 ? t("tdS") : t("tdA").replace("{n}", n));
+  const evs = L.filter((e) => (e.todo || []).length);
+  let h = `<div class="card" id="ws_tdall"><h2>${esc(t("tdAllT"))} (${evs.reduce((n, e) => n + e.todo.length, 0)})</h2><div class="muted ws-sub">${esc(t("tdAllSub"))}</div>`;
+  if (!evs.length) return h + `<div class="muted">${esc(t("tdAllEmpty"))}</div></div>`;
+  for (const e of evs) { const w = who(e.id);
+    h += `<div class="ws-ev"><div class="ws-evh"><b>${esc(evName(e.id))}</b> <span class="muted">· ${esc(w.length ? w.join(", ") : t("tdAllNone"))}</span></div>`
+      + (TDED === e.id ? "" : [...e.todo].sort((a, b) => (+a.due || 0) - (+b.due || 0)).map((x) => `<div class="ws-evt">· <span class="muted">${esc(due(+x.due || 0))}</span> ${esc(tx(x))}</div>`).join(""))
+      + tdBox(e.id) + `<div style="margin-top:4px">${tdBtn(e.id)}</div></div>`; }
+  return h + `</div>`;
+}
 function render() {
   const root = $("ws_root"); if (!root) return;
   if (OFFICER.previewAs && !isOwner()) { root.innerHTML = `<div class="card muted">${esc(t("pvNo"))}</div>`; return; }   // another admin previewing someone: never their own page dressed as the other person's (2026-12-02)
@@ -416,7 +439,7 @@ function render() {
   if (RO()) h += `<div class="card msg">${esc(t("ro").replace("{n}", ([...PEOPLE, ...OTHERS].find((o) => o.id === VIEW) || {}).name || ((OFFICER.perms.users || {})[VIEW] || {}).name || VIEW))}</div>`;
   h += `<div class="msg ${ERR ? "warn" : ""}" id="ws_msg">${esc(ERR)}</div>`;
   if (EDIT) h += formHtml();
-  else if (FULL()) h += todayCard(d) + evCard() + evnCard(d) + sbCard(d) + sharedCard() + peekCard(d) + outboxCard() + listCard(d, "proj", "ws_proj", t("proj")) + listCard(d, "q", "ws_q", t("q")) + listCard(d, "once", "ws_all", t("once")) + annCard(d);
+  else if (FULL()) h += todayCard(d) + (sbHot() ? sbCard(d) : "") + evCard() + evnCard(d) + (sbHot() ? "" : sbCard(d)) + tdAllCard() + sharedCard() + peekCard(d) + outboxCard() + listCard(d, "proj", "ws_proj", t("proj")) + listCard(d, "q", "ws_q", t("q")) + listCard(d, "once", "ws_all", t("once")) + annCard(d);
   else h += evCard() + evnCard(d) + sharedCard() + inboxCard() + peekCard(d) + annCard(d) + listCard(d, "once", "ws_all", t("notes"), true);
   root.innerHTML = h; ERR = "";
   /* ▾ every card folds: tap its title. Which ones are folded is remembered on this device only. (Sherry 2026-12-03: the page is long) */
@@ -445,7 +468,7 @@ function wire(d) {
     try { await navigator.clipboard.writeText(txt); b.textContent = t("copied"); } catch (e) { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); b.textContent = t("sel"); }
     setTimeout(() => { b.textContent = old; }, 1800); };
   on("[data-scp]", "onclick", (b) => { const [from, id] = b.dataset.scp.split("|"), g = SHARED.find((x) => x.from === from), x = g && g.items.find((y) => y.id === id); if (x) cpTo(b, b.dataset.ln != null ? String(x.text).split("\n").map((l) => l.trim()).filter(Boolean)[+b.dataset.ln] || "" : x.text); });
-  on("[data-ssb]", "onclick", (b) => { const [from, k] = b.dataset.ssb.split("|"), g = SHARED.find((x) => x.from === from); if (g && g.sb) { const x = sbTexts({ sb: g.sb }); cpTo(b, k === "su" ? x.su : x.fi); } });
+  on("[data-ssb]", "onclick", (b) => { const [from, k] = b.dataset.ssb.split("|"), g = SHARED.find((x) => x.from === from); if (g && g.sb) { const x = sbTexts({ sb: g.sb }, k[0] === "x" ? "x" : "m"), kk = k.replace(/^x/, ""); cpTo(b, kk === "su" ? x.su : x.fi); } });
   if (!RO()) {
     on("[data-shed]", "onclick", (b) => { const [from, id] = b.dataset.shed.split("|"); SHED = { from, id }; render(); });
     if ($("ws_shCancel")) $("ws_shCancel").onclick = () => { SHED = null; render(); };
@@ -456,15 +479,17 @@ function wire(d) {
     try { await navigator.clipboard.writeText(txt); b.textContent = t("copied"); } catch (e) { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); b.textContent = t("sel"); }
     setTimeout(() => { b.textContent = old; }, 1800); });
   if (!RO() && MINE) {
-    const sbTouch = () => { if (MINE.sb.w !== sbWeek()) { MINE.sb.w = sbWeek(); MINE.sb.f = {}; } };
-    on("[data-sbb]", "onclick", async (b) => { const k = b.dataset.sbb, s = MINE.sb.s; sbTouch();
-      if (s[k]) { delete s[k]; delete MINE.sb.f[k]; } else { s[k] = [...(s[MINE.sbLast] || s[Object.keys(s).pop()] || [])]; MINE.sbLast = k; }
+    const sbTouch = () => { if (MINE.sb.w !== sbWeek()) { MINE.sb.w = sbWeek(); MINE.sb.f = {}; MINE.sb.xf = {}; } MINE.sb.xs = MINE.sb.xs || {}; MINE.sb.xf = MINE.sb.xf || {}; };
+    const SS = () => (SBA === "x" ? MINE.sb.xs : MINE.sb.s), FF = () => (SBA === "x" ? MINE.sb.xf : MINE.sb.f);
+    on("[data-sba]", "onclick", (b) => { SBA = b.dataset.sba === "x" ? "x" : "m"; try { localStorage.setItem("nxs-ws-sba", SBA); } catch (e) {} render(); });
+    on("[data-sbb]", "onclick", async (b) => { const k = b.dataset.sbb; sbTouch(); const s = SS(), f = FF();
+      if (s[k]) { delete s[k]; delete f[k]; } else { s[k] = [...(s[MINE.sbLast] || s[Object.keys(s).pop()] || [])]; MINE.sbLast = k; }
       render(); await save(); sbLocal(); if (!s[k]) sbSync(); });
-    on("[data-sbh]", "onclick", async (b) => { const [k, x] = b.dataset.sbh.split("|"), s = MINE.sb.s; if (!s[k]) return; sbTouch(); MINE.sbLast = k;
-      s[k] = s[k].includes(x) ? s[k].filter((y) => y !== x) : [...s[k], x].sort(); const drop = MINE.sb.f[k] && !s[k].includes(MINE.sb.f[k]); if (drop) delete MINE.sb.f[k];
+    on("[data-sbh]", "onclick", async (b) => { const [k, x] = b.dataset.sbh.split("|"); sbTouch(); const s = SS(), f = FF(); if (!s[k]) return; MINE.sbLast = k;
+      s[k] = s[k].includes(x) ? s[k].filter((y) => y !== x) : [...s[k], x].sort(); const drop = f[k] && !s[k].includes(f[k]); if (drop) delete f[k];
       render(); await save(); sbLocal(); if (drop) sbSync(); });
-    on("[data-sbf]", "onclick", async (b) => { const [k, x] = b.dataset.sbf.split("|"); sbTouch(); if (MINE.sb.f[k] === x) delete MINE.sb.f[k]; else MINE.sb.f[k] = x; render(); await save(); sbSync(); });
-    on("[data-sbclr]", "onclick", async (b) => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "🧹 ?"; return; } MINE.sb = { w: sbWeek(), s: {}, f: {}, sh: MINE.sb.sh || [] }; render(); await save(); sbSync(); });
+    on("[data-sbf]", "onclick", async (b) => { const [k, x] = b.dataset.sbf.split("|"); sbTouch(); const f = FF(); if (f[k] === x) delete f[k]; else f[k] = x; render(); await save(); sbSync(); });
+    on("[data-sbclr]", "onclick", async (b) => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "🧹 ?"; return; } sbTouch(); if (SBA === "x") { MINE.sb.xs = {}; MINE.sb.xf = {}; } else { MINE.sb.s = {}; MINE.sb.f = {}; } render(); await save(); sbSync(); });
   }
   on("[data-tded]", "onclick", (b) => { TDED = b.dataset.tded; TDMSG = ""; render(); });
   { const box = document.querySelector("[data-tdbox]");

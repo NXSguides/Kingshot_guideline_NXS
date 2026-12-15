@@ -65,6 +65,8 @@ const FEATURES = [
   ["Events: 🕐 day timeline", /🕐 DAY TIMELINE \(2026-12-15/, /ev45: "🕐 Day timeline/],
   ["Events: 🎮 game calendar vs our list", /🎮 GAME CALENDAR VS OUR LIST \(2026-12-15/, /ev44: "🎮 Game calendar vs our list/],
   ["Events: 📋 event overview (no to-dos)", /📋 EVENT OVERVIEW \(2026-12-15/, /ev17: "📋 Event overview/],
+  ["Workspace: 🏯 sign-up for NXS or nxs, map marks it", /🏯 NXS \/ nxs \(2026-12-15\)/, /ws11: "🏯 NXS \/ nxs/],
+  ["Workspace: 📋 all event to-dos (Sparrow)", /📋 ALL EVENT TO-DOS \(2026-12-15/, /ws12: "📋 All event to-dos/],
   ["Workspace: ✏️ edit to-dos", /✏️ EDIT TO-DOS HERE \(2026-12-15/, /ws10: "✏️ Edit to-dos/],
   ["Events: 🪖 Officer Project Train Troops version", /🪖 OFFICER PROJECT VERSIONS \(2026-12-15/, /ev01: "[^\n]*🪖 on an Officer Project bar/],
   ["Events: 🎮 dates from the game calendar", /🎮 GAME CALENDAR \(2026-12-07/, /ev01: "[^\n]*🎮 bars and the dates of the big events/],
