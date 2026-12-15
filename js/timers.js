@@ -297,7 +297,11 @@
       if (seen.has(key)) continue; seen.add(key);
       out.push({ id: `adm-${key}`.slice(0, 40), at: x.due + h * 3600000, title: `🛠️ ${adminName(x, ev)}`, body: T("adminBody") });
     }
-    return out.filter((x) => x.at > now).sort((x, y) => x.at - y.at);
+    /* the same minute → one notification (Sherry 2026-12-15: "if they go out at the same time, merge them — don't send them all at once") */
+    const groups = new Map();
+    for (const x of out.filter((x) => x.at > now)) { const k = Math.floor(x.at / 60000); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); }
+    return [...groups.values()].map((g) => g.length === 1 ? g[0] : { id: `adm-g-${Math.floor(g[0].at / 60000)}`, at: g[0].at,
+      title: `🛠️ ${g.map((x) => x.title.replace(/^🛠️\s*/, "")).join(" · ")}`.slice(0, 90), body: g.map((x) => "• " + x.title.replace(/^🛠️\s*/, "")).join("\n").slice(0, 200) }).sort((x, y) => x.at - y.at);
   }
 
   /* "2:45:12", "45:00", "2h45m", "2h 45m 12s", "45m", "90" (minutes) → milliseconds */

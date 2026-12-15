@@ -19,6 +19,7 @@ const core = R("js/officer/core.js");
 const tabs = JSON.parse(core.match(/OFFICER\.PERM_TABS = (\[[^\]]*\])/)[1]).concat("perms");
 
 const FEATURES = [
+  ["Main ⏰: 🛠️ admin reminders at the same minute arrive as one", /SAME MINUTE → ONE NOTIFICATION \(2026-12-15/, /tm20: "🛠️ Admin reminders[^"]*one notification that lists them/],
   ["Map: target times become timed reminders; next target from there or from home", /⏰ TARGET TIMES BECOME REMINDERS \(2026-11-25[\s\S]*🧭 FROM ONE TARGET TO THE NEXT/, /mp66: "⏰ With ✏️ on 📅 Events/],
   ["Map: text for the game chat — time, target, km from HQ", /📣 TEXT FOR THE GAME CHAT \(2026-11-25/, /mp65: "📣 Text for the game chat/],
   ["Map: a new Sanctuary Battle season clears the Sanctuary / Fortress marks", /🏛️ NEW SEASON = CLEAN SLATE \(2026-11-25/, /A new season wipes these marks/],
