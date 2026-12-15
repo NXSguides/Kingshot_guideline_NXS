@@ -277,7 +277,7 @@ function whoTop() {
   document.body.dataset.who = w;
   const L = { zh: ["兩邊共用", "這頁目前是 NXS 的資料", "目前聯盟"], en: ["Shared by both", "NXS data on this page for now", "Current alliance"], pt: ["Das duas alianças", "Por enquanto, dados da NXS nesta página", "Aliança atual"], ar: ["مشترك بين التحالفين", "بيانات NXS فقط في هذه الصفحة حاليًا", "التحالف الحالي"], ko: ["두 연맹 공용", "이 페이지는 아직 NXS 데이터예요", "현재 연맹"] }[OFFICER.lang] || ["Shared by both", "NXS data on this page for now", "Current alliance"];
   const split = OFFICER.SPLIT_TABS.includes(k), only = OFFICER.NXS_ONLY_TABS.includes(k);
-  const chip = only ? (w === "f" ? L[1] : "") : split || sd ? "" : L[0];
+  const chip = only ? (w === "f" ? L[1] : "") : "";   // no "Shared by both" chip any more (Sherry 2026-12-16: not needed, saves a line); the NXS-only warning stays
   const sw = sd ? "" : `<span class="who-top who-${w}" role="group" aria-label="${L[2]}" title="${L[2]}"><span aria-hidden="true">🏰</span><button type="button" data-wt="m" class="${w === "m" ? "on" : ""}">NXS</button><button type="button" data-wt="f" class="${w === "f" ? "on" : ""}">nxs</button></span>`;
   el.hidden = !sees || (!sw && !chip);
   el.innerHTML = sw + (chip ? `<span class="who-chip${only ? " warn" : ""}">${chip}</span>` : "");
