@@ -1013,7 +1013,7 @@ function renderCal() {
     const ks = [...byK.keys()].filter((k) => grpOf(k) === g).sort((x, y) => order(x) - order(y) || byK.get(x)[0].st - byK.get(y)[0].st);
     if (!ks.length) continue;
     const lanes = [];   // each lane: the day columns taken [a, b) by its events
-    for (const k of ks) { const span = byK.get(k).map((r) => [col(r.st), Math.max(col(r.st) + 1, col(r.en)) + (isShort(r) ? 3 : 1)]);   // +1: a day's gap between bars
+    for (const k of ks) { const span = byK.get(k).map((r) => [col(r.st), Math.max(col(r.st) + 1, col(r.en)) + 1]);   // +1: a day's gap between bars
       let L = PTS_ROW.includes(k) ? lanes.find((l) => l.p1) || null : PTS_ROW2.includes(k) ? lanes.find((l) => l.p2) || null : k === "bear-hunt" ? null : lanes.find((l) => !l.bear && span.every(([a, b]) => l.used.every(([c, d]) => b <= c || d <= a)));
       if (!L) { L = { used: [], bars: [], bear: k === "bear-hunt", p1: PTS_ROW.includes(k), p2: PTS_ROW2.includes(k) }; lanes.push(L); }
       L.used.push(...span); L.bars.push(...byK.get(k).map(bar)); }
