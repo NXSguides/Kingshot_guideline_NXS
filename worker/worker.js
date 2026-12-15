@@ -1605,6 +1605,12 @@ export class PushTimers extends DurableObject {
   async rsBookmarks(t) { return { now: await this.ctx.storage.getCurrentBookmark(), old: await this.ctx.storage.getBookmarkForTime(t) }; }
   async rsGo(bm) { await this.ctx.storage.onNextSessionRestoreBookmark(bm); this.ctx.abort(); }
   rsAtt() { return [...this.sql.exec(`SELECT id, data, at FROM att`)]; }
+  /* 🗂️ one person's workspace at the earlier point → its items missing now go back in (counts only in the status; the content never leaves the Worker) */
+  rsWsGet(uid) { return this.kvGet("ws:" + uid); }
+  rsWsPut(uid, old) { const cur = this.kvGet("ws:" + uid); if (!old || !cur) return { back: 0, kept: 0, out: [] };
+    const have = new Set((cur.items || []).map((x) => x && x.id)), add = (old.items || []).filter((x) => x && x.id && !have.has(x.id));
+    if (add.length) { cur.items = [...(cur.items || []), ...add]; cur.rev = (+cur.rev || 0) + 1; cur.at = Date.now(); this.kvSet("ws:" + uid, cur); }
+    return { back: add.length, kept: 0, out: [] }; }
   /* last resort: put every table back from the copy taken just before (only if coming back failed) */
   rsLoad(dump) { for (const [t, rows] of Object.entries(dump)) { this.sql.exec(`DELETE FROM "${t}"`); for (const r of rows) { const k = Object.keys(r); if (!k.length) continue; this.sql.exec(`INSERT INTO "${t}" (${k.map((x) => `"${x}"`).join(",")}) VALUES (${k.map(() => "?").join(",")})`, ...k.map((x) => r[x])); } } return true; }
   /* lists from the earlier point: missing now → put back; same id but another title / date now (overwritten) → kept as a backup ("rescue:<time>") for 🗄️ Restore */
@@ -2945,7 +2951,7 @@ async function opLiveFetch(env) {
    lock writes (KV "rescue-lock", every POST answers 503 and reminders wait) → copy every table to KV → note "now" → roll the storage back to RESCUE.t →
    read the attendance lists → roll forward to "now" → check every table matches the copy (if not: roll to "now" again, then put the copy back) →
    lists missing now go back in, overwritten ones are kept for 🗄️ Restore → unlock. Status (counts and list titles only, no names) in KV "rescue-status", GET /rescue-status. */
-const RESCUE = { id: "2026-12-08a", t: Date.parse("2026-11-08T12:00:00Z") };
+const RESCUE = { id: "2026-12-15ws", t: Date.parse("2026-12-15T11:20:00Z"), ws: ADMIN_IDS[0] };   // 2026-12-15: Sparrow's workspace notes deleted from 📝 "My own things" (they were the same notes as 📝 event notes) — notes missing now go back in; nothing else changes. Earlier run: "2026-12-08a" (attendance, 2026-11-08 12:00)
 async function attRescue(env) {
   if (!RESCUE.id || !env.LIMITS || !env.TIMERS) return;
   const st0 = await env.LIMITS.get("rescue-status", "json"); if (st0 && st0.id === RESCUE.id && st0.step !== "start") return;
@@ -2965,13 +2971,13 @@ async function attRescue(env) {
   } catch (e) { await ok({ step: "stopped", rolledBack: false, err: String(e && e.message || e).slice(0, 300) }); await env.LIMITS.delete("rescue-lock"); return; }
   let rows = null, err = "";
   try { await stub().rsGo(bm.old); } catch (e) {}
-  try { rows = await stub().rsAtt(); } catch (e) { err = "read: " + (e && e.message); }
+  try { rows = RESCUE.ws ? await stub().rsWsGet(RESCUE.ws) : await stub().rsAtt(); } catch (e) { err = "read: " + (e && e.message); }
   for (let i = 0; i < 3; i++) { try { await stub().rsGo(bm.now); } catch (e) {} let back = false; try { back = same(await stub().rsSig(), sig); } catch (e) {} if (back) break; }
   let back = false; try { back = same(await stub().rsSig(), sig); } catch (e) {}
   let loaded = false;
   if (!back) { try { loaded = await stub().rsLoad(dump); back = same(await stub().rsCounts(), counts); } catch (e) { err += " load: " + (e && e.message); } }
   let res = { back: 0, kept: 0, out: [] };
-  if (back && rows) { try { res = await stub().rsPut(rows, "rescue:" + new Date(RESCUE.t).toISOString()); } catch (e) { err += " put: " + (e && e.message); } }
-  await ok({ step: "done", returned: back, fromCopy: loaded, oldLists: rows ? rows.length : null, put: res.back, kept: res.kept, lists: res.out, err: err.slice(0, 300) });
+  if (back && rows) { try { res = RESCUE.ws ? await stub().rsWsPut(RESCUE.ws, rows) : await stub().rsPut(rows, "rescue:" + new Date(RESCUE.t).toISOString()); } catch (e) { err += " put: " + (e && e.message); } }
+  await ok({ step: "done", returned: back, fromCopy: loaded, oldLists: rows ? (RESCUE.ws ? (rows.items || []).length : rows.length) : null, put: res.back, kept: res.kept, lists: res.out, err: err.slice(0, 300) });
   await env.LIMITS.delete("rescue-lock");
 }
