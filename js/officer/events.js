@@ -1017,8 +1017,8 @@ function renderCal() {
     if (!ks.length) continue;
     const lanes = [];   // each lane: the day columns taken [a, b) by its events
     for (const k of ks) { const span = byK.get(k).map((r) => [col(r.st), Math.max(col(r.st) + 1, col(r.en)) + (isShort(r) ? 3 : 1)]);   // +1: a day's gap between bars
-      let L = PTS_ROW.includes(k) ? lanes[0] || null : PTS_ROW2.includes(k) ? lanes.find((l) => l.p2) || null : k === "bear-hunt" ? null : lanes.find((l) => !l.bear && span.every(([a, b]) => l.used.every(([c, d]) => b <= c || d <= a)));
-      if (!L) { L = { used: [], bars: [], bear: k === "bear-hunt", p2: PTS_ROW2.includes(k) }; lanes.push(L); }
+      let L = PTS_ROW.includes(k) ? lanes.find((l) => l.p1) || null : PTS_ROW2.includes(k) ? lanes.find((l) => l.p2) || null : k === "bear-hunt" ? null : lanes.find((l) => !l.bear && span.every(([a, b]) => l.used.every(([c, d]) => b <= c || d <= a)));
+      if (!L) { L = { used: [], bars: [], bear: k === "bear-hunt", p1: PTS_ROW.includes(k), p2: PTS_ROW2.includes(k) }; lanes.push(L); }
       L.used.push(...span); L.bars.push(...byK.get(k).map(bar)); }
     evRows += lanes.map((l, i) => `<div class="cr${g === "game" ? " cgame" : ""}"><span class="cn${i ? "" : " cgn"}">${i ? (l.bear ? esc(evName("bear-hunt")) : "") : `${icon} ${esc(txt)}`}</span>${l.bars.join("")}</div>`).join("");
   }
