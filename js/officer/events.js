@@ -616,7 +616,7 @@ const OV = {
   "swordland-showdown": { all: { zh: "軍團報名、排表；戰鬥 60 分鐘。", en: "Legion sign-up and the battle table; the battle lasts 60 minutes." } },
   "tri-alliance-clash": { all: { zh: "自動戰鬥、一對一，60 分鐘。", en: "Auto battles, one against one, 60 minutes." } },
   "eternity-reach": { all: { zh: "個人活動，30 分鐘。", en: "A personal event, 30 minutes." } },
-  "sanctuary-battle": { all: { zh: "宣戰、爭奪遺跡和要塞。", en: "Declare war and fight for Sanctuaries and Fortresses." } },
+  "sanctuary-battle": { all: { zh: "爭奪遺跡要塞。", en: "Fight for Sanctuaries and Fortresses." } },
   "castle-battle": { all: { zh: "王城戰 12:00–17:00 UTC。", en: "Castle Battle 12:00–17:00 UTC." } },
   "alliance-championship": { days: [
     { zh: "報名、調整出戰部隊。", en: "Sign-up; set the troops." },
