@@ -563,6 +563,8 @@ function gameRunsOf(e) {   // the real runs of one of our events, oldest first: 
     for (const r of g.runs || []) { const st = utcDay(r[0] * 1000) + m.shift * DAY; out.push({ st, en: m.shift && e.days > 0 ? st + e.days * DAY : Math.ceil(r[1] * 1000 / DAY) * DAY }); } }
   return out.sort((a, b) => a.st - b.st);
 }
+const GAME_FROM = Date.UTC(2026, 11, 7);   // first day the daily game-calendar job covered
+const GAME_ONLY = new Set(["wavebound-voyage"]);
 const gameKnownTo = () => (GAME && GAME.updated ? utcDay(Date.parse(GAME.updated)) + 3 * DAY : -Infinity);   // the game calendar shows at least this far ahead
 function gameExtras(from, to) {   // events in the game calendar that are not on our list: shown on the strip only
   if (!GAME || !GAME.events || !LIST) return [];
@@ -582,6 +584,7 @@ function runs(from, to) {
       for (;; n++) {
         const st = anchor + n * e.every * DAY;
         if (st >= to || st >= first - 3 * DAY) break;
+        if (GAME_ONLY.has(e.id) && st >= GAME_FROM && st <= gameKnownTo()) continue;   // the game renames it every run: on days its calendar covers, only the game can say it is on
         const en = st + e.days * DAY;
         if (en > from) out.push({ k: e.id, st, en, days: e.days });
       }
