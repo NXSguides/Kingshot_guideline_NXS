@@ -1147,7 +1147,7 @@
   #pg-board .bd-warn { font-size: 12px; color: #d9822b; }
   /* phone: you (avatar · name · log out) on its own line, the buttons below — one row was too crowded */
   @media (max-width: 600px) {
-    .shbar { gap: 6px; }
+    .shbar { gap: 6px; justify-content: flex-start; } .shbar #shBack, .shbar #shFwd { padding: 0 8px; }   /* ‹ 🏠 › ↻ 🔗 ◐ on the left, language on the right (Sherry 2026-12-16: refresh on the Home row) */
     .shbar .btn { padding: 0 10px; height: 34px; font-size: 13.5px; }
     .shbar #meBox, .shbar #meIn { order: -1; flex-basis: 100%; justify-content: flex-end; margin-left: 0 !important; }
     .shbar #meIn { flex-basis: auto; margin-left: auto !important; }
@@ -1450,7 +1450,7 @@
 </head>
 <body>
 <div class="wrap" id="main">
-  <div class="shbar"><button type="button" class="btn" id="shBack" disabled aria-label="Back">‹</button><a class="btn" href="./">🏠&nbsp;<span id="shHome"></span></a><button type="button" class="btn" id="shFwd" disabled aria-label="Forward">›</button><select class="btn" id="langBtn" aria-label="Language"><option value="zh">中文</option><option value="en">English</option><option value="pt">Português</option><option value="ar">العربية</option><option value="ko">한국어</option></select><button class="btn" id="themeBtn" title="Light / dark" aria-label="Light / dark">◐</button><button class="btn" id="copyUrlBtn" title="Copy link" aria-label="Copy link" hidden>🔗</button><button class="btn" id="reloadBtn" title="Refresh" aria-label="Refresh" hidden>↻</button><span id="whoTop" hidden></span><span id="meBox" hidden style="display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:13.5px"><img id="meAv" alt="" width="24" height="24" style="border-radius:50%" hidden><b id="meName"></b><button class="btn" id="meOut" style="padding:0 8px;font-size:12.5px;height:30px"></button></span><a class="btn" id="meIn" href="#" hidden style="margin-left:auto;font-size:12.5px;padding:0 8px;height:30px"></a></div>
+  <div class="shbar"><button type="button" class="btn" id="shBack" disabled aria-label="Back">‹</button><a class="btn" href="./">🏠&nbsp;<span id="shHome"></span></a><button type="button" class="btn" id="shFwd" disabled aria-label="Forward">›</button><button class="btn" id="reloadBtn" title="Refresh" aria-label="Refresh" hidden>↻</button><button class="btn" id="copyUrlBtn" title="Copy link" aria-label="Copy link" hidden>🔗</button><button class="btn" id="themeBtn" title="Light / dark" aria-label="Light / dark">◐</button><select class="btn" id="langBtn" style="margin-inline-start:auto" aria-label="Language"><option value="zh">中文</option><option value="en">English</option><option value="pt">Português</option><option value="ar">العربية</option><option value="ko">한국어</option></select><span id="whoTop" hidden></span><span id="meBox" hidden style="display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:13.5px"><img id="meAv" alt="" width="24" height="24" style="border-radius:50%" hidden><b id="meName"></b><button class="btn" id="meOut" style="padding:0 8px;font-size:12.5px;height:30px"></button></span><a class="btn" id="meIn" href="#" hidden style="margin-left:auto;font-size:12.5px;padding:0 8px;height:30px"></a></div>
   <nav class="tabs">
     <a href="#events" data-tab="events">📅 Events</a>
     <a href="#ws" data-tab="ws" id="wsTab" hidden>🗂️ My workspace</a>

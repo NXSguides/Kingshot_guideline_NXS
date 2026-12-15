@@ -1041,15 +1041,15 @@ function renderCal() {
   cal.appendChild(tb);
   const showTb = () => { tb.hidden = Math.abs(sc.scrollLeft - home) < COLW * 3; };
   sc.addEventListener("scroll", showTb, { passive: true }); showTb();
-  cal.querySelectorAll("[data-ms]").forEach((b) => b.onclick = () => {   // open the milestone list at that day
+  cal.querySelectorAll("[data-ms]").forEach((b) => b.onclick = () => { if (Date.now() - lpAt < 2500) return;   // open the milestone list at that day
     const d = $("msList"); d.open = true; const r = d.querySelector(`.ms-row[data-ms="${b.dataset.ms}"]`);
     if (r) { r.classList.remove("flash"); void r.offsetWidth; r.classList.add("flash"); r.scrollIntoView({ behavior: "smooth", block: "center" }); }
   });
   /* 📱 long-press a bar = the same details a mouse shows on hover (name · dates) (Sherry 2026-12-16) */
-  let lpT = 0, lpTip = null, lpDone = false;
+  let lpT = 0, lpTip = null, lpDone = false, lpAt = 0;   // lpAt: when a long-press showed its box — the tap that follows it is ignored (Sherry 2026-12-16)
   const lpHide = () => { clearTimeout(lpT); if (lpTip) { lpTip.remove(); lpTip = null; } };
   cal.querySelectorAll("[data-cal][title], [data-ms][title]").forEach((b) => {
-    b.addEventListener("touchstart", (e) => { lpDone = false; lpHide(); lpT = setTimeout(() => { lpDone = true;
+    b.addEventListener("touchstart", (e) => { lpDone = false; lpAt = 0; lpHide(); lpT = setTimeout(() => { lpDone = true; lpAt = Date.now();
       lpTip = document.createElement("div"); lpTip.className = "cal-tip"; lpTip.textContent = b.title; document.body.appendChild(lpTip);
       const r = b.getBoundingClientRect(), w = lpTip.offsetWidth; lpTip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px"; lpTip.style.top = Math.max(8, r.top - lpTip.offsetHeight - 6) + "px"; }, 450); }, { passive: true });
     b.addEventListener("touchmove", lpHide, { passive: true });
@@ -1057,7 +1057,8 @@ function renderCal() {
     b.addEventListener("contextmenu", (e) => { if (lpDone) e.preventDefault(); });
   });
   sc.addEventListener("scroll", lpHide, { passive: true });
-  cal.querySelectorAll("[data-cal]").forEach((b) => b.onclick = () => {
+  const lpJust = () => Date.now() - lpAt < 2500;
+  cal.querySelectorAll("[data-cal]").forEach((b) => b.onclick = (ev) => { if (lpJust()) { ev.preventDefault(); return; }
     const id = b.dataset.cal, st = Number(b.dataset.st);
     {   // the run is in the week shown below → its overview card
       const card = ROOT.querySelector(`.todo[data-ev="${CSS.escape(id)}"][data-st~="${st}"]`);
