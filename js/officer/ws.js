@@ -132,7 +132,8 @@ function dutyLocal(x) {
 const daysOf = (it) => !it || !it.ev || it.k === "event" ? [] : Array.isArray(it.days) ? it.days.map(Number).filter(isFinite) : it.due != null && isFinite(+it.due) ? [Number(it.due)] : [];
 const daysIn = (v) => [...new Set(String(v || "").split(/[^\d-]+/).filter((x) => x !== "" && x !== "-" && isFinite(+x)).map((x) => Math.max(-7, Math.min(30, Math.round(+x) - 1))))].sort((a, b) => a - b).slice(0, 10);
 const tdSpanW = (x) => { const n = Math.round(+x.span || 1); return n >= 2 && n <= 7 ? n : 1; };   // 📆 several days in a row: each day its own to-do (id "-d2"…, as on the 📅 Events tab)
-const todosOn = (r, day, en) => { const e = evList().find((x) => x.id === r.k); return ((e && e.todo) || []).map((x, i) => ({ x, i, j: Math.round((day - r.st) / DAY) - (Number(x.due) || 0) })).filter(({ x, j }) => j >= 0 && j < tdSpanW(x)).map(({ x, i, j }) => ({ at: x.at || "", txt: todoTxt(x, en), id: `${r.k}-${iso(r.st)}-${i}${j ? "-d" + (j + 1) : ""}` })).filter((x) => x.txt && forMe(r.k, x.txt)).sort((a, b) => (a.at || "99") < (b.at || "99") ? -1 : 1); };
+const tdDaysW = (x) => [...new Set([Math.round(+x.due || 0), ...(Array.isArray(x.also) ? x.also : []).map((n) => Math.round(+n)).filter(isFinite)])].sort((a, b) => a - b);   // 📅 the same to-do on separate days ("-x<d>" ids, as on 📅 Events)
+const todosOn = (r, day, en) => { const e = evList().find((x) => x.id === r.k), n = Math.round((day - r.st) / DAY); return ((e && e.todo) || []).flatMap((x, i) => tdDaysW(x).map((d) => ({ x, i, d, j: n - d }))).filter(({ x, j }) => j >= 0 && j < tdSpanW(x)).map(({ x, i, d, j }) => ({ at: x.at || "", txt: todoTxt(x, en), id: `${r.k}-${iso(r.st)}-${i}${d !== Math.round(+x.due || 0) ? "-x" + d : ""}${j ? "-d" + (j + 1) : ""}` })).filter((x) => x.txt && forMe(r.k, x.txt)).sort((a, b) => (a.at || "99") < (b.at || "99") ? -1 : 1); };
 /* a to-do that names one part of an event (BT1 / BT2 / BT3, lane L1 / L2) is for the person whose part of that event names it:
    someone with "BT2" in their Bear Hunt part does not get the BT1 and BT3 lines. A part that names none of them → everything shows. (Sherry 2026-12-03) */
 const PARTS_RE = /\b(BT[1-3]|L[12])\b/g;
@@ -436,7 +437,7 @@ function tdAllCard() {
   if (!evs.length) return h + `<div class="muted">${esc(t("tdAllEmpty"))}</div></div>`;
   for (const e of evs) { const w = who(e.id);
     h += `<div class="ws-ev"><div class="ws-evh"><b>${esc(evName(e.id))}</b> <span class="muted">· ${esc(w.length ? w.join(", ") : t("tdAllNone"))}</span></div>`
-      + (TDED === "all:" + e.id ? "" : [...e.todo].sort((a, b) => (+a.due || 0) - (+b.due || 0)).map((x) => `<div class="ws-evt">· <span class="muted">${esc(due(+x.due || 0))}${tdSpanW(x) > 1 ? " · " + esc(t("tdSpan").replace("{n}", tdSpanW(x))) : ""}</span> ${esc(tx(x))}</div>`).join(""))
+      + (TDED === "all:" + e.id ? "" : [...e.todo].sort((a, b) => (+a.due || 0) - (+b.due || 0)).map((x) => `<div class="ws-evt">· <span class="muted">${esc(tdDaysW(x).map(due).join("、"))}${tdSpanW(x) > 1 ? " · " + esc(t("tdSpan").replace("{n}", tdSpanW(x))) : ""}</span> ${esc(tx(x))}</div>`).join(""))
       + tdBox(e.id, "all:") + `<div class="row" style="margin-top:4px;gap:6px;flex-wrap:wrap">${tdBtn(e.id, "all:")}</div></div>`; }
   return h + `</div>`;
 }
