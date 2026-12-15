@@ -531,7 +531,7 @@ window.addEventListener("hashchange", showTab);
   let cur = 0, top = 0;   // a hash with no number yet = a new entry (it also drops anything ahead of it)
   const st = () => (history.state && typeof history.state.ix === "number" ? history.state.ix : null);
   try { top = +sessionStorage.getItem("nxs-nav-top") || 0; } catch (e) {}
-  const show = () => { b.hidden = !(cur > 0); if (f) f.hidden = !(cur < top); try { sessionStorage.setItem("nxs-nav-top", top); } catch (e) {} };
+  const show = () => { b.disabled = !(cur > 0); if (f) f.disabled = !(cur < top); try { sessionStorage.setItem("nxs-nav-top", top); } catch (e) {} };
   const mark = () => { const s = st(); if (s != null) cur = s; else { cur++; top = cur; try { history.replaceState({ ...(history.state || {}), ix: cur }, ""); } catch (e) {} }
     show(); };
   if (st() == null) { try { history.replaceState({ ...(history.state || {}), ix: 0 }, ""); } catch (e) {} top = 0; } else cur = st();

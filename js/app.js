@@ -1006,9 +1006,9 @@ function renderGuideRow() {
   keys.forEach((k) => { const grp = guideGroupOf(k); if (grp) members[grp].push(k); });
 
   let html = `<div class="guide-groups">`;
-  if (keys.includes(HOME_GUIDE)) html += `<span class="nav-trio" id="navTrio"><button type="button" class="guide-chip nav-arrow" aria-label="Back" onclick="history.back()"${navCur > 0 ? "" : " hidden"}>‹</button>`
+  if (keys.includes(HOME_GUIDE)) html += `<span class="nav-trio" id="navTrio"><button type="button" class="guide-chip nav-arrow" aria-label="Back" onclick="history.back()"${navCur > 0 ? "" : " disabled"}>‹</button>`
     + guideChipHtml(HOME_GUIDE).replace('class="guide-chip', 'class="guide-chip guide-home')
-    + `<button type="button" class="guide-chip nav-arrow" aria-label="Forward" onclick="history.forward()"${navCur < navTop ? "" : " hidden"}>›</button></span>`;
+    + `<button type="button" class="guide-chip nav-arrow" aria-label="Forward" onclick="history.forward()"${navCur < navTop ? "" : " disabled"}>›</button></span>`;
   TOP_GUIDES.forEach((k) => { if (keys.includes(k)) html += guideChipHtml(k); });
   for (const id of ["events", "growth"]) {
     if (!members[id].length) continue;
