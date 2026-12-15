@@ -993,8 +993,11 @@ function renderCal() {
   /* one row per event, always the same row (Sherry 2026-12-15: "it looks messy" — the same event used to jump between rows), in groups:
      ⚔️ battles · 🤝 alliance · 🎁 everything else · 🎮 only in the game calendar. The name sits in a column that stays put while you scroll; bars carry no text. */
   const CAL_GRP = [["fight", "⚔️", ["kvk", "castle-battle", "swordland-showdown", "tri-alliance-clash", "sanctuary-battle", "viking-vengeance", "all-out", "cesares-fury", "blizzard-brawl"]],
-    ["ally", "🤝", ["alliance-championship", "alliance-mobilization", "bear-hunt"]],
-    ["pts", "📈", ["strongest-governor", "alliance-brawl"]]];   // a week of daily point tasks; they never overlap, so they share one row (Sherry 2026-12-15)
+    ["ally", "🤝", ["alliance-championship", "bear-hunt"]],
+    /* 📈 point events (Sherry 2026-12-15): the three point weeks of the 4-week cycle take turns on ONE row (KvK prep is the 4th, kept with KvK);
+       Officer Project and Armament Competition (2 days each, inside those weeks) share the second row */
+    ["pts", "📈", ["strongest-governor", "alliance-brawl", "alliance-mobilization", "officer-project", "armament-competition"]]];
+  const PTS_ROW = ["strongest-governor", "alliance-brawl", "alliance-mobilization"], PTS_ROW2 = ["officer-project", "armament-competition"];
   const byK = new Map();
   for (const r of [...runs(from, to), ...gameExtras(from, to)].sort((x, y) => x.st - y.st)) { if (!byK.has(r.k)) byK.set(r.k, []); byK.get(r.k).push(r); }
   const grpOf = (k) => k.startsWith("game:") ? "game" : (CAL_GRP.find((g) => g[2].includes(k)) || ["rest"])[0];
@@ -1014,8 +1017,8 @@ function renderCal() {
     if (!ks.length) continue;
     const lanes = [];   // each lane: the day columns taken [a, b) by its events
     for (const k of ks) { const span = byK.get(k).map((r) => [col(r.st), Math.max(col(r.st) + 1, col(r.en)) + (isShort(r) ? 3 : 1)]);   // +1: a day's gap between bars
-      let L = g === "pts" ? lanes[0] || null : k === "bear-hunt" ? null : lanes.find((l) => !l.bear && span.every(([a, b]) => l.used.every(([c, d]) => b <= c || d <= a)));
-      if (!L) { L = { used: [], bars: [], bear: k === "bear-hunt" }; lanes.push(L); }
+      let L = PTS_ROW.includes(k) ? lanes[0] || null : PTS_ROW2.includes(k) ? lanes.find((l) => l.p2) || null : k === "bear-hunt" ? null : lanes.find((l) => !l.bear && span.every(([a, b]) => l.used.every(([c, d]) => b <= c || d <= a)));
+      if (!L) { L = { used: [], bars: [], bear: k === "bear-hunt", p2: PTS_ROW2.includes(k) }; lanes.push(L); }
       L.used.push(...span); L.bars.push(...byK.get(k).map(bar)); }
     evRows += lanes.map((l, i) => `<div class="cr${g === "game" ? " cgame" : ""}"><span class="cn${i ? "" : " cgn"}">${i ? (l.bear ? esc(evName("bear-hunt")) : "") : `${icon} ${esc(txt)}`}</span>${l.bars.join("")}</div>`).join("");
   }
