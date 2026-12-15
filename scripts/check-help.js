@@ -19,7 +19,7 @@ const core = R("js/officer/core.js");
 const tabs = JSON.parse(core.match(/OFFICER\.PERM_TABS = (\[[^\]]*\])/)[1]).concat("perms");
 
 const FEATURES = [
-  ["Calendar strip: one row per event, grouped, sticky names", /📅 CALENDAR STRIP, ONE ROW PER EVENT/, /ev01: "[^\n]*One row per event/],
+  ["Calendar strip: one row per event, grouped, sticky names", /📅 CALENDAR STRIP, ONE ROW PER EVENT/, /ev01: "[^\n]*One row per event, always the same row/],
   ["Events tab tidied: overview + guides in one, settings folded, no timed card", /🧹 EVENTS TAB TIDIED/, /ev49: "⚙️ Settings/],
   ["My workspace: 2nd tab + red count + strip on Events", /🔴 MY WORKSPACE, EASIER TO SEE/, /ev47: "🗂️ When something is waiting/],
   ["Site top row: ‹ 🏠 › back / forward", /‹ 🏠 › BACK \/ HOME \/ FORWARD/, /nv01: "‹ 🏠 ›: ‹ goes back/],
