@@ -1011,6 +1011,7 @@
   .vw-row span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .vw-row i { display: block; height: 3px; background: var(--accent); border-radius: 2px; margin-top: 3px; opacity: .7; }
   #wsTab[data-n]::after { content: attr(data-n); display: inline-block; min-width: 18px; padding: 0 5px; margin-inline-start: 6px; border-radius: 9px; background: #d9534f; color: #fff; font-size: 12px; line-height: 18px; text-align: center; font-weight: 700; }
+  #evSet > details.card, #evSet > .card { box-shadow: none; margin: 10px 0 0; } #evOther > summary { cursor: pointer; font-weight: 600; } .ov-ig > summary { cursor: pointer; font-size: 13.5px; margin-top: 6px; }
   .ws-strip { display: block; margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--accent, #c0632b); background: color-mix(in srgb, var(--accent, #c0632b) 12%, transparent); color: inherit; text-decoration: none; font-weight: 600; } .ws-strip[hidden] { display: none; }
   #shBack:disabled, #shFwd:disabled { opacity: .35; cursor: default; }
   .shbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }
@@ -1513,7 +1514,19 @@
       <div class="muted msg" data-t="calNote"></div>
       <details class="ms-list" id="msList"><summary></summary><div></div></details>
     </div>
-    <details class="card lim-card" id="gcCard" hidden><summary></summary><div></div></details>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0" data-t="todoTitle"></h2><button class="btn primary small" id="addEv" data-t="addEv"></button></div>
+      <div class="weeknav">
+        <button class="btn" id="thisW" data-t="thisWeek"></button>
+        <button class="btn" id="nextW" data-t="nextWeek"></button>
+        <div class="lbl" id="weekLbl"></div>
+      </div>
+      <div id="drWarn" class="msg warn" hidden style="margin:6px 0"></div>
+      <div id="todos"></div>
+      <details id="evOther" style="margin-top:10px"><summary id="evOtherT"></summary><div id="evList"></div></details>
+      <div class="msg" id="saveMsg"></div>
+      <div class="muted msg" data-t="todoNote"></div>
+    </div>
     <details class="card lim-card" id="anCard">
       <summary data-t="anTitle"></summary>
       <div class="muted" data-t="anNote" style="font-size:12.5px;margin:6px 0 10px"></div>
@@ -1521,6 +1534,13 @@
       <div id="anPick" style="margin-top:6px"></div>
       <textarea class="inp" id="anText" style="width:100%;box-sizing:border-box;min-height:200px;margin-top:8px;font:inherit;font-size:13.5px"></textarea>
       <div class="muted" id="anCount" style="font-size:12.5px;text-align:end"></div>
+    </details>
+    <details class="card lim-card" id="evSet"><summary id="evSetT"></summary>
+    <details class="card lim-card" id="etCard">
+      <summary data-t="etTitle"></summary>
+      <div class="muted" data-t="etNote" style="font-size:12.5px;margin:6px 0 10px"></div>
+      <div class="lim-grid" id="etGrid"></div>
+      <div class="row" style="margin-top:10px;gap:8px;align-items:center"><button class="btn primary" id="etSave" type="button" data-t="limSave"></button><span class="msg" id="etMsg"></span></div>
     </details>
     <details class="card lim-card" id="limCard">
       <summary data-t="limTitle"></summary>
@@ -1531,39 +1551,14 @@
       </div>
       <div class="row" style="margin-top:10px;gap:8px;align-items:center"><button class="btn primary" id="limSave" type="button" data-t="limSave"></button><span class="msg" id="limMsg"></span></div>
     </details>
-
-    <details class="card lim-card" id="etCard">
-      <summary data-t="etTitle"></summary>
-      <div class="muted" data-t="etNote" style="font-size:12.5px;margin:6px 0 10px"></div>
-      <div class="lim-grid" id="etGrid"></div>
-      <div class="row" style="margin-top:10px;gap:8px;align-items:center"><button class="btn primary" id="etSave" type="button" data-t="limSave"></button><span class="msg" id="etMsg"></span></div>
+    <details class="card lim-card" id="gcCard" hidden><summary></summary><div></div></details>
+    <div class="card" id="ev_ai"></div>
     </details>
 
-    <div class="card">
-      <h2 data-t="todoTitle"></h2>
-      <div class="weeknav">
-        <button class="btn" id="thisW" data-t="thisWeek"></button>
-        <button class="btn" id="nextW" data-t="nextWeek"></button>
-        <div class="lbl" id="weekLbl"></div>
-      </div>
-      <div id="drWarn" class="msg warn" hidden style="margin:6px 0"></div>
-      <div id="todos"></div>
-      <div class="muted msg" data-t="todoNote"></div>
-    </div>
-    <div class="card" id="ev_timed"></div>
-    <div class="card" id="ev_ai"></div>
 
 
 
-    <div class="card">
-      <div class="row" style="justify-content:space-between">
-        <h2 style="margin:0" data-t="mgrTitle"></h2>
-        <button class="btn primary small" id="addEv" data-t="addEv"></button>
-      </div>
-      <div class="muted msg" data-t="mgrNote"></div>
-      <div id="evList"></div>
-      <div class="msg" id="saveMsg"></div>
-    </div>
+
   </div>
 
   <div class="modal" id="editor" hidden>
