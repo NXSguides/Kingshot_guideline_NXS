@@ -13,11 +13,12 @@ const $ = (id) => document.getElementById(id);
 const esc = OFFICER.util.esc;
 const DAY = 86400000;
 let lang = OFFICER.lang || "en";
+let TDED = "", TDMSG = "";   // ✏️ the event whose to-dos are being edited here (2026-12-15)
 let D = null, MINE = null, VIEW = "", OTHERS = [], PEOPLE = [], OUT = {}, OWNERS = {}, INBOX = [], MYEV = [], MYPARTS = {}, MYDUTY = [], MYCO = {}, SHARED = [], TEAM = [], SHED = null, EDIT = null, ENEV = null, PICK = false, TO = "", BUSY = false, ERR = "";
 const T = {
   en: { title: "🗂️ My workspace", lead: "Only you can see this page. The site AI and Little Sparrow never read it.", leadO: "Sparrow can also open it (read only) to check that it works.",
     seeing: "Whose page", mine: "Mine", ro: "👁️ You are looking at {n}'s page. You can't change it.", utc: "UTC",
-    ev: "🎯 My events", evNone: "None of your events is running today or starts in the next 2 days.", evLater: "Later", evOther: "Also on today:", evPick: "✏️ Choose my events", evPickFor: "Tick the events this person is responsible for.", evNoPick: "No events chosen yet.",
+    tdEd: "✏️ Edit to-dos", tdAdd: "+ To-do", tdSave: "💾 Save to-dos", tdErr: "Could not save — try again (needs the officer GitHub key).", tdNone: "No to-dos yet.", ev: "🎯 My events", evNone: "None of your events is running today or starts in the next 2 days.", evLater: "Later", evOther: "Also on today:", evPick: "✏️ Choose my events", evPickFor: "Tick the events this person is responsible for.", evNoPick: "No events chosen yet.",
     duty: "📌 Standing duties", partPh: "their part of it (optional)", dutyPh: "Standing duties that are not an event — one per line",
     day: "Day {a} of {b}", starts: "starts in {n} d · {d}", ours: "our times", today: "Today", tomorrow: "Tomorrow",
     bearOn: "{b} is on the registration deadline day ({d}, our times {t}).", bearBefore: "{b} is the day before the registration deadline ({d}, our times {t}); none on the deadline day itself.",
@@ -28,7 +29,7 @@ const T = {
     needText: "Write what it is first.", needEv: "Pick an event.", saved: "Saved ✓", saving: "Saving…", conflict: "This page was changed on another device. It has been reloaded — do the change again.", fail: "Could not save. Try again.", loadFail: "Could not load the page." },
   zh: { title: "🗂️ 我的工作區", lead: "這一頁只有你自己看得到。網站 AI 和小麻雀都不會讀這裡的內容。", leadO: "Sparrow 也能打開（只能看），用來確認有沒有問題。",
     seeing: "看誰的", mine: "我的", ro: "👁️ 你正在看 {n} 的頁面，不能修改。", utc: "UTC",
-    ev: "🎯 我負責的活動", evNone: "今天和未來 2 天沒有你負責的活動。", evLater: "之後", evOther: "今天還有：", evPick: "✏️ 選擇我負責的活動", evPickFor: "勾選這個人負責的活動。", evNoPick: "還沒選活動。",
+    tdEd: "✏️ 編輯待辦", tdAdd: "＋ 待辦", tdSave: "💾 儲存待辦", tdErr: "沒有存成功，請再試一次（需要幹部的 GitHub 金鑰）。", tdNone: "還沒有待辦。", ev: "🎯 我負責的活動", evNone: "今天和未來 2 天沒有你負責的活動。", evLater: "之後", evOther: "今天還有：", evPick: "✏️ 選擇我負責的活動", evPickFor: "勾選這個人負責的活動。", evNoPick: "還沒選活動。",
     duty: "📌 固定職責", partPh: "負責的部分（可不填）", dutyPh: "不屬於活動的固定職責，一行一項",
     day: "第 {a} 天／共 {b} 天", starts: "{n} 天後開始 · {d}", ours: "我們的時間", today: "今天", tomorrow: "明天",
     bearOn: "{b}在報名截止當天（{d}，我們的時間 {t}）。", bearBefore: "{b}在報名截止前一天（{d}，我們的時間 {t}）；截止當天沒有熊。",
@@ -39,7 +40,7 @@ const T = {
     needText: "請先寫內容。", needEv: "請選一個活動。", saved: "已儲存 ✓", saving: "儲存中…", conflict: "這一頁在另一台裝置上改過，已重新載入，請再改一次。", fail: "儲存失敗，請再試一次。", loadFail: "讀取失敗。" },
   pt: { title: "🗂️ Meu espaço", lead: "Só você vê esta página. A IA do site e o Pardalzinho nunca leem o que está aqui.", leadO: "Sparrow também pode abrir (só leitura) para ver se funciona.",
     seeing: "Página de", mine: "Minha", ro: "👁️ Você está vendo a página de {n}. Não dá para mudar.", utc: "UTC",
-    ev: "🎯 Meus eventos", evNone: "Nenhum evento seu está ativo hoje nem começa nos próximos 2 dias.", evLater: "Depois", evOther: "Hoje também:", evPick: "✏️ Escolher meus eventos", evPickFor: "Marque os eventos pelos quais esta pessoa é responsável.", evNoPick: "Nenhum evento escolhido ainda.",
+    tdEd: "✏️ Editar tarefas", tdAdd: "+ Tarefa", tdSave: "💾 Salvar tarefas", tdErr: "Não foi possível salvar — tente de novo (precisa da chave do GitHub dos oficiais).", tdNone: "Ainda não há tarefas.", ev: "🎯 Meus eventos", evNone: "Nenhum evento seu está ativo hoje nem começa nos próximos 2 dias.", evLater: "Depois", evOther: "Hoje também:", evPick: "✏️ Escolher meus eventos", evPickFor: "Marque os eventos pelos quais esta pessoa é responsável.", evNoPick: "Nenhum evento escolhido ainda.",
     duty: "📌 Funções fixas", partPh: "a parte dela (opcional)", dutyPh: "Funções fixas que não são um evento — uma por linha",
     day: "Dia {a} de {b}", starts: "começa em {n} d · {d}", ours: "nossos horários", today: "Hoje", tomorrow: "Amanhã",
     bearOn: "{b} cai no dia do prazo de inscrição ({d}, nossos horários {t}).", bearBefore: "{b} é no dia antes do prazo de inscrição ({d}, nossos horários {t}); não há urso no dia do prazo.",
@@ -50,7 +51,7 @@ const T = {
     needText: "Escreva o que é primeiro.", needEv: "Escolha um evento.", saved: "Salvo ✓", saving: "Salvando…", conflict: "Esta página foi mudada em outro aparelho. Ela foi recarregada — faça a mudança de novo.", fail: "Não deu para salvar. Tente de novo.", loadFail: "Não deu para carregar a página." },
   ar: { title: "🗂️ مساحتي", lead: "أنت فقط ترى هذه الصفحة. ذكاء الموقع والعصفور الصغير لا يقرآن ما فيها أبدًا.", leadO: "يستطيع Sparrow فتحها أيضًا (للعرض فقط) للتأكد من أنها تعمل.",
     seeing: "صفحة مَن", mine: "صفحتي", ro: "👁️ أنت تشاهد صفحة {n}. لا يمكنك تعديلها.", utc: "UTC",
-    ev: "🎯 أحداثي", evNone: "لا يوجد حدث من أحداثك اليوم ولا يبدأ خلال اليومين القادمين.", evLater: "لاحقًا", evOther: "اليوم أيضًا:", evPick: "✏️ اختيار أحداثي", evPickFor: "ضع علامة على الأحداث التي يتولاها هذا الشخص.", evNoPick: "لم تُختر أحداث بعد.",
+    tdEd: "✏️ تعديل المهام", tdAdd: "+ مهمة", tdSave: "💾 حفظ المهام", tdErr: "تعذّر الحفظ — حاول مرة أخرى (يتطلب مفتاح GitHub للمسؤولين).", tdNone: "لا توجد مهام بعد.", ev: "🎯 أحداثي", evNone: "لا يوجد حدث من أحداثك اليوم ولا يبدأ خلال اليومين القادمين.", evLater: "لاحقًا", evOther: "اليوم أيضًا:", evPick: "✏️ اختيار أحداثي", evPickFor: "ضع علامة على الأحداث التي يتولاها هذا الشخص.", evNoPick: "لم تُختر أحداث بعد.",
     duty: "📌 مهام ثابتة", partPh: "الجزء الخاص به (اختياري)", dutyPh: "المهام الثابتة التي ليست حدثًا — واحدة في كل سطر",
     day: "اليوم {a} من {b}", starts: "يبدأ بعد {n} يوم · {d}", ours: "أوقاتنا", today: "اليوم", tomorrow: "غدًا",
     bearOn: "{b} في يوم انتهاء التسجيل ({d}، أوقاتنا {t}).", bearBefore: "{b} في اليوم السابق لانتهاء التسجيل ({d}، أوقاتنا {t})؛ لا دب في يوم الانتهاء.",
@@ -61,7 +62,7 @@ const T = {
     needText: "اكتب ما هو أولًا.", needEv: "اختر حدثًا.", saved: "تم الحفظ ✓", saving: "جارٍ الحفظ…", conflict: "تم تعديل هذه الصفحة من جهاز آخر. أُعيد تحميلها — أعد التعديل.", fail: "تعذّر الحفظ. حاول مرة أخرى.", loadFail: "تعذّر تحميل الصفحة." },
   ko: { title: "🗂️ 내 작업 공간", lead: "이 페이지는 본인만 볼 수 있어요. 사이트 AI와 작은 참새는 여기 내용을 읽지 않아요.", leadO: "Sparrow도 열어 볼 수 있어요(보기 전용). 문제가 없는지 확인하려는 거예요.",
     seeing: "누구 페이지", mine: "내 것", ro: "👁️ {n}의 페이지를 보고 있어요. 수정할 수 없어요.", utc: "UTC",
-    ev: "🎯 내 담당 이벤트", evNone: "오늘과 앞으로 2일 동안 담당 이벤트가 없어요.", evLater: "이후", evOther: "오늘 다른 이벤트:", evPick: "✏️ 내 담당 이벤트 고르기", evPickFor: "이 사람이 담당하는 이벤트에 체크하세요.", evNoPick: "아직 고른 이벤트가 없어요.",
+    tdEd: "✏️ 할 일 수정", tdAdd: "+ 할 일", tdSave: "💾 할 일 저장", tdErr: "저장하지 못했어요 — 다시 시도하세요 (간부 GitHub 키가 필요해요).", tdNone: "아직 할 일이 없어요.", ev: "🎯 내 담당 이벤트", evNone: "오늘과 앞으로 2일 동안 담당 이벤트가 없어요.", evLater: "이후", evOther: "오늘 다른 이벤트:", evPick: "✏️ 내 담당 이벤트 고르기", evPickFor: "이 사람이 담당하는 이벤트에 체크하세요.", evNoPick: "아직 고른 이벤트가 없어요.",
     duty: "📌 고정 담당", partPh: "맡은 부분 (선택)", dutyPh: "이벤트가 아닌 고정 담당 — 한 줄에 하나",
     day: "{b}일 중 {a}일차", starts: "{n}일 후 시작 · {d}", ours: "우리 시간", today: "오늘", tomorrow: "내일",
     bearOn: "{b}: 등록 마감일에 있어요 ({d}, 우리 시간 {t}).", bearBefore: "{b}: 등록 마감 전날에 있어요 ({d}, 우리 시간 {t}). 마감일에는 없어요.",
@@ -176,6 +177,12 @@ const evTask = (x, label) => { const on = evDone(x.id), tx = `${x.at ? `⏰ <b>$
 /* ---- cards ---- */
 /* 👥 the other officers on the same event and their part of it (Sherry 2026-12-02: "it should show who is responsible for which part") */
 const coHtml = (k) => { const L = MYCO[k] || []; return L.length ? `<details class="ws-co"><summary>👥 ${esc(L.map((x) => x.name).join(" · "))}</summary>${L.map((x) => `<div><b>${esc(x.name)}</b>${x.part ? `: ${esc(x.part)}` : ""}</div>`).join("")}</details>` : ""; };
+/* ✏️ an event's officer to-dos, edited here (Sherry 2026-12-15: the 📅 Events tab is an overview; to-dos are kept and edited in the workspace) */
+const TDE = () => { try { return EV().todoEd || null; } catch (e) { return null; } };
+const tdCan = () => !RO() && !!TDE() && TDE().can();
+const tdBtn = (k) => (tdCan() && TDED !== k ? `<button type="button" class="btn small" data-tded="${esc(k)}">${esc(t("tdEd"))}</button>` : "");
+const tdBox = (k) => (TDED === k && tdCan() ? `<div class="ws-tdbox" data-tdbox="${esc(k)}">${TDE().html(k) || `<div class="muted">${esc(t("tdNone"))}</div>`}</div>
+  <div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap"><button type="button" class="btn small" id="ws_tdAdd">${esc(t("tdAdd"))}</button><button type="button" class="btn primary small" id="ws_tdSave">${esc(t("tdSave"))}</button><button type="button" class="btn small" id="ws_tdCancel">${esc(t("cancel"))}</button><span class="msg">${esc(TDMSG)}</span></div>` : "");
 function evCard() {
   const today = utcDay(Date.now()), rs = near(MYEV), canPick = !RO() || isOwner();
   let h = `<div class="card" id="ws_mine"><h2>${esc(t("ev"))}</h2>`;
@@ -197,13 +204,13 @@ function evCard() {
     if (bl) h += `<div class="ws-evd">${esc(bl)}</div>`;
     const nt = evNotes.filter((x) => !daysOf(x).length), sn = evShared.filter(({ x }) => !daysOf({ ...x, k: "once" }).length);
     if (nt.length + sn.length) h += `<div class="ws-evd"><span class="ws-k">${esc(t("nEvNotes"))}</span>${nt.map(noteRow).join("")}${sn.map(shRow).join("")}</div>`;
-    h += `</div>`;
+    h += tdBox(r.k) + (tdBtn(r.k) ? `<div class="row" style="margin-top:4px">${tdBtn(r.k)}</div>` : "") + `</div>`;
   }
   if (!rs.length) h += `<div class="muted">${esc(MYEV.length ? t("evNone") : t("evNoPick"))}</div>`;
   /* the person's other events: when each one comes next, with their part of it */
   const seen = new Set(rs.map((r) => r.k)), later = [];
   for (const r of runsOf(today, today + 70 * DAY).sort((a, b) => a.st - b.st)) if (MYEV.includes(r.k) && !seen.has(r.k) && r.st > today) { seen.add(r.k); later.push(r); }
-  if (later.length) h += `<h3>${esc(t("evLater"))}</h3>` + later.map((r) => `<div class="ws-du"><b>${esc(md(r.st))}</b> ${esc(evName(r.k))}${MYPARTS[r.k] ? `<div class="ws-part">${esc(MYPARTS[r.k])}</div>` : ""}${coHtml(r.k)}</div>`).join("");
+  if (later.length) h += `<h3>${esc(t("evLater"))}</h3>` + later.map((r) => `<div class="ws-du"><b>${esc(md(r.st))}</b> ${esc(evName(r.k))} ${tdBtn(r.k)}${MYPARTS[r.k] ? `<div class="ws-part">${esc(MYPARTS[r.k])}</div>` : ""}${coHtml(r.k)}${tdBox(r.k)}</div>`).join("");
   const other = runsOf(today, today + DAY).filter((r) => r.st <= today && r.en > today && !MYEV.includes(r.k));
   if (other.length) h += `<div class="muted ws-other">${esc(t("evOther"))} ${esc([...new Set(other.map((r) => evName(r.k)))].join(" · "))}</div>`;
   if (MYDUTY.length) h += `<div id="ws_duty"><h3>${esc(t("duty"))}</h3>${MYDUTY.map((x) => `<div class="ws-du">· ${esc(x)}${dutyLocal(x)}</div>`).join("")}</div>`;
@@ -459,6 +466,12 @@ function wire(d) {
     on("[data-sbf]", "onclick", async (b) => { const [k, x] = b.dataset.sbf.split("|"); sbTouch(); if (MINE.sb.f[k] === x) delete MINE.sb.f[k]; else MINE.sb.f[k] = x; render(); await save(); sbSync(); });
     on("[data-sbclr]", "onclick", async (b) => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "🧹 ?"; return; } MINE.sb = { w: sbWeek(), s: {}, f: {}, sh: MINE.sb.sh || [] }; render(); await save(); sbSync(); });
   }
+  on("[data-tded]", "onclick", (b) => { TDED = b.dataset.tded; TDMSG = ""; render(); });
+  { const box = document.querySelector("[data-tdbox]");
+    if (box && TDE()) { TDE().wire(box);
+      if ($("ws_tdAdd")) $("ws_tdAdd").onclick = () => { const m = box.querySelector(".muted"); if (m) m.remove(); box.insertAdjacentHTML("beforeend", TDE().row(TDED)); };
+      if ($("ws_tdCancel")) $("ws_tdCancel").onclick = () => { TDED = ""; TDMSG = ""; render(); };
+      if ($("ws_tdSave")) $("ws_tdSave").onclick = async (ev) => { ev.target.disabled = true; const ok = await TDE().save(TDED, box); if (ok) { TDED = ""; TDMSG = ""; } else TDMSG = t("tdErr"); render(); }; } }
   on("input[data-evd]", "onchange", (el) => { try { EV().setDone && EV().setDone(el.dataset.evd, el.checked); } catch (e) {} render(); });
   on("[data-cp]", "onclick", async (b) => { const it = D.items.find((x) => x.id === b.dataset.cp); if (!it) return; const old = b.textContent;
     try { await navigator.clipboard.writeText(b.dataset.ln != null ? cpLines(it)[+b.dataset.ln] || "" : it.text); b.textContent = t("copied"); } catch (e) { const r = document.createRange(), box = b.previousElementSibling; r.selectNodeContents(box); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); b.textContent = t("sel"); }
