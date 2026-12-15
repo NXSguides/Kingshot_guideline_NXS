@@ -64,6 +64,7 @@ const FEATURES = [
   ["Heroes: ⚖️ compare two heroes", /⚖️ Compare two heroes \(🦸 Heroes tab, card after/, /⚖️ Compare two heroes: pick a troop slot/],
   ["Heroes: 🎯 second uses (joiners & side jobs)", /🎯 Second uses \(🦸 Heroes tab, card after/, /🎯 Second uses: a joiner only uses/],
   ["Events: a to-do links several in-game guides (ig list)", /ig can also be a LIST of guide titles/, /A task can link several guides \(ig as a list\)/],
+  ["Events: ⏰ alliance tag on a time", /🏷️ ALLIANCE TAG ON A TIME \(2026-12-15/, /ev15: "[^"]*13:00@1 NXS, 22:00@1 nxs/],
   ["Events: 📣 draft as a day-by-day timetable", /📅 ANNOUNCEMENT DRAFT DAY BY DAY \(2026-12-15/, /ev46: "📅 Day by day/],
   ["Events: 🕐 day timeline", /🕐 DAY TIMELINE \(2026-12-15/, /ev45: "🕐 Day timeline/],
   ["Events: 🎮 game calendar vs our list", /🎮 GAME CALENDAR VS OUR LIST \(2026-12-15/, /ev44: "🎮 Game calendar vs our list/],
