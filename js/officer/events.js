@@ -1079,7 +1079,11 @@ function renderTL() {
   for (const x of rows) {
     if (!nowShown && x.at > now) { html += `<div class="tl-now">▶ ${esc(tr("tlNow", { t: hm(now) }))}</div>`; nowShown = true; }
     const end = x.to || x.at, past = tlDay === 0 && end <= now, mid = tlDay === 0 && x.to && x.at <= now && now < x.to;
-    html += `<div class="tl-row${past ? " past" : ""}"><b class="tl-t">${hm(x.at)}${x.to ? "–" + hm(x.to) : ""}</b><span class="tl-x">${esc(x.txt)}</span><span class="muted tl-s">${tlDay === 0 ? esc(past ? tr("tlDone") : mid ? tr("tlLeft", { t: dur(x.to - now) }) : tr("tlIn", { t: dur(x.at - now) })) : ""}</span></div>`;
+    /* a span (Alliance Championship's 11-h lane-change window) also gets a bar over the 24-h day: where it sits, how much has gone, a tick at now
+       (Sherry 2026-12-15: "while the timeline runs it doesn't show that it takes up a long stretch") */
+    const pc = (t) => Math.max(0, Math.min(100, (t - d) / DAY * 100));
+    const bar = x.to ? `<div class="tl-bar"><i style="inset-inline-start:${pc(x.at)}%;width:${pc(x.to) - pc(x.at)}%"></i>${tlDay === 0 && now > x.at ? `<b style="inset-inline-start:${pc(x.at)}%;width:${pc(Math.min(now, x.to)) - pc(x.at)}%"></b>` : ""}${tlDay === 0 ? `<u style="inset-inline-start:${pc(now)}%"></u>` : ""}</div>` : "";
+    html += `<div class="tl-row${past ? " past" : ""}${mid ? " tl-mid" : ""}"><b class="tl-t">${hm(x.at)}${x.to ? "–" + hm(x.to) : ""}</b><span class="tl-x">${esc(x.txt)}</span><span class="muted tl-s">${tlDay === 0 ? esc(past ? tr("tlDone") : mid ? tr("tlLeft", { t: dur(x.to - now) }) : tr("tlIn", { t: dur(x.at - now) })) : ""}</span>${bar}</div>`;
   }
   if (!nowShown && rows.length) html += `<div class="tl-now">▶ ${esc(tr("tlNow", { t: hm(now) }))}</div>`;
   box.innerHTML = (rows.length ? html : `<p class="muted">${esc(tr("tlNone"))}</p>`)
