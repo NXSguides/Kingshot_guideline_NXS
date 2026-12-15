@@ -992,11 +992,11 @@ function renderCal() {
     head += `<div class="cd${d === today ? " today" : ""}${wd === 0 ? " mon" : ""}">${dt.getUTCDate() === 1 || i === 0 ? `<em>${dt.getUTCMonth() + 1}/</em>` : ""}${esc(tr("wd")[wd])}<small>${dt.getUTCDate()}</small></div>`; }
   /* one row per event, always the same row (Sherry 2026-12-15: "it looks messy" — the same event used to jump between rows), in groups:
      ⚔️ battles · 🤝 alliance · 🎁 everything else · 🎮 only in the game calendar. The name sits in a column that stays put while you scroll; bars carry no text. */
-  const CAL_GRP = [["fight", "⚔️", ["kvk", "castle-battle", "swordland-showdown", "tri-alliance-clash", "sanctuary-battle", "viking-vengeance", "all-out", "cesares-fury", "blizzard-brawl"]],
-    ["ally", "🤝", ["alliance-championship", "bear-hunt"]],
+  const CAL_GRP = [["fight", "⚔️", ["castle-battle", "all-out", "blizzard-brawl"]],
+    ["ally", "🤝", ["alliance-championship", "swordland-showdown", "tri-alliance-clash", "sanctuary-battle", "viking-vengeance", "cesares-fury", "bear-hunt"]],   // alliance events (Sherry 2026-12-15)
     /* 📈 point events (Sherry 2026-12-15): the three point weeks of the 4-week cycle take turns on ONE row (KvK prep is the 4th, kept with KvK);
        Officer Project and Armament Competition (2 days each, inside those weeks) share the second row */
-    ["pts", "📈", ["strongest-governor", "alliance-brawl", "alliance-mobilization", "officer-project", "armament-competition"]]];
+    ["pts", "📈", ["kvk", "strongest-governor", "alliance-brawl", "alliance-mobilization", "officer-project", "armament-competition"]]];   // KvK on top, right next to the point weeks (Sherry 2026-12-15)
   const PTS_ROW = ["strongest-governor", "alliance-brawl", "alliance-mobilization"], PTS_ROW2 = ["officer-project", "armament-competition"];
   const byK = new Map();
   for (const r of [...runs(from, to), ...gameExtras(from, to)].sort((x, y) => x.st - y.st)) { if (!byK.has(r.k)) byK.set(r.k, []); byK.get(r.k).push(r); }
