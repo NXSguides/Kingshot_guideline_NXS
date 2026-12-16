@@ -1078,6 +1078,63 @@ function guideKeys() {
 let announcements = [];
 let currentAnnIndex = 0;
 
+/* 🐦 SPARROW'S COLUMN (Sherry 2026-12-17: "每日或是幾日的小專欄 … 手機放在右邊上面偏中間一點點的一個框框 … 電腦版在旁邊空白的地方出現它的內容"):
+   an announcement posted with the look "🐦 Column" never goes on the board or the ticker. It is a small box on the right edge (picture + title,
+   tap = read it); on a wide screen the whole text sits in the empty space beside the page. ✕ folds it to a 🐦 tab until the next issue. */
+let columns = [], colIdx = 0, colOpen = false;
+const COL_LS = "nxs-column-seen-v1";
+const COL_T = {
+  head: { en: "Sparrow's little column", zh: "麻雀小專欄", ko: "참새의 작은 칼럼", de: "Sparrows kleine Kolumne", fr: "La petite chronique de Sparrow", pt: "A coluninha da Sparrow", tr: "Sparrow'un küçük köşesi", id: "Kolom kecil Sparrow", ru: "Маленькая колонка Sparrow", th: "คอลัมน์เล็ก ๆ ของ Sparrow", ar: "عمود Sparrow الصغير", es: "La columnita de Sparrow" },
+  send: { en: "Seen a fun paper? Send it to Sparrow.", zh: "看到有趣的 paper？歡迎投稿給 Sparrow。", ko: "재미있는 논문을 봤나요? Sparrow에게 보내 주세요.", de: "Ein lustiges Paper gesehen? Schick es an Sparrow.", fr: "Tu as vu un article amusant ? Envoie-le à Sparrow.", pt: "Viu um artigo divertido? Mande para a Sparrow.", tr: "Eğlenceli bir makale mi gördün? Sparrow'a gönder.", id: "Lihat paper yang seru? Kirim ke Sparrow.", ru: "Попалась забавная статья? Пришли её Sparrow.", th: "เจอเปเปอร์สนุก ๆ ไหม? ส่งให้ Sparrow ได้เลย", ar: "رأيت ورقة بحثية ممتعة؟ أرسلها إلى Sparrow.", es: "¿Viste un paper divertido? Envíaselo a Sparrow." },
+  older: { en: "‹ Older", zh: "‹ 上一篇", ko: "‹ 이전", de: "‹ Älter", fr: "‹ Plus ancien", pt: "‹ Anterior", tr: "‹ Önceki", id: "‹ Sebelumnya", ru: "‹ Раньше", th: "‹ ก่อนหน้า", ar: "‹ الأقدم", es: "‹ Anterior" },
+  newer: { en: "Newer ›", zh: "下一篇 ›", ko: "다음 ›", de: "Neuer ›", fr: "Plus récent ›", pt: "Próximo ›", tr: "Sonraki ›", id: "Berikutnya ›", ru: "Новее ›", th: "ถัดไป ›", ar: "الأحدث ›", es: "Siguiente ›" },
+};
+function colTake() {
+  columns = announcements.filter((a) => a.style === "column").sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+  announcements = announcements.filter((a) => a.style !== "column");
+}
+const colSeen = () => { try { return localStorage.getItem(COL_LS) || ""; } catch (e) { return ""; } };
+const colMark = (id) => { try { if (id) localStorage.setItem(COL_LS, id); else localStorage.removeItem(COL_LS); } catch (e) {} };
+const colText = (a) => a.content[currentLang] || a.content.en || Object.values(a.content)[0] || "";
+function colImg(a) {
+  const m = Object.values(a.content || {}).join("\n").match(/\[\[img:([\w./-]+)\]\]/);
+  return m ? m[1] : (a.images || [])[0] || "";
+}
+function renderColumn() {
+  let box = document.getElementById("colBox");
+  if (!columns.length || !langChosen) { if (box) box.remove(); return; }
+  if (!box) { box = document.createElement("aside"); box.id = "colBox"; document.body.appendChild(box); }
+  if (colIdx >= columns.length) colIdx = 0;
+  const a = columns[colIdx], top = columns[0], img = colImg(a), timg = colImg(top);
+  const body = colText(a).replace(/\[\[img:[\w./-]+\]\]\s*/, "");
+  const html = typeof annFormat === "function" ? annFormat(rich(body)) : rich(body);
+  box.className = "col-box" + (colSeen() === top.id ? " mini" : "") + (colOpen ? " open" : "");
+  box.innerHTML = `
+    <button type="button" class="col-tab" onclick="colShow()" aria-label="${escapeHtml(t(COL_T.head))}">🐦</button>
+    <div class="col-card" onclick="colShow()">
+      <button type="button" class="col-x" onclick="event.stopPropagation();colHide()" aria-label="×">×</button>
+      ${timg ? `<img src="${escapeHtml(timg)}" alt="">` : ""}
+      <span class="col-k">🐦 ${escapeHtml(t(COL_T.head))}</span>
+      <b dir="auto">${escapeHtml(top.title ? annLabel(top) : "")}</b>
+    </div>
+    <div class="col-full" onclick="if (event.target === this) colHide()">
+      <div class="col-in">
+        <div class="col-hd"><span>🐦 ${escapeHtml(t(COL_T.head))}</span><button type="button" class="col-x" onclick="colHide()" aria-label="×">×</button></div>
+        ${img ? `<img class="col-pic" src="${escapeHtml(img)}" alt="">` : ""}
+        ${a.title ? `<div class="col-title" dir="auto">${escapeHtml(annLabel(a))}</div>` : ""}
+        <div class="col-date">${new Date(a.createdAt).toLocaleDateString(HTML_LANG[currentLang] || "en")}</div>
+        <div class="ann-text col-text" dir="auto">${html}</div>
+        ${columns.length > 1 ? `<div class="col-nav"><button type="button" ${colIdx >= columns.length - 1 ? "disabled" : ""} onclick="colGo(1)">${escapeHtml(t(COL_T.older))}</button><span>${columns.length - colIdx} / ${columns.length}</span><button type="button" ${colIdx <= 0 ? "disabled" : ""} onclick="colGo(-1)">${escapeHtml(t(COL_T.newer))}</button></div>` : ""}
+        <div class="col-send">${escapeHtml(t(COL_T.send))}</div>
+      </div>
+    </div>`;
+}
+const colWide = () => window.matchMedia("(min-width: 1200px)").matches;
+/* tap the box or the 🐦 tab: a phone opens the text over the page (and it counts as read); a wide screen brings the side panel back */
+function colShow() { if (colWide()) colMark(""); else { colOpen = true; colMark(columns[0] && columns[0].id); } renderColumn(); }
+function colHide() { colOpen = false; colIdx = 0; colMark(columns[0] && columns[0].id); renderColumn(); }
+function colGo(d) { colIdx = Math.max(0, Math.min(columns.length - 1, colIdx + d)); renderColumn(); const el = document.querySelector("#colBox .col-in"); if (el) el.scrollTop = 0; }
+
 async function loadAnnouncements() {
   try {
     const res = await fetch("data/announcements.json", { cache: "no-store" });
@@ -1086,6 +1143,7 @@ async function loadAnnouncements() {
     announcements = [];
   }
   dropExpired();
+  colTake();
   renderAll();
   openPendingAnn();
   loadSecret().finally(loadOfficerSecrets).finally(loadLegion);
@@ -1937,6 +1995,7 @@ function renderAllNow() {
   if (!langChosen) { renderPicker(); return; }
   if (shouldShowEventPopup()) renderEventPopup();
   renderAnnTicker();
+  renderColumn();
   renderLangRow();
   renderGuideRow();
   renderDoc();
