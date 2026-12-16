@@ -101,6 +101,10 @@ async function handle(req, env, ctx) {
       let b; try { b = await req.json(); } catch (e) { return json({ error: "bad request" }, 400); }
       return secretGet(env, b);
     }
+    if (path === "/secret/live") {   // ⚔️ the battle announcements that are open to everyone until their event ends (no login, no link)
+      if (req.method !== "POST" || req.headers.get("Origin") !== SITE_ORIGIN) return json({ error: "forbidden" }, 403);
+      return secretLive(env);
+    }
     if (path === "/hive") {   // 📍 public "Where's my spot?" page: the moving plan's spots with today's roster names (no login)
       if (req.method !== "POST" || req.headers.get("Origin") !== SITE_ORIGIN) return json({ error: "forbidden" }, 403);
       return hiveRoute(env);
@@ -416,6 +420,7 @@ EVERYONE TICKED IS RANKED AND PLACED (Sherry, 2026-12-13: we no longer ask who w
 [ranking] - 📊 Ranking tab → "📋 Plan" (中文: 方案) at the top: "🔒 Only on this device" (default, private) or a shared plan made with "+ New shared plan" (e.g. "Legion 1"). In a shared plan every officer sees the same ticked participants, weights, group sizes and battle table; changes show for the others within about 10 seconds to a minute. Shared plans are saved on the Worker (Discord login, no GitHub key): each save sends only what changed on that device, so two officers editing at once — or an old tab left open — don't undo each other. A box at the top of the screen shows the save: ✅ Saved · time / ⏳ Saving / ⚠️ Not saved yet (kept on that device and retried by itself, also after a reload; don't close the page). Rename / Delete buttons next to it. Officers whose 👥 Ranking right is "view" can look but not change a plan.
 [post] - 📢 Post → 💾 UNSENT DRAFT (2026-11-28, Sherry): the Write form (title, message, guide, language, auto-delete, look, publish time, 🔒 link only, and pictures / battle tables not yet uploaded) is saved on THIS device while typing; a reload or closed tab brings it back with a note "Your unsent draft is back". Publishing a new or link-only announcement clears it; not kept while editing an existing or scheduled one; kept 7 days.
 [post] - 📢 Post → 🔒 LINK ONLY (機密, 2026-11-19, Sherry): a tick box above the preview, for things that must not be on the site (a battle strategy). Write it as usual, tick "🔒 Link only (confidential)", press Publish. It is NOT put on the site or in the public files: it is kept on our server, translated into all 12 languages (same game-term list; the page shows "Translating… n / 12" — keep it open; about a minute), and the link is copied. It opens only through that link (…/#s/…); the reader sees it on the home page's announcement board like any other announcement, in their own language, and can switch language. The card "🔒 Link-only announcements" at the bottom of the Post tab lists them: 🔗 Copy link, 🌐 Finish translating (when some languages are missing), Delete. Deleting makes the link stop working at once; "Auto-delete" works too. Pictures, battle tables and videos work since 2026-11-28 (uploaded to the repo like a normal announcement's — public files, just not listed; Sherry: the point is only keeping people out for a short time). Limits: cannot be scheduled or edited yet (delete and post again — the link changes); at most 40. It keeps honest people out, nothing more: anyone holding the link can read it and pass it on, no login is asked. Only officers who may post announcements see the list and the links.
+[post] - 📢 Post → ⚔️ BATTLE ANNOUNCEMENT (2026-12-17, Sherry — passing the 🔒 link on to every member was the hard part: the game's group mail puts "(group info)" in front of what members copy): when the TITLE names Swordland Showdown or Tri-Alliance Clash (also "SS" / "TAC" / 聖劍 / 三盟 / 성검) a line "⚔️ Battle announcement: <event> · Legion n" appears under the 🔒 box, already ticked. The Legion is read from the title too ("Legion 1", "L2", 軍團2, 군단 1); "Legion 1/2" or no number = every Legion. Published like that (the button shows ⚔️) it is saved the link-only way — never in the public files, translated into 12 languages — but NO link is needed: until the event ends, everyone who opens the site is asked once "which Legion are you in?" and taken to that Legion's announcement on the board (marked ⚔️); "not taking part" → "sure you don't want a look?" → shown or left alone. No lock (Sherry: "不加鎖了 這樣太麻煩"), so in those days anyone who opens the site can read it. It disappears by itself at the end of the event's week (the line shows the time, UTC; a time set under "Delete automatically" is used instead), or when deleted in the "🔒 Link-only announcements" list, where it is marked ⚔️. Untick the ⚔️ line for an ordinary announcement about the event. It cannot be scheduled or edited (delete and post again; members are then asked again).
 [post] - 🔒 LINK-ONLY FOR OFFICERS (2026-11-28, Sherry: the link AND officers can see it): any browser logged in to the officer page with Discord (anyone in the 👥 table) also sees every live link-only announcement on the site's announcement board, with the 🔒 mark — no link needed. Members still need the link. Since 2026-11-29 (Sherry: officers must be able to copy it) an officer also gets 🔗 Copy link next to the 🔒 on the board; it copies the …/#s/<id> link to pass on. Members never get that button.
 [post] - 📢 Post tab → "Auto-delete" (中文: 自動刪除) under the guide button: Never / when today ends (00:00 UTC) / when tomorrow ends / after 1, 2, 3 or 7 days / pick a date & time (UTC). The announcement disappears from the site on time by itself (the files are cleaned up within the hour). The list shows "🗑️ auto-delete …". To change or remove the time: Edit → Edit the whole announcement → change Auto-delete → Save (it is not translated again).
 - Changes are saved on the site for all officers (other officers see them after refreshing, about 1 minute). Saving uses the same GitHub key as the Post tab; "Someone else changed the events meanwhile" → refresh and try again. The event texts are encrypted like the other officer data.
@@ -1975,7 +1980,7 @@ async function secretTr(env, title, text, to) {
   }
   return { ok: false, err: errs.map((e) => e.slice(0, 120)).join(" | ").slice(0, 500) };
 }
-const secRow = (x) => ({ id: x.id, title: x.title[x.lang] || "", author: x.author, at: x.at, exp: x.exp || "", lang: x.lang, langs: Object.keys(x.content) });
+const secRow = (x) => ({ id: x.id, title: x.title[x.lang] || "", author: x.author, at: x.at, exp: x.exp || "", lang: x.lang, langs: Object.keys(x.content), ev: x.ev || "", lg: x.lg || 0 });
 async function secretList(stub) {   // the list officers see; expired ones are removed here (and on a read)
   const ids = (await stub.kvGet("secrets")) || [], out = [], keep = [];
   for (const id of ids) { const x = await stub.kvGet("sec-" + id); if (!x) continue; if (!secLive(x)) { await stub.kvSet("sec-" + id, null); continue; } keep.push(id); out.push(secRow(x)); }
@@ -1995,12 +2000,16 @@ async function secretRoute(env, stub, user, body, token, mayPost, role) {
   if (op === "save") {
     const title = String(body.title || "").trim().slice(0, 200), text = String(body.text || "").trim().slice(0, 12000), author = String(body.author || user.name || "").trim().slice(0, 60);
     const lang = LANG_NAMES[body.lang] ? body.lang : "en", style = /^[a-z.-]{0,40}$/.test(String(body.style || "")) ? String(body.style || "") : "";
-    const exp = body.exp && !isNaN(Date.parse(body.exp)) && Date.parse(body.exp) > Date.now() ? new Date(body.exp).toISOString() : "";
+    let exp = body.exp && !isNaN(Date.parse(body.exp)) && Date.parse(body.exp) > Date.now() ? new Date(body.exp).toISOString() : "";
+    /* ⚔️ a battle announcement (Sherry 2026-12-17): ev = "ss" (Swordland Showdown) or "tac" (Tri-Alliance Clash), lg = the Legion (0 = every Legion).
+       It is open to everyone on the site (/secret/live) from now until it expires, so it always has an end: the page sends the event's end, else 7 days. */
+    const ev = ["ss", "tac"].includes(body.ev) ? body.ev : "", lg = ev && /^[1-9]$/.test(String(body.lg || "")) ? +body.lg : 0;
+    if (ev && !exp) exp = new Date(Date.now() + 7 * 864e5).toISOString();
     if (!title || !text) return json({ error: "empty", token }, 400);
     const ids = (await stub.kvGet("secrets")) || [];
     if (ids.length >= 40) return json({ error: "too_many", token }, 400);
     const raw = crypto.getRandomValues(new Uint8Array(16)), id = btoa(String.fromCharCode(...raw)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    const x = { id, at: Date.now(), exp, author, by: user.id, lang, style, title: { [lang]: title }, content: { [lang]: text } };
+    const x = { id, at: Date.now(), exp, author, by: user.id, lang, style, title: { [lang]: title }, content: { [lang]: text }, ...(ev ? { ev, lg } : {}) };
     await stub.kvSet("sec-" + id, x); await stub.kvSet("secrets", [...ids, id]);
     return json({ ok: true, token, item: secRow(x), langs: SEC_LANGS });
   }
@@ -2031,6 +2040,19 @@ async function secretRoute(env, stub, user, body, token, mayPost, role) {
     return json({ ok: true, token, item: secRow(x) });
   }
   return json({ error: "bad op", token }, 400);
+}
+/* ⚔️ BATTLE ANNOUNCEMENTS (Sherry 2026-12-17: passing the link on one by one was the hard part — the game's group mail puts "(group info)" in
+   front of what members copy; "no lock: too much trouble"). A link-only announcement saved with ev is open to everyone who opens the site, without
+   a link, from its publication until it expires (the end of the event); then it is gone like any other. The site asks each visitor once
+   whether they are in that Legion and takes them to it. Everything else (storage, translation, deleting) is the link-only announcement's. */
+async function secretLive(env) {
+  if (!env.TIMERS) return json({ ok: true, list: [] });
+  const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), out = [];
+  for (const id of (await stub.kvGet("secrets")) || []) {
+    const x = await stub.kvGet("sec-" + id); if (!x || !x.ev || !secLive(x)) continue;
+    out.push({ id: x.id, ev: x.ev, lg: x.lg || 0, a: { author: x.author, createdAt: new Date(x.at).toISOString(), expiresAt: x.exp || "", style: x.style || "", title: x.title, content: x.content } });
+  }
+  return json({ ok: true, list: out.sort((a, b) => a.lg - b.lg) });
 }
 async function secretGet(env, body) {
   const id = String((body && body.id) || "");

@@ -27,6 +27,7 @@ expect /secret  '{"op":"save","title":"x","text":"y"}'   '"logged_out"'
 expect /secret/get '{"id":"AAAAAAAAAAAAAAAAAAAAAA"}' '"gone"'
 expect /secret/get '{"id":"../x"}' '"gone"'
 expect /secret/get '{}' '"gone"'
+expect /secret/live '{}' '"list":\[\]'
 # the officer password alone no longer opens anything (Discord login only, 2026-10-16)
 expect /attend  '{"op":"list","pw":"test-pw","pwName":"Tester"}' '"logged_out"'
 expect /attend  '{"op":"list","pw":"wrong"}' '"logged_out"'

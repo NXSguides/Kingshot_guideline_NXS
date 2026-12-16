@@ -676,11 +676,12 @@ $("editAllGo").onclick = () => {
   $("annTitle").scrollIntoView({ behavior: "smooth", block: "center" });
 };
 function showEditing() {
+  legPaint();   // ⚔️ battle announcement line (from the title)
   const sx = editingSched && SCHED.find((x) => x.id === editingSched);
   $("editBanner").hidden = !editing && !sx;
   if (editing) $("editBannerTitle").textContent = editing.title;
   else if (sx) $("editBannerTitle").textContent = tr("schedEditing") + " · " + (sx.title || "");
-  $("publishBtn").textContent = editing || sx ? tr("saveEdit") : atValue() ? "⏰ " + tr("schedTitle") : ($("secChk") && $("secChk").checked ? "🔒 " : "") + tr("publish");
+  $("publishBtn").textContent = editing || sx ? tr("saveEdit") : atValue() ? "⏰ " + tr("schedTitle") : (legNow() ? "⚔️ " : $("secChk") && $("secChk").checked ? "🔒 " : "") + tr("publish");
 }
 $("cancelEdit").onclick = () => {
   editing = null; editingSched = null; setAt(""); $("annTitle").value = ""; $("body").value = ""; $("guide").value = ""; setExp(""); setStyle(""); demoKeep = null; $("fmtDemoNote").hidden = true;
@@ -893,7 +894,7 @@ async function init() {
 }
 
 /* ===== events ===== */
-function setLang(l) { ui = l; store.ui = ui; save(); applyTexts(); if (!$("po_app").hidden) { renderPreview(); loadList(); renderSec(); } };
+function setLang(l) { ui = l; store.ui = ui; save(); applyTexts(); showEditing(); if (!$("po_app").hidden) { renderPreview(); loadList(); renderSec(); } };
 ["annTitle", "body", "guide", "srcLang"].forEach((id) => $(id).addEventListener("input", renderPreview));
 $("srcLang").onchange = () => { if (!editing) { store.lang = $("srcLang").value; save(); } renderPreview(); };
 $("author").onchange = () => { if (!editing) { store.author = $("author").value.trim(); save(); } };
@@ -951,7 +952,7 @@ async function secCopy(id) {
 }
 function renderSec() {
   $("po_sec").innerHTML = secItems.length ? secItems.map((x) => `
-    <div class="ann"><div><b dir="auto">${esc(x.title || "—")}</b>
+    <div class="ann"><div><b dir="auto">${x.ev ? "⚔️ " : ""}${esc(x.title || "—")}</b>
       <span class="muted">${esc(x.author || "")} · ${esc(tr("secLangs").replace("{n}", x.langs.length).replace("{t}", SEC_ALL.length))}${x.exp ? " · " + esc(tr("expTag").replace("{t}", expFmt(new Date(x.exp).toISOString()))) : ""}</span></div>
       <div class="acts"><button class="btn" data-seccopy="${esc(x.id)}">${esc(tr("secCopy"))}</button>${x.langs.length < SEC_ALL.length ? `<button class="btn" data-secmore="${esc(x.id)}">${esc(tr("secMore"))}</button>` : ""}
       <button class="btn danger" data-secdel="${esc(x.id)}">${esc(tr("secDel"))}</button></div></div>`).join("") : `<p class="muted">${esc(tr("secEmpty"))}</p>`;
@@ -994,8 +995,8 @@ async function txTables(paths, msgId) {
     } catch (e) { console.error(e); }
   }
 }
-async function secPublish({ author, title, expires }) {
-  if (!(await askYesNo(tr("secConfirmPub")))) return false;
+async function secPublish({ author, title, expires, leg }) {
+  if (!(await askYesNo(tr(leg ? "legConfirm" : "secConfirmPub")))) return false;
   const btn = $("publishBtn"); btn.disabled = true; showMsg("pubMsg", "info", tr("secSaving"));
   try {
     /* pictures / battle tables / videos (Sherry 2026-11-28: "你根本不用管資料隱密的問題 重點是在於短時間內擋掉人而已"): uploaded to the repo
@@ -1009,7 +1010,7 @@ async function secPublish({ author, title, expires }) {
         await putImg(path, b64, `Add picture for a link-only announcement`);
       }
     }
-    const j = await sapi("save", { title, text: fullBody(), author, lang: $("srcLang").value, style: styleValue(), exp: expires });
+    const j = await sapi("save", { title, text: fullBody(), author, lang: $("srcLang").value, style: styleValue(), exp: expires, ...(leg ? { ev: leg.ev, lg: leg.lg } : {}) });
     store.author = author; save();
     secItems = [j.item, ...secItems]; renderSec();
     /* saved = sent: the form and the draft go now, not after the 12 translations (Sherry 2026-11-29 — leaving during them kept the sent text as a draft) */
@@ -1017,8 +1018,8 @@ async function secPublish({ author, title, expires }) {
     $("annTitle").value = ""; $("body").value = ""; $("guide").value = ""; setExp(""); setStyle(""); $("secChk").checked = false; demoKeep = null; $("fmtDemoNote").hidden = true;
     Object.values(pendingImgs).forEach((x) => URL.revokeObjectURL(x.url)); pendingImgs = {}; draftClear(); renderPreview(); showEditing();
     const done = await secTranslate(j.item, "pubMsg");
-    await secCopy(j.item.id);
-    showMsg("pubMsg", "ok", done.langs.length >= SEC_ALL.length ? tr("secOk") : tr("secOkPart").replace("{n}", done.langs.length).replace("{t}", SEC_ALL.length));
+    if (!leg) await secCopy(j.item.id);   // ⚔️ a battle announcement needs no link
+    showMsg("pubMsg", "ok", leg && done.langs.length >= SEC_ALL.length ? tr("legOk") : done.langs.length >= SEC_ALL.length ? tr("secOk") : tr("secOkPart").replace("{n}", done.langs.length).replace("{t}", SEC_ALL.length));
     btn.disabled = false; return true;
   } catch (e) { showMsg("pubMsg", "err", secErr(e)); btn.disabled = false; return false; }
 }
@@ -1031,6 +1032,58 @@ $("po_sec").onclick = async (e) => {
   }
 };
 $("secReload").onclick = () => loadSec();
+/* ===== ⚔️ battle announcements (Sherry 2026-12-17) =====
+   ELR had to pass the link-only link on one by one: the game's group mail puts "(group info)" in front of what members copy. So a Swordland
+   Showdown / Tri-Alliance Clash announcement is recognised by its TITLE (the event and "Legion n") and published the link-only way (never in the
+   repo), but open to everyone on the site until the event ends; the site asks each visitor once whether they are in that Legion. No lock. */
+for (const [l, o] of Object.entries({
+  en: { legHead: "⚔️ Battle announcement: {ev} · {lg}", legAll: "every Legion", legL: "Legion {n}", legNote: "Read from the title. Everyone who opens the site is asked once whether they are in this Legion and taken to it — no link to send. It is not kept on the site: it disappears when the event ends ({t} UTC), or when you delete it. Untick for an ordinary announcement.", legOk: "Published ✅ It is on the site for everyone until the event ends.", legConfirm: "Publish this as a battle announcement? Everyone who opens the site can read it until the event ends." },
+  zh: { legHead: "⚔️ 作戰公告：{ev} · {lg}", legAll: "所有軍團", legL: "軍團{n}", legNote: "從標題判斷的。每個打開網站的人都會被問一次是不是這個軍團，然後直接帶到這則公告，不用傳連結。它不會留在網站上：活動結束（UTC {t}）或你刪掉它就消失。一般公告請取消勾選。", legOk: "已發布 ✅ 活動結束前，打開網站的人都看得到。", legConfirm: "要發布成作戰公告嗎？活動結束前，打開網站的人都看得到。" },
+  pt: { legHead: "⚔️ Anúncio de batalha: {ev} · {lg}", legAll: "todas as Legiões", legL: "Legião {n}", legNote: "Lido do título. Quem abrir o site recebe uma pergunta, uma vez, se está nesta Legião e é levado ao anúncio — sem link para enviar. Não fica no site: desaparece quando o evento termina ({t} UTC) ou quando você o apaga. Desmarque para um anúncio comum.", legOk: "Publicado ✅ Está no site para todos até o evento terminar.", legConfirm: "Publicar como anúncio de batalha? Quem abrir o site pode ler até o evento terminar." },
+  ar: { legHead: "⚔️ إعلان معركة: {ev} · {lg}", legAll: "كل الكتائب", legL: "الكتيبة {n}", legNote: "قُرئ من العنوان. كل من يفتح الموقع يُسأل مرة واحدة هل هو في هذه الكتيبة ثم يُنقل إلى الإعلان — لا حاجة لإرسال رابط. لا يبقى في الموقع: يختفي عند انتهاء الفعالية ({t} UTC) أو عند حذفه. أزل العلامة لإعلان عادي.", legOk: "تم النشر ✅ يظهر في الموقع للجميع حتى انتهاء الفعالية.", legConfirm: "هل تنشره كإعلان معركة؟ كل من يفتح الموقع يستطيع قراءته حتى انتهاء الفعالية." },
+  ko: { legHead: "⚔️ 전투 공지: {ev} · {lg}", legAll: "모든 군단", legL: "군단 {n}", legNote: "제목에서 읽었어요. 사이트를 여는 모든 사람에게 이 군단인지 한 번 묻고 바로 공지로 데려가요 — 링크를 보낼 필요가 없어요. 사이트에 남지 않아요: 이벤트가 끝나면({t} UTC) 또는 삭제하면 사라져요. 일반 공지라면 체크를 해제하세요.", legOk: "게시됨 ✅ 이벤트가 끝날 때까지 사이트에서 누구나 볼 수 있어요.", legConfirm: "전투 공지로 게시할까요? 이벤트가 끝날 때까지 사이트를 여는 누구나 읽을 수 있어요." },
+})) Object.assign(T[l] || (T[l] = {}), o);
+/* var, not const / let: showEditing() runs during start-up, before this part of the file, and calls legPaint() */
+var LEG_EV = { ss: { id: "swordland-showdown", en: "Swordland Showdown", zh: "聖劍爭奪", ko: "성검 쟁탈", pt: "Confronto entre Espadas", ar: "مواجهة أرض السيوف" },
+  tac: { id: "tri-alliance-clash", en: "Tri-Alliance Clash", zh: "三盟爭霸", ko: "삼대 연맹전", pt: "Confronto Tri-Aliança", ar: "صراع التحالف الثلاثي" } };
+/* the event and the Legion, from the title: "SS Legion 1", "聖劍 軍團2", "TAC L2", "성검 쟁탈 군단 1" … "Legion 1/2" or no number = every Legion */
+function legOf(title) {
+  const s = String(title || "");
+  const ev = /swordland|\bSS\b|聖劍|圣剑|성검|espadas|السيوف/i.test(s) ? "ss" : /tri[-\s]?alliance|\bTAC\b|三盟|삼대\s*연맹|tri[-\s]?alian[çc]a|التحالف الثلاثي/i.test(s) ? "tac" : "";
+  if (!ev) return null;
+  const N = { "一": 1, "二": 2, "三": 3 };
+  const m = s.match(/(?:legion|legi[aã]o|軍團|军团|군단|الكتيبة)\s*#?\s*([1-9一二三])(\s*[\/&+,、和]\s*[1-9一二三])?/i) || s.match(/第\s*([1-9一二三])\s*(?:軍團|军团)/) || s.match(/([1-9])\s*군단/) || s.match(/\bL\s?([1-9])\b(\s*[\/&+,]\s*L?\s?[1-9])?/);
+  return { ev, lg: m && !m[2] ? (N[m[1]] || +m[1]) : 0 };
+}
+/* when the event ends: the end of its running week, else of its next one (the public schedule in data/events-x7k2p9.json); 7 days if that cannot be read */
+var LEG_SCHED = null;
+fetch("data/events-x7k2p9.json", { cache: "no-store" }).then((r) => r.json()).then((j) => { LEG_SCHED = (j && j.sched) || {}; showEditing(); }).catch(() => { LEG_SCHED = {}; });
+function legEnd(ev) {
+  const sc = LEG_SCHED && LEG_SCHED[LEG_EV[ev].id], D = 864e5, now = Date.now();
+  const a = sc ? Date.parse(sc.anchor + "T00:00:00Z") : NaN;
+  if (!sc || isNaN(a) || !(sc.periodDays > 0) || !(sc.activeDays > 0)) return new Date(Math.ceil((now + 7 * D) / 36e5) * 36e5).toISOString();
+  const k = Math.max(0, Math.floor((now - a) / (sc.periodDays * D)));
+  let end = a + k * sc.periodDays * D + sc.activeDays * D; if (end <= now) end += sc.periodDays * D;
+  return new Date(end).toISOString();
+}
+var legSeen = "";   // the detection the tick was last set for: a new one ticks the box again, the officer's untick is kept while it stays the same
+function legFound() { return editing || editingSched || atValue() ? null : legOf($("annTitle").value); }
+function legNow() { const g = legFound(); return g && $("legChk") && $("legChk").checked ? g : null; }
+function legExp(g) { const own = $("expSel").value !== "never" ? expValue() : ""; return own || legEnd(g.ev); }
+function legPaint() {   // called by showEditing(), which every change of the form already runs
+  const box = $("legBox"); if (!box || !LEG_EV) return;
+  const g = legFound();
+  box.hidden = !g; box.style.display = g ? "flex" : "none";
+  const key = g ? g.ev + g.lg : ""; if (key !== legSeen) { legSeen = key; $("legChk").checked = !!g; }
+  if (g) {
+    const E = LEG_EV[g.ev];
+    $("legHead").textContent = tr("legHead").replace("{ev}", E[ui] || E.en).replace("{lg}", g.lg ? tr("legL").replace("{n}", g.lg) : tr("legAll"));
+    $("legNote").textContent = tr("legNote").replace("{t}", expFmt(legExp(g)));
+  }
+}
+["annTitle", "expSel", "expDate", "expHour", "pubAt"].forEach((id) => { const el = $(id); if (el) { el.addEventListener("input", showEditing); el.addEventListener("change", showEditing); } });
+showEditing();
+$("legChk").onchange = () => showEditing();
 $("secChk").onchange = () => showEditing();
 
 $("publishBtn").onclick = async () => {
@@ -1040,6 +1093,8 @@ $("publishBtn").onclick = async () => {
   const expires = expValue();
   if ($("expSel").value !== "never" && (!expires || Date.parse(expires) <= Date.now())) { showMsg("pubMsg", "err", tr("expPast")); return; }
   const at = atValue();   // ⏰ publish later
+  const leg = legNow();   // ⚔️ a battle announcement: saved the link-only way, open to everyone until the event ends
+  if (leg) { await secPublish({ author, title, expires: legExp(leg), leg }); showEditing(); return; }
   if ($("secChk").checked) {   // 🔒 link only: never into the repo
     if (at || editing || editingSched) { showMsg("pubMsg", "err", tr("secNoSched")); return; }
     await secPublish({ author, title, expires }); return;

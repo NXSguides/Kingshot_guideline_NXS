@@ -939,6 +939,7 @@ function renderPicker() {
       langChosen = true;
       persistPrefs();
       renderAll();
+      legionAsk();   // ⚔️ a first-time visitor is asked once the language is picked
     };
     grid.appendChild(btn);
   });
@@ -1086,7 +1087,7 @@ async function loadAnnouncements() {
   dropExpired();
   renderAll();
   openPendingAnn();
-  loadSecret().finally(loadOfficerSecrets);
+  loadSecret().finally(loadOfficerSecrets).finally(loadLegion);
 }
 /* 🔒 officers see every link-only announcement too (Sherry 2026-11-28: "連結跟幹部都看得到"): a browser logged in to the officer page
    (Discord) asks the Worker for the live ones; anyone the 👥 table lists gets them. Shown with the 🔒 mark like one opened by its link. */
@@ -1109,6 +1110,67 @@ async function loadOfficerSecrets() {
   if (langChosen) renderAll();
 }
 /* auto-delete time set on the officer Post page: hidden right on time (the hourly clean-up then removes it from the files) */
+/* ⚔️ BATTLE ANNOUNCEMENTS (Sherry 2026-12-17). Passing a link-only link on in the game was the hard part (group mail puts "(group info)" in
+   front of what members copy), so a Swordland Showdown / Tri-Alliance Clash announcement is open to everyone who opens the site — no link, no lock —
+   from its publication until the event ends; then the Worker drops it. It sits on the board like any announcement (first, marked ⚔️). Each visitor
+   is asked once per announcement: "which Legion are you in?" → taken to it; "not taking part" → "sure you don't want a look?" → shown or left alone. */
+const LEGION_API = "https://nxs-ai.tapegirljoke.workers.dev/secret/live", LEGION_LS = "nxs-legion-asked-v1";
+const LEGION_EV = { ss: "Swordland Showdown", tac: "Tri-Alliance Clash" };
+const LEGION_T = {
+  which: { en: "The battle plan is out. Which Legion are you in?", zh: "作戰公告出來了。你是哪個軍團？", ko: "전투 공지가 올라왔어요. 어느 군단인가요?", de: "Der Schlachtplan ist da. In welcher Legion bist du?", fr: "Le plan de bataille est disponible. Dans quelle Légion es-tu ?", pt: "O plano de batalha saiu. Em qual Legião você está?", tr: "Savaş planı yayınlandı. Hangi Lejyondasın?", id: "Rencana pertempuran sudah keluar. Kamu di Legiun mana?", ru: "План битвы опубликован. В каком вы Легионе?", th: "แผนการรบออกแล้ว คุณอยู่กองทัพไหน?", ar: "صدرت خطة المعركة. في أي كتيبة أنت؟", es: "El plan de batalla ya está disponible. ¿En qué Legión estás?" },
+  one: { en: "The battle plan for {lg} is out. Are you in {lg}?", zh: "{lg}的作戰公告出來了。你是{lg}嗎？", ko: "{lg} 전투 공지가 올라왔어요. {lg}인가요?", de: "Der Schlachtplan für {lg} ist da. Bist du in {lg}?", fr: "Le plan de bataille de la {lg} est disponible. Es-tu dans la {lg} ?", pt: "O plano de batalha da {lg} saiu. Você está na {lg}?", tr: "{lg} savaş planı yayınlandı. {lg} içinde misin?", id: "Rencana pertempuran {lg} sudah keluar. Apakah kamu di {lg}?", ru: "План битвы для «{lg}» опубликован. Вы в «{lg}»?", th: "แผนการรบของ{lg}ออกแล้ว คุณอยู่{lg}ใช่ไหม?", ar: "صدرت خطة المعركة لـ{lg}. هل أنت في {lg}؟", es: "El plan de batalla de la {lg} ya está disponible. ¿Estás en la {lg}?" },
+  part: { en: "The battle plan is out. Are you taking part?", zh: "作戰公告出來了。你有參加嗎？", ko: "전투 공지가 올라왔어요. 참가하시나요?", de: "Der Schlachtplan ist da. Nimmst du teil?", fr: "Le plan de bataille est disponible. Est-ce que tu participes ?", pt: "O plano de batalha saiu. Você vai participar?", tr: "Savaş planı yayınlandı. Katılıyor musun?", id: "Rencana pertempuran sudah keluar. Apakah kamu ikut?", ru: "План битвы опубликован. Вы участвуете?", th: "แผนการรบออกแล้ว คุณเข้าร่วมไหม?", ar: "صدرت خطة المعركة. هل ستشارك؟", es: "El plan de batalla ya está disponible. ¿Vas a participar?" },
+  legion: { en: "Legion {n}", zh: "軍團{n}", ko: "군단 {n}", de: "Legion {n}", fr: "Légion {n}", pt: "Legião {n}", tr: "{n}. Lejyon", id: "Legiun {n}", ru: "Легион {n}", th: "กองทัพ {n}", ar: "الكتيبة {n}", es: "Legión {n}" },
+  yes: { en: "Yes", zh: "是", ko: "네", de: "Ja", fr: "Oui", pt: "Sim", tr: "Evet", id: "Ya", ru: "Да", th: "ใช่", ar: "نعم", es: "Sí" },
+  no: { en: "No", zh: "不是", ko: "아니요", de: "Nein", fr: "Non", pt: "Não", tr: "Hayır", id: "Tidak", ru: "Нет", th: "ไม่ใช่", ar: "لا", es: "No" },
+  none: { en: "I'm not taking part", zh: "我沒有參加", ko: "참가하지 않아요", de: "Ich nehme nicht teil", fr: "Je ne participe pas", pt: "Não vou participar", tr: "Katılmıyorum", id: "Saya tidak ikut", ru: "Я не участвую", th: "ฉันไม่ได้เข้าร่วม", ar: "لن أشارك", es: "No voy a participar" },
+  sure: { en: "Sure you don't want a look?", zh: "確定不看一下嗎？", ko: "정말 안 보셔도 될까요?", de: "Wirklich nicht ansehen?", fr: "Tu es sûr de ne pas vouloir y jeter un œil ?", pt: "Tem certeza de que não quer dar uma olhada?", tr: "Bakmak istemediğine emin misin?", id: "Yakin tidak mau melihatnya?", ru: "Точно не хотите посмотреть?", th: "แน่ใจนะว่าไม่อยากดู?", ar: "هل أنت متأكد أنك لا تريد إلقاء نظرة؟", es: "¿Seguro que no quieres echar un vistazo?" },
+  look: { en: "Show me", zh: "看一下", ko: "볼게요", de: "Zeig ihn mir", fr: "Montre-moi", pt: "Quero ver", tr: "Göster", id: "Tunjukkan", ru: "Показать", th: "ขอดูหน่อย", ar: "أرني", es: "Enséñamelo" },
+  skip: { en: "No thanks", zh: "不用了", ko: "괜찮아요", de: "Nein danke", fr: "Non merci", pt: "Não, obrigado", tr: "Hayır, teşekkürler", id: "Tidak, terima kasih", ru: "Нет, спасибо", th: "ไม่เป็นไร", ar: "لا، شكرًا", es: "No, gracias" },
+};
+const legionAsked = () => { try { const l = JSON.parse(localStorage.getItem(LEGION_LS)); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
+const legionEvName = (ev) => { const n = LEGION_EV[ev] || ""; return (typeof EVENT_NAMES !== "undefined" && EVENT_NAMES[n] && (EVENT_NAMES[n][currentLang] || EVENT_NAMES[n].en)) || n; };
+async function loadLegion() {
+  let j = null;
+  try { const r = await fetch(LEGION_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}", cache: "no-store" }); j = await r.json(); } catch (e) { return; }
+  const list = ((j && j.ok && j.list) || []).filter((x) => x && x.id && x.a && LEGION_EV[x.ev]);
+  if (!list.length) return;
+  for (const x of list) { const a = announcements.find((y) => y.secret === x.id); if (a) a.legion = { ev: x.ev, lg: x.lg || 0 }; }   // already here through its link, or for an officer
+  const add = list.filter((x) => !announcements.some((a) => a.secret === x.id)).map((x) => ({ ...x.a, secret: x.id, images: [], legion: { ev: x.ev, lg: x.lg || 0 } }));
+  if (add.length) {
+    const keep = announcements[currentAnnIndex];
+    announcements = [...add, ...announcements]; dropExpired();
+    const k = keep ? announcements.indexOf(keep) : -1; currentAnnIndex = k >= 0 ? k : 0;
+    renderAll();
+  }
+  legionAsk();
+}
+function legionAsk() {
+  if (!langChosen || document.querySelector(".popup-overlay")) return;
+  const asked = new Set(legionAsked());
+  const ev = Object.keys(LEGION_EV).find((e) => announcements.some((a) => a.legion && a.legion.ev === e && !asked.has(a.secret)));
+  if (!ev) return;
+  const items = announcements.filter((a) => a.legion && a.legion.ev === ev).sort((a, b) => a.legion.lg - b.legion.lg);
+  const done = (open) => {
+    try { localStorage.setItem(LEGION_LS, JSON.stringify([...new Set([...legionAsked(), ...items.map((a) => a.secret)])].slice(-60))); } catch (e) {}
+    overlay.remove();
+    if (open) goToAnnouncements(announcements.indexOf(open)); else legionAsk();   // the other event, if it has one too
+  };
+  const lgName = (n) => t(LEGION_T.legion).replace("{n}", n);
+  const numbered = items.filter((a) => a.legion.lg > 0), many = new Set(numbered.map((a) => a.legion.lg)).size > 1;
+  const overlay = document.createElement("div"); overlay.className = "popup-overlay";
+  const show = (text, btns) => {
+    overlay.innerHTML = `<div class="popup-box"><div class="popup-text"><strong>⚔️ ${escapeHtml(legionEvName(ev))}</strong><br>${escapeHtml(text)}</div><div class="popup-btns">${btns.map((b, i) => `<button type="button" class="${b.alt ? "popup-alt-btn" : "popup-confirm-btn"}" data-i="${i}">${escapeHtml(b.label)}</button>`).join("")}</div></div>`;
+    overlay.querySelectorAll("button").forEach((el) => { el.onclick = () => btns[+el.dataset.i].go(); });
+  };
+  const second = () => show(t(LEGION_T.sure), [{ label: t(LEGION_T.look), go: () => done(items[0]) }, { label: t(LEGION_T.skip), alt: true, go: () => done(null) }]);
+  if (many) show(t(LEGION_T.which), [...numbered.map((a) => ({ label: lgName(a.legion.lg), go: () => done(a) })), { label: t(LEGION_T.none), alt: true, go: second }]);
+  else {
+    const a = items.find((x) => !asked.has(x.secret)) || items[0];
+    show(a.legion.lg ? t(LEGION_T.one).replace(/\{lg\}/g, lgName(a.legion.lg)) : t(LEGION_T.part), [{ label: t(LEGION_T.yes), go: () => done(a) }, { label: t(LEGION_T.no), alt: true, go: second }]);
+  }
+  document.body.appendChild(overlay);
+}
 function dropExpired() {
   const now = Date.now(), live = (a) => !a.expiresAt || Date.parse(a.expiresAt) > now;
   if (!Array.isArray(announcements)) announcements = [];
@@ -1133,7 +1195,7 @@ function annBodyHtml(a) {
   return `
           <div class="ann-meta">
             <span class="ann-who"><span>${escapeHtml(a.author)}</span><span>${new Date(a.createdAt).toLocaleDateString(HTML_LANG[currentLang] || "en")}</span></span>
-            <span class="ann-acts">${announcements.length > 1 ? ` <button type="button" class="ann-pin${annPinned ? " on" : ""}" onclick="annPinToggle()">${escapeHtml(t(annPinned ? ANN_AUTO : ANN_STAY))}</button>` : ""}${a.secret ? ` <span class="ann-pin" style="cursor:default" aria-hidden="true">🔒</span>${annOfficer ? ` <button type="button" class="ann-pin ann-link" onclick="annCopyLink(this,'${String(a.secret).replace(/[^A-Za-z0-9_-]/g, "")}',1)">${escapeHtml(t(ANN_LINK))}</button>` : ""}` : annKey(a) ? ` <button type="button" class="ann-pin ann-link" onclick="annCopyLink(this,'${annKey(a)}')">${escapeHtml(t(ANN_LINK))}</button>` : ""}</span>
+            <span class="ann-acts">${announcements.length > 1 ? ` <button type="button" class="ann-pin${annPinned ? " on" : ""}" onclick="annPinToggle()">${escapeHtml(t(annPinned ? ANN_AUTO : ANN_STAY))}</button>` : ""}${a.secret ? ` <span class="ann-pin" style="cursor:default" aria-hidden="true">${a.legion ? "⚔️" : "🔒"}</span>${annOfficer ? ` <button type="button" class="ann-pin ann-link" onclick="annCopyLink(this,'${String(a.secret).replace(/[^A-Za-z0-9_-]/g, "")}',1)">${escapeHtml(t(ANN_LINK))}</button>` : ""}` : annKey(a) ? ` <button type="button" class="ann-pin ann-link" onclick="annCopyLink(this,'${annKey(a)}')">${escapeHtml(t(ANN_LINK))}</button>` : ""}</span>
           </div>
           ${a.style && typeof annThemeHtml === "function"   /* 📜 scroll / theme look (js/ann-themes.js): the paper grows with the text */
             ? annThemeHtml(a.style, a.title ? escapeHtml(annLabel(a)) : "", `<div class="ann-text" dir="auto">${body.replace(/\n[ \t]*\n\s*/g, "<span class=\"sc2-gap\"></span>")}</div>${imgs}`)

@@ -754,6 +754,18 @@ body.menu-open { overflow: hidden; }
 .popup-confirm-btn:hover {
   filter: brightness(1.1);
 }
+/* ⚔️ battle announcement question: several answers, stacked */
+.popup-btns { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+.popup-alt-btn {
+  background: transparent;
+  color: var(--text, #222);
+  border: 1px solid var(--line, #bbb);
+  border-radius: 8px;
+  padding: 10px 28px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.popup-alt-btn:hover { filter: brightness(1.1); }
 
 .lineup-img {
   display: block;
