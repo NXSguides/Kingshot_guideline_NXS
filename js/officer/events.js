@@ -510,6 +510,7 @@ const byId = (id) => LIST.find((e) => e.id === id);
 const NOTE_KEY = () => ({ zh: "noteZh", en: "note", pt: "notePt", ar: "noteAr", ko: "noteKo" })[lang] || "note";   // an event note written on the page is kept per language
 const nm = (o) => (o && (o[lang] || (BY_EN[lang] && BY_EN[lang][o.en]) || o.en || o.zh || o.pt || o.ar)) || "";
 const gname = (n) => { const o = typeof EVENT_NAMES !== "undefined" && EVENT_NAMES[n]; return (o && (o[lang] || o.en)) || (BY_EN[lang] && BY_EN[lang][n]) || n; };   // official in-game name of a game-calendar event in the page language (data/event-names.js)
+const evNameOnly = (k) => { const e = byId(k); return e ? nm(e) || k : k; };   // the name without its emoji (the bear row label: the name column is narrow on phones)
 const evName = (k) => { if (String(k).startsWith("game:")) return "🎮 " + gname(String(k).slice(5)); const e = byId(k); return e ? `${e.emoji || ""} ${nm(e) || k}`.trim() : k; };
 const txt = nm;
 /* a to-do can point at one of its event's in-game guides by title (td.ig): its 📋 copy button then sits on that task line */
@@ -1024,7 +1025,7 @@ function renderCal() {
       let L = PTS_ROW.includes(k) ? lanes.find((l) => l.p1) || null : PTS_ROW2.includes(k) ? lanes.find((l) => l.p2) || null : k === "bear-hunt" ? null : lanes.find((l) => !l.bear && span.every(([a, b]) => l.used.every(([c, d]) => b <= c || d <= a)));
       if (!L) { L = { used: [], bars: [], bear: k === "bear-hunt", p1: PTS_ROW.includes(k), p2: PTS_ROW2.includes(k) }; lanes.push(L); }
       L.used.push(...span); L.bars.push(...byK.get(k).map(bar)); }
-    evRows += lanes.map((l, i) => `<div class="cr${g === "game" ? " cgame" : ""}"><span class="cn${i ? "" : " cgn"}">${i ? (l.bear ? esc(evName("bear-hunt")) : "") : `${icon} ${esc(txt)}`}</span>${l.bars.join("")}</div>`).join("");
+    evRows += lanes.map((l, i) => `<div class="cr${g === "game" ? " cgame" : ""}"><span class="cn${i ? "" : " cgn"}">${i ? (l.bear ? `<b class="cnb">${esc(evNameOnly("bear-hunt"))}</b>` : "") : `${icon} ${esc(txt)}`}</span>${l.bars.join("")}</div>`).join("");
   }
   // milestone row first: a marker on its day, wide enough for a short name (up to the next milestone)
   const ms = MILESTONES.filter((m) => m.t >= from && m.t < to);
@@ -1041,6 +1042,10 @@ function renderCal() {
   const pinNames = () => { const L = sc.getBoundingClientRect().left + CAL_NW;
     for (const b of bars) { const off = L - b.getBoundingClientRect().left; b.style.paddingInlineStart = off > 0 ? Math.max(0, Math.min(off, b.offsetWidth - 60)) + 8 + "px" : ""; } };
   sc.addEventListener("scroll", pinNames, { passive: true }); pinNames();
+  /* the now line and today's underline hide once they slide under the name column (Sherry 2026-12-16: the line looked odd when scrolled sideways) */
+  const nowEl = cal.querySelector(".cal-now"), tdEl = cal.querySelector(".cd.today"), tdX = CAL_NW + CAL_BACK * COLW;
+  const hideNow = () => { const x = sc.scrollLeft; if (nowEl) nowEl.hidden = nowX - x < CAL_NW + 2; if (tdEl) tdEl.classList.toggle("under", tdX - x < CAL_NW - 2); };
+  sc.addEventListener("scroll", hideNow, { passive: true }); hideNow();
   /* ⤺ scrolled far away: a button brings the strip back to today */
   const home = (CAL_BACK - 1) * COLW, tb = document.createElement("button");
   tb.type = "button"; tb.className = "btn small cal-today"; tb.textContent = "⤺ " + tr("today"); tb.hidden = true;

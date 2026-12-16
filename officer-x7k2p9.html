@@ -125,6 +125,8 @@
   #pg-events .cal-scroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
   #pg-events .cal-now { position: absolute; top: 2px; bottom: 0; width: 0; border-left: 2px dotted var(--accent, #c8642c); pointer-events: none; z-index: 0; opacity: .85; }
   #pg-events .cal-grid .cr { position: relative; z-index: 1; }
+  #pg-events .cd.today.under::after { display: none; }
+  #pg-events .cn .cnb { min-width: 0; font-weight: 400; white-space: normal; line-height: 1.1; font-size: 11.5px; }
   #pg-events .cal-now::before { content: ""; position: absolute; top: -2px; left: -5px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent, #c8642c); }
   #pg-events .cal-grid { position: relative; display: grid; grid-template-columns: var(--nw) repeat(var(--n), var(--w)); gap: 3px 0; width: max-content; }
   #pg-events .cal-head { grid-column: 1 / -1; display: grid; grid-template-columns: var(--nw) repeat(var(--n), var(--w)); text-align: center; font-size: 12px; line-height: 1.15; padding-bottom: 4px; border-bottom: 1px solid var(--rule); position: sticky; top: 0; }
