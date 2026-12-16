@@ -287,6 +287,25 @@ const TERMS = [
   ]
  },,
  {
+  "cat": "Grand Defense (event, 2026-12-16)",
+  "rows": [
+   ["Grand Defense", "守護大作戰", "수호 대작전", "Große Verteidigung", "Grande défense", "—", "—", "—", "—", "—", "—", "—", "Sherry's screenshots 2026-12-16 (en / zh / ko / de / fr)"],
+   ["Event Handbook", "活動圖鑑", "이벤트 도감", "Event-Handbuch", "Manuel de l'évènement", "—", "—", "—", "—", "—", "—", "—", "Grand Defense tab"],
+   ["Grand Defense Gear", "守護裝備", "수호 장비", "Ausrüstung für die große Verteidigung", "Équipement de Grande défense", "—", "—", "—", "—", "—", "—", "—", "Weapon, Gloves, Coat, Boots"],
+   ["Weapon", "武器", "무기", "Waffe", "Arme", "—", "—", "—", "—", "—", "—", "—", "Grand Defense Gear slot"],
+   ["Gloves", "手套", "장갑", "Handschuhe", "Gants", "—", "—", "—", "—", "—", "—", "—", "Grand Defense Gear slot"],
+   ["Coat", "外套", "외투", "Jacke", "Manteau", "—", "—", "—", "—", "—", "—", "—", "Grand Defense Gear slot"],
+   ["Boots", "靴子", "장화", "Stiefel", "Bottes", "—", "—", "—", "—", "—", "—", "—", "Grand Defense Gear slot"],
+   ["Grand Defense Hammers", "強化錘", "강화 망치", "Hämmer für die Große Verteidigung", "marteaux de grande défense", "—", "—", "—", "—", "—", "—", "—", "upgrades Grand Defense Gear"],
+   ["Battle Stamina", "作戰體力", "작전 스태미나", "Kampfausdauer", "Endurance de combat", "—", "—", "—", "—", "—", "—", "—", "Grand Defense: a stage costs Stamina, none if you fail"],
+   ["Stages & Rewards", "關卡與獎勵", "스테이지 및 보상", "Stufen und Belohnungen", "Étapes et récompenses", "—", "—", "—", "—", "—", "—", "—", "Grand Defense rules heading"],
+   ["Challenge Reward Chests", "挑戰獎勵寶箱", "도전 보상 보물상자", "Herausforderungs-Belohnungstruhen", "Coffres de Récompense de Défi", "—", "—", "—", "—", "—", "—", "—", "Grand Defense: 3 per stage, by remaining Base Health"],
+   ["Raid", "掃蕩", "소탕", "Überfall", "Pillage", "—", "—", "—", "—", "—", "—", "—", "Grand Defense: quick clear of a stage after all 3 chests"],
+   ["Defense Towers", "防禦塔", "방어탑", "Verteidigungstürme", "Tours de défense", "—", "—", "—", "—", "—", "—", "—", "Grand Defense background text"],
+   ["Star Rewards", "累積星級獎勵", "누적 성급 보상", "Sterne-Belohnungen", "Récompenses d'Étoiles", "—", "—", "—", "—", "—", "—", "—", "Grand Defense Handbook progress rewards"]
+  ]
+ },
+ {
   "cat": "Harvest Celebration (event)",
   "rows": [
    ["Harvest Celebration", "豐收慶典", "수확 축제", "Erntefeier", "Célébration des Récoltes", "Celebração da Colheita", "Hasat Kutlaması", "Perayaan Panen", "Празднование урожая", "การเฉลิมฉลองเก็บเกี่ยว", "احتفال الحصاد", "Celebración de la Cosecha", "Harvest Celebration (event 2026-11-24 – 11-30), in-game screens 2026-11-24; the official preview and Discord posts call the whole event Harvest Festival"],

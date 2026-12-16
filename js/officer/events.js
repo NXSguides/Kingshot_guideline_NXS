@@ -399,6 +399,7 @@ EVENTS["governor-duel"] = { emoji: "🤺", en: "Governor Duel", zh: "領主對�
    Officer Project mails 10/02, 10/16, 10/30, 11/13 → every 14 days, runs the 2 days before (11/11–11/12).
    (Before 10/02 both sat 4 days earlier in the cycle: mails 09/20 and 09/22.) */
 EVENTS["treasure-raiders"] = { emoji: "🪙", en: "Treasure Raiders", zh: "奪寶奇兵", noGuide: true, start: "2026-12-15", every: 0, days: 5 };   // Sherry 2026-12-15: on our calendar too. Dates come from the game calendar (first run 12/15–12/19 UTC); the cycle is not known yet
+EVENTS["grand-defense"] = { emoji: "🏹", en: "Grand Defense", zh: "守護大作戰", noGuide: true, start: "2026-12-17", every: 0, days: 3 };   // Sherry 2026-12-16: on our calendar. Dates come from the game calendar (first run 12/17–12/19 UTC); the cycle is not known yet
 EVENTS["armament-competition"] = { emoji: "⚒️", en: "Armament Competition", zh: "軍備競演", noGuide: true, start: "2026-11-09", every: 14, days: 2 };
 EVENTS["officer-project"] = { emoji: "🎖️", en: "Officer Project", zh: "士官計畫", noGuide: true, start: "2026-11-11", every: 14, days: 2 };
 /* 🐺 清理野獸 (in-game names EN / ZH / KO / DE from the ranking mails, 2026-11-18): ranking mail 2026-11-05 00:00 UTC → ran 11/03–11/04;
@@ -648,6 +649,10 @@ const OV = {
   "desert-trial": { all: { zh: "野獸掉爪片，用來找恐狼並集結。", en: "Beasts drop Clawshards; use them to find the Dreadwolf and rally it." } },
   "cesares-fury": { all: { zh: "要用體力，前一天先存。", en: "Uses Stamina: keep some the day before." } },
   "governor-duel": { all: { zh: "每天 10 次挑戰，三隊對三隊。", en: "10 challenges a day, three squads against three." } },
+  "grand-defense": { all: {
+    zh: "塔防小遊戲：操控領主打叛軍撿金幣，用金幣建造、升級砲台守住據點。過關看據點剩餘血量開挑戰獎勵寶箱；三個寶箱都拿到後可以掃蕩。挑戰要作戰體力，失敗不扣。守護裝備（武器、手套、外套、靴子）用強化錘升級。",
+    en: "Tower-defense mini-game: move your Governor to defeat Rebels and collect Gold, then build and upgrade towers to hold the Base. Challenge Reward Chests depend on the Base Health left; with all three, Raid unlocks. Stages cost Battle Stamina (none if you fail). Grand Defense Gear (Weapon, Gloves, Coat, Boots) is upgraded with Grand Defense Hammers.",
+    ko: "타워 디펜스 미니게임: 영주로 반군을 처치해 금화를 줍고, 금화로 포탑을 건설·레벨업해 거점을 지켜. 거점의 남은 HP에 따라 도전 보상 보물상자가 열리고, 3개를 모두 받으면 소탕이 해제돼. 스테이지 도전에는 작전 스태미나가 들고, 실패하면 차감되지 않아. 수호 장비(무기, 장갑, 외투, 장화)는 강화 망치로 업그레이드해." } },
   "treasure-raiders": { all: {
     zh: "用鐵鎬挖掘寶藏。尋寶筆記每日任務（00:00 UTC 重置）：訓練／晉升士兵提升實力、發起集結獵殺巨獸、聯盟捐獻、挖掘層數、儲值。",
     en: "Dig for treasure with Pickaxes. Treasure Notes daily missions (reset 00:00 UTC): raise Power by training / promoting troops, call a rally and hunt down a Terror, Alliance Contributions, floors dug, a purchase.",
