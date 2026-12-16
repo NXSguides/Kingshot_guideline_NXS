@@ -289,20 +289,20 @@ const TERMS = [
  {
   "cat": "Grand Defense (event, 2026-12-16)",
   "rows": [
-   ["Grand Defense", "守護大作戰", "수호 대작전", "Große Verteidigung", "Grande défense", "—", "—", "—", "—", "—", "—", "—", "Sherry's screenshots 2026-12-16 (en / zh / ko / de / fr)"],
-   ["Event Handbook", "活動圖鑑", "이벤트 도감", "Event-Handbuch", "Manuel de l'évènement", "—", "—", "—", "—", "—", "—", "—", "Grand Defense tab"],
-   ["Grand Defense Gear", "守護裝備", "수호 장비", "Ausrüstung für die große Verteidigung", "Équipement de Grande défense", "—", "—", "—", "—", "—", "—", "—", "Weapon, Gloves, Coat, Boots"],
-   ["Weapon", "武器", "무기", "Waffe", "Arme", "—", "—", "—", "—", "—", "—", "—", "Grand Defense Gear slot"],
-   ["Gloves", "手套", "장갑", "Handschuhe", "Gants", "—", "—", "—", "—", "—", "—", "—", "Grand Defense Gear slot"],
-   ["Coat", "外套", "외투", "Jacke", "Manteau", "—", "—", "—", "—", "—", "—", "—", "Grand Defense Gear slot"],
-   ["Boots", "靴子", "장화", "Stiefel", "Bottes", "—", "—", "—", "—", "—", "—", "—", "Grand Defense Gear slot"],
-   ["Grand Defense Hammers", "強化錘", "강화 망치", "Hämmer für die Große Verteidigung", "marteaux de grande défense", "—", "—", "—", "—", "—", "—", "—", "upgrades Grand Defense Gear"],
-   ["Battle Stamina", "作戰體力", "작전 스태미나", "Kampfausdauer", "Endurance de combat", "—", "—", "—", "—", "—", "—", "—", "Grand Defense: a stage costs Stamina, none if you fail"],
-   ["Stages & Rewards", "關卡與獎勵", "스테이지 및 보상", "Stufen und Belohnungen", "Étapes et récompenses", "—", "—", "—", "—", "—", "—", "—", "Grand Defense rules heading"],
-   ["Challenge Reward Chests", "挑戰獎勵寶箱", "도전 보상 보물상자", "Herausforderungs-Belohnungstruhen", "Coffres de Récompense de Défi", "—", "—", "—", "—", "—", "—", "—", "Grand Defense: 3 per stage, by remaining Base Health"],
-   ["Raid", "掃蕩", "소탕", "Überfall", "Pillage", "—", "—", "—", "—", "—", "—", "—", "Grand Defense: quick clear of a stage after all 3 chests"],
-   ["Defense Towers", "防禦塔", "방어탑", "Verteidigungstürme", "Tours de défense", "—", "—", "—", "—", "—", "—", "—", "Grand Defense background text"],
-   ["Star Rewards", "累積星級獎勵", "누적 성급 보상", "Sterne-Belohnungen", "Récompenses d'Étoiles", "—", "—", "—", "—", "—", "—", "—", "Grand Defense Handbook progress rewards"]
+   ["Grand Defense", "守護大作戰", "수호 대작전", "Große Verteidigung", "Grande défense", "—", "—", "—", "Великая оборона", "—", "معركة الأبراج الدفاعية", "—", "Sherry's screenshots 2026-12-16 (en / zh / ko / de / fr / ru / ar)"],
+   ["Event Handbook", "活動圖鑑", "이벤트 도감", "Event-Handbuch", "Manuel de l'évènement", "—", "—", "—", "Руководство по событию", "—", "موسوعة الفعالية", "—", "Grand Defense tab"],
+   ["Grand Defense Gear", "守護裝備", "수호 장비", "Ausrüstung für die große Verteidigung", "Équipement de Grande défense", "—", "—", "—", "Снаряжение Великой обороны", "—", "عتاد الأبراج الدفاعية", "—", "Weapon, Gloves, Coat, Boots"],
+   ["Weapon", "武器", "무기", "Waffe", "Arme", "—", "—", "—", "оружие", "—", "السلاح", "—", "Grand Defense Gear slot"],
+   ["Gloves", "手套", "장갑", "Handschuhe", "Gants", "—", "—", "—", "перчатки", "—", "القفازات", "—", "Grand Defense Gear slot"],
+   ["Coat", "外套", "외투", "Jacke", "Manteau", "—", "—", "—", "плащ", "—", "المعطف", "—", "Grand Defense Gear slot"],
+   ["Boots", "靴子", "장화", "Stiefel", "Bottes", "—", "—", "—", "ботинки", "—", "الأحذية", "—", "Grand Defense Gear slot"],
+   ["Grand Defense Hammers", "強化錘", "강화 망치", "Hämmer für die Große Verteidigung", "marteaux de grande défense", "—", "—", "—", "молоты Великой обороны", "—", "مطارق معركة الأبراج الدفاعية", "—", "upgrades Grand Defense Gear"],
+   ["Battle Stamina", "作戰體力", "작전 스태미나", "Kampfausdauer", "Endurance de combat", "—", "—", "—", "Боевая выносливость", "—", "الطاقة القتالية", "—", "Grand Defense: a stage costs Stamina, none if you fail"],
+   ["Stages & Rewards", "關卡與獎勵", "스테이지 및 보상", "Stufen und Belohnungen", "Étapes et récompenses", "—", "—", "—", "Этапы и награды", "—", "المستويات والمكافآت", "—", "Grand Defense rules heading"],
+   ["Challenge Reward Chests", "挑戰獎勵寶箱", "도전 보상 보물상자", "Herausforderungs-Belohnungstruhen", "Coffres de Récompense de Défi", "—", "—", "—", "сундуки из наград испытания", "—", "صناديق مكافآت التحدي", "—", "Grand Defense: 3 per stage, by remaining Base Health"],
+   ["Raid", "掃蕩", "소탕", "Überfall", "Pillage", "—", "—", "—", "рейды", "—", "الإغارة", "—", "Grand Defense: quick clear of a stage after all 3 chests"],
+   ["Defense Towers", "防禦塔", "방어탑", "Verteidigungstürme", "Tours de défense", "—", "—", "—", "оборонительные башни", "—", "الأبراج الدفاعية", "—", "Grand Defense background text"],
+   ["Star Rewards", "累積星級獎勵", "누적 성급 보상", "Sterne-Belohnungen", "Récompenses d'Étoiles", "—", "—", "—", "Звездные награды", "—", "مكافآت النجوم", "—", "Grand Defense Handbook progress rewards"]
   ]
  },
  {
