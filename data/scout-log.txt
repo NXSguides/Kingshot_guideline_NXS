@@ -1,20 +1,6 @@
   board governor_power: HTTP 404, 0 rows
   board migrant_score: HTTP 200, 20 rows
   alliance board: HTTP 200, 8 rows
-  pool from alliance rosters + board:migrant_score: 41 players, 8 alliances
-  kingdom overview: HTTP 200
-  intel boards: 18/18
-  kept 21 (top 20 by migrant: 20, by power: 20)
-  players read: 41/41
-✅ saved
-kvk: season 24, opponent known (over)
-2026-12-11T10:26:11.611Z mode=auto kingdoms=2189
-Kingdom 2189
-  board player_power: HTTP 404, 0 rows
-  board power: HTTP 404, 0 rows
-  board governor_power: HTTP 404, 0 rows
-  board migrant_score: HTTP 200, 20 rows
-  alliance board: HTTP 200, 8 rows
   pool from alliance rosters + board:migrant_score: 42 players, 8 alliances
   kingdom overview: HTTP 200
   intel boards: 18/18
@@ -76,4 +62,18 @@ Kingdom 2189
   intel boards: 18/18
   kept 115 (top 100 by migrant: 98, by power: 100)
   players read: 115/115
+✅ saved
+kvk: season 24, opponent known (over)
+2026-12-16T09:14:28.921Z mode=auto kingdoms=2189
+Kingdom 2189
+  board player_power: HTTP 404, 0 rows
+  board power: HTTP 404, 0 rows
+  board governor_power: HTTP 404, 0 rows
+  board migrant_score: HTTP 200, 100 rows
+  alliance board: HTTP 200, 8 rows
+  pool from alliance rosters + board:migrant_score: 114 players, 8 alliances
+  kingdom overview: HTTP 200
+  intel boards: 18/18
+  kept 114 (top 100 by migrant: 100, by power: 100)
+  players read: 114/114
 ✅ saved
