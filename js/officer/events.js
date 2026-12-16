@@ -980,7 +980,7 @@ function renderAi() {
 window.addEventListener("nxs-perms", () => { try { renderAi(); } catch (e) {} });
 
 /* ===== calendar: one continuous strip of days (2 weeks back, 10 ahead), scrolls sideways; one bar per event run ===== */
-const CAL_BACK = 14, CAL_AHEAD = 70, COLW = 60, CAL_NW = matchMedia("(max-width: 600px)").matches ? 62 : 84;   // CAL_NW: the name column
+const CAL_BACK = 14, CAL_AHEAD = 70, COLW = 60, CAL_NW = matchMedia("(max-width: 600px)").matches ? 74 : 84;   // CAL_NW: the name column
 /* 👑 Kingdom #2189 milestones (server-age unlocks, dates in UTC; English only). Shown as one row on the calendar strip. */
 const MILESTONES = (window.KINGDOM_TIMELINE || []).map((m) => ({ t: dayMs(m.d), l: m.en }));   // data/kingdom-timeline.js (also the public "👑 Coming to our kingdom" list)
 function renderMilestones() {
@@ -1025,7 +1025,7 @@ function renderCal() {
       let L = PTS_ROW.includes(k) ? lanes.find((l) => l.p1) || null : PTS_ROW2.includes(k) ? lanes.find((l) => l.p2) || null : k === "bear-hunt" ? null : lanes.find((l) => !l.bear && span.every(([a, b]) => l.used.every(([c, d]) => b <= c || d <= a)));
       if (!L) { L = { used: [], bars: [], bear: k === "bear-hunt", p1: PTS_ROW.includes(k), p2: PTS_ROW2.includes(k) }; lanes.push(L); }
       L.used.push(...span); L.bars.push(...byK.get(k).map(bar)); }
-    evRows += lanes.map((l, i) => `<div class="cr${g === "game" ? " cgame" : ""}"><span class="cn${i ? "" : " cgn"}">${i ? (l.bear ? `<b class="cnb">${esc(evNameOnly("bear-hunt"))}</b>` : "") : `${icon} ${esc(txt)}`}</span>${l.bars.join("")}</div>`).join("");
+    evRows += lanes.map((l, i) => `<div class="cr${g === "game" ? " cgame" : ""}"><span class="cn${i ? "" : " cgn"}">${i ? (l.bear ? `<b class="cnb">${esc(evName("bear-hunt"))}</b>` : "") : `${icon} ${esc(txt)}`}</span>${l.bars.join("")}</div>`).join("");
   }
   // milestone row first: a marker on its day, wide enough for a short name (up to the next milestone)
   const ms = MILESTONES.filter((m) => m.t >= from && m.t < to);
