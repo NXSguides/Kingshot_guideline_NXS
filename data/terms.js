@@ -289,20 +289,20 @@ const TERMS = [
  {
   "cat": "Grand Defense (event, 2026-12-16)",
   "rows": [
-   ["Grand Defense", "守護大作戰", "수호 대작전", "Große Verteidigung", "Grande défense", "—", "—", "—", "Великая оборона", "—", "معركة الأبراج الدفاعية", "—", "Sherry's screenshots 2026-12-16 (en / zh / ko / de / fr / ru / ar)"],
-   ["Event Handbook", "活動圖鑑", "이벤트 도감", "Event-Handbuch", "Manuel de l'évènement", "—", "—", "—", "Руководство по событию", "—", "موسوعة الفعالية", "—", "Grand Defense tab"],
-   ["Grand Defense Gear", "守護裝備", "수호 장비", "Ausrüstung für die große Verteidigung", "Équipement de Grande défense", "—", "—", "—", "Снаряжение Великой обороны", "—", "عتاد الأبراج الدفاعية", "—", "Weapon, Gloves, Coat, Boots"],
-   ["Weapon", "武器", "무기", "Waffe", "Arme", "—", "—", "—", "оружие", "—", "السلاح", "—", "Grand Defense Gear slot"],
-   ["Gloves", "手套", "장갑", "Handschuhe", "Gants", "—", "—", "—", "перчатки", "—", "القفازات", "—", "Grand Defense Gear slot"],
-   ["Coat", "外套", "외투", "Jacke", "Manteau", "—", "—", "—", "плащ", "—", "المعطف", "—", "Grand Defense Gear slot"],
-   ["Boots", "靴子", "장화", "Stiefel", "Bottes", "—", "—", "—", "ботинки", "—", "الأحذية", "—", "Grand Defense Gear slot"],
-   ["Grand Defense Hammers", "強化錘", "강화 망치", "Hämmer für die Große Verteidigung", "marteaux de grande défense", "—", "—", "—", "молоты Великой обороны", "—", "مطارق معركة الأبراج الدفاعية", "—", "upgrades Grand Defense Gear"],
-   ["Battle Stamina", "作戰體力", "작전 스태미나", "Kampfausdauer", "Endurance de combat", "—", "—", "—", "Боевая выносливость", "—", "الطاقة القتالية", "—", "Grand Defense: a stage costs Stamina, none if you fail"],
-   ["Stages & Rewards", "關卡與獎勵", "스테이지 및 보상", "Stufen und Belohnungen", "Étapes et récompenses", "—", "—", "—", "Этапы и награды", "—", "المستويات والمكافآت", "—", "Grand Defense rules heading"],
-   ["Challenge Reward Chests", "挑戰獎勵寶箱", "도전 보상 보물상자", "Herausforderungs-Belohnungstruhen", "Coffres de Récompense de Défi", "—", "—", "—", "сундуки из наград испытания", "—", "صناديق مكافآت التحدي", "—", "Grand Defense: 3 per stage, by remaining Base Health"],
-   ["Raid", "掃蕩", "소탕", "Überfall", "Pillage", "—", "—", "—", "рейды", "—", "الإغارة", "—", "Grand Defense: quick clear of a stage after all 3 chests"],
-   ["Defense Towers", "防禦塔", "방어탑", "Verteidigungstürme", "Tours de défense", "—", "—", "—", "оборонительные башни", "—", "الأبراج الدفاعية", "—", "Grand Defense background text"],
-   ["Star Rewards", "累積星級獎勵", "누적 성급 보상", "Sterne-Belohnungen", "Récompenses d'Étoiles", "—", "—", "—", "Звездные награды", "—", "مكافآت النجوم", "—", "Grand Defense Handbook progress rewards"]
+   ["Grand Defense", "守護大作戰", "수호 대작전", "Große Verteidigung", "Grande défense", "Grande Defesa", "Kapsamlı Savunma", "—", "Великая оборона", "—", "معركة الأبراج الدفاعية", "Gran Defensa", "Sherry's screenshots 2026-12-16 (all but th / id)"],
+   ["Event Handbook", "活動圖鑑", "이벤트 도감", "Event-Handbuch", "Manuel de l'évènement", "Compêndio do Evento", "Etkinlik El Kitabı", "—", "Руководство по событию", "—", "موسوعة الفعالية", "Manual del evento", "Grand Defense tab"],
+   ["Grand Defense Gear", "守護裝備", "수호 장비", "Ausrüstung für die große Verteidigung", "Équipement de Grande défense", "Equipamento da Grande Defesa", "Kapsamlı Savunma Donanımı", "—", "Снаряжение Великой обороны", "—", "عتاد الأبراج الدفاعية", "Equipo de Gran Defensa", "Weapon, Gloves, Coat, Boots"],
+   ["Weapon", "武器", "무기", "Waffe", "Arme", "Arma", "Silah", "—", "оружие", "—", "السلاح", "Arma", "Grand Defense Gear slot"],
+   ["Gloves", "手套", "장갑", "Handschuhe", "Gants", "Luvas", "Eldiven", "—", "перчатки", "—", "القفازات", "Guantes", "Grand Defense Gear slot"],
+   ["Coat", "外套", "외투", "Jacke", "Manteau", "Casaco", "Palto", "—", "плащ", "—", "المعطف", "Abrigo", "Grand Defense Gear slot"],
+   ["Boots", "靴子", "장화", "Stiefel", "Bottes", "Botas", "Bot", "—", "ботинки", "—", "الأحذية", "Botas", "Grand Defense Gear slot"],
+   ["Grand Defense Hammers", "強化錘", "강화 망치", "Hämmer für die Große Verteidigung", "marteaux de grande défense", "Martelos de Grande Defesa", "Kapsamlı Savunma Çekiçleri", "—", "молоты Великой обороны", "—", "مطارق معركة الأبراج الدفاعية", "Martillos de Gran Defensa", "upgrades Grand Defense Gear"],
+   ["Battle Stamina", "作戰體力", "작전 스태미나", "Kampfausdauer", "Endurance de combat", "Energia de Combate", "Savaş Enerjisi", "—", "Боевая выносливость", "—", "الطاقة القتالية", "Resistencia de batalla", "Grand Defense: a stage costs Stamina, none if you fail"],
+   ["Stages & Rewards", "關卡與獎勵", "스테이지 및 보상", "Stufen und Belohnungen", "Étapes et récompenses", "Fases & Recompensas", "Aşamalar & Ödüller", "—", "Этапы и награды", "—", "المستويات والمكافآت", "Etapas y recompensas", "Grand Defense rules heading"],
+   ["Challenge Reward Chests", "挑戰獎勵寶箱", "도전 보상 보물상자", "Herausforderungs-Belohnungstruhen", "Coffres de Récompense de Défi", "Baús de Recompensa de Desafio", "Mücadele Ödülü Sandıkları", "—", "сундуки из наград испытания", "—", "صناديق مكافآت التحدي", "Cofres de Recompensas de Desafío", "Grand Defense: 3 per stage, by remaining Base Health"],
+   ["Raid", "掃蕩", "소탕", "Überfall", "Pillage", "Varredura", "Yağmalama", "—", "рейды", "—", "الإغارة", "incursiones", "Grand Defense: quick clear of a stage after all 3 chests"],
+   ["Defense Towers", "防禦塔", "방어탑", "Verteidigungstürme", "Tours de défense", "torres de defesa", "Savunma Kuleleri", "—", "оборонительные башни", "—", "الأبراج الدفاعية", "torres defensivas", "Grand Defense background text"],
+   ["Star Rewards", "累積星級獎勵", "누적 성급 보상", "Sterne-Belohnungen", "Récompenses d'Étoiles", "Recompensas Estelares", "Yıldız Ödülleri", "—", "Звездные награды", "—", "مكافآت النجوم", "Recompensas de Estrellas", "Grand Defense Handbook progress rewards"]
   ]
  },
  {

@@ -653,6 +653,7 @@ const OV = {
     zh: "塔防小遊戲：操控領主打叛軍撿金幣，用金幣建造、升級砲台守住據點。過關看據點剩餘血量開挑戰獎勵寶箱；三個寶箱都拿到後可以掃蕩。挑戰要作戰體力，失敗不扣。守護裝備（武器、手套、外套、靴子）用強化錘升級。",
     en: "Tower-defense mini-game: move your Governor to defeat Rebels and collect Gold, then build and upgrade towers to hold the Base. Challenge Reward Chests depend on the Base Health left; with all three, Raid unlocks. Stages cost Battle Stamina (none if you fail). Grand Defense Gear (Weapon, Gloves, Coat, Boots) is upgraded with Grand Defense Hammers.",
     ko: "타워 디펜스 미니게임: 영주로 반군을 처치해 금화를 줍고, 금화로 포탑을 건설·레벨업해 거점을 지켜. 거점의 남은 HP에 따라 도전 보상 보물상자가 열리고, 3개를 모두 받으면 소탕이 해제돼. 스테이지 도전에는 작전 스태미나가 들고, 실패하면 차감되지 않아. 수호 장비(무기, 장갑, 외투, 장화)는 강화 망치로 업그레이드해.",
+    pt: "Minijogo de defesa com torres: mova seu Governador para derrotar Rebeldes e coletar ouro, depois construa e melhore torres para proteger a Base. Os Baús de Recompensa de Desafio dependem da Vida restante da Base; com os três, a Varredura é liberada. Desafiar uma fase custa Energia de Combate (nada se perder). O Equipamento da Grande Defesa (Arma, Luvas, Casaco, Botas) é melhorado com Martelos de Grande Defesa.",
     ar: "لعبة دفاع بالأبراج: حرّك حاكمك لهزيمة المتمردين وجمع الذهب، ثم ابنِ الأبراج ورقّها لحماية القاعدة. صناديق مكافآت التحدي حسب صحة القاعدة المتبقية؛ بالصناديق الثلاثة تُفتح الإغارة. تحدي المرحلة يتطلب الطاقة القتالية (لا تُستهلك عند الفشل). عتاد الأبراج الدفاعية (السلاح، القفازات، المعطف، الأحذية) يُرقّى بمطارق معركة الأبراج الدفاعية." } },
   "treasure-raiders": { all: {
     zh: "用鐵鎬挖掘寶藏。尋寶筆記每日任務（00:00 UTC 重置）：訓練／晉升士兵提升實力、發起集結獵殺巨獸、聯盟捐獻、挖掘層數、儲值。",
