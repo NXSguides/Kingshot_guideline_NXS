@@ -1012,8 +1012,8 @@ function renderCal() {
   /* 📏 shorter (Sherry 2026-12-15: "tidy, but really too long"): inside each group, events that never overlap share a row — but an event keeps
      the SAME row on the whole strip (worked out over all its runs), so it never jumps around. The name is on the bar again; the group name on the left. */
   /* a 1-day run: the pill grows to fit its name (Sherry 2026-12-15: an emoji-only pill with the name beside it looked broken); room for it is kept in the row */
-  const isShort = (r) => r.k !== "bear-hunt" && !PTS_ROW2.includes(r.k) && Math.max(col(r.st) + 1, col(r.en)) - col(r.st) <= 2;
-  const bar = (r) => { const a = col(r.st), b = Math.max(a + 1, col(r.en)), now = r.st <= today && today < r.en, dot = r.k === "bear-hunt", sh = isShort(r);
+  const isShort = (r) => !PTS_ROW2.includes(r.k) && Math.max(col(r.st) + 1, col(r.en)) - col(r.st) <= 2;
+  const bar = (r) => { const a = col(r.st), b = Math.max(a + 1, col(r.en)), now = r.st <= today && today < r.en, dot = false, sh = isShort(r);   // 🐻 Bear Hunt: a one-day pill with its name, like the other short events (Sherry 2026-12-16: the dot looked too small)
     const tip = `${esc(evName(r.k))} · ${esc(fmt(r.st))}${r.en - r.st > DAY ? " – " + esc(fmt(r.en - DAY)) : ""}${runTag(r) ? " · " + esc(runTag(r)) : ""}`;
     return `<span class="ev bar${dot ? " dot" : ""}${sh ? " short" : ""}${now ? " now" : ""}${r.st < from ? " cont" : ""}${r.en > to ? " more" : ""}" style="grid-column:${a + 2} / ${b + 2}" data-cal="${esc(r.k)}" data-st="${r.st}" title="${tip}">${dot ? "" : esc(evName(r.k)) + (runTag(r) && b - a > 2 ? " 🪖" : "")}</span>`; };   // Officer Project / Armament Competition follow each other on one row: their pills keep their own width (Sherry 2026-12-16: they overlapped)
   let evRows = "";
