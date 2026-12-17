@@ -300,9 +300,10 @@ function annCard(d) {
     return `<label class="ws-row${on ? " done" : ""}">${RO() ? `<span>${on ? "✅" : "⬜"}</span>` : `<input type="checkbox" data-ann="${k}"${on ? " checked" : ""}>`}<span class="ws-tx"><b>${esc(k)}</b> <span class="muted">${esc(t("inDays").replace("{n}", Math.round((m.t - today) / DAY)))}</span>${on ? ` <span class="ws-who">${esc(t("annDone"))}</span>` : ""}<small>${esc(m.l.join(" · "))}</small></span></label>`; }).join("");
   return `<div class="card" id="ws_ann"><h2>${esc(t("ann"))}</h2><div class="muted ws-sub">${esc(t("annSub").replace("{d}", iso(a.lim)))}</div>${rows || `<div class="muted">${esc(t("annNone"))}</div>`}</div>`;
 }
+/* a to-do set for the day(s) BEFORE an event starts belongs to Today too (Sherry 2026-12-17: All Out's "announce the rules" the day before was only on the timeline) */
 function todayCard(d) {
   const today = utcDay(Date.now()), due = dueOn(d, today);
-  const cal = runsOf(today - 40 * DAY, today + DAY).filter((r) => MYEV2().includes(r.k) && r.st <= today && r.en > today).flatMap((r) => todosOn(r, today).map((x) => ({ cal: x, r, at: x.at })));
+  const cal = runsOf(today - 40 * DAY, today + 15 * DAY).filter((r) => MYEV2().includes(r.k) && r.en > today).flatMap((r) => todosOn(r, today).map((x) => ({ cal: x, r, at: x.at })));
   const all = [...due, ...cal].sort((a, b) => (a.at || "99") < (b.at || "99") ? -1 : (a.at || "99") > (b.at || "99") ? 1 : 0);
   const row = (x) => { const it = x.it, on = isDone(d, x);
     return `<div class="ws-it${on ? " done" : ""}"><label class="ws-row" style="flex:1;border:0;padding:0"><input type="checkbox" data-tick="${esc(x.key || "")}" data-id="${esc(it.id)}"${on ? " checked" : ""}><span class="ws-tx">${x.at ? `<b>${esc(x.at)}</b> ` : ""}${it.k === "once" ? (on && it.cp ? alTag(it) + esc(cpLines(it)[0] || "") : noteTx(it)) : esc(it.text)}${it.k === "event" || (it.k === "once" && it.ev) ? ` <span class="muted">· ${esc(evName(it.ev))}</span>` : ""}${x.late ? ` <span class="ws-late">${esc(t("late"))} ${esc(it.date.slice(5))}</span>` : ""}${it.note ? `<small>${esc(it.note)}</small>` : ""}</span></label><span class="ws-bt"><button type="button" class="btn small" data-edit="${esc(it.id)}">${t("edit")}</button></span></div>`; };
@@ -459,7 +460,7 @@ function wsBadge() {
   try { const today = utcDay(Date.now());
     a += dueOn(MINE, today).filter((x) => !isDone(MINE, x)).length;
     const myev = [...new Set([...MYEV, ...(MINE.xev || [])])];
-    a += runsOf(today - 40 * DAY, today + DAY).filter((r) => myev.includes(r.k) && r.st <= today && r.en > today).flatMap((r) => todosOn(r, today)).filter((x) => !(EV().done && EV().done(x.id))).length;
+    a += runsOf(today - 40 * DAY, today + 15 * DAY).filter((r) => myev.includes(r.k) && r.en > today).flatMap((r) => todosOn(r, today)).filter((x) => !(EV().done && EV().done(x.id))).length;
     b = (INBOX || []).filter((m) => !m.done).length; } catch (e) {}
   const tab = document.getElementById("wsTab"); if (tab) { if (a + b) tab.dataset.n = a + b; else delete tab.dataset.n; }
   const st = document.getElementById("wsStrip"); if (st) { st.hidden = !(a + b); st.textContent = a && b ? t("stripAB").replace("{a}", a).replace("{b}", b) : a ? t("stripA").replace("{a}", a) : t("stripB").replace("{b}", b); }
