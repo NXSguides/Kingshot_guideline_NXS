@@ -529,6 +529,8 @@ $("imgPick").onchange = async (e) => {
 async function takeCarriedImage() {
   let url = null, map = null; try { url = sessionStorage.getItem("nxs-carry-img"); map = sessionStorage.getItem("nxs-carry-map"); sessionStorage.removeItem("nxs-carry-img"); sessionStorage.removeItem("nxs-carry-map"); } catch (e) {}
   if (!url) return;
+  // the title comes along too (the plan's name with its event): the ⚔️ battle-announcement settings are read from it, so they are on from the start
+  try { const ct = sessionStorage.getItem("nxs-carry-title"); sessionStorage.removeItem("nxs-carry-title"); if (ct && !$("annTitle").value.trim()) { $("annTitle").value = ct; showEditing(); } } catch (e) {}
   // the event map goes right under the table (it's already on the site, so no upload)
   let mapTag = map && /^figures\/[\w./-]+$/.test(map) ? `\n[[img:${map}]]` : "";
   // 🔱 a map drawn on the officer page (our corner labelled) comes as a picture: uploaded with the announcement like the table

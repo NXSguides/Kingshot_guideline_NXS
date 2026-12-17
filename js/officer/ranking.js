@@ -1679,7 +1679,8 @@ function tbShowImg(url) {
     if (e.target.dataset.topost) { const pr = PRESETS.find((x) => x.id === activePreset) || PRESETS.find((x) => x.id === "swordland");
       // 🔱 the table's own event decides the map: TAC = the labelled corner map (or the plain A / B / C map), not the old figures/tri.webp
       const mapP = TB.ev === "tri" ? tacPostMap() : Promise.resolve(pr && pr.img);
-      mapP.then((map) => { try { sessionStorage.setItem("nxs-carry-img", url); sessionStorage.setItem("nxs-carry-table", JSON.stringify(tbExport())); if (map) sessionStorage.setItem("nxs-carry-map", map); } catch (err) {} location.hash = "#post"; }); }
+      mapP.then((map) => { try { sessionStorage.setItem("nxs-carry-img", url); sessionStorage.setItem("nxs-carry-table", JSON.stringify(tbExport())); sessionStorage.setItem("nxs-carry-title", (() => { const n = String((typeof tbPlanName === "function" && tbPlanName()) || "").trim(), tri = TB.ev === "tri";   /* the title 📢 Post starts with: the plan's name, with the event in front when the name does not say it — Post reads the event and the Legion from it */
+          return (tri ? /tri[-\s]?alliance|\bTAC\b|三盟/i : /swordland|\bSS\b|聖劍|圣剑/i).test(n) ? n : ((tri ? "Tri-Alliance Clash" : "Swordland Showdown") + (n ? " " + n : "")); })()); if (map) sessionStorage.setItem("nxs-carry-map", map); } catch (err) {} location.hash = "#post"; }); }
   };
   ROOT.appendChild(m);
 }
