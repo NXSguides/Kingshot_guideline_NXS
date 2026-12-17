@@ -19,6 +19,7 @@ const core = R("js/officer/core.js");
 const tabs = JSON.parse(core.match(/OFFICER\.PERM_TABS = (\[[^\]]*\])/)[1]).concat("perms");
 
 const FEATURES = [
+  ["Workspace: a to-do shows its 📋 in-game guide text + copy button", /📋 TO-DO WITH ITS COPY TEXT \(2026-12-17/, /ws13: "[^"\n]*shows that guide's text and a copy button right under it/],
   ["Post: ⚔️ battle announcement from the title (open to everyone until the event ends)", /⚔️ BATTLE ANNOUNCEMENT \(2026-12-17/, /{ s: "#annTitle", k: "po13", e: 1 }/],
   ["Site: ⚔️ battle plan question (which Legion) + board mark", /⚔️ BATTLE ANNOUNCEMENTS \(2026-12-17\)/, /nv02: "⚔️ Battle plans: before Swordland Showdown/],
   ["Calendar strip: one row per event, grouped, sticky names", /📅 CALENDAR STRIP, ONE ROW PER EVENT/, /ev01: "[^\n]*One row per event, always the same row/],

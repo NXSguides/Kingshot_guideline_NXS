@@ -133,7 +133,9 @@ const daysOf = (it) => !it || !it.ev || it.k === "event" ? [] : Array.isArray(it
 const daysIn = (v) => [...new Set(String(v || "").split(/[^\d-]+/).filter((x) => x !== "" && x !== "-" && isFinite(+x)).map((x) => Math.max(-7, Math.min(30, Math.round(+x) - 1))))].sort((a, b) => a - b).slice(0, 10);
 const tdSpanW = (x) => { const n = Math.round(+x.span || 1); return n >= 2 && n <= 7 ? n : 1; };   // 📆 several days in a row: each day its own to-do (id "-d2"…, as on the 📅 Events tab)
 const tdDaysW = (x) => [...new Set([Math.round(+x.due || 0), ...(Array.isArray(x.also) ? x.also : []).map((n) => Math.round(+n)).filter(isFinite)])].sort((a, b) => a - b);   // 📅 the same to-do on separate days ("-x<d>" ids, as on 📅 Events)
-const todosOn = (r, day, en) => { const e = evList().find((x) => x.id === r.k), n = Math.round((day - r.st) / DAY); return ((e && e.todo) || []).flatMap((x, i) => tdDaysW(x).map((d) => ({ x, i, d, j: n - d }))).filter(({ x, j }) => j >= 0 && j < tdSpanW(x)).map(({ x, i, d, j }) => ({ at: x.at || "", txt: todoTxt(x, en), id: `${r.k}-${iso(r.st)}-${i}${d !== Math.round(+x.due || 0) ? "-x" + d : ""}${j ? "-d" + (j + 1) : ""}` })).filter((x) => x.txt && forMe(r.k, x.txt)).sort((a, b) => (a.at || "99") < (b.at || "99") ? -1 : 1); };
+/* 📋 the in-game guides a to-do points at (td.ig, by title): their text and copy button come with the to-do (Sherry 2026-12-17: they showed on the old 📅 Events to-do cards and were lost when to-dos moved here) */
+const tdIg = (e, x) => (Array.isArray(x.ig) ? x.ig : x.ig ? [x.ig] : []).map((n) => String(n || "").trim().toLowerCase()).filter(Boolean).map((n) => ((e && e.ingame) || []).findIndex((g) => String(g.title || "").trim().toLowerCase() === n)).filter((i) => i >= 0).map((i) => ({ k: e.id, i, title: e.ingame[i].title || "", text: e.ingame[i].text || "" }));
+const todosOn = (r, day, en) => { const e = evList().find((x) => x.id === r.k), n = Math.round((day - r.st) / DAY); return ((e && e.todo) || []).flatMap((x, i) => tdDaysW(x).map((d) => ({ x, i, d, j: n - d }))).filter(({ x, j }) => j >= 0 && j < tdSpanW(x)).map(({ x, i, d, j }) => ({ at: x.at || "", txt: todoTxt(x, en), ig: tdIg(e, x), id: `${r.k}-${iso(r.st)}-${i}${d !== Math.round(+x.due || 0) ? "-x" + d : ""}${j ? "-d" + (j + 1) : ""}` })).filter((x) => x.txt && forMe(r.k, x.txt)).sort((a, b) => (a.at || "99") < (b.at || "99") ? -1 : 1); };
 /* a to-do that names one part of an event (BT1 / BT2 / BT3, lane L1 / L2) is for the person whose part of that event names it:
    someone with "BT2" in their Bear Hunt part does not get the BT1 and BT3 lines. A part that names none of them → everything shows. (Sherry 2026-12-03) */
 const PARTS_RE = /\b(BT[1-3]|L[12])\b/g;
@@ -175,7 +177,9 @@ const isDone = (d, x) => x.key ? !!d.done[x.key] : !!x.it.done;
 /* ✅ an officer to-do from 📅 Events: the same tick as on that tab (the person's own, kept on their devices) — 2026-12-02 */
 const evDone = (id) => { try { return !!(EV().done && EV().done(id)); } catch (e) { return false; } };
 const evTask = (x, label) => { const on = evDone(x.id), tx = `${x.at ? `⏰ <b>${esc(x.at)}</b> ` : ""}${label ? `<span class="muted">${esc(label)} · </span>` : ""}${esc(x.txt)}`;
-  return RO() ? `<div class="ws-evt">${x.at ? "" : "· "}${tx}</div>` : `<label class="ws-row ws-evt${on ? " done" : ""}" style="border:0;padding:2px 0"><input type="checkbox" data-evd="${esc(x.id)}"${on ? " checked" : ""}><span class="ws-tx">${tx}</span></label>`; };
+  const row = RO() ? `<div class="ws-evt">${x.at ? "" : "· "}${tx}</div>` : `<label class="ws-row ws-evt${on ? " done" : ""}" style="border:0;padding:2px 0"><input type="checkbox" data-evd="${esc(x.id)}"${on ? " checked" : ""}><span class="ws-tx">${tx}</span></label>`;
+  const ig = (x.ig || []).map((g) => `${g.title ? `<div class="muted" style="font-size:12.5px;margin-top:4px">📋 ${esc(g.title)}</div>` : ""}<div class="ws-cpl"><div class="ws-cp">${esc(g.text)}</div><button type="button" class="btn small" data-igc="${esc(g.k)}:${g.i}">${esc(t("cpBtn"))}</button></div>`).join("");
+  return ig ? `<div style="flex:1;min-width:0">${row}${ig}</div>` : row; };
 
 /* ---- cards ---- */
 /* 👥 the other officers on the same event and their part of it (Sherry 2026-12-02: "it should show who is responsible for which part") */
@@ -536,6 +540,9 @@ function wire(d) {
       if ($("ws_igAdd") && ig) $("ws_igAdd").onclick = () => { const m = ig.querySelector(".muted"); if (m) m.remove(); ig.insertAdjacentHTML("beforeend", IGE().row()); };
       if ($("ws_tdCancel")) $("ws_tdCancel").onclick = () => { TDED = ""; TDMSG = ""; render(); };
       if ($("ws_tdSave")) $("ws_tdSave").onclick = async (ev) => { ev.target.disabled = true; const ok = ig && EV().saveBoth ? await EV().saveBoth(tdId(), box, ig) : await TDE().save(tdId(), box); if (ok) { TDED = ""; TDMSG = ""; } else TDMSG = t("tdErr"); render(); }; } }
+  on("[data-igc]", "onclick", async (b) => { const [k, i] = b.dataset.igc.split(":"), e = evList().find((x) => x.id === k), g = e && e.ingame && e.ingame[+i]; if (!g) return; const old = b.textContent;
+    try { await navigator.clipboard.writeText(g.text || ""); b.textContent = t("copied"); } catch (er) { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); b.textContent = t("sel"); }
+    setTimeout(() => { b.textContent = old; }, 1500); });
   on("input[data-evd]", "onchange", (el) => { try { EV().setDone && EV().setDone(el.dataset.evd, el.checked); } catch (e) {} render(); });
   on("[data-cp]", "onclick", async (b) => { const it = D.items.find((x) => x.id === b.dataset.cp); if (!it) return; const old = b.textContent;
     try { await navigator.clipboard.writeText(b.dataset.ln != null ? cpLines(it)[+b.dataset.ln] || "" : it.text); b.textContent = t("copied"); } catch (e) { const r = document.createRange(), box = b.previousElementSibling; r.selectNodeContents(box); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); b.textContent = t("sel"); }
