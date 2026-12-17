@@ -1319,13 +1319,13 @@ Ausrüstung prüfen: deine beste Heldenausrüstung gehört auf die 9 Helden in d
 Stadt-Buffs zählen nicht: temporäre Angriffs- / Verteidigungs-Buffs wirken hier nicht — nur dauerhafte Werte (Technologien, Heldenausrüstung, Gouverneur-Ausrüstung, Gouverneur Talisman, Begleittiere, Heldensterne und Fertigkeiten). Du musst keine Edelsteine oder Gegenstände für Buffs ausgeben.
 
 ### GUIDE #grand-defense — Große Verteidigung
-Ein Solo-Tower-Defense-Event, 17.–19. Dez. (UTC), ab Stadtzentrum Lv. 6, mit 80 Stufen. Bewege deinen Gouverneur, besiege Rebellen, sammle Gold und baue Verteidigungstürme und Kasernen, um deine Basis zu schützen.
+Ein Solo-Tower-Defense-Event, 17.–19. Dez. (UTC), ab Stadtzentrum Lv. 6, mit 80 Stufen. Bewege deinen Gouverneur, besiege Rebellen, sammle Goldmünzen und baue Verteidigungstürme und Kasernen, um deine Basis zu schützen.
 Ziel: jede neue Stufe mit mindestens 80 % Basis-Gesundheit schaffen — das gibt alle 3 Herausforderungs-Belohnungstruhen. Rebellen verlangsamen, Gruppen mit Flächenschaden räumen, Feuer auf Bosse bündeln und eigene Luftabwehr behalten.
 ⚡ Kampfausdauer & Edelsteine
 Gratis: 30 zum Start + 60 pro täglichem Login × 3 Tage = 210. Ein Sieg kostet 10, also höchstens 21 Siege oder Überfall.
 Ein Fehlversuch gibt die Kampfausdauer zurück.
 Kaufen: 10 Kampfausdauer für 1.000 Edelsteine, bis zu 3-mal am Tag.
-Ein Überfall gibt keine Erstabschluss-Truhe.
+Ein Überfall gibt keine Erstabschluss-Truhe. Eine Stufe lässt sich erst überfallen, wenn ihre 80-%-Truhe geholt ist.
 21 Gratis-Siege sind nicht 21 neue Stufen: Ausrüstungsgrenzen und Niederlagen können dich stoppen. Achte in der KvK-Vorbereitung auf deine Edelsteine.
 Neue 80-%-Truhe | Edelsteine-Belohnung | Netto pro Kauf
 Stufen 1–20 | 1,000 | 0
@@ -1334,62 +1334,62 @@ Stufen 41–80 | 3,000 | +2,000
 Beispiel: sechs Käufe in den Stufen 21–40 kosten 6.000 Edelsteine und bringen 12.000 — netto +6.000.
 🏹 Verteidigungstürme
 Turm | Wirkung | Einsatz
-Frost Artillery | 80 % Verlangsamung, 2 s | Bodenrebellen aufhalten; mit Feuer kombinieren
-Blazing Artillery | Flächen- und anhaltender Feuerschaden | Dichte Bodenwellen
-Ranger Watchtower | Bis zu 8 Ziele; 50 % Verlangsamung | Gruppen und fliegende Rebellen
-Musketeer Watchtower | 500 % Einzelziel-Fähigkeitsschaden | Bosse mit viel Gesundheit
-Frost + Blazing: verlangsamte Rebellen bleiben länger im Flächenschaden.
+Frost Artillerie | 80 % Verlangsamung, 2 s | Bodenrebellen aufhalten; mit Feuer kombinieren
+Flammende Artillerie | Flächen- und anhaltender Feuerschaden | Dichte Bodenwellen
+Ranger Wachturm | Bis zu 8 Ziele; 50 % Verlangsamung | Gruppen und fliegende Rebellen
+Musketier Wachturm | 500 % Einzelziel-Fähigkeitsschaden | Bosse mit viel Gesundheit
+Frost Artillerie + Flammende Artillerie: verlangsamte Rebellen bleiben länger im Flächenschaden.
 Reine Bodenkanonen treffen fliegende Rebellen nicht zuverlässig. Erst Pfeiltürme für die Luftabwehr, dann mehr Bodenfeuerkraft.
-Vorschlag: Frost + Blazing + Ranger + Musketeer, angepasst an Felder, Freischaltungen und Gold.
-🛡️ Kasernen & Gold
+Vorschlag: Frost Artillerie + Flammende Artillerie + Ranger Wachturm + Musketier Wachturm, angepasst an Felder, Freischaltungen und Goldmünzen.
+🛡️ Kasernen & Goldmünzen
 Kaserne | Rolle | Hinweis
-Infanterie | Bodenrebellen blocken und die Linie halten | Nicht gegen Luft
-Kavallerie | Mobile Fernkampf- und Luftabwehr-Unterstützung | Prüfen, was sie wirklich angreifen
-Bogenschütze | Gebündelter Fernkampfschaden | Front schützen; Reichweite beachten
+Infanteriekaserne | Bodenrebellen blocken und die Linie halten | Nicht gegen Luft
+Kavalleriekaserne | Mobile Fernkampf- und Luftabwehr-Unterstützung | Prüfen, was sie wirklich angreifen
+Bogenschützen Kaserne | Gebündelter Fernkampfschaden | Front schützen; Reichweite beachten
  | Bau | Ausbau 1 | Ausbau 2 | Ausbau 3 | Ausbau 4
-Kosten (Gold) | 10 | 20 | 40 | 80 | 100
+Kosten (Goldmünzen) | 10 | 20 | 40 | 80 | 100
 Gesamt | 10 | 30 | 70 | 150 | 250
 Erst fehlende Rollen besetzen, dann ein Gebäude voll ausbauen.
 Truppen brauchen Zeit zum Erscheinen: Kasernen vor der Krise bauen.
 Wenn Rebellen immer wieder durchkommen, zählt Feuerkraft jetzt mehr als ein weiteres Wirtschaftsgebäude.
-Basis-Ausbauten (Gold): 15 → Heldenwahl, 30 → Rapid Fire, 60 → weiterer Held, 120 → Slash. Howard blockt, Gordon heilt, Quinn bringt Schaden und Luftabwehr.
+Basis-Ausbauten (Goldmünzen): 15 → Heldenwahl (1 von 2), 30 → Verstärkte Basis (der Gouverneur lernt Dauerfeuer), 60 → Befestigte Basis (noch ein Held), 120 → Fortbasis (der Gouverneur lernt Schlag). Howard blockt, Gordon heilt, Quinn bringt Schaden und Luftabwehr.
 🧰 Hilfsgebäude & Gouverneur-Fähigkeiten
 Gebäude / Fähigkeit | Wirkung | Wann
-Mine | 10 Gold; 3 Gold/s; max. 360 | Frühe Wirtschaft
-Summon Militia | Verstärkt die Front | Volle Bodenwellen
-Summon Beast | 60 Gold; hält 20 s | Boss oder dichte Welle
-Mass Recovery | 60 Gold; 10 % Gesundheit/s für 5 s | Wenn Verbündete Schaden nehmen
-Elemental Altars | 120 Gold | Die benötigte Wirkung wählen
-Meteor Strike | Flächenschaden | Dicht gedrängte Rebellen
-Frozen Earth | 90 % Verlangsamung, 4,5 s | Ansturm oder drohender Durchbruch
-Slash | Stößt nahe Rebellen zurück und betäubt sie | Notfall nahe der Basis
+Mine | 10 Goldmünzen; 3 Goldmünzen/s; max. 360 | Frühe Wirtschaft
+Miliz beschwören | Verstärkt die Front | Volle Bodenwellen
+Bestie beschwören | 60 Goldmünzen; hält 20 s | Boss oder dichte Welle
+Massenwiederherstellung | 60 Goldmünzen; 10 % Gesundheit/s für 5 s | Wenn Verbündete Schaden nehmen
+Flammenaltar / Frostaltar | 120 Goldmünzen | Die benötigte Wirkung wählen
+Meteoritenschlag | 100 % Angriff pro Sekunde, 4 s | Dicht gedrängte Rebellen
+Gefrorene Erde | 90 % Verlangsamung, 4,5 s | Ansturm oder drohender Durchbruch
+Schlag | Stößt nahe Rebellen zurück und betäubt sie | Notfall nahe der Basis
 👾 Rebellen
 Rebell | Gefahr | Gegenmittel
 Normale Gruppen | Viele kommen durch | Flächenschaden + Verlangsamung
 Fliegend | Reine Bodenverteidigung trifft sie nicht | Pfeiltürme, Luftabwehr-Truppen
 Belagerung / Sprengung | Druck auf die Front oder dicht stehende Verteidigung | Feuer bündeln, bevor sie ankommen
 Schildeinheiten | Der Schild verzögert deinen Schaden | Feuer bündeln, wenn er endet
-Enchanter (3★) | Angriff 60 / Gesundheit 1.400. Schaltet den nächsten Turm 8 s aus | Verteidigung verteilen
-Priest (3★) | Angriff 60 / Gesundheit 1.600. Heilt nahe Rebellen um 20 %; 40 % Schild | Töten, bevor er heilt
-Witchdoctor (3★) | Angriff 50 / Gesundheit 1.600. Heilt alle Verbündeten um 25 % | Gebündelte Feuerkraft
+Zauberer (3★) | Angriff 60 / Gesundheit 1.400. Schaltet den nächsten Turm 8 s aus | Verteidigung verteilen
+Priester (3★) | Angriff 60 / Gesundheit 1.600. Heilt nahe Rebellen um 20 %; 40 % Schild | Töten, bevor er heilt
+Hexendoktor (3★) | Angriff 50 / Gesundheit 1.600. Heilt alle Verbündeten um 25 % | Gebündelte Feuerkraft
 Heiler neben einem Boss machen deinen Schaden rückgängig: stelle Türme so, dass sie sie früh auf ihrem Weg treffen.
 👹 4★-Bosse
 Boss | Gesundheit / Angriff · Fähigkeit | Gegenmittel
-Death Knight | 16,000 / 320 · Angriff +25 %, bis zu 10 Stapel (falls sie sich addieren: 320 × 3,5 = 1.120 — nicht geprüft) | Lange Kämpfe vermeiden
-Annihilator | 15,000 / 300 · 200 % Flächenschaden; 5 s Betäubung | Verteidigung verteilen
-Warlord | 14,000 / 300 · Alle Rebellen sind 5 s lang 30 % schneller | Beim Ansturm verlangsamen
+Todesritter | 16,000 / 320 · Angriff +25 %, bis zu 10 Stapel (falls sie sich addieren: 320 × 3,5 = 1.120 — nicht geprüft) | Lange Kämpfe vermeiden
+Vernichter | 15,000 / 300 · 200 % Flächenschaden; 5 s Betäubung | Verteidigung verteilen
+Kriegsherr | 14,000 / 300 · Alle Rebellen sind 5 s lang 30 % schneller | Beim Ansturm verlangsamen
 Alchemist | 12,000 / 280 · −80 % Angriffstempo bei bis zu 3 Türmen für 6 s | Getrennte Feuerzonen
 🗺️ Aufbau: Eingang → Mitte → Basis
-Eingang: verlangsamen und Gruppen räumen (Frost + Blazing).
-Mitte: Kasernen zum Aufhalten, dazu mehr Feuerkraft (Ranger, Musketeer).
+Eingang: verlangsamen und Gruppen räumen (Frost Artillerie + Flammende Artillerie).
+Mitte: Kasernen zum Aufhalten, dazu mehr Feuerkraft (Ranger Wachturm, Musketier Wachturm).
 Nahe der Basis: Einzelziel und Luftabwehr gegen Durchbrüche.
-Türme verteilen: dann legen Alchemist und Enchanter weniger lahm.
+Türme verteilen: dann legen Alchemist und Zauberer weniger lahm.
 Das ist eine Idee für die Rollen, keine echte Stufenkarte. Echte Felder und Reichweiten gehen vor.
 🔧 Hängst du fest? Das zuerst ändern
 Problem | Zuerst ändern
 Fliegende Rebellen kommen durch | Pfeiltürme, Luftabwehr-Truppen
 Zu viele normale Rebellen | Flächenschaden + Verlangsamung
-Nur der Boss überlebt | Musketeer und Gouverneur-Schaden
+Nur der Boss überlebt | Musketier Wachturm und Gouverneur-Schaden
 Türme fallen ständig aus | Feuerzonen verteilen
 Basis-Gesundheit unter 80 % | Feuerkraft hinten; Heilung
 Ausrüstungsgrenze blockiert die Stufe | Überfall auf einer voll geschafften Stufe für Material
@@ -1406,16 +1406,16 @@ Die Hämmer für die Große Verteidigung vor Eventende aufbrauchen.
 🎁 Belohnungen im Event-Handbuch
 Sterne | Belohnung
 50 | 5,000 Edelsteine + 2 Mythisches Helden-Fragment
-100 | Dekoration
+100 | Insel-Dekoration „Die unnachgiebige Linie“ (Schwadron-Angriff +1 %)
 150 | 6,000 Edelsteine + 2 × 8-Std.-Beschleunigung
-200 | Namensschild
+200 | Wächterherold-Namensschild
 250 | 7,000 Edelsteine + 4 Schmiedehammer
-400 | Avatar-Rahmen
-600 | Marsch-Skin
-1,000 | Stadt-Skin
+400 | Wächterherold-Avatarrahmen (Schwadron-Verteidigung +2 %)
+600 | Marsch-Verkleidung „Großer Schreiter“ (Solojagd-Marschgeschwindigkeit +5 %)
+1,000 | Siedlungs-Verkleidung „Kampfmaschine“ (Schwadron-Angriff +2 %)
 Ein voller Erstabschluss gibt bis zu 4 Sterne (1 für den Sieg + 3 Truhen): 21 volle neue Stufen = 84 Sterne.
 Vor Eventende: Login-Kampfausdauer, Truhen, Pass und Belohnungen im Event-Handbuch abholen.
-Die Zahlen stammen aus dem Event-Handbuch im Spiel und aus fremden Guides; wir haben nicht alle geprüft. Turm-, Fähigkeits- und Rebellennamen sind die englischen. Was das Spiel zeigt, gilt.
+Die Zahlen stammen aus dem Event-Handbuch im Spiel und aus fremden Guides; wir haben nicht alle geprüft. „Miliz beschwören“ ist aus Spielbegriffen zusammengesetzt; im Handbuch gibt es keine Karte für diese Fähigkeit. Was das Spiel zeigt, gilt.
 
 ### GUIDE #tri-alliance-clash — Drei-Allianz-Wettkampf
 🎲 SO FUNKTIONIERT DAS EVENT
