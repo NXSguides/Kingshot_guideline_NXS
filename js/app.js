@@ -370,6 +370,7 @@ const EVENT_SCHEDULES = {
   "swordland-showdown":   { anchor: Date.UTC(2026, 8, 28), periodDays: 14, activeDays: 7 },
   "all-out": { anchor: Date.UTC(2026, 8, 25), periodDays: 28, activeDays: 2 },
   "fishing-tournament": { anchor: Date.UTC(2026, 8, 29), periodDays: 28, activeDays: 3 },
+  "grand-defense": { anchor: Date.UTC(2026, 11, 17), periodDays: 100000, activeDays: 3 },   // first run 12/17–12/19; one-off until we see it repeat (2026-12-17)
   "tri-alliance-clash": { anchor: Date.UTC(2026, 8, 28), periodDays: 28, activeDays: 6 },
   "kvk": { anchor: Date.UTC(2026, 9, 5), periodDays: 28, activeDays: 8 },
   "hero-roulette": { anchor: Date.UTC(2026, 9, 6), periodDays: 14, activeDays: 3 },
@@ -470,7 +471,7 @@ function isEventActive(key) {
 let GAMECAL = null;
 const GAME_FROM = Date.UTC(2026, 11, 7);
 const GAME_NAME = { "eternity-reach": "Eternity's Reach", "viking-vengeance": "Viking Vengeance", "swordland-showdown": "Swordland Showdown", "all-out": "All Out",
-  "kvk": "Kingdom of Power", "hero-roulette": "Hero Roulette", "cesares-fury": "Cesares Fury", "governor-duel": "Governor Duel", "sanctuary-battle": "Sanctuary Battle" };
+  "kvk": "Kingdom of Power", "hero-roulette": "Hero Roulette", "cesares-fury": "Cesares Fury", "governor-duel": "Governor Duel", "grand-defense": "Grand Defense", "sanctuary-battle": "Sanctuary Battle" };
 const GAME_SHIFT = { "kvk": 2 };   // the game's Kingdom of Power bar starts with 2 days of matchmaking before our day 1
 const GAME_ONLY = new Set(["wavebound-voyage"]);   // renamed by the game every run: on covered days only the game can say it is on
 function runAt(sc, day, key, gname) {   // → { r: day index in the run (0 = first day), days } or null
@@ -565,7 +566,7 @@ const BLOCKS = {
       if (!ITEM_ICONS.has(k)) return n; if (!plus && !used.includes(k)) used.push(k);
       return `<img class="it-ic" src="figures/items/${k}.png" alt="${n}" title="${n}" loading="lazy">${plus ? " " + n : ""}`; });
     const body = (b.rows || []).map((r) => `<tr>${r.map((c, i) => i ? `<td>${cell(c).replace(/ · /g, "<br>")}</td>` : `<th scope="row">${cell(c)}</th>`).join("")}</tr>`).join("");
-    return `<div class="rt-wrap${b.narrow ? " narrow" : ""}"><table class="rt c${(b.head || []).length}"><thead><tr>${(b.head || []).map((h) => `<th>${cell(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`
+    return `<div class="rt-wrap${b.narrow ? " narrow" : ""}"><table class="rt c${(b.head || []).length}${b.w1 ? " w1" : ""}"><thead><tr>${(b.head || []).map((h) => `<th>${cell(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`
       + (used.length ? `<div class="rt-legend">${used.map((k) => `<span><img class="it-ic" src="figures/items/${k}.png" alt=""> ${nameOf(k)}</span>`).join("")}</div>` : ""); },
   /* the NAP rule: its own card so it stands out (Armada asked), alliance tags as chips */
   nap: (b) => `<div class="nap-card"><div class="nap-t">${rich(b.text)}</div><div class="nap-tags">${(b.tags || []).map((t) => `<span class="nap-tag" dir="ltr">${escapeHtml(t)}</span>`).join("")}</div></div>`,

@@ -1315,6 +1315,105 @@ Tank — 60 / 40 / 0: to stall a march or counter Archer-heavy setups, if your C
 Gear check: make sure your best Hero Gear is on the 9 heroes in your 3 formations, and keep it there during Battle Time.
 City buffs don't count: temporary Attack / Defense buffs do not apply here — only permanent stats (Tech, Hero Gear, Governor Gear, Governor Charm, Pets, hero stars and skills). No need to spend Gems or items on buffs.
 
+### GUIDE #grand-defense — Grand Defense
+A solo tower-defense event, Dec 17–19 (UTC), for Town Center Lv. 6+, with 80 stages. Move your Governor, defeat Rebels, collect Gold, and build Defense Towers and Barracks to protect your Base.
+Goal: clear each new stage with at least 80% Base Health — that gives all 3 Challenge Reward Chests. Slow the Rebels, clear crowds with area damage, focus fire on bosses, and keep separate anti-air.
+⚡ Battle Stamina & Gems
+Free: 30 at the start + 60 per daily login × 3 days = 210. A win costs 10, so at most 21 wins or Raids.
+A failed attempt gives the Battle Stamina back.
+Buying: 10 Battle Stamina for 1,000 Gems, up to 3 times a day.
+A Raid gives no first-clear chest.
+21 free wins are not 21 new clears: gear limits and failures can stop you. Watch your Gems during KvK prep.
+New 80% chest | Gems reward | Net per refill
+Stages 1–20 | 1,000 | 0
+Stages 21–40 | 2,000 | +1,000
+Stages 41–80 | 3,000 | +2,000
+Example: six refills in Stages 21–40 cost 6,000 Gems and return 12,000 — net +6,000.
+🏹 Defense Towers
+Tower | Effect | Use
+Frost Artillery | 80% slow, 2 s | Stall ground Rebels; pair with fire
+Blazing Artillery | Area and lingering fire damage | Dense ground waves
+Ranger Watchtower | Up to 8 targets; 50% slow | Crowds and flying Rebels
+Musketeer Watchtower | 500% single-target skill damage | High-Health bosses
+Frost + Blazing: slowed Rebels stay longer inside the area damage.
+Ground-only cannons do not reliably hit flying Rebels. Get arrow towers for anti-air before adding more ground firepower.
+Suggested set: Frost + Blazing + Ranger + Musketeer, adjusted to your tiles, unlocks and Gold.
+🛡️ Barracks & Gold
+Barracks | Role | Note
+Infantry | Block ground Rebels and hold the line | Not for air
+Cavalry | Mobile ranged and anti-air support | Check what they really attack
+Archer | Focused ranged damage | Protect the front; mind the range
+ | Build | Upgrade 1 | Upgrade 2 | Upgrade 3 | Upgrade 4
+Cost (Gold) | 10 | 20 | 40 | 80 | 100
+Total | 10 | 30 | 70 | 150 | 250
+Fill the missing roles before maxing one building.
+Troops take time to spawn: build Barracks before the crisis.
+If Rebels keep getting through, firepower right now beats another economy building.
+Base upgrades (Gold): 15 → hero selection, 30 → Rapid Fire, 60 → additional hero, 120 → Slash. Howard blocks, Gordon heals, Quinn gives damage and anti-air.
+🧰 Support buildings & Governor skills
+Building / skill | Effect | When
+Mine | 10 Gold; 3 Gold/s; max 360 | Early economy
+Summon Militia | Reinforces the front line | Crowded ground waves
+Summon Beast | 60 Gold; lasts 20 s | A boss or a dense wave
+Mass Recovery | 60 Gold; 10% Health/s for 5 s | When allies take damage
+Elemental Altars | 120 Gold | Pick the effect you need
+Meteor Strike | Area damage | Crowded Rebels
+Frozen Earth | 90% slow, 4.5 s | A charge or a breach about to happen
+Slash | Knocks back and stuns nearby Rebels | Emergency near the Base
+👾 Rebels
+Rebel | Threat | Counter
+Regular crowds | Many break through | Area damage + slows
+Flying | Ground-only defenses miss them | Arrow towers, anti-air troops
+Siege / explosive | Pressure on the front or on clustered defenses | Focus fire before they arrive
+Shield units | The shield delays your damage | Focus fire after it ends
+Enchanter (3★) | Attack 60 / Health 1,400. Disables the nearest tower for 8 s | Spread out the defenses
+Priest (3★) | Attack 60 / Health 1,600. Heals nearby Rebels 20%; 40% shield | Kill it before it heals
+Witchdoctor (3★) | Attack 50 / Health 1,600. Heals all allies 25% | Focused firepower
+Healers next to a boss undo your damage: place towers that can hit them early on their route.
+👹 4★ bosses
+Boss | Health / Attack · Skill | Counter
+Death Knight | 16,000 / 320 · Attack +25%, up to 10 stacks (if they add up: 320 × 3.5 = 1,120 — not verified) | Avoid long fights
+Annihilator | 15,000 / 300 · 200% area damage; 5 s stun | Spread out the defenses
+Warlord | 14,000 / 300 · All Rebels move 30% faster for 5 s | Slow them during the charge
+Alchemist | 12,000 / 280 · −80% attack speed on up to 3 towers for 6 s | Separate fire zones
+🗺️ Layout: entrance → middle → Base
+Entrance: slow and clear the crowds (Frost + Blazing).
+Middle: Barracks to stall them, plus extra firepower (Ranger, Musketeer).
+Near the Base: single-target and anti-air to stop breakthroughs.
+Spread the towers out: Alchemists and Enchanters then shut down less.
+This is an idea for the roles, not a real stage map. Real tiles and ranges come first.
+🔧 Stuck? Change this first
+Problem | Change first
+Flying Rebels get through | Arrow towers, anti-air troops
+Too many regular Rebels | Area damage + slows
+Only the boss survives | Musketeer and Governor damage
+Towers keep stopping | Spread the fire zones
+Base Health under 80% | Firepower at the back; recovery
+Gear requirement blocks the stage | Raid a fully cleared stage for materials
+Before retrying, note which Rebels got through and on which wave, and change one role at a time.
+🧤 Grand Defense Gear
+Piece | Boosts
+Weapon | Governor (direct damage)
+Gloves | Buildings and towers
+Coat | Soldiers and Militia
+Boots | Heroes and beasts
+From Stage 16 every piece has a minimum level, so upgrade evenly: only Gloves leaves the other pieces blocking new stages.
+Check the next stage's minimum levels and raise what falls short first; after that, the piece that fixes why you fail.
+Use up the Grand Defense Hammers before the event ends.
+🎁 Event Handbook rewards
+Stars | Reward
+50 | 5,000 Gems + 2 Mythic General Hero Shard
+100 | Decoration
+150 | 6,000 Gems + 2 × 8h Speedup
+200 | Nameplate
+250 | 7,000 Gems + 4 Forgehammer
+400 | Avatar Frame
+600 | March Skin
+1,000 | City Skin
+A full first clear gives up to 4 stars (1 for the win + 3 chests): 21 full new clears = 84 stars.
+Before the event ends: claim the login Battle Stamina, the chests, the pass and the Event Handbook rewards.
+Numbers come from the in-game Event Handbook and from outside guides; we have not checked all of them. Tower, skill and Rebel names are the English ones. What the game shows comes first.
+
 ### GUIDE #tri-alliance-clash — Tri-Alliance Clash
 🎲 HOW THE EVENT WORKS
 Think of Tri-Alliance Clash as a board game with paths, buildings and battles. Your alliance moves through different lanes, captures territory and fights toward the highest-value objectives.

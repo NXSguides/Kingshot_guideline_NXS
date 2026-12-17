@@ -1316,6 +1316,105 @@ Tanque — 60 / 40 / 0: para frenar una marcha o contrarrestar formaciones centr
 Revisa el equipo: tu mejor Equipo de Héroe debe estar en los 9 héroes de tus 3 formaciones, y quedarse ahí durante el Tiempo de Batalla.
 Las mejoras de ciudad no cuentan: las mejoras temporales de Ataque / Defensa no se aplican aquí — solo cuentan las estadísticas permanentes (Tecnología, Equipo de Héroe, Equipo de gobernador, Talismán del Gobernador, Mascotas, estrellas y habilidades de héroe). No hace falta gastar Gemas ni objetos en mejoras.
 
+### GUIDE #grand-defense — Gran Defensa
+Un evento de tower defense en solitario, del 17 al 19 de dic. (UTC), desde Centro de pueblo Nv. 6, con 80 etapas. Mueve a tu Gobernador, derrota Rebeldes, recoge Oro y construye torres defensivas y Cuarteles para proteger tu Base.
+Meta: superar cada etapa nueva con al menos 80 % de Salud de la Base — eso da los 3 Cofres de Recompensas de Desafío. Ralentiza a los Rebeldes, limpia los grupos con daño en área, concentra el fuego en los jefes y mantén una defensa antiaérea aparte.
+⚡ Resistencia de batalla y Gemas
+Gratis: 30 al empezar + 60 por inicio de sesión diario × 3 días = 210. Una victoria cuesta 10, así que como máximo 21 victorias o incursiones.
+Un intento fallido devuelve la Resistencia de batalla.
+Compra: 10 de Resistencia de batalla por 1.000 Gemas, hasta 3 veces al día.
+Las incursiones no dan cofre de primera vez.
+21 victorias gratis no son 21 etapas nuevas: los límites de equipo y las derrotas pueden frenarte. Cuida tus Gemas durante la preparación del KvK.
+Cofre nuevo del 80 % | Recompensa en Gemas | Neto por compra
+Etapas 1–20 | 1,000 | 0
+Etapas 21–40 | 2,000 | +1,000
+Etapas 41–80 | 3,000 | +2,000
+Ejemplo: seis compras en las etapas 21–40 cuestan 6.000 Gemas y devuelven 12.000 — neto +6.000.
+🏹 torres defensivas
+Torre | Efecto | Uso
+Frost Artillery | 80 % de ralentización, 2 s | Frenar Rebeldes terrestres; combinar con fuego
+Blazing Artillery | Daño en área y fuego persistente | Oleadas terrestres densas
+Ranger Watchtower | Hasta 8 objetivos; 50 % de ralentización | Grupos y Rebeldes voladores
+Musketeer Watchtower | 500 % de daño de habilidad a un objetivo | Jefes con mucha Salud
+Frost + Blazing: los Rebeldes ralentizados pasan más tiempo dentro del daño en área.
+Los cañones solo de tierra no aciertan bien a los Rebeldes voladores. Consigue torres de flechas para la defensa antiaérea antes de añadir más fuego en tierra.
+Conjunto sugerido: Frost + Blazing + Ranger + Musketeer, ajustado a tus casillas, desbloqueos y Oro.
+🛡️ Cuarteles y Oro
+Cuartel | Función | Atención
+Infantería | Bloquear Rebeldes terrestres y sostener la línea | No sirve contra voladores
+Caballería | Apoyo móvil a distancia y antiaéreo | Comprueba a qué atacan de verdad
+Arquero | Daño a distancia concentrado | Protege el frente; cuida el alcance
+ | Construcción | Mejora 1 | Mejora 2 | Mejora 3 | Mejora 4
+Coste (Oro) | 10 | 20 | 40 | 80 | 100
+Total | 10 | 30 | 70 | 150 | 250
+Cubre las funciones que faltan antes de subir un edificio al máximo.
+Las tropas tardan en aparecer: construye los Cuarteles antes de la crisis.
+Si los Rebeldes siguen pasando, potencia de fuego ahora vale más que otro edificio de economía.
+Mejoras de la Base (Oro): 15 → elección de héroe, 30 → Rapid Fire, 60 → héroe adicional, 120 → Slash. Howard bloquea, Gordon cura, Quinn aporta daño y defensa antiaérea.
+🧰 Edificios de apoyo y habilidades del Gobernador
+Edificio / habilidad | Efecto | Cuándo
+Mine | 10 de Oro; 3 de Oro/s; máx. 360 | Economía inicial
+Summon Militia | Refuerza la línea del frente | Oleadas terrestres llenas
+Summon Beast | 60 de Oro; dura 20 s | Un jefe o una oleada densa
+Mass Recovery | 60 de Oro; 10 % de Salud/s durante 5 s | Cuando los aliados reciben daño
+Elemental Altars | 120 de Oro | Elige el efecto que necesitas
+Meteor Strike | Daño en área | Rebeldes amontonados
+Frozen Earth | 90 % de ralentización, 4,5 s | Una carga o una ruptura inminente
+Slash | Empuja y aturde a los Rebeldes cercanos | Emergencia cerca de la Base
+👾 Rebeldes
+Rebelde | Amenaza | Respuesta
+Grupos normales | Pasan muchos | Daño en área + ralentización
+Voladores | Las defensas solo de tierra no los alcanzan | Torres de flechas, tropas antiaéreas
+Asedio / explosivos | Presión sobre el frente o las defensas agrupadas | Concentra el fuego antes de que lleguen
+Unidades con escudo | El escudo retrasa tu daño | Concentra el fuego cuando termine
+Enchanter (3★) | Ataque 60 / Salud 1.400. Desactiva la torre más cercana 8 s | Separa las defensas
+Priest (3★) | Ataque 60 / Salud 1.600. Cura a los Rebeldes cercanos un 20 %; escudo del 40 % | Mátalo antes de que cure
+Witchdoctor (3★) | Ataque 50 / Salud 1.600. Cura a todos los aliados un 25 % | Potencia de fuego concentrada
+Los sanadores junto a un jefe deshacen tu daño: coloca torres que puedan alcanzarlos pronto en su ruta.
+👹 Jefes 4★
+Jefe | Salud / Ataque · Habilidad | Respuesta
+Death Knight | 16,000 / 320 · Ataque +25 %, hasta 10 acumulaciones (si se suman: 320 × 3,5 = 1.120 — sin verificar) | Evita combates largos
+Annihilator | 15,000 / 300 · 200 % de daño en área; aturde 5 s | Separa las defensas
+Warlord | 14,000 / 300 · Todos los Rebeldes van un 30 % más rápido durante 5 s | Ralentízalos durante la carga
+Alchemist | 12,000 / 280 · −80 % de velocidad de ataque en hasta 3 torres durante 6 s | Zonas de fuego separadas
+🗺️ Disposición: entrada → centro → Base
+Entrada: ralentizar y limpiar los grupos (Frost + Blazing).
+Centro: Cuarteles para frenarlos, más potencia de fuego (Ranger, Musketeer).
+Cerca de la Base: objetivo único y defensa antiaérea para parar a los que pasan.
+Separa las torres: así Alchemist y Enchanter detienen menos.
+Es una idea para las funciones, no un mapa real de la etapa. Las casillas y alcances reales van primero.
+🔧 ¿Atascado? Cambia esto primero
+Problema | Cambia primero
+Pasan los Rebeldes voladores | Torres de flechas, tropas antiaéreas
+Demasiados Rebeldes normales | Daño en área + ralentización
+Solo sobrevive el jefe | Musketeer y daño del Gobernador
+Las torres se paran una y otra vez | Separa las zonas de fuego
+Salud de la Base por debajo del 80 % | Potencia de fuego atrás; recuperación
+El requisito de equipo bloquea la etapa | incursiones en una etapa totalmente superada para materiales
+Antes de reintentar, mira qué Rebeldes pasaron y en qué oleada, y cambia una función cada vez.
+🧤 Equipo de Gran Defensa
+Pieza | Refuerza
+Arma | Gobernador (daño directo)
+Guantes | Edificios y torres
+Abrigo | Soldados y Milicia
+Botas | Héroes y bestias
+Desde la etapa 16 cada pieza tiene un nivel mínimo, así que mejora por igual: subir solo los Guantes deja las otras piezas bloqueando etapas nuevas.
+Mira los niveles mínimos de la etapa siguiente y sube primero lo que falta; después, la pieza que arregla por qué pierdes.
+Gasta los Martillos de Gran Defensa antes de que termine el evento.
+🎁 Recompensas del Manual del evento
+Estrellas | Recompensa
+50 | 5,000 Gemas + 2 Fragmento de héroe General Mítico
+100 | Decoración
+150 | 6,000 Gemas + 2 × Acelerador de 8 h
+200 | Placa de nombre
+250 | 7,000 Gemas + 4 Martillo de Forja
+400 | Marco de avatar
+600 | Aspecto de marcha
+1,000 | Aspecto de ciudad
+Una primera vez completa da hasta 4 estrellas (1 por la victoria + 3 cofres): 21 etapas nuevas completas = 84 estrellas.
+Antes de que termine el evento: recoge la Resistencia de batalla de inicio de sesión, los cofres, el pase y las recompensas del Manual del evento.
+Las cifras vienen del Manual del evento del juego y de guías externas; no las hemos comprobado todas. Los nombres de torres, habilidades y Rebeldes están en inglés. Vale lo que muestra el juego.
+
 ### GUIDE #tri-alliance-clash — Choque de Tres Alianzas
 🎲 CÓMO FUNCIONA EL EVENTO
 Piensa en el Choque de Tres Alianzas como un juego de mesa con caminos, edificios y batallas. Tu alianza avanza por distintas rutas, captura territorio y lucha por los objetivos más valiosos.
