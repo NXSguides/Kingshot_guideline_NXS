@@ -1107,3 +1107,13 @@ button:active:not(:disabled), .btn:active, .guide-chip:active { transform: scale
   .col-box.mini .col-full { display: none; }
   .col-in { max-width: none; max-height: calc(100vh - 210px); }
 }
+/* 🐦 the column on the officer page (js/officer/col.js): the page is wider, so the side panel only from 1560px; below that it stays the small box */
+@media (min-width: 1200px) and (max-width: 1559px) {
+  .col-box.col-off { top: 27%; right: 0; left: auto; width: auto; }
+  .col-box.col-off .col-card { display: flex; }
+  .col-box.col-off.mini .col-card { display: none; }
+  .col-box.col-off .col-full { display: none; }
+  .col-box.col-off.open .col-full { display: flex; position: fixed; inset: 0; background: rgba(0,0,0,0.55); padding: 16px; }
+  .col-box.col-off .col-in { max-width: 460px; max-height: 86vh; }
+}
+@media (min-width: 1560px) { .col-box.col-off:not(.mini) { left: calc(50% + 450px); width: min(380px, calc(50vw - 466px)); } }
