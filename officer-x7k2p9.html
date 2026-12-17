@@ -1465,9 +1465,9 @@
     /* the tab list is fixed to the left edge and the page keeps a margin for it — it does not depend on what else sits in #main
        (2026-12-17: the 🔔 reminders box is put in front of everything in #main, and a grid with fixed rows broke on it) */
     #main.wrap { max-width: 1720px; padding-left: 232px; box-sizing: border-box; }
-    #main > nav.tabs { position: fixed; z-index: 5; top: 12px; bottom: 0; left: max(26px, calc((100vw - 1720px) / 2)); width: 206px; flex-direction: column; flex-wrap: nowrap; gap: 2px; margin: 0; border-bottom: 0; border-right: 2px solid var(--rule); overflow-y: auto; padding-bottom: 120px; box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
-    #main > nav.tabs a { border-radius: 10px 0 0 10px; border: 1px solid transparent; border-right: 0; padding: 8px 12px; white-space: nowrap; }
-    #main > nav.tabs a.on { margin: 0 -2px 0 0; border-color: var(--rule); border-right: 2px solid var(--panel); border-bottom: 1px solid var(--rule); }
+    #main > nav.tabs:not(.subtabs) { position: fixed; z-index: 5; top: 12px; bottom: 0; left: max(26px, calc((100vw - 1720px) / 2)); width: 206px; flex-direction: column; flex-wrap: nowrap; gap: 2px; margin: 0; border-bottom: 0; border-right: 2px solid var(--rule); overflow-y: auto; padding-bottom: 120px; box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+    #main > nav.tabs:not(.subtabs) a { border-radius: 10px 0 0 10px; border: 1px solid transparent; border-right: 0; padding: 8px 12px; white-space: nowrap; }
+    #main > nav.tabs:not(.subtabs) a.on { margin: 0 -2px 0 0; border-color: var(--rule); border-right: 2px solid var(--panel); border-bottom: 1px solid var(--rule); }
     /* the top row (‹ 🏠 › · language · alliance · name) stays at the top while the page scrolls, like the tab list (Sherry 2026-12-17) */
     #main > .shbar { position: sticky; top: 0; z-index: 30; background: var(--bg); margin: -14px 0 8px; padding: 12px 0 8px; }
     /* 🔔 reminders on a computer: a small "🔔 Reminders (2)" label at the top right; the list opens when the mouse is on it (or it has focus) */
