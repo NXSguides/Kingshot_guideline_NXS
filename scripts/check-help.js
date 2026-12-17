@@ -146,7 +146,7 @@ const FEATURES = [
   ["Bear Hunt report: research ledger (✅/🟡, corrected list, alliance trend)", /ONE running research ledger/, /our research ledger for members/],
   ["Investment report (💎 research)", /💎 INVESTMENT report/, /iv: \[\{ s: "#iv_title", k: "iv01" \}\]/],
   ["🔬 Research permission (one for all reports)", /🔬 RESEARCH \(研究報告\)/, /research: \[\{ s: "#researchTab", k: "rs01" \}\]/],
-  ["🔬 Research main tab (reports as sub-tabs)", /🔬 Research \(研究報告/, /🔬 Research holds our reports/],
+  ["🔬 Research main tab (reports as sub-tabs)", /🔬 Research \(研究報告/, /🔬 Research: our own research reports/],
   ["🔬 Research reports open with 🔎 What we saw + 💡 Suggestions (working-out folded)", /it opens with one card — 💡 Suggestions/, /Each report starts with 💡 Suggestions/],
   ["Compare tab: three small tabs (KvK, our kingdom, Swordland)", /🗂️ THREE SMALL TABS \(2026-11-29/, /{ s: "#ak_tabs", k: "ak12" }/],
   ["Battle: 🎯 KvK opponent intel", /🎯 KvK opponent intel \(KvK 對手情報/, /{ s: "#ak_intel", k: "ak05"/],
