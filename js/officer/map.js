@@ -434,7 +434,12 @@ const autoT = (b) => { if (!PLAN || !B.length) return false; const w = curW(), k
   if (!AUTO_T || AUTO_K !== k) { AUTO_T = new Set(); AUTO_K = k; const tag = w === "f" ? fTag() : "NXS"; try { for (const x of B) if (isOp(x) && contesters(x).includes(tag)) AUTO_T.add(pk(x)); } catch (err) {} }
   return AUTO_T.has(pk(b)); };
 const handT = (b) => isOp(b) && OR().o[pk(b)] === "target";   // marked 🎯 by hand (also while it shows as 🔗)
-const raw = (b) => { const v = (PLANNABLE(b) && (isOp(b) || OR().rs === ruinsNow()) && OR().o[pk(b)]) || ""; return isOp(b) && (!v || v === "target") && autoT(b) ? "reach" : v; };
+/* Fortresses / Sanctuaries: once 🗂️ My workspace holds this week's sign-up on this device, the 🎯 targets ARE the sign-up
+   (Sherry 2026-12-17: signed up F2 S9 S12, the map still showed last week's S10 as a target). Shown only — nothing saved is rewritten. */
+function ruSU() { try { gmLoad(); return GM_SU; } catch (e) { return []; } }
+const raw = (b) => { let v = (PLANNABLE(b) && (isOp(b) || OR().rs === ruinsNow()) && OR().o[pk(b)]) || "";
+  if (PLANNABLE(b) && !isOp(b)) { const su = ruSU(); if (su.length) { if (su.includes(b.id)) { if (v !== "held") v = "target"; } else if (v === "target") v = ""; } }
+  return isOp(b) && (!v || v === "target") && autoT(b) ? "reach" : v; };
 const RC_T = {
   en: { reach: "🔗 Can take", reaches: "🔗 Can take — our banners touch it", reachN: "🔗 Can take: our banners touch this Outpost.", tgN: "🎯 Target: banners are being built toward it. It turns into 🔗 Can take by itself when they get there.",
     tgH: "🎯 Targets to build toward ({n})", tgP: "Outposts marked 🎯 Target on 🗺️ Map that our banners do not touch yet. Tap one to plan the banner route.", tgNone: "No target waiting for banners. Mark an Outpost 🎯 Target (here or on 🗺️ Map) to plan a route to it.",

@@ -288,6 +288,7 @@
   #pg-ranking .tb-cell { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; margin-top: 3px; padding: 3px 6px; min-height: 30px; border: 1px dashed color-mix(in srgb, var(--rule) 70%, transparent); border-radius: 8px; cursor: pointer; }
   #pg-ranking .tb-rocell { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; margin-top: 3px; padding: 3px 6px; min-height: 26px; opacity: .85; }
   #pg-ranking .tb-follow { font-size: 12px; margin-top: 2px; }
+  #pg-ranking .tb-thead { display: none; }
   #pg-ranking .tb-cell.over { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
   #pg-ranking .tb-lab { font-size: 13.5px; font-weight: 700; margin-right: 2px; white-space: nowrap; }
   #pg-ranking .tb-add { display: inline-block; font-size: 12px; color: var(--text-muted); padding: 3px 6px; cursor: pointer; }
@@ -1481,6 +1482,19 @@
     .col-box.col-off .col-full { display: none; }
     .col-box.col-off.open .col-full { display: flex; position: fixed; inset: 0; background: rgba(0,0,0,0.55); padding: 16px; }
     .col-box.col-off .col-in { max-width: 460px; max-height: 86vh; }
+      /* 📊 ④ table (Swordland): each stage is a real table, one row per building, one column per role */
+    #pg-ranking .tb-sticky { top: 56px; }   /* under the top row, which stays in place on a computer */
+    #pg-ranking .tb-tbl .tb-thead { display: grid; grid-template-columns: var(--tbcols); gap: 0 8px; padding: 2px 12px; font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+    #pg-ranking .tb-tbl .tb-group { display: grid; grid-template-columns: var(--tbcols); gap: 0 8px; align-items: stretch; margin: 3px 0; padding: 4px 10px; border-width: 1.5px; border-radius: 8px; }
+    #pg-ranking .tb-tbl .tb-group > * { grid-row: 1 / span 2; margin: 0; }
+    #pg-ranking .tb-tbl .tb-group > .tb-ghead { grid-row: 1; align-self: start; }
+    #pg-ranking .tb-tbl .tb-group > .tb-follow { grid-row: 2; grid-column: 1; align-self: start; }
+    #pg-ranking .tb-tbl .tb-group .tb-lab { display: none; }
+    #pg-ranking .tb-tbl .tb-group > .tb-cell, #pg-ranking .tb-tbl .tb-group > .tb-rocell { align-content: flex-start; min-height: 34px; }
+    #pg-ranking .tb-tbl .tb-group > .tb-notel { padding: 0; border: 0; }
+    #pg-ranking .tb-tbl .tb-group > .tb-notel .tb-note { width: 100%; box-sizing: border-box; align-self: flex-start; }
+    #pg-ranking .tb-tbl .tb-group > .tb-swatches { align-self: start; align-content: flex-start; padding-top: 4px; }
+    #pg-ranking .tb-tbl .tb-group > .tb-swatches label { margin: 2px 0 0 !important; }
   }
 </style>
 </head>
