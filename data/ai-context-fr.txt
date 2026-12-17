@@ -1380,6 +1380,7 @@ Annihilateur | 15,000 / 300 · 200 % de dégâts de zone ; étourdissement de 5 
 Seigneur de guerre | 14,000 / 300 · Tous les Rebelles vont 30 % plus vite pendant 5 s | Ralentis-les pendant la charge
 Alchimiste | 12,000 / 280 · −80 % de vitesse d'attaque sur 3 tours au plus pendant 6 s | Zones de feu séparées
 🗺️ Disposition : entrée → milieu → Base
+❄️ Artillerie de givre · 🔥 Artillerie flamboyante · 🏹 Observatoire des Rôdeurs · 🔫 Observatoire des Mousquetaires
 Entrée : ralentir et nettoyer les groupes (Artillerie de givre + Artillerie flamboyante).
 Milieu : Quartiers pour les retenir, plus de la puissance de feu (Observatoire des Rôdeurs, Observatoire des Mousquetaires).
 Près de la Base : cible unique et antiaérien pour arrêter les percées.

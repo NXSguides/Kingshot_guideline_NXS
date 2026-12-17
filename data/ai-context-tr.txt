@@ -1378,6 +1378,7 @@ Yok Edici | 15,000 / 300 · %200 alan hasarı; 5 sn sersemletme | Savunmayı yay
 Savaş Lordu | 14,000 / 300 · Tüm İsyancılar 5 sn boyunca %30 hızlanır | Hücum sırasında yavaşlat
 Simyacı | 12,000 / 280 · En fazla 3 kulede 6 sn boyunca −%80 saldırı hızı | Ayrı ateş bölgeleri
 🗺️ Yerleşim: giriş → orta → Üs
+❄️ Buz Topçusu · 🔥 Alevli Topçu · 🏹 Korucu Bekçi Kulesi · 🔫 Tüfekçi Bekçi Kulesi
 Giriş: yavaşlat ve kalabalığı temizle (Buz Topçusu + Alevli Topçu).
 Orta: oyalamak için Kışlalar, artı ek ateş gücü (Korucu Bekçi Kulesi, Tüfekçi Bekçi Kulesi).
 Üssün yanı: geçenleri durdurmak için tek hedef ve hava savunması.

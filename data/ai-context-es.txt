@@ -1379,6 +1379,7 @@ Aniquilador | 15,000 / 300 · 200 % de daño en área; aturde 5 s | Separa las d
 Señor de la guerra | 14,000 / 300 · Todos los Rebeldes van un 30 % más rápido durante 5 s | Ralentízalos durante la carga
 Alquimista | 12,000 / 280 · −80 % de velocidad de ataque en hasta 3 torres durante 6 s | Zonas de fuego separadas
 🗺️ Disposición: entrada → centro → Base
+❄️ Artillería Glacial · 🔥 Artillería Ígnea · 🏹 Torre Vigía de Exploradores · 🔫 Torre Vigía de Mosqueteros
 Entrada: ralentizar y limpiar los grupos (Artillería Glacial + Artillería Ígnea).
 Centro: Cuarteles para frenarlos, más potencia de fuego (Torre Vigía de Exploradores, Torre Vigía de Mosqueteros).
 Cerca de la Base: objetivo único y defensa antiaérea para parar a los que pasan.

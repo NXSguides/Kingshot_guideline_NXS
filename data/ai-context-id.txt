@@ -1379,6 +1379,7 @@ Annihilator | 15,000 / 300 · 200% serangan area; pingsan 5 dtk | Sebarkan perta
 Warlord | 14,000 / 300 · Semua Pemberontak bergerak 30% lebih cepat selama 5 dtk | Perlambat saat mereka menyerbu
 Alkemis | 12,000 / 280 · −80% kecepatan serang pada sampai 3 menara selama 6 dtk | Zona tembak yang terpisah
 🗺️ Tata letak: pintu masuk → tengah → Markas
+❄️ Meriam Es · 🔥 Meriam Api · 🏹 Menara Ranger · 🔫 Menara Musketeer
 Pintu masuk: perlambat dan bersihkan gerombolan (Meriam Es + Meriam Api).
 Tengah: Barak untuk menahan, ditambah daya tembak (Menara Ranger, Menara Musketeer).
 Dekat Markas: satu target dan pertahanan udara untuk menghentikan yang lolos.

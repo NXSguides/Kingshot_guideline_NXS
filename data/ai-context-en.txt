@@ -1378,6 +1378,7 @@ Annihilator | 15,000 / 300 · 200% area damage; 5 s stun | Spread out the defens
 Warlord | 14,000 / 300 · All Rebels move 30% faster for 5 s | Slow them during the charge
 Alchemist | 12,000 / 280 · −80% attack speed on up to 3 towers for 6 s | Separate fire zones
 🗺️ Layout: entrance → middle → Base
+❄️ Frost Artillery · 🔥 Blazing Artillery · 🏹 Ranger Watchtower · 🔫 Musketeer Watchtower
 Entrance: slow and clear the crowds (Frost + Blazing).
 Middle: Barracks to stall them, plus extra firepower (Ranger, Musketeer).
 Near the Base: single-target and anti-air to stop breakthroughs.

@@ -1379,6 +1379,7 @@ Aniquilador | 15,000 / 300 · 200% de dano em área; atordoa por 5 s | Espalhe a
 Senhor da Guerra | 14,000 / 300 · Todos os Rebeldes ficam 30% mais rápidos por 5 s | Deixe-os lentos durante a investida
 Alquimista | 12,000 / 280 · −80% de velocidade de ataque em até 3 torres por 6 s | Zonas de fogo separadas
 🗺️ Disposição: entrada → meio → Base
+❄️ Canhão de Gelo · 🔥 Artilharia Flamejante · 🏹 Torre de Vigia dos Patrulheiros · 🔫 Torre de Vigia dos Mosqueteiros
 Entrada: deixar lentos e limpar os grupos (Canhão de Gelo + Artilharia Flamejante).
 Meio: Quartéis para segurá-los, mais poder de fogo (Torre de Vigia dos Patrulheiros, Torre de Vigia dos Mosqueteiros).
 Perto da Base: alvo único e defesa antiaérea para parar quem passa.

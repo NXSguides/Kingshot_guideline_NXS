@@ -1381,6 +1381,7 @@ Vernichter | 15,000 / 300 · 200 % Flächenschaden; 5 s Betäubung | Verteidigun
 Kriegsherr | 14,000 / 300 · Alle Rebellen sind 5 s lang 30 % schneller | Beim Ansturm verlangsamen
 Alchemist | 12,000 / 280 · −80 % Angriffstempo bei bis zu 3 Türmen für 6 s | Getrennte Feuerzonen
 🗺️ Aufbau: Eingang → Mitte → Basis
+❄️ Frost Artillerie · 🔥 Flammende Artillerie · 🏹 Ranger Wachturm · 🔫 Musketier Wachturm
 Eingang: verlangsamen und Gruppen räumen (Frost Artillerie + Flammende Artillerie).
 Mitte: Kasernen zum Aufhalten, dazu mehr Feuerkraft (Ranger Wachturm, Musketier Wachturm).
 Nahe der Basis: Einzelziel und Luftabwehr gegen Durchbrüche.
