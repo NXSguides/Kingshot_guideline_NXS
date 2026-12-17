@@ -1452,6 +1452,29 @@
   .km-members .hn-ml { font: 700 11px Arial, sans-serif; fill: #1c2433; paint-order: stroke; stroke: #fffc; stroke-width: 3px; }
   .km-members .hn-ml.hn-mls { font-size: 14px; fill: #7a5200; }
   .km-members .mm-chip.warn { background: #f3b46b33; border-color: #f3b46b; cursor: pointer; }
+  /* 🖥️ DESKTOP LAYOUT (Sherry 2026-12-17: the officer page is for working — on a computer it should not be a phone page made bigger).
+     From 1280px: the tabs are a list down the left side, the page uses the width of the screen, and 📅 Events puts today's
+     timetable in its own column beside the calendar strip and the overview. Phones and tablets are untouched. */
+  @media (min-width: 1280px) {
+    body { padding: 14px 26px 90px; }
+    #main.wrap { max-width: 1720px; display: grid; grid-template-columns: 206px minmax(0, 1fr); column-gap: 26px; align-items: start; }
+    #main > * { grid-column: 2; min-width: 0; }
+    #main > .shbar { grid-column: 1 / -1; }
+    #main > nav.tabs { grid-column: 1; grid-row: 2 / span 80; position: sticky; top: 10px; flex-direction: column; flex-wrap: nowrap; gap: 2px; margin: 8px 0 0; border-bottom: 0; border-right: 2px solid var(--rule); max-height: calc(100vh - 20px); overflow-y: auto; padding-bottom: 120px; box-sizing: border-box; }
+    #main > nav.tabs a { border-radius: 10px 0 0 10px; border: 1px solid transparent; border-right: 0; padding: 8px 12px; white-space: nowrap; }
+    #main > nav.tabs a.on { margin: 0 -2px 0 0; border-color: var(--rule); border-right: 2px solid var(--panel); border-bottom: 1px solid var(--rule); }
+    .pg .wrap, #pg-ranking .wrap, #pg-watch .wrap { max-width: none; }
+    #pg-post .wrap { max-width: 980px; margin: 0; }
+    #ev_app { display: grid; grid-template-columns: 410px minmax(0, 1fr); column-gap: 20px; align-items: start; }
+    #ev_app > * { grid-column: 2; min-width: 0; }
+    #ev_app > #tlCard { grid-column: 1; grid-row: 1 / span 40; position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow-y: auto; margin-top: 14px; }
+    .col-box.col-off:not(.mini) { left: auto; right: 0; top: 27%; width: auto; }
+    .col-box.col-off .col-card { display: flex; }
+    .col-box.col-off.mini .col-card { display: none; }
+    .col-box.col-off .col-full { display: none; }
+    .col-box.col-off.open .col-full { display: flex; position: fixed; inset: 0; background: rgba(0,0,0,0.55); padding: 16px; }
+    .col-box.col-off .col-in { max-width: 460px; max-height: 86vh; }
+  }
 </style>
 </head>
 <body>

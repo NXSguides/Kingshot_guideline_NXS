@@ -14,7 +14,7 @@
   const seen = () => { try { return localStorage.getItem(LS) || ""; } catch (x) { return ""; } };
   const mark = (id) => { try { if (id) localStorage.setItem(LS, id); else localStorage.removeItem(LS); } catch (x) {} };
   const img = (a) => { const m = Object.values(a.content || {}).join("\n").match(/\[\[img:([\w./-]+)\]\]/); return m ? m[1] : (a.images || [])[0] || ""; };
-  const wide = () => window.matchMedia("(min-width: 1560px)").matches;
+  const wide = () => false;   // the officer page now uses its whole width on a computer (🖥️ desktop layout), so the column is always the small box here
   function body(a) {
     const h = e(pick(a.content).replace(/\[\[img:[\w./-]+\]\]\s*/, "")).replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
     return typeof annFormat === "function" ? annFormat(h) : h;
