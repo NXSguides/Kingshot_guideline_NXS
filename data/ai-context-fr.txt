@@ -1318,13 +1318,13 @@ Vérifie l'équipement : ton meilleur Équipement de héros doit être sur les 9
 Les bonus de ville ne comptent pas : les bonus temporaires d'Attaque / Défense ne s'appliquent pas ici — seules les stats permanentes comptent (Techs, Équipement de héros, Équipement Chef, Talisman du Gouverneur, Animaux, étoiles et compétences des héros). Inutile de dépenser des Gemmes ou des objets en bonus.
 
 ### GUIDE #grand-defense — Grande défense
-Un évènement de tower defense en solo, du 17 au 19 déc. (UTC), dès Centre niv. 6, avec 80 étapes. Déplace ton Gouverneur, bats les Rebelles, ramasse l'Or et construis des Tours de défense et des Casernes pour protéger ta Base.
+Un évènement de tower defense en solo, du 17 au 19 déc. (UTC), dès Centre niv. 6, avec 80 étapes. Déplace ton Gouverneur, bats les Rebelles, ramasse des Pièces d'or et construis des Tours de défense et des Quartiers pour protéger ta Base.
 But : finir chaque nouvelle étape avec au moins 80 % de Santé de la Base — cela donne les 3 Coffres de Récompense de Défi. Ralentis les Rebelles, nettoie les groupes avec des dégâts de zone, concentre le feu sur les boss et garde une défense antiaérienne à part.
 ⚡ Endurance de combat et Gemmes
 Gratuit : 30 au départ + 60 par connexion quotidienne × 3 jours = 210. Une victoire coûte 10, donc au plus 21 victoires ou Pillages.
 Un essai raté rend l'Endurance de combat.
 Achat : 10 d'Endurance de combat pour 1 000 Gemmes, jusqu'à 3 fois par jour.
-Un Pillage ne donne pas de coffre de premier passage.
+Un Pillage ne donne pas de coffre de premier passage. Une étape ne peut être pillée qu'après avoir pris son coffre des 80 %.
 21 victoires gratuites ne font pas 21 nouvelles étapes : les limites d'équipement et les échecs peuvent t'arrêter. Surveille tes Gemmes pendant la préparation KvK.
 Nouveau coffre 80 % | Récompense en Gemmes | Net par achat
 Étapes 1–20 | 1,000 | 0
@@ -1333,62 +1333,62 @@ Nouveau coffre 80 % | Récompense en Gemmes | Net par achat
 Exemple : six achats dans les étapes 21–40 coûtent 6 000 Gemmes et en rapportent 12 000 — net +6 000.
 🏹 Tours de défense
 Tour | Effet | Usage
-Frost Artillery | Ralentissement de 80 %, 2 s | Bloquer les Rebelles au sol ; à associer au feu
-Blazing Artillery | Dégâts de zone et feu persistant | Vagues au sol denses
-Ranger Watchtower | Jusqu'à 8 cibles ; ralentissement de 50 % | Groupes et Rebelles volants
-Musketeer Watchtower | 500 % de dégâts de compétence sur une cible | Boss à haute Santé
-Frost + Blazing : les Rebelles ralentis restent plus longtemps dans les dégâts de zone.
+Artillerie de givre | Ralentissement de 80 %, 2 s | Bloquer les Rebelles au sol ; à associer au feu
+Artillerie flamboyante | Dégâts de zone et feu persistant | Vagues au sol denses
+Observatoire des Rôdeurs | Jusqu'à 8 cibles ; ralentissement de 50 % | Groupes et Rebelles volants
+Observatoire des Mousquetaires | 500 % de dégâts de compétence sur une cible | Boss à haute Santé
+Artillerie de givre + Artillerie flamboyante : les Rebelles ralentis restent plus longtemps dans les dégâts de zone.
 Les canons qui ne visent que le sol touchent mal les Rebelles volants. Prends des tours à flèches pour l'antiaérien avant d'ajouter de la puissance au sol.
-Ensemble conseillé : Frost + Blazing + Ranger + Musketeer, à adapter aux cases, aux déblocages et à l'Or.
-🛡️ Casernes et Or
-Caserne | Rôle | Attention
-Infanterie | Bloquer les Rebelles au sol et tenir la ligne | Pas contre les volants
-Cavalerie | Soutien mobile à distance et antiaérien | Vérifie ce qu'ils attaquent vraiment
-Archer | Dégâts à distance concentrés | Protège l'avant ; attention à la portée
+Ensemble conseillé : Artillerie de givre + Artillerie flamboyante + Observatoire des Rôdeurs + Observatoire des Mousquetaires, à adapter aux cases, aux déblocages et aux Pièces d'or.
+🛡️ Quartiers et Pièces d'or
+Quartiers | Rôle | Attention
+Quartiers de l'Infanterie | Bloquer les Rebelles au sol et tenir la ligne | Pas contre les volants
+Quartiers de la Cavalerie | Soutien mobile à distance et antiaérien | Vérifie ce qu'ils attaquent vraiment
+Quartiers des Archers | Dégâts à distance concentrés | Protège l'avant ; attention à la portée
  | Construction | Amélioration 1 | Amélioration 2 | Amélioration 3 | Amélioration 4
-Coût (Or) | 10 | 20 | 40 | 80 | 100
+Coût (Pièces d'or) | 10 | 20 | 40 | 80 | 100
 Total | 10 | 30 | 70 | 150 | 250
 Comble les rôles manquants avant de monter un bâtiment au maximum.
-Les troupes mettent du temps à apparaître : construis les Casernes avant la crise.
+Les troupes mettent du temps à apparaître : construis les Quartiers avant la crise.
 Si les Rebelles passent sans arrêt, de la puissance de feu tout de suite vaut mieux qu'un bâtiment d'économie de plus.
-Améliorations de la Base (Or) : 15 → choix du héros, 30 → Rapid Fire, 60 → héros supplémentaire, 120 → Slash. Howard bloque, Gordon soigne, Quinn apporte dégâts et antiaérien.
+Améliorations de la Base (Pièces d'or) : 15 → Base en bois (choisis l'un de deux Héros), 30 → Base renforcée (le Gouverneur apprend Tirs en Rafale), 60 → Base fortifiée (un Héros de plus), 120 → Base forteresse (le Gouverneur apprend Taillade). Howard bloque, Gordon soigne, Quinn apporte dégâts et antiaérien.
 🧰 Bâtiments de soutien et compétences du Gouverneur
 Bâtiment / compétence | Effet | Quand
-Mine | 10 Or ; 3 Or/s ; max 360 | Économie de début
-Summon Militia | Renforce la ligne de front | Vagues au sol chargées
-Summon Beast | 60 Or ; dure 20 s | Un boss ou une vague dense
-Mass Recovery | 60 Or ; 10 % de Santé/s pendant 5 s | Quand les alliés subissent des dégâts
-Elemental Altars | 120 Or | Choisis l'effet dont tu as besoin
-Meteor Strike | Dégâts de zone | Rebelles regroupés
-Frozen Earth | Ralentissement de 90 %, 4,5 s | Une charge ou une percée imminente
-Slash | Repousse et étourdit les Rebelles proches | Urgence près de la Base
+Mine | 10 Pièces d'or ; 3 Pièces d'or/s ; max 360 | Économie de début
+Invoquer la milice | Renforce la ligne de front | Vagues au sol chargées
+Invoquer une bête | 60 Pièces d'or ; dure 20 s | Un boss ou une vague dense
+Récupération de Masse | 60 Pièces d'or ; 10 % de Santé/s pendant 5 s | Quand les alliés subissent des dégâts
+Autel de flamme / Autel de givre | 120 Pièces d'or | Choisis l'effet dont tu as besoin
+Frappe Météore | 100 % de l'Attaque par seconde, 4 s | Rebelles regroupés
+Terre Gelée | Ralentissement de 90 %, 4,5 s | Une charge ou une percée imminente
+Taillade | Repousse et étourdit les Rebelles proches | Urgence près de la Base
 👾 Rebelles
 Rebelle | Menace | Réponse
 Groupes ordinaires | Beaucoup passent | Dégâts de zone + ralentissements
 Volants | Les défenses au sol ne les touchent pas | Tours à flèches, troupes antiaériennes
 Siège / explosifs | Pression sur l'avant ou sur les défenses regroupées | Concentre le feu avant leur arrivée
 Unités à bouclier | Le bouclier retarde tes dégâts | Concentre le feu quand il prend fin
-Enchanter (3★) | Attaque 60 / Santé 1 400. Désactive la tour la plus proche pendant 8 s | Espace les défenses
-Priest (3★) | Attaque 60 / Santé 1 600. Soigne les Rebelles proches de 20 % ; bouclier de 40 % | Tue-le avant qu'il soigne
-Witchdoctor (3★) | Attaque 50 / Santé 1 600. Soigne tous les alliés de 25 % | Puissance de feu concentrée
+Enchanteur (3★) | Attaque 60 / Santé 1 400. Désactive la tour la plus proche pendant 8 s | Espace les défenses
+Prêtre (3★) | Attaque 60 / Santé 1 600. Soigne les Rebelles proches de 20 % ; bouclier de 40 % | Tue-le avant qu'il soigne
+Sorcier (3★) | Attaque 50 / Santé 1 600. Soigne tous les alliés de 25 % | Puissance de feu concentrée
 Les soigneurs à côté d'un boss annulent tes dégâts : place des tours qui peuvent les toucher tôt sur leur route.
 👹 Boss 4★
 Boss | Santé / Attaque · Compétence | Réponse
-Death Knight | 16,000 / 320 · Attaque +25 %, jusqu'à 10 cumuls (s'ils s'additionnent : 320 × 3,5 = 1 120 — non vérifié) | Évite les combats longs
-Annihilator | 15,000 / 300 · 200 % de dégâts de zone ; étourdissement de 5 s | Espace les défenses
-Warlord | 14,000 / 300 · Tous les Rebelles vont 30 % plus vite pendant 5 s | Ralentis-les pendant la charge
-Alchemist | 12,000 / 280 · −80 % de vitesse d'attaque sur 3 tours au plus pendant 6 s | Zones de feu séparées
+Chevalier de la mort | 16,000 / 320 · Attaque +25 %, jusqu'à 10 cumuls (s'ils s'additionnent : 320 × 3,5 = 1 120 — non vérifié) | Évite les combats longs
+Annihilateur | 15,000 / 300 · 200 % de dégâts de zone ; étourdissement de 5 s | Espace les défenses
+Seigneur de guerre | 14,000 / 300 · Tous les Rebelles vont 30 % plus vite pendant 5 s | Ralentis-les pendant la charge
+Alchimiste | 12,000 / 280 · −80 % de vitesse d'attaque sur 3 tours au plus pendant 6 s | Zones de feu séparées
 🗺️ Disposition : entrée → milieu → Base
-Entrée : ralentir et nettoyer les groupes (Frost + Blazing).
-Milieu : Casernes pour les retenir, plus de la puissance de feu (Ranger, Musketeer).
+Entrée : ralentir et nettoyer les groupes (Artillerie de givre + Artillerie flamboyante).
+Milieu : Quartiers pour les retenir, plus de la puissance de feu (Observatoire des Rôdeurs, Observatoire des Mousquetaires).
 Près de la Base : cible unique et antiaérien pour arrêter les percées.
-Espace les tours : Alchemist et Enchanter en bloquent alors moins.
+Espace les tours : l'Alchimiste et l'Enchanteur en bloquent alors moins.
 C'est une idée pour les rôles, pas une vraie carte d'étape. Les vraies cases et portées passent d'abord.
 🔧 Bloqué ? Change d'abord ceci
 Problème | À changer d'abord
 Les Rebelles volants passent | Tours à flèches, troupes antiaériennes
 Trop de Rebelles ordinaires | Dégâts de zone + ralentissements
-Seul le boss survit | Musketeer et dégâts du Gouverneur
+Seul le boss survit | Observatoire des Mousquetaires et dégâts du Gouverneur
 Les tours s'arrêtent sans cesse | Espace les zones de feu
 Santé de la Base sous 80 % | Puissance de feu à l'arrière ; soins
 L'équipement requis bloque l'étape | Pillage sur une étape entièrement finie pour les matériaux
@@ -1405,16 +1405,16 @@ Utilise tous les marteaux de grande défense avant la fin de l'évènement.
 🎁 Récompenses du Manuel de l'évènement
 Étoiles | Récompense
 50 | 5,000 Gemmes + 2 Fragment Universel de Héros Mythique
-100 | Décoration
+100 | Décoration d'île « La ligne de front » (Attaque des escouades +1 %)
 150 | 6,000 Gemmes + 2 × Accélération 8 h
-200 | Plaque de nom
+200 | Plaque héraut protecteur
 250 | 7,000 Gemmes + 4 Marteau de Forge
-400 | Cadre d'avatar
-600 | Skin de marche
-1,000 | Skin de ville
+400 | Cadre héraut protecteur (Défense de l'escouade +2 %)
+600 | Thème de Marche « Grande marche » (Vitesse de marche chasse en solo +5 %)
+1,000 | Thème de Ville « Machine de guerre » (Attaque des escouades +2 %)
 Un premier passage complet donne jusqu'à 4 étoiles (1 pour la victoire + 3 coffres) : 21 nouvelles étapes complètes = 84 étoiles.
 Avant la fin : récupère l'Endurance de combat de connexion, les coffres, le pass et les récompenses du Manuel de l'évènement.
-Les chiffres viennent du Manuel de l'évènement en jeu et de guides extérieurs ; nous ne les avons pas tous vérifiés. Les noms des tours, compétences et Rebelles sont en anglais. Ce que le jeu affiche fait foi.
+Les chiffres viennent du Manuel de l'évènement en jeu et de guides extérieurs ; nous ne les avons pas tous vérifiés. « Invoquer la milice » est un nom composé avec les termes du jeu ; le Manuel n'a pas de carte pour cette compétence. Ce que le jeu affiche fait foi.
 
 ### GUIDE #tri-alliance-clash — Conflit Tri-Alliance
 🎲 FONCTIONNEMENT DE L'ÉVÉNEMENT
