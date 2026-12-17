@@ -1081,24 +1081,33 @@ button:active:not(:disabled), .btn:active, .guide-chip:active { transform: scale
 .col-box .col-x { border: 0; background: none; color: var(--text-muted); font-size: 18px; line-height: 1; padding: 4px 6px; cursor: pointer; }
 .col-tab { display: none; border: 1px solid var(--rule); border-right: 0; background: var(--panel); border-radius: 12px 0 0 12px; padding: 8px 8px 8px 10px; font-size: 20px; line-height: 1; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
 .col-box.mini .col-tab { display: block; }
-.col-card { position: relative; width: 128px; padding: 8px 8px 10px; background: var(--panel); color: var(--text); border: 1px solid var(--rule); border-right: 0; border-radius: 14px 0 0 14px; box-shadow: 0 6px 16px rgba(0,0,0,0.28); cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+/* the small box: no frame — the picture itself sits at the edge (Sherry 2026-12-17: a cut-out chicken, not a photo in a box); only the caption has a ground so it stays readable */
+.col-card { position: relative; width: 132px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
 .col-box.mini .col-card { display: none; }
-.col-card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; }
-.col-card .col-x { position: absolute; top: -10px; left: -10px; width: 24px; height: 24px; padding: 0; border-radius: 50%; background: var(--panel); border: 1px solid var(--rule); font-size: 15px; }
+.col-card img { width: 100%; max-height: 150px; object-fit: contain; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35)); }
+.col-cap { display: flex; flex-direction: column; gap: 2px; background: var(--panel); color: var(--text); border: 1px solid var(--rule); border-right: 0; border-radius: 10px 0 0 10px; padding: 5px 6px 6px 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+.col-card .col-x { position: absolute; top: -4px; left: -4px; width: 24px; height: 24px; padding: 0; border-radius: 50%; background: var(--panel); border: 1px solid var(--rule); font-size: 15px; z-index: 1; }
 .col-card .col-k { font-size: 10.5px; color: var(--text-muted); }
 .col-card b { font-size: 13px; line-height: 1.3; overflow-wrap: anywhere; }
 .col-full { display: none; }
 .col-box.open .col-full { display: flex; position: fixed; inset: 0; z-index: 9998; background: rgba(0,0,0,0.55); align-items: center; justify-content: center; padding: 16px; }
 .col-in { background: var(--panel); color: var(--text); border: 1px solid var(--rule); border-radius: 14px; padding: 12px 16px 16px; width: 100%; max-width: 460px; max-height: 86vh; overflow-y: auto; box-shadow: 0 12px 32px rgba(0,0,0,0.35); }
 .col-hd { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--text-muted); margin-bottom: 8px; }
-.col-pic { display: block; width: 100%; max-height: 300px; object-fit: contain; border-radius: 10px; }
+.col-pic { display: block; width: 100%; max-height: 260px; object-fit: contain; }
 .col-title { font-size: 1.15rem; font-weight: 700; line-height: 1.35; margin: 10px 0 2px; color: var(--accent); }
 .col-date { font-size: 11.5px; color: var(--text-muted); margin-bottom: 8px; }
 .col-text { font-size: 0.95rem; line-height: 1.65; overflow-wrap: anywhere; }
 .col-nav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 14px; font-size: 12px; color: var(--text-muted); }
 .col-nav button { border: 1px solid var(--rule); background: var(--panel-2); color: var(--text); border-radius: 8px; padding: 5px 10px; font-size: 12.5px; cursor: pointer; }
 .col-nav button:disabled { opacity: 0.35; cursor: default; }
-.col-send { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--rule); font-size: 12px; color: var(--text-muted); text-align: center; }
+.col-send { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--rule); font-size: 12px; color: var(--text-muted); text-align: center; display: flex; flex-direction: column; gap: 6px; }
+.col-send textarea, .col-send input { width: 100%; box-sizing: border-box; font: inherit; font-size: 13.5px; color: var(--text); background: var(--panel-2); border: 1px solid var(--rule); border-radius: 8px; padding: 7px 9px; }
+.col-send textarea { resize: vertical; min-height: 64px; }
+.col-sub-row { display: flex; gap: 6px; align-items: stretch; }
+.col-sub-row input { flex: 1; min-width: 0; }
+.col-sub-row button { flex: none; border: 0; border-radius: 8px; padding: 0 14px; min-height: 34px; font: inherit; font-size: 13.5px; font-weight: 600; background: var(--accent); color: #fff; cursor: pointer; }
+.col-sub-row button:disabled { opacity: 0.5; cursor: default; }
+.col-sub-msg { min-height: 1.2em; color: var(--accent); }
 @media (min-width: 1200px) {
   .col-box { top: 96px; right: auto; left: calc(50% + 334px); width: min(380px, calc(50vw - 354px)); }
   .col-box.mini { left: auto; right: 0; top: 27%; width: auto; }

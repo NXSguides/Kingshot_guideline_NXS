@@ -1087,6 +1087,12 @@ const COL_T = {
   head: { en: "Sparrow's little column", zh: "麻雀小專欄", ko: "참새의 작은 칼럼", de: "Sparrows kleine Kolumne", fr: "La petite chronique de Sparrow", pt: "A coluninha da Sparrow", tr: "Sparrow'un küçük köşesi", id: "Kolom kecil Sparrow", ru: "Маленькая колонка Sparrow", th: "คอลัมน์เล็ก ๆ ของ Sparrow", ar: "عمود Sparrow الصغير", es: "La columnita de Sparrow" },
   send: { en: "Seen a fun paper? Send it to Sparrow.", zh: "看到有趣的 paper？歡迎投稿給 Sparrow。", ko: "재미있는 논문을 봤나요? Sparrow에게 보내 주세요.", de: "Ein lustiges Paper gesehen? Schick es an Sparrow.", fr: "Tu as vu un article amusant ? Envoie-le à Sparrow.", pt: "Viu um artigo divertido? Mande para a Sparrow.", tr: "Eğlenceli bir makale mi gördün? Sparrow'a gönder.", id: "Lihat paper yang seru? Kirim ke Sparrow.", ru: "Попалась забавная статья? Пришли её Sparrow.", th: "เจอเปเปอร์สนุก ๆ ไหม? ส่งให้ Sparrow ได้เลย", ar: "رأيت ورقة بحثية ممتعة؟ أرسلها إلى Sparrow.", es: "¿Viste un paper divertido? Envíaselo a Sparrow." },
   older: { en: "‹ Older", zh: "‹ 上一篇", ko: "‹ 이전", de: "‹ Älter", fr: "‹ Plus ancien", pt: "‹ Anterior", tr: "‹ Önceki", id: "‹ Sebelumnya", ru: "‹ Раньше", th: "‹ ก่อนหน้า", ar: "‹ الأقدم", es: "‹ Anterior" },
+  ph: { en: "Paper title, link, or a few words…", zh: "paper 標題、連結，或幾句話…", ko: "논문 제목, 링크 또는 몇 마디…", de: "Titel, Link oder ein paar Worte…", fr: "Titre, lien ou quelques mots…", pt: "Título, link ou algumas palavras…", tr: "Makale başlığı, bağlantı ya da birkaç söz…", id: "Judul paper, tautan, atau beberapa kata…", ru: "Название статьи, ссылка или пара слов…", th: "ชื่อเปเปอร์ ลิงก์ หรือข้อความสั้น ๆ…", ar: "عنوان الورقة أو رابطها أو بضع كلمات…", es: "Título, enlace o unas palabras…" },
+  nm: { en: "Your name (optional)", zh: "你的名字（可不填）", ko: "이름 (선택)", de: "Dein Name (optional)", fr: "Ton nom (facultatif)", pt: "Seu nome (opcional)", tr: "Adın (isteğe bağlı)", id: "Namamu (opsional)", ru: "Ваше имя (необязательно)", th: "ชื่อของคุณ (ไม่ใส่ก็ได้)", ar: "اسمك (اختياري)", es: "Tu nombre (opcional)" },
+  btn: { en: "Send", zh: "送出", ko: "보내기", de: "Senden", fr: "Envoyer", pt: "Enviar", tr: "Gönder", id: "Kirim", ru: "Отправить", th: "ส่ง", ar: "إرسال", es: "Enviar" },
+  ok: { en: "Sent. Thank you!", zh: "已送出，謝謝！", ko: "보냈어요. 고마워요!", de: "Gesendet. Danke!", fr: "Envoyé. Merci !", pt: "Enviado. Obrigada!", tr: "Gönderildi. Teşekkürler!", id: "Terkirim. Terima kasih!", ru: "Отправлено. Спасибо!", th: "ส่งแล้ว ขอบคุณ!", ar: "تم الإرسال. شكرًا!", es: "Enviado. ¡Gracias!" },
+  bad: { en: "Could not send. Please try again later.", zh: "沒有送出，請晚點再試。", ko: "보내지 못했어요. 나중에 다시 시도해 주세요.", de: "Senden fehlgeschlagen. Bitte später noch einmal.", fr: "Envoi impossible. Réessaie plus tard.", pt: "Não foi possível enviar. Tente mais tarde.", tr: "Gönderilemedi. Lütfen sonra tekrar dene.", id: "Gagal mengirim. Coba lagi nanti.", ru: "Не удалось отправить. Попробуйте позже.", th: "ส่งไม่ได้ ลองใหม่ภายหลัง", ar: "تعذّر الإرسال. حاول لاحقًا.", es: "No se pudo enviar. Inténtalo más tarde." },
+  short: { en: "Write a little more first.", zh: "先多寫幾個字。", ko: "조금 더 적어 주세요.", de: "Schreib erst ein bisschen mehr.", fr: "Écris d'abord un peu plus.", pt: "Escreva um pouco mais antes.", tr: "Önce biraz daha yaz.", id: "Tulis sedikit lebih banyak dulu.", ru: "Сначала напишите чуть больше.", th: "เขียนเพิ่มอีกนิดก่อน", ar: "اكتب قليلًا أكثر أولًا.", es: "Escribe un poco más primero." },
   newer: { en: "Newer ›", zh: "下一篇 ›", ko: "다음 ›", de: "Neuer ›", fr: "Plus récent ›", pt: "Próximo ›", tr: "Sonraki ›", id: "Berikutnya ›", ru: "Новее ›", th: "ถัดไป ›", ar: "الأحدث ›", es: "Siguiente ›" },
 };
 function colTake() {
@@ -1114,8 +1120,8 @@ function renderColumn() {
     <div class="col-card" onclick="colShow()">
       <button type="button" class="col-x" onclick="event.stopPropagation();colHide()" aria-label="×">×</button>
       ${timg ? `<img src="${escapeHtml(timg)}" alt="">` : ""}
-      <span class="col-k">🐦 ${escapeHtml(t(COL_T.head))}</span>
-      <b dir="auto">${escapeHtml(top.title ? annLabel(top) : "")}</b>
+      <span class="col-cap"><span class="col-k">🐦 ${escapeHtml(t(COL_T.head))}</span>
+      <b dir="auto">${escapeHtml(top.title ? annLabel(top) : "")}</b></span>
     </div>
     <div class="col-full" onclick="if (event.target === this) colHide()">
       <div class="col-in">
@@ -1125,9 +1131,23 @@ function renderColumn() {
         <div class="col-date">${new Date(a.createdAt).toLocaleDateString(HTML_LANG[currentLang] || "en")}</div>
         <div class="ann-text col-text" dir="auto">${html}</div>
         ${columns.length > 1 ? `<div class="col-nav"><button type="button" ${colIdx >= columns.length - 1 ? "disabled" : ""} onclick="colGo(1)">${escapeHtml(t(COL_T.older))}</button><span>${columns.length - colIdx} / ${columns.length}</span><button type="button" ${colIdx <= 0 ? "disabled" : ""} onclick="colGo(-1)">${escapeHtml(t(COL_T.newer))}</button></div>` : ""}
-        <div class="col-send">${escapeHtml(t(COL_T.send))}</div>
+        <div class="col-send"><div>${escapeHtml(t(COL_T.send))}</div>
+          <textarea id="colSubT" maxlength="600" rows="3" dir="auto" placeholder="${escapeHtml(t(COL_T.ph))}" oninput="colDraft.t=this.value">${escapeHtml(colDraft.t)}</textarea>
+          <div class="col-sub-row"><input id="colSubN" maxlength="40" dir="auto" placeholder="${escapeHtml(t(COL_T.nm))}" value="${escapeHtml(colDraft.n)}" oninput="colDraft.n=this.value"><button type="button" onclick="colSubmit()"${colDraft.busy ? " disabled" : ""}>${escapeHtml(t(COL_T.btn))}</button></div>
+          <div class="col-sub-msg" id="colSubM">${colDraft.msg ? escapeHtml(t(COL_T[colDraft.msg])) : ""}</div></div>
       </div>
     </div>`;
+}
+/* 🐦 the box under the column: send Sparrow a paper (Worker /colsub; she reads them on her 🗂️ workspace). What is typed survives a redraw. */
+const COLSUB_API = "https://nxs-ai.tapegirljoke.workers.dev/colsub", colDraft = { t: "", n: "", msg: "", busy: false };
+async function colSubmit() {
+  const text = colDraft.t.trim(); if (colDraft.busy) return;
+  if (text.length < 3) { colDraft.msg = "short"; renderColumn(); return; }
+  colDraft.busy = true; colDraft.msg = ""; renderColumn();
+  let ok = false;
+  try { const r = await fetch(COLSUB_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, name: colDraft.n.trim(), lang: currentLang }) }); const j = await r.json().catch(() => ({})); ok = r.ok && j.ok === true; } catch (e) {}
+  colDraft.busy = false; colDraft.msg = ok ? "ok" : "bad"; if (ok) colDraft.t = "";
+  renderColumn();
 }
 const colWide = () => window.matchMedia("(min-width: 1200px)").matches;
 /* tap the box or the 🐦 tab: a phone opens the text over the page (and it counts as read); a wide screen brings the side panel back */

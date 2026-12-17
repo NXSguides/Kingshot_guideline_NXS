@@ -105,6 +105,11 @@ async function handle(req, env, ctx) {
       if (req.method !== "POST" || req.headers.get("Origin") !== SITE_ORIGIN) return json({ error: "forbidden" }, 403);
       return secretLive(env);
     }
+    if (path === "/colsub") {   // 🐦 a paper sent in from the column box (no login): kept for Sparrow's workspace only
+      if (req.method !== "POST" || req.headers.get("Origin") !== SITE_ORIGIN) return json({ error: "forbidden" }, 403);
+      let b; try { b = await req.json(); } catch (e) { return json({ error: "bad request" }, 400); }
+      return colSubRoute(req, env, b);
+    }
     if (path === "/hive") {   // 📍 public "Where's my spot?" page: the moving plan's spots with today's roster names (no login)
       if (req.method !== "POST" || req.headers.get("Origin") !== SITE_ORIGIN) return json({ error: "forbidden" }, 403);
       return hiveRoute(env);
@@ -421,7 +426,7 @@ EVERYONE TICKED IS RANKED AND PLACED (Sherry, 2026-12-13: we no longer ask who w
 [post] - 📢 Post → 💾 UNSENT DRAFT (2026-11-28, Sherry): the Write form (title, message, guide, language, auto-delete, look, publish time, 🔒 link only, and pictures / battle tables not yet uploaded) is saved on THIS device while typing; a reload or closed tab brings it back with a note "Your unsent draft is back". Publishing a new or link-only announcement clears it; not kept while editing an existing or scheduled one; kept 7 days.
 [post] - 📢 Post → 🔒 LINK ONLY (機密, 2026-11-19, Sherry): a tick box above the preview, for things that must not be on the site (a battle strategy). Write it as usual, tick "🔒 Link only (confidential)", press Publish. It is NOT put on the site or in the public files: it is kept on our server, translated into all 12 languages (same game-term list; the page shows "Translating… n / 12" — keep it open; about a minute), and the link is copied. It opens only through that link (…/#s/…); the reader sees it on the home page's announcement board like any other announcement, in their own language, and can switch language. The card "🔒 Link-only announcements" at the bottom of the Post tab lists them: 🔗 Copy link, 🌐 Finish translating (when some languages are missing), Delete. Deleting makes the link stop working at once; "Auto-delete" works too. Pictures, battle tables and videos work since 2026-11-28 (uploaded to the repo like a normal announcement's — public files, just not listed; Sherry: the point is only keeping people out for a short time). Limits: cannot be scheduled or edited yet (delete and post again — the link changes); at most 40. It keeps honest people out, nothing more: anyone holding the link can read it and pass it on, no login is asked. Only officers who may post announcements see the list and the links.
 [post] - 📢 Post → ⚔️ BATTLE ANNOUNCEMENT (2026-12-17, Sherry — passing the 🔒 link on to every member was the hard part: the game's group mail puts "(group info)" in front of what members copy): when the TITLE names Swordland Showdown or Tri-Alliance Clash (also "SS" / "TAC" / 聖劍 / 三盟 / 성검) a line "⚔️ Battle announcement: <event> · Legion n" appears under the 🔒 box, already ticked. The Legion is read from the title too ("Legion 1", "L2", 軍團2, 군단 1); "Legion 1/2" or no number = every Legion. Published like that (the button shows ⚔️) it is saved the link-only way — never in the public files, translated into 12 languages — but NO link is needed: until the event ends, everyone who opens the site is asked once "which Legion are you in?" and taken to that Legion's announcement on the board (marked ⚔️); "not taking part" → "sure you don't want a look?" → shown or left alone. No lock (Sherry: "不加鎖了 這樣太麻煩"), so in those days anyone who opens the site can read it. It disappears by itself at the end of the event's week (the line shows the time, UTC; a time set under "Delete automatically" is used instead), or when deleted in the "🔒 Link-only announcements" list, where it is marked ⚔️. Untick the ⚔️ line for an ordinary announcement about the event. It cannot be scheduled or edited (delete and post again; members are then asked again).
-[post] - 📢 Post → 🐦 COLUMN (2026-12-17, Sherry — a small column about fun research papers): under "Look" pick "🐦 Column". That announcement is NOT shown on the announcement board or the ticker; on the site it is "Sparrow's little column": a box on the right edge (phone) with the first picture and the title, opened by a tap; on a wide screen the whole text sits beside the page. Pictures, translation into the site languages, scheduling and editing work like any announcement. Older columns stay and can be paged back (‹ Older / Newer ›); to remove one, delete it in the list. No banner colour for this look. 🐦 COLUMN ON THE OFFICER PAGE (2026-12-17): the same column box also shows on every tab of the officer page, in the page language (a small box on the right; on a very wide screen the text sits beside the page); ✕ folds it to a 🐦 tab until the next issue.
+[post] - 📢 Post → 🐦 COLUMN (2026-12-17, Sherry — a small column about fun research papers): under "Look" pick "🐦 Column". That announcement is NOT shown on the announcement board or the ticker; on the site it is "Sparrow's little column": a box on the right edge (phone) with the first picture and the title, opened by a tap; on a wide screen the whole text sits beside the page. Pictures, translation into the site languages, scheduling and editing work like any announcement. Older columns stay and can be paged back (‹ Older / Newer ›); to remove one, delete it in the list. No banner colour for this look. 🐦 COLUMN ON THE OFFICER PAGE (2026-12-17): the same column box also shows on every tab of the officer page, in the page language (a small box on the right; on a very wide screen the text sits beside the page); ✕ folds it to a 🐦 tab until the next issue. Under the text is a small box to send Sparrow a paper (see the site help).
 [post] - 🔒 LINK-ONLY FOR OFFICERS (2026-11-28, Sherry: the link AND officers can see it): any browser logged in to the officer page with Discord (anyone in the 👥 table) also sees every live link-only announcement on the site's announcement board, with the 🔒 mark — no link needed. Members still need the link. Since 2026-11-29 (Sherry: officers must be able to copy it) an officer also gets 🔗 Copy link next to the 🔒 on the board; it copies the …/#s/<id> link to pass on. Members never get that button.
 [post] - 📢 Post tab → "Auto-delete" (中文: 自動刪除) under the guide button: Never / when today ends (00:00 UTC) / when tomorrow ends / after 1, 2, 3 or 7 days / pick a date & time (UTC). The announcement disappears from the site on time by itself (the files are cleaned up within the hour). The list shows "🗑️ auto-delete …". To change or remove the time: Edit → Edit the whole announcement → change Auto-delete → Save (it is not translated again).
 - Changes are saved on the site for all officers (other officers see them after refreshing, about 1 minute). Saving uses the same GitHub key as the Post tab; "Someone else changed the events meanwhile" → refresh and try again. The event texts are encrypted like the other officer data.
@@ -589,6 +594,7 @@ AI ASSISTANT
 - 👥 Under each event in 🎯 My events, a folded line lists the other officers responsible for the same event and each one's part of it (from the responsibility sheet), so everyone can see who does what.
 - ✅ The officer to-dos shown in 🎯 My events have checkboxes: a tick there is the same tick as on 📅 Events (each person's own ticks, kept on their devices). On Sparrow's page the "Today" card also lists today's to-dos of her events, sorted by time together with her own items (marked 📅 + the event name).
 - 📋 TO-DO WITH ITS COPY TEXT (2026-12-17, Sherry: "the to-do's copy item should come with it"): a to-do that has an in-game guide picked (📋 in the ✏️ to-do editor) shows that guide's title, its text and a 📋 Copy button right under the to-do — on "Today" and on the event timeline (today / tomorrow). Several guides picked = several blocks. No guide picked = only the to-do line; pick one in the editor to get the copy button. This is separate from a person's own 📝 copy notes, which stay their own rows. A to-do set for a day before its event starts (e.g. "the day before") is also on "Today" and in the red count on that day, not only on the timeline (2026-12-17). Once the to-do is ticked, its copy text folds away (a ticked 📝 copy note on "Today" shows only its first line); untick to see it again.
+- 🐦 COLUMN SUBMISSIONS CARD (2026-12-17): only on Sparrow's own page — the card "🐦 Column submissions" lists what visitors sent from the box under the column (text, optional name, language, date). 🗑 removes one after reading. Nobody else sees the list; at most 100 are kept.
 - 📣 Little Sparrow tells every officer (2026-12-02), in their own language, that 🗂️ My workspace is online with everyone's responsibilities in it. A message from Little Sparrow comes back on each visit until the reader taps ✅ I've read it on its last line; 💌 in the sparrow's menu plays it again any time. When Little Sparrow is hidden, the round 🐦 button just above the Ask AI button brings it back.
 - 🎯 My events / Today only show the calendar to-dos of your own part (2026-12-03): a to-do that names BT1 / BT2 / BT3 (or lane L1 / L2) is shown only to the people whose part of that event names the same one — someone who manages BT2 does not get the BT1 and BT3 lines. If your part names none of them you see them all. 📅 Events itself still shows every to-do.
 - Other duties in 🎯 My events: a line with "UTC" and a time range (a shift, e.g. "UTC shift 08:00–12:00") also shows that range in your own time, in brackets after it (2026-12-03).
@@ -2047,6 +2053,23 @@ async function secretRoute(env, stub, user, body, token, mayPost, role) {
    front of what members copy; "no lock: too much trouble"). A link-only announcement saved with ev is open to everyone who opens the site, without
    a link, from its publication until it expires (the end of the event); then it is gone like any other. The site asks each visitor once
    whether they are in that Legion and takes them to it. Everything else (storage, translation, deleting) is the link-only announcement's. */
+/* 🐦 COLUMN SUBMISSIONS (2026-12-17, Sherry: "可以有投稿框"): anyone on the site can send Sparrow a paper from the column box.
+   Stored as one list ("col-sub", newest last, at most 100); only Sparrow reads and deletes it (🗂️ My workspace, ops get / colsubdel).
+   No login, so: at most 3 per 10 minutes from one address (the address itself is never stored), 600 characters, name optional. */
+const colHits = new Map();
+async function colSubRoute(req, env, b) {
+  if (!env.TIMERS) return json({ error: "off" }, 503);
+  const ip = req.headers.get("CF-Connecting-IP") || "?", now = Date.now(), rec = (colHits.get(ip) || []).filter((x) => now - x < 600000);
+  if (rec.length >= 3) return json({ error: "slow_down" }, 429);
+  const text = String((b && b.text) || "").replace(/\r/g, "").trim().slice(0, 600), name = String((b && b.name) || "").replace(/\s+/g, " ").trim().slice(0, 40), lang = /^[a-z]{2}$/.test(String(b && b.lang)) ? String(b.lang) : "";
+  if (text.length < 3) return json({ error: "empty" }, 400);
+  const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), list = (await stub.kvGet("col-sub")) || [];
+  if (list.length >= 100) return json({ error: "full" }, 429);
+  rec.push(now); colHits.set(ip, rec);
+  list.push({ id: now.toString(36) + Math.random().toString(36).slice(2, 6), at: now, text, name, lang });
+  await stub.kvSet("col-sub", list);
+  return json({ ok: true });
+}
 async function secretLive(env) {
   if (!env.TIMERS) return json({ ok: true, list: [] });
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), out = [];
@@ -2339,10 +2362,16 @@ async function wsRoute(stub, user, body, token, role, perms) {
       out.others = Object.keys(idx).filter((id) => id !== user.id).map((id) => ({ id, name: wsName(perms, id) }));
       out.people = ppl.map((id) => ({ id, name: wsName(perms, id) })); out.owners = Object.fromEntries(Object.keys(owners).map((id) => [id, wsOwn(owners[id]).ev])); out.out = {};
       for (const id of ppl) out.out[id] = ((await stub.kvGet("ws-msg:" + id)) || {}).items || [];
+      out.colsub = (await stub.kvGet("col-sub")) || [];   // 🐦 papers sent in from the column box
     }
     return json(out);
   }
   try {
+    if (op === "colsubdel") {   // 🐦 Sparrow removes a column submission she has read
+      if (!owner) return json({ error: "no_access" }, 403);
+      const list = ((await stub.kvGet("col-sub")) || []).filter((x) => x.id !== String(body.id || ""));
+      await stub.kvSet("col-sub", list); return json({ ok: true, token, colsub: list });
+    }
     if (op === "owners") {   // which events a person owns: Sparrow sets anyone's, everyone else only their own
       const uid = isId(body.uid) ? String(body.uid) : user.id; if (uid !== user.id && !owner) return json({ error: "no_access" }, 403);
       const owners = (await stub.kvGet("ws-owners")) || {};
