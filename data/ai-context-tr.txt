@@ -1316,13 +1316,13 @@ Donanım kontrolü: en iyi Kahraman Donanımı 3 dizilişindeki 9 kahramanda ols
 Şehir güçlendirmeleri sayılmaz: geçici Saldırı / Savunma güçlendirmeleri burada geçerli değildir — yalnızca kalıcı özellikler sayılır (Teknoloji, Kahraman Donanımı, Şef Donanımı, Vali Tılsımı, Pet, kahraman yıldızları ve yetenekleri). Güçlendirmelere Elmas veya eşya harcamana gerek yok.
 
 ### GUIDE #grand-defense — Kapsamlı Savunma
-Tek kişilik bir kule savunma etkinliği, 17–19 Aralık (UTC), Şehir Merkezi Sv. 6 ve üstü için, 80 aşama. Valini hareket ettir, İsyancıları yen, Altın topla ve Üssünü korumak için Savunma Kuleleri ve Kışlalar kur.
+Tek kişilik bir kule savunma etkinliği, 17–19 Aralık (UTC), Şehir Merkezi Sv. 6 ve üstü için, 80 aşama. Valini hareket ettir, İsyancıları yen, Altın Para topla ve Üssünü korumak için Savunma Kuleleri ve Kışlalar kur.
 Hedef: her yeni aşamayı en az %80 Üs Sağlığı ile bitirmek — böylece 3 Mücadele Ödülü Sandıkları da gelir. İsyancıları yavaşlat, kalabalığı alan hasarıyla temizle, ateşi patronlara topla ve ayrı bir hava savunması bulundur.
 ⚡ Savaş Enerjisi ve Elmas
 Ücretsiz: başlangıçta 30 + günlük giriş başına 60 × 3 gün = 210. Bir galibiyet 10 harcar, yani en fazla 21 galibiyet veya Yağmalama.
 Başarısız deneme Savaş Enerjisi değerini geri verir.
 Satın alma: 1.000 Elmas karşılığı 10 Savaş Enerjisi, günde en fazla 3 kez.
-Yağmalama ilk geçiş sandığı vermez.
+Yağmalama ilk geçiş sandığı vermez. Bir aşamada Yağma, ancak o aşamanın %80 sandığı alındıktan sonra açılır.
 21 ücretsiz galibiyet 21 yeni aşama demek değil: donanım sınırları ve yenilgiler seni durdurabilir. KvK hazırlığında Elmas harcamana dikkat et.
 Yeni %80 sandığı | Elmas ödülü | Satın alma başına net
 Aşama 1–20 | 1,000 | 0
@@ -1331,62 +1331,62 @@ Aşama 41–80 | 3,000 | +2,000
 Örnek: 21–40. aşamalarda altı satın alma 6.000 Elmas tutar ve 12.000 geri verir — net +6.000.
 🏹 Savunma Kuleleri
 Kule | Etki | Kullanım
-Frost Artillery | %80 yavaşlatma, 2 sn | Kara İsyancılarını oyalar; ateşle birlikte kullan
-Blazing Artillery | Alan hasarı ve kalıcı ateş hasarı | Yoğun kara dalgaları
-Ranger Watchtower | En fazla 8 hedef; %50 yavaşlatma | Kalabalıklar ve uçan İsyancılar
-Musketeer Watchtower | Tek hedefe %500 yetenek hasarı | Sağlığı yüksek patronlar
-Frost + Blazing: yavaşlayan İsyancılar alan hasarının içinde daha uzun kalır.
+Buz Topçusu | %80 yavaşlatma, 2 sn | Kara İsyancılarını oyalar; ateşle birlikte kullan
+Alevli Topçu | Alan hasarı ve kalıcı ateş hasarı | Yoğun kara dalgaları
+Korucu Bekçi Kulesi | En fazla 8 hedef; %50 yavaşlatma | Kalabalıklar ve uçan İsyancılar
+Tüfekçi Bekçi Kulesi | Tek hedefe %500 yetenek hasarı | Sağlığı yüksek patronlar
+Buz Topçusu + Alevli Topçu: yavaşlayan İsyancılar alan hasarının içinde daha uzun kalır.
 Yalnızca karaya vuran toplar uçan İsyancıları iyi vuramaz. Karaya daha fazla ateş gücü eklemeden önce hava savunması için ok kuleleri kur.
-Önerilen set: Frost + Blazing + Ranger + Musketeer; karolara, açılanlara ve Altına göre ayarla.
-🛡️ Kışlalar ve Altın
+Önerilen set: Buz Topçusu + Alevli Topçu + Korucu Bekçi Kulesi + Tüfekçi Bekçi Kulesi; karolara, açılanlara ve Altın Paraya göre ayarla.
+🛡️ Kışlalar ve Altın Para
 Kışla | Görev | Dikkat
-Piyade | Kara İsyancılarını engeller, hattı tutar | Havaya karşı işe yaramaz
-Süvari | Hareketli menzilli ve hava savunma desteği | Gerçekte neye saldırdıklarına bak
-Okçu | Odaklı menzilli hasar | Ön hattı koru; menzile dikkat
+Piyade Kışlası | Kara İsyancılarını engeller, hattı tutar | Havaya karşı işe yaramaz
+Süvari Kışlası | Hareketli menzilli ve hava savunma desteği | Gerçekte neye saldırdıklarına bak
+Okçu Kışlası | Odaklı menzilli hasar | Ön hattı koru; menzile dikkat
  | Yapım | Yükseltme 1 | Yükseltme 2 | Yükseltme 3 | Yükseltme 4
-Maliyet (Altın) | 10 | 20 | 40 | 80 | 100
+Maliyet (Altın Para) | 10 | 20 | 40 | 80 | 100
 Toplam | 10 | 30 | 70 | 150 | 250
 Bir binayı sonuna kadar yükseltmeden önce eksik görevleri doldur.
 Askerlerin çıkması zaman alır: Kışlaları sıkışmadan önce kur.
 İsyancılar sürekli geçiyorsa, şimdi ateş gücü bir ekonomi binasından daha değerlidir.
-Üs yükseltmeleri (Altın): 15 → kahraman seçimi, 30 → Rapid Fire, 60 → ek kahraman, 120 → Slash. Howard engeller, Gordon iyileştirir, Quinn hasar ve hava savunması sağlar.
+Üs yükseltmeleri (Altın Para): 15 → Ahşap Üs (iki Kahramandan birini seç), 30 → Güçlendirilmiş Üs (Vali Seri Ateş yeteneğini açar), 60 → Tahkim Edilmiş Üs (bir Kahraman daha), 120 → Kale Üssü (Vali Kesici Darbe yeteneğini açar). Howard engeller, Gordon iyileştirir, Quinn hasar ve hava savunması sağlar.
 🧰 Destek binaları ve Vali yetenekleri
 Bina / yetenek | Etki | Ne zaman
-Mine | 10 Altın; saniyede 3 Altın; en fazla 360 | Erken ekonomi
-Summon Militia | Ön hattı güçlendirir | Kalabalık kara dalgaları
-Summon Beast | 60 Altın; 20 sn sürer | Patron veya yoğun dalga
-Mass Recovery | 60 Altın; 5 sn boyunca saniyede %10 Sağlık | Müttefikler hasar alınca
-Elemental Altars | 120 Altın | Gereken etkiyi seç
-Meteor Strike | Alan hasarı | Toplanmış İsyancılar
-Frozen Earth | %90 yavaşlatma, 4,5 sn | Hücum veya yaklaşan bir yarma
-Slash | Yakındaki İsyancıları geri iter ve sersemletir | Üssün yanında acil durum
+Maden | 10 Altın Para; saniyede 3; en fazla 360 | Erken ekonomi
+Milis Çağrısı | Ön hattı güçlendirir | Kalabalık kara dalgaları
+Hayvan Çağrısı | 60 Altın Para; 20 sn sürer | Patron veya yoğun dalga
+Toplu İyileştirme | 60 Altın Para; 5 sn boyunca saniyede %10 Sağlık | Müttefikler hasar alınca
+Ateş Sunağı / Buz Sunağı | 120 Altın Para | Gereken etkiyi seç
+Meteor Darbesi | 4 sn boyunca saniyede Saldırının %100'ü kadar hasar | Toplanmış İsyancılar
+Donmuş Toprak | %90 yavaşlatma, 4,5 sn | Hücum veya yaklaşan bir yarma
+Kesici Darbe | Yakındaki İsyancıları geri iter ve sersemletir | Üssün yanında acil durum
 👾 İsyancılar
 İsyancı | Tehdit | Karşılık
 Sıradan kalabalıklar | Çoğu geçer | Alan hasarı + yavaşlatma
 Uçanlar | Yalnızca karaya vuran savunma onları vuramaz | Ok kuleleri, hava savunma birlikleri
 Kuşatma / patlayıcı | Ön hatta veya bir arada duran savunmaya baskı | Yaklaşmadan önce ateşi topla
 Kalkanlı birimler | Kalkan hasarını geciktirir | Kalkan bitince ateşi topla
-Enchanter (3★) | Saldırı 60 / Sağlık 1.400. En yakın kuleyi 8 sn devre dışı bırakır | Savunmayı yay
-Priest (3★) | Saldırı 60 / Sağlık 1.600. Yakındaki İsyancıları %20 iyileştirir; %40 kalkan | İyileştirmeden önce öldür
-Witchdoctor (3★) | Saldırı 50 / Sağlık 1.600. Tüm müttefikleri %25 iyileştirir | Odaklı ateş gücü
+Büyücü (3★) | Saldırı 60 / Sağlık 1.400. En yakın kuleyi 8 sn devre dışı bırakır | Savunmayı yay
+Rahip (3★) | Saldırı 60 / Sağlık 1.600. Yakındaki İsyancıları %20 iyileştirir; %40 kalkan | İyileştirmeden önce öldür
+Büyücü Doktor (3★) | Saldırı 50 / Sağlık 1.600. Tüm müttefikleri %25 iyileştirir | Odaklı ateş gücü
 Patronun yanındaki şifacılar verdiğin hasarı geri alır: onları yolun başında vurabilecek yerlere kule koy.
 👹 4★ patronlar
 Patron | Sağlık / Saldırı · Yetenek | Karşılık
-Death Knight | 16,000 / 320 · Saldırı +%25, en fazla 10 kat (toplanıyorsa: 320 × 3,5 = 1.120 — doğrulanmadı) | Uzun dövüşten kaçın
-Annihilator | 15,000 / 300 · %200 alan hasarı; 5 sn sersemletme | Savunmayı yay
-Warlord | 14,000 / 300 · Tüm İsyancılar 5 sn boyunca %30 hızlanır | Hücum sırasında yavaşlat
-Alchemist | 12,000 / 280 · En fazla 3 kulede 6 sn boyunca −%80 saldırı hızı | Ayrı ateş bölgeleri
+Ölüm Şövalyesi | 16,000 / 320 · Saldırı +%25, en fazla 10 kat (toplanıyorsa: 320 × 3,5 = 1.120 — doğrulanmadı) | Uzun dövüşten kaçın
+Yok Edici | 15,000 / 300 · %200 alan hasarı; 5 sn sersemletme | Savunmayı yay
+Savaş Lordu | 14,000 / 300 · Tüm İsyancılar 5 sn boyunca %30 hızlanır | Hücum sırasında yavaşlat
+Simyacı | 12,000 / 280 · En fazla 3 kulede 6 sn boyunca −%80 saldırı hızı | Ayrı ateş bölgeleri
 🗺️ Yerleşim: giriş → orta → Üs
-Giriş: yavaşlat ve kalabalığı temizle (Frost + Blazing).
-Orta: oyalamak için Kışlalar, artı ek ateş gücü (Ranger, Musketeer).
+Giriş: yavaşlat ve kalabalığı temizle (Buz Topçusu + Alevli Topçu).
+Orta: oyalamak için Kışlalar, artı ek ateş gücü (Korucu Bekçi Kulesi, Tüfekçi Bekçi Kulesi).
 Üssün yanı: geçenleri durdurmak için tek hedef ve hava savunması.
-Kuleleri yay: böylece Alchemist ve Enchanter daha azını durdurur.
+Kuleleri yay: böylece Simyacı ve Büyücü daha azını durdurur.
 Bu, görevler için bir fikirdir; gerçek bir aşama haritası değildir. Gerçek karolar ve menziller önce gelir.
 🔧 Takıldın mı? Önce bunu değiştir
 Sorun | Önce değiştir
 Uçan İsyancılar geçiyor | Ok kuleleri, hava savunma birlikleri
 Sıradan İsyancı çok fazla | Alan hasarı + yavaşlatma
-Yalnızca patron hayatta kalıyor | Musketeer ve Vali hasarı
+Yalnızca patron hayatta kalıyor | Tüfekçi Bekçi Kulesi ve Vali hasarı
 Kuleler sürekli duruyor | Ateş bölgelerini yay
 Üs Sağlığı %80'in altında | Arkada ateş gücü; iyileştirme
 Donanım şartı aşamayı engelliyor | Malzeme için tamamen bitmiş bir aşamada Yağmalama
@@ -1403,16 +1403,16 @@ Etkinlik bitmeden Kapsamlı Savunma Çekiçleri öğelerini kullan.
 🎁 Etkinlik El Kitabı ödülleri
 Yıldız | Ödül
 50 | 5,000 Elmas + 2 Mitik Genel Kahraman Parçası
-100 | Dekorasyon
+100 | Dekorasyon «Tavizsiz Çizgi» (Ekiplerin Saldırısı +%1)
 150 | 6,000 Elmas + 2 × 8 saatlik Hızlandırma
-200 | İsim plakası
+200 | Muhafız Elçi İsim Levhası
 250 | 7,000 Elmas + 4 Demirci Çekici
-400 | Avatar çerçevesi
-600 | Yürüyüş görünümü
-1,000 | Şehir görünümü
+400 | Muhafız Elçi Avatar Çerçevesi (Ekip Savunması +%2)
+600 | İntikal Görünümü «Dev Yolgezer» (Bireysel Av İntikal Hızı +%5)
+1,000 | Şehir Görünümü «Savaş Makinesi» (Ekiplerin Saldırısı +%2)
 Tam bir ilk geçiş en fazla 4 yıldız verir (galibiyet için 1 + 3 sandık): 21 tam yeni aşama = 84 yıldız.
 Etkinlik bitmeden: giriş Savaş Enerjisi ödülünü, sandıkları, bileti ve Etkinlik El Kitabı ödüllerini al.
-Sayılar oyundaki Etkinlik El Kitabı ile dış rehberlerden alındı; hepsini doğrulamadık. Kule, yetenek ve İsyancı adları İngilizce. Oyunun gösterdiği esas alınır.
+Sayılar oyundaki Etkinlik El Kitabı ile dış rehberlerden alındı; hepsini doğrulamadık. «Milis Çağrısı» oyundaki sözcüklerden oluşturulmuş bir addır; bu yeteneğin Etkinlik El Kitabı içinde kartı yok. Oyunun gösterdiği esas alınır.
 
 ### GUIDE #tri-alliance-clash — Üçlü İttifak Çarpışması
 🎲 ETKİNLİK NASIL İŞLER
