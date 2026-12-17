@@ -906,6 +906,8 @@
     const ago = (t) => { const m = Math.round((Date.now() - t) / 6e4); return m < 60 ? m + " min" : Math.floor(m / 60) + " h"; };
     ibBox.innerHTML = `<div class="tm-note tm-sg"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${esc(T("ibT").replace("{n}", list.length))}</b><button type="button" class="tm-btn" data-ib="clear">${esc(T("ibClear"))}</button></div>` +
       list.slice().sort((a, b) => b.at - a.at).map((x) => `<button type="button" class="tm-ib" data-ib="${esc(x.id)}"><b>${esc(x.title)}</b>${x.body ? `<span>${esc(x.body)}</span>` : ""}<small>${esc(T("ibAgo").replace("{t}", ago(x.at)))} ›</small></button>`).join("") + `</div>`;
+    /* in the top row the opened list floats over the page: the box keeps the width of its closed label, so the buttons beside it do not move (Sherry 2026-12-17) */
+    try { if (ibBox.parentElement && ibBox.parentElement.id === "tmSlot" && !ibBox.matches(":hover, :focus-within")) { ibBox.style.minWidth = ""; ibBox.style.minWidth = Math.ceil(ibBox.getBoundingClientRect().width) + "px"; } else if (!ibBox.parentElement || ibBox.parentElement.id !== "tmSlot") ibBox.style.minWidth = ""; } catch (e) {}
     if (document.visibilityState === "visible") { if (list.some((x) => !x.seen)) ibSave(list.map((x) => ({ ...x, seen: 1 }))); else badge(0); }   // on screen now → red badge off (also re-clears a badge left over from before)
     // computer browser tab in the background: "(2) NXS …" in the tab title until it's looked at
     const unseen = list.filter((x) => !x.seen).length;
