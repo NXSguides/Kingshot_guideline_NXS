@@ -1317,13 +1317,13 @@ Cek perlengkapan: pastikan Gear Hero terbaikmu terpasang di 9 hero dalam 3 forma
 Buff kota tidak berlaku: buff Serangan / Pertahanan sementara tidak berlaku di sini — hanya atribut permanen (Teknologi, Gear Hero, Gear Gubernur, Charm Gubernur, Peliharaan, bintang dan skill hero). Tidak perlu menghabiskan Permata atau item untuk buff.
 
 ### GUIDE #grand-defense — Pertahanan Agung
-Event tower defense solo, 17–19 Des (UTC), untuk Pusat Kota Lv. 6 ke atas, dengan 80 level. Gerakkan Gubernurmu, kalahkan Pemberontak, kumpulkan Emas, lalu bangun menara pertahanan dan Barak untuk melindungi Markas.
+Event tower defense solo, 17–19 Des (UTC), untuk Pusat Kota Lv. 6 ke atas, dengan 80 level. Gerakkan Gubernurmu, kalahkan Pemberontak, kumpulkan Koin Emas, lalu bangun menara pertahanan dan Barak untuk melindungi Markas.
 Tujuan: selesaikan tiap level baru dengan Darah Markas minimal 80% — itu memberi ketiga Peti Hadiah Tantangan. Perlambat Pemberontak, bersihkan gerombolan dengan serangan area, pusatkan tembakan ke bos, dan sediakan pertahanan udara sendiri.
 ⚡ Stamina Tempur & Permata
 Gratis: 30 di awal + 60 per login harian × 3 hari = 210. Satu kemenangan memakai 10, jadi paling banyak 21 kemenangan atau Raid.
 Percobaan yang gagal mengembalikan Stamina Tempur.
 Beli: 10 Stamina Tempur seharga 1.000 Permata, sampai 3 kali sehari.
-Raid tidak memberi peti penyelesaian pertama.
+Raid tidak memberi peti penyelesaian pertama. Raid sebuah level baru terbuka setelah peti 80% level itu diambil.
 21 kemenangan gratis bukan berarti 21 level baru: batas gear dan kekalahan bisa menghentikanmu. Jaga Permata selama persiapan KvK.
 Peti 80% baru | Hadiah Permata | Bersih per pembelian
 Level 1–20 | 1,000 | 0
@@ -1332,35 +1332,35 @@ Level 41–80 | 3,000 | +2,000
 Contoh: enam pembelian di level 21–40 menghabiskan 6.000 Permata dan mengembalikan 12.000 — bersih +6.000.
 🏹 menara pertahanan
 Menara | Efek | Kegunaan
-Frost Artillery | Perlambat 80%, 2 dtk | Menahan Pemberontak darat; pasangkan dengan api
-Blazing Artillery | Serangan area dan api yang bertahan | Gelombang darat yang padat
-Ranger Watchtower | Sampai 8 target; perlambat 50% | Gerombolan dan Pemberontak terbang
-Musketeer Watchtower | 500% serangan skill ke satu target | Bos dengan Darah tinggi
-Frost + Blazing: Pemberontak yang diperlambat lebih lama berada di dalam serangan area.
+Meriam Es | Perlambat 80%, 2 dtk | Menahan Pemberontak darat; pasangkan dengan api
+Meriam Api | Serangan area dan api yang bertahan | Gelombang darat yang padat
+Menara Ranger | Sampai 8 target; perlambat 50% | Gerombolan dan Pemberontak terbang
+Menara Musketeer | 500% serangan skill ke satu target | Bos dengan Darah tinggi
+Meriam Es + Meriam Api: Pemberontak yang diperlambat lebih lama berada di dalam serangan area.
 Meriam khusus darat tidak bisa diandalkan melawan Pemberontak terbang. Siapkan menara panah untuk pertahanan udara sebelum menambah daya tembak darat.
-Susunan yang disarankan: Frost + Blazing + Ranger + Musketeer, sesuaikan dengan petak, yang sudah terbuka, dan Emas.
-🛡️ Barak & Emas
+Susunan yang disarankan: Meriam Es + Meriam Api + Menara Ranger + Menara Musketeer, sesuaikan dengan petak, yang sudah terbuka, dan Koin Emas.
+🛡️ Barak & Koin Emas
 Barak | Peran | Catatan
-Infanteri | Menghadang Pemberontak darat dan menahan garis | Bukan untuk udara
-Kavaleri | Dukungan jarak jauh yang lincah dan pertahanan udara | Periksa apa yang benar-benar mereka serang
-Pemanah | Serangan jarak jauh terpusat | Lindungi barisan depan; perhatikan jangkauan
+Barak Infanteri | Menghadang Pemberontak darat dan menahan garis | Bukan untuk udara
+Barak Kavaleri | Dukungan jarak jauh yang lincah dan pertahanan udara | Periksa apa yang benar-benar mereka serang
+Barak Pemanah | Serangan jarak jauh terpusat | Lindungi barisan depan; perhatikan jangkauan
  | Bangun | Upgrade 1 | Upgrade 2 | Upgrade 3 | Upgrade 4
-Biaya (Emas) | 10 | 20 | 40 | 80 | 100
+Biaya (Koin Emas) | 10 | 20 | 40 | 80 | 100
 Total | 10 | 30 | 70 | 150 | 250
 Isi dulu peran yang kurang sebelum memaksimalkan satu bangunan.
 Pasukan butuh waktu untuk muncul: bangun Barak sebelum keadaan genting.
 Kalau Pemberontak terus lolos, daya tembak sekarang lebih penting daripada bangunan ekonomi lain.
-Upgrade Markas (Emas): 15 → pilih hero, 30 → Rapid Fire, 60 → hero tambahan, 120 → Slash. Howard menghadang, Gordon menyembuhkan, Quinn memberi serangan dan pertahanan udara.
+Upgrade Markas (Koin Emas): 15 → Markas Kayu (pilih satu dari dua Hero), 30 → Markas Diperkuat (Gubernur membuka Tembakan Beruntun), 60 → Markas Berbenteng (satu Hero lagi), 120 → Markas Benteng (Gubernur membuka Sabet). Howard menghadang, Gordon menyembuhkan, Quinn memberi serangan dan pertahanan udara.
 🧰 Bangunan pendukung & skill Gubernur
 Bangunan / skill | Efek | Kapan
-Mine | 10 Emas; 3 Emas/dtk; maks. 360 | Ekonomi awal
+Tambang Emas | 10 Koin Emas; 3 per detik; maks. 360 | Ekonomi awal
 Summon Militia | Memperkuat garis depan | Gelombang darat yang ramai
-Summon Beast | 60 Emas; bertahan 20 dtk | Bos atau gelombang padat
-Mass Recovery | 60 Emas; 10% Darah/dtk selama 5 dtk | Saat kawan terkena serangan
-Elemental Altars | 120 Emas | Pilih efek yang dibutuhkan
-Meteor Strike | Serangan area | Pemberontak yang bergerombol
+Summon Beast | 60 Koin Emas; bertahan 20 dtk | Bos atau gelombang padat
+Mass Recovery | 60 Koin Emas; 10% Darah/dtk selama 5 dtk | Saat kawan terkena serangan
+Altar Api / Altar Es | 120 Koin Emas | Pilih efek yang dibutuhkan
+Meteor Strike | 100% Serangan per detik selama 4 dtk | Pemberontak yang bergerombol
 Frozen Earth | Perlambat 90%, 4,5 dtk | Serbuan atau saat hampir ditembus
-Slash | Mendorong mundur dan membuat pingsan Pemberontak di dekatnya | Darurat di dekat Markas
+Sabet | Mendorong mundur dan membuat pingsan Pemberontak di dekatnya | Darurat di dekat Markas
 👾 Pemberontak
 Pemberontak | Ancaman | Cara melawan
 Gerombolan biasa | Banyak yang lolos | Serangan area + perlambatan
@@ -1368,7 +1368,7 @@ Terbang | Pertahanan khusus darat tidak mengenainya | Menara panah, pasukan anti
 Pengepung / peledak | Menekan barisan depan atau pertahanan yang berkumpul | Pusatkan tembakan sebelum mereka tiba
 Unit berperisai | Perisai menunda seranganmu | Pusatkan tembakan setelah perisai habis
 Enchanter (3★) | Serangan 60 / Darah 1.400. Mematikan menara terdekat selama 8 dtk | Sebarkan pertahanan
-Priest (3★) | Serangan 60 / Darah 1.600. Menyembuhkan Pemberontak di dekatnya 20%; perisai 40% | Bunuh sebelum dia menyembuhkan
+Pendeta (3★) | Serangan 60 / Darah 1.600. Menyembuhkan Pemberontak di dekatnya 20%; perisai 40% | Bunuh sebelum dia menyembuhkan
 Witchdoctor (3★) | Serangan 50 / Darah 1.600. Menyembuhkan semua kawannya 25% | Daya tembak terpusat
 Penyembuh di samping bos membatalkan seranganmu: taruh menara yang bisa mengenai mereka lebih awal di jalurnya.
 👹 Bos 4★
@@ -1376,18 +1376,18 @@ Bos | Darah / Serangan · Skill | Cara melawan
 Death Knight | 16,000 / 320 · Serangan +25%, sampai 10 tumpukan (kalau dijumlah: 320 × 3,5 = 1.120 — belum dicek) | Hindari pertarungan lama
 Annihilator | 15,000 / 300 · 200% serangan area; pingsan 5 dtk | Sebarkan pertahanan
 Warlord | 14,000 / 300 · Semua Pemberontak bergerak 30% lebih cepat selama 5 dtk | Perlambat saat mereka menyerbu
-Alchemist | 12,000 / 280 · −80% kecepatan serang pada sampai 3 menara selama 6 dtk | Zona tembak yang terpisah
+Alkemis | 12,000 / 280 · −80% kecepatan serang pada sampai 3 menara selama 6 dtk | Zona tembak yang terpisah
 🗺️ Tata letak: pintu masuk → tengah → Markas
-Pintu masuk: perlambat dan bersihkan gerombolan (Frost + Blazing).
-Tengah: Barak untuk menahan, ditambah daya tembak (Ranger, Musketeer).
+Pintu masuk: perlambat dan bersihkan gerombolan (Meriam Es + Meriam Api).
+Tengah: Barak untuk menahan, ditambah daya tembak (Menara Ranger, Menara Musketeer).
 Dekat Markas: satu target dan pertahanan udara untuk menghentikan yang lolos.
-Sebarkan menara: Alchemist dan Enchanter jadi mematikan lebih sedikit.
+Sebarkan menara: Alkemis dan Enchanter jadi mematikan lebih sedikit.
 Ini gagasan untuk peran, bukan peta level yang sebenarnya. Petak dan jangkauan yang nyata lebih utama.
 🔧 Mentok? Ubah ini dulu
 Masalah | Ubah dulu
 Pemberontak terbang lolos | Menara panah, pasukan anti-udara
 Pemberontak biasa terlalu banyak | Serangan area + perlambatan
-Hanya bos yang tersisa | Musketeer dan serangan Gubernur
+Hanya bos yang tersisa | Menara Musketeer dan serangan Gubernur
 Menara terus berhenti | Sebarkan zona tembak
 Darah Markas di bawah 80% | Daya tembak di belakang; pemulihan
 Syarat gear menghalangi level | Raid level yang sudah selesai penuh untuk bahan
@@ -1404,16 +1404,16 @@ Habiskan Palu Pertahanan Agung sebelum event berakhir.
 🎁 Hadiah Buku Panduan Event
 Bintang | Hadiah
 50 | 5,000 Permata + 2 Paket Chip Keberuntungan Mitos
-100 | Dekorasi
+100 | Dekorasi «Pertahanan Mutlak» (Attack Skuad +1%)
 150 | 6,000 Permata + 2 × Percepatan 8 jam
-200 | Papan nama
+200 | Papan Nama Guard Herald
 250 | 7,000 Permata + 4 Forgehammer
-400 | Bingkai avatar
-600 | Skin pasukan
-1,000 | Skin kota
+400 | Bingkai Avatar Guard Herald (Defense Skuad +2%)
+600 | Skin Barisan «Big Strider» (Kecepatan Berbaris Perburuan Solo +5%)
+1,000 | Skin Pemukiman «Battle Machine» (Attack Skuad +2%)
 Penyelesaian pertama yang penuh memberi sampai 4 bintang (1 untuk menang + 3 peti): 21 level baru yang penuh = 84 bintang.
 Sebelum event berakhir: ambil Stamina Tempur login, peti, pass, dan hadiah Buku Panduan Event.
-Angka berasal dari Buku Panduan Event di dalam game dan panduan luar; belum semuanya kami cek. Nama menara, skill, dan Pemberontak memakai nama bahasa Inggris. Yang ditampilkan game yang berlaku.
+Angka berasal dari Buku Panduan Event di dalam game dan panduan luar; belum semuanya kami cek. Nama mengikuti game versi Indonesia; beberapa memang tetap berbahasa Inggris di game. «Summon Militia» adalah nama susunan dari kata-kata game; skill ini tidak punya kartu di Buku Panduan Event.
 
 ### GUIDE #tri-alliance-clash — Clash Tiga Aliansi
 🎲 CARA KERJA EVENT
