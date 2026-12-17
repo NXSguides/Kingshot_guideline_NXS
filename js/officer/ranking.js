@@ -730,6 +730,7 @@ function tbDefault() {
 let TB = tbMuted((() => { try { return Object.assign(tbDefault(), JSON.parse(localStorage.getItem(TB_LS)) || {}); } catch (e) { return tbDefault(); } })());
 const tbSave = () => { tbFollow(TB); try { localStorage.setItem(TB_LS, JSON.stringify(TB)); } catch (e) {} histNote(); planTouched(); };
 let tbPick = null;
+let tbMsg = "";   // one line under the draft button, shown once (e.g. nobody ticked in ②)
 const tbKeep = () => {};   // (the ↩️ undo below records every change by itself)
 let tbUid = Date.now();
 const newRow = (stage = "") => ({ id: ++tbUid, att: [], stage, target: "", def: [], join: [], note: "", pt: {}, tg: [] });
@@ -952,6 +953,7 @@ function tbRender() {
     <div class="row" style="margin:10px 0">
       ${tri ? `<button class="btn" data-act="triDraft">${esc(tt("triDraft"))}</button> <label class="tb-ver">${esc(tt("ssVer"))} <select data-trivver="1"><option value="1"${TB.triVer === "2" ? "" : " selected"}>${esc(tt("triV1"))}</option><option value="2"${TB.triVer === "2" ? " selected" : ""}>${esc(tt("triV2"))}</option></select></label>` : `<button class="btn" data-act="ssDraft">${esc(tt("ssDraft"))}</button>`}
     </div>
+    ${tbMsg ? `<div class="mv-warn tb-msg" style="margin:0 0 8px;font-weight:700">⚠️ ${esc(tbMsg)}</div>` : ""}
     <div class="muted" style="font-size:12px;margin:-4px 0 8px">${esc(tt(tri ? "triNote" : "ssNote"))}</div>
     ${(() => { const bad = [...new Set(TB.groups.flatMap((g) => PEOPLE_COLS.flatMap((k) => g.rows[0][k])).filter((x) => x.kind === "p" && !confirmed(x.id)).map((x) => String(x.id)))];
       return bad.length ? `<div class="mv-warn tb-ncwarn" style="margin:0 0 10px">⚠️ ${esc(tt("ncWarn").replace("{n}", bad.length))}: ${esc(bad.map((id) => chipLabel({ kind: "p", id: Number(id) || id })).join(", "))} <button class="btn small" data-act="ncDel">${esc(tt("ncDel"))}</button></div>` : ""; })()}
@@ -986,6 +988,7 @@ function tbRender() {
     <datalist id="tbStages">${stageOpts.map((s) => `<option value="${esc(s)}">`).join("")}</datalist>
     <datalist id="tbTLabels">${listOf(TB.tlabels).map((s) => `<option value="${esc(s)}">`).join("")}</datalist>
     <datalist id="tbTargets">${targetOpts.map((s) => `<option value="${esc(s)}">`).join("")}</datalist>`;
+  tbMsg = "";
 }
 
 /* 🔱 the Tri-Alliance table looks like the alliance's plan sheet: one row per stage, one column per team (TB.teams).
@@ -1245,10 +1248,15 @@ function tbClick(e) {
     const r = newRow(nx ?? (last ? last.stage : st[0] || "")); if (last) PEOPLE_COLS.forEach((k) => { r[k] = last[k].map((x) => ({ ...x })); }); rows.push(r); }   // same people, next stage
   if (act === "delRow") TB.groups[gi].rows.splice(ri, 1);
   if (act === "dupRow") { const r = JSON.parse(JSON.stringify(TB.groups[gi].rows[ri])); r.id = ++tbUid; TB.groups[gi].rows.splice(Number(ri) + 1, 0, r); }
-  if (act === "clear") { if (!window.confirm(tt("confirmClear"))) return; tbKeep(); TB.groups = []; }
-  if (act === "draft") { if (TB.groups.length && !window.confirm(tt("confirmDraft"))) return; tbKeep(); tbDraft(); }
-  if (act === "ssDraft") { if (TB.groups.length && !window.confirm(tt("confirmDraft"))) return; tbKeep(); tbRulesDraft(); }
-  if (act === "triDraft") { if (TB.groups.length && !window.confirm(tt("confirmDraft"))) return; tbTriDraft(); }
+  /* "are you sure" is a second tap on the same button, not a browser pop-up: a browser (or app) that blocks pop-ups answered "no" by itself
+     and the button did nothing. A draft with nobody ticked in ② says so instead of doing nothing (Sherry 2026-12-17: "I press it and nothing happens"). */
+  const sure = (key) => { if (a.dataset.sure) return true; a.dataset.sure = "1"; a.dataset.was = a.textContent; a.textContent = "⚠️ " + tt(key); a.classList.add("on");
+    setTimeout(() => { if (a.isConnected && a.dataset.sure) { delete a.dataset.sure; a.textContent = a.dataset.was; a.classList.remove("on"); } }, 5000); return false; };
+  if (act === "draft" || act === "ssDraft" || act === "triDraft") { if (!ranking().length) { tbMsg = tt("poolEmpty"); return tbRender(); } if (TB.groups.length && !sure("confirmDraft")) return; }
+  if (act === "clear") { if (!sure("confirmClear")) return; tbKeep(); TB.groups = []; }
+  if (act === "draft") { tbKeep(); tbDraft(); }
+  if (act === "ssDraft") { tbKeep(); tbRulesDraft(); }
+  if (act === "triDraft") { tbTriDraft(); }
   if (act === "ev") return setEvent(a.dataset.ev);
   if (act === "image") return tbImage();
   if (act === "import") return tbImportBox();
