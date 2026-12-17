@@ -66,8 +66,9 @@
     const c = el.dataset.c;
     if (c === "back" && ev.target !== el) return;
     if (c === "send") { ev.stopPropagation(); send(); return; }
-    if (c === "show") { if (wide()) mark(""); else { open = true; mark(cols[0].id); } }
-    else if (c === "hide" || c === "back") { open = false; idx = 0; mark(cols[0].id); }
+    /* closing the opened text brings the picture card back; only the card's own × turns it into the small 🐦 (Sherry 2026-12-17) */
+    if (c === "show") { mark(""); if (!wide()) open = true; }
+    else if (c === "hide" || c === "back") { const wasOpen = open && !wide(); open = false; idx = 0; if (!wasOpen) mark(cols[0].id); }
     else if (c === "old") idx = Math.min(cols.length - 1, idx + 1);
     else if (c === "new") idx = Math.max(0, idx - 1);
     ev.stopPropagation(); draw();

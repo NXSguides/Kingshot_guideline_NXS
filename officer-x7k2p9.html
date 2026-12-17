@@ -1024,6 +1024,10 @@
   #pg-events .cal-grid .ev, #pg-events .cal-grid .cn { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
   .ws-strip { display: block; margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--accent, #c0632b); background: color-mix(in srgb, var(--accent, #c0632b) 12%, transparent); color: inherit; text-decoration: none; font-weight: 600; } .ws-strip[hidden] { display: none; }
   #shBack:disabled, #shFwd:disabled { opacity: .35; cursor: default; }
+  /* scroll bars in the page's own colours, thin, everywhere (Sherry 2026-12-17) */
+  html { scrollbar-color: color-mix(in srgb, var(--text-muted) 50%, transparent) transparent; }
+  * { scrollbar-width: thin; }
+  #tmSlot { display: contents; }
   .shbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; align-items: center; }
   .shbar .btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; height: 36px; box-sizing: border-box; padding-top: 0; padding-bottom: 0; line-height: 1; font-family: inherit; }   /* link, select and buttons: one height */
   /* 👥 officer rights */
@@ -1467,10 +1471,12 @@
     /* the top row (‹ 🏠 › · language · alliance · name) stays at the top while the page scrolls, like the tab list (Sherry 2026-12-17) */
     #main > .shbar { position: sticky; top: 0; z-index: 30; background: var(--bg); margin: -14px 0 8px; padding: 12px 0 8px; }
     /* 🔔 reminders on a computer: a small "🔔 Reminders (2)" label at the top right; the list opens when the mouse is on it (or it has focus) */
-    #main > .tm-page { position: fixed; z-index: 40; top: 64px; right: max(26px, calc((100vw - 1720px) / 2)); width: max-content; max-width: 420px; margin: 0; }
-    #main > .tm-page .tm-note { margin: 0; padding: 6px 10px; box-shadow: 0 6px 18px var(--shadow); }
-    #main > .tm-page:not(:hover):not(:focus-within) .tm-ib, #main > .tm-page:not(:hover):not(:focus-within) [data-ib="clear"] { display: none; }
-    #main > .tm-page:hover .tm-note, #main > .tm-page:focus-within .tm-note { padding: 10px 12px; }
+    /* 🔔 reminders sit in the top row (Sherry 2026-12-17: "put it on the same line as Home"); the list opens under the label on hover / focus. js/timers.js puts the box in #tmSlot */
+    #tmSlot { display: inline-flex; }
+    #tmSlot .tm-inbox { position: relative; margin: 0; padding: 0; max-width: none; height: 36px; min-width: 96px; }
+    #tmSlot .tm-inbox .tm-note { margin: 0; height: 36px; box-sizing: border-box; padding: 0 12px; display: flex; align-items: center; border-radius: 8px; white-space: nowrap; font-size: 14px; }
+    #tmSlot .tm-inbox:not(:hover):not(:focus-within) .tm-ib, #tmSlot .tm-inbox:not(:hover):not(:focus-within) [data-ib="clear"] { display: none; }
+    #tmSlot .tm-inbox:hover .tm-note, #tmSlot .tm-inbox:focus-within .tm-note { position: absolute; top: 0; inset-inline-start: 0; z-index: 50; display: block; height: auto; width: 380px; padding: 8px 12px 10px; white-space: normal; box-shadow: 0 8px 22px var(--shadow); }
     .pg .wrap, #pg-ranking .wrap, #pg-watch .wrap { max-width: none; }
     #pg-post .wrap { max-width: 980px; margin: 0; }
     #ev_app { display: grid; grid-template-columns: 410px minmax(0, 1fr); column-gap: 20px; align-items: start; }
@@ -1500,7 +1506,7 @@
 </head>
 <body>
 <div class="wrap" id="main">
-  <div class="shbar"><button type="button" class="btn" id="shBack" disabled aria-label="Back">‹</button><a class="btn" href="./">🏠&nbsp;<span id="shHome"></span></a><button type="button" class="btn" id="shFwd" disabled aria-label="Forward">›</button><button class="btn" id="reloadBtn" title="Refresh" aria-label="Refresh" hidden>↻</button><button class="btn" id="copyUrlBtn" title="Copy link" aria-label="Copy link" hidden>🔗</button><button class="btn" id="themeBtn" title="Light / dark" aria-label="Light / dark">◐</button><select class="btn" id="langBtn" style="margin-inline-start:auto" aria-label="Language"><option value="zh">中文</option><option value="en">English</option><option value="pt">Português</option><option value="ar">العربية</option><option value="ko">한국어</option></select><span id="whoTop" hidden></span><span id="meBox" hidden style="display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:13.5px"><img id="meAv" alt="" width="24" height="24" style="border-radius:50%" hidden><b id="meName"></b><button class="btn" id="meOut" style="padding:0 8px;font-size:12.5px;height:30px"></button></span><a class="btn" id="meIn" href="#" hidden style="margin-left:auto;font-size:12.5px;padding:0 8px;height:30px"></a></div>
+  <div class="shbar"><button type="button" class="btn" id="shBack" disabled aria-label="Back">‹</button><a class="btn" href="./">🏠&nbsp;<span id="shHome"></span></a><button type="button" class="btn" id="shFwd" disabled aria-label="Forward">›</button><button class="btn" id="reloadBtn" title="Refresh" aria-label="Refresh" hidden>↻</button><button class="btn" id="copyUrlBtn" title="Copy link" aria-label="Copy link" hidden>🔗</button><button class="btn" id="themeBtn" title="Light / dark" aria-label="Light / dark">◐</button><span id="tmSlot"></span><select class="btn" id="langBtn" style="margin-inline-start:auto" aria-label="Language"><option value="zh">中文</option><option value="en">English</option><option value="pt">Português</option><option value="ar">العربية</option><option value="ko">한국어</option></select><span id="whoTop" hidden></span><span id="meBox" hidden style="display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:13.5px"><img id="meAv" alt="" width="24" height="24" style="border-radius:50%" hidden><b id="meName"></b><button class="btn" id="meOut" style="padding:0 8px;font-size:12.5px;height:30px"></button></span><a class="btn" id="meIn" href="#" hidden style="margin-left:auto;font-size:12.5px;padding:0 8px;height:30px"></a></div>
   <nav class="tabs">
     <a href="#events" data-tab="events">📅 Events</a>
     <a href="#ws" data-tab="ws" id="wsTab" hidden>🗂️ My workspace</a>

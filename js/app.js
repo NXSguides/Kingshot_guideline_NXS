@@ -1151,8 +1151,9 @@ async function colSubmit() {
 }
 const colWide = () => window.matchMedia("(min-width: 1200px)").matches;
 /* tap the box or the 🐦 tab: a phone opens the text over the page (and it counts as read); a wide screen brings the side panel back */
-function colShow() { if (colWide()) colMark(""); else { colOpen = true; colMark(columns[0] && columns[0].id); } renderColumn(); }
-function colHide() { colOpen = false; colIdx = 0; colMark(columns[0] && columns[0].id); renderColumn(); }
+/* closing the opened text brings the picture card back; only the card's own × turns it into the small 🐦 (Sherry 2026-12-17) */
+function colShow() { colMark(""); if (!colWide()) colOpen = true; renderColumn(); }
+function colHide() { const wasOpen = colOpen && !colWide(); colOpen = false; colIdx = 0; if (!wasOpen) colMark(columns[0] && columns[0].id); renderColumn(); }
 function colGo(d) { colIdx = Math.max(0, Math.min(columns.length - 1, colIdx + d)); renderColumn(); const el = document.querySelector("#colBox .col-in"); if (el) el.scrollTop = 0; }
 
 async function loadAnnouncements() {

@@ -520,7 +520,8 @@ async function showTab() {
   if (p.onShow) p.onShow();
   // 🔬 switching between reports of the same group keeps the scroll position (Sherry 2026-11-04); other tabs start at the top
   // a tap on the tab bar keeps where you were (Sherry 2026-11-04: no jump to the top); other links into a tab start at the top
-  if (tabClick) window.scrollTo(0, keepY); else window.scrollTo(0, 0);
+  // 2026-12-17 (Sherry): another tab always starts at the top; only the 🔬 reports of one group keep the place
+  if (tabClick && lastTab && lastTab !== k && GROUPS.research.includes(lastTab) && GROUPS.research.includes(k)) window.scrollTo(0, keepY); else if (lastTab !== k) window.scrollTo(0, 0);
   tabClick = false;
   lastTab = k;
 }

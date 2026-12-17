@@ -886,8 +886,13 @@
     if (Array.isArray(raw) && raw.length !== list.length) await ibSave(list);
     if (!list.length) { badge(0); ibTitle(0); if (ibBox) { ibBox.remove(); ibBox = null; } return; }
     if (!ibBox) {
-      ibBox = document.createElement("div"); ibBox.className = "tm-page";
-      if (pageBox) pageBox.before(ibBox); else { const doc = document.getElementById("doc"), main = document.getElementById("main"); if (doc) doc.before(ibBox); else if (main) main.prepend(ibBox); else document.body.prepend(ibBox); }
+      ibBox = document.createElement("div"); ibBox.className = "tm-page tm-inbox";
+      /* officer page on a computer: the box goes in the top row (#tmSlot); everywhere else it is the first thing on the page */
+      const wideQ = window.matchMedia ? matchMedia("(min-width: 1280px)") : null;
+      const ibPlace = () => { if (!ibBox) return; const slot = document.getElementById("tmSlot");
+        if (slot && wideQ && wideQ.matches) { slot.append(ibBox); return; }
+        if (pageBox && pageBox.isConnected) pageBox.before(ibBox); else { const doc = document.getElementById("doc"), main = document.getElementById("main"); if (doc) doc.before(ibBox); else if (main) main.prepend(ibBox); else document.body.prepend(ibBox); } };
+      ibPlace(); if (wideQ && wideQ.addEventListener) wideQ.addEventListener("change", ibPlace);
       ibBox.addEventListener("click", async (e) => {
         const a = e.target.closest("[data-ib]"); if (!a) return;
         if (a.dataset.ib === "clear") { try { await (await caches.open(IB)).delete(IB_KEY); } catch (err) {} try { navigator.clearAppBadge && navigator.clearAppBadge(); } catch (err) {} return inbox(); }
