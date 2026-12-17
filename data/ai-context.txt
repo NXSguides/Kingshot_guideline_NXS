@@ -1369,6 +1369,7 @@ Shield units | The shield delays your damage | Focus fire after it ends
 Enchanter (3★) | Attack 60 / Health 1,400. Disables the nearest tower for 8 s | Spread out the defenses
 Priest (3★) | Attack 60 / Health 1,600. Heals nearby Rebels 20%; 40% shield | Kill it before it heals
 Witchdoctor (3★) | Attack 50 / Health 1,600. Heals all allies 25% | Focused firepower
+Witch (3★) | Attack 80 / Health 1,200. Wide-area blasts that deal massive damage | Spread out the defenses
 Healers next to a boss undo your damage: place towers that can hit them early on their route.
 👹 4★ bosses
 Boss | Health / Attack · Skill | Counter
@@ -1412,7 +1413,7 @@ Stars | Reward
 1,000 | City Skin “Battle Machine” (Permanent, Squads' Attack +2%)
 A full first clear gives up to 4 stars (1 for the win + 3 chests): 21 full new clears = 84 stars.
 Before the event ends: claim the login Battle Stamina, the chests, the pass and the Event Handbook rewards.
-Numbers come from the in-game Event Handbook and from outside guides; we have not checked all of them. “Summon Militia” is not a name we could find in the game. What the game shows comes first.
+Numbers come from the in-game Event Handbook and from outside guides; we have not checked all of them. What the game shows comes first.
 
 ### GUIDE #tri-alliance-clash — Tri-Alliance Clash
 🎲 HOW THE EVENT WORKS

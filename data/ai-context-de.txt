@@ -1372,6 +1372,7 @@ Schildeinheiten | Der Schild verzögert deinen Schaden | Feuer bündeln, wenn er
 Zauberer (3★) | Angriff 60 / Gesundheit 1.400. Schaltet den nächsten Turm 8 s aus | Verteidigung verteilen
 Priester (3★) | Angriff 60 / Gesundheit 1.600. Heilt nahe Rebellen um 20 %; 40 % Schild | Töten, bevor er heilt
 Hexendoktor (3★) | Angriff 50 / Gesundheit 1.600. Heilt alle Verbündeten um 25 % | Gebündelte Feuerkraft
+Hexe (3★) | Angriff 80 / Gesundheit 1.200. Großflächige Explosionen mit sehr hohem Schaden | Verteidigung verteilen
 Heiler neben einem Boss machen deinen Schaden rückgängig: stelle Türme so, dass sie sie früh auf ihrem Weg treffen.
 👹 4★-Bosse
 Boss | Gesundheit / Angriff · Fähigkeit | Gegenmittel
@@ -1415,7 +1416,7 @@ Sterne | Belohnung
 1,000 | Siedlungs-Verkleidung „Kampfmaschine“ (Schwadron-Angriff +2 %)
 Ein voller Erstabschluss gibt bis zu 4 Sterne (1 für den Sieg + 3 Truhen): 21 volle neue Stufen = 84 Sterne.
 Vor Eventende: Login-Kampfausdauer, Truhen, Pass und Belohnungen im Event-Handbuch abholen.
-Die Zahlen stammen aus dem Event-Handbuch im Spiel und aus fremden Guides; wir haben nicht alle geprüft. „Miliz beschwören“ ist aus Spielbegriffen zusammengesetzt; im Handbuch gibt es keine Karte für diese Fähigkeit. Was das Spiel zeigt, gilt.
+Die Zahlen stammen aus dem Event-Handbuch im Spiel und aus fremden Guides; wir haben nicht alle geprüft. Was das Spiel zeigt, gilt.
 
 ### GUIDE #tri-alliance-clash — Drei-Allianz-Wettkampf
 🎲 SO FUNKTIONIERT DAS EVENT

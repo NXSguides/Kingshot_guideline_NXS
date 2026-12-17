@@ -1371,6 +1371,7 @@ Unités à bouclier | Le bouclier retarde tes dégâts | Concentre le feu quand 
 Enchanteur (3★) | Attaque 60 / Santé 1 400. Désactive la tour la plus proche pendant 8 s | Espace les défenses
 Prêtre (3★) | Attaque 60 / Santé 1 600. Soigne les Rebelles proches de 20 % ; bouclier de 40 % | Tue-le avant qu'il soigne
 Sorcier (3★) | Attaque 50 / Santé 1 600. Soigne tous les alliés de 25 % | Puissance de feu concentrée
+Sorcière (3★) | Attaque 80 / Santé 1 200. Explosions de zone aux dégâts très élevés | Espace les défenses
 Les soigneurs à côté d'un boss annulent tes dégâts : place des tours qui peuvent les toucher tôt sur leur route.
 👹 Boss 4★
 Boss | Santé / Attaque · Compétence | Réponse
@@ -1414,7 +1415,7 @@ Utilise tous les marteaux de grande défense avant la fin de l'évènement.
 1,000 | Thème de Ville « Machine de guerre » (Attaque des escouades +2 %)
 Un premier passage complet donne jusqu'à 4 étoiles (1 pour la victoire + 3 coffres) : 21 nouvelles étapes complètes = 84 étoiles.
 Avant la fin : récupère l'Endurance de combat de connexion, les coffres, le pass et les récompenses du Manuel de l'évènement.
-Les chiffres viennent du Manuel de l'évènement en jeu et de guides extérieurs ; nous ne les avons pas tous vérifiés. « Invoquer la milice » est un nom composé avec les termes du jeu ; le Manuel n'a pas de carte pour cette compétence. Ce que le jeu affiche fait foi.
+Les chiffres viennent du Manuel de l'évènement en jeu et de guides extérieurs ; nous ne les avons pas tous vérifiés. Ce que le jeu affiche fait foi.
 
 ### GUIDE #tri-alliance-clash — Conflit Tri-Alliance
 🎲 FONCTIONNEMENT DE L'ÉVÉNEMENT

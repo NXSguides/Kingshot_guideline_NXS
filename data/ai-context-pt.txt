@@ -1370,6 +1370,7 @@ Unidades com escudo | O escudo atrasa o seu dano | Concentre o fogo quando ele a
 Arcanista (3★) | Ataque 60 / Vida 1.400. Desativa a torre mais próxima por 8 s | Espalhe as defesas
 Sacerdote (3★) | Ataque 60 / Vida 1.600. Cura Rebeldes próximos em 20%; escudo de 40% | Mate antes que ele cure
 Curandeiro Tribal (3★) | Ataque 50 / Vida 1.600. Cura todos os aliados em 25% | Poder de fogo concentrado
+Bruxa (3★) | Ataque 80 / Vida 1.200. Explosões em área com dano muito alto | Espalhe as defesas
 Curandeiros ao lado de um chefe desfazem o seu dano: ponha torres que possam acertá-los cedo no caminho deles.
 👹 Chefes 4★
 Chefe | Vida / Ataque · Habilidade | Resposta
@@ -1413,7 +1414,7 @@ Estrelas | Recompensa
 1,000 | Skin da Cidade «Máquina de Batalha» (Ataque dos Esquadrões +2%)
 Uma primeira conclusão completa dá até 4 estrelas (1 pela vitória + 3 baús): 21 fases novas completas = 84 estrelas.
 Antes do fim do evento: pegue a Energia de Combate do login, os baús, o passe e as recompensas do Compêndio do Evento.
-Os números vêm do Compêndio do Evento no jogo e de guias de fora; não conferimos todos. «Invocar Milícia» é um nome montado com palavras do jogo; essa habilidade não tem carta no Compêndio do Evento. Vale o que o jogo mostra.
+Os números vêm do Compêndio do Evento no jogo e de guias de fora; não conferimos todos. Vale o que o jogo mostra.
 
 ### GUIDE #tri-alliance-clash — Confronto Tri-Aliança
 🎲 COMO O EVENTO FUNCIONA

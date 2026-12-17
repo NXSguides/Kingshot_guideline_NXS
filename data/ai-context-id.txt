@@ -1370,6 +1370,7 @@ Unit berperisai | Perisai menunda seranganmu | Pusatkan tembakan setelah perisai
 Enchanter (3★) | Serangan 60 / Darah 1.400. Mematikan menara terdekat selama 8 dtk | Sebarkan pertahanan
 Pendeta (3★) | Serangan 60 / Darah 1.600. Menyembuhkan Pemberontak di dekatnya 20%; perisai 40% | Bunuh sebelum dia menyembuhkan
 Witchdoctor (3★) | Serangan 50 / Darah 1.600. Menyembuhkan semua kawannya 25% | Daya tembak terpusat
+Witch (3★) | Serangan 80 / Darah 1.200. Ledakan sihir dengan serangan area yang besar | Sebarkan pertahanan
 Penyembuh di samping bos membatalkan seranganmu: taruh menara yang bisa mengenai mereka lebih awal di jalurnya.
 👹 Bos 4★
 Bos | Darah / Serangan · Skill | Cara melawan
@@ -1413,7 +1414,7 @@ Bintang | Hadiah
 1,000 | Skin Pemukiman «Battle Machine» (Attack Skuad +2%)
 Penyelesaian pertama yang penuh memberi sampai 4 bintang (1 untuk menang + 3 peti): 21 level baru yang penuh = 84 bintang.
 Sebelum event berakhir: ambil Stamina Tempur login, peti, pass, dan hadiah Buku Panduan Event.
-Angka berasal dari Buku Panduan Event di dalam game dan panduan luar; belum semuanya kami cek. Nama mengikuti game versi Indonesia; beberapa memang tetap berbahasa Inggris di game. «Summon Militia» adalah nama susunan dari kata-kata game; skill ini tidak punya kartu di Buku Panduan Event.
+Angka berasal dari Buku Panduan Event di dalam game dan panduan luar; belum semuanya kami cek. Nama mengikuti game versi Indonesia; beberapa memang tetap berbahasa Inggris di game.
 
 ### GUIDE #tri-alliance-clash — Clash Tiga Aliansi
 🎲 CARA KERJA EVENT

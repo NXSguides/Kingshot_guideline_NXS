@@ -1369,6 +1369,7 @@ Kalkanlı birimler | Kalkan hasarını geciktirir | Kalkan bitince ateşi topla
 Büyücü (3★) | Saldırı 60 / Sağlık 1.400. En yakın kuleyi 8 sn devre dışı bırakır | Savunmayı yay
 Rahip (3★) | Saldırı 60 / Sağlık 1.600. Yakındaki İsyancıları %20 iyileştirir; %40 kalkan | İyileştirmeden önce öldür
 Büyücü Doktor (3★) | Saldırı 50 / Sağlık 1.600. Tüm müttefikleri %25 iyileştirir | Odaklı ateş gücü
+Cadı (3★) | Saldırı 80 / Sağlık 1.200. Geniş alanda çok yüksek hasar veren patlamalar | Savunmayı yay
 Patronun yanındaki şifacılar verdiğin hasarı geri alır: onları yolun başında vurabilecek yerlere kule koy.
 👹 4★ patronlar
 Patron | Sağlık / Saldırı · Yetenek | Karşılık
@@ -1412,7 +1413,7 @@ Yıldız | Ödül
 1,000 | Şehir Görünümü «Savaş Makinesi» (Ekiplerin Saldırısı +%2)
 Tam bir ilk geçiş en fazla 4 yıldız verir (galibiyet için 1 + 3 sandık): 21 tam yeni aşama = 84 yıldız.
 Etkinlik bitmeden: giriş Savaş Enerjisi ödülünü, sandıkları, bileti ve Etkinlik El Kitabı ödüllerini al.
-Sayılar oyundaki Etkinlik El Kitabı ile dış rehberlerden alındı; hepsini doğrulamadık. «Milis Çağrısı» oyundaki sözcüklerden oluşturulmuş bir addır; bu yeteneğin Etkinlik El Kitabı içinde kartı yok. Oyunun gösterdiği esas alınır.
+Sayılar oyundaki Etkinlik El Kitabı ile dış rehberlerden alındı; hepsini doğrulamadık. Oyunun gösterdiği esas alınır.
 
 ### GUIDE #tri-alliance-clash — Üçlü İttifak Çarpışması
 🎲 ETKİNLİK NASIL İŞLER

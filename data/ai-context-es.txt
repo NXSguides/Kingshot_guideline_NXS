@@ -1370,6 +1370,7 @@ Unidades con escudo | El escudo retrasa tu daño | Concentra el fuego cuando ter
 Encantador (3★) | Ataque 60 / Salud 1.400. Desactiva la torre más cercana 8 s | Separa las defensas
 Sacerdote (3★) | Ataque 60 / Salud 1.600. Cura a los Rebeldes cercanos un 20 %; escudo del 40 % | Mátalo antes de que cure
 Chamán (3★) | Ataque 50 / Salud 1.600. Cura a todos los aliados un 25 % | Potencia de fuego concentrada
+Bruja (3★) | Ataque 80 / Salud 1.200. Explosiones en área con daño muy alto | Separa las defensas
 Los sanadores junto a un jefe deshacen tu daño: coloca torres que puedan alcanzarlos pronto en su ruta.
 👹 Jefes 4★
 Jefe | Salud / Ataque · Habilidad | Respuesta
@@ -1413,7 +1414,7 @@ Estrellas | Recompensa
 1,000 | Apariencia Ciudad «Máquina de combate» (Ataque de los Escuadrones +2 %)
 Una primera vez completa da hasta 4 estrellas (1 por la victoria + 3 cofres): 21 etapas nuevas completas = 84 estrellas.
 Antes de que termine el evento: recoge la Resistencia de batalla de inicio de sesión, los cofres, el pase y las recompensas del Manual del evento.
-Las cifras vienen del Manual del evento del juego y de guías externas; no las hemos comprobado todas. «Invocar milicia» es un nombre compuesto con palabras del juego; esa habilidad no tiene carta en el Manual del evento. Vale lo que muestra el juego.
+Las cifras vienen del Manual del evento del juego y de guías externas; no las hemos comprobado todas. Vale lo que muestra el juego.
 
 ### GUIDE #tri-alliance-clash — Choque de Tres Alianzas
 🎲 CÓMO FUNCIONA EL EVENTO
