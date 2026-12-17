@@ -176,9 +176,10 @@ function dueOn(d, day) {
 const isDone = (d, x) => x.key ? !!d.done[x.key] : !!x.it.done;
 /* ✅ an officer to-do from 📅 Events: the same tick as on that tab (the person's own, kept on their devices) — 2026-12-02 */
 const evDone = (id) => { try { return !!(EV().done && EV().done(id)); } catch (e) { return false; } };
+/* a ticked to-do folds its copy text away (Sherry 2026-12-17: "如果已經勾起來了 能不能把底下收起來"); untick to see it again */
 const evTask = (x, label) => { const on = evDone(x.id), tx = `${x.at ? `⏰ <b>${esc(x.at)}</b> ` : ""}${label ? `<span class="muted">${esc(label)} · </span>` : ""}${esc(x.txt)}`;
   const row = RO() ? `<div class="ws-evt">${x.at ? "" : "· "}${tx}</div>` : `<label class="ws-row ws-evt${on ? " done" : ""}" style="border:0;padding:2px 0"><input type="checkbox" data-evd="${esc(x.id)}"${on ? " checked" : ""}><span class="ws-tx">${tx}</span></label>`;
-  const ig = (x.ig || []).map((g) => `${g.title ? `<div class="muted" style="font-size:12.5px;margin-top:4px">📋 ${esc(g.title)}</div>` : ""}<div class="ws-cpl"><div class="ws-cp">${esc(g.text)}</div><button type="button" class="btn small" data-igc="${esc(g.k)}:${g.i}">${esc(t("cpBtn"))}</button></div>`).join("");
+  const ig = (on && !RO() ? [] : x.ig || []).map((g) => `${g.title ? `<div class="muted" style="font-size:12.5px;margin-top:4px">📋 ${esc(g.title)}</div>` : ""}<div class="ws-cpl"><div class="ws-cp">${esc(g.text)}</div><button type="button" class="btn small" data-igc="${esc(g.k)}:${g.i}">${esc(t("cpBtn"))}</button></div>`).join("");
   return ig ? `<div style="flex:1;min-width:0">${row}${ig}</div>` : row; };
 
 /* ---- cards ---- */
@@ -304,7 +305,7 @@ function todayCard(d) {
   const cal = runsOf(today - 40 * DAY, today + DAY).filter((r) => MYEV2().includes(r.k) && r.st <= today && r.en > today).flatMap((r) => todosOn(r, today).map((x) => ({ cal: x, r, at: x.at })));
   const all = [...due, ...cal].sort((a, b) => (a.at || "99") < (b.at || "99") ? -1 : (a.at || "99") > (b.at || "99") ? 1 : 0);
   const row = (x) => { const it = x.it, on = isDone(d, x);
-    return `<div class="ws-it${on ? " done" : ""}"><label class="ws-row" style="flex:1;border:0;padding:0"><input type="checkbox" data-tick="${esc(x.key || "")}" data-id="${esc(it.id)}"${on ? " checked" : ""}><span class="ws-tx">${x.at ? `<b>${esc(x.at)}</b> ` : ""}${it.k === "once" ? noteTx(it) : esc(it.text)}${it.k === "event" || (it.k === "once" && it.ev) ? ` <span class="muted">· ${esc(evName(it.ev))}</span>` : ""}${x.late ? ` <span class="ws-late">${esc(t("late"))} ${esc(it.date.slice(5))}</span>` : ""}${it.note ? `<small>${esc(it.note)}</small>` : ""}</span></label><span class="ws-bt"><button type="button" class="btn small" data-edit="${esc(it.id)}">${t("edit")}</button></span></div>`; };
+    return `<div class="ws-it${on ? " done" : ""}"><label class="ws-row" style="flex:1;border:0;padding:0"><input type="checkbox" data-tick="${esc(x.key || "")}" data-id="${esc(it.id)}"${on ? " checked" : ""}><span class="ws-tx">${x.at ? `<b>${esc(x.at)}</b> ` : ""}${it.k === "once" ? (on && it.cp ? alTag(it) + esc(cpLines(it)[0] || "") : noteTx(it)) : esc(it.text)}${it.k === "event" || (it.k === "once" && it.ev) ? ` <span class="muted">· ${esc(evName(it.ev))}</span>` : ""}${x.late ? ` <span class="ws-late">${esc(t("late"))} ${esc(it.date.slice(5))}</span>` : ""}${it.note ? `<small>${esc(it.note)}</small>` : ""}</span></label><span class="ws-bt"><button type="button" class="btn small" data-edit="${esc(it.id)}">${t("edit")}</button></span></div>`; };
   return `<div class="card" id="ws_today"><h2>${esc(t("todayC"))} · ${esc(md(today))} <span class="muted" style="font-weight:400">(${esc(t("utc"))})</span></h2>${all.length ? all.map((x) => (x.cal ? `<div class="ws-it">${evTask(x.cal, "📅 " + evName(x.r.k))}</div>` : row(x))).join("") : `<div class="muted">${esc(t("none"))}</div>`}
     <div class="row" style="margin-top:8px"><button type="button" class="btn small" id="ws_rep">${esc(t("rep"))}</button></div></div>`;
 }
