@@ -1474,6 +1474,8 @@
     /* 🔔 reminders on a computer: a small "🔔 Reminders (2)" label at the top right; the list opens when the mouse is on it (or it has focus) */
     /* 🔔 reminders sit in the top row (Sherry 2026-12-17: "put it on the same line as Home"); the list opens under the label on hover / focus. js/timers.js puts the box in #tmSlot */
     #tmSlot { display: inline-flex; }
+    /* language + alliance sit at the right, next to the name, so the opened 🔔 list has room (Sherry 2026-12-17) */
+    #main > .shbar #meBox, #main > .shbar #meIn { margin-left: 12px !important; margin-right: 0 !important; margin-inline-start: 12px !important; }
     #tmSlot .tm-inbox { position: relative; margin: 0; padding: 0; max-width: none; height: 36px; min-width: 96px; }
     #tmSlot .tm-inbox .tm-note { margin: 0; height: 36px; box-sizing: border-box; padding: 0 12px; display: flex; align-items: center; border-radius: 8px; white-space: nowrap; font-size: 14px; }
     #tmSlot .tm-inbox:not(:hover):not(:focus-within) .tm-ib, #tmSlot .tm-inbox:not(:hover):not(:focus-within) [data-ib="clear"] { display: none; }
