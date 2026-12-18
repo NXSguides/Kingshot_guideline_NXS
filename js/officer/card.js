@@ -15,10 +15,10 @@ const T = {
 };
 /* kingdom boards by the game's board number (English comes from the source itself) */
 const BOARD = {
-  zh: { 3: "領主戰力", 4: "擊殺", 7: "單一英雄戰力", 8: "英雄總戰力", 9: "部隊實力", 10: "建築戰力", 11: "研究", 12: "英雄（不含裝備）", 13: "英雄裝備", 14: "領主裝備", 15: "領主寶石", 16: "寵物", 18: "島嶼繁榮度", 19: "遷城分數", 20: "秘境試煉", 29: "大師" },
-  pt: { 3: "Poder", 4: "Abates", 7: "Herói mais forte", 8: "Total de heróis", 9: "Poder das tropas", 10: "Construções", 11: "Pesquisa", 12: "Heróis sem equipamento", 13: "Equipamento do Herói", 14: "Equipamento do Chefe", 15: "Amuleto do Governador", 16: "Mascotes", 18: "Prosperidade da ilha", 19: "Pontuação de Migração", 20: "Prova Mística", 29: "Mestres" },
-  ar: { 3: "القوة الكلية", 4: "القتلى", 7: "أقوى بطل", 8: "مجموع الأبطال", 9: "قوة القوات", 10: "المباني", 11: "البحث", 12: "الأبطال بلا عتاد", 13: "عتاد البطل", 14: "عتاد الحاكم", 15: "تميمة الحاكم", 16: "الحيوانات الأليفة", 18: "ازدهار الجزيرة", 19: "نقاط الهجرة", 20: "الاختبارات الغامضة", 29: "المعلّمون" },
-  ko: { 3: "전투력", 4: "처치", 7: "단일 영웅 전투력", 8: "영웅 총 전투력", 9: "부대 전투력", 10: "건물 전투력", 11: "연구", 12: "영웅 (장비 제외)", 13: "영웅 장비", 14: "영주 장비", 15: "영주 보석", 16: "펫", 18: "섬 번영도", 19: "이주 점수", 20: "신비한 시련", 29: "마스터" },
+  zh: { 5: "城鎮中心等級", 6: "叛軍討伐", 21: "角鬥賽場", 22: "生命森林", 23: "水晶礦洞", 24: "知識樞紐", 25: "熔岩要塞", 26: "輝光尖塔", 3: "領主戰力", 4: "擊殺", 7: "單一英雄戰力", 8: "英雄總戰力", 9: "部隊實力", 10: "建築戰力", 11: "研究", 12: "英雄（不含裝備）", 13: "英雄裝備", 14: "領主裝備", 15: "領主寶石", 16: "寵物", 18: "島嶼繁榮度", 19: "遷城分數", 20: "秘境試煉", 29: "大師" },
+  pt: { 5: "Nível do Centro da Cidade", 6: "Conquista Rebelde", 21: "Coliseu", 22: "Floresta da Vida", 23: "Caverna de Cristal", 24: "Nexo do Conhecimento", 25: "Forte Derretido", 26: "Pináculo Radiante", 3: "Poder", 4: "Abates", 7: "Herói mais forte", 8: "Total de heróis", 9: "Poder das tropas", 10: "Construções", 11: "Pesquisa", 12: "Heróis sem equipamento", 13: "Equipamento do Herói", 14: "Equipamento do Chefe", 15: "Amuleto do Governador", 16: "Mascotes", 18: "Prosperidade da ilha", 19: "Pontuação de Migração", 20: "Prova Mística", 29: "Mestres" },
+  ar: { 5: "مستوى مركز البلدة", 6: "غزو المتمردين", 21: "الكولوسيوم", 22: "غابة الحياة", 23: "كهف الكريستال", 24: "مركز المعرفة", 25: "الحصن المصهور", 26: "برج الإشعاع", 3: "القوة الكلية", 4: "القتلى", 7: "أقوى بطل", 8: "مجموع الأبطال", 9: "قوة القوات", 10: "المباني", 11: "البحث", 12: "الأبطال بلا عتاد", 13: "عتاد البطل", 14: "عتاد الحاكم", 15: "تميمة الحاكم", 16: "الحيوانات الأليفة", 18: "ازدهار الجزيرة", 19: "نقاط الهجرة", 20: "الاختبارات الغامضة", 29: "المعلّمون" },
+  ko: { 5: "도시 센터 레벨", 6: "반군 토벌", 21: "결투장", 22: "생명의 숲", 23: "수정 광산", 24: "지식의 전당", 25: "용암 요새", 26: "빛나는 첨탑", 3: "전투력", 4: "처치", 7: "단일 영웅 전투력", 8: "영웅 총 전투력", 9: "부대 전투력", 10: "건물 전투력", 11: "연구", 12: "영웅 (장비 제외)", 13: "영웅 장비", 14: "영주 장비", 15: "영주 보석", 16: "펫", 18: "섬 번영도", 19: "이주 점수", 20: "신비한 시련", 29: "마스터" },
 };
 const tr = (k, v = {}) => Object.entries(v).reduce((s, [a, b]) => s.replace("{" + a + "}", b), (T[OFFICER.lang] || T.en)[k] ?? T.en[k] ?? k);
 const big = (n) => n == null || n === "" ? "–" : Math.abs(n) >= 1e9 ? (n / 1e9).toFixed(2) + "B" : Math.abs(n) >= 1e6 ? (n / 1e6).toFixed(1) + "M" : Math.abs(n) >= 1e4 ? (n / 1e3).toFixed(1) + "K" : Number(n).toLocaleString("en-US");
@@ -85,7 +85,13 @@ function gear(m) {
   const g = m.raw && m.raw.gov_gear; if (!g) return "";
   if (g.hidden) return sec(tr("gear"), `<div class="muted">${esc(tr("gearHidden"))}</div>`);
   const it = Array.isArray(g.items) ? g.items : []; if (!it.length) return "";
-  return sec(tr("gear"), `<div class="mc-grid">${it.map((x) => row(x.name || x.slot_name || x.slot || x.type || "", esc(x.level_label ?? x.quality_label ?? x.level ?? ""))).join("")}</div>`);
+  /* each piece as fetched: its colour (the source's tier word: Green / Blue / Purple / Gold, "Purple T1" …) as a coloured square, ★ stars, + strength level.
+     2026-12-18: the fields this line read before (level_label, quality_label) do not exist, so the section was empty. The piece's name is the source's English one — no table of ours has it. */
+  const COL = { green: "🟩", blue: "🟦", purple: "🟪", gold: "🟨", red: "🟥", grey: "⬜", gray: "⬜", white: "⬜" };
+  const val = (x) => { const tw = String(x.tier ?? x.quality ?? "").trim(), c = tw.split(/\s+/)[0].toLowerCase(), rest = COL[c] ? tw.split(/\s+/).slice(1).join(" ") : tw;
+    return [[COL[c] || "", esc(rest)].filter(Boolean).join(" "), x.star != null && +x.star > 0 ? "★" + esc(x.star) : "", x.strength_level != null ? "+" + esc(x.strength_level) : ""].filter(Boolean).join(" · "); };
+  const rows = it.map((x) => row(x.name || x.slot || "", val(x))).join("");
+  return rows ? sec(tr("gear"), `<div class="mc-grid">${rows}</div>`) : "";
 }
 function history(id, X) {
   const h = X.watch.map((w) => w.members && w.members[id]).find(Boolean); if (!h) return "";
