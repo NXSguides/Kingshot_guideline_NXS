@@ -8,6 +8,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: node scripts/probe-labels.js
+      - run: node scripts/probe-migrant.js
         env:
           DATA_KEY: ${{ secrets.DATA_KEY }}
