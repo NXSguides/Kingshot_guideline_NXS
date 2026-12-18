@@ -18,7 +18,10 @@ jobs:
     permissions:
       contents: write
     steps:
+      # main as it is when the job STARTS, not when it was queued: a run that waited behind another one (2026-12-18: a manual run, then the
+      # 14:13 schedule) otherwise works on the older files and its commit collides with the first run's.
       - uses: actions/checkout@v4
+        with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: node scripts/update-roster.js
