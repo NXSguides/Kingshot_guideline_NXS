@@ -669,7 +669,7 @@
       wa05: "✏️ opens the note: earlier alliances and names, 'I've checked the Record', Clear ✅ / Not clear ⚠️, why, your name. Save shares it with all officers.",
       wa05v: "Clear ✅ / Not clear ⚠️ and the comments are the officers' notes on that member.",
       
-      ws11: "🏯 NXS / nxs: pick which alliance the sign-up is for. Each alliance keeps its own sign-up, final times and ⏰ reminders, and the 🗺️ map of that alliance marks the signed-up ones by itself (a dashed yellow ring, the final time under it). From Tuesday to Friday this card sits at the top; on the battle day it says so.",
+      ws11: "🏯 NXS / nxs: pick which alliance the sign-up is for. Each alliance keeps its own sign-up, final times and ⏰ reminders, and the 🗺️ map of that alliance marks the signed-up ones by itself (a dashed yellow ring, the final time under it). From Tuesday to Friday this card sits at the top; on the battle day it says so. The final-times text gives each one's distance from our HQ (km, and the march time).",
       ws12: "📋 All event to-dos (only on Sparrow's page): every to-do of every event, when it is due and who is responsible. Tap ✏️ Edit to-dos under an event to change or remove them.",
       ws15: "🐦 Column submissions: what visitors sent from the box under the column on the site — text, name if they gave one, language and date. 🗑 removes one once you have read it. Only you see this card.", ws13: "📋 In-game guides: the same ✏️ editor shows the event's in-game guides under its to-dos — the messages officers paste in game. Change a title or text, add or remove one; a to-do's 📋 picker follows at once. One 💾 Save keeps both. A to-do that has a 📋 guide picked shows that guide's text and a copy button right under it, on Today and on the timeline. Tick it and the text folds away.",
       ws14: "➕ Also remind me about: tick events you don't run but want to follow. Their to-dos show on your page (marked \"following\") and your 🛠️ reminders include them. Only you see this choice.",
@@ -908,7 +908,7 @@
       wa05: "✏️ 會打開備註：之前的聯盟和名字、「我已經查過紀錄」、沒問題 ✅／有疑慮 ⚠️、原因、你的名字。儲存會分享給所有幹部。",
       wa05v: "沒問題 ✅／有疑慮 ⚠️ 和留言是幹部對那位成員的備註。",
       
-      ws11: "🏯 NXS / nxs：先選這份報名是哪個聯盟的。兩個聯盟各有自己的報名、最終時間和 ⏰ 提醒，那個聯盟的 🗺️ 地圖會自己標出報名的遺跡（黃色虛線圈，下面寫最終時間）。週二到週五這張卡會排在最上面；戰鬥日當天會有提示。",
+      ws11: "🏯 NXS / nxs：先選這份報名是哪個聯盟的。兩個聯盟各有自己的報名、最終時間和 ⏰ 提醒，那個聯盟的 🗺️ 地圖會自己標出報名的遺跡（黃色虛線圈，下面寫最終時間）。週二到週五這張卡會排在最上面；戰鬥日當天會有提示。確定時間訊息會寫出每一座離我們總部的距離（公里和行軍時間）。",
       ws12: "📋 全部待辦總覽（只在 Sparrow 的頁面）：每個活動的每條待辦、什麼時候要做、誰負責。點活動下面的 ✏️ 編輯待辦就能修改或刪掉。",
       ws15: "🐦 專欄投稿：大家從網站專欄底下的輸入框送來的內容——文字、有留的名字、語言和日期。看完按 🗑 刪掉。這張卡只有你看得到。", ws13: "📋 小攻略：同一個 ✏️ 編輯框裡，待辦下面就是這個活動的小攻略——幹部要貼到遊戲裡的訊息。改標題、改內容、新增或移除，待辦的 📋 選項會馬上跟著變。按一次 💾 儲存，兩個一起存。待辦有選 📋 小攻略的話，那則小攻略的文字和複製按鈕會直接出現在這條待辦下面（今天要做的和時間軸都有）。勾起來之後，底下的文字會收起來。",
       ws14: "➕ 也要提醒我的活動：勾選不是你負責、但想跟著的活動。它們的待辦會出現在你的頁面（標「跟著」），🛠️ 提醒也會算進去。這個選擇只有你看得到。",
@@ -1147,7 +1147,7 @@
       wa05: "✏️ abre a nota: alianças e nomes anteriores, 'Eu conferi o Registro', Limpo ✅ / Não limpo ⚠️, o motivo, seu nome. Salvar compartilha com todos os oficiais.",
       wa05v: "Limpo ✅ / Não limpo ⚠️ e os comentários são as notas dos oficiais sobre aquele membro.",
       
-      ws11: "🏯 NXS / nxs: escolha de qual aliança é a inscrição. Cada aliança tem sua inscrição, horários finais e lembretes ⏰, e o 🗺️ mapa dessa aliança marca sozinho os inscritos (anel amarelo tracejado, com o horário final embaixo). De terça a sexta este cartão fica no topo; no dia da batalha ele avisa.",
+      ws11: "🏯 NXS / nxs: escolha de qual aliança é a inscrição. Cada aliança tem sua inscrição, horários finais e lembretes ⏰, e o 🗺️ mapa dessa aliança marca sozinho os inscritos (anel amarelo tracejado, com o horário final embaixo). De terça a sexta este cartão fica no topo; no dia da batalha ele avisa. O texto dos horários finais traz a distância de cada um até o nosso QG (km e tempo de marcha).",
       ws12: "📋 Todas as tarefas dos eventos (só na página da Sparrow): cada tarefa de cada evento, quando vence e quem é o responsável. Toque em ✏️ Editar tarefas sob um evento para mudar ou remover.",
       ws15: "🐦 Envios para a coluna: o que os visitantes mandaram pela caixa abaixo da coluna no site — texto, nome se deixaram, idioma e data. 🗑 remove depois de ler. Só você vê este cartão.", ws13: "📋 Guias do jogo: o mesmo editor ✏️ mostra os guias do jogo do evento abaixo das tarefas — as mensagens que os oficiais colam no jogo. Mude um título ou texto, adicione ou remova; o 📋 de cada tarefa acompanha na hora. Um 💾 Salvar guarda os dois. Uma tarefa com um guia 📋 escolhido mostra o texto desse guia e um botão de copiar logo abaixo, em Hoje e na linha do tempo. Ao marcar, o texto se recolhe.",
       ws14: "➕ Também me lembrar de: marque eventos que você não comanda mas quer acompanhar. As tarefas deles aparecem na sua página (marcadas \"acompanhando\") e entram nos seus lembretes 🛠️. Só você vê essa escolha.",
@@ -1386,7 +1386,7 @@
       wa05: "✏️ يفتح الملاحظة: التحالفات والأسماء السابقة، 'تحققت من السجل'، سليم ✅ / غير سليم ⚠️، السبب، اسمك. حفظ يشاركها مع كل الضباط.",
       wa05v: "سليم ✅ / غير سليم ⚠️ والتعليقات هي ملاحظات الضباط عن ذلك العضو.",
       
-      ws11: "🏯 NXS / nxs: اختر لأي تحالف هذا التسجيل. لكل تحالف تسجيله وأوقاته النهائية وتذكيرات ⏰ الخاصة به، و🗺️ خريطة ذلك التحالف تعلّم المسجَّل وحدها (حلقة صفراء متقطعة، وتحتها الوقت النهائي). من الثلاثاء إلى الجمعة تكون هذه البطاقة في الأعلى؛ وفي يوم المعركة تنبّهك.",
+      ws11: "🏯 NXS / nxs: اختر لأي تحالف هذا التسجيل. لكل تحالف تسجيله وأوقاته النهائية وتذكيرات ⏰ الخاصة به، و🗺️ خريطة ذلك التحالف تعلّم المسجَّل وحدها (حلقة صفراء متقطعة، وتحتها الوقت النهائي). من الثلاثاء إلى الجمعة تكون هذه البطاقة في الأعلى؛ وفي يوم المعركة تنبّهك. نص الأوقات النهائية يذكر مسافة كل موقع من مقرّنا (كم ووقت المسير).",
       ws12: "📋 كل مهام الفعاليات (في صفحة Sparrow فقط): كل مهمة في كل فعالية، وموعدها ومن المسؤول عنها. اضغط ✏️ تعديل المهام تحت الفعالية لتغييرها أو حذفها.",
       ws15: "🐦 مشاركات العمود: ما أرسله الزوار من المربع أسفل العمود في الموقع — النص والاسم إن وُجد واللغة والتاريخ. 🗑 يحذف المشاركة بعد قراءتها. أنت فقط ترى هذه البطاقة.", ws13: "📋 أدلة اللعبة: نفس محرر ✏️ يعرض أدلة اللعبة للفعالية تحت المهام — الرسائل التي يلصقها الضباط في اللعبة. غيّر عنوانًا أو نصًا، أضف أو احذف؛ يتبعها اختيار 📋 في المهام فورًا. زر 💾 حفظ واحد يحفظ الاثنين. المهمة التي اختير لها دليل 📋 تعرض نص هذا الدليل وزر نسخ تحتها مباشرة، في «اليوم» وفي الخط الزمني. عند وضع العلامة يُطوى النص.",
       ws14: "➕ ذكّرني أيضًا بـ: اختر فعاليات لست مسؤولًا عنها لكن تريد متابعتها. تظهر مهامها في صفحتك (بعلامة \"متابَعة\") وتدخل في تذكيرات 🛠️. هذا الاختيار تراه أنت فقط.",
@@ -1625,7 +1625,7 @@
       wa05: "✏️는 메모를 열어. 이전 연맹과 이름, '기록을 확인했음', 이상 없음 ✅ / 의심됨 ⚠️, 이유, 네 이름. 저장하면 모든 간부와 공유돼.",
       wa05v: "이상 없음 ✅ / 의심됨 ⚠️과 코멘트는 그 멤버에 대한 간부들의 메모야.",
       
-      ws11: "🏯 NXS / nxs: 이 신청이 어느 연맹 것인지 고르세요. 연맹마다 신청, 최종 시간, ⏰ 알림이 따로 있고, 그 연맹의 🗺️ 지도가 신청한 곳을 자동으로 표시합니다(노란 점선 원, 아래에 최종 시간). 화요일부터 금요일까지 이 카드가 맨 위에 있고, 전투일에는 알려 줍니다.",
+      ws11: "🏯 NXS / nxs: 이 신청이 어느 연맹 것인지 고르세요. 연맹마다 신청, 최종 시간, ⏰ 알림이 따로 있고, 그 연맹의 🗺️ 지도가 신청한 곳을 자동으로 표시합니다(노란 점선 원, 아래에 최종 시간). 화요일부터 금요일까지 이 카드가 맨 위에 있고, 전투일에는 알려 줍니다. 최종 시간 문구에는 각 건물까지 우리 본부에서의 거리(km, 행군 시간)가 들어갑니다.",
       ws12: "📋 모든 이벤트 할 일 (Sparrow 페이지에만): 모든 이벤트의 모든 할 일, 언제 해야 하는지, 담당자. 이벤트 아래 ✏️ 할 일 수정을 눌러 바꾸거나 지우세요.",
       ws15: "🐦 칼럼 투고: 방문자가 사이트 칼럼 아래 상자에서 보낸 내용 — 글, 남긴 이름, 언어, 날짜. 읽은 뒤 🗑 로 지워요. 이 카드는 나만 보여요.", ws13: "📋 게임 내 공략: 같은 ✏️ 편집 창에서 할 일 아래에 이벤트의 게임 내 공략이 있어요 — 관리자가 게임에 붙여 넣는 메시지. 제목이나 내용을 바꾸고 추가하거나 지우면 할 일의 📋 선택도 바로 따라가요. 💾 저장 한 번으로 둘 다 저장돼요. 📋 공략을 고른 할 일은 그 공략의 글과 복사 버튼이 바로 아래에 나와요 (오늘 할 일과 타임라인 모두). 체크하면 글이 접혀요.",
       ws14: "➕ 이것도 알려 줘: 담당은 아니지만 따라가고 싶은 이벤트를 체크하세요. 그 할 일이 내 페이지에 (\"팔로우\" 표시) 나오고 🛠️ 알림에도 들어가요. 이 선택은 나만 봐요.",

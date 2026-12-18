@@ -335,7 +335,9 @@ function sbTexts(d0, a = SBA) {
   const su = g.size ? [tag + "Sanctuary Battle sign-up", ...[...g].flatMap(([h, list]) => [list.join(" "), h + " UTC"]), "Final times: Friday."].join("\n") : "";
   const f = sbFinal(d, a), t = new Map();
   for (const k of ks) if (f[k]) { if (!t.has(f[k])) t.set(f[k], []); t.get(f[k]).push(k); }
-  const fi = t.size ? [tag + "Sanctuary Battle: final times (UTC)", ...[...t].sort((a2, b) => (a2[0] < b[0] ? -1 : 1)).map(([h, list]) => h + " " + list.join(" "))].join("\n") : "";
+  const fi = t.size ? [tag + "Sanctuary Battle: final times (UTC)", ...[...t].sort((a2, b) => (a2[0] < b[0] ? -1 : 1)).flatMap(([h, list]) => { /* with the distance from our HQ, one building per line, as the 🗺️ Map's text has it (Sherry 2026-12-18: "where did the distance go"); without the map data: the short form */
+      const dist = (k) => { try { return (window.KM_SHARED && KM_SHARED.gmDist && KM_SHARED.gmDist(k, a === "x")) || ""; } catch (e) { return ""; } };
+      return list.some(dist) ? list.map((k) => h + " " + k + dist(k)) : [h + " " + list.join(" ")]; })].join("\n") : "";
   return { su, fi, ks };
 }
 function sbCard(d) {

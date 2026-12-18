@@ -1903,6 +1903,11 @@ async function init() {
 window.KM_SHARED = {
   check: (list, who) => bannerCheck(list, who), hqs: () => (G.hq || []).map(([x, y]) => [x, y]),   // the shared 🚩 banner check (also used by tests)
   cityDraw: () => drawAc(),
+  /* 🗂️ My workspace's "final times" text: " (72 km, march 2-3 min)" for one Fortress / Sanctuary, from that alliance's own Plains HQ. The march time
+     counts the Hunting Lodges of the alliance the map is on, so it is given only for that alliance; the other one gets the km alone. "" = not known yet */
+  gmDist: (id, nxs) => { try { const b = BY[String(id).toLowerCase()]; if (!b || !G || !PLAN) return "";
+    const L = nxs ? (PLAN.farm && PLAN.farm.hq) || [] : G.hq || [], h = L.find((x) => x[2] !== 2) || L[0]; if (!h) return "";
+    const d = Math.round(Math.hypot(b.x - h[0], b.y - h[1])); return ` (${d} km${(curW() === "f") === !!nxs ? ", march " + gmMarch(d) : ""})`; } catch (e) { return ""; } },
   ownAt: (x, y) => { if (!OWN_A) { if (!G || !PLAN) return 0; ownBuild(); } return x >= 0 && y >= 0 && x < FN && y < FN ? OWN_A[y * FN + x] : 0; },   // 🐝 Hive: who really holds a tile now (first built keeps it): 0 nobody · 1 NXS · 2 nxs · 3 someone else
   whoName: () => (PMODE && PWHO === "f" ? fTag() : "NXS"),
   ctx: "m", who: () => (PMODE && PWHO === "f" ? "f" : "m"),   // 🌾 banner check for nxs: who = the alliance picked on 🚩 Territory; ctx = "f" only while that check runs
