@@ -6,15 +6,20 @@ const get = async (p) => { await sleep(1100); const r = await fetch(BASE + p, { 
 const shape = (o, d = 0) => { if (Array.isArray(o)) return o.length ? `[${o.length}× ${shape(o[0], d + 1)}]` : "[]"; if (o && typeof o === "object") return d > 3 ? "{…}" : "{" + Object.keys(o).map((k) => `${k}:${shape(o[k], d + 1)}`).join(", ") + "}"; return typeof o; };
 const L = [], log = (s) => { L.push(s); console.log(s); };
 (async () => {
+  // 2026-12-18: the source announced per-player power stats (reply: { ok, id_type, uid, governor_id, nick_name, kid, fresh, cached_at, age_seconds, refresh, stats: { troop_power: { value, rank }, … } }).
+  // Which path / include gives it on our key? Status codes and key names only.
   const b = await get(`/kingdoms/2189/ranks?board=personal_power&limit=100`); const rows = (b.j && b.j.board && b.j.board.rows) || [];
-  const id = (rows.find((r) => r.alliance_abbr === "NXS") || rows[0] || {}).governor_id; if (!id) return log("no player");
-  for (const inc of ["base", "main_march", "march", "solo", "solo_march", "charms", "gov_charm", "gov_charms", "governor_charms", "troops", "troop_levels", "gov_gear", "governor_gear", "stats", "all"]) {
-    const r = await get(`/players/${id}?include=${inc}`);
-    const extra = r.j ? Object.keys(r.j).filter((k) => !["ok", "player", "base"].includes(k)) : [];
-    log(`include=${inc}: HTTP ${r.st} · top keys: ${r.j ? Object.keys(r.j).join(",") : "—"}${r.st !== 200 ? " · " + JSON.stringify(r.j).slice(0, 160) : ""}`);
-    for (const k of extra) log(`   ${k} = ${shape(r.j[k]).slice(0, 900)}`);
-    if (r.j && r.j.player) log(`   player = ${shape(r.j.player).slice(0, 900)}`);
+  const nx = rows.filter((r) => r.alliance_abbr === "NXS"), id = (nx[0] || rows[0] || {}).governor_id, low = (nx[nx.length - 1] || {}).governor_id; if (!id) return log("no player");
+  const paths = [`/players/${id}/stats`, `/players/${id}/power`, `/players/${id}/powers`, `/players/${id}/power-stats`, `/players/${id}/power_stats`, `/players/${id}?include=stats`, `/players/${id}?include=power`, `/players/${id}?include=power_stats`, `/players/${id}?include=powers`, `/players/${id}/stats?id_type=governor_id`, `/stats/${id}`, `/power/${id}`, `/players/stats?ids=${id}`, `/players?ids=${id}&include=stats`];
+  let hit = "";
+  for (const p of paths) {
+    const r = await get(p), keys = r.j ? Object.keys(r.j) : [];
+    log(`${p.replace(String(id), "{id}")}: HTTP ${r.st} · keys: ${keys.join(",") || "—"}${r.st !== 200 ? " · " + JSON.stringify(r.j).slice(0, 160) : ""}`);
+    const st = r.j && (r.j.stats || (r.j.players && r.j.players[0] && r.j.players[0].stats));
+    if (r.st === 200 && st) { log(`   stats = ${shape(st).slice(0, 900)}`); log(`   which are null: ${Object.keys(st).filter((k) => st[k] === null).join(",") || "none"} · fresh ${typeof r.j.fresh} · refresh ${JSON.stringify(r.j.refresh)}`); if (!hit) hit = p; }
   }
-  const all = await get(`/players/${id}?include=base,ranks,heroes,troops,gov_gear,main_march,charms,gov_charms`); log(`combined: HTTP ${all.st} keys ${all.j ? Object.keys(all.j).join(",") : "—"} ${all.st !== 200 ? JSON.stringify(all.j).slice(0, 300) : ""}`);
-  console.log("::notice title=new data::" + L.join("%0A").slice(0, 60000));
+  if (hit && low && low !== id) { const r = await get(hit.replace(String(id), String(low))); const st = r.j && r.j.stats;
+    log(`a member low on the power board, same path: HTTP ${r.st} · stats ${st ? "yes" : "no"} · with a value: ${st ? Object.keys(st).filter((k) => st[k] && st[k].value != null).length : 0} · with a rank: ${st ? Object.keys(st).filter((k) => st[k] && st[k].rank != null).length : 0}`); }
+  const u = await get(`/usage`); log(`usage: HTTP ${u.st} · keys ${u.j ? Object.keys(u.j).join(",") : "—"}`);
+  console.log("::notice title=power stats::" + L.join("%0A").slice(0, 60000));
 })();
