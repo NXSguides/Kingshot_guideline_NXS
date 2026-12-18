@@ -1,0 +1,13 @@
+name: Check Migrant Score against the power by part (one-off)
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/probe-migrant.js
+        env:
+          DATA_KEY: ${{ secrets.DATA_KEY }}
