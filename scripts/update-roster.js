@@ -86,6 +86,11 @@ function findRows(o, depth = 0) {
   // so any future event formula can use it; only the fields the tabs read are lifted to the top level
   const players = await getMany(members.map((m) => `/players/${m.governor_id}?include=base,ranks,heroes,troops,gov_gear${FRESH}`), "Players");
 
+  // 2026-12-18: power by part for every member (/players/{id}/stats: troop, building, research, hero, hero gear, hero total, Governor Gear,
+  // Governor Charms, pets, masters — each { value, rank }). The boards only list a kingdom's top 100; this has everyone. Kept as the source gives it.
+  const pstats = await getMany(members.map((m) => `/players/${m.governor_id}/stats`), "Stats");
+  const statsOf = (x) => (x && x.status === 200 && x.body && x.body.stats) || null;
+  console.log(`  Stats: ${pstats.filter(statsOf).length}/${members.length} members`);
   let fresh = 0, withMystic = 0, failed = 0;
   const ages = [];
   const out = members.map((m, i) => {
@@ -116,7 +121,7 @@ function findRows(o, depth = 0) {
       lang: pl.language ?? null,
       x: pl.x ?? null, y: pl.y ?? null,
       allianceNow: pl.alliance?.abbr ?? null,
-      raw: ok ? { player: p.body.player, ranks: p.body.ranks, heroes: p.body.heroes, troops: p.body.troops ?? null, gov_gear: p.body.gov_gear ?? null } : null,
+      raw: ok ? { player: p.body.player, ranks: p.body.ranks, heroes: p.body.heroes, troops: p.body.troops ?? null, gov_gear: p.body.gov_gear ?? null, stats: statsOf(pstats[i]) } : null,
     };
   });
 
@@ -134,13 +139,14 @@ function findRows(o, depth = 0) {
       // 🏰 the same fields as the NXS roster (2026-11-17: 📊 Roster, 📋 Attendance and the 🗡️ Swordland card work for nxs too). Still one request per
       // player — only the include list grew, so it costs no extra calls.
       const fm = fa.body.members, fp = await getMany(fm.map((m) => `/players/${m.governor_id}?include=base,ranks,heroes,troops,gov_gear${FRESH}`), "Academy");
+      const fst = await getMany(fm.map((m) => `/players/${m.governor_id}/stats`), "Academy stats");
       const fal = fa.body.alliance || {};
       acadOut = fm.map((m, i) => { const p = fp[i], ok = p.status === 200 && p.body, pl = (ok && p.body.player) || {}, r = (ok && p.body.ranks) || {};
           return { id: m.governor_id, uid: (ok && p.body.uid) || m.uid || null, name: pl.nick_name || m.nick_name, power: pl.power ?? m.power ?? null, tc: pl.town_center_level ?? m.town_center_level ?? null,
             rank: m.alliance_rank_label || (m.alliance_rank != null ? `R${m.alliance_rank}` : ""),
             mystic: r.mystic_trial ?? null, migrant: r.migrant_score ?? null, mysticRank: r.mystic_rank ?? null, asOf: ok && p.body.cached_at ? p.body.cached_at : null,
             kills: pl.kills ?? m.kills ?? null, kid: pl.kid ?? m.kid ?? null, vip: pl.vip ?? null, lang: pl.language ?? null, x: pl.x ?? null, y: pl.y ?? null, allianceNow: pl.alliance?.abbr ?? null,
-            raw: ok ? { player: p.body.player, ranks: p.body.ranks, heroes: p.body.heroes, troops: p.body.troops ?? null, gov_gear: p.body.gov_gear ?? null } : null }; });
+            raw: ok ? { player: p.body.player, ranks: p.body.ranks, heroes: p.body.heroes, troops: p.body.troops ?? null, gov_gear: p.body.gov_gear ?? null, stats: statsOf(fst[i]) } : null }; });
       writeData(ACADEMY_OUT, { updated: new Date().toISOString(), alliance: { kid: KID, tag: ACADEMY, name: fal.name || "", power: fal.power ?? null, count: fm.length }, members: acadOut });
       console.log(`✅ Academy file: ${fm.length} members`);
     } else console.log(`⚠️ Could not read the Academy roster: HTTP ${fa.status}`);

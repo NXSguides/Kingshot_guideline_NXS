@@ -55,6 +55,7 @@ const FEATURES = [
   ["Battle data: 🗓️ KvK matchup (season, opponent, day scores, any kingdom's opponent)", /🗓️ KVK MATCHUP \(2026-12-09/, /{ s: "#ak_match", k: "ak14"/],
   ["Scout: the KvK opponent joins the daily list by itself", /👑 KVK OPPONENT ADDED BY ITSELF \(2026-12-09/, /The opponent joins 🔭 Scout's daily list by itself/],
   ["Jobs started on time by the site's own server", /⏰ JOBS ON TIME \(2026-12-09/, /wa07: "[^\n]*02:10, 08:10, 14:10, 20:10 UTC/],
+  ["Battle data / member card: power by part for every member (per-player stats)", /POWER BY PART \(troop, buildings, research/, /tap a name for 'Power by part'/],
   ["Battle data: 📋 raw data only (no Strength, no rating of people)", /📋 RAW DATA ONLY \(2026-12-09/, /ak02: "📋 Players on the kingdom boards/],
   ["Territory: banner route to an Outpost + one shared banner check", /🧭 BANNER ROUTE TO AN OUTPOST \(2026-11-18\)/, /rt01: "🧭 Tap an Outpost while planning/],
   ["Territory: nxs Hive-plan banners listed as standing (notice + mirror of the Move ticks)", /🐝 nxs PLAN BANNERS vs STANDING \(2026-11-17\)/, /fm21: "🐝 This box appears when banners of nxs/],

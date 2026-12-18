@@ -72,6 +72,15 @@ function ranks(m) {
   const B = BOARD[OFFICER.lang] || {};
   return sec(tr("ranks"), `<table class="mc-t">${lb.map((x) => `<tr><td>${esc(B[x.rank_type] || x.name || "")}</td><td class="num">${esc(x.value_label ?? big(x.value))}</td><td class="num">${x.kingdom_rank ? "#" + esc(x.kingdom_rank) : esc(x.kingdom_rank_label || "")}</td></tr>`).join("")}</table>`);
 }
+/* 💪 power by part, for every member (the source's /players/{id}/stats since 2026-12-18): value and kingdom rank, as fetched — the boards below only have a kingdom's top 100 */
+const PARTS = [["troop_power", 9], ["building_power", 10], ["research_power", 11], ["hero_power", 12], ["hero_gear_power", 13], ["hero_total_power", 8], ["governor_gear_power", 14], ["governor_charm_power", 15], ["pet_power", 16], ["master_power", 29]];
+const PART_T = { en: "Power by part", zh: "各項戰力", pt: "Poder por parte", ar: "القوة حسب الجزء", ko: "항목별 전투력" };
+function parts(m) {
+  const st = m.raw && m.raw.stats; if (!st) return "";
+  const B = BOARD[OFFICER.lang] || {}, EN = { 9: "Troop power", 10: "Buildings", 11: "Research", 12: "Heroes (without gear)", 13: "Hero Gear", 8: "Hero total", 14: "Governor Gear", 15: "Governor Charms", 16: "Pets", 29: "Masters" };
+  const rows = PARTS.filter(([k]) => st[k] && st[k].value != null).map(([k, n]) => `<tr><td>${esc(B[n] || EN[n])}</td><td class="num">${big(st[k].value)}</td><td class="num">${st[k].rank ? "#" + esc(st[k].rank) : ""}</td></tr>`).join("");
+  return rows ? sec(PART_T[OFFICER.lang] || PART_T.en, `<table class="mc-t">${rows}</table>`) : "";
+}
 function gear(m) {
   const g = m.raw && m.raw.gov_gear; if (!g) return "";
   if (g.hidden) return sec(tr("gear"), `<div class="muted">${esc(tr("gearHidden"))}</div>`);
@@ -136,7 +145,7 @@ function shell() {
 function close() { if (box) box.hidden = true; openId = null; }
 function draw(m, X) {
   const pl = (m.raw && m.raw.player) || {}, al = m.allianceNow || m.alliance || (pl.alliance && pl.alliance.abbr) || "", kid = m.kid ?? pl.kid;
-  const body = basics(m) + heroes(m) + gear(m) + (X ? results(m.id, X) + history(String(m.id), X) : `<div class="muted mc-wait">${esc(tr("loading"))}</div>`) + ranks(m);
+  const body = basics(m) + heroes(m) + gear(m) + (X ? results(m.id, X) + history(String(m.id), X) : `<div class="muted mc-wait">${esc(tr("loading"))}</div>`) + parts(m) + ranks(m);
   shell().firstElementChild.innerHTML = `<div class="mc-top"><div><h2><bdi>${esc(m.name || "")}</bdi></h2><div class="muted">${al ? `[${esc(al)}] ` : ""}${m.rank ? esc(m.rank) + " · " : ""}${kid ? "#" + esc(kid) + " · " : ""}ID ${esc(m.id)}</div></div><button type="button" class="btn mini" data-mc-x="1" aria-label="${esc(tr("close"))}">✕</button></div>${body || `<div class="muted">${esc(tr("none"))}</div>`}`;
 }
 OFFICER.card = async (m) => {

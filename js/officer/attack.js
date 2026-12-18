@@ -17,54 +17,54 @@ const LOC = () => ({ zh: "zh-TW", pt: "pt-BR", ar: "ar-u-nu-latn", ko: "ko-KR" }
 const T = {
   en: { mT: "🗓️ KvK season {s}", mStage: "stage: {x}", mVs: "#{a} vs #{b}", mBye: "No opponent this season (bye).", mAuto: "The opponent joins 🔭 Scout's daily list by itself.", mDay: "Day", mTot: "Total", mSt: "Status", mFind: "Any kingdom number → who it is matched with", mNo: "#{k} is not in this season's list.", mPairs: "{n} pairs this season · read {t}", mNone: "No KvK data yet.",
     title: "🧾 Battle data", intro: "The raw numbers of the players we have fetched — our kingdom, the KvK opponent (🔭) and a Swordland opponent (🗡️). Nothing here is worked out by us.",
-    rawT: "📋 Players on the kingdom boards", rawNote: "One row per player, each column is that board's own score. — = not in that board's top 100. Tap a column to sort by it; tap a name for the full record.",
+    rawT: "📋 Players on the kingdom boards", rawNote: "One row per player, each column is that board's own score. — = not in that board's top 100. Our own members have their numbers on every part, top 100 or not. Tap a column to sort by it; tap a name for the full record.",
     bData: "Boards from {d} · kingdom {k}", kvL: "⚡ KvK week: updated every 2 h · fetched {t} · source data from {c} · {x}", kvNew: "changed since the last fetch", kvSame: "same as the last fetch",
     bNoData: "No boards yet (saved once a day).", bFind: "Search a player or an alliance tag…", only: "Only NXS", none: "No match.", more: "Show all {n}", nm: "Name",
     ssT: "🗡️ Swordland — the opposing alliance", ssIntro: "Fetch the opposing alliance at the start of the battle: every member's own numbers, as fetched.",
     ssOpp: "Opponent alliance", ssKid: "Kingdom", ssTag: "Alliance tag", ssGo: "🔄 Fetch", ssBusy: "Fetching… (up to a minute)", ssLogin: "Log in with Discord first (top of the page).",
     ssErrNF: "Alliance not found — check the kingdom number and the tag.", ssErr: "Couldn't fetch ({e}).", ssGot: "[{tag}] {name} · #{kid} · {n} members · fetched {t}", ssPart: "{n} members' own records could not be read this time — fetch again in a minute.",
     svT: "Saved opponents (on this device — kept until you delete them)", svOpen: "Open", svDel: "🗑 Delete", svAsk: "Delete the saved data of [{tag}] #{kid}?",
-    c: { power: "Power", tc: "TC", kills: "Kills", troops: "Troops (inf · cav · arc)", heroes: "Heroes", personal_power: "Power", troop_power: "Troop power", gov_gear: "Governor Gear", hero_equip: "Hero Gear", gov_charm: "Governor Charms", master_power: "Masters", pet_power: "Pets", research_power: "Research", single_hero: "Single hero", hero_total: "Hero total" } },
+    c: { power: "Power", tc: "TC", kills: "Kills", troops: "Troops (inf · cav · arc)", heroes: "Heroes", personal_power: "Power", troop_power: "Troop power", gov_gear: "Governor Gear", hero_equip: "Hero Gear", gov_charm: "Governor Charms", master_power: "Masters", pet_power: "Pets", research_power: "Research", single_hero: "Single hero", hero_total: "Hero total", building_power: "Buildings", hero_power: "Heroes (without gear)" } },
   zh: { mT: "🗓️ KvK 第 {s} 季", mStage: "階段：{x}", mVs: "#{a} 對 #{b}", mBye: "這一季沒有對手（輪空）。", mAuto: "對手會自己加進 🔭 偵察的每天更新名單。", mDay: "天", mTot: "總分", mSt: "狀態", mFind: "輸入任何王國編號 → 它對上誰", mNo: "#{k} 不在這一季的名單裡。", mPairs: "這一季共 {n} 組 · {t} 讀取", mNone: "還沒有 KvK 資料。",
     title: "🧾 作戰資料", intro: "我們抓到的玩家原始數字——我們王國、KvK 對手（🔭）、聖劍對手（🗡️）。這裡沒有任何我們自己算的東西。",
-    rawT: "📋 王國排行榜上的玩家", rawNote: "一人一列，每一欄是那個排行榜自己的分數。— = 不在那個榜的前 100 名。點欄位就照那一欄排；點名字看完整資料。",
+    rawT: "📋 王國排行榜上的玩家", rawNote: "一人一列，每一欄是那個排行榜自己的分數。— = 不在那個榜的前 100 名。我們自己的成員不管有沒有進前 100，各項都有數字。點欄位就照那一欄排；點名字看完整資料。",
     bData: "排行榜日期 {d} · 王國 {k}", kvL: "⚡ KvK 週：每 2 小時更新 · 抓取 {t} · 來源資料時間 {c} · {x}", kvNew: "跟上一次比有變", kvSame: "跟上一次一樣",
     bNoData: "還沒有排行榜資料（每天存一份）。", bFind: "搜尋玩家或聯盟縮寫…", only: "只看 NXS", none: "找不到。", more: "顯示全部 {n} 人", nm: "名字",
     ssT: "🗡️ 聖劍爭奪——對手聯盟", ssIntro: "一開場先抓對手聯盟：每個成員自己的數字，抓到什麼就顯示什麼。",
     ssOpp: "對手聯盟", ssKid: "王國", ssTag: "聯盟縮寫", ssGo: "🔄 抓取", ssBusy: "抓取中…（最多一分鐘）", ssLogin: "請先用 Discord 登入（頁面最上面）。",
     ssErrNF: "找不到這個聯盟——檢查王國編號跟縮寫。", ssErr: "抓不到（{e}）。", ssGot: "[{tag}] {name} · #{kid} · {n} 人 · {t} 抓取", ssPart: "這次有 {n} 人的個人資料沒讀到——一分鐘後再抓一次。",
     svT: "已存的對手（存在這台裝置，刪掉之前都會留著）", svOpen: "打開", svDel: "🗑 刪除", svAsk: "刪除 [{tag}] #{kid} 存的資料？",
-    c: { power: "戰力", tc: "主城", kills: "擊殺", troops: "兵種（步・騎・弓）", heroes: "英雄", personal_power: "戰力", troop_power: "部隊實力", gov_gear: "領主裝備", hero_equip: "英雄裝備", gov_charm: "領主寶石", master_power: "大師", pet_power: "寵物", research_power: "研究", single_hero: "單一英雄", hero_total: "英雄總和" } },
+    c: { power: "戰力", tc: "主城", kills: "擊殺", troops: "兵種（步・騎・弓）", heroes: "英雄", personal_power: "戰力", troop_power: "部隊實力", gov_gear: "領主裝備", hero_equip: "英雄裝備", gov_charm: "領主寶石", master_power: "大師", pet_power: "寵物", research_power: "研究", single_hero: "單一英雄", hero_total: "英雄總和", building_power: "建築戰力", hero_power: "英雄（不含裝備）" } },
   pt: { mT: "🗓️ KvK temporada {s}", mStage: "fase: {x}", mVs: "#{a} contra #{b}", mBye: "Sem adversário nesta temporada (folga).", mAuto: "O adversário entra sozinho na lista diária do 🔭 Espiar.", mDay: "Dia", mTot: "Total", mSt: "Estado", mFind: "Qualquer número de reino → contra quem ele joga", mNo: "#{k} não está na lista desta temporada.", mPairs: "{n} pares nesta temporada · lido {t}", mNone: "Ainda sem dados de KvK.",
     title: "🧾 Dados de batalha", intro: "Os números brutos dos jogadores que buscamos — nosso reino, o adversário do KvK (🔭) e um adversário da Swordland (🗡️). Nada aqui é calculado por nós.",
-    rawT: "📋 Jogadores nos rankings do reino", rawNote: "Uma linha por jogador, cada coluna é a pontuação daquele ranking. — = fora do top 100 daquele ranking. Toque numa coluna para ordenar; toque num nome para o registro completo.",
+    rawT: "📋 Jogadores nos rankings do reino", rawNote: "Uma linha por jogador, cada coluna é a pontuação daquele ranking. — = fora do top 100 daquele ranking. Os nossos membros têm os números de cada parte, no top 100 ou não. Toque numa coluna para ordenar; toque num nome para o registro completo.",
     bData: "Rankings de {d} · reino {k}", kvL: "⚡ Semana de KvK: atualiza a cada 2 h · buscado {t} · dados da fonte de {c} · {x}", kvNew: "mudou desde a última busca", kvSame: "igual à última busca",
     bNoData: "Ainda sem rankings (salvos uma vez por dia).", bFind: "Procurar jogador ou tag de aliança…", only: "Só NXS", none: "Nada encontrado.", more: "Mostrar todos os {n}", nm: "Nome",
     ssT: "🗡️ Swordland — a aliança adversária", ssIntro: "Busque a aliança adversária no início da batalha: os números de cada membro, como vieram.",
     ssOpp: "Aliança adversária", ssKid: "Reino", ssTag: "Tag da aliança", ssGo: "🔄 Buscar", ssBusy: "Buscando… (até um minuto)", ssLogin: "Entre com o Discord primeiro (topo da página).",
     ssErrNF: "Aliança não encontrada — confira o número do reino e a tag.", ssErr: "Não deu para buscar ({e}).", ssGot: "[{tag}] {name} · #{kid} · {n} membros · buscado {t}", ssPart: "Os registros de {n} membros não foram lidos desta vez — busque de novo em um minuto.",
     svT: "Adversários salvos (neste aparelho — ficam até você apagar)", svOpen: "Abrir", svDel: "🗑 Apagar", svAsk: "Apagar os dados salvos de [{tag}] #{kid}?",
-    c: { power: "Poder", tc: "TC", kills: "Abates", troops: "Tropas (inf · cav · arq)", heroes: "Heróis", personal_power: "Poder", troop_power: "Poder das tropas", gov_gear: "Equipamento do Chefe", hero_equip: "Equipamento do Herói", gov_charm: "Amuleto do Governador", master_power: "Mestres", pet_power: "Mascotes", research_power: "Pesquisa", single_hero: "Herói único", hero_total: "Total de heróis" } },
+    c: { power: "Poder", tc: "TC", kills: "Abates", troops: "Tropas (inf · cav · arq)", heroes: "Heróis", personal_power: "Poder", troop_power: "Poder das tropas", gov_gear: "Equipamento do Chefe", hero_equip: "Equipamento do Herói", gov_charm: "Amuleto do Governador", master_power: "Mestres", pet_power: "Mascotes", research_power: "Pesquisa", single_hero: "Herói único", hero_total: "Total de heróis", building_power: "Construções", hero_power: "Heróis sem equipamento" } },
   ar: { mT: "🗓️ KvK الموسم {s}", mStage: "المرحلة: {x}", mVs: "‎#{a} ضد ‎#{b}", mBye: "لا خصم هذا الموسم (إعفاء).", mAuto: "ينضم الخصم تلقائيًا إلى قائمة التحديث اليومي في 🔭 الاستطلاع.", mDay: "اليوم", mTot: "المجموع", mSt: "الحالة", mFind: "أي رقم مملكة ← من تواجه", mNo: "‎#{k} ليست في قائمة هذا الموسم.", mPairs: "{n} زوجًا هذا الموسم · قُرئ {t}", mNone: "لا توجد بيانات KvK بعد.",
     title: "🧾 بيانات المعركة", intro: "الأرقام الخام للاعبين الذين جلبناهم — مملكتنا، خصم KvK (🔭) وخصم Swordland (🗡️). لا شيء هنا من حسابنا.",
-    rawT: "📋 اللاعبون في لوحات المملكة", rawNote: "صف لكل لاعب، وكل عمود هو نتيجة تلك اللوحة نفسها. — = ليس ضمن أفضل 100 في تلك اللوحة. اضغط عمودًا للترتيب به؛ اضغط اسمًا للسجل الكامل.",
+    rawT: "📋 اللاعبون في لوحات المملكة", rawNote: "صف لكل لاعب، وكل عمود هو نتيجة تلك اللوحة نفسها. — = ليس ضمن أفضل 100 في تلك اللوحة. أعضاؤنا لهم أرقام كل جزء سواء كانوا ضمن أفضل 100 أم لا. اضغط عمودًا للترتيب به؛ اضغط اسمًا للسجل الكامل.",
     bData: "لوحات {d} · المملكة {k}", kvL: "⚡ أسبوع KvK: تحديث كل ساعتين · جُلب {t} · بيانات المصدر من {c} · {x}", kvNew: "تغيّر منذ آخر جلب", kvSame: "مثل آخر جلب",
     bNoData: "لا توجد لوحات بعد (تُحفظ مرة يوميًا).", bFind: "ابحث عن لاعب أو وسم تحالف…", only: "NXS فقط", none: "لا نتائج.", more: "عرض الكل ({n})", nm: "الاسم",
     ssT: "🗡️ Swordland — تحالف الخصم", ssIntro: "اجلب تحالف الخصم في بداية المعركة: أرقام كل عضو كما وردت.",
     ssOpp: "تحالف الخصم", ssKid: "المملكة", ssTag: "وسم التحالف", ssGo: "🔄 جلب", ssBusy: "جارٍ الجلب… (حتى دقيقة)", ssLogin: "سجّل الدخول بـ Discord أولًا (أعلى الصفحة).",
     ssErrNF: "لم يُعثر على التحالف — تحقّق من رقم المملكة والوسم.", ssErr: "تعذّر الجلب ({e}).", ssGot: "[{tag}] {name} · ‎#{kid} · {n} عضو · جُلب {t}", ssPart: "تعذّرت قراءة سجلات {n} عضو هذه المرة — اجلب مجددًا بعد دقيقة.",
     svT: "الخصوم المحفوظون (على هذا الجهاز — يبقون حتى تحذفهم)", svOpen: "فتح", svDel: "🗑 حذف", svAsk: "حذف البيانات المحفوظة لـ [{tag}] ‎#{kid}؟",
-    c: { power: "القوة", tc: "TC", kills: "القتلى", troops: "القوات (مشاة · فرسان · رماة)", heroes: "الأبطال", personal_power: "القوة", troop_power: "قوة القوات", gov_gear: "عتاد الحاكم", hero_equip: "عتاد البطل", gov_charm: "تميمة الحاكم", master_power: "المعلّمون", pet_power: "الحيوانات الأليفة", research_power: "البحث", single_hero: "بطل واحد", hero_total: "مجموع الأبطال" } },
+    c: { power: "القوة", tc: "TC", kills: "القتلى", troops: "القوات (مشاة · فرسان · رماة)", heroes: "الأبطال", personal_power: "القوة", troop_power: "قوة القوات", gov_gear: "عتاد الحاكم", hero_equip: "عتاد البطل", gov_charm: "تميمة الحاكم", master_power: "المعلّمون", pet_power: "الحيوانات الأليفة", research_power: "البحث", single_hero: "بطل واحد", hero_total: "مجموع الأبطال", building_power: "المباني", hero_power: "الأبطال بلا عتاد" } },
   ko: { mT: "🗓️ KvK 시즌 {s}", mStage: "단계: {x}", mVs: "#{a} 대 #{b}", mBye: "이번 시즌은 상대가 없어요 (부전승).", mAuto: "상대는 🔭 정찰의 매일 업데이트 목록에 자동으로 들어가요.", mDay: "일차", mTot: "합계", mSt: "상태", mFind: "왕국 번호 입력 → 그 왕국의 상대", mNo: "#{k}은(는) 이번 시즌 목록에 없어요.", mPairs: "이번 시즌 {n}쌍 · {t} 읽음", mNone: "아직 KvK 데이터가 없어요.",
     title: "🧾 전투 데이터", intro: "우리가 가져온 플레이어들의 원본 숫자 — 우리 왕국, KvK 상대 (🔭), 성검 상대 (🗡️). 여기에는 우리가 계산한 것이 없어요.",
-    rawT: "📋 왕국 랭킹의 플레이어", rawNote: "한 사람당 한 줄, 각 열은 그 랭킹의 점수예요. — = 그 랭킹 100위 밖. 열을 누르면 그 열로 정렬; 이름을 누르면 전체 기록.",
+    rawT: "📋 왕국 랭킹의 플레이어", rawNote: "한 사람당 한 줄, 각 열은 그 랭킹의 점수예요. — = 그 랭킹 100위 밖. 우리 멤버는 100위 안이든 밖이든 항목마다 숫자가 있어요. 열을 누르면 그 열로 정렬; 이름을 누르면 전체 기록.",
     bData: "랭킹 날짜 {d} · 왕국 {k}", kvL: "⚡ KvK 주간: 2시간마다 업데이트 · 가져옴 {t} · 원본 데이터 시각 {c} · {x}", kvNew: "지난번과 달라짐", kvSame: "지난번과 같음",
     bNoData: "아직 랭킹이 없어요 (하루 한 번 저장).", bFind: "플레이어 또는 연맹 태그 찾기…", only: "NXS만", none: "없음.", more: "전체 {n}명 보기", nm: "이름",
     ssT: "🗡️ 성검 쟁탈 — 상대 연맹", ssIntro: "전투 시작 때 상대 연맹을 가져오세요: 각 멤버의 숫자를 가져온 그대로 보여줘요.",
     ssOpp: "상대 연맹", ssKid: "왕국", ssTag: "연맹 태그", ssGo: "🔄 가져오기", ssBusy: "가져오는 중… (최대 1분)", ssLogin: "먼저 Discord로 로그인하세요 (페이지 맨 위).",
     ssErrNF: "연맹을 찾을 수 없어요 — 왕국 번호와 태그를 확인하세요.", ssErr: "가져오지 못했어요 ({e}).", ssGot: "[{tag}] {name} · #{kid} · {n}명 · {t}에 가져옴", ssPart: "이번에 {n}명의 개인 기록을 읽지 못했어요 — 1분 뒤 다시 가져오세요.",
     svT: "저장된 상대 (이 기기 — 지울 때까지 남아요)", svOpen: "열기", svDel: "🗑 삭제", svAsk: "[{tag}] #{kid} 저장 데이터를 지울까요?",
-    c: { power: "전투력", tc: "TC", kills: "킬", troops: "병종 (보·기·궁)", heroes: "영웅", personal_power: "전투력", troop_power: "부대 전투력", gov_gear: "영주 장비", hero_equip: "영웅 장비", gov_charm: "영주 보석", master_power: "마스터", pet_power: "펫", research_power: "연구", single_hero: "단일 영웅", hero_total: "영웅 합계" } },
+    c: { power: "전투력", tc: "TC", kills: "킬", troops: "병종 (보·기·궁)", heroes: "영웅", personal_power: "전투력", troop_power: "부대 전투력", gov_gear: "영주 장비", hero_equip: "영웅 장비", gov_charm: "영주 보석", master_power: "마스터", pet_power: "펫", research_power: "연구", single_hero: "단일 영웅", hero_total: "영웅 합계", building_power: "건물 전투력", hero_power: "영웅 (장비 제외)" } },
 };
 let lang = OFFICER.lang || "en";
 const t = (k) => (T[lang] || T.en)[k] ?? T.en[k];
@@ -82,6 +82,7 @@ const keep = () => { try { localStorage.setItem("nxs-attack-v2", JSON.stringify(
 const FIRST = ["personal_power", "troop_power", "gov_gear", "hero_equip", "gov_charm", "master_power", "pet_power", "research_power", "single_hero", "hero_total", "kills"];
 const SKIP = new Set(["alliance_power", "alliance_kills"]);
 let PL = {}, BNAME = {};
+let ROS = null, ROS2 = null;   // the two roster files (NXS, nxs), for the members' power by part
 function buildPlayers() {
   PL = {}; BNAME = {}; if ((!SNAP || !SNAP.boards) && !SCB) return;
   const put = (kid, board, gid, name, al, score) => { if (gid == null || SKIP.has(board)) return; const id = String(gid); const p = PL[id] = PL[id] || { id, name, al: al || "", kid: +kid, b: {} }; p.b[board] = score; if (name) p.name = name; if (al) p.al = al; };
@@ -91,6 +92,13 @@ function buildPlayers() {
   for (const [kid, k] of Object.entries((SCB && SCB.kingdoms) || {})) for (const [board, rows] of Object.entries(k.boards || {})) {
     if (SNAP && SNAP.boards && SNAP.boards[`${kid}:${board}`] && !(Date.parse(k.asOf) > Date.parse(SNAP.made || snapDay || 0))) continue;   // the snapshot is newer
     for (const [, gid, name, al, score] of rows) put(kid, board, gid, name, al, score); }
+  /* + our own members' power by part (roster files, raw.stats — the source's per-player stats since 2026-12-18): fills what a board does not list,
+     so a member outside a board's top 100 has their numbers too. A board's own score stays when there is one. */
+  const PART = { troop_power: "troop_power", research_power: "research_power", hero_gear_power: "hero_equip", hero_total_power: "hero_total", governor_gear_power: "gov_gear", governor_charm_power: "gov_charm", pet_power: "pet_power", master_power: "master_power", building_power: "building_power", hero_power: "hero_power" };
+  for (const [R, tag] of [[ROS, "NXS"], [ROS2, "nxs"]]) for (const m of (R && R.members) || []) { const st = m.raw && m.raw.stats, id = String(m.id), had = PL[id] ? { ...PL[id].b } : {};
+    if (!st) continue;
+    if (m.power != null && had.personal_power == null) put(2189, "personal_power", m.id, m.name, tag, m.power);
+    for (const [k, b] of Object.entries(PART)) if (st[k] && st[k].value != null && had[b] == null) put(2189, b, m.id, m.name, tag, st[k].value); }
   /* + ⚡ KvK live boards: newer than the daily snapshot during KvK week → they win */
   if (LIVE && LIVE.kingdoms && Date.parse(LIVE.made) > Date.parse((SNAP && SNAP.made) || snapDay || 0))
     for (const [kid, k] of Object.entries(LIVE.kingdoms)) for (const [board, bd] of Object.entries(k.boards || {})) for (const [, gid, name, al, score] of bd.rows || []) put(kid, board, gid, name, al, score);
@@ -234,6 +242,8 @@ async function loadSnap() {
 async function loadScout() {
   try { SCB = await OfficerData.fetchJson("data/scout-x7k2p9.json"); } catch (e) { SCB = null; }
   try { LIVE = await OfficerData.fetchJson("data/kvk-live-x7k2p9.json"); } catch (e) { LIVE = null; }
+  try { ROS = await OfficerData.fetchJson("data/roster-x7k2p9.json"); } catch (e) { ROS = null; }
+  try { ROS2 = await OfficerData.fetchJson("data/n2-roster-x7k2p9.json"); } catch (e) { ROS2 = null; }
   try { SCORES = await OfficerData.fetchJson("data/scores-x7k2p9.json"); } catch (e) { SCORES = null; }   // 🗓️ KvK matchup, scores per day and the season's pairs (scripts/fetch-scores.js)
   try { buildPlayers(); } catch (e) { console.warn("[battle] players", e); }
 }
