@@ -290,6 +290,26 @@
   #pg-ranking .tb-rocell { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; margin-top: 3px; padding: 3px 6px; min-height: 26px; opacity: .85; }
   #pg-ranking .tb-follow { font-size: 12px; margin-top: 2px; }
   #pg-ranking .tb-thead { display: none; }
+  /* 🏰 Castle Battle groups (js/officer/cb.js) */
+  #pg-cb .card { margin-bottom: 12px; } #pg-cb h2 { margin: 0 0 4px; font-size: 18px; }
+  #pg-cb .btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink, #fff); }
+  #pg-cb .cb-n, #pg-cb .cb-note { font-size: 13px; margin-top: 6px; } #pg-cb .cb-msg { font-size: 12.5px; min-height: 1.2em; margin-top: 4px; }
+  #pg-cb .cb-g { border: 1px solid var(--rule); border-radius: 12px; padding: 10px 12px; margin-top: 10px; background: var(--panel-2); }
+  #pg-cb .cb-gh { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  #pg-cb .cb-name { flex: 1 1 150px; min-width: 120px; font-weight: 700; } #pg-cb .cb-cap { width: 84px; }
+  #pg-cb .cb-f { display: inline-flex; gap: 5px; align-items: center; font-size: 13px; } #pg-cb .cb-f select { max-width: 230px; }
+  #pg-cb .cb-kind, #pg-cb .cb-ord { display: inline-flex; gap: 4px; } #pg-cb .cb-ord { margin-inline-start: auto; }
+  #pg-cb .cb-take { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 8px; font-size: 13px; }
+  #pg-cb .cb-gl { margin-top: 8px; } #pg-cb .cb-cnt { font-size: 12.5px; } #pg-cb .cb-ldr { margin-bottom: 4px; }
+  #pg-cb .cb-lv { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 6px; padding: 5px 0; border-top: 1px dashed var(--rule); align-items: start; }
+  #pg-cb .cb-lvh { font-size: 14px; line-height: 28px; white-space: nowrap; } #pg-cb .cb-lvh .muted { font-size: 12px; }
+  #pg-cb .cb-ps { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  #pg-cb .cb-sep { flex-basis: 100%; height: 0; }
+  #pg-cb .cb-p { font: inherit; font-size: 13.5px; color: inherit; cursor: pointer; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--rule); background: var(--panel); }
+  #pg-cb .cb-p.on { outline: 2px solid var(--accent); } #pg-cb .cb-p.pin { border-style: dashed; border-color: var(--accent); }
+  #pg-cb .cb-al { font-size: 11px; opacity: .7; } #pg-cb .cb-lo { font-size: 12px; opacity: .9; white-space: nowrap; }
+  #pg-cb .cb-rest, #pg-cb .cb-out { background: transparent; } #pg-cb .cb-empty { font-size: 13px; }
+  #pg-cb .cb-mv { position: sticky; bottom: 10px; z-index: 6; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--accent); background: var(--panel); box-shadow: 0 6px 20px var(--shadow, rgba(0,0,0,.3)); }
   #pg-ranking .tb-cell.over { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
   #pg-ranking .tb-lab { font-size: 13.5px; font-weight: 700; margin-right: 2px; white-space: nowrap; }
   #pg-ranking .tb-add { display: inline-block; font-size: 12px; color: var(--text-muted); padding: 3px 6px; cursor: pointer; }
@@ -1504,6 +1524,9 @@
     #pg-ranking .tb-tbl .tb-group > .tb-notel .tb-note { width: 100%; box-sizing: border-box; align-self: flex-start; }
     #pg-ranking .tb-tbl .tb-group > .tb-swatches { align-self: start; align-content: flex-start; padding-top: 4px; }
     #pg-ranking .tb-tbl .tb-group > .tb-swatches label { margin: 2px 0 0 !important; }
+      /* 🏰 Castle Battle groups: the groups on the left, the list by level beside them */
+    #cb_root { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 16px; align-items: start; }
+    #cb_root > .card:first-child, #cb_root > .cb-mv { grid-column: 1 / -1; } #cb_root > #cb_by { position: sticky; top: 66px; max-height: calc(100vh - 80px); overflow-y: auto; }
   }
 </style>
 </head>
@@ -1522,6 +1545,7 @@
     <a href="#move" data-tab="move" hidden>🐝 Hive</a>
     <a href="#research" data-group="research" id="researchTab" hidden>🔬 Research</a>
     <a href="#attack" data-tab="attack" hidden>🧾 Battle data</a>
+    <a href="#cb" data-tab="cb" hidden>🏰 Castle groups</a>
     <a href="#tr" data-tab="tr" hidden>🧳 Transfer</a>
     <a href="#watch" data-tab="watch">🕵️ Watchlist</a>
     <a href="#hunt" data-tab="hunt" hidden>🎯 Blacklist</a>
@@ -2065,6 +2089,10 @@
   <div class="top"><div><h1 id="hn_title">🎯</h1><div class="muted" id="hn_intro"></div></div></div>
   <div class="card km-members" id="hn_root"></div>
 </section>
+<section class="pg" id="pg-cb" hidden>
+  <div class="top"><div><h1 id="cb_title">🏰</h1><div class="muted" id="cb_intro"></div></div></div>
+  <div id="cb_root"></div>
+</section>
 <section class="pg" id="pg-growth" hidden>
   <div class="top"><div><h1 id="gr_title">🧭</h1><div class="muted" id="gr_intro"></div></div></div>
   <div id="gr_root"></div>
@@ -2254,6 +2282,7 @@
 <script src="js/officer/ms.js"></script>
 <script src="js/officer/bh.js"></script>
 <script src="js/officer/iv.js"></script>
+<script src="js/officer/cb.js"></script>
 <script src="js/officer/col.js"></script>
 <script>officerGate();</script>
 <script src="js/assistant.js"></script>
