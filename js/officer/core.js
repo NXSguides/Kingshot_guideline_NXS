@@ -290,7 +290,7 @@ function whoTop() {
     st.className = "who-now who-" + w; st.innerHTML = `🏰 ${WN[OFFICER.lang] || WN.en} <b>${w === "f" ? "nxs" : "NXS"}</b>`; }
 }
 OFFICER.can = (tab, what = "view") => {
-  if (tab === "cb") tab = "ranking";   // 🏰 Castle Battle groups are roster data: whoever may open (or change) 📊 Roster may open (or change) them
+  if (tab === "cb") tab = what === "view" ? "ws" : "ranking";   // 🏰 Castle Battle groups: every officer on the 👥 table may look (Sherry 2026-12-20: "open it to everyone"); changing them needs 📊 Roster edit
   const uid = OFFICER.previewAs || (OFFICER.user && OFFICER.user.id);
   if (tab === "perms") return OFFICER.isAdmin();
   if (tab === "ws") return OFFICER.isAdmin() || !!(uid && OFFICER.perms.users[uid]);   // 🗂️ every officer on the 👥 table has their own private workspace (2026-12-02)

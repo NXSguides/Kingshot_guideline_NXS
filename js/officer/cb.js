@@ -1,4 +1,4 @@
-/* NXS officer page — 🏰 Castle Battle groups (registers OFFICER_PAGES.cb; its own tab, open to whoever may open 📊 Roster — it is roster data).
+/* NXS officer page — 🏰 Castle Battle groups (registers OFFICER_PAGES.cb; its own tab. Every officer may look (Sherry 2026-12-20); changing needs 📊 Roster edit).
    Sherry 2026-12-20: sort everyone by TROOP LEVEL and split them into groups under chosen leaders, for our own kingdom's Castle Battle
    (one alliance at a time: NXS or nxs, as picked at the top) and for the KvK Castle Battle (the whole kingdom).
    · A person's group level = the HIGHEST of their three troop types (T1–T10, TG1–TG5), as fetched. Nothing is worked out: no strength, no rating.
@@ -21,7 +21,7 @@ const T = {
     rest: "Not in a group", out: "🚫 Not coming", empty: "Nobody yet.", copy: "📋 Copy", copied: "Copied.", copyAll: "📋 Copy all groups",
     mvT: "Move {n} to:", mvAuto: "↩ back to automatic", mvOut: "🚫 not coming", mvX: "✕", pinned: "put here by hand",
     saving: "Saving…", saved: "Saved ✓", errAuth: "⚠️ Not saved: your login cannot save. Log in again.", errNet: "⚠️ Not saved: no connection. It is kept on this device and saved at the next change.", ro: "👁️ View only: you can look, not change.", locked: "🔒 Officer data is locked. Log in first.",
-    hd: "Castle Battle groups", ldr: "leader", lv: { inf: "Infantry", cav: "Cavalry", arc: "Archers" } },
+    planT: "📋 Plan", planN: "Plan {n}", planPh: "Name this plan", planNew: "＋ New plan", planDup: "⧉ Copy this plan", planDel: "🗑 Delete plan", tsv: "📊 Copy as a table (Google Sheets)", csv: "⬇️ CSV", hd: "Castle Battle groups", ldr: "leader", lv: { inf: "Infantry", cav: "Cavalry", arc: "Archers" } },
   zh: { title: "🏰 城堡戰分組", intro: "把大家照兵種等級排好，再分到你選的隊長底下。等級取每個人三個兵種裡最高的那個，照抓到的資料。",
     own: "我們王國的城堡戰", kvk: "KvK 城堡戰", ownN: "{a} 的成員：{n} 人。另一個聯盟用最上面的 NXS | nxs 切換。", kvkN: "我們兩個聯盟＋🔭 偵察抓到的王國前段玩家：{n} 人。", noScout: "🔭 偵察檔裡還沒有 #2189 王國，所以只列我們兩個聯盟。",
     byT: "📋 照兵種等級", atk: "⚔️ 攻擊", def: "🛡️ 駐防", atkTip: "先看步兵，再看弓兵", defTip: "先看步兵，再看騎兵", same: "三種都一樣", none: "沒抓到兵種等級",
@@ -30,7 +30,7 @@ const T = {
     rest: "還沒分組", out: "🚫 不參加", empty: "還沒有人。", copy: "📋 複製", copied: "已複製。", copyAll: "📋 複製全部分組",
     mvT: "把 {n} 移到：", mvAuto: "↩ 回到自動分配", mvOut: "🚫 不參加", mvX: "✕", pinned: "手動放的",
     saving: "儲存中…", saved: "已儲存 ✓", errAuth: "⚠️ 沒存到：你的登入不能儲存，請重新登入。", errNet: "⚠️ 沒存到：連不上。先留在這台裝置，下次改動時再存。", ro: "👁️ 只能看，不能改。", locked: "🔒 幹部資料還沒解鎖，請先登入。",
-    hd: "Castle Battle groups", ldr: "leader", lv: { inf: "步兵", cav: "騎兵", arc: "弓兵" } },
+    planT: "📋 計畫", planN: "計畫 {n}", planPh: "幫這個計畫取名", planNew: "＋ 新計畫", planDup: "⧉ 複製這個計畫", planDel: "🗑 刪除計畫", tsv: "📊 複製成表格（Google 試算表）", csv: "⬇️ CSV", hd: "Castle Battle groups", ldr: "leader", lv: { inf: "步兵", cav: "騎兵", arc: "弓兵" } },
   pt: { title: "🏰 Grupos da Batalha do Castelo", intro: "Todos ordenados pelo nível das tropas e divididos em grupos sob os líderes escolhidos. O nível é o mais alto dos três tipos de tropa do jogador, como foi buscado.",
     own: "Batalha do Castelo do nosso reino", kvk: "Batalha do Castelo do KvK", ownN: "Membros de {a}: {n} jogadores. Troque NXS | nxs no topo para a outra aliança.", kvkN: "As nossas duas alianças + os melhores do reino no 🔭 Scout: {n} jogadores.", noScout: "O arquivo do 🔭 Scout ainda não tem o reino #2189, então só aparecem as nossas duas alianças.",
     byT: "📋 Por nível de tropa", atk: "⚔️ Ataque", def: "🛡️ Guarnição", atkTip: "Infantaria primeiro, depois arqueiros", defTip: "Infantaria primeiro, depois cavalaria", same: "os três iguais", none: "Nível de tropa não buscado",
@@ -39,7 +39,7 @@ const T = {
     rest: "Sem grupo", out: "🚫 Não vem", empty: "Ninguém ainda.", copy: "📋 Copiar", copied: "Copiado.", copyAll: "📋 Copiar todos os grupos",
     mvT: "Mover {n} para:", mvAuto: "↩ voltar ao automático", mvOut: "🚫 não vem", mvX: "✕", pinned: "posto à mão",
     saving: "Salvando…", saved: "Salvo ✓", errAuth: "⚠️ Não salvo: o seu login não pode salvar. Entre de novo.", errNet: "⚠️ Não salvo: sem conexão. Fica neste aparelho e é salvo na próxima mudança.", ro: "👁️ Só leitura: você pode ver, não mudar.", locked: "🔒 Os dados dos oficiais estão bloqueados. Entre primeiro.",
-    hd: "Castle Battle groups", ldr: "leader", lv: { inf: "Infantaria", cav: "Cavalaria", arc: "Arqueiros" } },
+    planT: "📋 Plano", planN: "Plano {n}", planPh: "Dê um nome ao plano", planNew: "＋ Novo plano", planDup: "⧉ Copiar este plano", planDel: "🗑 Apagar plano", tsv: "📊 Copiar como tabela (Google Sheets)", csv: "⬇️ CSV", hd: "Castle Battle groups", ldr: "leader", lv: { inf: "Infantaria", cav: "Cavalaria", arc: "Arqueiros" } },
   ar: { title: "🏰 مجموعات معركة القلعة", intro: "الجميع مرتّبون حسب مستوى القوات ومقسّمون إلى مجموعات تحت القادة الذين تختارهم. المستوى هو الأعلى بين أنواع قوات اللاعب الثلاثة كما جُلب.",
     own: "معركة القلعة في مملكتنا", kvk: "معركة القلعة في KvK", ownN: "أعضاء {a}: {n} لاعبًا. بدّل NXS | nxs في الأعلى للتحالف الآخر.", kvkN: "تحالفانا + أفضل لاعبي المملكة من 🔭 الاستطلاع: {n} لاعبًا.", noScout: "ملف 🔭 الاستطلاع لا يحتوي المملكة #2189 بعد، لذلك يظهر تحالفانا فقط.",
     byT: "📋 حسب مستوى القوات", atk: "⚔️ هجوم", def: "🛡️ حامية", atkTip: "المشاة أولًا ثم الرماة", defTip: "المشاة أولًا ثم الفرسان", same: "الثلاثة متساوية", none: "لم يُجلب مستوى القوات",
@@ -48,7 +48,7 @@ const T = {
     rest: "بلا مجموعة", out: "🚫 لن يحضر", empty: "لا أحد بعد.", copy: "📋 نسخ", copied: "تم النسخ.", copyAll: "📋 نسخ كل المجموعات",
     mvT: "انقل {n} إلى:", mvAuto: "↩ عودة إلى التوزيع التلقائي", mvOut: "🚫 لن يحضر", mvX: "✕", pinned: "وُضع يدويًا",
     saving: "جارٍ الحفظ…", saved: "تم الحفظ ✓", errAuth: "⚠️ لم يُحفظ: تسجيل دخولك لا يسمح بالحفظ. سجّل الدخول مجددًا.", errNet: "⚠️ لم يُحفظ: لا اتصال. يبقى على هذا الجهاز ويُحفظ عند التغيير التالي.", ro: "👁️ للعرض فقط: يمكنك المشاهدة لا التعديل.", locked: "🔒 بيانات الضباط مقفلة. سجّل الدخول أولًا.",
-    hd: "Castle Battle groups", ldr: "leader", lv: { inf: "المشاة", cav: "الفرسان", arc: "الرماة" } },
+    planT: "📋 الخطة", planN: "الخطة {n}", planPh: "سمِّ هذه الخطة", planNew: "＋ خطة جديدة", planDup: "⧉ نسخ هذه الخطة", planDel: "🗑 حذف الخطة", tsv: "📊 نسخ كجدول (Google Sheets)", csv: "⬇️ CSV", hd: "Castle Battle groups", ldr: "leader", lv: { inf: "المشاة", cav: "الفرسان", arc: "الرماة" } },
   ko: { title: "🏰 성 전투 조 편성", intro: "모두를 부대 레벨로 정렬하고, 고른 리더 아래 조로 나눠요. 레벨은 세 병종 중 가장 높은 것을 가져온 그대로 써요.",
     own: "우리 왕국의 성 전투", kvk: "KvK 성 전투", ownN: "{a} 멤버: {n}명. 다른 연맹은 위의 NXS | nxs로 바꾸세요.", kvkN: "우리 두 연맹 + 🔭 정찰의 왕국 상위 플레이어: {n}명.", noScout: "🔭 정찰 파일에 #2189 왕국이 아직 없어서 우리 두 연맹만 보여요.",
     byT: "📋 부대 레벨별", atk: "⚔️ 공격", def: "🛡️ 주둔", atkTip: "보병 먼저, 그다음 궁병", defTip: "보병 먼저, 그다음 기병", same: "세 병종 동일", none: "부대 레벨을 못 가져옴",
@@ -57,7 +57,7 @@ const T = {
     rest: "조 없음", out: "🚫 불참", empty: "아직 없어요.", copy: "📋 복사", copied: "복사했어요.", copyAll: "📋 모든 조 복사",
     mvT: "{n} 옮기기:", mvAuto: "↩ 자동 배정으로", mvOut: "🚫 불참", mvX: "✕", pinned: "직접 넣음",
     saving: "저장 중…", saved: "저장됨 ✓", errAuth: "⚠️ 저장 안 됨: 이 로그인으로는 저장할 수 없어요. 다시 로그인하세요.", errNet: "⚠️ 저장 안 됨: 연결이 없어요. 이 기기에 두었다가 다음 변경 때 저장해요.", ro: "👁️ 보기 전용: 볼 수만 있어요.", locked: "🔒 간부 데이터가 잠겨 있어요. 먼저 로그인하세요.",
-    hd: "Castle Battle groups", ldr: "leader", lv: { inf: "보병", cav: "기병", arc: "궁병" } },
+    planT: "📋 계획", planN: "계획 {n}", planPh: "계획 이름", planNew: "＋ 새 계획", planDup: "⧉ 이 계획 복사", planDel: "🗑 계획 삭제", tsv: "📊 표로 복사 (Google 시트)", csv: "⬇️ CSV", hd: "Castle Battle groups", ldr: "leader", lv: { inf: "보병", cav: "기병", arc: "궁병" } },
 };
 let lang = OFFICER.lang || "en";
 const t = (k) => (T[lang] && T[lang][k]) ?? T.en[k];
@@ -65,7 +65,7 @@ const b64u8 = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace
 const u8b64 = (str) => { const u = new TextEncoder().encode(str); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s); };
 
 let PEOPLE = { own: [], ownf: [], kvk: [] }, BY = new Map(), hasScout = false, loaded = false;
-let D = { v: 1, modes: { own: { groups: [], out: [] }, kvk: { groups: [], out: [] } } };
+let D = { v: 1, modes: {} };
 let mode = "own", view = "atk", sel = null, msg = "", saveT = null, dirty = false;
 const canEdit = () => OFFICER.can("ranking", "edit");
 /* "Our kingdom's Castle Battle" is ONE alliance's list — the one picked at the top (NXS | nxs), each with its own groups (Sherry 2026-12-20: "you mixed nxs in").
@@ -73,7 +73,12 @@ const canEdit = () => OFFICER.can("ranking", "edit");
 const isF = () => OFFICER.who() === "f";
 const mkey = () => mode === "kvk" ? "kvk" : isF() ? "ownf" : "own";
 const poolNow = () => mode === "kvk" ? PEOPLE.kvk : isF() ? PEOPLE.ownf : PEOPLE.own;
-const plan = () => { const k = mkey(), m = D.modes[k] = D.modes[k] || { groups: [], out: [] }; m.groups = m.groups || []; m.out = m.out || []; return m; };
+/* each list keeps several named plans (like the 📋 plans of 📊 Roster): D.modes[key] = { cur, plans: [{ id, name, groups, out }] } */
+const newId = () => "p" + Date.now().toString(36) + Math.floor(Math.random() * 1e3).toString(36);
+const box = () => { const k = mkey(); let m = D.modes[k]; if (!m || !Array.isArray(m.plans)) m = D.modes[k] = { cur: "", plans: m && Array.isArray(m.groups) && (m.groups.length || (m.out || []).length) ? [{ id: newId(), name: "", groups: m.groups, out: m.out || [] }] : [] };
+  if (!m.plans.length) m.plans.push({ id: newId(), name: "", groups: [], out: [] }); if (!m.plans.some((p) => p.id === m.cur)) m.cur = m.plans[0].id; return m; };
+const plan = () => { const b = box(), m = b.plans.find((p) => p.id === b.cur); m.groups = m.groups || []; m.out = m.out || []; return m; };
+const planName = (p, i) => p.name || t("planN").replace("{n}", i + 1);
 
 /* one troop type's level as a number: T1–T10 = 1–10, TG1–TG5 = 11–15 (a Truegold level sits on top of the tier) */
 const lvNum = (x) => !x ? 0 : +x.truegold_level > 0 ? 10 + (+x.truegold_level) : (+x.tier || 0);
@@ -97,6 +102,7 @@ async function load() {
   if (!d) { try { d = await OfficerData.fetchJson(FILE); } catch (e) {} }
   if (!d) { try { d = JSON.parse(localStorage.getItem(LS) || "null"); } catch (e) {} }
   if (d && d.modes) D = d;
+  for (const k of ["own", "ownf", "kvk"]) { try { const c = localStorage.getItem(LS + "-cur-" + k), m = D.modes[k]; if (c && m && Array.isArray(m.plans) && m.plans.some((p) => p.id === c)) m.cur = c; } catch (e) {} }
   loaded = true;
 }
 
@@ -131,7 +137,7 @@ function paint() {
   const el = $("cb_root"); if (!el) return;
   if (!(window.OfficerData && OfficerData.ready && OfficerData.ready())) { el.innerHTML = `<div class="card muted">${esc(t("locked"))}</div>`; return; }
   if (!loaded) { el.innerHTML = `<div class="card muted">…</div>`; return; }
-  const P = plan(), pool = poolNow(), ed = canEdit(), A = assign(), all = pool.slice().sort(cmp(view));
+  const B = box(), P = plan(), pool = poolNow(), ed = canEdit(), A = assign(), all = pool.slice().sort(cmp(view));
   const lvs = [...new Set(pool.map((p) => p.top))].sort((a, b) => b - a);
   const kindBtns = (cur, attr) => ["atk", "def"].map((k) => `<button type="button" class="btn small${cur === k ? " on" : ""}" ${attr}="${k}" title="${esc(t(k + "Tip"))}"${attr !== "data-view" && !ed ? " disabled" : ""}>${esc(t(k))}</button>`).join("");
   const opts = (cur) => `<option value="">${esc(t("noLeader"))}</option>` + all.map((p) => `<option value="${esc(p.id)}"${cur === p.id ? " selected" : ""}>${esc(p.name)}${p.al ? " [" + esc(p.al) + "]" : ""} · ${esc(KINDS.map((k) => lvTxt(p.lv[k])).join("/"))}</option>`).join("");
@@ -139,6 +145,8 @@ function paint() {
   el.innerHTML = `
     <div class="card"><div class="row cb-modes">${["own", "kvk"].map((m) => `<button type="button" class="btn${mode === m ? " on" : ""}" data-mode="${m}">${esc(t(m))}</button>`).join("")}</div>
       <div class="muted cb-n">${esc(t(mode + "N").replace("{n}", pool.length).replace("{a}", isF() ? "nxs" : "NXS"))}${mode === "kvk" && !hasScout ? " " + esc(t("noScout")) : ""}</div>
+      <div class="row cb-plans"><label class="cb-f"><span class="muted">${esc(t("planT"))}</span><select class="inp" id="cb_plan">${B.plans.map((p, i) => `<option value="${esc(p.id)}"${p.id === B.cur ? " selected" : ""}>${esc(planName(p, i))}</option>`).join("")}</select></label>
+        ${ed ? `<input class="inp" id="cb_pname" value="${esc(P.name || "")}" placeholder="${esc(t("planPh"))}" maxlength="40"><button type="button" class="btn small" id="cb_pnew">${esc(t("planNew"))}</button><button type="button" class="btn small" id="cb_pdup">${esc(t("planDup"))}</button>${B.plans.length > 1 ? `<button type="button" class="btn small" id="cb_pdel">${esc(t("planDel"))}</button>` : ""}` : ""}</div>
       ${ed ? "" : `<div class="mv-warn" style="margin-top:8px">${esc(t("ro"))}</div>`}<div class="muted cb-msg" id="cb_msg">${esc(msg)}</div></div>
     <div class="card" id="cb_groups"><h2>${esc(t("grT"))}</h2><div class="muted cb-note">${esc(t("grNote"))}</div>
       ${P.groups.map((g, i) => { const L = g.leader && BY.get(g.leader), n = A.res[i].length;
@@ -151,7 +159,7 @@ function paint() {
           <div class="cb-take"><span class="muted">${esc(t("takes"))}</span> ${lvs.filter((x) => x > 0).map((x) => `<button type="button" class="btn small${(g.take || []).includes(x) ? " on" : ""}" data-take="${x}"${ed ? "" : " disabled"}>${esc(lvTxt(x))}</button>`).join("")}</div>
           <div class="cb-gl">${L ? `<div class="cb-ldr">👑 ${chip(L)}</div>` : ""}<div class="cb-cnt muted">${n}${+g.cap > 0 ? " / " + (+g.cap) : ""}</div>${listHtml(A.res[i], A.pins)}</div>
           <div class="row" style="margin-top:6px"><button type="button" class="btn small" data-act="copy">${esc(t("copy"))}</button></div></div>`; }).join("")}
-      <div class="row" style="margin-top:10px">${ed ? `<button type="button" class="btn primary" id="cb_add">${esc(t("add"))}</button>` : ""}${P.groups.length ? `<button type="button" class="btn" id="cb_copyall">${esc(t("copyAll"))}</button>` : ""}</div>
+      <div class="row" style="margin-top:10px">${ed ? `<button type="button" class="btn primary" id="cb_add">${esc(t("add"))}</button>` : ""}${P.groups.length ? `<button type="button" class="btn" id="cb_copyall">${esc(t("copyAll"))}</button><button type="button" class="btn" id="cb_tsv">${esc(t("tsv"))}</button><button type="button" class="btn" id="cb_csv">${esc(t("csv"))}</button>` : ""}</div>
       ${P.groups.length ? `<div class="cb-g cb-rest"><div class="cb-gh"><b>${esc(t("rest"))}</b> <span class="muted">${A.rest.length}</span></div><div class="cb-gl">${listHtml(A.rest)}</div></div>` : ""}
       ${A.out.length ? `<div class="cb-g cb-out"><div class="cb-gh"><b>${esc(t("out"))}</b> <span class="muted">${A.out.length}</span></div><div class="cb-gl">${listHtml(A.out)}</div></div>` : ""}</div>
     <div class="card" id="cb_by"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">${esc(t("byT"))}</h2><span class="cb-kind">${kindBtns(view, "data-view")}</span></div>
@@ -163,6 +171,12 @@ function paint() {
 function groupTxt(g, list) { const L = g.leader && BY.get(g.leader);
   return `${g.name || "Group"} — ${g.kind === "def" ? "garrison" : "attack"}${L ? ` — ${t("ldr")}: ${L.name}` : ""} (${list.length})\n${listTxt(list)}`; }
 
+/* the open plan as rows, for a sheet: one player per row */
+function table() { const P = plan(), A = assign(), rows = [["Group", "Role", "Leader", "Level", "Player", "Alliance", "Infantry", "Cavalry", "Archers", "By hand"]];
+  const row = (gn, role, ld, p, pin) => [gn, role, ld, p.top ? lvTxt(p.top) : "?", p.name, p.al, ...KINDS.map((k) => p.lv[k] ? lvTxt(p.lv[k]) : "?"), pin ? "yes" : ""];
+  P.groups.forEach((g, i) => { const L = g.leader && BY.get(g.leader), gn = g.name || "#" + (i + 1), role = g.kind === "def" ? "garrison" : "attack";
+    if (L) rows.push(row(gn, role, "leader", L)); for (const p of A.res[i]) rows.push(row(gn, role, L ? L.name : "", p, A.pins.has(p.id))); });
+  for (const p of A.rest) rows.push(row("Not in a group", "", "", p)); for (const p of A.out) rows.push(row("Not coming", "", "", p)); return rows; }
 function changed() { dirty = true; try { localStorage.setItem(LS, JSON.stringify(D)); } catch (e) {} clearTimeout(saveT); saveT = setTimeout(save, 1200); paint(); }
 async function save() {
   if (!dirty || !canEdit()) return; if (!OFFICER.token) { msg = t("errAuth"); return paint(); }
@@ -185,6 +199,12 @@ function onClick(e) {
   if (b.dataset.view) { view = b.dataset.view; return paint(); }
   if (b.id === "cb_copyby") return copy(`${t("hd")}: ${view === "def" ? "garrison" : "attack"} order\n` + listTxt(poolNow().slice().sort(cmp(view))));
   if (b.id === "cb_copyall") { const A = assign(); return copy([t("hd"), ...P.groups.map((g, i) => groupTxt(g, A.res[i])), ...(A.rest.length ? [`Not in a group (${A.rest.length})\n${listTxt(A.rest)}`] : [])].join("\n\n")); }
+  if (b.id === "cb_tsv") return copy(table().map((r) => r.join("\t")).join("\n"));
+  if (b.id === "cb_csv") { const csv = "\ufeff" + table().map((r) => r.map((c) => /[",\n]/.test(String(c)) ? '"' + String(c).replace(/"/g, '""') + '"' : c).join(",")).join("\r\n"), a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "castle-groups.csv"; document.body.appendChild(a); a.click(); a.remove(); return; }
+  if (ed && b.id === "cb_pnew") { const B = box(), n = { id: newId(), name: "", groups: [], out: [] }; B.plans.push(n); B.cur = n.id; sel = null; return changed(); }
+  if (ed && b.id === "cb_pdup") { const B = box(), n = JSON.parse(JSON.stringify(P)); n.id = newId(); n.name = (planName(P, B.plans.indexOf(P)) + " 2").slice(0, 40); B.plans.push(n); B.cur = n.id; sel = null; return changed(); }
+  if (ed && b.id === "cb_pdel") { if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = t("delSure"); b.classList.add("on"); return; } const B = box(); B.plans = B.plans.filter((p) => p.id !== B.cur); B.cur = ""; sel = null; return changed(); }
   const gEl = b.closest(".cb-g[data-g]"), gi = gEl ? +gEl.dataset.g : -1, g = gi >= 0 ? P.groups[gi] : null;
   if (g && b.dataset.act === "copy") return copy(groupTxt(g, assign().res[gi]));
   if (b.dataset.p) { if (!ed) return; sel = sel === b.dataset.p ? null : b.dataset.p; return paint(); }
@@ -202,6 +222,8 @@ function onClick(e) {
   if (b.dataset.act === "del") { if (!b.dataset.sure) { b.dataset.sure = "1"; b.textContent = t("delSure"); b.classList.add("on"); return; } P.groups.splice(gi, 1); return changed(); }
 }
 function onChange(e) {
+  if (e.target.id === "cb_plan") { box().cur = e.target.value; sel = null; msg = ""; try { localStorage.setItem(LS + "-cur-" + mkey(), e.target.value); } catch (x) {} return paint(); }   // which plan is open is this device's own choice
+  if (e.target.id === "cb_pname" && canEdit()) { plan().name = e.target.value.trim().slice(0, 40); return changed(); }
   const f = e.target.dataset && e.target.dataset.f, gEl = e.target.closest(".cb-g[data-g]"); if (!f || !gEl || !canEdit()) return; const g = plan().groups[+gEl.dataset.g]; if (!g) return;
   if (f === "name") g.name = e.target.value.trim().slice(0, 40);
   if (f === "cap") g.cap = Math.max(0, Math.min(999, Math.floor(+e.target.value || 0)));
