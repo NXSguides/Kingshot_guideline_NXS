@@ -66,11 +66,12 @@ await must("edit: the box has its own 🌐 tick (off), saving asks for no transl
   await page.click("#bd_first [data-save]"); await page.waitForTimeout(500); if (!EDITS.length || EDITS.at(-1).tx !== false || EDITS.at(-1).txc !== 1) return false; if (!(await page.$("#bd_first [data-edold] [data-retx]"))) return false;
   await page.click("#bd_first [data-edit]"); await page.waitForTimeout(300); await page.check("#bd_first [data-edtx]"); await page.click("#bd_first [data-save]"); await page.waitForTimeout(500);
   return EDITS.at(-1).tx === true && EDITS.at(-1).txc === 1 && !(await page.$("#bd_first [data-edold]")); });
+// since 2026-12-20 a name comes from the 👥 table when the person is on it (this test logs in with an id the table knows under another name than the stand-in gives)
 await must("to decide: add two lines, tick one (1/2 + who), note a result, edit a line, remove the other (twice); a line in another language gets 🌐 and is translated", async () => {
   for (const x of ["L2 time", "Who coordinates"]) { await page.fill("#bd_chkNew", x); await page.click("#bd_chkAdd button"); await page.waitForTimeout(400); }
   if ((await page.$$("#bd_chk .bd-ck")).length !== 2) return false;
   await page.check("#bd_chk .bd-ck:nth-of-type(1) [data-cktick]"); await page.waitForTimeout(500);
-  if (!/1\/2/.test(await txt("#bd_chk h3")) || !/Smoke/.test(await txt("#bd_chk .bd-ck.on .bd-ckmeta"))) return false;
+  if (!/1\/2/.test(await txt("#bd_chk h3")) || !/Smoke|Sparrow/.test(await txt("#bd_chk .bd-ck.on .bd-ckmeta"))) return false;
   await page.click("#bd_chk .bd-ck.on [data-cknote]"); await page.fill("#bd_chk [data-cknote-in]", "stays 02:00 UTC"); await page.press("#bd_chk [data-cknote-in]", "Enter"); await page.waitForTimeout(500);
   if (!/stays 02:00 UTC/.test(await txt("#bd_chk .bd-cknote"))) return false;
   await page.click("#bd_chk .bd-ck.on [data-ckedit]"); await page.fill("#bd_chk [data-ckedit-in]", "L2 time"); await page.press("#bd_chk [data-ckedit-in]", "Enter"); await page.waitForTimeout(400);

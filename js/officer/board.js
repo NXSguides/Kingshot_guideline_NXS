@@ -180,10 +180,11 @@ function bodyHtml(p) {
   const rest = ids.filter((id) => !used.has(id));
   return `<div class="bd-text">${h}</div>${rest.length ? `<div class="bd-pics">${rest.map(picTag).join("")}</div>` : ""}`.replace(/<div class="bd-text"><\/div>/g, "");
 }
-const userName = (id) => { const u = users.find((x) => x.id === id) || (OFFICER.me() && OFFICER.me().id === id ? OFFICER.me() : null) || (cur && cur.posts.map((p) => p.by).find((b) => b.id === id)) || ((OFFICER.perms && OFFICER.perms.users) || {})[id]; return u ? u.name : "?"; };
+const userName = (id) => { const u = ((OFFICER.perms && OFFICER.perms.users) || {})[id] || users.find((x) => x.id === id) || (OFFICER.me() && OFFICER.me().id === id ? OFFICER.me() : null) || (cur && cur.posts.map((p) => p.by).find((b) => b.id === id)) || ((OFFICER.perms && OFFICER.perms.users) || {})[id]; return u ? u.name : "?"; };
 /* (pw-… = old shared-password logins, switched off — never listed) */
 /* people to pick from: everyone who used the board + the 👥 officer table (names there are set by admins) */
-const others = () => { const m = new Map(users.map((u) => [u.id, u])); for (const [id, u] of Object.entries((OFFICER.perms && OFFICER.perms.users) || {})) if (!m.has(id)) m.set(id, { id, name: u.name, avatar: "" }); return [...m.values()].filter((u) => !/^pw-/.test(u.id) && (!OFFICER.me() || u.id !== OFFICER.me().id)).sort((a, b) => a.name.localeCompare(b.name)); };
+const others = () => { const pu = (OFFICER.perms && OFFICER.perms.users) || {}, m = new Map(users.map((u) => [u.id, pu[u.id] && pu[u.id].name ? { ...u, name: pu[u.id].name } : u]));   // the 👥 table's name wins (a rename there shows here at once)
+  for (const [id, u] of Object.entries(pu)) if (!m.has(id)) m.set(id, { id, name: u.name, avatar: "" }); return [...m.values()].filter((u) => !/^pw-/.test(u.id) && (!OFFICER.me() || u.id !== OFFICER.me().id)).sort((a, b) => a.name.localeCompare(b.name)); };
 async function api(op, extra = {}) {
   const r = await fetch(AUTH_API + "/board", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...OFFICER.authBody(), lang, op, ...(OFFICER.previewAs ? { as: OFFICER.previewAs } : {}), ...(firstCall ? { first: true } : {}), ...(op === "list" ? { rxSince: rxSeen() } : {}), ...extra }) });
   const j = await r.json().catch(() => ({ error: "network" }));

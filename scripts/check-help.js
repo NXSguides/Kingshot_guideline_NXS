@@ -246,6 +246,7 @@ const FEATURES = [
   ["Site: top buttons", /↻ refresh/, /si03:/],
   ["Site: install the app", /install-app/, /inst1:/],
   ["Map: download banner coordinates", /Download banner coordinates/, /mp33:/],
+  ["Board: the @ / Assign list is the 👥 table", /offered under @ and 📋 Assign are the ones on the 👥 officer table/, /the list is the 👥 officer table/],
   ["Castle Battle groups (by troop level, leaders, auto-fill)", /CASTLE BATTLE GROUPS tab \(officer-x7k2p9\.html#cb/, /cb02:/],
   ["Blacklist (All Out): location + shield every 15 min", /BLACKLIST \(officer-x7k2p9\.html#hunt/, /hn01:/],
   ["Blacklist: shield timer (follow ⏰)", /shield timer/, /hn05:/],
