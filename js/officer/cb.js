@@ -171,12 +171,11 @@ function paint() {
 function groupTxt(g, list) { const L = g.leader && BY.get(g.leader);
   return `${g.name || "Group"} — ${g.kind === "def" ? "garrison" : "attack"}${L ? ` — ${t("ldr")}: ${L.name}` : ""} (${list.length})\n${listTxt(list)}`; }
 
-/* the open plan as rows, for a sheet: one player per row */
-function table() { const P = plan(), A = assign(), rows = [["Group", "Role", "Leader", "Level", "Player", "Alliance", "Infantry", "Cavalry", "Archers", "By hand"]];
-  const row = (gn, role, ld, p, pin) => [gn, role, ld, p.top ? lvTxt(p.top) : "?", p.name, p.al, ...KINDS.map((k) => p.lv[k] ? lvTxt(p.lv[k]) : "?"), pin ? "yes" : ""];
-  P.groups.forEach((g, i) => { const L = g.leader && BY.get(g.leader), gn = g.name || "#" + (i + 1), role = g.kind === "def" ? "garrison" : "attack";
-    if (L) rows.push(row(gn, role, "leader", L)); for (const p of A.res[i]) rows.push(row(gn, role, L ? L.name : "", p, A.pins.has(p.id))); });
-  for (const p of A.rest) rows.push(row("Not in a group", "", "", p)); for (const p of A.out) rows.push(row("Not coming", "", "", p)); return rows; }
+/* the open plan as a sheet, the way the officers lay such lists out by hand (Sherry 2026-12-20: "simpler — which group, the leader, the joiners"):
+   one COLUMN per group — its name, then the leader, then the joiners below, each as [alliance]name. Nothing else. */
+function table() { const P = plan(), A = assign(), nm = (p) => (p.al ? "[" + p.al + "]" : "") + p.name;
+  const cols = P.groups.map((g, i) => { const L = g.leader && BY.get(g.leader); return [g.name || "TEAM " + (i + 1), L ? nm(L) : "", ...A.res[i].map(nm)]; });
+  const h = Math.max(0, ...cols.map((c) => c.length)); return Array.from({ length: h }, (_, r) => cols.map((c) => c[r] || "")); }
 function changed() { dirty = true; try { localStorage.setItem(LS, JSON.stringify(D)); } catch (e) {} clearTimeout(saveT); saveT = setTimeout(save, 1200); paint(); }
 async function save() {
   if (!dirty || !canEdit()) return; if (!OFFICER.token) { msg = t("errAuth"); return paint(); }
