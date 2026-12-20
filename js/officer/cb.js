@@ -1,20 +1,20 @@
 /* NXS officer page — 🏰 Castle Battle groups (registers OFFICER_PAGES.cb; its own tab, open to whoever may open 📊 Roster — it is roster data).
    Sherry 2026-12-20: sort everyone by TROOP LEVEL and split them into groups under chosen leaders, for our own kingdom's Castle Battle
-   (our two alliances) and for the KvK Castle Battle (the whole kingdom).
+   (one alliance at a time: NXS or nxs, as picked at the top) and for the KvK Castle Battle (the whole kingdom).
    · A person's group level = the HIGHEST of their three troop types (T1–T10, TG1–TG5), as fetched. Nothing is worked out: no strength, no rating.
    · Inside a level: infantry level first; then archers for an attack group, cavalry for a garrison group; then the third type.
    · People whose three types are the same are listed by name only; the others get the types that are lower written after the name.
    · A group = a leader + the levels it takes (in order) + how many. Groups fill from the top one down; what is left goes to the next group.
      A person can be put into a group, or taken out of the battle, by hand.
    Data: the two roster files (every member) and, for KvK, the 🔭 Scout file's kingdom #2189 (its top players by Migrant Score and by Power).
-   Saved (encrypted) in data/castle-groups-x7k2p9.json: { v: 1, modes: { own: Plan, kvk: Plan }, by, at }, Plan = { groups: [{ id, name, leader, kind, take: [level…], cap, pins: [id…] }], out: [id…] }. */
+   Saved (encrypted) in data/castle-groups-x7k2p9.json: { v: 1, modes: { own: Plan (NXS), ownf: Plan (nxs), kvk: Plan }, by, at }, Plan = { groups: [{ id, name, leader, kind, take: [level…], cap, pins: [id…] }], out: [id…] }. */
 (function () {
 const $ = (id) => document.getElementById(id), esc = OFFICER.util.esc;
 const FILE = "data/castle-groups-x7k2p9.json", OUR_KID = 2189, LS = "nxs-cb-v1";
 const KINDS = ["inf", "cav", "arc"], SRC = { inf: "infantry", cav: "cavalry", arc: "archer" }, ICON = { inf: "🛡️", cav: "🐎", arc: "🏹" }, EN = { inf: "Inf", cav: "Cav", arc: "Arc" };
 const T = {
   en: { title: "🏰 Castle Battle groups", intro: "Everyone sorted by troop level, and split into groups under the leaders you pick. The level is the highest of a player's three troop types, as fetched.",
-    own: "Our kingdom's Castle Battle", kvk: "KvK Castle Battle", ownN: "Our two alliances: {n} players.", kvkN: "Our two alliances + the kingdom's top players from 🔭 Scout: {n} players.", noScout: "The 🔭 Scout file has no kingdom #2189 yet, so only our two alliances are listed.",
+    own: "Our kingdom's Castle Battle", kvk: "KvK Castle Battle", ownN: "{a} members: {n} players. Switch NXS | nxs at the top for the other alliance.", kvkN: "Our two alliances + the kingdom's top players from 🔭 Scout: {n} players.", noScout: "The 🔭 Scout file has no kingdom #2189 yet, so only our two alliances are listed.",
     byT: "📋 By troop level", atk: "⚔️ Attack", def: "🛡️ Garrison", atkTip: "Infantry first, then archers", defTip: "Infantry first, then cavalry", same: "all three the same", none: "No troop level fetched",
     grT: "👥 Groups", grNote: "Groups fill from the top one down: each takes the levels ticked, best sorted first, until it is full. Whoever is left goes to the next group. Tap a name to move that player by hand.",
     add: "➕ Add a group", gName: "Group name", leader: "Leader", noLeader: "— pick a leader —", takes: "Takes", cap: "How many", capPh: "no limit", del: "🗑", delSure: "Delete?", up: "▲", down: "▼",
@@ -23,7 +23,7 @@ const T = {
     saving: "Saving…", saved: "Saved ✓", errAuth: "⚠️ Not saved: your login cannot save. Log in again.", errNet: "⚠️ Not saved: no connection. It is kept on this device and saved at the next change.", ro: "👁️ View only: you can look, not change.", locked: "🔒 Officer data is locked. Log in first.",
     hd: "Castle Battle groups", ldr: "leader", lv: { inf: "Infantry", cav: "Cavalry", arc: "Archers" } },
   zh: { title: "🏰 城堡戰分組", intro: "把大家照兵種等級排好，再分到你選的隊長底下。等級取每個人三個兵種裡最高的那個，照抓到的資料。",
-    own: "我們王國的城堡戰", kvk: "KvK 城堡戰", ownN: "我們兩個聯盟：{n} 人。", kvkN: "我們兩個聯盟＋🔭 偵察抓到的王國前段玩家：{n} 人。", noScout: "🔭 偵察檔裡還沒有 #2189 王國，所以只列我們兩個聯盟。",
+    own: "我們王國的城堡戰", kvk: "KvK 城堡戰", ownN: "{a} 的成員：{n} 人。另一個聯盟用最上面的 NXS | nxs 切換。", kvkN: "我們兩個聯盟＋🔭 偵察抓到的王國前段玩家：{n} 人。", noScout: "🔭 偵察檔裡還沒有 #2189 王國，所以只列我們兩個聯盟。",
     byT: "📋 照兵種等級", atk: "⚔️ 攻擊", def: "🛡️ 駐防", atkTip: "先看步兵，再看弓兵", defTip: "先看步兵，再看騎兵", same: "三種都一樣", none: "沒抓到兵種等級",
     grT: "👥 分組", grNote: "由上到下依序填：每組拿它勾的等級，排前面的先進，滿了為止；剩下的人給下一組。點名字可以手動把人移到別組。",
     add: "➕ 新增一組", gName: "組名", leader: "隊長", noLeader: "— 選隊長 —", takes: "收", cap: "人數", capPh: "不限", del: "🗑", delSure: "刪除？", up: "▲", down: "▼",
@@ -32,7 +32,7 @@ const T = {
     saving: "儲存中…", saved: "已儲存 ✓", errAuth: "⚠️ 沒存到：你的登入不能儲存，請重新登入。", errNet: "⚠️ 沒存到：連不上。先留在這台裝置，下次改動時再存。", ro: "👁️ 只能看，不能改。", locked: "🔒 幹部資料還沒解鎖，請先登入。",
     hd: "Castle Battle groups", ldr: "leader", lv: { inf: "步兵", cav: "騎兵", arc: "弓兵" } },
   pt: { title: "🏰 Grupos da Batalha do Castelo", intro: "Todos ordenados pelo nível das tropas e divididos em grupos sob os líderes escolhidos. O nível é o mais alto dos três tipos de tropa do jogador, como foi buscado.",
-    own: "Batalha do Castelo do nosso reino", kvk: "Batalha do Castelo do KvK", ownN: "As nossas duas alianças: {n} jogadores.", kvkN: "As nossas duas alianças + os melhores do reino no 🔭 Scout: {n} jogadores.", noScout: "O arquivo do 🔭 Scout ainda não tem o reino #2189, então só aparecem as nossas duas alianças.",
+    own: "Batalha do Castelo do nosso reino", kvk: "Batalha do Castelo do KvK", ownN: "Membros de {a}: {n} jogadores. Troque NXS | nxs no topo para a outra aliança.", kvkN: "As nossas duas alianças + os melhores do reino no 🔭 Scout: {n} jogadores.", noScout: "O arquivo do 🔭 Scout ainda não tem o reino #2189, então só aparecem as nossas duas alianças.",
     byT: "📋 Por nível de tropa", atk: "⚔️ Ataque", def: "🛡️ Guarnição", atkTip: "Infantaria primeiro, depois arqueiros", defTip: "Infantaria primeiro, depois cavalaria", same: "os três iguais", none: "Nível de tropa não buscado",
     grT: "👥 Grupos", grNote: "Os grupos enchem de cima para baixo: cada um pega os níveis marcados, os primeiros da ordem antes, até encher. Quem sobra vai para o grupo seguinte. Toque num nome para mover o jogador à mão.",
     add: "➕ Adicionar grupo", gName: "Nome do grupo", leader: "Líder", noLeader: "— escolha um líder —", takes: "Recebe", cap: "Quantos", capPh: "sem limite", del: "🗑", delSure: "Apagar?", up: "▲", down: "▼",
@@ -41,7 +41,7 @@ const T = {
     saving: "Salvando…", saved: "Salvo ✓", errAuth: "⚠️ Não salvo: o seu login não pode salvar. Entre de novo.", errNet: "⚠️ Não salvo: sem conexão. Fica neste aparelho e é salvo na próxima mudança.", ro: "👁️ Só leitura: você pode ver, não mudar.", locked: "🔒 Os dados dos oficiais estão bloqueados. Entre primeiro.",
     hd: "Castle Battle groups", ldr: "leader", lv: { inf: "Infantaria", cav: "Cavalaria", arc: "Arqueiros" } },
   ar: { title: "🏰 مجموعات معركة القلعة", intro: "الجميع مرتّبون حسب مستوى القوات ومقسّمون إلى مجموعات تحت القادة الذين تختارهم. المستوى هو الأعلى بين أنواع قوات اللاعب الثلاثة كما جُلب.",
-    own: "معركة القلعة في مملكتنا", kvk: "معركة القلعة في KvK", ownN: "تحالفانا: {n} لاعبًا.", kvkN: "تحالفانا + أفضل لاعبي المملكة من 🔭 الاستطلاع: {n} لاعبًا.", noScout: "ملف 🔭 الاستطلاع لا يحتوي المملكة #2189 بعد، لذلك يظهر تحالفانا فقط.",
+    own: "معركة القلعة في مملكتنا", kvk: "معركة القلعة في KvK", ownN: "أعضاء {a}: {n} لاعبًا. بدّل NXS | nxs في الأعلى للتحالف الآخر.", kvkN: "تحالفانا + أفضل لاعبي المملكة من 🔭 الاستطلاع: {n} لاعبًا.", noScout: "ملف 🔭 الاستطلاع لا يحتوي المملكة #2189 بعد، لذلك يظهر تحالفانا فقط.",
     byT: "📋 حسب مستوى القوات", atk: "⚔️ هجوم", def: "🛡️ حامية", atkTip: "المشاة أولًا ثم الرماة", defTip: "المشاة أولًا ثم الفرسان", same: "الثلاثة متساوية", none: "لم يُجلب مستوى القوات",
     grT: "👥 المجموعات", grNote: "تُملأ المجموعات من الأعلى إلى الأسفل: كل مجموعة تأخذ المستويات المحددة، الأوائل في الترتيب أولًا، حتى تمتلئ. من يبقى يذهب إلى المجموعة التالية. اضغط اسمًا لنقل اللاعب يدويًا.",
     add: "➕ إضافة مجموعة", gName: "اسم المجموعة", leader: "القائد", noLeader: "— اختر قائدًا —", takes: "تأخذ", cap: "العدد", capPh: "بلا حد", del: "🗑", delSure: "حذف؟", up: "▲", down: "▼",
@@ -50,7 +50,7 @@ const T = {
     saving: "جارٍ الحفظ…", saved: "تم الحفظ ✓", errAuth: "⚠️ لم يُحفظ: تسجيل دخولك لا يسمح بالحفظ. سجّل الدخول مجددًا.", errNet: "⚠️ لم يُحفظ: لا اتصال. يبقى على هذا الجهاز ويُحفظ عند التغيير التالي.", ro: "👁️ للعرض فقط: يمكنك المشاهدة لا التعديل.", locked: "🔒 بيانات الضباط مقفلة. سجّل الدخول أولًا.",
     hd: "Castle Battle groups", ldr: "leader", lv: { inf: "المشاة", cav: "الفرسان", arc: "الرماة" } },
   ko: { title: "🏰 성 전투 조 편성", intro: "모두를 부대 레벨로 정렬하고, 고른 리더 아래 조로 나눠요. 레벨은 세 병종 중 가장 높은 것을 가져온 그대로 써요.",
-    own: "우리 왕국의 성 전투", kvk: "KvK 성 전투", ownN: "우리 두 연맹: {n}명.", kvkN: "우리 두 연맹 + 🔭 정찰의 왕국 상위 플레이어: {n}명.", noScout: "🔭 정찰 파일에 #2189 왕국이 아직 없어서 우리 두 연맹만 보여요.",
+    own: "우리 왕국의 성 전투", kvk: "KvK 성 전투", ownN: "{a} 멤버: {n}명. 다른 연맹은 위의 NXS | nxs로 바꾸세요.", kvkN: "우리 두 연맹 + 🔭 정찰의 왕국 상위 플레이어: {n}명.", noScout: "🔭 정찰 파일에 #2189 왕국이 아직 없어서 우리 두 연맹만 보여요.",
     byT: "📋 부대 레벨별", atk: "⚔️ 공격", def: "🛡️ 주둔", atkTip: "보병 먼저, 그다음 궁병", defTip: "보병 먼저, 그다음 기병", same: "세 병종 동일", none: "부대 레벨을 못 가져옴",
     grT: "👥 조", grNote: "조는 위에서부터 채워요: 각 조가 체크한 레벨을 정렬 순서대로 받고, 다 차면 멈춰요. 남은 사람은 다음 조로 가요. 이름을 누르면 직접 옮길 수 있어요.",
     add: "➕ 조 추가", gName: "조 이름", leader: "리더", noLeader: "— 리더 선택 —", takes: "받는 레벨", cap: "인원", capPh: "제한 없음", del: "🗑", delSure: "삭제?", up: "▲", down: "▼",
@@ -64,11 +64,16 @@ const t = (k) => (T[lang] && T[lang][k]) ?? T.en[k];
 const b64u8 = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
 const u8b64 = (str) => { const u = new TextEncoder().encode(str); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(s); };
 
-let PEOPLE = { own: [], kvk: [] }, BY = new Map(), hasScout = false, loaded = false;
+let PEOPLE = { own: [], ownf: [], kvk: [] }, BY = new Map(), hasScout = false, loaded = false;
 let D = { v: 1, modes: { own: { groups: [], out: [] }, kvk: { groups: [], out: [] } } };
 let mode = "own", view = "atk", sel = null, msg = "", saveT = null, dirty = false;
 const canEdit = () => OFFICER.can("ranking", "edit");
-const plan = () => { const m = D.modes[mode] = D.modes[mode] || { groups: [], out: [] }; m.groups = m.groups || []; m.out = m.out || []; return m; };
+/* "Our kingdom's Castle Battle" is ONE alliance's list — the one picked at the top (NXS | nxs), each with its own groups (Sherry 2026-12-20: "you mixed nxs in").
+   Only the KvK list has both alliances plus the kingdom's players. */
+const isF = () => OFFICER.who() === "f";
+const mkey = () => mode === "kvk" ? "kvk" : isF() ? "ownf" : "own";
+const poolNow = () => mode === "kvk" ? PEOPLE.kvk : isF() ? PEOPLE.ownf : PEOPLE.own;
+const plan = () => { const k = mkey(), m = D.modes[k] = D.modes[k] || { groups: [], out: [] }; m.groups = m.groups || []; m.out = m.out || []; return m; };
 
 /* one troop type's level as a number: T1–T10 = 1–10, TG1–TG5 = 11–15 (a Truegold level sits on top of the tier) */
 const lvNum = (x) => !x ? 0 : +x.truegold_level > 0 ? 10 + (+x.truegold_level) : (+x.tier || 0);
@@ -86,7 +91,7 @@ async function load() {
   for (const [r, al] of [[r1, "NXS"], [r2, "nxs"]]) for (const m of (r && r.members) || []) { const p = person(m, al); if (!seen.has(p.id)) { seen.add(p.id); own.push(p); } }
   const kd = sc && sc.kingdoms && sc.kingdoms[OUR_KID], kvk = own.slice(); hasScout = !!(kd && (kd.players || []).length);
   for (const m of (kd && kd.players) || []) { const p = person(m, m.alliance || ""); if (!seen.has(p.id)) { seen.add(p.id); kvk.push(p); } }
-  PEOPLE = { own, kvk }; BY = new Map(kvk.map((p) => [p.id, p]));
+  PEOPLE = { own: own.filter((p) => p.al === "NXS"), ownf: own.filter((p) => p.al === "nxs"), kvk }; BY = new Map(kvk.map((p) => [p.id, p]));
   let d = null;
   try { const f = OFFICER.token ? await OFFICER.gh("GET", FILE, null, OFFICER.token) : null; d = f ? await OfficerData.open(JSON.parse(b64u8(f.content))) : null; } catch (e) {}
   if (!d) { try { d = await OfficerData.fetchJson(FILE); } catch (e) {} }
@@ -97,7 +102,7 @@ async function load() {
 
 /* who ends up where: hand-placed people first, then each group in order takes its levels until it is full */
 function assign() {
-  const P = plan(), pool = PEOPLE[mode], ids = new Set(pool.map((p) => p.id)), out = new Set(P.out.filter((id) => ids.has(id)));
+  const P = plan(), pool = poolNow(), ids = new Set(pool.map((p) => p.id)), out = new Set(P.out.filter((id) => ids.has(id)));
   const used = new Set(P.groups.map((g) => g.leader).filter(Boolean)), res = P.groups.map(() => []), pins = new Set();
   P.groups.forEach((g, i) => { for (const id of g.pins || []) if (ids.has(id) && !used.has(id) && !out.has(id)) { used.add(id); pins.add(id); res[i].push(BY.get(id)); } });
   P.groups.forEach((g, i) => { const take = new Set(g.take || []), room = +g.cap > 0 ? +g.cap - res[i].length : Infinity; if (!take.size || room <= 0) return;
@@ -126,14 +131,14 @@ function paint() {
   const el = $("cb_root"); if (!el) return;
   if (!(window.OfficerData && OfficerData.ready && OfficerData.ready())) { el.innerHTML = `<div class="card muted">${esc(t("locked"))}</div>`; return; }
   if (!loaded) { el.innerHTML = `<div class="card muted">…</div>`; return; }
-  const P = plan(), pool = PEOPLE[mode], ed = canEdit(), A = assign(), all = pool.slice().sort(cmp(view));
+  const P = plan(), pool = poolNow(), ed = canEdit(), A = assign(), all = pool.slice().sort(cmp(view));
   const lvs = [...new Set(pool.map((p) => p.top))].sort((a, b) => b - a);
   const kindBtns = (cur, attr) => ["atk", "def"].map((k) => `<button type="button" class="btn small${cur === k ? " on" : ""}" ${attr}="${k}" title="${esc(t(k + "Tip"))}"${attr !== "data-view" && !ed ? " disabled" : ""}>${esc(t(k))}</button>`).join("");
   const opts = (cur) => `<option value="">${esc(t("noLeader"))}</option>` + all.map((p) => `<option value="${esc(p.id)}"${cur === p.id ? " selected" : ""}>${esc(p.name)}${p.al ? " [" + esc(p.al) + "]" : ""} · ${esc(KINDS.map((k) => lvTxt(p.lv[k])).join("/"))}</option>`).join("");
   const sp = sel && BY.get(sel);
   el.innerHTML = `
     <div class="card"><div class="row cb-modes">${["own", "kvk"].map((m) => `<button type="button" class="btn${mode === m ? " on" : ""}" data-mode="${m}">${esc(t(m))}</button>`).join("")}</div>
-      <div class="muted cb-n">${esc(t(mode + "N").replace("{n}", pool.length))}${mode === "kvk" && !hasScout ? " " + esc(t("noScout")) : ""}</div>
+      <div class="muted cb-n">${esc(t(mode + "N").replace("{n}", pool.length).replace("{a}", isF() ? "nxs" : "NXS"))}${mode === "kvk" && !hasScout ? " " + esc(t("noScout")) : ""}</div>
       ${ed ? "" : `<div class="mv-warn" style="margin-top:8px">${esc(t("ro"))}</div>`}<div class="muted cb-msg" id="cb_msg">${esc(msg)}</div></div>
     <div class="card" id="cb_groups"><h2>${esc(t("grT"))}</h2><div class="muted cb-note">${esc(t("grNote"))}</div>
       ${P.groups.map((g, i) => { const L = g.leader && BY.get(g.leader), n = A.res[i].length;
@@ -178,7 +183,7 @@ function onClick(e) {
   const b = e.target.closest("button"); if (!b) return; const P = plan(), ed = canEdit();
   if (b.dataset.mode) { mode = b.dataset.mode; sel = null; msg = ""; return paint(); }
   if (b.dataset.view) { view = b.dataset.view; return paint(); }
-  if (b.id === "cb_copyby") return copy(`${t("hd")}: ${view === "def" ? "garrison" : "attack"} order\n` + listTxt(PEOPLE[mode].slice().sort(cmp(view))));
+  if (b.id === "cb_copyby") return copy(`${t("hd")}: ${view === "def" ? "garrison" : "attack"} order\n` + listTxt(poolNow().slice().sort(cmp(view))));
   if (b.id === "cb_copyall") { const A = assign(); return copy([t("hd"), ...P.groups.map((g, i) => groupTxt(g, A.res[i])), ...(A.rest.length ? [`Not in a group (${A.rest.length})\n${listTxt(A.rest)}`] : [])].join("\n\n")); }
   const gEl = b.closest(".cb-g[data-g]"), gi = gEl ? +gEl.dataset.g : -1, g = gi >= 0 ? P.groups[gi] : null;
   if (g && b.dataset.act === "copy") return copy(groupTxt(g, assign().res[gi]));
@@ -207,6 +212,7 @@ function applyTexts() { if ($("cb_title")) { $("cb_title").textContent = t("titl
 async function init() {
   applyTexts(); const el = $("cb_root"); if (!el) return; el.addEventListener("click", onClick); el.addEventListener("change", onChange);
   paint(); if (!(window.OfficerData && OfficerData.ready && OfficerData.ready())) return;
+  OFFICER.whoLoaded.cb = OFFICER.who();   // switching NXS | nxs at the top starts the page over, like the other pages kept per alliance
   await load(); paint();
 }
 function setLang(l) { lang = l; applyTexts(); paint(); }
