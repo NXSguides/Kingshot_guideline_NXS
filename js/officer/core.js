@@ -141,7 +141,7 @@ try { const v = localStorage.getItem("nxs-plan-by"); if (v && / · 📍/.test(v)
 OFFICER.OWNER = "1547403844374368327";   // Sparrow: always admin, can't be demoted or removed (so nobody can lock everyone out)
 OFFICER.ADMINS = [];                       // filled from the table (admin: true) by loadPerms
 OFFICER.PERMS_TRIAL = false;   // 2026-10-16: the login system is live — the 👥 table decides   // the 👥 table is kept and editable, but not enforced yet (set false when the login system goes live)
-OFFICER.PERM_TABS = ["events", "board", "map", "plan", "ranking", "attend", "post", "watch", "views", "move", "hunt", "attack", "tr", "research"];   // 🧳 tr: Kingdom Transfer list (2026-11-08), nobody by default
+OFFICER.PERM_TABS = ["events", "board", "map", "plan", "ranking", "attend", "post", "watch", "views", "move", "hunt", "attack", "cb", "tr", "research"];   // 🏰 cb: Castle Battle groups (2026-12-20), everyone looks by default · 🧳 tr: Kingdom Transfer list (2026-11-08), nobody by default
 /* 🔬 one permission for all research reports (Sherry 2026-11-04). Older tables still have one key per report: until "research" is set, the best of those counts. */
 OFFICER.RESEARCH = ["iv", "growth", "hr", "ms", "bh", "bearplan", "vv", "rg", "tb", "ls", "ma", "gn"];
 /* 🐻 one Bear page (Sherry 2026-11-11): the members' report (#bh) and the officers' reports (#bearplan?r=…) share this row of chips; the
@@ -154,7 +154,7 @@ OFFICER.bearChips = (cur, lang) => { if (!(OFFICER.can && OFFICER.can("bearplan"
   return `<nav class="rs-chips">${Object.entries(OFFICER.BEAR_REPORTS).map(([k, n]) => `<a href="#${k === "score" ? "bh" : "bearplan?r=" + k}"${k === cur ? ' class="on"' : ""}>${n[i]}</a>`).join("")}</nav>`; };
 const LVR = { none: 0, view: 1, edit: 2 };
 OFFICER.researchLevel = (p) => { if (!p) return "none"; if (p.research) return p.research; let b = "none"; for (const k of OFFICER.RESEARCH) if ((LVR[p[k]] || 0) > LVR[b]) b = p[k]; return b; };   // 🚚 move: nobody by default (admins always)
-OFFICER.VIEW_TABS = ["events", "board", "map"];
+OFFICER.VIEW_TABS = ["events", "board", "map", "cb"];
 OFFICER.defaultPerms = () => Object.fromEntries(OFFICER.PERM_TABS.map((k) => [k, OFFICER.VIEW_TABS.includes(k) ? "view" : "none"]));   // new officer: Events, Board, Map — view only
 OFFICER.ADMIN_IDS = ["1547403844374368327", "1240788094672834623", "762827904341246013"];   // Sparrow, R5, Nia: always admins (same list in the Worker)
 const PERMS_LS = "nxs-perms-v1";
@@ -290,7 +290,6 @@ function whoTop() {
     st.className = "who-now who-" + w; st.innerHTML = `🏰 ${WN[OFFICER.lang] || WN.en} <b>${w === "f" ? "nxs" : "NXS"}</b>`; }
 }
 OFFICER.can = (tab, what = "view") => {
-  if (tab === "cb") tab = what === "view" ? "ws" : "ranking";   // 🏰 Castle Battle groups: every officer on the 👥 table may look (Sherry 2026-12-20: "open it to everyone"); changing them needs 📊 Roster edit
   const uid = OFFICER.previewAs || (OFFICER.user && OFFICER.user.id);
   if (tab === "perms") return OFFICER.isAdmin();
   if (tab === "ws") return OFFICER.isAdmin() || !!(uid && OFFICER.perms.users[uid]);   // 🗂️ every officer on the 👥 table has their own private workspace (2026-12-02)
@@ -298,7 +297,7 @@ OFFICER.can = (tab, what = "view") => {
   if (!uid) return false;                                             // only Discord logins get in now
   if (OFFICER.ADMINS.includes(uid) || OFFICER.ADMIN_IDS.includes(uid)) return true;
   const u = OFFICER.perms.users[uid], p = u && u.perms;
-  const lv = (tab === "research" || OFFICER.RESEARCH.includes(tab)) ? OFFICER.researchLevel(p) : (p && p[tab]) || "none";
+  const lv = (tab === "research" || OFFICER.RESEARCH.includes(tab)) ? OFFICER.researchLevel(p) : (p && p[tab]) || (tab === "cb" && u ? "view" : "none");   // 🏰 Castle Battle groups came after most officers were on the 👥 table: no setting yet = may look (Sherry 2026-12-20)
   return what === "edit" ? lv === "edit" : lv !== "none";
 };
 /* tab list + read-only look follow the rights (called after login, after a change on the 👥 tab, and when previewing) */

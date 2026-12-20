@@ -1,4 +1,4 @@
-/* NXS officer page — 🏰 Castle Battle groups (registers OFFICER_PAGES.cb; its own tab. Every officer may look (Sherry 2026-12-20); changing needs 📊 Roster edit).
+/* NXS officer page — 🏰 Castle Battle groups (registers OFFICER_PAGES.cb; its own tab. Its own column on the 👥 table: every officer may look by default (Sherry 2026-12-20), ✏️ lets them change).
    Sherry 2026-12-20: sort everyone by TROOP LEVEL and split them into groups under chosen leaders, for our own kingdom's Castle Battle
    (one alliance at a time: NXS or nxs, as picked at the top) and for the KvK Castle Battle (the whole kingdom).
    · A person's group level = the HIGHEST of their three troop types (T1–T10, TG1–TG5), as fetched. Nothing is worked out: no strength, no rating.
@@ -67,7 +67,7 @@ const u8b64 = (str) => { const u = new TextEncoder().encode(str); let s = ""; fo
 let PEOPLE = { own: [], ownf: [], kvk: [] }, BY = new Map(), hasScout = false, loaded = false;
 let D = { v: 1, modes: {} };
 let mode = "own", view = "atk", sel = null, msg = "", saveT = null, dirty = false;
-const canEdit = () => OFFICER.can("ranking", "edit");
+const canEdit = () => OFFICER.can("cb", "edit");
 /* "Our kingdom's Castle Battle" is ONE alliance's list — the one picked at the top (NXS | nxs), each with its own groups (Sherry 2026-12-20: "you mixed nxs in").
    Only the KvK list has both alliances plus the kingdom's players. */
 const isF = () => OFFICER.who() === "f";
