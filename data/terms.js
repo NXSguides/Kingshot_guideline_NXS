@@ -1961,5 +1961,42 @@ const TERMS = [
    ["—", "捕捉提醒", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Pet capture pop-up title."],
    ["—", "前往養成", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Pet capture pop-up button."]
   ]
+ },
+ {
+  "cat": "Hall of Glory collection (Chinese only, 2026-12-21)",
+  "note": "From Sherry's Chinese screenshots of the 榮耀典藏館說明 window (2026-12-21). EN name not seen yet. Other languages: —.",
+  "rows": [
+   ["—", "榮耀典藏館", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Cosmetics collection building; its info window is 榮耀典藏館說明."],
+   ["—", "榮耀典藏館說明", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Info window title."],
+   ["—", "永久裝扮", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Permanent cosmetic; collecting them adds collection points."],
+   ["—", "收藏積分", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Collection points."],
+   ["—", "典藏館等級", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Collection level, rises automatically with collection points."],
+   ["—", "典藏館等級獎勵", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Rewards claimed at each collection level."],
+   ["—", "常規裝扮積分", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Tab: points for regular cosmetics."],
+   ["—", "特殊裝扮積分", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Tab: points for special cosmetics (listed by series)."],
+   ["—", "永久行軍裝扮", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Regular cosmetic type: 10,800 collection points each (2026-12-21)."],
+   ["—", "永久城鎮裝扮", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Regular cosmetic type: 50,000 collection points each (2026-12-21)."],
+   ["—", "永久頭像框裝扮", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Regular cosmetic type: 1,000 collection points each (2026-12-21)."],
+   ["—", "永久名片裝扮", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Regular cosmetic type: 3,750 collection points each (2026-12-21)."],
+   ["—", "永久領主檔案裝扮", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Regular cosmetic type: 10,000 collection points each (2026-12-21)."],
+   ["—", "永久遷城裝扮", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Regular cosmetic type: 5,000 collection points each (2026-12-21)."],
+   ["—", "永久個人聊天裝扮", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Regular cosmetic type: 5,000 collection points each (2026-12-21)."],
+   ["—", "永久銘牌裝扮", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Regular cosmetic type: 1,000 collection points each (2026-12-21)."],
+   ["—", "永久傳說品質裝飾物", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Regular cosmetic type: 1,000 collection points each (2026-12-21)."],
+   ["—", "永久史詩品質裝飾物", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Regular cosmetic type: 250 collection points each (2026-12-21)."],
+   ["—", "永久動態表情裝扮", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Regular cosmetic type: 500 collection points each (2026-12-21)."],
+   ["—", "永久領主形象裝扮", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Regular cosmetic type: 150,000 collection points each (2026-12-21)."],
+   ["—", "永恆黑洞", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Special series cosmetic listed under 特殊裝扮積分 (points per item not captured yet)."],
+   ["—", "毀滅彗星", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Special series cosmetic listed under 特殊裝扮積分 (points per item not captured yet)."],
+   ["—", "永恆裂隙", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Special cosmetic listed under 特殊裝扮積分 (points per item not captured yet)."],
+   ["—", "命運召喚", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Special cosmetic listed under 特殊裝扮積分 (points per item not captured yet)."],
+   ["—", "永恆時空", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Special cosmetic listed under 特殊裝扮積分 (points per item not captured yet)."],
+   ["—", "王國遠征軍", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Special cosmetic listed under 特殊裝扮積分 (points per item not captured yet)."],
+   ["—", "龍眠王座", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Special decoration listed under 特殊裝扮積分 (points per item not captured yet)."],
+   ["—", "霜焰魔像", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Special decoration listed under 特殊裝扮積分 (points per item not captured yet)."],
+   ["—", "知識之庭", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Special decoration listed under 特殊裝扮積分 (points per item not captured yet)."],
+   ["—", "勝利之獅", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Special decoration listed under 特殊裝扮積分 (points per item not captured yet)."],
+   ["—", "劍心傳承", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Special decoration listed under 特殊裝扮積分 (points per item not captured yet)."]
+  ]
  }
 ];
