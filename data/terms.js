@@ -1905,5 +1905,32 @@ const TERMS = [
    ["Hall of Heroes", "英雄殿堂", "영웅의 전당", "Halle der Helden", "Temple des Héros", "Hall dos Heróis", "Kahraman Salonu", "Aula Pahlawan", "Зал героев", "หอฮีโร่", "قاعة الأبطال", "Sala de los héroes"],
    ["Deals", "超值活動", "초특가", "Angebote", "Offres", "Ofertas", "Teklifler", "Deals", "Предложения", "อีเวนต์สุดคุ้ม", "العروض", "Evento económico"]
   ]
+ },
+ {
+  "cat": "Ancient Trial (event, 2026-12-21)",
+  "note": "From Sherry's screenshots in zh, en, ko, de, fr, ar, ru, tr (2026-12-21). pt, id, th and es not seen yet: marked —.",
+  "rows": [
+   ["Ancient Trial", "遠古試煉", "고대 시련", "Uralte Prüfung", "Épreuve ancestrale", "—", "Kadim İmtihan", "—", "Испытание древних", "—", "الاختبار القديم", "—", "Event name (Events screen)."],
+   ["Ancient Keeper", "遠古守衛", "고대 경비병", "Uralter Wächter", "gardien ancestral", "—", "Kadim Muhafız", "—", "Хранитель древних", "—", "الحارس القديم", "—", "The boss you attack. DE seen inflected as 'den Uralten Wächter'."],
+   ["Deal Single-Challenge Damage:", "單次傷害達到：", "단일 피해 도달:", "Einzeltreffer-Schaden:", "Inflige des Dégâts en Une Attaque :", "—", "Tek Saldırı Hasarı Ver:", "—", "Нанести урон за один удар:", "—", "إلحاق ضرر بهجوم واحد:", "—", "Achievement target label."],
+   ["Achievement Rewards", "成就獎勵", "달성 보상", "Belohnungen für Erfolge", "Réussites", "—", "Başarı Ödülleri", "—", "Награды за достижения", "—", "مكافآت الإنجاز", "—", "Button on the event screen; same words in the rules (FR rules also 'Réussites')."],
+   ["Daily Challenges", "每日挑戰", "일일 도전", "Tägliche Herausf.", "Défis quotidiens", "—", "Günlük Mücadeleler", "—", "Ежедневные испытания", "—", "التحديات اليومية", "—", "Ancient Trial button (3/3). Not the same as the other 'Daily Challenges' row (今日剩餘挑戰次數). DE is cut short on screen."],
+   ["Rules Overview", "規則說明", "규칙 설명", "Regelübersicht", "Aperçu des Règles", "—", "Kurallar Özeti", "—", "Свод правил", "—", "نظرة عامة على القواعد", "—", "Rules window title."],
+   ["Deployment Rules", "出征規則", "출정 규칙", "Aufstellungsregeln", "Règles de déploiement", "—", "Konuşlandırma Kuralları", "—", "Правила отправления", "—", "قواعد النشر", "—", "Rules section header."],
+   ["Rewards", "獎勵規則", "보상 규칙", "Belohnungen", "Récompenses", "—", "Ödüller", "—", "Награды", "—", "المكافآت", "—", "Rules section header (ZH/KO say 'reward rules')."],
+   ["Wilderness", "野外", "야외", "Wildnis", "la nature", "—", "Yaban", "—", "глушь", "—", "البرية", "—", "As in 'appears at a random location in the Wilderness'. RU seen as 'в глуши' / 'в дикой местности'."],
+   ["Cross-Kingdom matchmaking", "跨王國配對", "크로스 왕국 매칭", "königreichsübergreifendes Matchmaking", "matchmaking inter-royaumes", "—", "Krallıklar Arası eşleştirme", "—", "подбор противников между королевствами", "—", "البحث عن خصم عبر الممالك", "—", "DE seen as 'am königreichsübergreifenden Matchmaking'; RU as 'в подборе противников между королевствами'."],
+   ["Damage Ranking", "傷害排行榜", "피해 랭킹", "Schadensrangliste", "classement de dégâts", "—", "Hasar Sıralaması", "—", "рейтинг по урону", "—", "تصنيف الضرر", "—"],
+   ["Truegold level", "黃金等級", "순금 레벨", "Echtgold-Level", "niv. d'or véritable", "—", "Hasaltın seviyesi", "—", "аурумный уровень", "—", "مستوى ذهب خالص", "—"],
+   ["deployment capacity", "部隊出征上限", "부대 출정 정원", "Einsatzkapazität", "capacité de déploiement", "—", "konuşlandırma kapasitesi", "—", "лимит вместимости отправлений", "—", "القدرة على النشر", "—", "Wording in the Ancient Trial rules; the 'Deployment capacity' row (出征容量) is the stat name."],
+   ["March Queue", "行軍隊列", "행군 대열", "Marschschlange", "file de marche", "—", "İntikal Sırası", "—", "очередь марша", "—", "طابور للقوات المتقدمة", "—", "Ancient Trial rules wording (ZH 行軍隊列, not 行軍隊伍). AR seen as 'طابورا للقوات المتقدمة'."],
+   ["Town Bonuses", "城鎮增益", "도시 버프", "Stadtboni", "bonus de village", "—", "Şehir Bonusları", "—", "бонусы города", "—", "علاوات البلدة", "—", "Bonuses that do not apply here."],
+   ["Kingdom Positions", "王國官職", "왕국 관직", "Königreichspositionen", "postes du royaume", "—", "Krallık Pozisyonları", "—", "позиции королевства", "—", "مناصب المملكة", "—"],
+   ["King Skills", "國王技能", "국왕 스킬", "König-Fertigkeiten", "comp. du Roi", "—", "Kral Yetenekleri", "—", "навыки короля", "—", "مهارات الملك", "—"],
+   ["Flamedragon Tyrant Titles", "炎龍霸主系列頭銜", "파이어 드래곤 엠페러 계열 타이틀", "Flammendrachen-Tyrann-Titel", "titres de tyran des dragons flambés", "—", "Alev Ejderhası Tiranı Ünvanları", "—", "титулы Пламенного тирана", "—", "ألقاب طاغية تنين اللهب", "—"],
+   ["Pet Skills", "寵物技能", "펫 스킬", "Begleittierfertigkeiten", "comp. animalières", "—", "Pet Yetenekleri", "—", "навыки питомцев", "—", "مهارات الحيوان الأليف", "—", "Ancient Trial rules wording. DE differs from the other 'Pet Skills' row (Begleittierfähigkeiten); FR is abbreviated on screen."],
+   ["Daily Participation Rewards", "每日參與獎勵", "일일 참여 보상", "Tägliche Teilnahmebelohnungen", "Récomp. de participation quot.", "—", "Günlük Katılım Ödülleri", "—", "Ежедневные награды за участие", "—", "مكافآت المشاركة اليومية", "—", "FR abbreviated on screen."],
+   ["Daily Ranking Rewards", "每日排行獎勵", "일일 랭킹 보상", "Tägliche Rangbelohnungen", "Récomp. de class. quot.", "—", "—", "—", "Ежедневные награды за рейтинг", "—", "مكافآت التصنيف اليومية", "—", "FR abbreviated on screen; TR has no label for this line."]
+  ]
  }
 ];
