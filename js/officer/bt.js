@@ -21,6 +21,7 @@ const DEF = { tab: "bear",
   bear: { main: true, mode: "eq", ratio: ["", "", ""], join: 4, heroes: [3, 3, 3, 3, 3, 3, 3], minInf: 3, minCav: 5, max: "" },                 // K3, K4, L7:L13, T3, T4, W3
   vik: { hq: true, join: 6, heroes: [3, 3, 3, 3, 3, 3], hqHeroes: 1, maxInf: 60, max: "", hqMax: 76000 } };    // K17, K18, L21:L26, L29, T17, W17, W18
 let S = JSON.parse(JSON.stringify(DEF)), LIM = {};
+const TMAX = 999999999;
 try { const o = JSON.parse(localStorage.getItem(LS)); if (o && o.tr) S = { ...S, ...o, bear: { ...DEF.bear, ...(o.bear || {}) }, vik: { ...DEF.vik, ...(o.vik || {}) } }; } catch (e) {}
 if (S.heroInc === "" || S.heroInc == null) S.heroInc = 13470; if (S.rallyBuff) { S.deploy = 10; } delete S.rallyBuff; if (+S.castleInc === 2500) S.castleInc = 3750;   // first version of this page: yes/no +10%, and the old Marshal number
 /* Nothing is carried over from the old calculator (Sherry 2026-12-11: people type their own troops). The first day of this page did copy the old
@@ -176,6 +177,7 @@ const fmt = (n) => Math.round(n).toLocaleString("en-US");
 const TYPES = ["inf", "cav", "arc"], TCLS = ["t0", "t1", "t2"];
 
 /* ---------- page ---------- */
+S.tr.forEach((r) => r.forEach((v, j) => { if (+v > TMAX) r[j] = ""; }));   // clear a saved cell that is too big to be real
 const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} };
 const stepper = (key, v, min, max) => `<span class="bt-step" data-step="${key}" data-min="${min}" data-max="${max}"><button type="button" class="btn small" data-d="-1"${v <= min ? " disabled" : ""}>−</button><b>${v}</b><button type="button" class="btn small" data-d="1"${v >= max ? " disabled" : ""}>＋</button></span>`;
 const numIn = (key, v, ph) => `<input class="inp" data-k="${key}" type="text" inputmode="numeric" autocomplete="off" value="${v === "" || v == null ? "" : esc(String(v))}"${ph ? ` placeholder="${esc(ph)}"` : ""}>`;
@@ -251,7 +253,9 @@ function init() {
   if (/^#vik/i.test(location.hash)) S.tab = "vik"; else if (/^#bear/i.test(location.hash)) S.tab = "bear";   // a reminder or a guide opens the right tab
   window.addEventListener("hashchange", () => { if (/^#vik/i.test(location.hash)) setTab("vik"); else if (/^#bear/i.test(location.hash)) setTab("bear"); });
   root.addEventListener("input", (e) => { const k = e.target.dataset && e.target.dataset.k; if (!k || e.target.tagName === "SELECT") return;
-    const v = e.target.value.replace(/[^\d.]/g, ""); set(k, v === "" ? "" : +v || 0); save(); render();
+    let v = e.target.value.replace(/[^\d.]/g, "");
+    if (/^tr\./.test(k) && +v > TMAX) { v = String(TMAX); e.target.value = v; }   // one troop cell holds at most 999,999,999 (a slip of the finger once gave 13 quintillion)
+    set(k, v === "" ? "" : +v || 0); save(); render();
     if (k === "castleInc") { const s = root.querySelector('[data-t="castle"] + span'); if (s) s.textContent = tr("castle", { n: fmt(num(S.castleInc)) }); } });
   root.addEventListener("change", (e) => { const d = e.target.dataset || {};
     if (d.t) { set(d.t, e.target.checked); save(); return d.t === "bear.main" ? shell() : render(); }
