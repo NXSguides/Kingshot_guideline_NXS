@@ -1932,5 +1932,33 @@ const TERMS = [
    ["Daily Participation Rewards", "每日參與獎勵", "일일 참여 보상", "Tägliche Teilnahmebelohnungen", "Récomp. de participation quot.", "Recompensas Diárias de Participação", "Günlük Katılım Ödülleri", "Hadiah Partisipasi Harian", "Ежедневные награды за участие", "รางวัลการเข้าร่วมประจำวัน", "مكافآت المشاركة اليومية", "Recompensas de participación diaria", "FR abbreviated on screen."],
    ["Daily Ranking Rewards", "每日排行獎勵", "일일 랭킹 보상", "Tägliche Rangbelohnungen", "Récomp. de class. quot.", "Recompensas Diárias de Classificação", "—", "Hadiah Peringkat Harian", "Ежедневные награды за рейтинг", "รางวัลอันดับประจำวัน", "مكافآت التصنيف اليومية", "Recompensas de clasificación diaria", "FR abbreviated on screen; TR has no label for this line."]
   ]
+ },
+ {
+  "cat": "Masters Guinevere & Wilson, pet capture (Chinese only, 2026-12-21)",
+  "note": "From Sherry's Chinese screenshots (2026-12-21). Other languages not seen yet: marked —. Skill tables are in the Project doc claude/master-skill-tables.md.",
+  "rows": [
+   ["—", "桂妮", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Master (Sword Queen). EN in-game name not seen yet (web: Guinevere)."],
+   ["—", "聖劍王后", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Guinevere's master title."],
+   ["—", "聖劍領域", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Guinevere talent: Attack & Defense in Swordland battles (聖劍爭奪戰, 聖劍巔峰聯賽)."],
+   ["—", "仁慈之心", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Guinevere skill: free healing in Swordland battles."],
+   ["—", "王權指引", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Guinevere skill: Lethality & Health in Swordland battles."],
+   ["—", "圓桌號召", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Guinevere skill: Rally capacity in Swordland battles."],
+   ["—", "威爾森", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Master. EN in-game name not seen yet (web: Wilson)."],
+   ["—", "宣詔行者", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Wilson's master title."],
+   ["—", "貿易法令", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Wilson talent: Alliance Shop discount + personal activity chest rewards."],
+   ["—", "個人活躍激勵寶箱", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Chest named in Wilson's talent."],
+   ["—", "動員大師", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Wilson skill: Alliance Mobilization points + milestone extra slots."],
+   ["—", "額外檔位", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "'Extra slots' (link word in Wilson's skills)."],
+   ["—", "爭霸宣傳", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Wilson skill: Alliance Championship badges + shop extra items."],
+   ["—", "爭霸賽徽章", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Currency named in Wilson's skill."],
+   ["—", "額外商品", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "'Extra items' (link word in Wilson's skill)."],
+   ["—", "維京懸賞", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Wilson skill: Viking event points + chest rewards."],
+   ["—", "對決贊助", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Wilson skill: Alliance Showdown points (not the trade-revival day) + daily progress extra slots."],
+   ["—", "貿易復興活動", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Day excluded in Wilson's 對決贊助 skill."],
+   ["—", "巨型犀牛", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Pet. Lv30 unlocks capturing 巨型蠻牛."],
+   ["—", "巨型蠻牛", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Pet (stronger beast after 巨型犀牛 Lv30)."],
+   ["—", "捕捉提醒", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Pet capture pop-up title."],
+   ["—", "前往養成", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Pet capture pop-up button."]
+  ]
  }
 ];
