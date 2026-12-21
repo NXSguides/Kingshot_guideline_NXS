@@ -1900,7 +1900,7 @@ const TERMS = [
  },
  {
   "cat": "Hall of Heroes (Deals, 2026-12-21)",
-  "note": "From Sherry's Deals screenshots in 11 languages (2026-12-21). The Chinese names are the ones she uses; no Chinese screenshot.",
+  "note": "From Sherry's Deals screenshots in 12 languages (2026-12-21; Chinese screenshot checked: 英雄殿堂, 超值活動; under each item: Remaining = 剩餘次數).",
   "rows": [
    ["Hall of Heroes", "英雄殿堂", "영웅의 전당", "Halle der Helden", "Temple des Héros", "Hall dos Heróis", "Kahraman Salonu", "Aula Pahlawan", "Зал героев", "หอฮีโร่", "قاعة الأبطال", "Sala de los héroes"],
    ["Deals", "超值活動", "초특가", "Angebote", "Offres", "Ofertas", "Teklifler", "Deals", "Предложения", "อีเวนต์สุดคุ้ม", "العروض", "Evento económico"]

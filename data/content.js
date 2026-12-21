@@ -12508,7 +12508,7 @@ const GUIDES = {
       ]},
       zh: { title: "英雄殿堂", blocks: [
         {"type": "p", "text": "在**超值活動**裡面。這個活動是用{gems}換{heroShard}和{heroExclusiveGear}的{widget}寶箱。"},
-        {"type": "p", "text": "每樣東西都有剩餘數量，寫在圖示下面。開放的日期看首頁的行事曆。"}
+        {"type": "p", "text": "每樣東西都有剩餘次數，寫在圖示下面。開放的日期看首頁的行事曆。"}
       ]},
       ko: { title: "영웅의 전당", blocks: [
         {"type": "p", "text": "**초특가** 안에 있어요. {gems}로 {heroShard}과 {heroExclusiveGear} {widget} 상자를 바꾸는 이벤트예요."},
