@@ -191,7 +191,7 @@ function render() {
     const r = eff((L.list || []).find((x) => String(x.id) === id), ((LV && LV.rows) || []).find((x) => String(x.id) === id)); msg = FOLLOW.has(id) ? (r && shieldEnd(r) > Date.now() ? t("foOn") : t("foWait")) : t("foOff"); render(); });
   el.querySelectorAll(".hn-cp").forEach((b) => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.c); b.textContent = t("copied"); } catch (e) {} });
   if (!ed) return;
-  el.querySelectorAll("[data-star]").forEach((b) => b.onclick = () => { const it = L.list[+b.dataset.star]; if (it.star) { delete it.star; it._s = 1; } else { it.star = 1; delete it._s; } msg = t("unsaved"); render(); });
+  el.querySelectorAll("[data-star]").forEach((b) => b.onclick = () => { const it = L.list[+b.dataset.star]; if (it.star) { delete it.star; it._s = 1; } else { it.star = 1; delete it._s; } msg = t("unsaved"); render();  if ($("hn_save") && OFFICER.token) save(); });
   el.querySelectorAll("[data-se]").forEach((b) => b.onclick = () => { SEDIT = b.dataset.se; EDIT = null; render(); const i = $("hn_sh"); if (i) i.focus(); });
   if ($("hn_shno")) $("hn_shno").onclick = () => { SEDIT = null; render(); };
   const setSh = (end) => { let by = ""; try { by = localStorage.getItem("nxs-plan-by") || ""; } catch (e) {}
@@ -213,13 +213,13 @@ function render() {
     $("hn_xyok").onclick = ok;
     $("hn_x").onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); $("hn_y").focus(); $("hn_y").select(); } else if (e.key === "Escape") { EDIT = null; render(); } };
     $("hn_y").onkeydown = (e) => { if (e.key === "Enter") ok(); else if (e.key === "Escape") { EDIT = null; render(); } }; }
-  el.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => { REMOVED.add(String(L.list[+b.dataset.del].id)); L.list.splice(+b.dataset.del, 1); msg = t("unsaved"); render(); });
+  el.querySelectorAll("[data-del]").forEach((b) => b.onclick = () => { REMOVED.add(String(L.list[+b.dataset.del].id)); L.list.splice(+b.dataset.del, 1); msg = t("unsaved"); render();  if ($("hn_save") && OFFICER.token) save(); });
   /* one ID, or several pasted at once (one per line / spaces / commas) */
   $("hn_add").onclick = () => { const ids = ($("hn_id").value.match(/\d{5,}/g) || []), note = $("hn_note").value.trim().slice(0, 60);
     if (!ids.length) { msg = t("badId"); return render(); }
     L.list = L.list || []; let n = 0, d = 0;
     for (const id of ids) { if (L.list.some((x) => String(x.id) === id)) { d++; continue; } L.list.push({ id, note: ids.length === 1 ? note : "" }); REMOVED.delete(id); n++; }
-    msg = (n ? t("added").replace("{n}", n) + " " : "") + (d ? t("dup") + " " : "") + (n ? t("unsaved") : ""); render(); };
+    msg = (n ? t("added").replace("{n}", n) + " " : "") + (d ? t("dup") + " " : "") + (n ? t("unsaved") : ""); render(); if (n && $("hn_save") && OFFICER.token) save(); };   // Sherry 2026-12-21: adding, removing and ⭐ save by themselves (the 💾 button only stays when a save failed or there is no key)
   if ($("hn_save")) $("hn_save").onclick = save;
 }
 /* one row per player ID: the same account entered twice (or by two officers) becomes one row, notes kept together */
