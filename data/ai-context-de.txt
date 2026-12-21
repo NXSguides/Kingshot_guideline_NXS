@@ -2865,6 +2865,7 @@ Sleeping Drakethrone = Schlafender Draken-Thron
 Avatar of Frostflame = Avatar der Frostflamme
 Court of Knowledge = Gericht des Wissens
 Lion of Glory = Löwe des Ruhms
+Passing of the Sword = Weitergabe des Schwertes
 Abbey = Abtei
 Sanctuary = Heiligtum
 Forgehammer = Schmiedehammer

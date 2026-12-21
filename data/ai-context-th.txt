@@ -2899,6 +2899,7 @@ Royal Guidance = การนำทางแห่งอำนาจราชา
 Call of Round Table = การเรียกขานแห่งโต๊ะกลม
 Wilson = วิลสัน
 Royal Herald = ผู้ประกาศโองการ
+Trade Decree = กฎหมายการค้า
 Personal Activity Triumph Chest = หีบกระตุ้นความแข็งขันส่วนบุคคล
 Mobilization Master = ปรมาจารย์การระดมพล
 extra tier(s) = ระดับรางวัลเพิ่มเติม
