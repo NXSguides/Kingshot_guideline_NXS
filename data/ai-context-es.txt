@@ -1417,6 +1417,10 @@ Una primera vez completa da hasta 4 estrellas (1 por la victoria + 3 cofres): 21
 Antes de que termine el evento: recoge la Resistencia de batalla de inicio de sesión, los cofres, el pase y las recompensas del Manual del evento.
 Las cifras vienen del Manual del evento del juego y de guías externas; no las hemos comprobado todas. Vale lo que muestra el juego.
 
+### GUIDE #hall-of-heroes — Sala de los héroes
+Está en Evento económico. Aquí cambias Gemas por Fragmento de Héroe y cofres de Complemento de Equipo Exclusivo de Héroe.
+Cada objeto tiene una cantidad restante limitada, indicada debajo. El calendario de la página de inicio muestra los días en que está abierta.
+
 ### GUIDE #tri-alliance-clash — Choque de Tres Alianzas
 🎲 CÓMO FUNCIONA EL EVENTO
 Piensa en el Choque de Tres Alianzas como un juego de mesa con caminos, edificios y batallas. Tu alianza avanza por distintas rutas, captura territorio y lucha por los objetivos más valiosos.
@@ -2795,6 +2799,7 @@ Cavalry Lethality = Letalidad de Caballería
 Cavalry Health = Salud de Caballería
 Archer Lethality = Letalidad de Arquero
 Archer Health = Salud de Arquero
+Deals = Evento económico
 Cesares = Césares
 Abbey = Abadía
 Sanctuary = santuario

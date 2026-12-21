@@ -12498,6 +12498,60 @@ const GUIDES = {
       ]}
     }
   },
+  "hall-of-heroes": {
+    emoji: "🏛️",
+    name: { en: "Hall of Heroes", zh: "英雄殿堂", ko: "영웅의 전당", de: "Halle der Helden", fr: "Temple des Héros", pt: "Hall dos Heróis", tr: "Kahraman Salonu", id: "Aula Pahlawan", ru: "Зал героев", th: "หอฮีโร่", ar: "قاعة الأبطال", es: "Sala de los héroes" },
+    sections: {
+      en: { title: "Hall of Heroes", blocks: [
+        {"type": "p", "text": "You find it under **Deals**. Here you trade {gems} for {heroShard}s and {heroExclusiveGear} {widget} chests."},
+        {"type": "p", "text": "Every item has a limited number left, shown under it. The calendar on the home page shows the days it is open."}
+      ]},
+      zh: { title: "英雄殿堂", blocks: [
+        {"type": "p", "text": "在**超值活動**裡面。這個活動是用{gems}換{heroShard}和{heroExclusiveGear}的{widget}寶箱。"},
+        {"type": "p", "text": "每樣東西都有剩餘數量，寫在圖示下面。開放的日期看首頁的行事曆。"}
+      ]},
+      ko: { title: "영웅의 전당", blocks: [
+        {"type": "p", "text": "**초특가** 안에 있어요. {gems}로 {heroShard}과 {heroExclusiveGear} {widget} 상자를 바꾸는 이벤트예요."},
+        {"type": "p", "text": "물건마다 남은 수량이 정해져 있고 아이콘 아래에 적혀 있어요. 열리는 날짜는 홈 화면의 달력에서 볼 수 있어요."}
+      ]},
+      de: { title: "Halle der Helden", blocks: [
+        {"type": "p", "text": "Du findest es unter **Angebote**. Hier tauschst du {gems} gegen {heroShard}e und Kisten mit {widget}en für {heroExclusiveGear}."},
+        {"type": "p", "text": "Jeder Gegenstand hat eine begrenzte Restmenge, sie steht darunter. Der Kalender auf der Startseite zeigt die Tage, an denen es offen ist."}
+      ]},
+      fr: { title: "Temple des Héros", blocks: [
+        {"type": "p", "text": "Il se trouve dans **Offres**. On y échange des {gems} contre des {heroShard} et des coffres de {widget}s d'{heroExclusiveGear}."},
+        {"type": "p", "text": "Chaque objet a une quantité restante limitée, indiquée dessous. Le calendrier de la page d'accueil montre les jours d'ouverture."}
+      ]},
+      pt: { title: "Hall dos Heróis", blocks: [
+        {"type": "p", "text": "Fica em **Ofertas**. Aqui você troca {gems} por {heroShard} e baús de {widget} de {heroExclusiveGear}."},
+        {"type": "p", "text": "Cada item tem uma quantidade restante limitada, mostrada embaixo. O calendário da página inicial mostra os dias em que está aberto."}
+      ]},
+      tr: { title: "Kahraman Salonu", blocks: [
+        {"type": "p", "text": "**Teklifler** bölümündedir. Burada {gems} karşılığında {heroShard} ve {heroExclusiveGear} {widget} sandıkları alırsın."},
+        {"type": "p", "text": "Her öğenin kalan miktarı sınırlıdır ve altında yazar. Açık olduğu günleri ana sayfadaki takvim gösterir."}
+      ]},
+      id: { title: "Aula Pahlawan", blocks: [
+        {"type": "p", "text": "Ada di **Deals**. Di sini kamu menukar {gems} dengan {heroShard} dan peti {widget} {heroExclusiveGear}."},
+        {"type": "p", "text": "Setiap item punya sisa jumlah terbatas, tertulis di bawahnya. Kalender di halaman utama menunjukkan hari-hari bukanya."}
+      ]},
+      ru: { title: "Зал героев", blocks: [
+        {"type": "p", "text": "Находится в разделе **Предложения**. Здесь {gems} обмениваются на {heroShard} и ящики с {widget} для {heroExclusiveGear}."},
+        {"type": "p", "text": "У каждого предмета ограниченный остаток, он указан под ним. Дни работы показаны в календаре на главной странице."}
+      ]},
+      th: { title: "หอฮีโร่", blocks: [
+        {"type": "p", "text": "อยู่ใน **อีเวนต์สุดคุ้ม** ที่นี่ใช้{gems}แลก{heroShard}และหีบ{widget}ของ{heroExclusiveGear}"},
+        {"type": "p", "text": "ของแต่ละอย่างมีจำนวนคงเหลือจำกัด เขียนไว้ใต้ไอคอน วันที่เปิดดูได้จากปฏิทินในหน้าแรก"}
+      ]},
+      ar: { title: "قاعة الأبطال", blocks: [
+        {"type": "p", "text": "تجدها في **العروض**. هنا تستبدل {gems} بـ{heroShard} وصناديق {widget} الخاصة بـ{heroExclusiveGear}."},
+        {"type": "p", "text": "لكل عنصر كمية متبقية محدودة مكتوبة تحته. التقويم في الصفحة الرئيسية يعرض أيام فتحها."}
+      ]},
+      es: { title: "Sala de los héroes", blocks: [
+        {"type": "p", "text": "Está en **Evento económico**. Aquí cambias {gems} por {heroShard} y cofres de {widget} de {heroExclusiveGear}."},
+        {"type": "p", "text": "Cada objeto tiene una cantidad restante limitada, indicada debajo. El calendario de la página de inicio muestra los días en que está abierta."}
+      ]}
+    }
+  },
   "tri-alliance-clash": {
     emoji: "🔱",
     name: { en: "Tri-Alliance Clash", zh: "三盟爭霸", ko: "삼대 연맹전", de: "Drei-Allianz-Wettkampf", fr: "Conflit Tri-Alliance", pt: "Confronto Tri-Aliança", es: "Choque de Tres Alianzas", tr: "Üçlü İttifak Çarpışması", id: "Clash Tiga Aliansi", ru: "Битва трех альянсов", th: "สงครามสามพันธมิตร", ar: "صراع التحالف الثلاثي" },

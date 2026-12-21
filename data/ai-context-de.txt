@@ -1419,6 +1419,10 @@ Ein voller Erstabschluss gibt bis zu 4 Sterne (1 für den Sieg + 3 Truhen): 21 v
 Vor Eventende: Login-Kampfausdauer, Truhen, Pass und Belohnungen im Event-Handbuch abholen.
 Die Zahlen stammen aus dem Event-Handbuch im Spiel und aus fremden Guides; wir haben nicht alle geprüft. Was das Spiel zeigt, gilt.
 
+### GUIDE #hall-of-heroes — Halle der Helden
+Du findest es unter Angebote. Hier tauschst du Edelsteine gegen Helden-Fragmente und Kisten mit Elementen für Helden Exklusive Ausrüstung.
+Jeder Gegenstand hat eine begrenzte Restmenge, sie steht darunter. Der Kalender auf der Startseite zeigt die Tage, an denen es offen ist.
+
 ### GUIDE #tri-alliance-clash — Drei-Allianz-Wettkampf
 🎲 SO FUNKTIONIERT DAS EVENT
 Stell dir den Drei-Allianz-Wettkampf wie ein Brettspiel mit Wegen, Gebäuden und Kämpfen vor. Deine Allianz bewegt sich über verschiedene Pfade, erobert Gebiet und kämpft sich zu den wertvollsten Zielen vor.

@@ -1417,6 +1417,10 @@ Penyelesaian pertama yang penuh memberi sampai 4 bintang (1 untuk menang + 3 pet
 Sebelum event berakhir: ambil Stamina Tempur login, peti, pass, dan hadiah Buku Panduan Event.
 Angka berasal dari Buku Panduan Event di dalam game dan panduan luar; belum semuanya kami cek. Nama mengikuti game versi Indonesia; beberapa memang tetap berbahasa Inggris di game.
 
+### GUIDE #hall-of-heroes — Aula Pahlawan
+Ada di Deals. Di sini kamu menukar Permata dengan Fragmen Hero dan peti Widget Gear Ekslusif Hero.
+Setiap item punya sisa jumlah terbatas, tertulis di bawahnya. Kalender di halaman utama menunjukkan hari-hari bukanya.
+
 ### GUIDE #tri-alliance-clash — Clash Tiga Aliansi
 🎲 CARA KERJA EVENT
 Anggap Clash Tiga Aliansi seperti permainan papan dengan jalur, bangunan, dan pertempuran. Aliansi bergerak di berbagai jalur, merebut wilayah, dan bertarung menuju target paling berharga.

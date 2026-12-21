@@ -1897,5 +1897,13 @@ const TERMS = [
    ["Archer Lethality", "弓兵殺傷力", "궁병 파괴력", "Bogenschützen-Tödlichkeit", "Létalité de l'Arch.", "Letalidade da Arquearia", "Okçu Öldürücülüğü", "Letalitas Pemanah", "Смертоносность стрелков", "ความแรงพลังพลธนู", "قوة فتك الرماة", "Letalidad de Arquero", "Pet stat."],
    ["Archer Health", "弓兵生命值", "궁병 HP", "Bogenschützen-Gesundheit", "Santé de l'Arch.", "Vida da Arquearia", "Okçu Sağlığı", "Nyawa Pemanah", "Здоровье стрелков", "พลังชีวิตพลธนู", "صحة الرماة", "Salud de Arquero", "Pet stat."]
   ]
+ },
+ {
+  "cat": "Hall of Heroes (Deals, 2026-12-21)",
+  "note": "From Sherry's Deals screenshots in 11 languages (2026-12-21). The Chinese names are the ones she uses; no Chinese screenshot.",
+  "rows": [
+   ["Hall of Heroes", "英雄殿堂", "영웅의 전당", "Halle der Helden", "Temple des Héros", "Hall dos Heróis", "Kahraman Salonu", "Aula Pahlawan", "Зал героев", "หอฮีโร่", "قاعة الأبطال", "Sala de los héroes"],
+   ["Deals", "超值活動", "초특가", "Angebote", "Offres", "Ofertas", "Teklifler", "Deals", "Предложения", "อีเวนต์สุดคุ้ม", "العروض", "Evento económico"]
+  ]
  }
 ];

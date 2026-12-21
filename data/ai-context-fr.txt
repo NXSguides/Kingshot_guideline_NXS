@@ -1418,6 +1418,10 @@ Un premier passage complet donne jusqu'à 4 étoiles (1 pour la victoire + 3 cof
 Avant la fin : récupère l'Endurance de combat de connexion, les coffres, le pass et les récompenses du Manuel de l'évènement.
 Les chiffres viennent du Manuel de l'évènement en jeu et de guides extérieurs ; nous ne les avons pas tous vérifiés. Ce que le jeu affiche fait foi.
 
+### GUIDE #hall-of-heroes — Temple des Héros
+Il se trouve dans Offres. On y échange des Gemmes contre des Fragment de Héros et des coffres de Composants d'Équipement Exclusif de Héros.
+Chaque objet a une quantité restante limitée, indiquée dessous. Le calendrier de la page d'accueil montre les jours d'ouverture.
+
 ### GUIDE #tri-alliance-clash — Conflit Tri-Alliance
 🎲 FONCTIONNEMENT DE L'ÉVÉNEMENT
 Voyez le Conflit Tri-Alliance comme un jeu de plateau avec des chemins, des bâtiments et des combats. Votre alliance avance sur différentes voies, capture du territoire et se bat vers les objectifs les plus précieux.

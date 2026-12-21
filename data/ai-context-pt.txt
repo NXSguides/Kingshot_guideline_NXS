@@ -1417,6 +1417,10 @@ Uma primeira conclusão completa dá até 4 estrelas (1 pela vitória + 3 baús)
 Antes do fim do evento: pegue a Energia de Combate do login, os baús, o passe e as recompensas do Compêndio do Evento.
 Os números vêm do Compêndio do Evento no jogo e de guias de fora; não conferimos todos. Vale o que o jogo mostra.
 
+### GUIDE #hall-of-heroes — Hall dos Heróis
+Fica em Ofertas. Aqui você troca Gemas por Fragmento de Herói e baús de Ferramenta de Equipamento Exclusivo do Herói.
+Cada item tem uma quantidade restante limitada, mostrada embaixo. O calendário da página inicial mostra os dias em que está aberto.
+
 ### GUIDE #tri-alliance-clash — Confronto Tri-Aliança
 🎲 COMO O EVENTO FUNCIONA
 Pense no Confronto Tri-Aliança como um jogo de tabuleiro com caminhos, construções e batalhas. Sua aliança avança por diferentes rotas, captura território e luta pelos objetivos mais valiosos.

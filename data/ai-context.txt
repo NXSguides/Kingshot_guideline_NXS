@@ -1416,6 +1416,10 @@ A full first clear gives up to 4 stars (1 for the win + 3 chests): 21 full new c
 Before the event ends: claim the login Battle Stamina, the chests, the pass and the Event Handbook rewards.
 Numbers come from the in-game Event Handbook and from outside guides; we have not checked all of them. What the game shows comes first.
 
+### GUIDE #hall-of-heroes — Hall of Heroes
+You find it under Deals. Here you trade Gems for Hero Shards and Hero Exclusive Gear Widget chests.
+Every item has a limited number left, shown under it. The calendar on the home page shows the days it is open.
+
 ### GUIDE #tri-alliance-clash — Tri-Alliance Clash
 🎲 HOW THE EVENT WORKS
 Think of Tri-Alliance Clash as a board game with paths, buildings and battles. Your alliance moves through different lanes, captures territory and fights toward the highest-value objectives.
