@@ -1940,6 +1940,7 @@ const TERMS = [
    ["—", "桂妮", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Master (Sword Queen). EN in-game name not seen yet (web: Guinevere)."],
    ["—", "聖劍王后", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Guinevere's master title."],
    ["—", "聖劍領域", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Guinevere talent: Attack & Defense in Swordland battles (聖劍爭奪戰, 聖劍巔峰聯賽)."],
+   ["—", "事半功倍", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Guinevere skill 1: Relic Coins (聖契幣) gained +100% at Lv10."],
    ["—", "仁慈之心", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Guinevere skill: free healing in Swordland battles."],
    ["—", "王權指引", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Guinevere skill: Lethality & Health in Swordland battles."],
    ["—", "圓桌號召", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Guinevere skill: Rally capacity in Swordland battles."],
