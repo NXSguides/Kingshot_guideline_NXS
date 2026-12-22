@@ -1,0 +1,20 @@
+name: Find alliance kingdoms (one-off)
+# prints tag → kingdom for the given alliance tags (alliance-level only) — see scripts/find-alliances.js
+on:
+  workflow_dispatch:
+    inputs:
+      tags: { description: 'Alliance tags, space-separated', required: true }
+      range: { description: 'Kingdom range', required: false, default: '2100-2280' }
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/find-alliances.js
+        env:
+          MIGHTPULSE_API_KEY: ${{ secrets.MIGHTPULSE_API_KEY }}
+          TAGS: ${{ inputs.tags }}
+          RANGE: ${{ inputs.range }}
