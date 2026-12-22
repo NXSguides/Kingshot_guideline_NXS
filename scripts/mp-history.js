@@ -54,9 +54,9 @@ const player = (b, src) => ({ src, captured_at: iso(b.cached_at) || new Date().t
       if (r.status === 200 && b) snap.boards[`${kid}:${board}`] = { captured_at: iso(b.captured_at), name: b.name, rows: (b.rows || []).map((x) => ({ rank: x.rank, governor_id: x.governor_id, nick_name: x.nick_name, alliance_abbr: x.alliance_abbr, aid: x.aid, score: x.score })) };
     }
   }
-  // NXS members: the roster job already fetched base, ranks and heroes today — copy them
+  // NXS members: the roster job already fetched base, ranks and heroes today — copy them (+ troops, Governor Gear and power by part since 2026-12-22)
   let roster = null; try { roster = readData("data/roster-x7k2p9.json"); } catch (e) { console.log("roster not readable: " + e.message); }
-  for (const m of (roster && roster.members) || []) if (m.raw) snap.players[String(m.id)] = { src: "roster", captured_at: iso(m.asOf) || roster.updated, player: m.raw.player || null, ranks: m.raw.ranks || null, heroes: m.raw.heroes || null };
+  for (const m of (roster && roster.members) || []) if (m.raw) snap.players[String(m.id)] = { src: "roster", captured_at: iso(m.asOf) || roster.updated, player: m.raw.player || null, ranks: m.raw.ranks || null, heroes: m.raw.heroes || null, troops: m.raw.troops || null, gov_gear: m.raw.gov_gear || null, stats: m.raw.stats || null };
   // extra players + the other kingdoms' top players on the combat boards
   const want = new Set([...EXTRA, ...String(process.env.EXTRA_IDS || "").split(/[\s,]+/).filter((x) => /^\d+$/.test(x))]);
   for (const kid of kids) if (kid !== OUR) {
