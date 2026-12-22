@@ -209,6 +209,7 @@ const FEATURES = [
   ["Growth: 🌳 when to pick a direction (milestones, 4 branches, master & pet skills)", /🌳 WHEN TO PICK A DIRECTION/, /{ s: "#gr_road", k: "gr04" }/],
   ["Battle data: 📋 players on the kingdom boards (one column per board)", /Card "📋 Players on the kingdom boards"/, /{ s: "#ak_rawb", k: "ak02"/],
   ["Battle data: 🗡️ Swordland opponent, every member's own record", /🗡️ SWORDLAND card \(聖劍爭奪, its own 🗡️ Swordland small tab, the last one; rebuilt 2026-12-09/, /{ s: "#ak_al", k: "ak09"/],
+  ["Battle data: ⬇️ download our members' battle data (JSON)", /⬇️ DOWNLOAD OUR MEMBERS' BATTLE DATA/, /{ s: "#ak_dl", k: "ak16"/],
   ["Attack: ⚡ KvK week live boards (every 2 h)", /⚡ KvK week live boards/, /k: "ak07"/],
   ["Board", /💬 Board/, /bd01:/],
   ["Attendance", /📋 Attendance/, /at01:/],
