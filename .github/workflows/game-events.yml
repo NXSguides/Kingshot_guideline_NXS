@@ -20,10 +20,16 @@ jobs:
       - run: node scripts/fetch-game-events.js
         env:
           MIGHTPULSE_API_KEY: ${{ secrets.MIGHTPULSE_API_KEY }}
+      - name: Home calendar as data (data/calendar.json, copied daily by the NXS Weekly repo)
+        continue-on-error: true
+        run: |
+          npm i --no-save playwright@1.49.0
+          npx playwright install --with-deps chromium
+          node scripts/export-calendar.mjs
       - run: |
           git config user.name "events-bot"
           git config user.email "actions@github.com"
-          git add data/game-events.json
+          git add data/game-events.json data/calendar.json
           git diff --cached --quiet && exit 0
           git commit -m "Game event calendar"
           for i in 1 2 3; do

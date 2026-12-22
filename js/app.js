@@ -1557,6 +1557,25 @@ function calEventsOn(day) {   // [{key|ann, emoji, name, day, days}] active on t
   }
   return out;
 }
+/* 📅 The same calendar as data for other tools (the NXS Weekly repo copies data/calendar.json once a day; scripts/export-calendar.mjs).
+   One row per run: start / end day (UTC, end = last day), names in 12 languages, battle days and our fixed UTC times. Nothing private. */
+window.nxsCalendarExport = function (days) {
+  const DAY = 86400000, L = ["en", "zh", "ko", "de", "fr", "pt", "tr", "id", "ru", "th", "ar", "es"], from = Math.floor(Date.now() / DAY) * DAY;
+  const names = (o) => (o && typeof o === "object" ? Object.fromEntries(L.map((l) => [l, o[l] || o.en || ""])) : { en: String(o || "") });
+  const iso = (x) => new Date(x).toISOString().slice(0, 10), runs = new Map();
+  for (let d = from; d < from + (days || 42) * DAY; d += DAY) for (const e of calEventsOn(d)) {
+    if (e.ann != null) continue;
+    const id = e.key || e.note.name, st = d - (e.day - 1) * DAY, k = id + "|" + st;
+    let r = runs.get(k);
+    if (!r) { r = { id, emoji: e.emoji, name: e.key ? names(GUIDES[e.key].name) : names((typeof EVENT_NAMES !== "undefined" && EVENT_NAMES[e.note.name]) || e.note.name),
+      start: iso(st), end: iso(st + (e.days - 1) * DAY), days: e.days, fightDays: [], times: {} }; runs.set(k, r); }
+    if (e.fight) r.fightDays.push(e.day);
+    const tm = e.key ? timesOnDay(e.key, e.day) : e.note.h ? [e.note.h[0]] : null;
+    if (e.fight && tm && tm.length) r.times[e.day] = tm.map(hToHM);
+    if (e.key && GUIDES[e.key]) r.guide = e.key;
+  }
+  return { updated: new Date().toISOString(), timezone: "UTC", from: iso(from), days: days || 42, events: [...runs.values()].sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id)) };
+};
 const SOON_TXT = {
   title: { en:"👑 Coming to our kingdom", zh:"👑 王國即將開放", ko:"👑 왕국에 곧 열리는 것", de:"👑 Kommt bald in unser Königreich", fr:"👑 Bientôt dans notre royaume", pt:"👑 Chegando ao nosso reino", es:"👑 Próximamente en nuestro reino", tr:"👑 Krallığımıza yakında geliyor", id:"👑 Segera hadir di kerajaan kita", ru:"👑 Скоро в нашем королевстве", th:"👑 เร็ว ๆ นี้ในอาณาจักรของเรา", ar:"👑 قريبًا في مملكتنا" },
   sub: { en:"New things that unlock before the 3rd KvK from now ({d}). Dates in UTC.", zh:"從現在算起第 3 次 KvK（{d}）之前會開放的新內容。日期為 UTC。", ko:"지금부터 3번째 KvK({d}) 전에 열리는 새로운 것들. 날짜는 UTC.", de:"Neues, das vor dem 3. KvK ab jetzt ({d}) freigeschaltet wird. Daten in UTC.", fr:"Les nouveautés qui se débloquent avant le 3e KvK à partir de maintenant ({d}). Dates en UTC.", pt:"Novidades que desbloqueiam antes do 3º KvK a partir de agora ({d}). Datas em UTC.", es:"Novedades que se desbloquean antes del 3.er KvK a partir de ahora ({d}). Fechas en UTC.", tr:"Şu andan itibaren 3. KvK'dan ({d}) önce açılacak yenilikler. Tarihler UTC.", id:"Hal baru yang terbuka sebelum KvK ke-3 dari sekarang ({d}). Tanggal dalam UTC.", ru:"Новое, что откроется до 3-го KvK от сегодняшнего дня ({d}). Даты по UTC.", th:"สิ่งใหม่ที่จะปลดล็อกก่อน KvK ครั้งที่ 3 นับจากนี้ ({d}) วันที่เป็น UTC", ar:"الجديد الذي يُفتح قبل ثالث KvK من الآن ({d}). التواريخ بتوقيت UTC." },

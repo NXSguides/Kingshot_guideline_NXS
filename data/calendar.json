@@ -1,0 +1,2374 @@
+{
+ "updated": "2026-12-22T00:00:01.326Z",
+ "timezone": "UTC",
+ "from": "2026-12-22",
+ "days": 42,
+ "events": [
+  {
+   "id": "hall-of-heroes",
+   "emoji": "🏛️",
+   "name": {
+    "en": "Hall of Heroes",
+    "zh": "英雄殿堂",
+    "ko": "영웅의 전당",
+    "de": "Halle der Helden",
+    "fr": "Temple des Héros",
+    "pt": "Hall dos Heróis",
+    "tr": "Kahraman Salonu",
+    "id": "Aula Pahlawan",
+    "ru": "Зал героев",
+    "th": "หอฮีโร่",
+    "ar": "قاعة الأبطال",
+    "es": "Sala de los héroes"
+   },
+   "start": "2026-12-20",
+   "end": "2026-12-22",
+   "days": 3,
+   "fightDays": [
+    3
+   ],
+   "times": {},
+   "guide": "hall-of-heroes"
+  },
+  {
+   "id": "Alliance Championship",
+   "emoji": "🏆",
+   "name": {
+    "en": "Alliance Championship",
+    "zh": "聯盟爭霸賽",
+    "ko": "연맹 챔피언십",
+    "de": "Allianzmeisterschaft",
+    "fr": "Championnat de l'Alliance",
+    "pt": "Campeonato da Aliança",
+    "tr": "İttifak Şampiyonası",
+    "id": "Kejuaraan Aliansi",
+    "ru": "Чемпионат альянса",
+    "th": "การแข่งขันชิงแชมป์พันธมิตร",
+    "ar": "بطولة التحالف",
+    "es": "Campeonato de alianza"
+   },
+   "start": "2026-12-21",
+   "end": "2026-12-27",
+   "days": 7,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Alliance Mobilization",
+   "emoji": "🔥",
+   "name": {
+    "en": "Alliance Mobilization",
+    "zh": "聯盟總動員",
+    "ko": "연맹 총동원",
+    "de": "Allianzmobilisierung",
+    "fr": "Mobilisation de l'Alliance",
+    "pt": "Mobilização da Aliança",
+    "tr": "İttifak Harekatı",
+    "id": "Pergerakan Aliansi",
+    "ru": "Мобилизация альянса",
+    "th": "การระดมพลของพันธมิตร",
+    "ar": "تعبئة التحالف",
+    "es": "Movilización de Alianzas"
+   },
+   "start": "2026-12-21",
+   "end": "2026-12-26",
+   "days": 6,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Armament Competition",
+   "emoji": "⚒️",
+   "name": {
+    "en": "Armament Competition",
+    "zh": "軍備競演",
+    "ko": "군비 경쟁",
+    "de": "Rüstungswettbewerb",
+    "fr": "Concours d'Armement",
+    "pt": "Competição de Armamentos",
+    "tr": "Silahlanma Yarışı",
+    "id": "Kompetisi Persenjataan",
+    "ru": "Гонка вооружений",
+    "th": "ศึกแข่งอาวุธ",
+    "ar": "مسابقة التسلح",
+    "es": "Competición de Armamento"
+   },
+   "start": "2026-12-21",
+   "end": "2026-12-22",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Champagne Fair",
+   "emoji": "🥂",
+   "name": {
+    "en": "Champagne Fair",
+    "zh": "香檳市集",
+    "ko": "샴페인 시장",
+    "de": "Champagner-Messe",
+    "fr": "Foire au Champagne",
+    "pt": "Feira do Champanhe",
+    "tr": "Şampanya Fuarı",
+    "id": "Champagne Fair",
+    "ru": "Шипучая ярмарка",
+    "th": "เทศกาลแชมเปญ",
+    "ar": "معرض العصير",
+    "es": "Feria del champán"
+   },
+   "start": "2026-12-21",
+   "end": "2026-12-22",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "swordland-showdown",
+   "emoji": "⚔️",
+   "name": {
+    "en": "Swordland Showdown",
+    "zh": "聖劍爭奪",
+    "ko": "성검 쟁탈",
+    "de": "Schwertland-Showdown",
+    "fr": "Choc du Glaive",
+    "pt": "Confronto entre Espadas",
+    "tr": "Kılıçdiyarı Hesaplaşması",
+    "id": "Swordland Showdown",
+    "ru": "Битва за Страну мечей",
+    "th": "ศึกดวลดินแดนดาบ",
+    "ar": "مواجهة أرض السيوف",
+    "es": "Enfrentamiento en Tierra de espadas"
+   },
+   "start": "2026-12-21",
+   "end": "2026-12-27",
+   "days": 7,
+   "fightDays": [
+    7
+   ],
+   "times": {
+    "7": [
+     "14:00",
+     "19:00"
+    ]
+   },
+   "guide": "swordland-showdown"
+  },
+  {
+   "id": "tri-alliance-clash",
+   "emoji": "🔱",
+   "name": {
+    "en": "Tri-Alliance Clash",
+    "zh": "三盟爭霸",
+    "ko": "삼대 연맹전",
+    "de": "Drei-Allianz-Wettkampf",
+    "fr": "Conflit Tri-Alliance",
+    "pt": "Confronto Tri-Aliança",
+    "tr": "Üçlü İttifak Çarpışması",
+    "id": "Clash Tiga Aliansi",
+    "ru": "Битва трех альянсов",
+    "th": "สงครามสามพันธมิตร",
+    "ar": "صراع التحالف الثلاثي",
+    "es": "Choque de Tres Alianzas"
+   },
+   "start": "2026-12-21",
+   "end": "2026-12-26",
+   "days": 6,
+   "fightDays": [
+    6
+   ],
+   "times": {
+    "6": [
+     "02:00",
+     "14:00"
+    ]
+   },
+   "guide": "tri-alliance-clash"
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2026-12-22",
+   "end": "2026-12-22",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "fishing-tournament",
+   "emoji": "🎣",
+   "name": {
+    "en": "Fishing Tournament",
+    "zh": "釣魚大賽",
+    "ko": "낚시 선수권 대회",
+    "de": "Fischerturnier",
+    "fr": "Tournoi de Pêche",
+    "pt": "Torneio de Pesca",
+    "tr": "Balık Avı Turnuvası",
+    "id": "Turnamen Memancing",
+    "ru": "Рыболовный турнир",
+    "th": "ทัวร์นาเมนต์ตกปลา",
+    "ar": "مسابقة الصيد",
+    "es": "Torneo de Pesca"
+   },
+   "start": "2026-12-22",
+   "end": "2026-12-24",
+   "days": 3,
+   "fightDays": [],
+   "times": {},
+   "guide": "fishing-tournament"
+  },
+  {
+   "id": "Sanctuary Battle",
+   "emoji": "🏯",
+   "name": {
+    "en": "Sanctuary Battle",
+    "zh": "遺跡爭奪",
+    "ko": "유적 쟁탈",
+    "de": "Heiligtumskampf",
+    "fr": "Bataille du Sanctuaire",
+    "pt": "Batalha do Santuário",
+    "tr": "Tapınak Savaşı",
+    "id": "Pertempuran Tempat Perlindungan",
+    "ru": "Битва за святилище",
+    "th": "การต่อสู้ชิงวิหาร",
+    "ar": "معركة المأوى",
+    "es": "Batalla de santuario"
+   },
+   "start": "2026-12-22",
+   "end": "2026-12-25",
+   "days": 4,
+   "fightDays": [
+    4
+   ],
+   "times": {}
+  },
+  {
+   "id": "Officer Project",
+   "emoji": "🎖️",
+   "name": {
+    "en": "Officer Project",
+    "zh": "士官計畫",
+    "ko": "사관의 계획",
+    "de": "Offiziersprojekt",
+    "fr": "Projet d'Officier",
+    "pt": "Projeto de Oficial",
+    "tr": "Subay Projesi",
+    "id": "Proyek Petugas",
+    "ru": "Обучение офицеров",
+    "th": "โครงการพัฒนาฮีโร่",
+    "ar": "مسؤول المشروع",
+    "es": "Proyecto de oficial"
+   },
+   "start": "2026-12-23",
+   "end": "2026-12-24",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2026-12-24",
+   "end": "2026-12-24",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "Armament Competition",
+   "emoji": "⚒️",
+   "name": {
+    "en": "Armament Competition",
+    "zh": "軍備競演",
+    "ko": "군비 경쟁",
+    "de": "Rüstungswettbewerb",
+    "fr": "Concours d'Armement",
+    "pt": "Competição de Armamentos",
+    "tr": "Silahlanma Yarışı",
+    "id": "Kompetisi Persenjataan",
+    "ru": "Гонка вооружений",
+    "th": "ศึกแข่งอาวุธ",
+    "ar": "مسابقة التسلح",
+    "es": "Competición de Armamento"
+   },
+   "start": "2026-12-25",
+   "end": "2026-12-26",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2026-12-26",
+   "end": "2026-12-26",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "Officer Project",
+   "emoji": "🎖️",
+   "name": {
+    "en": "Officer Project",
+    "zh": "士官計畫",
+    "ko": "사관의 계획",
+    "de": "Offiziersprojekt",
+    "fr": "Projet d'Officier",
+    "pt": "Projeto de Oficial",
+    "tr": "Subay Projesi",
+    "id": "Proyek Petugas",
+    "ru": "Обучение офицеров",
+    "th": "โครงการพัฒนาฮีโร่",
+    "ar": "مسؤول المشروع",
+    "es": "Proyecto de oficial"
+   },
+   "start": "2026-12-27",
+   "end": "2026-12-28",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Alliance Championship",
+   "emoji": "🏆",
+   "name": {
+    "en": "Alliance Championship",
+    "zh": "聯盟爭霸賽",
+    "ko": "연맹 챔피언십",
+    "de": "Allianzmeisterschaft",
+    "fr": "Championnat de l'Alliance",
+    "pt": "Campeonato da Aliança",
+    "tr": "İttifak Şampiyonası",
+    "id": "Kejuaraan Aliansi",
+    "ru": "Чемпионат альянса",
+    "th": "การแข่งขันชิงแชมป์พันธมิตร",
+    "ar": "بطولة التحالف",
+    "es": "Campeonato de alianza"
+   },
+   "start": "2026-12-28",
+   "end": "2027-01-03",
+   "days": 7,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2026-12-28",
+   "end": "2026-12-28",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "Golden Glaives",
+   "emoji": "🪙",
+   "name": {
+    "en": "Golden Glaives",
+    "zh": "黃金與巨刃",
+    "ko": "황금과 검",
+    "de": "Goldene Klingen",
+    "fr": "Glaives Dorés",
+    "pt": "Glaives Douradas",
+    "tr": "Altın Kılıçlar",
+    "id": "Tombak Emas",
+    "ru": "Золотые копья",
+    "th": "จอมโจรดาบทองคำ",
+    "ar": "الرماح الذهبية",
+    "es": "Gujas Doradas"
+   },
+   "start": "2026-12-28",
+   "end": "2026-12-29",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "kvk",
+   "emoji": "👑",
+   "name": {
+    "en": "KvK Prep & Battle Guide",
+    "zh": "KvK 準備與戰鬥指南",
+    "ko": "KvK 준비 및 전투 가이드",
+    "de": "KvK-Vorbereitungs- & Kampfguide",
+    "fr": "Guide de Préparation et Combat KvK",
+    "pt": "Guia de Preparação e Batalha KvK",
+    "tr": "KvK Hazırlık ve Savaş Rehberi",
+    "id": "Panduan Persiapan & Pertempuran KvK",
+    "ru": "Гайд по подготовке и битве KvK",
+    "th": "คู่มือเตรียมตัวและการต่อสู้ KvK",
+    "ar": "دليل استعداد وقتال KvK",
+    "es": "Guía de Preparación y Batalla KvK"
+   },
+   "start": "2026-12-28",
+   "end": "2027-01-04",
+   "days": 8,
+   "fightDays": [
+    6
+   ],
+   "times": {},
+   "guide": "kvk"
+  },
+  {
+   "id": "Defeat nearby beasts",
+   "emoji": "🐺",
+   "name": {
+    "en": "Defeat nearby beasts",
+    "zh": "清理野獸",
+    "ko": "야수 처치",
+    "de": "Besiege Bestien in der Nähe",
+    "fr": "Bats la bête proche",
+    "pt": "Derrotar feras próximas",
+    "tr": "Civardaki hayvanları yen",
+    "id": "Lawan buas terdekat",
+    "ru": "Усмирение зверей",
+    "th": "เอาชนะสัตว์อสูรที่อยู่ใกล้เคียง",
+    "ar": "اهزم الوحوش القريبة",
+    "es": "Derrota bestias cerca"
+   },
+   "start": "2026-12-29",
+   "end": "2026-12-30",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "eternity-reach",
+   "emoji": "⛏️",
+   "name": {
+    "en": "Eternity's Reach",
+    "zh": "失落的遺跡",
+    "ko": "사라진 유적",
+    "de": "Weiten der Ewigkeit",
+    "fr": "l'Éternité à Portée",
+    "pt": "Alcance da Eternidade",
+    "tr": "Sonsuzluğun Erişimi",
+    "id": "Eternity's Reach",
+    "ru": "Предел бесконечности",
+    "th": "ขอบเขตนิรันดร์",
+    "ar": "وصول الأبدية",
+    "es": "Alcance de la Eternidad"
+   },
+   "start": "2026-12-29",
+   "end": "2026-12-29",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "03:00",
+     "05:00",
+     "11:00",
+     "14:00",
+     "16:00",
+     "18:00"
+    ]
+   },
+   "guide": "eternity-reach"
+  },
+  {
+   "id": "hero-roulette",
+   "emoji": "🎡",
+   "name": {
+    "en": "Hero Roulette",
+    "zh": "英雄轉盤",
+    "ko": "영웅 룰렛",
+    "de": "Helden Roulette",
+    "fr": "Roulette des Héros",
+    "pt": "Roleta do Herói",
+    "tr": "Kahraman Ruleti",
+    "id": "Rolet Hero",
+    "ru": "Геройская рулетка",
+    "th": "รูเล็ตฮีโร่",
+    "ar": "روليت البطل",
+    "es": "Ruleta de Héroes"
+   },
+   "start": "2026-12-29",
+   "end": "2026-12-31",
+   "days": 3,
+   "fightDays": [],
+   "times": {},
+   "guide": "hero-roulette"
+  },
+  {
+   "id": "Sanctuary Battle",
+   "emoji": "🏯",
+   "name": {
+    "en": "Sanctuary Battle",
+    "zh": "遺跡爭奪",
+    "ko": "유적 쟁탈",
+    "de": "Heiligtumskampf",
+    "fr": "Bataille du Sanctuaire",
+    "pt": "Batalha do Santuário",
+    "tr": "Tapınak Savaşı",
+    "id": "Pertempuran Tempat Perlindungan",
+    "ru": "Битва за святилище",
+    "th": "การต่อสู้ชิงวิหาร",
+    "ar": "معركة المأوى",
+    "es": "Batalla de santuario"
+   },
+   "start": "2026-12-29",
+   "end": "2027-01-01",
+   "days": 4,
+   "fightDays": [
+    4
+   ],
+   "times": {}
+  },
+  {
+   "id": "viking-vengeance",
+   "emoji": "🧯",
+   "name": {
+    "en": "Viking Vengeance",
+    "zh": "維京人的掠奪",
+    "ko": "바이킹의 약탈",
+    "de": "Wikinger-Rache",
+    "fr": "Vengeance Viking",
+    "pt": "Vingança Viking",
+    "tr": "Viking İntikamı",
+    "id": "Viking Vengeance",
+    "ru": "Месть викингов",
+    "th": "การล้างแค้นของไวกิ้ง",
+    "ar": "انتقام الفايكنغ",
+    "es": "Venganza vikinga"
+   },
+   "start": "2026-12-29",
+   "end": "2026-12-31",
+   "days": 3,
+   "fightDays": [
+    1,
+    3
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "22:00"
+    ],
+    "3": [
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "viking-vengeance"
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2026-12-30",
+   "end": "2026-12-30",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-01-01",
+   "end": "2027-01-01",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-01-03",
+   "end": "2027-01-03",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "Finder's Fortune",
+   "emoji": "🔍",
+   "name": {
+    "en": "Finder's Fortune",
+    "zh": "尋物奇緣",
+    "ko": "기묘한 물건 탐색",
+    "de": "Des Finders Glück",
+    "fr": "Fortune du Chercheur",
+    "pt": "Sorte de Quem Procura",
+    "tr": "Arayıcının Şansı",
+    "id": "Pencari Kekayaan",
+    "ru": "Удача искателя",
+    "th": "โชคลาภนักค้นหา",
+    "ar": "ثروة المكتشف",
+    "es": "Fortuna del buscador"
+   },
+   "start": "2027-01-03",
+   "end": "2027-01-05",
+   "days": 3,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Alliance Brawl",
+   "emoji": "🤜",
+   "name": {
+    "en": "Alliance Brawl",
+    "zh": "聯盟對決",
+    "ko": "연맹 결투",
+    "de": "Allianz-Gemenge",
+    "fr": "Rif d'Alliances",
+    "pt": "Briga da Aliança",
+    "tr": "İttifak Kavgası",
+    "id": "Brawl Aliansi",
+    "ru": "Потасовка альянсов",
+    "th": "ศึกพันธมิตร",
+    "ar": "عراك التحالفات",
+    "es": "Combate de Alianzas"
+   },
+   "start": "2027-01-04",
+   "end": "2027-01-10",
+   "days": 7,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Alliance Championship",
+   "emoji": "🏆",
+   "name": {
+    "en": "Alliance Championship",
+    "zh": "聯盟爭霸賽",
+    "ko": "연맹 챔피언십",
+    "de": "Allianzmeisterschaft",
+    "fr": "Championnat de l'Alliance",
+    "pt": "Campeonato da Aliança",
+    "tr": "İttifak Şampiyonası",
+    "id": "Kejuaraan Aliansi",
+    "ru": "Чемпионат альянса",
+    "th": "การแข่งขันชิงแชมป์พันธมิตร",
+    "ar": "بطولة التحالف",
+    "es": "Campeonato de alianza"
+   },
+   "start": "2027-01-04",
+   "end": "2027-01-10",
+   "days": 7,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Armament Competition",
+   "emoji": "⚒️",
+   "name": {
+    "en": "Armament Competition",
+    "zh": "軍備競演",
+    "ko": "군비 경쟁",
+    "de": "Rüstungswettbewerb",
+    "fr": "Concours d'Armement",
+    "pt": "Competição de Armamentos",
+    "tr": "Silahlanma Yarışı",
+    "id": "Kompetisi Persenjataan",
+    "ru": "Гонка вооружений",
+    "th": "ศึกแข่งอาวุธ",
+    "ar": "مسابقة التسلح",
+    "es": "Competición de Armamento"
+   },
+   "start": "2027-01-04",
+   "end": "2027-01-05",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Merchant Empire",
+   "emoji": "🐫",
+   "name": {
+    "en": "Merchant Empire",
+    "zh": "貿易復興",
+    "ko": "무역 부흥",
+    "de": "Händlerimperium",
+    "fr": "Empire Marchand",
+    "pt": "Império Mercante",
+    "tr": "Tüccar İmparatorluğu",
+    "id": "Kekaisaran Pedagang",
+    "ru": "Торговая империя",
+    "th": "จักรวรรดิการค้า",
+    "ar": "إمبراطورية التجارة",
+    "es": "Imperio mercante"
+   },
+   "start": "2027-01-04",
+   "end": "2027-01-10",
+   "days": 7,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "swordland-showdown",
+   "emoji": "⚔️",
+   "name": {
+    "en": "Swordland Showdown",
+    "zh": "聖劍爭奪",
+    "ko": "성검 쟁탈",
+    "de": "Schwertland-Showdown",
+    "fr": "Choc du Glaive",
+    "pt": "Confronto entre Espadas",
+    "tr": "Kılıçdiyarı Hesaplaşması",
+    "id": "Swordland Showdown",
+    "ru": "Битва за Страну мечей",
+    "th": "ศึกดวลดินแดนดาบ",
+    "ar": "مواجهة أرض السيوف",
+    "es": "Enfrentamiento en Tierra de espadas"
+   },
+   "start": "2027-01-04",
+   "end": "2027-01-10",
+   "days": 7,
+   "fightDays": [
+    7
+   ],
+   "times": {
+    "7": [
+     "14:00",
+     "19:00"
+    ]
+   },
+   "guide": "swordland-showdown"
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-01-05",
+   "end": "2027-01-05",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "Call of the Sovereign",
+   "emoji": "📯",
+   "name": {
+    "en": "Call of the Sovereign",
+    "zh": "崛起的號角",
+    "ko": "궐기의 호각",
+    "de": "Ruf des Regenten",
+    "fr": "Appel du Souverain",
+    "pt": "Chamado do Soberano",
+    "tr": "Hükümdarın Çağrısı",
+    "id": "Call of the Sovereign",
+    "ru": "Зов государя",
+    "th": "เสียงเรียกแห่งราชันย์",
+    "ar": "نداء السيادة",
+    "es": "Llamada del Soberano"
+   },
+   "start": "2027-01-05",
+   "end": "2027-01-07",
+   "days": 3,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Sanctuary Battle",
+   "emoji": "🏯",
+   "name": {
+    "en": "Sanctuary Battle",
+    "zh": "遺跡爭奪",
+    "ko": "유적 쟁탈",
+    "de": "Heiligtumskampf",
+    "fr": "Bataille du Sanctuaire",
+    "pt": "Batalha do Santuário",
+    "tr": "Tapınak Savaşı",
+    "id": "Pertempuran Tempat Perlindungan",
+    "ru": "Битва за святилище",
+    "th": "การต่อสู้ชิงวิหาร",
+    "ar": "معركة المأوى",
+    "es": "Batalla de santuario"
+   },
+   "start": "2027-01-05",
+   "end": "2027-01-08",
+   "days": 4,
+   "fightDays": [
+    4
+   ],
+   "times": {}
+  },
+  {
+   "id": "Officer Project",
+   "emoji": "🎖️",
+   "name": {
+    "en": "Officer Project",
+    "zh": "士官計畫",
+    "ko": "사관의 계획",
+    "de": "Offiziersprojekt",
+    "fr": "Projet d'Officier",
+    "pt": "Projeto de Oficial",
+    "tr": "Subay Projesi",
+    "id": "Proyek Petugas",
+    "ru": "Обучение офицеров",
+    "th": "โครงการพัฒนาฮีโร่",
+    "ar": "مسؤول المشروع",
+    "es": "Proyecto de oficial"
+   },
+   "start": "2027-01-06",
+   "end": "2027-01-07",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-01-07",
+   "end": "2027-01-07",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "Armament Competition",
+   "emoji": "⚒️",
+   "name": {
+    "en": "Armament Competition",
+    "zh": "軍備競演",
+    "ko": "군비 경쟁",
+    "de": "Rüstungswettbewerb",
+    "fr": "Concours d'Armement",
+    "pt": "Competição de Armamentos",
+    "tr": "Silahlanma Yarışı",
+    "id": "Kompetisi Persenjataan",
+    "ru": "Гонка вооружений",
+    "th": "ศึกแข่งอาวุธ",
+    "ar": "مسابقة التسلح",
+    "es": "Competición de Armamento"
+   },
+   "start": "2027-01-08",
+   "end": "2027-01-09",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-01-09",
+   "end": "2027-01-09",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "Officer Project",
+   "emoji": "🎖️",
+   "name": {
+    "en": "Officer Project",
+    "zh": "士官計畫",
+    "ko": "사관의 계획",
+    "de": "Offiziersprojekt",
+    "fr": "Projet d'Officier",
+    "pt": "Projeto de Oficial",
+    "tr": "Subay Projesi",
+    "id": "Proyek Petugas",
+    "ru": "Обучение офицеров",
+    "th": "โครงการพัฒนาฮีโร่",
+    "ar": "مسؤول المشروع",
+    "es": "Proyecto de oficial"
+   },
+   "start": "2027-01-10",
+   "end": "2027-01-11",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Alliance Championship",
+   "emoji": "🏆",
+   "name": {
+    "en": "Alliance Championship",
+    "zh": "聯盟爭霸賽",
+    "ko": "연맹 챔피언십",
+    "de": "Allianzmeisterschaft",
+    "fr": "Championnat de l'Alliance",
+    "pt": "Campeonato da Aliança",
+    "tr": "İttifak Şampiyonası",
+    "id": "Kejuaraan Aliansi",
+    "ru": "Чемпионат альянса",
+    "th": "การแข่งขันชิงแชมป์พันธมิตร",
+    "ar": "بطولة التحالف",
+    "es": "Campeonato de alianza"
+   },
+   "start": "2027-01-11",
+   "end": "2027-01-17",
+   "days": 7,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-01-11",
+   "end": "2027-01-11",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "Golden Glaives",
+   "emoji": "🪙",
+   "name": {
+    "en": "Golden Glaives",
+    "zh": "黃金與巨刃",
+    "ko": "황금과 검",
+    "de": "Goldene Klingen",
+    "fr": "Glaives Dorés",
+    "pt": "Glaives Douradas",
+    "tr": "Altın Kılıçlar",
+    "id": "Tombak Emas",
+    "ru": "Золотые копья",
+    "th": "จอมโจรดาบทองคำ",
+    "ar": "الرماح الذهبية",
+    "es": "Gujas Doradas"
+   },
+   "start": "2027-01-11",
+   "end": "2027-01-12",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Strongest Governor",
+   "emoji": "💪",
+   "name": {
+    "en": "Strongest Governor",
+    "zh": "至高領主",
+    "ko": "지고의 영주",
+    "de": "Stärkster Gouverneur",
+    "fr": "Haut Gouverneur",
+    "pt": "O Governador mais Forte",
+    "tr": "En Güçlü Vali",
+    "id": "Gubernur Terkuat",
+    "ru": "Сильнейший губернатор",
+    "th": "เจ้าเมืองสุดแข็งแกร่ง",
+    "ar": "الحاكم الأقوى",
+    "es": "Gobernador Más Poderoso"
+   },
+   "start": "2027-01-11",
+   "end": "2027-01-17",
+   "days": 7,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Defeat nearby beasts",
+   "emoji": "🐺",
+   "name": {
+    "en": "Defeat nearby beasts",
+    "zh": "清理野獸",
+    "ko": "야수 처치",
+    "de": "Besiege Bestien in der Nähe",
+    "fr": "Bats la bête proche",
+    "pt": "Derrotar feras próximas",
+    "tr": "Civardaki hayvanları yen",
+    "id": "Lawan buas terdekat",
+    "ru": "Усмирение зверей",
+    "th": "เอาชนะสัตว์อสูรที่อยู่ใกล้เคียง",
+    "ar": "اهزم الوحوش القريبة",
+    "es": "Derrota bestias cerca"
+   },
+   "start": "2027-01-12",
+   "end": "2027-01-13",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "eternity-reach",
+   "emoji": "⛏️",
+   "name": {
+    "en": "Eternity's Reach",
+    "zh": "失落的遺跡",
+    "ko": "사라진 유적",
+    "de": "Weiten der Ewigkeit",
+    "fr": "l'Éternité à Portée",
+    "pt": "Alcance da Eternidade",
+    "tr": "Sonsuzluğun Erişimi",
+    "id": "Eternity's Reach",
+    "ru": "Предел бесконечности",
+    "th": "ขอบเขตนิรันดร์",
+    "ar": "وصول الأبدية",
+    "es": "Alcance de la Eternidad"
+   },
+   "start": "2027-01-12",
+   "end": "2027-01-12",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "03:00",
+     "05:00",
+     "11:00",
+     "14:00",
+     "16:00",
+     "18:00"
+    ]
+   },
+   "guide": "eternity-reach"
+  },
+  {
+   "id": "hero-roulette",
+   "emoji": "🎡",
+   "name": {
+    "en": "Hero Roulette",
+    "zh": "英雄轉盤",
+    "ko": "영웅 룰렛",
+    "de": "Helden Roulette",
+    "fr": "Roulette des Héros",
+    "pt": "Roleta do Herói",
+    "tr": "Kahraman Ruleti",
+    "id": "Rolet Hero",
+    "ru": "Геройская рулетка",
+    "th": "รูเล็ตฮีโร่",
+    "ar": "روليت البطل",
+    "es": "Ruleta de Héroes"
+   },
+   "start": "2027-01-12",
+   "end": "2027-01-14",
+   "days": 3,
+   "fightDays": [],
+   "times": {},
+   "guide": "hero-roulette"
+  },
+  {
+   "id": "Sanctuary Battle",
+   "emoji": "🏯",
+   "name": {
+    "en": "Sanctuary Battle",
+    "zh": "遺跡爭奪",
+    "ko": "유적 쟁탈",
+    "de": "Heiligtumskampf",
+    "fr": "Bataille du Sanctuaire",
+    "pt": "Batalha do Santuário",
+    "tr": "Tapınak Savaşı",
+    "id": "Pertempuran Tempat Perlindungan",
+    "ru": "Битва за святилище",
+    "th": "การต่อสู้ชิงวิหาร",
+    "ar": "معركة المأوى",
+    "es": "Batalla de santuario"
+   },
+   "start": "2027-01-12",
+   "end": "2027-01-15",
+   "days": 4,
+   "fightDays": [
+    4
+   ],
+   "times": {}
+  },
+  {
+   "id": "viking-vengeance",
+   "emoji": "🧯",
+   "name": {
+    "en": "Viking Vengeance",
+    "zh": "維京人的掠奪",
+    "ko": "바이킹의 약탈",
+    "de": "Wikinger-Rache",
+    "fr": "Vengeance Viking",
+    "pt": "Vingança Viking",
+    "tr": "Viking İntikamı",
+    "id": "Viking Vengeance",
+    "ru": "Месть викингов",
+    "th": "การล้างแค้นของไวกิ้ง",
+    "ar": "انتقام الفايكنغ",
+    "es": "Venganza vikinga"
+   },
+   "start": "2027-01-12",
+   "end": "2027-01-14",
+   "days": 3,
+   "fightDays": [
+    1,
+    3
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "22:00"
+    ],
+    "3": [
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "viking-vengeance"
+  },
+  {
+   "id": "wavebound-voyage",
+   "emoji": "⛵",
+   "name": {
+    "en": "Voyage Event",
+    "zh": "航海之旅",
+    "ko": "항해 여행",
+    "de": "Seereise",
+    "fr": "Voyage en Mer",
+    "pt": "Viagem Marítima",
+    "tr": "Deniz Yolculuğu",
+    "id": "Pelayaran",
+    "ru": "Морской вояж",
+    "th": "การเดินทางทางทะเล",
+    "ar": "الرحلة البحرية",
+    "es": "Viaje Marítimo"
+   },
+   "start": "2027-01-12",
+   "end": "2027-01-16",
+   "days": 5,
+   "fightDays": [],
+   "times": {},
+   "guide": "wavebound-voyage"
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-01-13",
+   "end": "2027-01-13",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "all-out",
+   "emoji": "🪖",
+   "name": {
+    "en": "All Out",
+    "zh": "全軍出擊",
+    "ko": "전군 출격",
+    "de": "Aufs Ganze",
+    "fr": "Tous dehors",
+    "pt": "Vai com Tudo",
+    "tr": "Topyekün",
+    "id": "Serangan Penuh",
+    "ru": "Полный вперед",
+    "th": "ลุยเลย",
+    "ar": "جميع القوات تهاجم",
+    "es": "Ataque Total"
+   },
+   "start": "2027-01-15",
+   "end": "2027-01-16",
+   "days": 2,
+   "fightDays": [
+    1,
+    2
+   ],
+   "times": {},
+   "guide": "all-out"
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-01-15",
+   "end": "2027-01-15",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "Castle Battle",
+   "emoji": "🏰",
+   "name": {
+    "en": "Castle Battle",
+    "zh": "決戰王城",
+    "ko": "캐슬 전투",
+    "de": "Schlacht um das Schloss",
+    "fr": "Bataille du Château",
+    "pt": "Batalha do Castelo",
+    "tr": "Şato Savaşı",
+    "id": "Pertempuran Istana",
+    "ru": "Битва за замок",
+    "th": "การต่อสู้ชิงปราสาท",
+    "ar": "معركة القلعة",
+    "es": "Batalla del castillo"
+   },
+   "start": "2027-01-16",
+   "end": "2027-01-16",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "12:00"
+    ]
+   }
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-01-17",
+   "end": "2027-01-17",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "Alliance Championship",
+   "emoji": "🏆",
+   "name": {
+    "en": "Alliance Championship",
+    "zh": "聯盟爭霸賽",
+    "ko": "연맹 챔피언십",
+    "de": "Allianzmeisterschaft",
+    "fr": "Championnat de l'Alliance",
+    "pt": "Campeonato da Aliança",
+    "tr": "İttifak Şampiyonası",
+    "id": "Kejuaraan Aliansi",
+    "ru": "Чемпионат альянса",
+    "th": "การแข่งขันชิงแชมป์พันธมิตร",
+    "ar": "بطولة التحالف",
+    "es": "Campeonato de alianza"
+   },
+   "start": "2027-01-18",
+   "end": "2027-01-24",
+   "days": 7,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Alliance Mobilization",
+   "emoji": "🔥",
+   "name": {
+    "en": "Alliance Mobilization",
+    "zh": "聯盟總動員",
+    "ko": "연맹 총동원",
+    "de": "Allianzmobilisierung",
+    "fr": "Mobilisation de l'Alliance",
+    "pt": "Mobilização da Aliança",
+    "tr": "İttifak Harekatı",
+    "id": "Pergerakan Aliansi",
+    "ru": "Мобилизация альянса",
+    "th": "การระดมพลของพันธมิตร",
+    "ar": "تعبئة التحالف",
+    "es": "Movilización de Alianzas"
+   },
+   "start": "2027-01-18",
+   "end": "2027-01-23",
+   "days": 6,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Armament Competition",
+   "emoji": "⚒️",
+   "name": {
+    "en": "Armament Competition",
+    "zh": "軍備競演",
+    "ko": "군비 경쟁",
+    "de": "Rüstungswettbewerb",
+    "fr": "Concours d'Armement",
+    "pt": "Competição de Armamentos",
+    "tr": "Silahlanma Yarışı",
+    "id": "Kompetisi Persenjataan",
+    "ru": "Гонка вооружений",
+    "th": "ศึกแข่งอาวุธ",
+    "ar": "مسابقة التسلح",
+    "es": "Competición de Armamento"
+   },
+   "start": "2027-01-18",
+   "end": "2027-01-19",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Champagne Fair",
+   "emoji": "🥂",
+   "name": {
+    "en": "Champagne Fair",
+    "zh": "香檳市集",
+    "ko": "샴페인 시장",
+    "de": "Champagner-Messe",
+    "fr": "Foire au Champagne",
+    "pt": "Feira do Champanhe",
+    "tr": "Şampanya Fuarı",
+    "id": "Champagne Fair",
+    "ru": "Шипучая ярмарка",
+    "th": "เทศกาลแชมเปญ",
+    "ar": "معرض العصير",
+    "es": "Feria del champán"
+   },
+   "start": "2027-01-18",
+   "end": "2027-01-19",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "swordland-showdown",
+   "emoji": "⚔️",
+   "name": {
+    "en": "Swordland Showdown",
+    "zh": "聖劍爭奪",
+    "ko": "성검 쟁탈",
+    "de": "Schwertland-Showdown",
+    "fr": "Choc du Glaive",
+    "pt": "Confronto entre Espadas",
+    "tr": "Kılıçdiyarı Hesaplaşması",
+    "id": "Swordland Showdown",
+    "ru": "Битва за Страну мечей",
+    "th": "ศึกดวลดินแดนดาบ",
+    "ar": "مواجهة أرض السيوف",
+    "es": "Enfrentamiento en Tierra de espadas"
+   },
+   "start": "2027-01-18",
+   "end": "2027-01-24",
+   "days": 7,
+   "fightDays": [
+    7
+   ],
+   "times": {
+    "7": [
+     "14:00",
+     "19:00"
+    ]
+   },
+   "guide": "swordland-showdown"
+  },
+  {
+   "id": "tri-alliance-clash",
+   "emoji": "🔱",
+   "name": {
+    "en": "Tri-Alliance Clash",
+    "zh": "三盟爭霸",
+    "ko": "삼대 연맹전",
+    "de": "Drei-Allianz-Wettkampf",
+    "fr": "Conflit Tri-Alliance",
+    "pt": "Confronto Tri-Aliança",
+    "tr": "Üçlü İttifak Çarpışması",
+    "id": "Clash Tiga Aliansi",
+    "ru": "Битва трех альянсов",
+    "th": "สงครามสามพันธมิตร",
+    "ar": "صراع التحالف الثلاثي",
+    "es": "Choque de Tres Alianzas"
+   },
+   "start": "2027-01-18",
+   "end": "2027-01-23",
+   "days": 6,
+   "fightDays": [
+    6
+   ],
+   "times": {
+    "6": [
+     "02:00",
+     "14:00"
+    ]
+   },
+   "guide": "tri-alliance-clash"
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-01-19",
+   "end": "2027-01-19",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "fishing-tournament",
+   "emoji": "🎣",
+   "name": {
+    "en": "Fishing Tournament",
+    "zh": "釣魚大賽",
+    "ko": "낚시 선수권 대회",
+    "de": "Fischerturnier",
+    "fr": "Tournoi de Pêche",
+    "pt": "Torneio de Pesca",
+    "tr": "Balık Avı Turnuvası",
+    "id": "Turnamen Memancing",
+    "ru": "Рыболовный турнир",
+    "th": "ทัวร์นาเมนต์ตกปลา",
+    "ar": "مسابقة الصيد",
+    "es": "Torneo de Pesca"
+   },
+   "start": "2027-01-19",
+   "end": "2027-01-21",
+   "days": 3,
+   "fightDays": [],
+   "times": {},
+   "guide": "fishing-tournament"
+  },
+  {
+   "id": "Sanctuary Battle",
+   "emoji": "🏯",
+   "name": {
+    "en": "Sanctuary Battle",
+    "zh": "遺跡爭奪",
+    "ko": "유적 쟁탈",
+    "de": "Heiligtumskampf",
+    "fr": "Bataille du Sanctuaire",
+    "pt": "Batalha do Santuário",
+    "tr": "Tapınak Savaşı",
+    "id": "Pertempuran Tempat Perlindungan",
+    "ru": "Битва за святилище",
+    "th": "การต่อสู้ชิงวิหาร",
+    "ar": "معركة المأوى",
+    "es": "Batalla de santuario"
+   },
+   "start": "2027-01-19",
+   "end": "2027-01-22",
+   "days": 4,
+   "fightDays": [
+    4
+   ],
+   "times": {}
+  },
+  {
+   "id": "Officer Project",
+   "emoji": "🎖️",
+   "name": {
+    "en": "Officer Project",
+    "zh": "士官計畫",
+    "ko": "사관의 계획",
+    "de": "Offiziersprojekt",
+    "fr": "Projet d'Officier",
+    "pt": "Projeto de Oficial",
+    "tr": "Subay Projesi",
+    "id": "Proyek Petugas",
+    "ru": "Обучение офицеров",
+    "th": "โครงการพัฒนาฮีโร่",
+    "ar": "مسؤول المشروع",
+    "es": "Proyecto de oficial"
+   },
+   "start": "2027-01-20",
+   "end": "2027-01-21",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-01-21",
+   "end": "2027-01-21",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "Armament Competition",
+   "emoji": "⚒️",
+   "name": {
+    "en": "Armament Competition",
+    "zh": "軍備競演",
+    "ko": "군비 경쟁",
+    "de": "Rüstungswettbewerb",
+    "fr": "Concours d'Armement",
+    "pt": "Competição de Armamentos",
+    "tr": "Silahlanma Yarışı",
+    "id": "Kompetisi Persenjataan",
+    "ru": "Гонка вооружений",
+    "th": "ศึกแข่งอาวุธ",
+    "ar": "مسابقة التسلح",
+    "es": "Competición de Armamento"
+   },
+   "start": "2027-01-22",
+   "end": "2027-01-23",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-01-23",
+   "end": "2027-01-23",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "Officer Project",
+   "emoji": "🎖️",
+   "name": {
+    "en": "Officer Project",
+    "zh": "士官計畫",
+    "ko": "사관의 계획",
+    "de": "Offiziersprojekt",
+    "fr": "Projet d'Officier",
+    "pt": "Projeto de Oficial",
+    "tr": "Subay Projesi",
+    "id": "Proyek Petugas",
+    "ru": "Обучение офицеров",
+    "th": "โครงการพัฒนาฮีโร่",
+    "ar": "مسؤول المشروع",
+    "es": "Proyecto de oficial"
+   },
+   "start": "2027-01-24",
+   "end": "2027-01-25",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Alliance Championship",
+   "emoji": "🏆",
+   "name": {
+    "en": "Alliance Championship",
+    "zh": "聯盟爭霸賽",
+    "ko": "연맹 챔피언십",
+    "de": "Allianzmeisterschaft",
+    "fr": "Championnat de l'Alliance",
+    "pt": "Campeonato da Aliança",
+    "tr": "İttifak Şampiyonası",
+    "id": "Kejuaraan Aliansi",
+    "ru": "Чемпионат альянса",
+    "th": "การแข่งขันชิงแชมป์พันธมิตร",
+    "ar": "بطولة التحالف",
+    "es": "Campeonato de alianza"
+   },
+   "start": "2027-01-25",
+   "end": "2027-01-31",
+   "days": 7,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-01-25",
+   "end": "2027-01-25",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "Golden Glaives",
+   "emoji": "🪙",
+   "name": {
+    "en": "Golden Glaives",
+    "zh": "黃金與巨刃",
+    "ko": "황금과 검",
+    "de": "Goldene Klingen",
+    "fr": "Glaives Dorés",
+    "pt": "Glaives Douradas",
+    "tr": "Altın Kılıçlar",
+    "id": "Tombak Emas",
+    "ru": "Золотые копья",
+    "th": "จอมโจรดาบทองคำ",
+    "ar": "الرماح الذهبية",
+    "es": "Gujas Doradas"
+   },
+   "start": "2027-01-25",
+   "end": "2027-01-26",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "kvk",
+   "emoji": "👑",
+   "name": {
+    "en": "KvK Prep & Battle Guide",
+    "zh": "KvK 準備與戰鬥指南",
+    "ko": "KvK 준비 및 전투 가이드",
+    "de": "KvK-Vorbereitungs- & Kampfguide",
+    "fr": "Guide de Préparation et Combat KvK",
+    "pt": "Guia de Preparação e Batalha KvK",
+    "tr": "KvK Hazırlık ve Savaş Rehberi",
+    "id": "Panduan Persiapan & Pertempuran KvK",
+    "ru": "Гайд по подготовке и битве KvK",
+    "th": "คู่มือเตรียมตัวและการต่อสู้ KvK",
+    "ar": "دليل استعداد وقتال KvK",
+    "es": "Guía de Preparación y Batalla KvK"
+   },
+   "start": "2027-01-25",
+   "end": "2027-02-01",
+   "days": 8,
+   "fightDays": [
+    6
+   ],
+   "times": {},
+   "guide": "kvk"
+  },
+  {
+   "id": "Defeat nearby beasts",
+   "emoji": "🐺",
+   "name": {
+    "en": "Defeat nearby beasts",
+    "zh": "清理野獸",
+    "ko": "야수 처치",
+    "de": "Besiege Bestien in der Nähe",
+    "fr": "Bats la bête proche",
+    "pt": "Derrotar feras próximas",
+    "tr": "Civardaki hayvanları yen",
+    "id": "Lawan buas terdekat",
+    "ru": "Усмирение зверей",
+    "th": "เอาชนะสัตว์อสูรที่อยู่ใกล้เคียง",
+    "ar": "اهزم الوحوش القريبة",
+    "es": "Derrota bestias cerca"
+   },
+   "start": "2027-01-26",
+   "end": "2027-01-27",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "eternity-reach",
+   "emoji": "⛏️",
+   "name": {
+    "en": "Eternity's Reach",
+    "zh": "失落的遺跡",
+    "ko": "사라진 유적",
+    "de": "Weiten der Ewigkeit",
+    "fr": "l'Éternité à Portée",
+    "pt": "Alcance da Eternidade",
+    "tr": "Sonsuzluğun Erişimi",
+    "id": "Eternity's Reach",
+    "ru": "Предел бесконечности",
+    "th": "ขอบเขตนิรันดร์",
+    "ar": "وصول الأبدية",
+    "es": "Alcance de la Eternidad"
+   },
+   "start": "2027-01-26",
+   "end": "2027-01-26",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "03:00",
+     "05:00",
+     "11:00",
+     "14:00",
+     "16:00",
+     "18:00"
+    ]
+   },
+   "guide": "eternity-reach"
+  },
+  {
+   "id": "hero-roulette",
+   "emoji": "🎡",
+   "name": {
+    "en": "Hero Roulette",
+    "zh": "英雄轉盤",
+    "ko": "영웅 룰렛",
+    "de": "Helden Roulette",
+    "fr": "Roulette des Héros",
+    "pt": "Roleta do Herói",
+    "tr": "Kahraman Ruleti",
+    "id": "Rolet Hero",
+    "ru": "Геройская рулетка",
+    "th": "รูเล็ตฮีโร่",
+    "ar": "روليت البطل",
+    "es": "Ruleta de Héroes"
+   },
+   "start": "2027-01-26",
+   "end": "2027-01-28",
+   "days": 3,
+   "fightDays": [],
+   "times": {},
+   "guide": "hero-roulette"
+  },
+  {
+   "id": "Sanctuary Battle",
+   "emoji": "🏯",
+   "name": {
+    "en": "Sanctuary Battle",
+    "zh": "遺跡爭奪",
+    "ko": "유적 쟁탈",
+    "de": "Heiligtumskampf",
+    "fr": "Bataille du Sanctuaire",
+    "pt": "Batalha do Santuário",
+    "tr": "Tapınak Savaşı",
+    "id": "Pertempuran Tempat Perlindungan",
+    "ru": "Битва за святилище",
+    "th": "การต่อสู้ชิงวิหาร",
+    "ar": "معركة المأوى",
+    "es": "Batalla de santuario"
+   },
+   "start": "2027-01-26",
+   "end": "2027-01-29",
+   "days": 4,
+   "fightDays": [
+    4
+   ],
+   "times": {}
+  },
+  {
+   "id": "viking-vengeance",
+   "emoji": "🧯",
+   "name": {
+    "en": "Viking Vengeance",
+    "zh": "維京人的掠奪",
+    "ko": "바이킹의 약탈",
+    "de": "Wikinger-Rache",
+    "fr": "Vengeance Viking",
+    "pt": "Vingança Viking",
+    "tr": "Viking İntikamı",
+    "id": "Viking Vengeance",
+    "ru": "Месть викингов",
+    "th": "การล้างแค้นของไวกิ้ง",
+    "ar": "انتقام الفايكنغ",
+    "es": "Venganza vikinga"
+   },
+   "start": "2027-01-26",
+   "end": "2027-01-28",
+   "days": 3,
+   "fightDays": [
+    1,
+    3
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "22:00"
+    ],
+    "3": [
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "viking-vengeance"
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-01-27",
+   "end": "2027-01-27",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-01-29",
+   "end": "2027-01-29",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-01-31",
+   "end": "2027-01-31",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "Finder's Fortune",
+   "emoji": "🔍",
+   "name": {
+    "en": "Finder's Fortune",
+    "zh": "尋物奇緣",
+    "ko": "기묘한 물건 탐색",
+    "de": "Des Finders Glück",
+    "fr": "Fortune du Chercheur",
+    "pt": "Sorte de Quem Procura",
+    "tr": "Arayıcının Şansı",
+    "id": "Pencari Kekayaan",
+    "ru": "Удача искателя",
+    "th": "โชคลาภนักค้นหา",
+    "ar": "ثروة المكتشف",
+    "es": "Fortuna del buscador"
+   },
+   "start": "2027-01-31",
+   "end": "2027-02-02",
+   "days": 3,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Alliance Brawl",
+   "emoji": "🤜",
+   "name": {
+    "en": "Alliance Brawl",
+    "zh": "聯盟對決",
+    "ko": "연맹 결투",
+    "de": "Allianz-Gemenge",
+    "fr": "Rif d'Alliances",
+    "pt": "Briga da Aliança",
+    "tr": "İttifak Kavgası",
+    "id": "Brawl Aliansi",
+    "ru": "Потасовка альянсов",
+    "th": "ศึกพันธมิตร",
+    "ar": "عراك التحالفات",
+    "es": "Combate de Alianzas"
+   },
+   "start": "2027-02-01",
+   "end": "2027-02-07",
+   "days": 7,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Alliance Championship",
+   "emoji": "🏆",
+   "name": {
+    "en": "Alliance Championship",
+    "zh": "聯盟爭霸賽",
+    "ko": "연맹 챔피언십",
+    "de": "Allianzmeisterschaft",
+    "fr": "Championnat de l'Alliance",
+    "pt": "Campeonato da Aliança",
+    "tr": "İttifak Şampiyonası",
+    "id": "Kejuaraan Aliansi",
+    "ru": "Чемпионат альянса",
+    "th": "การแข่งขันชิงแชมป์พันธมิตร",
+    "ar": "بطولة التحالف",
+    "es": "Campeonato de alianza"
+   },
+   "start": "2027-02-01",
+   "end": "2027-02-07",
+   "days": 7,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Armament Competition",
+   "emoji": "⚒️",
+   "name": {
+    "en": "Armament Competition",
+    "zh": "軍備競演",
+    "ko": "군비 경쟁",
+    "de": "Rüstungswettbewerb",
+    "fr": "Concours d'Armement",
+    "pt": "Competição de Armamentos",
+    "tr": "Silahlanma Yarışı",
+    "id": "Kompetisi Persenjataan",
+    "ru": "Гонка вооружений",
+    "th": "ศึกแข่งอาวุธ",
+    "ar": "مسابقة التسلح",
+    "es": "Competición de Armamento"
+   },
+   "start": "2027-02-01",
+   "end": "2027-02-02",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Merchant Empire",
+   "emoji": "🐫",
+   "name": {
+    "en": "Merchant Empire",
+    "zh": "貿易復興",
+    "ko": "무역 부흥",
+    "de": "Händlerimperium",
+    "fr": "Empire Marchand",
+    "pt": "Império Mercante",
+    "tr": "Tüccar İmparatorluğu",
+    "id": "Kekaisaran Pedagang",
+    "ru": "Торговая империя",
+    "th": "จักรวรรดิการค้า",
+    "ar": "إمبراطورية التجارة",
+    "es": "Imperio mercante"
+   },
+   "start": "2027-02-01",
+   "end": "2027-02-07",
+   "days": 7,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "swordland-showdown",
+   "emoji": "⚔️",
+   "name": {
+    "en": "Swordland Showdown",
+    "zh": "聖劍爭奪",
+    "ko": "성검 쟁탈",
+    "de": "Schwertland-Showdown",
+    "fr": "Choc du Glaive",
+    "pt": "Confronto entre Espadas",
+    "tr": "Kılıçdiyarı Hesaplaşması",
+    "id": "Swordland Showdown",
+    "ru": "Битва за Страну мечей",
+    "th": "ศึกดวลดินแดนดาบ",
+    "ar": "مواجهة أرض السيوف",
+    "es": "Enfrentamiento en Tierra de espadas"
+   },
+   "start": "2027-02-01",
+   "end": "2027-02-07",
+   "days": 7,
+   "fightDays": [],
+   "times": {},
+   "guide": "swordland-showdown"
+  }
+ ]
+}
