@@ -1,0 +1,18 @@
+name: Alliance totals for Swordland opponents (one-off)
+# prints alliance-level aggregates only — see scripts/ss-compare.js
+on:
+  workflow_dispatch:
+    inputs:
+      alliances: { description: 'kid:TAG, space-separated', required: true }
+jobs:
+  cmp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/ss-compare.js
+        env:
+          MIGHTPULSE_API_KEY: ${{ secrets.MIGHTPULSE_API_KEY }}
+          ALLIANCES: ${{ inputs.alliances }}
