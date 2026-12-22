@@ -1667,6 +1667,19 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official ru name)
+Champion's Way = Путь чемпиона
+Cesares [Elite Rebel] = [Элитные мятежники] цесарцев
+Help Hilde to hunt the Cesares [Elite Rebel], and the hero will join your town! = Помогите выследить [элитного мятежника] цесарцев, и тогда Хильда присоединится к вашему городу!
+Event Coming Soon = Событие скоро начнется
+Initiate a rally and defeat the Cesares [Elite Rebel] for bountiful rewards = Начните рейд и уничтожьте [элитного мятежника] цесарцев, чтобы получить щедрые награды.
+Learn more about the hero = Узнать о герое больше
+Weapon Scraps = Обломки оружия
+Precious Keepsake = Драгоценная реликвия
+Defeat Beasts for a chance to obtain [Weapon Scraps] during the event. = Побеждайте зверей во время события, и у вас появится шанс получить [Обломки оружия].
+Follow clues provided by the Weapons to find the ultimate hiding place of the Cesares [Elite Rebels] and defeat them, which will win Hilde to your cause. = Следуйте подсказкам с обрывков, чтобы находить укрытия [элитных мятежников] цесарцев и побеждать их. Хильда встанет на вашу сторону после этой победы.
+Rally against the Cesares [Elite Rebels] to earn more rewards at the cost of some Stamina. = Соберите рейд против [элитных мятежников] цесарцев, чтобы заработать больше наград, потратив часть выносливости.
+Rally rewards can be collected up to 50 times per day. = Награды рейда можно собирать до 50 раз в день.
+Community = Сообщество
 Governor Duel = Дуэль губернаторов
 My Lineup = Мое построение
 Formation 1 = Формация 1

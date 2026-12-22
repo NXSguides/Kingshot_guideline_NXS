@@ -1666,6 +1666,19 @@ Lütfen yalnızca katılabileceğinizden %100 eminseniz kaydolun. Adil eşleşme
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official tr name)
+Champion's Way = Şampiyonun Yolu
+Cesares [Elite Rebel] = Cesares [Seçkin İsyancıları]
+Help Hilde to hunt the Cesares [Elite Rebel], and the hero will join your town! = Hilde adlı oyuncunun Cesares [Seçkin İsyancısını] avlamasına yardım et, kahraman senin şehrine katılsın!
+Event Coming Soon = Etkinlik Yakında Geliyor
+Initiate a rally and defeat the Cesares [Elite Rebel] for bountiful rewards = Bol miktarda ödül için bir seferberlik başlat ve Cesares [Seçkin İsyancısını] yen
+Learn more about the hero = Kahraman hakkında bilgi edin
+Weapon Scraps = Silah Artıkları
+Precious Keepsake = Değerli Yadigar
+Defeat Beasts for a chance to obtain [Weapon Scraps] during the event. = Etkinlik sırasında Hayvanları yenerek [Silah Artıkları] elde et.
+Follow clues provided by the Weapons to find the ultimate hiding place of the Cesares [Elite Rebels] and defeat them, which will win Hilde to your cause. = Silahlardan aldığın ipuçlarını takip ederek Cesares [Seçkin İsyancılarının] saklanma yerlerini bul ve onları yenip mücadeleniz için Hilde kazan.
+Rally against the Cesares [Elite Rebels] to earn more rewards at the cost of some Stamina. = Cesares [Seçkin İsyancılarına] karşı seferberlikler düzenleyerek Enerji harcayıp daha fazla ödül kazan.
+Rally rewards can be collected up to 50 times per day. = Seferberlik ödülleri günde en fazla 50 kez alınabilir.
+Community = Topluluk
 Governor Duel = Vali Düellosu
 My Lineup = Takım Düzenim
 Formation 1 = Diziliş 1

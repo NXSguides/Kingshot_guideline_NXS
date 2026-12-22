@@ -1666,6 +1666,19 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official ar name)
+Champion's Way = طريق البطل
+Cesares [Elite Rebel] = [متمرد النخبة] التابع لسيزاريس
+Help Hilde to hunt the Cesares [Elite Rebel], and the hero will join your town! = ساعد هيلدي في مطاردة [متمرد النخبة] التابع لسيزاريس، وسينضم البطل إلى مدينتك!
+Event Coming Soon = الفعاليات قريبًا
+Initiate a rally and defeat the Cesares [Elite Rebel] for bountiful rewards = أبدأ حشد وتغلب على [متمردي نخبة] سيزاريس للحصول على أفضل المكافآت
+Learn more about the hero = اعرف أكثر عن البطل
+Weapon Scraps = خردة أسلحة
+Precious Keepsake = تذكار ثمين
+Defeat Beasts for a chance to obtain [Weapon Scraps] during the event. = اهزم الوحوش للحصول على فرصة للحصول على [خردة أسلحة] أثناء الفعالية.
+Follow clues provided by the Weapons to find the ultimate hiding place of the Cesares [Elite Rebels] and defeat them, which will win Hilde to your cause. = اتبع الأدلة التي توفرها خردة أسلحة للعثور على مكان الاختباء النهائي [لمتمردي نخبة] سيزاريس وهزيمتهم، مما سيكسبك هيلدي في صفك.
+Rally against the Cesares [Elite Rebels] to earn more rewards at the cost of some Stamina. = قم بالحشد ضد [متمردي نخبة] سيزاريس لكسب المزيد من المكافآت على حساب بعض الطاقة.
+Rally rewards can be collected up to 50 times per day. = يمكن جمع مكافآت الحشد حتى 50 مرة في اليوم.
+Community = المجتمع
 Governor Duel = مبارزة الحكام
 My Lineup = تشكيلتي
 Formation 1 = تشكيل 1
