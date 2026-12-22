@@ -1667,6 +1667,19 @@ Harap hanya mendaftar jika kamu 100% yakin bisa hadir. Mari bekerja sama untuk m
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official id name)
+Champion's Way = Jalur Pahlawan
+Cesares [Elite Rebel] = [Elite Rebel] Cesares
+Help Hilde to hunt the Cesares [Elite Rebel], and the hero will join your town! = Bantu Hilde berburu [Elite Rebel] Cesares, dan Hero tersebut akan bergabung dengan kotamu!
+Event Coming Soon = Acara Segera Hadir
+Initiate a rally and defeat the Cesares [Elite Rebel] for bountiful rewards = Mulai Reli dan kalahkan [Elite Rebel] Cesares untuk hadiah berlimpah!
+Learn more about the hero = Pelajari lebih lanjut tentang pahlawan ini
+Weapon Scraps = Potongan Senjata
+Precious Keepsake = Cendera Mata Berharga
+Defeat Beasts for a chance to obtain [Weapon Scraps] during the event. = Kalahkan Binatang Buas untuk mendapatkan [Puing Senjata] selama event berlangsung.
+Follow clues provided by the Weapons to find the ultimate hiding place of the Cesares [Elite Rebels] and defeat them, which will win Hilde to your cause. = Gunakan petunjuk dari Senjata untuk menemukan tempat persembunyian [Elite Rebel] Cesares, kalahkan mereka, dan rekrut Hilde ke pihakmu.
+Rally against the Cesares [Elite Rebels] to earn more rewards at the cost of some Stamina. = Mulai Reli terhadap [Elite Rebel] Cesares untuk mendapatkan lebih banyak hadiah dengan mengorbankan sedikit Stamina.
+Rally rewards can be collected up to 50 times per day. = Hadiah Reli dapat diklaim hingga 50 kali per hari.
+Community = Komunitas
 Governor Duel = Duel Gubernur
 My Lineup = Lineup Saya
 Formation 1 = Formasi 1

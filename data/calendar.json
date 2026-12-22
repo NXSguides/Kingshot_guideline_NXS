@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T00:00:01.326Z",
+ "updated": "2026-12-22T16:18:22.124Z",
  "timezone": "UTC",
  "from": "2026-12-22",
  "days": 42,
@@ -263,6 +263,29 @@
    "fightDays": [
     4
    ],
+   "times": {}
+  },
+  {
+   "id": "Champion's Way",
+   "emoji": "🛡️",
+   "name": {
+    "en": "Champion's Way",
+    "zh": "英雄之路",
+    "ko": "영웅의 길",
+    "de": "Weg des Champion",
+    "fr": "Voie du Champion",
+    "pt": "Caminho do Campeão",
+    "tr": "Şampiyonun Yolu",
+    "id": "Jalur Pahlawan",
+    "ru": "Путь чемпиона",
+    "th": "วิถีแชมป์เปี้ยน",
+    "ar": "طريق البطل",
+    "es": "Camino del campeón"
+   },
+   "start": "2026-12-23",
+   "end": "2026-12-25",
+   "days": 3,
+   "fightDays": [],
    "times": {}
   },
   {

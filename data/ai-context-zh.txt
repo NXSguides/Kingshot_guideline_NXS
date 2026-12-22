@@ -1679,6 +1679,7 @@ Follow clues provided by the Weapons to find the ultimate hiding place of the Ce
 Rally against the Cesares [Elite Rebels] to earn more rewards at the cost of some Stamina. = 向【叛軍精銳】發起集結會消耗體力，但可以獲得更多獎勵。
 Rally rewards can be collected up to 50 times per day. = 參與集結的獎勵每日可獲得50次。
 Community = 社群
+— = 擊敗【叛軍精銳】，贏得傳奇英雄的認可！
 Governor Duel = 領主對決
 My Lineup = 我的陣容
 Formation 1 = 編隊1

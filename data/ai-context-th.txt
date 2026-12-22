@@ -1665,6 +1665,19 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official th name)
+Champion's Way = วิถีแชมป์เปี้ยน
+Cesares [Elite Rebel] = [กบฏชั้นยอด] แห่งซีซาเรส
+Help Hilde to hunt the Cesares [Elite Rebel], and the hero will join your town! = ช่วย ฮิลเดอร์ ล่า [กบฏชั้นยอด] แห่งซีซาเรส และฮีโร่จะเข้าร่วมกับเมืองของคุณ!
+Event Coming Soon = จะมีอีเวนต์ในเร็วๆ นี้
+Initiate a rally and defeat the Cesares [Elite Rebel] for bountiful rewards = เข้าร่วมการระดมพลและกำจัด [กบฏชั้นยอด] แห่งซีซาเรสเพื่อรับรางวัลมากมาย
+Learn more about the hero = ดูรายละเอียดฮีโร่เพิ่มเติม
+Weapon Scraps = ซากอาวุธ
+Precious Keepsake = ของล้ำค่า
+Defeat Beasts for a chance to obtain [Weapon Scraps] during the event. = เอาชนะสัตว์อสูรเพื่อโอกาสรับ [ซากอาวุธ] ในช่วงอีเวนต์
+Follow clues provided by the Weapons to find the ultimate hiding place of the Cesares [Elite Rebels] and defeat them, which will win Hilde to your cause. = ทำตามเบาะแสจากอาวุธ เพื่อค้นหาที่ซ่อนสุดท้ายของ [กบฏชั้นยอด] แห่งซีซาเรสและเอาชนะพวกมันเพื่อคว้า ฮิลเดอร์ เข้าร่วมทีม
+Rally against the Cesares [Elite Rebels] to earn more rewards at the cost of some Stamina. = ระดมพลต่อสู้กับ [กบฏชั้นยอด] แห่งซีซาเรสเพื่อรับรางวัลเพิ่มเติมโดยแลกกับความแข็งแกร่งบางส่วน
+Rally rewards can be collected up to 50 times per day. = รางวัลการระดมพลสามารถรับได้สูงสุด 50 ครั้งต่อวัน
+Community = ชุมชน
 Governor Duel = ศึกดวลเจ้าเมือง
 My Lineup = รายชื่อทีมของฉัน
 Formation 1 = รูปแบบทีม 1
