@@ -1,0 +1,19 @@
+name: Find a player in alliances (one-off)
+on:
+  workflow_dispatch:
+    inputs:
+      name: { description: 'Player name (part)', required: true }
+      alliances: { description: 'kid:TAG, space-separated', required: true }
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/find-player.js
+        env:
+          MIGHTPULSE_API_KEY: ${{ secrets.MIGHTPULSE_API_KEY }}
+          NAME: ${{ inputs.name }}
+          ALLIANCES: ${{ inputs.alliances }}
