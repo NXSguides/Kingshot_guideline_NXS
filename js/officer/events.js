@@ -400,6 +400,7 @@ EVENTS["governor-duel"] = { emoji: "🤺", en: "Governor Duel", zh: "領主對�
    (Before 10/02 both sat 4 days earlier in the cycle: mails 09/20 and 09/22.) */
 EVENTS["treasure-raiders"] = { emoji: "🪙", en: "Treasure Raiders", zh: "奪寶奇兵", noGuide: true, start: "2026-12-15", every: 0, days: 5 };   // Sherry 2026-12-15: on our calendar too. Dates come from the game calendar (first run 12/15–12/19 UTC); the cycle is not known yet
 EVENTS["hall-of-heroes"] = { emoji: "🏛️", en: "Hall of Heroes", zh: "英雄殿堂", start: "2026-12-20", every: 0, days: 3 };   // Sherry 2026-12-21: on the calendar so people know it is running. In Deals, not on the game calendar; ends 12/23 00:00 UTC (countdown), the first day is taken from a 3-day run
+EVENTS["champions-way"] = { emoji: "🛡️", en: "Champion's Way", zh: "英雄之路", noGuide: true, start: "2026-12-23", every: 0, days: 3 };   // Sherry 2026-12-23: game calendar 12/23 00:00 – 12/25 24:00 UTC; probably periodic like Desert Trial — set `every` once the next run is known
 EVENTS["grand-defense"] = { emoji: "🏹", en: "Grand Defense", zh: "守護大作戰", start: "2026-12-17", every: 0, days: 3 };   // Sherry 2026-12-16: on our calendar. Dates come from the game calendar (first run 12/17–12/19 UTC); the cycle is not known yet
 EVENTS["armament-competition"] = { emoji: "⚒️", en: "Armament Competition", zh: "軍備競演", noGuide: true, start: "2026-11-09", every: 14, days: 2 };
 EVENTS["officer-project"] = { emoji: "🎖️", en: "Officer Project", zh: "士官計畫", noGuide: true, start: "2026-11-11", every: 14, days: 2 };
@@ -594,6 +595,9 @@ function runs(from, to) {
         const en = st + e.days * DAY;
         if (en > from) out.push({ k: e.id, st, en, days: e.days });
       }
+    }
+    if (e.start && !(e.every > 0) && e.days > 0 && !real.length) {   // one run we know of, no cycle yet and not on the game calendar (Hall of Heroes is in Deals) — show it once (2026-12-23)
+      const st = dayMs(e.start), en = st + e.days * DAY; if (st < to && en > from) out.push({ k: e.id, st, en, days: e.days });
     }
     for (const r of real) if (r.st < to && r.en > from) out.push({ k: e.id, st: r.st, en: r.en, days: Math.max(1, Math.round((r.en - r.st) / DAY)), real: 1 });
     if (real.length && e.every > 0 && e.every < 1000) {
