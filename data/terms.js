@@ -1907,6 +1907,22 @@ const TERMS = [
   ]
  },
  {
+  "cat": "Alliance History, event log (zh only, 2026-12-22)",
+  "note": "From Sparrow's Chinese screenshots (2026-12-22). Other languages not seen yet.",
+  "rows": [
+   ["—", "戰爭", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Alliance History screen tab."],
+   ["—", "訊息", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Alliance History screen tab."],
+   ["—", "活動", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Alliance History screen tab (event log)."],
+   ["—", "{player}預約開啟了【狩獵陷阱{n}】，捕獵暴怒巨熊！", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Event log: Bear Hunt scheduled."],
+   ["—", "{player}開啟了【狩獵陷阱{n}】，捕獵暴怒巨熊！", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Event log: Bear Hunt opened."],
+   ["—", "聖劍爭奪：【軍團{n}】成功戰勝{alliance}，為傳奇歡呼吧！", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Event log: Swordland Showdown win."],
+   ["—", "聖劍爭奪：【軍團{n}】惜敗於{alliance}，請再接再厲！", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Event log: Swordland Showdown loss."],
+   ["—", "三盟爭霸：我方軍團{n}在與{alliance}和{alliance}的戰鬥中大獲全勝，軍團排名第1，歡慶勝利吧！", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Event log: Tri-Alliance Clash win (rank 1)."],
+   ["—", "三盟爭霸：我方軍團{n}在與{alliance}和{alliance}的戰鬥中惜敗，軍團排名第{rank}，請繼續努力！", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Event log: Tri-Alliance Clash loss (rank 2 seen)."],
+   ["—", "遺跡爭奪戰：{player}已報名參加爭奪{n}號遺跡（X:{x},Y:{y}）的戰鬥。", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "Event log: Sanctuary Battle sign-up."]
+  ]
+ },
+ {
   "cat": "Ancient Trial (event, 2026-12-21)",
   "note": "From Sherry's screenshots in all 12 languages (2026-12-21).",
   "rows": [
