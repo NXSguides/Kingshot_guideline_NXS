@@ -1693,6 +1693,19 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official ko name)
+Champion's Way = 영웅의 길
+Cesares [Elite Rebel] = [반군 정예]
+Help Hilde to hunt the Cesares [Elite Rebel], and the hero will join your town! = 힐데(을)를 도와 [반군 정예]을 추격하면 영웅이 당신의 도시에 합류합니다!
+Event Coming Soon = 이벤트가 곧 시작됩니다
+Initiate a rally and defeat the Cesares [Elite Rebel] for bountiful rewards = 집결을 시작해서 [반군 정예]를 물리치면 푸짐한 보상을 획득합니다
+Learn more about the hero = 영웅 알아가기
+Weapon Scraps = 무기 파편
+Precious Keepsake = 소중한 보물
+Defeat Beasts for a chance to obtain [Weapon Scraps] during the event. = 이벤트 기간에 야수를 처치하면 [무기 파편]을 획득할 수 있습니다.
+Follow clues provided by the Weapons to find the ultimate hiding place of the Cesares [Elite Rebels] and defeat them, which will win Hilde to your cause. = 무기에 있는 단서를 따라 [반군 정예]의 은신처를 찾고, 처치하세요. 도움을 받은 힐데(은)는 당신의 도시에 합류할 것입니다.
+Rally against the Cesares [Elite Rebels] to earn more rewards at the cost of some Stamina. = [반군 정예]를 대상으로 집결을 시작하면 스태미나를 소모하지만, 더 많은 보상을 획득할 수 있습니다.
+Rally rewards can be collected up to 50 times per day. = 집결 참여 보상은 매일 50회 획득할 수 있습니다.
+Community = 커뮤니티
 Governor Duel = 영주 대결
 My Lineup = 나의 진영
 Formation 1 = 편대 1

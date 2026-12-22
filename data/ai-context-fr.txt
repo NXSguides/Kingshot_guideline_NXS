@@ -1668,6 +1668,19 @@ S'il vous plaît, ne vous inscrivez que si vous êtes sûr à 100 % de pouvoir v
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official fr name)
+Champion's Way = Voie du Champion
+Cesares [Elite Rebel] = [Rebelle Élite] Césarès
+Help Hilde to hunt the Cesares [Elite Rebel], and the hero will join your town! = Aide Hilde à retrouver le [Rebelle Élite] Césarès, et le héros rejoindra ton village !
+Event Coming Soon = Évènement Bientôt Disponible
+Initiate a rally and defeat the Cesares [Elite Rebel] for bountiful rewards = Organise un ralliement et élimine le [Rebelle Élite] Césarès pour de belles récompenses
+Learn more about the hero = Plus d'infos sur le héros
+Weapon Scraps = Pièces d'Arme
+Precious Keepsake = Précieux Souvenir
+Defeat Beasts for a chance to obtain [Weapon Scraps] during the event. = Élimine des Bêtes pour avoir une chance d'obtenir des [Pièces d'Arme] pendant l'évènement.
+Follow clues provided by the Weapons to find the ultimate hiding place of the Cesares [Elite Rebels] and defeat them, which will win Hilde to your cause. = Suis les indices fournis par les armes pour trouver l'ultime cachette des [Rebelles Élites] Césarès et les terrasser, ce qui te permettra de rallier Hilde à ta cause.
+Rally against the Cesares [Elite Rebels] to earn more rewards at the cost of some Stamina. = Mobilisez-vous contre les [Rebelles Élites] Césarès pour obtenir plus de récompenses contre un peu d'Endurance.
+Rally rewards can be collected up to 50 times per day. = Les récompenses de ralliement peuvent être collectées jusqu'à 50x par jour.
+Community = Communauté
 Governor Duel = Duel des Gouverneurs
 My Lineup = Ma formation
 Next Tally In = Prochain calcul dans

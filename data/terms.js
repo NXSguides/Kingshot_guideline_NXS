@@ -3,6 +3,25 @@
 const TERM_LANGS = ["en", "zh", "ko", "de", "fr", "pt", "tr", "id", "ru", "th", "ar", "es"];
 const TERMS = [
  {
+  "cat": "Champion's Way (event, 2026-12-23)",
+  "note": "From Sparrow's screenshots in ZH, EN, KO, DE, FR (2026-12-23). — = not seen yet.",
+  "rows": [
+   ["Champion's Way", "英雄之路", "영웅의 길", "Weg des Champion", "Voie du Champion", "—", "—", "—", "—", "—", "—", "—", "Event name (Events → tab with the helmet icon). DE tooltips write 'Weg des Champions'."],
+   ["Cesares [Elite Rebel]", "【叛軍精銳】", "[반군 정예]", "Cesares [Elite-Rebellen]", "[Rebelle Élite] Césarès", "—", "—", "—", "—", "—", "—", "—", "Event boss. ZH rules intro also writes 切薩雷叛軍 for the Cesares rebels; ZH/KO usually drop 'Cesares'."],
+   ["Help Hilde to hunt the Cesares [Elite Rebel], and the hero will join your town!", "幫助希爾德追捕【叛軍精銳】，英雄將會加入您的城鎮！", "힐데(을)를 도와 [반군 정예]을 추격하면 영웅이 당신의 도시에 합류합니다!", "Hilf Hilde bei der Jagd auf die Cesares [Elite-Rebellen], und der Held wird sich deiner Stadt anschließen!", "Aide Hilde à retrouver le [Rebelle Élite] Césarès, et le héros rejoindra ton village !", "—", "—", "—", "—", "—", "—", "—", "Event tagline. Hero of the Season: Hilde."],
+   ["Event Coming Soon", "活動即將開始", "이벤트가 곧 시작됩니다", "Event demnächst verfügbar", "Évènement Bientôt Disponible", "—", "—", "—", "—", "—", "—", "—", "Countdown before the start."],
+   ["Initiate a rally and defeat the Cesares [Elite Rebel] for bountiful rewards", "發起集結並擊敗【叛軍精銳】可獲得更豐厚的獎勵", "집결을 시작해서 [반군 정예]를 물리치면 푸짐한 보상을 획득합니다", "Initiiere eine Rally und besiege die Cesares [Elite-Rebellen] für reiche Belohnungen", "Organise un ralliement et élimine le [Rebelle Élite] Césarès pour de belles récompenses", "—", "—", "—", "—", "—", "—", "—", "Line under the rewards."],
+   ["Learn more about the hero", "了解英雄", "영웅 알아가기", "Erfahre mehr über den Helden", "Plus d'infos sur le héros", "—", "—", "—", "—", "—", "—", "—", "Button."],
+   ["Weapon Scraps", "武器殘件", "무기 파편", "Waffenreste", "Pièces d'Arme", "—", "—", "—", "—", "—", "—", "—", "Item: from Beasts during the event; gives clues to an [Elite Rebel]'s hiding place."],
+   ["Precious Keepsake", "珍藏的寶物", "소중한 보물", "Wertvolles Erinnerungsstück", "Précieux Souvenir", "—", "—", "—", "—", "—", "—", "—", "Item: from Beasts during the event."],
+   ["Defeat Beasts for a chance to obtain [Weapon Scraps] during the event.", "活動期間，擊敗野獸有可能獲得【武器殘件】。", "이벤트 기간에 야수를 처치하면 [무기 파편]을 획득할 수 있습니다.", "Besiege Bestien, um während des Events die Chance zu bekommen, [Waffenreste] zu erhalten.", "Élimine des Bêtes pour avoir une chance d'obtenir des [Pièces d'Arme] pendant l'évènement.", "—", "—", "—", "—", "—", "—", "—", "Rule 1."],
+   ["Follow clues provided by the Weapons to find the ultimate hiding place of the Cesares [Elite Rebels] and defeat them, which will win Hilde to your cause.", "根據武器上的線索，找到【叛軍精銳】的藏身地並擊敗他們。得到幫助的希爾德將會加入您的城鎮。", "무기에 있는 단서를 따라 [반군 정예]의 은신처를 찾고, 처치하세요. 도움을 받은 힐데(은)는 당신의 도시에 합류할 것입니다.", "Folge den Hinweisen der Waffen, um das letzte Versteck von Cesares [Elite-Rebellen] zu finden und sie zu vernichten, um deine Hilde-Mission zu erfüllen.", "Suis les indices fournis par les armes pour trouver l'ultime cachette des [Rebelles Élites] Césarès et les terrasser, ce qui te permettra de rallier Hilde à ta cause.", "—", "—", "—", "—", "—", "—", "—", "Rule 2."],
+   ["Rally against the Cesares [Elite Rebels] to earn more rewards at the cost of some Stamina.", "向【叛軍精銳】發起集結會消耗體力，但可以獲得更多獎勵。", "[반군 정예]를 대상으로 집결을 시작하면 스태미나를 소모하지만, 더 많은 보상을 획득할 수 있습니다.", "Starte eine Rally gegen Cesares [Elite-Rebellen], um mehr Belohnungen zu erhalten, allerdings auf Kosten deiner Ausdauer.", "Mobilisez-vous contre les [Rebelles Élites] Césarès pour obtenir plus de récompenses contre un peu d'Endurance.", "—", "—", "—", "—", "—", "—", "—", "Rule 3. Stamina here: 體力 / 스태미나 / Ausdauer / Endurance."],
+   ["Rally rewards can be collected up to 50 times per day.", "參與集結的獎勵每日可獲得50次。", "집결 참여 보상은 매일 50회 획득할 수 있습니다.", "Rally-Belohnungen können bis zu 50 Mal pro Tag eingesammelt werden.", "Les récompenses de ralliement peuvent être collectées jusqu'à 50x par jour.", "—", "—", "—", "—", "—", "—", "—", "Rule 4."],
+   ["Community", "社群", "커뮤니티", "Community", "Communauté", "—", "—", "—", "—", "—", "—", "—", "Events tab (Facebook / Discord)."]
+  ]
+ },
+ {
   "cat": "Governor Duel (event, 2026-12-15)",
   "rows": [
    [

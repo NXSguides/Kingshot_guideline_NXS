@@ -1666,6 +1666,19 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official zh name)
+Champion's Way = 英雄之路
+Cesares [Elite Rebel] = 【叛軍精銳】
+Help Hilde to hunt the Cesares [Elite Rebel], and the hero will join your town! = 幫助希爾德追捕【叛軍精銳】，英雄將會加入您的城鎮！
+Event Coming Soon = 活動即將開始
+Initiate a rally and defeat the Cesares [Elite Rebel] for bountiful rewards = 發起集結並擊敗【叛軍精銳】可獲得更豐厚的獎勵
+Learn more about the hero = 了解英雄
+Weapon Scraps = 武器殘件
+Precious Keepsake = 珍藏的寶物
+Defeat Beasts for a chance to obtain [Weapon Scraps] during the event. = 活動期間，擊敗野獸有可能獲得【武器殘件】。
+Follow clues provided by the Weapons to find the ultimate hiding place of the Cesares [Elite Rebels] and defeat them, which will win Hilde to your cause. = 根據武器上的線索，找到【叛軍精銳】的藏身地並擊敗他們。得到幫助的希爾德將會加入您的城鎮。
+Rally against the Cesares [Elite Rebels] to earn more rewards at the cost of some Stamina. = 向【叛軍精銳】發起集結會消耗體力，但可以獲得更多獎勵。
+Rally rewards can be collected up to 50 times per day. = 參與集結的獎勵每日可獲得50次。
+Community = 社群
 Governor Duel = 領主對決
 My Lineup = 我的陣容
 Formation 1 = 編隊1
