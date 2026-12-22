@@ -370,7 +370,7 @@ const EVENT_SCHEDULES = {
   "swordland-showdown":   { anchor: Date.UTC(2026, 8, 28), periodDays: 14, activeDays: 7 },
   "all-out": { anchor: Date.UTC(2026, 8, 25), periodDays: 28, activeDays: 2 },
   "fishing-tournament": { anchor: Date.UTC(2026, 8, 29), periodDays: 28, activeDays: 3 },
-  "hall-of-heroes": { anchor: Date.UTC(2026, 11, 20), periodDays: 100000, activeDays: 3 },   // a Deals event, not on the game calendar. Seen 12/20 and 12/21 with a countdown ending 12/23 00:00 UTC; the first day (12/20) is taken from a 3-day run, not seen. One-off until we see it again (2026-12-21)
+  "hall-of-heroes": { anchor: Date.UTC(2026, 11, 20), periodDays: 14, activeDays: 3 },   // every 14 days: Sherry 2026-12-23, from memory (not checked yet). a Deals event, not on the game calendar. Seen 12/20 and 12/21 with a countdown ending 12/23 00:00 UTC; the first day (12/20) is taken from a 3-day run, not seen. One-off until we see it again (2026-12-21)
   "grand-defense": { anchor: Date.UTC(2026, 11, 17), periodDays: 100000, activeDays: 3 },   // first run 12/17–12/19; one-off until we see it repeat (2026-12-17)
   "tri-alliance-clash": { anchor: Date.UTC(2026, 8, 28), periodDays: 28, activeDays: 6 },
   "kvk": { anchor: Date.UTC(2026, 9, 5), periodDays: 28, activeDays: 8 },

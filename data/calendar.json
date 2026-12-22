@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T16:18:22.124Z",
+ "updated": "2026-12-22T16:29:48.632Z",
  "timezone": "UTC",
  "from": "2026-12-22",
  "days": 42,
@@ -788,6 +788,34 @@
    "times": {}
   },
   {
+   "id": "hall-of-heroes",
+   "emoji": "🏛️",
+   "name": {
+    "en": "Hall of Heroes",
+    "zh": "英雄殿堂",
+    "ko": "영웅의 전당",
+    "de": "Halle der Helden",
+    "fr": "Temple des Héros",
+    "pt": "Hall dos Heróis",
+    "tr": "Kahraman Salonu",
+    "id": "Aula Pahlawan",
+    "ru": "Зал героев",
+    "th": "หอฮีโร่",
+    "ar": "قاعة الأبطال",
+    "es": "Sala de los héroes"
+   },
+   "start": "2027-01-03",
+   "end": "2027-01-05",
+   "days": 3,
+   "fightDays": [
+    1,
+    2,
+    3
+   ],
+   "times": {},
+   "guide": "hall-of-heroes"
+  },
+  {
    "id": "Alliance Brawl",
    "emoji": "🤜",
    "name": {
@@ -1544,6 +1572,34 @@
    "guide": "bear-hunt"
   },
   {
+   "id": "hall-of-heroes",
+   "emoji": "🏛️",
+   "name": {
+    "en": "Hall of Heroes",
+    "zh": "英雄殿堂",
+    "ko": "영웅의 전당",
+    "de": "Halle der Helden",
+    "fr": "Temple des Héros",
+    "pt": "Hall dos Heróis",
+    "tr": "Kahraman Salonu",
+    "id": "Aula Pahlawan",
+    "ru": "Зал героев",
+    "th": "หอฮีโร่",
+    "ar": "قاعة الأبطال",
+    "es": "Sala de los héroes"
+   },
+   "start": "2027-01-17",
+   "end": "2027-01-19",
+   "days": 3,
+   "fightDays": [
+    1,
+    2,
+    3
+   ],
+   "times": {},
+   "guide": "hall-of-heroes"
+  },
+  {
    "id": "Alliance Championship",
    "emoji": "🏆",
    "name": {
@@ -2276,6 +2332,33 @@
    "days": 3,
    "fightDays": [],
    "times": {}
+  },
+  {
+   "id": "hall-of-heroes",
+   "emoji": "🏛️",
+   "name": {
+    "en": "Hall of Heroes",
+    "zh": "英雄殿堂",
+    "ko": "영웅의 전당",
+    "de": "Halle der Helden",
+    "fr": "Temple des Héros",
+    "pt": "Hall dos Heróis",
+    "tr": "Kahraman Salonu",
+    "id": "Aula Pahlawan",
+    "ru": "Зал героев",
+    "th": "หอฮีโร่",
+    "ar": "قاعة الأبطال",
+    "es": "Sala de los héroes"
+   },
+   "start": "2027-01-31",
+   "end": "2027-02-02",
+   "days": 3,
+   "fightDays": [
+    1,
+    2
+   ],
+   "times": {},
+   "guide": "hall-of-heroes"
   },
   {
    "id": "Alliance Brawl",
