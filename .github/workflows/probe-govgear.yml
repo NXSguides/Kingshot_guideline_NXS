@@ -1,0 +1,19 @@
+name: Check whether a saved Governor Gear copy is reachable (one-off)
+on:
+  workflow_dispatch:
+    inputs:
+      gid: { description: "governor id", required: true }
+      uid: { description: "uid", required: true }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: echo "::add-mask::${{ inputs.gid }}" && echo "::add-mask::${{ inputs.uid }}" && node scripts/probe-govgear.js
+        env:
+          MIGHTPULSE_API_KEY: ${{ secrets.MIGHTPULSE_API_KEY }}
+          GID: ${{ inputs.gid }}
+          UID_: ${{ inputs.uid }}
