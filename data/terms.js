@@ -917,6 +917,26 @@ const TERMS = [
   ]
  },
  {
+  "cat": "Hero gear details & imbuement (2026-12-23)",
+  "rows": [
+   ["Gear Details", "裝備詳細資訊", "장비 상세", "Ausrüstungsdetails", "Détails de l'Équipement", "Detalhes do Equipamento", "Donanım Detayları", "Detail Perlengkapan", "Информация о снаряжении", "รายละเอียดอุปกรณ์", "تفاصيل العتاد", "Detalles de equipo", "Hero gear detail pop-up title (2026-12-23)."],
+   ["Legendary", "神話", "신화", "Legendär", "Légendaire", "Lendário", "Efsanevi", "Legendary", "Легенд.", "ระดับตำนาน", "أسطوري", "Legendario", "Red hero gear rarity on the gear pop-up. ZH and KO say 'Mythic' (神話／신화) for this red tier; RU is cut to 'Легенд.'."],
+   ["Troop Mastery", "兵種專精", "병과 마스터리", "Truppmeisterung", "Maîtrise des Troupes", "Maestria da Tropa", "Birlik Ustalığı", "Mastery Prajurit", "Мастерство войска", "ความเชี่ยวชาญของทหาร", "تخصص القوات", "Maestría de tropas", "Hero gear pop-up section. Line under it: 'Lv. 10: +100% Gear Stats'."],
+   ["Lv. 10: +100% Gear Stats", "Lv.10：裝備屬性提升100%", "Lv.10: 장비 속성 100% 증가", "Lv.10: +100% Ausrüstung Werte", "Niv. 10 : +100 % de Stats d'Équipement", "Nv. 10: +100% aos Atributos do Equipamento", "Sv. 10: +%100 Donanım Nitelikleri", "Lv. 10: Statistik Perlengkapan +100%", "Ур. 10: +100% к характеристикам снаряжения", "เลเวล 10: ค่าสถานะอุปกรณ์ +100%", "المستوى 10: سمات العتاد 100+%", "Nv. 10: +100 % a los Atributos de equipo", "Troop Mastery line on the hero gear pop-up."],
+   ["Imbuement Stats", "熔鑄屬性", "주조 속성", "Durchwirkungswerte", "Stats d'Incorporation", "Atributos de Imbuição", "Aşılama Nitelikleri", "Stats Penguatan", "Показатели укрепления", "ค่าสถานะอาคม", "سمات الإضفاء", "Atributos de Imbuición", "Red hero gear: the stats unlocked at +20/+40/+60/+80/+100. Mithril is the imbuement material. The 5 stats are fixed per gear piece (not chosen)."],
+   ["(Expedition)", "(遠征)", "(원정)", "(Expedition)", "(Expédition)", "(Expedição)", "(Sefer)", "(Ekspedisi)", "(Экспедиция)", "(การออกเดินทาง)", "(الحملة الاستكشافية)", "(Expedición)", "Prefix on imbuement stats: troop battles."],
+   ["(Conquest)", "(討伐)", "(토벌)", "(Eroberung)", "(Conquête)", "(Conquista)", "(Fetih)", "(Penaklukan)", "(Завоевание)", "(การพิชิต)", "(غزو)", "(Conquista)", "Prefix on imbuement stats: hero battles (Conquest)."],
+   ["Hero Health Up", "戰鬥中英雄生命值提升", "전투 중 영웅 HP 증가", "Heldengesundheit +", "Santé + du Héros", "Melhora da Vida do herói", "Kahraman Sağlığı Artışı", "Health Hero Naik", "Повышение здоровья героя", "เพิ่มพลังชีวิตฮีโร่", "رفع صحة البطل", "Aumento Salud Héroe", "(Conquest) imbuement stat. ID keeps English words."],
+   ["Hero Attack Up", "戰鬥中英雄攻擊力提升", "전투 중 영웅 공격력 상승", "Heldenangriff +", "Attaque + du Héros", "Melhora do Ataque do Herói", "Kahraman Saldırısı Artışı", "Attack Hero Naik", "Повышение атаки героя", "เพิ่มพลังโจมตีฮีโร่", "رفع هجوم البطل", "Aumento Ataque Héroe", "(Conquest) imbuement stat. ID keeps English words."],
+   ["Mastery Forging", "專精鍛造", "마스터리 제작", "Schmieden", "Maîtrise de la Forge", "Forjamento Especializado", "Usta İşi Dövme", "Penempaan Mastery", "Мастерство кузнеца", "การปรับความเชี่ยวชาญ", "صقل التخصص", "Forja de Maestría", "Hero gear pop-up button. DE, FR, PT differ from the 'Gear terms' row (Meisterhaftes Schmieden / Forge de Maîtrise / M. em Forja) — both are game text from different screens."],
+   ["Enhance", "強化", "강화", "Verbessern", "Améliorer", "Melhorar", "Geliştir", "Tingkatkan", "Усилить", "พัฒนา", "تحسين", "Mejorar", "Hero gear pop-up button (confirms the 'Gear terms' row for hero gear too)."],
+   ["Reforge", "重鑄", "재주조", "Neu schmieden", "Reforger", "Reforjar", "İşleme", "Tempa Ulang", "Перековка", "หลอมใหม่", "إعادة صياغة", "Reforjar", "Button under the hero gear row."],
+   ["Unequip", "脫下", "해제", "Abrüsten", "Déséquiper", "Desequipar", "Çıkar", "Lepas", "Снять", "ถอด", "نزع العتاد", "Desequipar", "Hero gear pop-up button."],
+   ["Swap", "更換", "변경", "Tauschen", "Changer", "Trocar", "Değiştir", "Ganti", "Заменить", "เปลี่ยน", "تبديل", "Intercambiar", "Hero gear pop-up button."],
+   ["Annihilator's Faceplate", "毀滅者面甲", "궤멸자 면갑", "Visier des Vernichters", "Visière de l'Exterminateur", "Placa Frontal do Aniquilador", "Yok Edici Yüz Koruması", "Annihilator's Faceplate", "Шлем убийцы", "เกราะปิดหน้าแอนไนฮิเลเตอร์", "قناع المدمر", "Visera del Aniquilador", "Archer hero gear, helmet slot (red). ID keeps the English name."]
+  ]
+ },
+ {
   "cat": "Hero skills",
   "rows": [
    ["Expedition Skills", "遠征技能", "원정 스킬", "Expeditionsfähigkeiten", "Compétences d'Expédition", "habilidades de expedição", "Sefer Yetenekleri", "Skill Ekspedisi", "Навыки экспедиции", "—", "مهارات الحملة", "Habilidades de Expedición", "They take effect when heroes fight with their troops on the Wilderness map. Thai: the game's own Thai text is incomplete (the sentence starts without the term and ends with an unfinished 'ทักษะที่เกี่ยวข้องกับ…'), so no Thai term exists; only 'ทักษะ' (skill) appears. ES: seen inside the tooltip sentence."],
