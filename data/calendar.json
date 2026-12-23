@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T15:51:32.789Z",
+ "updated": "2026-12-23T15:53:28.713Z",
  "timezone": "UTC",
  "from": "2026-12-23",
  "days": 42,
@@ -1943,6 +1943,29 @@
    "start": "2027-01-22",
    "end": "2027-01-23",
    "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Buccaneer Bounty",
+   "emoji": "🏴‍☠️",
+   "name": {
+    "en": "Buccaneer Bounty",
+    "zh": "海盜的寶藏",
+    "ko": "해적의 보물",
+    "de": "Korsarenbeute",
+    "fr": "Prime du Pirate",
+    "pt": "Caçada do Bucaneiro",
+    "tr": "Korsan Ödülü",
+    "id": "Buccaneer Bounty",
+    "ru": "Пиратское сокровище",
+    "th": "ขุมทรัพย์โจรสลัด",
+    "ar": "كنز القرصان",
+    "es": "Botín del Bucanero"
+   },
+   "start": "2027-01-22",
+   "end": "2027-01-28",
+   "days": 7,
    "fightDays": [],
    "times": {}
   },

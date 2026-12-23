@@ -413,7 +413,7 @@ const NOTE_EVENTS = [
   { name: "Mystic Divination", emoji: "🔮", start: "2026-12-11", every: 28, days: 2 },   // game calendar 12/11 – 12/12 UTC
   { name: "Blizzard Brawl", emoji: "❄️", start: "2026-12-03", every: 28, days: 2 },
   { name: "Treasure Cove", emoji: "🏝️", start: "2026-11-30", every: 28, days: 7 },   // KvK week, Mon – Sun
-  { name: "Buccaneer Bounty", emoji: "🏴‍☠️", start: "2027-01-22", days: 7 },   // last run 12/02 – 12/08 (game calendar); next from Kingshot Optimizer, no fixed cycle seen
+  { name: "Buccaneer Bounty", emoji: "🏴‍☠️", start: "2026-12-02", every: 51, days: 7 },   // game calendar 12/02 – 12/08; next 01/22 from Kingshot Optimizer (51 days). Their run after that is 02/24 (33 days), so no fixed cycle yet — check after 01/22
   // the three 2-day ranking events, every 14 days (cycles from Sherry's ranking-reward mails, 2026-11-18; see js/officer/events.js)
   { name: "Armament Competition", emoji: "⚒️", start: "2026-11-09", every: 14, days: 2 },
   { name: "Officer Project", emoji: "🎖️", start: "2026-11-11", every: 14, days: 2 },
