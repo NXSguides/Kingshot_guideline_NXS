@@ -384,10 +384,12 @@ const EVENTS = {
     note: "Max rewards: 90 Gold Keys (30/day) + 30 Platinum Keys (10/day) over the 3 days · resets 00:00 UTC", noteZh: "拿滿獎勵：3 天共 90 把黃金鑰匙（每天 30）＋ 30 把白銀鑰匙（每天 10）· UTC 00:00 重置" },
 };
 // from the in-game calendar 2026-11-06 (Sherry: "put it on every calendar"); one-off until the next date is known → then set "every"
-EVENTS["kingdom-transfer"] = { emoji: "🧳", en: "Kingdom Transfer", zh: "王國移民", noGuide: true, start: "2026-11-08", every: 100000, days: 7,
+EVENTS["kingdom-transfer"] = { emoji: "🧳", en: "Kingdom Transfer", zh: "王國移民", noGuide: true, start: "2026-11-08", every: 56, days: 7,   // next 01/03 (Kingshot Optimizer K2189) → every 56 days, not checked yet
   note: "Phase I Pre-Transfer → II Invitational Transfer → III Transfer Opens · Leading Kingdoms take up to 30, Ordinary Kingdoms up to 55", noteZh: "移民前奏 → 移民邀請 → 自由移民 · 強盛王國最多收 30 人、普通王國最多 55 人" };
 /* one-off events with a guide on the site (Sherry 2026-12-02): cycle not known yet → "every" stays 100000 until the next run is seen */
-EVENTS["blizzard-brawl"] = { emoji: "❄️", en: "Blizzard Brawl", zh: "雪域大亂鬥", start: "2026-12-03", every: 100000, days: 2 };
+EVENTS["blizzard-brawl"] = { emoji: "❄️", en: "Blizzard Brawl", zh: "雪域大亂鬥", start: "2026-12-03", every: 28, days: 2 };   // every 28 days: Kingshot Optimizer K2189 calendar (2026-12-23)
+EVENTS["mystic-divination"] = { emoji: "🔮", en: "Mystic Divination", zh: "神秘占卜屋", noGuide: true, start: "2026-12-11", every: 28, days: 2 };   // game calendar 12/11 – 12/12; every 28 days: Kingshot Optimizer (2026-12-23)
+EVENTS["treasure-cove"] = { emoji: "🏝️", en: "Treasure Cove", zh: "寶藏海灣", noGuide: true, start: "2026-11-30", every: 28, days: 7 };   // KvK week Mon – Sun; from Kingshot Optimizer K2189 (2026-12-23), not checked in game yet
 /* 🐺 Desert Trial (荒野的試煉): first seen 2026-12-09 – 12-11 in the game calendar (Sherry 2026-12-09: wants it on the calendar); cycle not known yet */
 EVENTS["desert-trial"] = { emoji: "🐺", en: "Desert Trial", zh: "荒野的試煉", noGuide: true, start: "2026-12-09", every: 100000, days: 3,
   note: "Beasts can drop a Clawshard · use it to find the Dreadwolf and rally it (Stamina) to recruit Diana · up to 50 rally rewards a day · mission: initiate 10 event rallies",
@@ -400,7 +402,7 @@ EVENTS["governor-duel"] = { emoji: "🤺", en: "Governor Duel", zh: "領主對�
    (Before 10/02 both sat 4 days earlier in the cycle: mails 09/20 and 09/22.) */
 EVENTS["treasure-raiders"] = { emoji: "🪙", en: "Treasure Raiders", zh: "奪寶奇兵", noGuide: true, start: "2026-12-15", every: 0, days: 5 };   // Sherry 2026-12-15: on our calendar too. Dates come from the game calendar (first run 12/15–12/19 UTC); the cycle is not known yet
 EVENTS["hall-of-heroes"] = { emoji: "🏛️", en: "Hall of Heroes", zh: "英雄殿堂", start: "2026-12-20", every: 14, days: 3 };   // every 14 days: Sherry 2026-12-23 "印象中" (from memory, not checked yet). Sherry 2026-12-21: on the calendar so people know it is running. In Deals, not on the game calendar; ends 12/23 00:00 UTC (countdown), the first day is taken from a 3-day run
-EVENTS["champions-way"] = { emoji: "🛡️", en: "Champion's Way", zh: "英雄之路", noGuide: true, start: "2026-12-23", every: 0, days: 3 };   // Sherry 2026-12-23: game calendar 12/23 00:00 – 12/25 24:00 UTC; probably periodic like Desert Trial — set `every` once the next run is known
+EVENTS["champions-way"] = { emoji: "🛡️", en: "Champion's Way", zh: "英雄之路", noGuide: true, start: "2026-12-23", every: 14, days: 3 };   // every 14 days: Kingshot Optimizer K2189 calendar (Sherry 2026-12-23)   // Sherry 2026-12-23: game calendar 12/23 00:00 – 12/25 24:00 UTC; probably periodic like Desert Trial — set `every` once the next run is known
 EVENTS["grand-defense"] = { emoji: "🏹", en: "Grand Defense", zh: "守護大作戰", start: "2026-12-17", every: 0, days: 3 };   // Sherry 2026-12-16: on our calendar. Dates come from the game calendar (first run 12/17–12/19 UTC); the cycle is not known yet
 EVENTS["armament-competition"] = { emoji: "⚒️", en: "Armament Competition", zh: "軍備競演", noGuide: true, start: "2026-11-09", every: 14, days: 2 };
 EVENTS["officer-project"] = { emoji: "🎖️", en: "Officer Project", zh: "士官計畫", noGuide: true, start: "2026-11-11", every: 14, days: 2 };

@@ -35,6 +35,8 @@ const EVENT_NAMES = {
   "Governor Duel": {"en":"Governor Duel","zh":"領主對決","ko":"영주 대결","de":"Gouverneursduell","fr":"Duel des Gouverneurs","pt":"Duelo dos Governadores","tr":"Vali Düellosu","id":"Duel Gubernur","ru":"Дуэль губернаторов","th":"ศึกดวลเจ้าเมือง","ar":"مبارزة الحكام","es":"Duelo de gobernadores"},
   "Hero Roulette": {"en":"Hero Roulette","zh":"英雄轉盤","ko":"영웅 룰렛","de":"Helden Roulette","fr":"Roulette des Héros","pt":"Roleta do Herói","tr":"Kahraman Ruleti","id":"Rolet Hero","ru":"Геройская рулетка","th":"รูเล็ตฮีโร่","ar":"روليت البطل","es":"Ruleta de Héroes"},
   "Mystic Divination": {"en":"Mystic Divination","zh":"神秘占卜屋","ko":"신비한 점집","de":"Geheimnisvolle Wahrsagung","fr":"Divination Mystique","pt":"Adivinhação Mística","tr":"Mistik Kehanet","id":"Mystic Divination","ru":"Таинственное предсказание","th":"การทำนายศักดิ์สิทธิ์","ar":"التكهن الغامض","es":"Adivinación Mística"},
+  "Blizzard Brawl": {"en":"Blizzard Brawl","zh":"雪域大亂鬥"},
+  "Treasure Cove": {"en":"Treasure Cove","zh":"寶藏海灣"},
   "Buccaneer Bounty": {"en":"Buccaneer Bounty","zh":"海盜的寶藏","ko":"해적의 보물","de":"Korsarenbeute","fr":"Prime du Pirate","pt":"Caçada do Bucaneiro","tr":"Korsan Ödülü","id":"Buccaneer Bounty","ru":"Пиратское сокровище","th":"ขุมทรัพย์โจรสลัด","ar":"كنز القرصان","es":"Botín del Bucanero"},
   "Kingdom of Power": {"en":"Kingdom of Power","zh":"最強王國","ko":"최강 왕국","de":"Königreich der Macht","fr":"Royaume au Pouvoir","pt":"Reino de Poder","tr":"En Güçlü Krallık","id":"Kerajaan Kekuatan","ru":"«Мощь государств»","th":"อาณาจักรแห่งอำนาจ","ar":"مملكة القوة","es":"Reino del Poder"}
 };

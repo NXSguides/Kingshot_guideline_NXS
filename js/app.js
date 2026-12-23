@@ -397,7 +397,7 @@ const NOTE_EVENTS = [
   // Castle Battle is every other Saturday, 5 h; on KvK weeks it's the cross-kingdom one (KvK's day 6: 10/10, 11/7 …), so ours comes every 28 days
   { name: "Castle Battle", emoji: "🏰", start: "2026-10-24", every: 28, days: 1, h: [12, 17], fight: true },   // in-game calendar: 10/24 12:00 – 17:00 UTC
   { name: "Finder's Fortune", emoji: "🔍", start: "2026-10-11", every: 28, days: 3 },
-  { name: "Champion's Way", emoji: "🛡️", start: "2026-12-23", days: 3 },   // 12/23 00:00 – 12/25 24:00 UTC (game calendar); probably periodic like Desert Trial — add `every` once the next run is known (Sherry 2026-12-23)
+  { name: "Champion's Way", emoji: "🛡️", start: "2026-12-23", every: 14, days: 3 },   // 12/23 00:00 – 12/25 24:00 UTC (game calendar); every 14 days from Kingshot Optimizer's K2189 calendar (Sherry 2026-12-23)
   { name: "Champagne Fair", emoji: "🥂", start: "2026-11-23", every: 28, days: 2 },   // Mon 00:00 – Tue 24:00 UTC (game calendar 2026-11-22); every 28 days — Sherry 2026-11-22
   // weekly / 28-day events from the officer calendar with no guide page (Sherry 2026-11-06: put them on the home calendar too)
   { name: "Sanctuary Battle", emoji: "🏯", start: "2026-10-06", every: 7, days: 4, fight: 4 },        // Tue – Fri, contest at the voted slot
@@ -408,7 +408,12 @@ const NOTE_EVENTS = [
   { name: "Call of the Sovereign", emoji: "📯", start: "2026-10-13", every: 28, days: 3 },
   { name: "Strongest Governor", emoji: "💪", start: "2026-10-19", every: 28, days: 7 },
   { name: "Golden Glaives", emoji: "🪙", start: "2026-10-19", every: 14, days: 2 },
-  { name: "Kingdom Transfer", emoji: "🧳", start: "2026-11-08", days: 7 },
+  { name: "Kingdom Transfer", emoji: "🧳", start: "2026-11-08", every: 56, days: 7 },   // 11/08 (game calendar) and 01/03 (Kingshot Optimizer K2189) → every 56 days, not checked yet
+  // from Kingshot Optimizer's K2189 calendar (Sherry 2026-12-23: "we need the other events"); cycles are theirs, not checked in game yet
+  { name: "Mystic Divination", emoji: "🔮", start: "2026-12-11", every: 28, days: 2 },   // game calendar 12/11 – 12/12 UTC
+  { name: "Blizzard Brawl", emoji: "❄️", start: "2026-12-03", every: 28, days: 2 },
+  { name: "Treasure Cove", emoji: "🏝️", start: "2026-11-30", every: 28, days: 7 },   // KvK week, Mon – Sun
+  { name: "Buccaneer Bounty", emoji: "🏴‍☠️", start: "2027-01-22", days: 7 },   // last run 12/02 – 12/08 (game calendar); next from Kingshot Optimizer, no fixed cycle seen
   // the three 2-day ranking events, every 14 days (cycles from Sherry's ranking-reward mails, 2026-11-18; see js/officer/events.js)
   { name: "Armament Competition", emoji: "⚒️", start: "2026-11-09", every: 14, days: 2 },
   { name: "Officer Project", emoji: "🎖️", start: "2026-11-11", every: 14, days: 2 },
