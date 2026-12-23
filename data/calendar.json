@@ -1,35 +1,9 @@
 {
- "updated": "2026-12-22T16:29:48.632Z",
+ "updated": "2026-12-23T06:07:32.343Z",
  "timezone": "UTC",
- "from": "2026-12-22",
+ "from": "2026-12-23",
  "days": 42,
  "events": [
-  {
-   "id": "hall-of-heroes",
-   "emoji": "🏛️",
-   "name": {
-    "en": "Hall of Heroes",
-    "zh": "英雄殿堂",
-    "ko": "영웅의 전당",
-    "de": "Halle der Helden",
-    "fr": "Temple des Héros",
-    "pt": "Hall dos Heróis",
-    "tr": "Kahraman Salonu",
-    "id": "Aula Pahlawan",
-    "ru": "Зал героев",
-    "th": "หอฮีโร่",
-    "ar": "قاعة الأبطال",
-    "es": "Sala de los héroes"
-   },
-   "start": "2026-12-20",
-   "end": "2026-12-22",
-   "days": 3,
-   "fightDays": [
-    3
-   ],
-   "times": {},
-   "guide": "hall-of-heroes"
-  },
   {
    "id": "Alliance Championship",
    "emoji": "🏆",
@@ -73,52 +47,6 @@
    "start": "2026-12-21",
    "end": "2026-12-26",
    "days": 6,
-   "fightDays": [],
-   "times": {}
-  },
-  {
-   "id": "Armament Competition",
-   "emoji": "⚒️",
-   "name": {
-    "en": "Armament Competition",
-    "zh": "軍備競演",
-    "ko": "군비 경쟁",
-    "de": "Rüstungswettbewerb",
-    "fr": "Concours d'Armement",
-    "pt": "Competição de Armamentos",
-    "tr": "Silahlanma Yarışı",
-    "id": "Kompetisi Persenjataan",
-    "ru": "Гонка вооружений",
-    "th": "ศึกแข่งอาวุธ",
-    "ar": "مسابقة التسلح",
-    "es": "Competición de Armamento"
-   },
-   "start": "2026-12-21",
-   "end": "2026-12-22",
-   "days": 2,
-   "fightDays": [],
-   "times": {}
-  },
-  {
-   "id": "Champagne Fair",
-   "emoji": "🥂",
-   "name": {
-    "en": "Champagne Fair",
-    "zh": "香檳市集",
-    "ko": "샴페인 시장",
-    "de": "Champagner-Messe",
-    "fr": "Foire au Champagne",
-    "pt": "Feira do Champanhe",
-    "tr": "Şampanya Fuarı",
-    "id": "Champagne Fair",
-    "ru": "Шипучая ярмарка",
-    "th": "เทศกาลแชมเปญ",
-    "ar": "معرض العصير",
-    "es": "Feria del champán"
-   },
-   "start": "2026-12-21",
-   "end": "2026-12-22",
-   "days": 2,
    "fightDays": [],
    "times": {}
   },
@@ -183,38 +111,6 @@
     ]
    },
    "guide": "tri-alliance-clash"
-  },
-  {
-   "id": "bear-hunt",
-   "emoji": "🐻",
-   "name": {
-    "en": "Bear Hunt",
-    "zh": "狩獵巨熊",
-    "ko": "자이언트 베어 사냥",
-    "de": "Bärenjagd",
-    "fr": "Chasse à l'Ours",
-    "pt": "Caça ao Urso",
-    "tr": "Ayı Avı",
-    "id": "Bear Hunt",
-    "ru": "Охота на медведя",
-    "th": "ล่าหมี",
-    "ar": "صيد الدببة",
-    "es": "Cacería del Oso"
-   },
-   "start": "2026-12-22",
-   "end": "2026-12-22",
-   "days": 1,
-   "fightDays": [
-    1
-   ],
-   "times": {
-    "1": [
-     "13:00",
-     "19:00",
-     "22:00"
-    ]
-   },
-   "guide": "bear-hunt"
   },
   {
    "id": "fishing-tournament",
@@ -2355,7 +2251,8 @@
    "days": 3,
    "fightDays": [
     1,
-    2
+    2,
+    3
    ],
    "times": {},
    "guide": "hall-of-heroes"
@@ -2475,6 +2372,84 @@
    "fightDays": [],
    "times": {},
    "guide": "swordland-showdown"
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-02-02",
+   "end": "2027-02-02",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "Call of the Sovereign",
+   "emoji": "📯",
+   "name": {
+    "en": "Call of the Sovereign",
+    "zh": "崛起的號角",
+    "ko": "궐기의 호각",
+    "de": "Ruf des Regenten",
+    "fr": "Appel du Souverain",
+    "pt": "Chamado do Soberano",
+    "tr": "Hükümdarın Çağrısı",
+    "id": "Call of the Sovereign",
+    "ru": "Зов государя",
+    "th": "เสียงเรียกแห่งราชันย์",
+    "ar": "نداء السيادة",
+    "es": "Llamada del Soberano"
+   },
+   "start": "2027-02-02",
+   "end": "2027-02-04",
+   "days": 3,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Sanctuary Battle",
+   "emoji": "🏯",
+   "name": {
+    "en": "Sanctuary Battle",
+    "zh": "遺跡爭奪",
+    "ko": "유적 쟁탈",
+    "de": "Heiligtumskampf",
+    "fr": "Bataille du Sanctuaire",
+    "pt": "Batalha do Santuário",
+    "tr": "Tapınak Savaşı",
+    "id": "Pertempuran Tempat Perlindungan",
+    "ru": "Битва за святилище",
+    "th": "การต่อสู้ชิงวิหาร",
+    "ar": "معركة المأوى",
+    "es": "Batalla de santuario"
+   },
+   "start": "2027-02-02",
+   "end": "2027-02-05",
+   "days": 4,
+   "fightDays": [],
+   "times": {}
   }
  ]
 }
