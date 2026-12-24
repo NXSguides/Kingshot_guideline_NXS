@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-23T15:53:28.713Z",
+ "updated": "2026-12-24T06:14:14.430Z",
  "timezone": "UTC",
- "from": "2026-12-23",
+ "from": "2026-12-24",
  "days": 42,
  "events": [
   {
@@ -2655,6 +2655,52 @@
    "start": "2027-02-02",
    "end": "2027-02-05",
    "days": 4,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Champion's Way",
+   "emoji": "🛡️",
+   "name": {
+    "en": "Champion's Way",
+    "zh": "英雄之路",
+    "ko": "영웅의 길",
+    "de": "Weg des Champion",
+    "fr": "Voie du Champion",
+    "pt": "Caminho do Campeão",
+    "tr": "Şampiyonun Yolu",
+    "id": "Jalur Pahlawan",
+    "ru": "Путь чемпиона",
+    "th": "วิถีแชมป์เปี้ยน",
+    "ar": "طريق البطل",
+    "es": "Camino del campeón"
+   },
+   "start": "2027-02-03",
+   "end": "2027-02-05",
+   "days": 3,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Officer Project",
+   "emoji": "🎖️",
+   "name": {
+    "en": "Officer Project",
+    "zh": "士官計畫",
+    "ko": "사관의 계획",
+    "de": "Offiziersprojekt",
+    "fr": "Projet d'Officier",
+    "pt": "Projeto de Oficial",
+    "tr": "Subay Projesi",
+    "id": "Proyek Petugas",
+    "ru": "Обучение офицеров",
+    "th": "โครงการพัฒนาฮีโร่",
+    "ar": "مسؤول المشروع",
+    "es": "Proyecto de oficial"
+   },
+   "start": "2027-02-03",
+   "end": "2027-02-04",
+   "days": 2,
    "fightDays": [],
    "times": {}
   }
