@@ -698,6 +698,7 @@ function render() {
   }
   OV_IDS = new Set(ovRuns.filter((x) => !x.r.name).map((x) => x.r.k));
   const OV_OPEN = new Set([...ROOT.querySelectorAll(".ov-ig[open]")].map((d) => d.dataset.id));
+  const VAL_OPEN = new Set([...ROOT.querySelectorAll(".ov-val[open]")].map((d) => d.closest(".todo") && d.closest(".todo").dataset.ev));   // 📊 keep open boxes open
   $("todos").innerHTML = ovRuns.length ? ovRuns.map(({ r, rr }) => { const e = byId(r.k) || {}, o = OV[r.k] || {};
     const name = r.name ? "🎮 " + (ovTx(o.name) || gname(r.name)) : evName(r.k);
     const when = rr.length === 1 ? tr("runs", { a: fmt(r.st), b: fmt(r.en - DAY), n: r.days }) : rr.map((x) => fmt(x.st)).join(" · ");
@@ -707,6 +708,7 @@ function render() {
       <div style="flex:1;min-width:0">
         <div class="txt"><b>${esc(name)}</b>${runTag(r) ? ` <span style="color:var(--accent);font-weight:600">🪖 ${esc(runTag(r))}</span>` : ""} <span class="when">· ${esc(when)}</span></div>
         ${tm ? `<div class="when">⏰ ${esc(tm)}</div>` : ""}${lines}
+        ${window.EVVAL && !r.name ? EVVAL.html(r, today, lang).replace("<details class=\"ov-val\">", `<details class="ov-val"${VAL_OPEN.has(r.k) ? " open" : ""}>`) : ""}
         ${r.name || !(e.ingame || []).length ? "" : `<details class="ov-ig" data-id="${esc(r.k)}"${OV_OPEN.has(r.k) ? " open" : ""}><summary>${esc(tr("igN", { n: e.ingame.length }))}</summary>${igHtml(e)}</details>`}
         ${r.name ? "" : `<div class="acts">${OFFICER.can("events", "edit") ? `<button type="button" class="btn small" data-edit="${esc(r.k)}">${esc(tr("edit"))}</button>` : ""}${["bear-hunt", "mystic-trial", "alliance-rules"].includes(r.k) ? "" : `<button type="button" class="btn small" data-anone="${esc(r.k)}" data-anst="${r.st}">${esc(tr("anOne"))}</button>`}${e.guide ? `<a class="btn small" href="./#/${lang}/${esc(e.guide)}">${esc(tr("toGuide"))}</a>` : ""}</div>`}
       </div>

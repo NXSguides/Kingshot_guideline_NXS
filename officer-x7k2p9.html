@@ -1039,7 +1039,7 @@
   .vw-row span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .vw-row i { display: block; height: 3px; background: var(--accent); border-radius: 2px; margin-top: 3px; opacity: .7; }
   #wsTab[data-n]::after { content: attr(data-n); display: inline-block; min-width: 18px; padding: 0 5px; margin-inline-start: 6px; border-radius: 9px; background: #d9534f; color: #fff; font-size: 12px; line-height: 18px; text-align: center; font-weight: 700; }
-  #evSet > details.card, #evSet > .card { box-shadow: none; margin: 10px 0 0; } #evOther > summary { cursor: pointer; font-weight: 600; } .ov-ig > summary { cursor: pointer; font-size: 13.5px; margin-top: 6px; }
+  #evSet > details.card, #evSet > .card { box-shadow: none; margin: 10px 0 0; } #evOther > summary { cursor: pointer; font-weight: 600; } .ov-val > summary { cursor: pointer; font-size: 13.5px; margin-top: 6px; } .ov-val .evv-n { font-size: 12px; margin: 4px 0; } .ov-val .evv-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; } .ov-val .evv-f, .ov-val .evv-b { font-size: 13px; margin: 4px 0; } .ov-val .evv-v { font-weight: 600; margin-top: 6px; } .ov-val .evv-t { border-collapse: collapse; width: 100%; font-size: 12.5px; margin-top: 4px; } .ov-val .evv-t th, .ov-val .evv-t td { border: 1px solid var(--line, #ddd); padding: 3px 6px; text-align: right; } .ov-val .evv-t th:first-child, .ov-val .evv-t td:first-child { text-align: start; } .ov-val .evv-top td { background: rgba(46, 160, 67, .15); font-weight: 600; } .ov-val .evv-hi { color: #2f9e44; font-weight: 700; } .ov-val .evv-lo { color: #c92a2a; } .ov-ig > summary { cursor: pointer; font-size: 13.5px; margin-top: 6px; }
   #pg-events .tl-live { color: var(--accent, #c0632b); font-weight: 700; }
   .cal-tip { position: fixed; z-index: 9999; max-width: 80vw; padding: 6px 10px; border-radius: 8px; background: #222; color: #fff; font-size: 13px; line-height: 1.35; box-shadow: 0 4px 14px rgba(0,0,0,.3); pointer-events: none; }
   #pg-events .cal-grid .ev, #pg-events .cal-grid .cn { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
@@ -2251,6 +2251,7 @@
 <script src="js/officer/vid.js"></script>
 <script src="js/officer/card.js"></script>
 <script src="data/kingdom-timeline.js"></script>
+<script src="js/officer/evval.js"></script>
 <script src="js/officer/events.js"></script>
 <script src="js/officer/ranking.js"></script>
 <script src="js/ann-themes.js"></script>
