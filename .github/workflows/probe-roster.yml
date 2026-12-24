@@ -1,0 +1,13 @@
+name: Probe roster files
+# shapes and counts only — see scripts/probe-roster.js
+on: { workflow_dispatch: {} }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/probe-roster.js
+        env:
+          DATA_KEY: ${{ secrets.DATA_KEY }}
