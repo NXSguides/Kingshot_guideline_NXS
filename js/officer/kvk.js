@@ -18,7 +18,7 @@ const T = {
     gt: "General", c: "Constr.", r: "Research", tr: "Training", tg: "Truegold", yes: "Yes", no: "No", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "Delete? Press again.", again: "sent {n}×",
     over: "⚠️ plans more General than the screenshot shows", unread: "not read yet",
     impH: "📥 Import numbers", impNote: "Paste a list: one line per player — ID, General, Construction, Research, Training (days), Truegold. Or the JSON Claude gives.", imp: "Import", impOk: "{n} updated",
-    planH: "📋 Schedule", minD: "At least {x} days to be ranked", per: "One slot holds up to {x} days (0 = no limit)", cap: "At most {x} slots a person", run: "Make the schedule",
+    planH: "📋 Schedule", minD: "At least {x} days to be ranked", per: "One slot holds up to {x} days (0 = no limit)", cap: "At most {x} slots a person", run: "Make the schedule", dl: "⬇️ Download schedule (all 3 days, CSV / Excel)", dlCols: ["Day","Position","Time (UTC)","Name","Player ID","Alliance"],
     dayT: ["Day 1 · Chief Minister · Construction", "Day 2 · Chief Minister · Research", "Day 4 · Noble Advisor · Training"],
     score1: "{d} days + {tg} Truegold", scoreD: "{d} days", got: "Slots", miss: "No free slot in their online times", skip: "Not ranked", free: "open",
     whyB: "no building to upgrade", whyV: "screenshots not read yet", whyH: "no online time", whyD: "under the minimum", list: "Appointment list (UTC)", err: "Error: {e}", load: "Loading…", saved: "Saved." },
@@ -29,7 +29,7 @@ const T = {
     gt: "通用", c: "建造", r: "研究", tr: "訓練", tg: "黃金", yes: "有", no: "沒有", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "刪除？再按一次。", again: "送了 {n} 次",
     over: "⚠️ 分配的通用加速比截圖多", unread: "還沒讀",
     impH: "📥 匯入數字", impNote: "貼上清單：每行一人——ID、通用、建造、研究、訓練（天）、黃金。也可以貼 Claude 給的 JSON。", imp: "匯入", impOk: "更新了 {n} 人",
-    planH: "📋 排班", minD: "至少 {x} 天才排", per: "一個時段最多用掉 {x} 天（0 = 不限）", cap: "每人最多 {x} 個時段", run: "排班",
+    planH: "📋 排班", minD: "至少 {x} 天才排", per: "一個時段最多用掉 {x} 天（0 = 不限）", cap: "每人最多 {x} 個時段", run: "排班", dl: "⬇️ 下載班表（3 天，CSV／Excel 可開）", dlCols: ["天","職位","時間（UTC）","名字","玩家 ID","聯盟"],
     dayT: ["第 1 天 · 總理大臣 · 建造", "第 2 天 · 總理大臣 · 研究", "第 4 天 · 參謀長 · 訓練"],
     score1: "{d} 天 + 黃金 {tg}", scoreD: "{d} 天", got: "時段", miss: "上線時段都被排滿", skip: "不排", free: "開放",
     whyB: "沒有建築要升", whyV: "截圖還沒讀", whyH: "沒填上線時間", whyD: "不到門檻", list: "任命清單（UTC）", err: "錯誤：{e}", load: "載入中…", saved: "已儲存。" },
@@ -40,7 +40,7 @@ const T = {
     gt: "Geral", c: "Constr.", r: "Pesquisa", tr: "Treino", tg: "Adamante", yes: "Sim", no: "Não", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "Apagar? Toque de novo.", again: "enviou {n}×",
     over: "⚠️ planeja mais Geral do que o print mostra", unread: "ainda não lido",
     impH: "📥 Importar números", impNote: "Cole uma lista: uma linha por jogador — ID, Geral, Construção, Pesquisa, Treino (dias), Adamante. Ou o JSON que o Claude der.", imp: "Importar", impOk: "{n} atualizados",
-    planH: "📋 Escala", minD: "Pelo menos {x} dias para entrar", per: "Um horário comporta até {x} dias (0 = sem limite)", cap: "No máximo {x} horários por pessoa", run: "Montar a escala",
+    planH: "📋 Escala", minD: "Pelo menos {x} dias para entrar", per: "Um horário comporta até {x} dias (0 = sem limite)", cap: "No máximo {x} horários por pessoa", run: "Montar a escala", dl: "⬇️ Baixar escala (3 dias, CSV / Excel)", dlCols: ["Dia","Cargo","Horário (UTC)","Nome","ID","Aliança"],
     dayT: ["Dia 1 · Chief Minister · Construção", "Dia 2 · Chief Minister · Pesquisa", "Dia 4 · Noble Advisor · Treino"],
     score1: "{d} dias + {tg} Adamante", scoreD: "{d} dias", got: "Horários", miss: "Sem horário livre quando está online", skip: "Fora da escala", free: "livre",
     whyB: "nada para construir", whyV: "prints ainda não lidos", whyH: "sem horário online", whyD: "abaixo do mínimo", list: "Lista de nomeação (UTC)", err: "Erro: {e}", load: "Carregando…", saved: "Salvo." },
@@ -51,7 +51,7 @@ const T = {
     gt: "عام", c: "بناء", r: "بحث", tr: "تدريب", tg: "الذهب الخالص", yes: "نعم", no: "لا", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "حذف؟ اضغط مرة أخرى.", again: "أرسل {n} مرة",
     over: "⚠️ يخطط لعام أكثر مما في اللقطة", unread: "لم يُقرأ بعد",
     impH: "📥 استيراد الأرقام", impNote: "الصق قائمة: سطر لكل لاعب — المعرّف، عام، بناء، بحث، تدريب (أيام)، الذهب الخالص. أو JSON الذي يعطيه Claude.", imp: "استيراد", impOk: "تم تحديث {n}",
-    planH: "📋 الجدول", minD: "على الأقل {x} أيام للترتيب", per: "الخانة الواحدة تتسع حتى {x} أيام (0 = بلا حد)", cap: "على الأكثر {x} خانات للشخص", run: "إعداد الجدول",
+    planH: "📋 الجدول", minD: "على الأقل {x} أيام للترتيب", per: "الخانة الواحدة تتسع حتى {x} أيام (0 = بلا حد)", cap: "على الأكثر {x} خانات للشخص", run: "إعداد الجدول", dl: "⬇️ تنزيل الجدول (3 أيام، CSV / Excel)", dlCols: ["اليوم","المنصب","الوقت (UTC)","الاسم","المعرّف","التحالف"],
     dayT: ["اليوم 1 · Chief Minister · البناء", "اليوم 2 · Chief Minister · البحث", "اليوم 4 · Noble Advisor · التدريب"],
     score1: "{d} أيام + {tg} ذهب خالص", scoreD: "{d} أيام", got: "الخانات", miss: "لا خانة فارغة في أوقات اتصاله", skip: "خارج الترتيب", free: "مفتوح",
     whyB: "لا مبنى للترقية", whyV: "اللقطات لم تُقرأ بعد", whyH: "بلا وقت اتصال", whyD: "أقل من الحد", list: "قائمة التعيين (UTC)", err: "خطأ: {e}", load: "جارٍ التحميل…", saved: "تم الحفظ." },
@@ -62,7 +62,7 @@ const T = {
     gt: "공용", c: "건설", r: "연구", tr: "훈련", tg: "순금", yes: "있음", no: "없음", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "삭제? 한 번 더.", again: "{n}번 보냄",
     over: "⚠️ 스크린샷보다 공용 가속을 많이 배분함", unread: "아직 안 읽음",
     impH: "📥 숫자 가져오기", impNote: "목록 붙여넣기: 한 줄에 한 명 — ID, 공용, 건설, 연구, 훈련(일), 순금. Claude가 준 JSON도 돼.", imp: "가져오기", impOk: "{n}명 업데이트",
-    planH: "📋 배치", minD: "최소 {x}일 이상만 배치", per: "한 칸에 최대 {x}일 (0 = 제한 없음)", cap: "1인 최대 {x}칸", run: "배치 만들기",
+    planH: "📋 배치", minD: "최소 {x}일 이상만 배치", per: "한 칸에 최대 {x}일 (0 = 제한 없음)", cap: "1인 최대 {x}칸", run: "배치 만들기", dl: "⬇️ 배치표 받기 (3일, CSV / Excel)", dlCols: ["일차","관직","시간 (UTC)","이름","ID","연맹"],
     dayT: ["1일차 · 총리대신 · 건설", "2일차 · 총리대신 · 연구", "4일차 · 참모장 · 훈련"],
     score1: "{d}일 + 순금 {tg}", scoreD: "{d}일", got: "칸", miss: "접속 시간에 빈 칸 없음", skip: "배치 안 함", free: "비어 있음",
     whyB: "올릴 건물 없음", whyV: "스크린샷 아직 안 읽음", whyH: "접속 시간 없음", whyD: "기준 미달", list: "임명 목록 (UTC)", err: "오류: {e}", load: "불러오는 중…", saved: "저장했어." },
@@ -133,6 +133,7 @@ function planHtml() {
     ${P.miss.length ? `<div class="msg warn">${esc(t("miss"))}: ${P.miss.map((p) => esc(p.e.name)).join(", ")}</div>` : ""}
     ${P.skip.length ? `<div class="muted" style="font-size:12.5px">${esc(t("skip"))}: ${P.skip.map(([e, w]) => `${esc(e.name)} (${esc(w)})`).join(", ")}</div>` : ""}
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:4px;margin-top:8px">${P.slot.map((p, i) => `<div style="border:1px solid var(--line,#ddd);border-radius:6px;padding:3px 6px;font-size:12px${p ? ";background:var(--accbg,rgba(80,140,200,.12))" : ";opacity:.6"}"><b>${hm(i)}</b> ${p ? esc(p.e.name) : esc(t("free"))}</div>`).join("")}</div>
+    <div style="margin-top:8px"><button class="btn small primary" id="kvDl">${esc(t("dl"))}</button></div>
     <h4 style="margin:10px 0 4px">${esc(t("list"))}</h4><textarea class="inp" readonly style="width:100%;min-height:140px;box-sizing:border-box">${esc(list)}</textarea>`;
 }
 function draw() {
@@ -198,6 +199,12 @@ document.addEventListener("click", async (ev) => {
   if (id === "kvClear") { if (!S.clearArm) { S.clearArm = true; return draw(); } S.clearArm = false; return run(async () => { const j = await api("clear"); S.list = j.list; S.plan = null; }); }
   if (id === "kvImpGo") return run(async () => { const items = parseImport($("kvImp").value); const j = await api("vals", { items }); S.list = j.list; S.msg = t("impOk", { n: j.n }); });
   if (id === "kvRun") { S.set = { min: +$("kvMin").value || 0, per: +$("kvPer").value || 0, cap: Math.max(1, Math.min(6, +$("kvCap").value || 1)) }; S.plan = plan(); return draw(); }
+  if (id === "kvDl" && S.plan) {   // every slot of the three days, open ones included; UTF-8 with BOM so Excel shows the names right
+    const q = (x) => `"${String(x ?? "").replace(/"/g, '""')}"`, rows = [t("dlCols")];
+    S.plan.forEach((P, di) => P.slot.forEach((p, i) => rows.push([t("dayT")[di].split(" · ")[0], t("dayT")[di].split(" · ")[1], `${hm(i)}–${hm(i + 1 === 48 ? 0 : i + 1)}`, p ? p.e.name : t("free"), p ? p.e.pid : "", p ? (p.e.ally === "Other" ? p.e.ally2 || "Other" : p.e.ally) : ""])));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map((r) => r.map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+    a.download = `kvk-schedule-${new Date().toISOString().slice(0, 10)}.csv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); return;
+  }
   if (b.dataset.kvday != null) { S.day = +b.dataset.kvday; return draw(); }
   if (b.dataset.kvsave) { const pid = b.dataset.kvsave, v = {}; document.querySelectorAll(`#kvkCard .kv-n[data-pid="${CSS.escape(pid)}"]`).forEach((x) => { v[x.dataset.k] = x.value; });
     return run(async () => { const j = await api("vals", { items: [{ pid, v }] }); S.list = j.list; S.msg = t("saved"); }); }
