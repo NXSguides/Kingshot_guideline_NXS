@@ -1,6 +1,8 @@
-name: Tracked players
-# 🔎 full record of a few chosen players outside NXS / nxs, one snapshot added per run — see scripts/track-players.js
+name: Player tracking
+# 🔎 full record of every player we fetch (NXS, nxs, the kingdom leaderboards, Scout kingdoms, plus IDs added by hand), kept per day — see scripts/track-players.js
 on:
+  schedule:
+    - cron: "10 0,6,12,18 * * *"   # right after the daily reset (00:00 UTC) and every 6 hours; GitHub may start late or skip
   workflow_dispatch:
     inputs:
       ids: { description: 'Player IDs to add (space-separated)', required: false, default: '' }
@@ -11,7 +13,7 @@ concurrency:
 jobs:
   save:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     permissions:
       contents: write
     steps:
@@ -27,9 +29,9 @@ jobs:
       - run: |
           git config user.name "track-bot"
           git config user.email "actions@github.com"
-          git add data/track-players-x7k2p9.json
+          git add data/track
           git diff --cached --quiet && exit 0
-          git commit -m "Tracked players"
+          git commit -m "Player tracking"
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0
             git rebase --abort 2>/dev/null
