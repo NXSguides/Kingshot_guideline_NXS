@@ -2748,7 +2748,7 @@ button:disabled{opacity:.5}
 <div class="shot"><b>More (optional, up to 5)</b><input type="file" accept="image/*" multiple id="more"><div id="moreList" class="note"></div></div>
 </section>
 <section>
-<label>Show the times in</label><div class="yn" style="margin:0 0 12px" id="modeSw"><button type="button" data-mode="local" aria-pressed="true">My local time</button><button type="button" data-mode="utc">UTC (game time)</button></div>
+<p class="note" style="margin:0 0 6px">All times here are <b>UTC (game time)</b>. Each day is one game day: 00:00 to 24:00 UTC.</p><label>Show the big numbers in</label><div class="yn" style="margin:0 0 12px" id="modeSw"><button type="button" data-mode="utc" aria-pressed="true">UTC (game time)</button><button type="button" data-mode="local">My local time</button></div>
 <p class="note" style="margin:0 0 10px">General Speedups: the first line of the totals screen in screenshot 1 (it shows days, hours and minutes). Write how much of it you plan to use on each day; the three days together can't be more than you have. Construction, Research and Training Speedups are read from your screenshot, you don't need to write them.</p>
 <h2>Day 1 · Construction (Chief Minister)</h2>
 <label>Do you have a building to upgrade on Day 1?</label>
@@ -2782,12 +2782,14 @@ var shift=Math.round(off/30);
 var files=[null,null], more=[], yn={b1:null}, sel={1:{},2:{},4:{}};
 function hm(i){var m=((i%48)+48)%48;return (m>>1<10?"0":"")+(m>>1)+":"+(m%2?"30":"00")}
 function msg(t){var m=$("msg");m.textContent=t||"";m.hidden=!t}
-var mode="local";
-function slotOf(i){return mode==="utc"?i:((i-shift)%48+48)%48}
+var mode="utc";
+/* the grid is always one game day in UTC order (slot 0 = 00:00 UTC … 47 = 23:30 UTC); only the labels change. A local time that falls on
+   the day before / after on the player's own clock is marked, so 02:00 local is never mistaken for the start of the game day */
+function loc(i){var j=i+shift;return hm(j)+(j>=48?" +1d":j<0?" -1d":"")}
 function grid(d){
   var box=document.querySelector('[data-day="'+d+'"]');
-  var h='<div class="note">'+(mode==="utc"?'Big number = <b>UTC</b> (game time)'+(shift?'. Small grey number = your local time ('+tz+')':''):'Big number = <b>your local time</b> ('+tz+')'+(shift?'. Small grey number = <b>UTC</b> (game time)':''))+'. Tap every half-hour you can be online.</div><div class="grid">';
-  for(var i=0;i<48;i++){var u=slotOf(i);h+='<button type="button" data-d="'+d+'" data-s="'+u+'">'+hm(i)+(shift?'<small>'+hm(mode==="utc"?i+shift:i-shift)+'</small>':'')+'</button>'}
+  var h='<div class="note">'+(mode==="utc"?'Big number = <b>UTC</b> (game time)'+(shift?'. Small grey number = your local time ('+tz+')':''):'Big number = <b>your local time</b> ('+tz+'), in the order of the game day. Small grey number = <b>UTC</b> (game time)')+(shift?'. "+1d" / "-1d" = the next / previous day on your own clock':'')+'. Tap every half-hour you can be online.</div><div class="grid">';
+  for(var i=0;i<48;i++){h+='<button type="button" data-d="'+d+'" data-s="'+i+'">'+(mode==="utc"||!shift?hm(i):loc(i))+(shift?'<small>'+(mode==="utc"?loc(i):hm(i)+" UTC")+'</small>':'')+'</button>'}
   h+='</div><div class="tools"><button type="button" data-all="'+d+'">All day</button><button type="button" data-none="'+d+'">Clear</button>'+(d!==1?'<button type="button" data-copy="'+d+'">Same as Day 1</button>':'')+'</div>';
   box.innerHTML=h;paint(d);
 }
