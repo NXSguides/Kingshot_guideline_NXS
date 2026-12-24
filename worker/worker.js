@@ -2617,7 +2617,7 @@ button:disabled{opacity:.5}
 .shot{border:1px dashed var(--line);border-radius:10px;padding:10px;margin-top:8px}
 .shot b{display:block}.shot img{max-width:100%;max-height:160px;margin-top:6px;border-radius:6px}
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px}
-.grid button{min-height:34px;padding:2px;font-size:12px;font-variant-numeric:tabular-nums}
+.grid button{min-height:40px;padding:2px;font-size:12px;font-variant-numeric:tabular-nums;line-height:1.2}.grid button small{display:block;font-size:10px;opacity:.7;font-weight:400}
 .grid button.on{background:var(--onbg);border-color:var(--on);color:var(--on);font-weight:700}
 .tools{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.tools button{min-height:32px;font-size:13px;flex:0 0 auto}
 .err{color:var(--err);font-weight:600}
@@ -2678,8 +2678,8 @@ function hm(i){var m=((i%48)+48)%48;return (m>>1<10?"0":"")+(m>>1)+":"+(m%2?"30"
 function msg(t){var m=$("msg");m.textContent=t||"";m.hidden=!t}
 function grid(d){
   var box=document.querySelector('[data-day="'+d+'"]');
-  var h='<div class="note">Your phone\'s time ('+tz+'). Tap every half-hour you can be online.</div><div class="grid">';
-  for(var i=0;i<48;i++)h+='<button type="button" data-d="'+d+'" data-s="'+i+'">'+hm(i)+'</button>';
+  var h='<div class="note">Big number = <b>your local time</b> ('+tz+'). Small grey number = the same time in <b>UTC</b> (game time). Tap every half-hour you can be online.</div><div class="grid">';
+  for(var i=0;i<48;i++)h+='<button type="button" data-d="'+d+'" data-s="'+i+'">'+hm(i)+(shift?'<small>'+hm(i-shift)+'</small>':'')+'</button>';
   h+='</div><div class="tools"><button type="button" data-all="'+d+'">All day</button><button type="button" data-none="'+d+'">Clear</button>'+(d!==1?'<button type="button" data-copy="'+d+'">Same as Day 1</button>':'')+'</div>';
   box.innerHTML=h;
 }
