@@ -91,7 +91,7 @@ async function handle(req, env, ctx) {
     if (path === "/outposts-live") {   // 🎮 who holds each Outpost (alliances only, same shape as data/outposts-live.json); no login: the repo file is public too
       const v = await env.LIMITS.get("op-live"); return new Response(v || "{}", { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
     }
-    if (path.startsWith("/auth/") || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/ssres" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws") return authRoute(req, env, path, ctx);   // 🔑 officer login with Discord
+    if (path.startsWith("/auth/") || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/ssres" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws" || path === "/kvkadm") return authRoute(req, env, path, ctx);   // 🔑 officer login with Discord
     if (path === "/push/save" || path === "/push/test") {
       if (req.method !== "POST" || req.headers.get("Origin") !== SITE_ORIGIN) return json({ error: "forbidden" }, 403);
       return pushRoute(req, env, path);
@@ -110,6 +110,7 @@ async function handle(req, env, ctx) {
       let b; try { b = await req.json(); } catch (e) { return json({ error: "bad request" }, 400); }
       return colSubRoute(req, env, b);
     }
+    if (path === "/kvk" || path.startsWith("/kvk/")) return kvkPublic(req, env, path);   // 🗓️ public KvK sign-up page (no login, no link to the site)
     if (path === "/hive") {   // 📍 public "Where's my spot?" page: the moving plan's spots with today's roster names (no login)
       if (req.method !== "POST" || req.headers.get("Origin") !== SITE_ORIGIN) return json({ error: "forbidden" }, 403);
       return hiveRoute(env);
@@ -415,6 +416,7 @@ EVERYONE TICKED IS RANKED AND PLACED (Sherry, 2026-12-13: we no longer ask who w
 @events
 📅 EVENTS (events-x7k2p9.html) — the first officer tab: week calendar, officer to-dos, and in-game guides
 - Calendar (中文: 活動): one long strip of days in UTC (game day starts 00:00 UTC), two weeks back to ten weeks ahead; scroll sideways. Today is underlined, a dashed line marks each Monday, every event run is one bar (bars that started earlier keep their name in view). Filled bar = running now; a bar with ✅ has open action items (tap → jumps to them); tapping any other bar opens that event's entry below.
+[events] - 🗓️ KVK POSITION SIGN-UP (2026-12-24, Sherry): a folded card in 📅 Events. Players fill a separate page served by our server (its link is in the card; English only; it has no link to, and says nothing about, this site or the officer page): in-game name, player ID, alliance, whether they have a building to upgrade on Day 1, how many days of General Speedups they will use on Day 1 / 2 / 4, the half-hours they are online on those days (they tap them in their phone's time; stored in UTC) and screenshots (required: the backpack's speedup totals — chart button at the top right of the backpack → Speedups tab — and the Truegold count — backpack → Resources → tap Truegold; up to 5 more). Sending again with the same ID replaces the earlier answers and screenshots. Editors of 📅 Events open / close it and set the closing time (UTC) and the prep dates shown; the list shows each person's answers, the screenshots (🖼) and the numbers read from them (days of General / Construction / Research / Training Speedup, Truegold), typed in or imported (one line per player: ID, General, Construction, Research, Training, Truegold — or the JSON Claude gives); ⚠️ when someone plans more General Speedup than the screenshot shows. ⬇️ downloads every screenshot as a zip (with list.json) for Claude to read. 📋 Make the schedule: Day 1 Chief Minister (only people with a building to upgrade; ranked by Construction + their Day 1 General days and Truegold, both counted in KvK points), Day 2 Chief Minister (Research + Day 2 General), Day 4 Noble Advisor (Training + Day 4 General); 48 slots of 30 minutes; everyone gets one slot first (the one fewest others can take), a second only when "one slot holds up to N days" is set and they have more; then an appointment list (UTC) to copy. Only admins can delete everything. The answers and screenshots are never given to this assistant.
 [events] - 📊 RESOURCE VALUE VS KVK (2026-12-24, Sherry): inside the 📋 overview, Strongest Governor, Alliance Brawl, Armament Competition and Officer Project each have a folded "📊 Resource value vs KvK" box. Per day (day buttons; today first) it shows 🆓 the free items (no KvK resources: training troops, Intel Missions, caravans, Beasts, Terror rallies, gathering, Hero Roulette), ⭐ the best-value resource of that day and the full table: event points, KvK points (highest Kingdom of Power day), value = event ÷ KvK (higher = more worth spending in this event; 1 = same as KvK). Strongest Governor: every item is 1 (same as KvK) every day. Alliance Brawl: best = Tempered Truegold / Truegold / Truegold Dust on days 1, 2, 5 (0.625); Governor Charm score on days 3, 4, 6 (0.64). Armament Competition (Monday version A: Governor Gear 0.083 best; Friday version B: Mithril / Widgets / Forgehammers 0.2 best) and Officer Project (Wednesday version A: Mithril / Widgets / Forgehammers 1.5, higher than KvK; Sunday version B: Widgets / Forgehammers 1.5, Governor Gear 70 not yet checked in game). Source: Kingshot Optimizer event guides. Do not compare raw points between events.
 [events] - 🪖 OFFICER PROJECT VERSIONS (2026-12-15, Sherry): Officer Project runs twice every 14 days. The run that starts on a Wednesday is the Train Troops version — training troops scores, which is free, so it is the one worth doing; the run that starts on a Sunday only scores spending resources (hero shards, Forgehammers, parts…), which the alliance does not encourage. On 📅 Events the Wednesday run is marked 🪖 (bar) and "🪖 Train Troops version" on its to-do card. The members' home calendar shows both runs without marking them.
 [events] - 🎮 GAME CALENDAR (2026-12-07, Sherry: "I need the exact dates of the recurring events"): a daily job (00:17 UTC) reads the game's own event calendar for Kingdom 2189 and keeps every run it has shown (data/game-events.json). On the 📅 Events strip: an event the game calendar knows uses those real dates; its later runs are counted from the newest real run with the event's "every N days"; a counted run inside the days the game calendar already covers, but not in it, is left out. Events the game calendar never shows (Bear Hunt, Viking Vengeance …) keep the officers' own schedule. 🎮 bars are game events that are not on our list (Armament Competition, Officer Project, Desert Trial, Hero Rally, Mystic Divination, Buccaneer Bounty …): tap one to see its dates under the strip; they have no to-dos. The line under the strip says when the game calendar was last read. The game shows an event only a few days ahead, so dates further out are still counted, not confirmed. KvK: the game's bar starts with 2 days of matchmaking; our KvK day 1 stays the Monday.
@@ -1347,6 +1349,7 @@ export class PushTimers extends DurableObject {
     return o;
   }
   nameOf(uid) { const n = this.kvGet("names"); if (n && n[uid]) return n[uid]; const p = this.kvGet("perms"); return (p && p.users && p.users[uid] && p.users[uid].name) || null; }
+  kvDelPrefix(p) { if (!/^[\w:-]{4,60}$/.test(p)) return 0; return this.sql.exec(`DELETE FROM kv WHERE substr(k, 1, ?) = ?`, p.length, p).rowsWritten; }   // 🗓️ KvK sign-up: drop a player's screenshots in one call
   kvGet(k) { const r = [...this.sql.exec(`SELECT v FROM kv WHERE k = ?`, k)][0]; try { return r ? JSON.parse(r.v) : null; } catch (e) { return null; } }
   kvSet(k, obj) { const v = JSON.stringify(obj); const r = [...this.sql.exec(`SELECT v FROM kv WHERE k = ?`, k)][0]; if (r && r.v === v) return false; this.sql.exec(`INSERT OR REPLACE INTO kv VALUES (?, ?, ?)`, k, v, Date.now()); return true; }
   /* ---- 💬 board ---- */
@@ -2511,6 +2514,216 @@ async function attendRoute(env, stub, user, body, token, mayEdit, perms) {
   }
   return json({ error: "bad op" }, 400);
 }
+/* 🗓️ KvK POSITION SIGN-UP (2026-12-24, Sherry): a public page served by this Worker at /kvk — English only, and on purpose with no link to,
+   or word about, the site or the officer page (players and other alliances must not learn about them). Players give their name, player ID,
+   alliance, whether they have a building to upgrade on Day 1, how much General Speedup they will use on Day 1 / 2 / 4, the half-hours they
+   are online on those days (stored in UTC) and up to 7 screenshots (asked: the backpack's speedup totals and the Truegold count).
+   Stored here only, never in the repo, never given to the AI: "kvk-cfg" (open / deadline), "kvk-list", "kvk-img:<player id>:<n>" (JPEG).
+   Officers who may open 📅 Events read it at /kvk (login); its editors open / close it and fill in the numbers read from the screenshots. */
+const KVK_ALLY = ["NXS", "nxs", "RED", "NRD", "ESA", "Other"];
+const kvkHits = new Map();   // ip -> [timestamps] in the last hour (best-effort, per Worker instance)
+const kvkRate = (ip, max) => { const now = Date.now(), a = (kvkHits.get(ip) || []).filter((t) => now - t < 3600000); if (a.length >= max) return false; a.push(now); kvkHits.set(ip, a); return true; };
+const kvkSlots = (a) => [...new Set((Array.isArray(a) ? a : []).map((x) => Math.round(+x)).filter((x) => x >= 0 && x < 48))].sort((x, y) => x - y);
+const kvkNum = (x, max) => { const v = +String(x ?? "").replace(/[^\d.]/g, ""); return isFinite(v) ? Math.max(0, Math.min(max, Math.round(v * 100) / 100)) : 0; };
+const kvkOpen = (c) => !!(c && c.open && (!c.until || Date.now() < c.until));
+async function kvkPublic(req, env, path) {
+  const url = new URL(req.url), stub = env.TIMERS ? env.TIMERS.get(env.TIMERS.idFromName("all")) : null;
+  if (path === "/kvk" && req.method === "GET") return new Response(KVK_PAGE, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow", "Referrer-Policy": "no-referrer" } });
+  const pj = (o, s = 200) => Response.json(o, { status: s, headers: { "Cache-Control": "no-store" } });
+  if (req.method !== "POST" || req.headers.get("Origin") !== url.origin) return pj({ error: "forbidden" }, 403);
+  if (!stub) return pj({ error: "not_set_up" }, 503);
+  if (!kvkRate(req.headers.get("CF-Connecting-IP") || "?", 80)) return pj({ error: "slow_down" }, 429);
+  const c = (await stub.kvGet("kvk-cfg")) || {};
+  if (path === "/kvk/cfg") return pj({ open: kvkOpen(c), until: c.until || 0, days: c.days || "" });
+  if (!kvkOpen(c)) return pj({ error: "closed" }, 403);
+  let b; try { b = await req.json(); } catch (e) { return pj({ error: "bad request" }, 400); }
+  const pid = String(b.pid || "").replace(/\D/g, "");
+  if (!/^\d{4,12}$/.test(pid)) return pj({ error: "bad_id" }, 400);
+  const list = (await stub.kvGet("kvk-list")) || [], old = list.find((x) => x.pid === pid);
+  if (path === "/kvk/submit") {
+    const name = String(b.name || "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 30);
+    if (!name) return pj({ error: "no_name" }, 400);
+    if (!old && list.length >= 400) return pj({ error: "full" }, 403);
+    const n = Math.max(0, Math.min(7, Math.round(+b.n) || 0)), k = crypto.randomUUID();
+    const e = { pid, name, ally: KVK_ALLY.includes(b.ally) ? b.ally : "Other", ally2: String(b.ally2 || "").replace(/[<>]/g, "").slice(0, 12), b1: b.b1 ? 1 : 0,
+      g: [kvkNum(b.g1, 999), kvkNum(b.g2, 999), kvkNum(b.g4, 999)], h: { 1: kvkSlots(b.h1), 2: kvkSlots(b.h2), 4: kvkSlots(b.h4) },
+      note: String(b.note || "").replace(/[<>]/g, "").slice(0, 200), n, up: 0, k, at: Date.now(), times: ((old && old.times) || 0) + 1, v: null };
+    if (old) await stub.kvDelPrefix("kvk-img:" + pid + ":");   // new screenshots replace the old ones; the numbers read from the old ones are dropped too
+    await stub.kvSet("kvk-list", [e, ...list.filter((x) => x.pid !== pid)]);
+    return pj({ ok: true, k });
+  }
+  if (path === "/kvk/img") {
+    const i = Math.round(+b.i), img = String(b.img || "");
+    if (!old || old.k !== String(b.k || "") || !(i >= 0 && i < old.n)) return pj({ error: "bad request" }, 400);
+    if (!/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(img) || img.length > 1400000) return pj({ error: "too_big" }, 413);
+    await stub.kvSet("kvk-img:" + pid + ":" + i, img);
+    await stub.kvSet("kvk-list", list.map((x) => (x.pid === pid ? { ...x, up: (x.up || 0) | (1 << i) } : x)));
+    return pj({ ok: true });
+  }
+  return pj({ error: "bad request" }, 404);
+}
+async function kvkRoute(stub, user, body, token, perms) {
+  const admin = roleOf(perms, user.id) === "admin", u = perms && perms.users && perms.users[user.id];
+  if (!admin && !(u && u.perms && u.perms.events && u.perms.events !== "none")) return json({ error: "no_access", token }, 403);
+  const op = String(body.op || "list"), list = (await stub.kvGet("kvk-list")) || [], cfg = (await stub.kvGet("kvk-cfg")) || {};
+  const out = (l) => l.map(({ k, ...r }) => r);
+  const pid = String(body.pid || "").replace(/\D/g, "");
+  if (op === "list") return json({ ok: true, token, list: out(list), cfg: { ...cfg, live: kvkOpen(cfg) } });
+  if (op === "img") { const i = Math.round(+body.i); if (!pid || !(i >= 0 && i < 7)) return json({ error: "bad request", token }, 400); return json({ ok: true, token, img: (await stub.kvGet("kvk-img:" + pid + ":" + i)) || "" }); }
+  if (!canEdit(perms, user.id, "events")) return json({ error: "view_only", token }, 403);
+  if (op === "cfg") { const c = { open: !!body.open, until: Math.max(0, Math.round(+body.until) || 0), days: String(body.days || "").replace(/[<>]/g, "").slice(0, 40), by: user.name, at: Date.now() }; await stub.kvSet("kvk-cfg", c); return json({ ok: true, token, cfg: { ...c, live: kvkOpen(c) } }); }
+  if (op === "vals") {   // numbers read from the screenshots (by an officer, or a list Claude made): days of General / Construction / Research / Training Speedup, Truegold
+    const m = new Map((Array.isArray(body.items) ? body.items : []).slice(0, 500).map((x) => [String((x && x.pid) || "").replace(/\D/g, ""), (x && x.v) || null]));
+    let n = 0;
+    const next = list.map((e) => { if (!m.has(e.pid)) return e; n++; const v = m.get(e.pid);
+      return { ...e, v: v ? { gt: kvkNum(v.gt, 9999), c: kvkNum(v.c, 9999), r: kvkNum(v.r, 9999), t: kvkNum(v.t, 9999), tg: kvkNum(v.tg, 1e8), by: user.name, at: Date.now() } : null }; });
+    await stub.kvSet("kvk-list", next); return json({ ok: true, token, n, list: out(next) });
+  }
+  if (op === "edit") {   // an officer corrects the form part (Day 1 building, General Speedup per day, online times)
+    const it = body.item || {}; let hit = false;
+    const next = list.map((e) => { if (e.pid !== pid) return e; hit = true;
+      return { ...e, b1: it.b1 ? 1 : 0, g: [kvkNum(it.g && it.g[0], 999), kvkNum(it.g && it.g[1], 999), kvkNum(it.g && it.g[2], 999)], h: { 1: kvkSlots(it.h && it.h[1]), 2: kvkSlots(it.h && it.h[2]), 4: kvkSlots(it.h && it.h[4]) }, ed: user.name }; });
+    if (!hit) return json({ error: "gone", token }, 404);
+    await stub.kvSet("kvk-list", next); return json({ ok: true, token, list: out(next) });
+  }
+  if (op === "del") { await stub.kvDelPrefix("kvk-img:" + pid + ":"); const next = list.filter((e) => e.pid !== pid); await stub.kvSet("kvk-list", next); return json({ ok: true, token, list: out(next) }); }
+  if (op === "clear") { if (!admin) return json({ error: "admin_only", token }, 403); await stub.kvDelPrefix("kvk-img:"); await stub.kvSet("kvk-list", []); return json({ ok: true, token, list: [] }); }
+  return json({ error: "bad op", token }, 400);
+}
+const KVK_PAGE = String.raw`<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KvK Position Sign-up</title>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#2b2520;--mute:#7a6f64;--line:#e2d8c8;--acc:#9a5b1f;--accbg:#f3e3cf;--on:#2f7d4f;--onbg:#dcefe2;--err:#a3321f}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1916;--card:#25221e;--ink:#eee7dc;--mute:#a59a8d;--line:#3b362f;--acc:#e0a463;--accbg:#3a2d1f;--on:#7fcf9c;--onbg:#1f3a29;--err:#f0907b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px max(14px,env(safe-area-inset-right)) 48px max(14px,env(safe-area-inset-left))}
+main{max-width:640px;margin:0 auto}
+h1{font-size:24px;margin:6px 0 4px}h2{font-size:17px;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+label{display:block;margin:8px 0 4px;font-weight:600}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:60px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.note{color:var(--mute);font-size:13px}
+.yn{display:flex;gap:8px}.yn button{flex:1}
+button{font:inherit;min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:700}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;width:100%;min-height:48px;font-size:17px}
+button:disabled{opacity:.5}
+.shot{border:1px dashed var(--line);border-radius:10px;padding:10px;margin-top:8px}
+.shot b{display:block}.shot img{max-width:100%;max-height:160px;margin-top:6px;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px}
+.grid button{min-height:34px;padding:2px;font-size:12px;font-variant-numeric:tabular-nums}
+.grid button.on{background:var(--onbg);border-color:var(--on);color:var(--on);font-weight:700}
+.tools{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.tools button{min-height:32px;font-size:13px;flex:0 0 auto}
+.err{color:var(--err);font-weight:600}
+.ok{color:var(--on);font-weight:700;font-size:17px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>KvK Position Sign-up</h1>
+<p class="sub">Chief Minister (Day 1 and Day 2) and Noble Advisor (Day 4), 30 minutes each. Slots go first to those who saved the most for that day. Send this form again with the same Player ID to change your answers.</p>
+<div id="state" class="note">Loading…</div>
+<form id="f" hidden>
+<section>
+<h2>You</h2>
+<label for="name">In-game name</label><input id="name" maxlength="30" required autocomplete="off">
+<label for="pid">Player ID</label><input id="pid" inputmode="numeric" maxlength="12" required autocomplete="off">
+<label for="ally">Alliance</label>
+<select id="ally"><option value="">Choose…</option><option>NXS</option><option>nxs</option><option>RED</option><option>NRD</option><option>ESA</option><option value="Other">Other</option></select>
+<input id="ally2" maxlength="12" placeholder="Alliance tag" hidden style="margin-top:6px">
+</section>
+<section>
+<h2>Screenshots</h2>
+<div class="shot"><b>1. Speedup totals (required)</b><span class="note">Backpack → the chart button at the top right → Speedups tab.</span><input type="file" accept="image/*" data-i="0"><img hidden alt=""></div>
+<div class="shot"><b>2. Truegold (required)</b><span class="note">Backpack → Resources tab → tap Truegold so its name shows.</span><input type="file" accept="image/*" data-i="1"><img hidden alt=""></div>
+<div class="shot"><b>More (optional, up to 5)</b><input type="file" accept="image/*" multiple id="more"><div id="moreList" class="note"></div></div>
+</section>
+<section>
+<h2>Day 1 · Construction (Chief Minister)</h2>
+<label>Do you have a building to upgrade on Day 1?</label>
+<div class="yn" data-yn="b1"><button type="button" data-v="1">Yes</button><button type="button" data-v="0">No</button></div>
+<label for="g1">General Speedups you will use on Day 1 (days)</label><input id="g1" inputmode="decimal" placeholder="0">
+<label>When are you online on Day 1?</label><div data-day="1"></div>
+</section>
+<section>
+<h2>Day 2 · Research (Chief Minister)</h2>
+<label for="g2">General Speedups you will use on Day 2 (days)</label><input id="g2" inputmode="decimal" placeholder="0">
+<label>When are you online on Day 2?</label><div data-day="2"></div>
+</section>
+<section>
+<h2>Day 4 · Training (Noble Advisor)</h2>
+<label for="g4">General Speedups you will use on Day 4 (days)</label><input id="g4" inputmode="decimal" placeholder="0">
+<label>When are you online on Day 4?</label><div data-day="4"></div>
+</section>
+<section>
+<label for="note">Anything else (optional)</label><textarea id="note" maxlength="200"></textarea>
+</section>
+<p id="msg" class="err" hidden></p>
+<button class="pri" id="go" type="submit">Send</button>
+</form>
+<section id="done" hidden><p class="ok">Received. Thank you.</p><p class="note">To change anything, open this page again and send it with the same Player ID.</p></section>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var off=-new Date().getTimezoneOffset(), offH=Math.round(off/30)/2;
+var tz="UTC"+(offH>=0?"+":"")+offH;
+var shift=Math.round(off/30);
+var files=[null,null], more=[], yn={b1:null}, sel={1:{},2:{},4:{}};
+function hm(i){var m=((i%48)+48)%48;return (m>>1<10?"0":"")+(m>>1)+":"+(m%2?"30":"00")}
+function msg(t){var m=$("msg");m.textContent=t||"";m.hidden=!t}
+function grid(d){
+  var box=document.querySelector('[data-day="'+d+'"]');
+  var h='<div class="note">Your phone\'s time ('+tz+'). Tap every half-hour you can be online.</div><div class="grid">';
+  for(var i=0;i<48;i++)h+='<button type="button" data-d="'+d+'" data-s="'+i+'">'+hm(i)+'</button>';
+  h+='</div><div class="tools"><button type="button" data-all="'+d+'">All day</button><button type="button" data-none="'+d+'">Clear</button>'+(d!==1?'<button type="button" data-copy="'+d+'">Same as Day 1</button>':'')+'</div>';
+  box.innerHTML=h;
+}
+function paint(d){document.querySelectorAll('[data-d="'+d+'"]').forEach(function(b){b.classList.toggle("on",!!sel[d][b.dataset.s])})}
+function toUtc(d){var o=[];for(var k in sel[d])if(sel[d][k])o.push(((+k-shift)%48+48)%48);return o}
+function shrink(file){return new Promise(function(res,rej){var r=new FileReader();r.onerror=rej;r.onload=function(){var im=new Image();im.onerror=rej;im.onload=function(){
+  var W=Math.min(1000,im.width),H=Math.round(im.height*W/im.width);if(H>2400){H=2400;W=Math.round(im.width*H/im.height)}
+  var c=document.createElement("canvas");c.width=W;c.height=H;c.getContext("2d").drawImage(im,0,0,W,H);
+  var q=.82,u=c.toDataURL("image/jpeg",q);while(u.length>1300000&&q>.4){q-=.12;u=c.toDataURL("image/jpeg",q)}res(u)};im.src=r.result};r.readAsDataURL(file)})}
+function post(p,b){return fetch(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return{error:"network"}})})}
+[1,2,4].forEach(grid);
+document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;
+  if(t.dataset.s!=null){var d=t.dataset.d;sel[d][t.dataset.s]=!sel[d][t.dataset.s];paint(d)}
+  else if(t.dataset.all){for(var i=0;i<48;i++)sel[t.dataset.all][i]=true;paint(t.dataset.all)}
+  else if(t.dataset.none){sel[t.dataset.none]={};paint(t.dataset.none)}
+  else if(t.dataset.copy){sel[t.dataset.copy]=Object.assign({},sel[1]);paint(t.dataset.copy)}
+  else if(t.parentNode.dataset&&t.parentNode.dataset.yn){var k=t.parentNode.dataset.yn;yn[k]=t.dataset.v==="1";t.parentNode.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b===t)})}
+});
+$("ally").onchange=function(){$("ally2").hidden=this.value!=="Other"};
+document.querySelectorAll('input[data-i]').forEach(function(inp){inp.onchange=function(){var f=inp.files[0],img=inp.parentNode.querySelector("img");files[+inp.dataset.i]=f||null;if(f){img.src=URL.createObjectURL(f);img.hidden=false}else img.hidden=true}});
+$("more").onchange=function(){more=[].slice.call(this.files,0,5);$("moreList").textContent=more.length?more.length+" picture(s) chosen":"";if(this.files.length>5)$("moreList").textContent+=" (only the first 5 are sent)"};
+$("f").onsubmit=function(e){e.preventDefault();msg("");
+  var name=$("name").value.trim(),pid=$("pid").value.replace(/\D/g,""),ally=$("ally").value;
+  if(!name)return msg("Please enter your in-game name.");
+  if(!/^\d{4,12}$/.test(pid))return msg("Please enter your Player ID (numbers only).");
+  if(!ally)return msg("Please choose your alliance.");
+  if(!files[0]||!files[1])return msg("Please add both required screenshots.");
+  if(yn.b1==null)return msg("Day 1: please answer whether you have a building to upgrade.");
+  if(!toUtc(1).length&&!toUtc(2).length&&!toUtc(4).length)return msg("Please tap the times you are online on at least one day.");
+  var all=files.concat(more),go=$("go");go.disabled=true;go.textContent="Sending…";
+  var body={pid:pid,name:name,ally:ally,ally2:$("ally2").value,b1:yn.b1,g1:$("g1").value,g2:$("g2").value,g4:$("g4").value,h1:toUtc(1),h2:toUtc(2),h4:toUtc(4),note:$("note").value,n:all.length};
+  post("/kvk/submit",body).then(function(r){if(!r.ok)throw new Error(r.error||"error");var k=r.k,i=0;
+    function next(){if(i>=all.length)return Promise.resolve();go.textContent="Sending picture "+(i+1)+" of "+all.length+"…";var n=i++;
+      return shrink(all[n]).then(function(u){return post("/kvk/img",{pid:pid,k:k,i:n,img:u})}).then(function(x){if(!x.ok)throw new Error(x.error||"error");return next()})}
+    return next()}).then(function(){$("f").hidden=true;$("done").hidden=false;window.scrollTo(0,0)})
+  .catch(function(err){var m=String(err&&err.message||err);msg(m==="closed"?"Sign-up is closed.":m==="slow_down"?"Too many tries. Please wait a while and send again.":m==="too_big"?"A picture is too big. Please try another screenshot.":"Something went wrong ("+m+"). Please send again.");go.disabled=false;go.textContent="Send"})};
+post("/kvk/cfg",{}).then(function(c){var s=$("state");
+  if(!c||c.error){s.textContent="This page is not available right now.";return}
+  if(!c.open){s.textContent="Sign-up is closed.";return}
+  var t=[];if(c.days)t.push("KvK preparation: "+c.days+".");if(c.until)t.push("Send by "+new Date(c.until).toISOString().slice(0,16).replace("T"," ")+" UTC.");
+  s.textContent=t.join(" ");$("f").hidden=false});
+})();
+</script>
+</main></body></html>
+`;
 /* ⚔️ Swordland battle results (2026-12-14, Armada via Sherry): the in-game result screen of each battle, kept under the map on 📊 Roster.
    ssres = the list (numbers only), ssres-img:<id> = the screenshot. Officers who may open 📊 Roster read; its editors add / change / delete.
    op "read": Gemini reads the numbers off the screenshot, the officer checks them before saving. Never given to the AI context. */
@@ -2939,7 +3152,7 @@ async function authRoute(req, env, path, ctx) {
       return back("login=" + session);
     } catch (e) { return back("login_error=discord"); }
   }
-  if (path === "/auth/me" || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/ssres" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws") {
+  if (path === "/auth/me" || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/ssres" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws" || path === "/kvkadm") {
     if (req.method !== "POST" || req.headers.get("Origin") !== SITE_ORIGIN) return json({ error: "forbidden" }, 403);
     let body; try { body = await req.json(); } catch (e) { return json({ error: "bad request" }, 400); }
     const c = await sessionCheck(req, env, body.token);   // Discord login only (the officer password alone no longer opens anything)
@@ -2971,6 +3184,7 @@ async function authRoute(req, env, path, ctx) {
     if (!stub) return json({ error: "push_not_set_up" }, 503);
     if (path === "/board") return boardRoute(env, ctx, stub, u, body, token, canEdit(perms, s.u.id, "board"), perms);
     if (path === "/ssres") return ssresRoute(env, stub, u, body, token, perms);
+    if (path === "/kvkadm") return kvkRoute(stub, u, body, token, perms);
     if (path === "/attend") return attendRoute(env, stub, u, body, token, canEdit(perms, s.u.id, "attend"), perms);
     if (path === "/plans") return plansRoute(env, stub, u, body, token, perms);
     if (path === "/rewards") return rewardsRoute(stub, u, body, token, perms);

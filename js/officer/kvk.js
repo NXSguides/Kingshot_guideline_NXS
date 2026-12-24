@@ -1,0 +1,216 @@
+/* NXS officer page — 🗓️ KvK position sign-up (📅 Events, folded card; Sherry 2026-12-24).
+   Players fill a public page served by the Worker (…workers.dev/kvk, English, no link to this site): name, player ID, alliance, Day 1 building
+   yes / no, General Speedups per day, online half-hours (UTC) and screenshots (speedup totals, Truegold). Everything stays on the Worker
+   (/kvkadm, login); never in the repo, never given to the AI. Here: open / close, the list with the screenshots, the numbers read from them
+   (typed in or imported from a list Claude made), a zip of all screenshots, and the 30-minute schedule:
+   Day 1 Chief Minister (Construction + Truegold, only people with a building to upgrade), Day 2 Chief Minister (Research), Day 4 Noble Advisor
+   (Training). Rank = what they will spend that day (Sherry: it rewards those who saved more); each person gets 1 slot first, extra slots only
+   when one slot can't hold it. No names in this file. */
+(function () {
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const PUB = AUTH_API + "/kvk";
+const T = {
+  en: { t: "🗓️ KvK position sign-up", intro: "Players fill a separate page (English, no link to this site). Everything stays on our server.", link: "Sign-up page", copy: "📋 Copy link", copied: "Copied",
+    open: "Open", closed: "Closed", until: "Closes at (UTC)", days: "KvK prep dates shown on the page", saveCfg: "💾 Save", reload: "↻ Reload", zip: "⬇️ All screenshots (zip)", zipping: "Packing {n} / {t}…",
+    clear: "🧹 Delete everything", clearQ: "Delete every sign-up and screenshot? Press again to confirm.", n: "{n} signed up", none: "No sign-ups yet.",
+    cols: ["Name", "ID", "Alliance", "Day 1 building", "General per day (1 / 2 / 4)", "Read from the screenshots (days · Truegold)", "Online (½ h) 1 / 2 / 4", ""],
+    gt: "General", c: "Constr.", r: "Research", tr: "Training", tg: "Truegold", yes: "Yes", no: "No", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "Delete? Press again.", again: "sent {n}×",
+    over: "⚠️ plans more General than the screenshot shows", unread: "not read yet",
+    impH: "📥 Import numbers", impNote: "Paste a list: one line per player — ID, General, Construction, Research, Training (days), Truegold. Or the JSON Claude gives.", imp: "Import", impOk: "{n} updated",
+    planH: "📋 Schedule", minD: "At least {x} days to be ranked", per: "One slot holds up to {x} days (0 = no limit)", cap: "At most {x} slots a person", run: "Make the schedule",
+    dayT: ["Day 1 · Chief Minister · Construction", "Day 2 · Chief Minister · Research", "Day 4 · Noble Advisor · Training"],
+    score1: "{d} days + {tg} Truegold", scoreD: "{d} days", got: "Slots", miss: "No free slot in their online times", skip: "Not ranked", free: "open",
+    whyB: "no building to upgrade", whyV: "screenshots not read yet", whyH: "no online time", whyD: "under the minimum", list: "Appointment list (UTC)", err: "Error: {e}", load: "Loading…", saved: "Saved." },
+  zh: { t: "🗓️ KvK 職位報名", intro: "玩家在另一個頁面填寫（英文，沒有連到本站）。資料只存在我們的伺服器。", link: "報名頁", copy: "📋 複製連結", copied: "已複製",
+    open: "開放", closed: "關閉", until: "截止時間（UTC）", days: "頁面上顯示的 KvK 備戰日期", saveCfg: "💾 儲存", reload: "↻ 重新載入", zip: "⬇️ 全部截圖（zip）", zipping: "打包中 {n} / {t}…",
+    clear: "🧹 全部刪除", clearQ: "刪除所有報名和截圖？再按一次確認。", n: "{n} 人報名", none: "還沒有人報名。",
+    cols: ["名字", "ID", "聯盟", "第 1 天有建築要升", "通用加速分配（第 1 / 2 / 4 天）", "截圖讀到的（天數 · 黃金）", "上線（半小時數）1 / 2 / 4", ""],
+    gt: "通用", c: "建造", r: "研究", tr: "訓練", tg: "黃金", yes: "有", no: "沒有", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "刪除？再按一次。", again: "送了 {n} 次",
+    over: "⚠️ 分配的通用加速比截圖多", unread: "還沒讀",
+    impH: "📥 匯入數字", impNote: "貼上清單：每行一人——ID、通用、建造、研究、訓練（天）、黃金。也可以貼 Claude 給的 JSON。", imp: "匯入", impOk: "更新了 {n} 人",
+    planH: "📋 排班", minD: "至少 {x} 天才排", per: "一個時段最多用掉 {x} 天（0 = 不限）", cap: "每人最多 {x} 個時段", run: "排班",
+    dayT: ["第 1 天 · 總理大臣 · 建造", "第 2 天 · 總理大臣 · 研究", "第 4 天 · 參謀長 · 訓練"],
+    score1: "{d} 天 + 黃金 {tg}", scoreD: "{d} 天", got: "時段", miss: "上線時段都被排滿", skip: "不排", free: "開放",
+    whyB: "沒有建築要升", whyV: "截圖還沒讀", whyH: "沒填上線時間", whyD: "不到門檻", list: "任命清單（UTC）", err: "錯誤：{e}", load: "載入中…", saved: "已儲存。" },
+  pt: { t: "🗓️ Inscrição para cargos do KvK", intro: "Os jogadores preenchem uma página separada (em inglês, sem link para este site). Tudo fica no nosso servidor.", link: "Página de inscrição", copy: "📋 Copiar link", copied: "Copiado",
+    open: "Aberta", closed: "Fechada", until: "Fecha em (UTC)", days: "Datas da preparação do KvK mostradas na página", saveCfg: "💾 Salvar", reload: "↻ Recarregar", zip: "⬇️ Todos os prints (zip)", zipping: "Empacotando {n} / {t}…",
+    clear: "🧹 Apagar tudo", clearQ: "Apagar todas as inscrições e prints? Toque de novo para confirmar.", n: "{n} inscritos", none: "Nenhuma inscrição ainda.",
+    cols: ["Nome", "ID", "Aliança", "Construção no Dia 1", "Geral por dia (1 / 2 / 4)", "Lido dos prints (dias · Adamante)", "Online (½ h) 1 / 2 / 4", ""],
+    gt: "Geral", c: "Constr.", r: "Pesquisa", tr: "Treino", tg: "Adamante", yes: "Sim", no: "Não", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "Apagar? Toque de novo.", again: "enviou {n}×",
+    over: "⚠️ planeja mais Geral do que o print mostra", unread: "ainda não lido",
+    impH: "📥 Importar números", impNote: "Cole uma lista: uma linha por jogador — ID, Geral, Construção, Pesquisa, Treino (dias), Adamante. Ou o JSON que o Claude der.", imp: "Importar", impOk: "{n} atualizados",
+    planH: "📋 Escala", minD: "Pelo menos {x} dias para entrar", per: "Um horário comporta até {x} dias (0 = sem limite)", cap: "No máximo {x} horários por pessoa", run: "Montar a escala",
+    dayT: ["Dia 1 · Chief Minister · Construção", "Dia 2 · Chief Minister · Pesquisa", "Dia 4 · Noble Advisor · Treino"],
+    score1: "{d} dias + {tg} Adamante", scoreD: "{d} dias", got: "Horários", miss: "Sem horário livre quando está online", skip: "Fora da escala", free: "livre",
+    whyB: "nada para construir", whyV: "prints ainda não lidos", whyH: "sem horário online", whyD: "abaixo do mínimo", list: "Lista de nomeação (UTC)", err: "Erro: {e}", load: "Carregando…", saved: "Salvo." },
+  ar: { t: "🗓️ التسجيل لمناصب KvK", intro: "يملأ اللاعبون صفحة منفصلة (بالإنجليزية، بلا رابط إلى هذا الموقع). كل شيء يبقى على خادمنا.", link: "صفحة التسجيل", copy: "📋 نسخ الرابط", copied: "تم النسخ",
+    open: "مفتوح", closed: "مغلق", until: "يغلق في (UTC)", days: "تواريخ تحضير KvK الظاهرة في الصفحة", saveCfg: "💾 حفظ", reload: "↻ إعادة تحميل", zip: "⬇️ كل اللقطات (zip)", zipping: "جارٍ التجميع {n} / {t}…",
+    clear: "🧹 حذف الكل", clearQ: "حذف كل التسجيلات واللقطات؟ اضغط مرة أخرى للتأكيد.", n: "{n} مسجلين", none: "لا تسجيلات بعد.",
+    cols: ["الاسم", "المعرّف", "التحالف", "مبنى لليوم 1", "العام لكل يوم (1 / 2 / 4)", "المقروء من اللقطات (أيام · ذهب خالص)", "متصل (½ س) 1 / 2 / 4", ""],
+    gt: "عام", c: "بناء", r: "بحث", tr: "تدريب", tg: "الذهب الخالص", yes: "نعم", no: "لا", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "حذف؟ اضغط مرة أخرى.", again: "أرسل {n} مرة",
+    over: "⚠️ يخطط لعام أكثر مما في اللقطة", unread: "لم يُقرأ بعد",
+    impH: "📥 استيراد الأرقام", impNote: "الصق قائمة: سطر لكل لاعب — المعرّف، عام، بناء، بحث، تدريب (أيام)، الذهب الخالص. أو JSON الذي يعطيه Claude.", imp: "استيراد", impOk: "تم تحديث {n}",
+    planH: "📋 الجدول", minD: "على الأقل {x} أيام للترتيب", per: "الخانة الواحدة تتسع حتى {x} أيام (0 = بلا حد)", cap: "على الأكثر {x} خانات للشخص", run: "إعداد الجدول",
+    dayT: ["اليوم 1 · Chief Minister · البناء", "اليوم 2 · Chief Minister · البحث", "اليوم 4 · Noble Advisor · التدريب"],
+    score1: "{d} أيام + {tg} ذهب خالص", scoreD: "{d} أيام", got: "الخانات", miss: "لا خانة فارغة في أوقات اتصاله", skip: "خارج الترتيب", free: "مفتوح",
+    whyB: "لا مبنى للترقية", whyV: "اللقطات لم تُقرأ بعد", whyH: "بلا وقت اتصال", whyD: "أقل من الحد", list: "قائمة التعيين (UTC)", err: "خطأ: {e}", load: "جارٍ التحميل…", saved: "تم الحفظ." },
+  ko: { t: "🗓️ KvK 관직 신청", intro: "플레이어는 별도 페이지(영어, 이 사이트 링크 없음)에서 신청해. 모든 자료는 우리 서버에만 있어.", link: "신청 페이지", copy: "📋 링크 복사", copied: "복사했어",
+    open: "열림", closed: "닫힘", until: "마감 (UTC)", days: "페이지에 표시할 KvK 준비 날짜", saveCfg: "💾 저장", reload: "↻ 새로고침", zip: "⬇️ 스크린샷 전부 (zip)", zipping: "묶는 중 {n} / {t}…",
+    clear: "🧹 전부 삭제", clearQ: "신청과 스크린샷을 전부 삭제할까? 한 번 더 누르면 삭제돼.", n: "{n}명 신청", none: "아직 신청이 없어.",
+    cols: ["이름", "ID", "연맹", "1일차 건물", "공용 가속 배분 (1 / 2 / 4일차)", "스크린샷에서 읽은 값 (일 · 순금)", "접속 (30분) 1 / 2 / 4", ""],
+    gt: "공용", c: "건설", r: "연구", tr: "훈련", tg: "순금", yes: "있음", no: "없음", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "삭제? 한 번 더.", again: "{n}번 보냄",
+    over: "⚠️ 스크린샷보다 공용 가속을 많이 배분함", unread: "아직 안 읽음",
+    impH: "📥 숫자 가져오기", impNote: "목록 붙여넣기: 한 줄에 한 명 — ID, 공용, 건설, 연구, 훈련(일), 순금. Claude가 준 JSON도 돼.", imp: "가져오기", impOk: "{n}명 업데이트",
+    planH: "📋 배치", minD: "최소 {x}일 이상만 배치", per: "한 칸에 최대 {x}일 (0 = 제한 없음)", cap: "1인 최대 {x}칸", run: "배치 만들기",
+    dayT: ["1일차 · 총리대신 · 건설", "2일차 · 총리대신 · 연구", "4일차 · 참모장 · 훈련"],
+    score1: "{d}일 + 순금 {tg}", scoreD: "{d}일", got: "칸", miss: "접속 시간에 빈 칸 없음", skip: "배치 안 함", free: "비어 있음",
+    whyB: "올릴 건물 없음", whyV: "스크린샷 아직 안 읽음", whyH: "접속 시간 없음", whyD: "기준 미달", list: "임명 목록 (UTC)", err: "오류: {e}", load: "불러오는 중…", saved: "저장했어." },
+};
+let lang = OFFICER.lang || "en";
+const t = (k, v = {}) => { const s = (T[lang] || T.en)[k] ?? T.en[k]; return typeof s === "string" ? s.replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "") : s; };
+const S = { list: null, cfg: {}, msg: "", delArm: "", clearArm: false, shots: {}, plan: null, day: 0, set: { min: 1, per: 0, cap: 2 } };
+const DAYS = [{ d: 1, k: "c" }, { d: 2, k: "r" }, { d: 4, k: "t" }];
+const nf = (n) => (+n || 0).toLocaleString("en-US", { maximumFractionDigits: 1 });
+const hm = (i) => `${String(i >> 1).padStart(2, "0")}:${i % 2 ? "30" : "00"}`;
+const mayEdit = () => !OFFICER.can || OFFICER.can("events", "edit");
+async function api(op, extra = {}) {
+  const r = await fetch(AUTH_API + "/kvkadm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...OFFICER.authBody(), op, ...extra }), cache: "no-store" });
+  const j = await r.json().catch(() => ({ error: "network" }));
+  if (j.token) { try { localStorage.setItem(DISCORD_LS, j.token); } catch (e) {} }
+  if (!r.ok || j.error) throw new Error(j.error || "HTTP " + r.status);
+  return j;
+}
+async function load() { S.msg = t("load"); draw(); try { const j = await api("list"); S.list = j.list || []; S.cfg = j.cfg || {}; S.msg = ""; } catch (e) { S.msg = t("err", { e: e.message }); } draw(); }
+/* what each person spends on a day: Day 1 = (Construction + General for Day 1) days + Truegold, Day 2 = Research + General, Day 4 = Training + General */
+function spend(e, D, i) { const v = e.v; if (!v) return null; return (+v[D.k] || 0) + (+(e.g && e.g[i]) || 0); }
+function plan() {
+  const { min, per, cap } = S.set, out = [];
+  DAYS.forEach((D, di) => {
+    const cands = [], skip = [];
+    for (const e of S.list) {
+      const av = (e.h && e.h[D.d]) || [];
+      if (D.d === 1 && !e.b1) { skip.push([e, t("whyB")]); continue; }
+      if (!e.v) { skip.push([e, t("whyV")]); continue; }
+      if (!av.length) { skip.push([e, t("whyH")]); continue; }
+      const days = spend(e, D, di); if (days < min || days <= 0) { skip.push([e, t("whyD")]); continue; }
+      const score = D.d === 1 ? days * 1440 * 30 + (+e.v.tg || 0) * 2000 : days;   // Day 1: both in KvK points (speedup 30 / min, Truegold 2,000)
+      const need = per > 0 ? Math.min(cap, Math.max(1, Math.ceil(days / per))) : 1;
+      cands.push({ e, av, days, score, need, got: [] });
+    }
+    cands.sort((a, b) => b.score - a.score);
+    const dem = Array(48).fill(0); cands.forEach((p) => p.av.forEach((i) => dem[i]++));
+    const slot = Array(48).fill(null), miss = [];
+    for (let round = 1; round <= cap; round++) for (const p of cands) {
+      if (p.need < round || p.got.length !== round - 1) continue;
+      let best = -1; for (const i of p.av) if (!slot[i] && (best < 0 || dem[i] < dem[best])) best = i;
+      if (best < 0) { if (round === 1) miss.push(p); continue; }
+      slot[best] = p; p.got.push(best);
+    }
+    out.push({ D, cands, skip, slot, miss });
+  });
+  return out;
+}
+function rowHtml(e) {
+  const ed = mayEdit(), v = e.v || {}, g = e.g || [0, 0, 0], h = e.h || {};
+  const gsum = (+g[0] || 0) + (+g[1] || 0) + (+g[2] || 0), over = e.v && gsum > (+v.gt || 0) + 0.05;
+  const inp = (k, w) => ed ? `<input class="inp kv-n" data-pid="${esc(e.pid)}" data-k="${k}" value="${e.v ? esc(v[k]) : ""}" inputmode="decimal" style="width:${w}px" title="${esc(t(k === "t" ? "tr" : k))}">` : `<span>${e.v ? nf(v[k]) : "—"}</span>`;
+  const shotN = [...Array(e.n || 0).keys()].filter((i) => (e.up || 0) & (1 << i)).length;
+  return `<tr data-pid="${esc(e.pid)}"><td>${esc(e.name)}${e.times > 1 ? `<div class="muted" style="font-size:11px">${esc(t("again", { n: e.times }))}</div>` : ""}</td><td>${esc(e.pid)}</td><td>${esc(e.ally === "Other" ? e.ally2 || "Other" : e.ally)}</td>
+    <td>${e.b1 ? t("yes") : t("no")}</td><td>${g.map(nf).join(" / ")}</td>
+    <td><div class="row" style="gap:4px;flex-wrap:wrap;align-items:center">${inp("gt", 48)}${inp("c", 48)}${inp("r", 48)}${inp("t", 48)}${inp("tg", 64)}${ed ? `<button class="btn small" data-kvsave="${esc(e.pid)}">${t("save")}</button>` : ""}</div>
+      <div class="muted" style="font-size:11px">${esc([t("gt"), t("c"), t("r"), t("tr"), t("tg")].join(" · "))}${e.v ? "" : " — " + esc(t("unread"))}</div>${over ? `<div class="msg warn" style="font-size:12px">${esc(t("over"))}</div>` : ""}</td>
+    <td>${[1, 2, 4].map((d) => (h[d] || []).length).join(" / ")}</td>
+    <td><button class="btn small" data-kvshots="${esc(e.pid)}">${esc(t("shots", { n: shotN }))}</button>${ed ? ` <button class="btn small" data-kvdel="${esc(e.pid)}">${S.delArm === e.pid ? esc(t("delQ")) : t("del")}</button>` : ""}</td></tr>
+    ${S.shots[e.pid] ? `<tr><td colspan="8"><div class="row" style="gap:6px;flex-wrap:wrap">${S.shots[e.pid].map((u) => (u ? `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" style="max-height:220px;border-radius:6px"></a>` : "")).join("")}</div></td></tr>` : ""}`;
+}
+function planHtml() {
+  if (!S.plan) return "";
+  const P = S.plan[S.day], list = P.slot.map((p, i) => (p ? `${hm(i)} ${p.e.name} (${p.e.pid})` : null)).filter(Boolean).join("\n");
+  return `<div class="row" style="gap:6px;flex-wrap:wrap;margin:8px 0">${S.plan.map((x, i) => `<button class="btn small${i === S.day ? " primary" : ""}" data-kvday="${i}">${esc(t("dayT")[i])}</button>`).join("")}</div>
+    <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>#</th><th>${esc(t("cols")[0])}</th><th>${esc(t("cols")[2])}</th><th></th><th>${esc(t("got"))}</th></tr></thead><tbody>
+    ${P.cands.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.e.name)}</td><td>${esc(p.e.ally === "Other" ? p.e.ally2 || "Other" : p.e.ally)}</td><td>${esc(P.D.d === 1 ? t("score1", { d: nf(p.days), tg: nf(p.e.v.tg) }) : t("scoreD", { d: nf(p.days) }))}</td><td>${p.got.length ? p.got.slice().sort((a, b) => a - b).map(hm).join(", ") : `<span class="msg warn">—</span>`}</td></tr>`).join("")}</tbody></table></div>
+    ${P.miss.length ? `<div class="msg warn">${esc(t("miss"))}: ${P.miss.map((p) => esc(p.e.name)).join(", ")}</div>` : ""}
+    ${P.skip.length ? `<div class="muted" style="font-size:12.5px">${esc(t("skip"))}: ${P.skip.map(([e, w]) => `${esc(e.name)} (${esc(w)})`).join(", ")}</div>` : ""}
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:4px;margin-top:8px">${P.slot.map((p, i) => `<div style="border:1px solid var(--line,#ddd);border-radius:6px;padding:3px 6px;font-size:12px${p ? ";background:var(--accbg,rgba(80,140,200,.12))" : ";opacity:.6"}"><b>${hm(i)}</b> ${p ? esc(p.e.name) : esc(t("free"))}</div>`).join("")}</div>
+    <h4 style="margin:10px 0 4px">${esc(t("list"))}</h4><textarea class="inp" readonly style="width:100%;min-height:140px;box-sizing:border-box">${esc(list)}</textarea>`;
+}
+function draw() {
+  const box = $("kvkBody"); if (!box) return;
+  const ed = mayEdit(), c = S.cfg || {}, L = S.list;
+  const untilVal = c.until ? new Date(c.until).toISOString().slice(0, 16) : "";
+  box.innerHTML = `<div class="muted" style="font-size:12.5px;margin:4px 0 8px">${esc(t("intro"))}</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><b>${esc(t("link"))}:</b><code style="word-break:break-all">${esc(PUB)}</code><button class="btn small" id="kvCopy">${esc(t("copy"))}</button>
+      <span class="${c.live ? "" : "muted"}">● ${esc(c.live ? t("open") : t("closed"))}</span></div>
+    ${ed ? `<div class="row" style="gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:8px">
+      <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="kvOpen"${c.open ? " checked" : ""}> ${esc(t("open"))}</label>
+      <label>${esc(t("until"))}<br><input class="inp" type="datetime-local" id="kvUntil" value="${esc(untilVal)}"></label>
+      <label>${esc(t("days"))}<br><input class="inp" id="kvDays" maxlength="40" value="${esc(c.days || "")}"></label>
+      <button class="btn primary small" id="kvCfg">${esc(t("saveCfg"))}</button></div>` : ""}
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn small" id="kvReload">${esc(t("reload"))}</button><button class="btn small" id="kvZip"${L && L.length ? "" : " disabled"}>${esc(t("zip"))}</button>
+      ${ed && OFFICER.isAdmin && OFFICER.isAdmin() ? `<button class="btn small" id="kvClear">${esc(S.clearArm ? t("clearQ") : t("clear"))}</button>` : ""}</div>
+    <div class="msg" id="kvMsg">${esc(S.msg)}</div>
+    ${L ? (L.length ? `<div class="muted" style="margin:6px 0">${esc(t("n", { n: L.length }))}</div><div style="overflow-x:auto"><table class="tbl"><thead><tr>${t("cols").map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${L.map(rowHtml).join("")}</tbody></table></div>` : `<p class="muted">${esc(t("none"))}</p>`) : ""}
+    ${ed && L && L.length ? `<details style="margin-top:10px"><summary>${esc(t("impH"))}</summary><div class="muted" style="font-size:12.5px;margin:4px 0">${esc(t("impNote"))}</div><textarea class="inp" id="kvImp" style="width:100%;min-height:90px;box-sizing:border-box"></textarea><button class="btn small" id="kvImpGo">${esc(t("imp"))}</button></details>` : ""}
+    ${L && L.length ? `<h3 style="margin:14px 0 6px">${esc(t("planH"))}</h3><div class="row" style="gap:10px;flex-wrap:wrap;align-items:center;font-size:13px">
+      <label>${t("minD", { x: `<input class="inp" id="kvMin" type="number" min="0" step="0.5" value="${S.set.min}" style="width:64px">` })}</label>
+      <label>${t("per", { x: `<input class="inp" id="kvPer" type="number" min="0" step="1" value="${S.set.per}" style="width:64px">` })}</label>
+      <label>${t("cap", { x: `<input class="inp" id="kvCap" type="number" min="1" max="6" value="${S.set.cap}" style="width:56px">` })}</label>
+      <button class="btn primary small" id="kvRun">${esc(t("run"))}</button></div>${planHtml()}` : ""}`;
+}
+/* a plain .zip (stored, no compression — JPEGs don't shrink) of every screenshot plus list.json (names / IDs / answers), made in the browser */
+const CRC = (() => { const tb = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; tb[n] = c >>> 0; } return (u) => { let c = 0xffffffff; for (let i = 0; i < u.length; i++) c = tb[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }; })();
+function zipBlob(files) {
+  const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
+  const le = (n, b) => { const a = new Uint8Array(b); for (let i = 0; i < b; i++) a[i] = (n >>> (8 * i)) & 255; return a; };
+  for (const f of files) {
+    const name = enc.encode(f.name), crc = CRC(f.data), sz = f.data.length;
+    const head = [le(0x04034b50, 4), le(20, 2), le(0, 2), le(0, 2), le(0, 2), le(0, 2), le(crc, 4), le(sz, 4), le(sz, 4), le(name.length, 2), le(0, 2), name];
+    parts.push(...head, f.data);
+    cen.push(le(0x02014b50, 4), le(20, 2), le(20, 2), le(0, 2), le(0, 2), le(0, 2), le(0, 2), le(crc, 4), le(sz, 4), le(sz, 4), le(name.length, 2), le(0, 2), le(0, 2), le(0, 2), le(0, 2), le(0, 4), le(off, 4), name);
+    off += head.reduce((s, a) => s + a.length, 0) + sz;
+  }
+  const csz = cen.reduce((s, a) => s + a.length, 0);
+  return new Blob([...parts, ...cen, le(0x06054b50, 4), le(0, 2), le(0, 2), le(files.length, 2), le(files.length, 2), le(csz, 4), le(off, 4), le(0, 2)], { type: "application/zip" });
+}
+const durl2bytes = (u) => { const b = atob(u.split(",")[1] || ""); const a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; };
+async function doZip() {
+  const L = S.list || [], jobs = []; L.forEach((e) => { for (let i = 0; i < (e.n || 0); i++) if ((e.up || 0) & (1 << i)) jobs.push([e, i]); });
+  const files = [{ name: "list.json", data: new TextEncoder().encode(JSON.stringify(L.map((e) => ({ pid: e.pid, name: e.name, ally: e.ally === "Other" ? e.ally2 || "Other" : e.ally, b1: e.b1, g: e.g, h: e.h, n: e.n, note: e.note || "", v: e.v || null })), null, 1)) }];
+  let n = 0;
+  for (const [e, i] of jobs) { n++; const m = $("kvMsg"); if (m) m.textContent = t("zipping", { n, t: jobs.length });
+    try { const j = await api("img", { pid: e.pid, i }); if (j.img) files.push({ name: `${e.pid}_${i + 1}.jpg`, data: durl2bytes(j.img) }); } catch (x) {} }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(zipBlob(files)); a.download = `kvk-signup-${new Date().toISOString().slice(0, 10)}.zip`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  S.msg = ""; draw();
+}
+function parseImport(txt) {
+  const s = String(txt || "").trim(); if (!s) return [];
+  try { const j = JSON.parse(s); const arr = Array.isArray(j) ? j : j.items || []; return arr.map((x) => ({ pid: String(x.pid || x.id || ""), v: x.v || { gt: x.gt, c: x.c, r: x.r, t: x.t, tg: x.tg } })); } catch (e) {}
+  return s.split(/\r?\n/).map((l) => l.split(/[\t,;]+|\s{2,}/).map((x) => x.trim())).filter((a) => a.length >= 6 && /\d/.test(a[0])).map((a) => ({ pid: a[0].replace(/\D/g, ""), v: { gt: a[1], c: a[2], r: a[3], t: a[4], tg: a[5] } }));
+}
+document.addEventListener("click", async (ev) => {
+  const b = ev.target.closest("#kvkCard button"); if (!b) return;
+  const id = b.id, run = async (fn) => { try { await fn(); } catch (e) { S.msg = t("err", { e: e.message }); } draw(); };
+  if (id === "kvReload") return load();
+  if (id === "kvCopy") { try { await navigator.clipboard.writeText(PUB); b.textContent = t("copied"); } catch (e) {} return; }
+  if (id === "kvCfg") return run(async () => { const u = $("kvUntil").value; const j = await api("cfg", { open: $("kvOpen").checked, until: u ? Date.parse(u + ":00Z") : 0, days: $("kvDays").value }); S.cfg = j.cfg; S.msg = t("saved"); });
+  if (id === "kvZip") { b.disabled = true; return doZip(); }
+  if (id === "kvClear") { if (!S.clearArm) { S.clearArm = true; return draw(); } S.clearArm = false; return run(async () => { const j = await api("clear"); S.list = j.list; S.plan = null; }); }
+  if (id === "kvImpGo") return run(async () => { const items = parseImport($("kvImp").value); const j = await api("vals", { items }); S.list = j.list; S.msg = t("impOk", { n: j.n }); });
+  if (id === "kvRun") { S.set = { min: +$("kvMin").value || 0, per: +$("kvPer").value || 0, cap: Math.max(1, Math.min(6, +$("kvCap").value || 1)) }; S.plan = plan(); return draw(); }
+  if (b.dataset.kvday != null) { S.day = +b.dataset.kvday; return draw(); }
+  if (b.dataset.kvsave) { const pid = b.dataset.kvsave, v = {}; document.querySelectorAll(`#kvkCard .kv-n[data-pid="${CSS.escape(pid)}"]`).forEach((x) => { v[x.dataset.k] = x.value; });
+    return run(async () => { const j = await api("vals", { items: [{ pid, v }] }); S.list = j.list; S.msg = t("saved"); }); }
+  if (b.dataset.kvdel) { const pid = b.dataset.kvdel; if (S.delArm !== pid) { S.delArm = pid; return draw(); } S.delArm = ""; return run(async () => { const j = await api("del", { pid }); S.list = j.list; }); }
+  if (b.dataset.kvshots) { const pid = b.dataset.kvshots; if (S.shots[pid]) { delete S.shots[pid]; return draw(); }
+    const e = (S.list || []).find((x) => x.pid === pid); if (!e) return;
+    return run(async () => { const out = []; for (let i = 0; i < (e.n || 0); i++) if ((e.up || 0) & (1 << i)) { const j = await api("img", { pid, i }); out.push(j.img || ""); } S.shots[pid] = out; }); }
+});
+function mount() {
+  const card = $("kvkCard"); if (!card || card.dataset.on) return; card.dataset.on = "1";
+  card.querySelector("summary").textContent = t("t");
+  card.addEventListener("toggle", () => { if (card.open && !S.list) load(); });
+}
+window.KVKSIGN = { mount, setLang(l) { lang = l; const c = $("kvkCard"); if (c) c.querySelector("summary").textContent = t("t"); draw(); } };
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
+})();

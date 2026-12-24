@@ -1405,7 +1405,7 @@ function anRelabel() {
   if (anOn) { const n = +dv || (anFmt === "tl" ? 1 : 3), rs = anFmt === "tl" ? anRuns(n, true) : anRuns(n); anPickHtml(rs); anGuides(rs); }
   if ($("anText").value) anCount();
 }
-function setLang(l) { lang = l; store.lang = lang; save(); applyTexts(); if (LIST) render(); };
+function setLang(l) { lang = l; store.lang = lang; save(); applyTexts(); if (LIST) render(); if (window.KVKSIGN) KVKSIGN.setLang(l); };
 $("nextW").onclick = () => { weekStart = mondayOf(Date.now()) + 7 * DAY; render(); };
 $("thisW").onclick = () => { weekStart = mondayOf(Date.now()); render(); };
 /* ===== 📣 announcement draft: "UPCOMING KEY EVENTS" from the event list + our times (the game allows 300 characters) ===== */
