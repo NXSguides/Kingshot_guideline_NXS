@@ -59,7 +59,7 @@ function calc(s) {
     for (let i = 0; i < 7; i++) {
       if (!(i === 0 ? mode === "eq" : join >= i)) continue;                                // K7 / K8:K13
       const { L, M } = size(i);
-      const N = W3 || M, O = M ? N / M : 0;                                                // N, O
+      const N = W3 ? Math.min(W3, M) : M, O = M ? N / M : 0;                               // N, O — the limit only cuts a squad down: a limit above my squad size used to give O > 1 and 106% (fix 2026-12-24, reported by a member)
       const P = T3;                                                                        // P
       const R = N && n ? Math.min(W4, RU(Gj[2] / n / N, 2)) : 0;                           // R
       const Q = N && n ? Math.min(1 - R - P, RU(Gj[1] / n / N, 2)) : 0;                    // Q
@@ -70,7 +70,7 @@ function calc(s) {
   }
   /* 🪓 VIKING VENGEANCE (rows 21–26 + 29): VK1…VK6 = the squads I send out, HQ = my squad in the Alliance HQ. No archers (column R is empty). */
   { const v = s.vik, T17 = num(v.maxInf) / 100, W17 = num(v.max), W18 = num(v.hqMax), K18 = Math.min(6, Math.max(0, +v.join || 0)), rows = [];
-    const one = (L, lim, hq) => { const M = (C13 + C14 * L + cb) * (1 + buff), N = lim || M, O = M ? N / M : 0;   // M (no Valora here), N, O
+    const one = (L, lim, hq) => { const M = (C13 + C14 * L + cb) * (1 + buff), N = lim ? Math.min(lim, M) : M, O = M ? N / M : 0;   // M (no Valora here), N (a limit above the squad size changes nothing), O
       const P = N && K18 ? Math.min(T17, RU(G[0] / K18 / N, 2)) : 0;                       // P
       const Q = N && K18 ? Math.min(1 - 0 - P, RU(G[1] / K18 / N, 2)) : 0;                 // Q (R = 0)
       const pc = [RD(O * P, 2), RD(O * Q, 2), 0];                                          // S, U — the sheet rounds U to 3 places (30.9%); its author 2026-12-10: a slip, whole percent like the rest
