@@ -33,6 +33,7 @@ const FEATURES = [
   ["Site top row: ‹ 🏠 › back / forward", /‹ 🏠 › BACK \/ HOME \/ FORWARD/, /nv01: "‹ 🏠 ›: ‹ goes back/],
   ["Officer top bar: ‹ back one tab + 🏠 Home", /‹ BACK \+ 🏠 HOME \(2026-12-15/, /ob01: "🏠 Back to the main site[^"]*‹/],
   ["Cases: 📁 member cases tab (table, new case, handler, history)", /📁 MEMBER CASES \(成員案件, 2026-12-25/, /{ s: "#mc_new", k: "mc02", e: 1 }/],
+  ["Cases: ✍️ paste translations (Sparrow only)", /✍️ Paste translations" under the table/, /{ s: "#mc_trp", k: "mc05" }/],
   ["Events: 🗓️ KvK position sign-up", /🗓️ KVK POSITION SIGN-UP \(2026-12-24/, /{ s: "#kvkCard > summary", k: "ev51" }/],
   ["Events: 📊 resource value vs KvK per point event", /📊 RESOURCE VALUE VS KVK \(2026-12-24/, /{ s: "#todos \.ov-val > summary", k: "ev50" }/],
   ["Events: Alliance Championship rounds as lane-change spans", /🏆 ROUND SPANS \(2026-12-15/, /ev45: "[^\n]*(00:00–11:00)/],

@@ -108,7 +108,8 @@ function ago(v) {
   if (s < 86400) return tr("ago.h", { n: Math.floor(s / 3600) });
   return tr("ago.d", { n: Math.floor(s / 86400) });
 }
-const rankNum = (m) => { const r = String(m.rank || ""); if (/leader|r5/i.test(r)) return 5; const n = r.match(/\d/); return n ? Number(n[0]) : 0; };
+/* R1–R5: the number the source gives (rankN, saved since 2026-12-25) comes first — an alliance can rename its ranks (nxs did), and a label without a digit used to count as 0, so that roster was not in R order */
+const rankNum = (m) => { if (m.rankN >= 1 && m.rankN <= 5) return +m.rankN; const r = String(m.rank || ""); if (/leader|r5/i.test(r)) return 5; const n = r.match(/\d/); return n ? Number(n[0]) : 0; };
 const rankLabel = (m) => rankNum(m) ? "R" + rankNum(m) : (m.rank || "?");
 const norm = (s) => String(s || "").trim().toLowerCase();
 // name without decorations (♛, superscript "Nexus" tag, spaces, symbols) — for matching pasted names

@@ -16,7 +16,7 @@ const T = {
     cat: { tg: "Truegold before KvK Prep", rule: "Another alliance rule", behav: "Behaviour", other: "Other" }, catX: "Another category…", catXp: "Category name",
     nth: "Warning {n}", guide: "Reminder only", review: "—",
     nH: "New case", nWho: "Player", nPick: "Type a name or ID, then pick", nId: "Player ID", nName: "Name", nAl: "Alliance", nCat: "Category", nWhat: "What happened", nG: "Reminder only (no warning is meant)",
-    nPics: "🖼️ Screenshots", nSave: "Save the case", nSaveDup: "Add it as a new case anyway", cancel: "Cancel", need: "A player name and what happened are needed.", badId: "The player ID is 5 to 12 digits.", saved: "✓ Saved", saving: "Saving…",
+    nPics: "🖼️ Screenshots", nSave: "Save the case", nSaveDup: "Add it as a new case anyway", cancel: "Cancel", need: "A player name and what happened are needed.", badId: "The player ID is 5 to 12 digits.", saved: "✓ Saved", trPaste: "✍️ Paste translations", trCopy: "📋 Copy for Claude ({n})", trAll: "Copy every text (to redo translations)", trHint: "Paste the whole NXS-CASES-TR block from Claude here", trUse: "✅ Use these translations", trBad: "Wrong format: paste the whole block that starts with NXS-CASES-TR.", trDone: "✓ {n} texts updated", trNone: "Everything is translated.", copied: "✓ Copied", saving: "Saving…",
     dupH: "⚠️ This player already has a case that is not closed:", dupBy: "handled by {h}", dupNo: "nobody handles it yet", dupOpen: "Open it",
     dWhat: "What happened", dOrig: "Show the original", dTr: "Show the translation", dEdit: "✏️ Edit", dSaveText: "Save the text",
     dSt: "Status", dH: "Handled by", dMe: "🙋 I'll handle it", dCat: "Category", dG: "Reminder only", dW: "Warning sent", dWd: "Date", dWc: "Channel (in-game chat, Discord…)", dSave: "💾 Save",
@@ -33,7 +33,7 @@ const T = {
     cat: { tg: "KvK 準備前升級黃金", rule: "其他聯盟規定", behav: "行為", other: "其他" }, catX: "其他類別…", catXp: "類別名稱",
     nth: "第 {n} 次警告", guide: "只是提醒", review: "—",
     nH: "新增案件", nWho: "玩家", nPick: "輸入名字或 ID 再選", nId: "玩家 ID", nName: "名字", nAl: "聯盟", nCat: "類別", nWhat: "發生了什麼", nG: "只是提醒（不算警告）",
-    nPics: "🖼️ 截圖", nSave: "儲存案件", nSaveDup: "還是新增一筆", cancel: "取消", need: "需要玩家名字和發生了什麼。", badId: "玩家 ID 是 5 到 12 位數字。", saved: "✓ 已儲存", saving: "儲存中…",
+    nPics: "🖼️ 截圖", nSave: "儲存案件", nSaveDup: "還是新增一筆", cancel: "取消", need: "需要玩家名字和發生了什麼。", badId: "玩家 ID 是 5 到 12 位數字。", saved: "✓ 已儲存", trPaste: "✍️ 貼上翻譯", trCopy: "📋 複製給 Claude（{n}）", trAll: "全部文字都複製（重翻）", trHint: "把 Claude 給的 NXS-CASES-TR 那一整段貼在這裡", trUse: "✅ 使用這些翻譯", trBad: "格式不對：請貼上以 NXS-CASES-TR 開頭的整段。", trDone: "✓ 更新了 {n} 段文字", trNone: "全部都翻譯好了。", copied: "✓ 已複製", saving: "儲存中…",
     dupH: "⚠️ 這個玩家已經有未結案的案件：", dupBy: "處理人：{h}", dupNo: "還沒有人處理", dupOpen: "打開",
     dWhat: "發生了什麼", dOrig: "看原文", dTr: "看翻譯", dEdit: "✏️ 修改", dSaveText: "儲存文字",
     dSt: "狀態", dH: "處理人", dMe: "🙋 我來處理", dCat: "類別", dG: "只是提醒", dW: "已發警告", dWd: "日期", dWc: "管道（遊戲內聊天、Discord…）", dSave: "💾 儲存",
@@ -50,7 +50,7 @@ const T = {
     cat: { tg: "Ouro Verdadeiro antes da preparação do KvK", rule: "Outra regra da aliança", behav: "Comportamento", other: "Outro" }, catX: "Outra categoria…", catXp: "Nome da categoria",
     nth: "Aviso {n}", guide: "Só um lembrete", review: "—",
     nH: "Novo caso", nWho: "Jogador", nPick: "Digite um nome ou ID e escolha", nId: "ID do jogador", nName: "Nome", nAl: "Aliança", nCat: "Categoria", nWhat: "O que aconteceu", nG: "Só um lembrete (não é um aviso)",
-    nPics: "🖼️ Prints", nSave: "Salvar o caso", nSaveDup: "Adicionar como novo caso mesmo assim", cancel: "Cancelar", need: "É preciso o nome do jogador e o que aconteceu.", badId: "O ID do jogador tem de 5 a 12 dígitos.", saved: "✓ Salvo", saving: "Salvando…",
+    nPics: "🖼️ Prints", nSave: "Salvar o caso", nSaveDup: "Adicionar como novo caso mesmo assim", cancel: "Cancelar", need: "É preciso o nome do jogador e o que aconteceu.", badId: "O ID do jogador tem de 5 a 12 dígitos.", saved: "✓ Salvo", trPaste: "✍️ Colar traduções", trCopy: "📋 Copiar para o Claude ({n})", trAll: "Copiar todos os textos (refazer traduções)", trHint: "Cole aqui o bloco NXS-CASES-TR inteiro do Claude", trUse: "✅ Usar estas traduções", trBad: "Formato errado: cole o bloco inteiro que começa com NXS-CASES-TR.", trDone: "✓ {n} textos atualizados", trNone: "Tudo está traduzido.", copied: "✓ Copiado", saving: "Salvando…",
     dupH: "⚠️ Este jogador já tem um caso que não foi fechado:", dupBy: "responsável: {h}", dupNo: "ninguém cuida ainda", dupOpen: "Abrir",
     dWhat: "O que aconteceu", dOrig: "Ver o original", dTr: "Ver a tradução", dEdit: "✏️ Editar", dSaveText: "Salvar o texto",
     dSt: "Status", dH: "Responsável", dMe: "🙋 Eu cuido disso", dCat: "Categoria", dG: "Só um lembrete", dW: "Aviso enviado", dWd: "Data", dWc: "Canal (chat do jogo, Discord…)", dSave: "💾 Salvar",
@@ -67,7 +67,7 @@ const T = {
     cat: { tg: "الذهب الحقيقي قبل تحضير KvK", rule: "قاعدة أخرى للتحالف", behav: "السلوك", other: "أخرى" }, catX: "فئة أخرى…", catXp: "اسم الفئة",
     nth: "التحذير {n}", guide: "تذكير فقط", review: "—",
     nH: "حالة جديدة", nWho: "اللاعب", nPick: "اكتب اسمًا أو معرّفًا ثم اختر", nId: "معرّف اللاعب", nName: "الاسم", nAl: "التحالف", nCat: "الفئة", nWhat: "ماذا حدث", nG: "تذكير فقط (ليس تحذيرًا)",
-    nPics: "🖼️ لقطات الشاشة", nSave: "حفظ الحالة", nSaveDup: "أضفها كحالة جديدة على أي حال", cancel: "إلغاء", need: "مطلوب اسم اللاعب وما حدث.", badId: "معرّف اللاعب من 5 إلى 12 رقمًا.", saved: "✓ تم الحفظ", saving: "جارٍ الحفظ…",
+    nPics: "🖼️ لقطات الشاشة", nSave: "حفظ الحالة", nSaveDup: "أضفها كحالة جديدة على أي حال", cancel: "إلغاء", need: "مطلوب اسم اللاعب وما حدث.", badId: "معرّف اللاعب من 5 إلى 12 رقمًا.", saved: "✓ تم الحفظ", trPaste: "✍️ لصق الترجمات", trCopy: "📋 نسخ لـ Claude ({n})", trAll: "انسخ كل النصوص (لإعادة الترجمة)", trHint: "الصق هنا كتلة NXS-CASES-TR كاملة من Claude", trUse: "✅ استخدام هذه الترجمات", trBad: "الصيغة خاطئة: الصق الكتلة الكاملة التي تبدأ بـ NXS-CASES-TR.", trDone: "✓ تم تحديث {n} نصًا", trNone: "كل شيء مترجم.", copied: "✓ تم النسخ", saving: "جارٍ الحفظ…",
     dupH: "⚠️ لهذا اللاعب حالة لم تُغلق بعد:", dupBy: "يتابعها {h}", dupNo: "لا أحد يتابعها بعد", dupOpen: "افتحها",
     dWhat: "ماذا حدث", dOrig: "عرض الأصل", dTr: "عرض الترجمة", dEdit: "✏️ تعديل", dSaveText: "حفظ النص",
     dSt: "الوضع", dH: "المتابِع", dMe: "🙋 سأتابعها أنا", dCat: "الفئة", dG: "تذكير فقط", dW: "أُرسل التحذير", dWd: "التاريخ", dWc: "القناة (دردشة اللعبة، Discord…)", dSave: "💾 حفظ",
@@ -84,7 +84,7 @@ const T = {
     cat: { tg: "KvK 준비 전 트루골드 업그레이드", rule: "다른 연맹 규칙", behav: "행동", other: "기타" }, catX: "다른 분류…", catXp: "분류 이름",
     nth: "경고 {n}회", guide: "안내만", review: "—",
     nH: "새 사건", nWho: "플레이어", nPick: "이름이나 ID를 입력하고 선택", nId: "플레이어 ID", nName: "이름", nAl: "연맹", nCat: "분류", nWhat: "무슨 일이 있었나", nG: "안내만 (경고 아님)",
-    nPics: "🖼️ 스크린샷", nSave: "사건 저장", nSaveDup: "그래도 새 사건으로 추가", cancel: "취소", need: "플레이어 이름과 내용이 필요해요.", badId: "플레이어 ID는 5~12자리 숫자예요.", saved: "✓ 저장됨", saving: "저장 중…",
+    nPics: "🖼️ 스크린샷", nSave: "사건 저장", nSaveDup: "그래도 새 사건으로 추가", cancel: "취소", need: "플레이어 이름과 내용이 필요해요.", badId: "플레이어 ID는 5~12자리 숫자예요.", saved: "✓ 저장됨", trPaste: "✍️ 번역 붙여넣기", trCopy: "📋 Claude에게 줄 원문 복사 ({n})", trAll: "모든 글 복사 (번역 다시 하기)", trHint: "Claude가 준 NXS-CASES-TR 블록 전체를 여기에 붙여 넣어", trUse: "✅ 이 번역 사용", trBad: "형식이 달라요: NXS-CASES-TR로 시작하는 블록 전체를 붙여넣으세요.", trDone: "✓ 글 {n}개 업데이트", trNone: "모두 번역됐어요.", copied: "✓ 복사됨", saving: "저장 중…",
     dupH: "⚠️ 이 플레이어는 아직 종결되지 않은 사건이 있어요:", dupBy: "담당: {h}", dupNo: "아직 담당자 없음", dupOpen: "열기",
     dWhat: "무슨 일이 있었나", dOrig: "원문 보기", dTr: "번역 보기", dEdit: "✏️ 수정", dSaveText: "글 저장",
     dSt: "상태", dH: "담당자", dMe: "🙋 제가 처리할게요", dCat: "분류", dG: "안내만", dW: "경고 보냄", dWd: "날짜", dWc: "채널 (게임 채팅, Discord…)", dSave: "💾 저장",
@@ -97,7 +97,32 @@ let lang = "en", CASES = [], LOADED = false, ERR = "", MAY = false, ADMIN = fals
 const F = { st: "", h: "", q: "" }, IMG = {}, ORIG = new Set();
 const NEW0 = () => ({ pid: "", name: "", al: "", cat: "tg", catx: "", g: false, what: "", imgs: [], q: "" });
 let NEW = NEW0(), NOTE = { text: "", imgs: [] };
-let SAVED = 0;
+let SAVED = 0, TRP = false, TRALL = false, TRMSG = "";
+const OWNER = () => !!(OFFICER.user && String(OFFICER.user.id) === String(OFFICER.OWNER) && !OFFICER.previewAs);
+/* ✍️ texts for Claude (Sparrow only):  NXS-CASES {"c3":"…","c3.0":"…"}  →  comes back as  NXS-CASES-TR {"zh":{"c3":"…"},"en":{…},"ko":{…},"pt":{…},"ar":{…}}
+   "c<case>" = the description, "c<case>.<i>" = that line of the history. Without "all": only the texts not in all five languages yet. */
+function trItems(all) {
+  const o = {}, need = (x) => x && x.orig && (all || !OFFICER_LANGS.every((l) => x[l]));
+  for (const c of CASES) { if (need(c.what)) o["c" + c.n] = c.what.orig; (c.log || []).forEach((l, i) => { if (need(l.t)) o["c" + c.n + "." + i] = l.t.orig; }); }
+  return o;
+}
+const trCopyText = () => "NXS-CASES\nTranslate every text into zh (Traditional Chinese), en, ko, pt, ar with the official game terms. Answer with one block: NXS-CASES-TR {\"zh\":{\"<key>\":\"…\"},\"en\":{…},\"ko\":{…},\"pt\":{…},\"ar\":{…}}\n" + JSON.stringify(trItems(TRALL), null, 1);
+function trHtml() {
+  if (!OWNER() || !CASES.length) return "";
+  const n = Object.keys(trItems(TRALL)).length;
+  return `<div style="margin-top:10px"><a href="#" id="mc_trp">${esc(t("trPaste"))}</a></div>${TRP ? `<div style="margin-top:8px">
+    <div class="row" style="gap:10px;flex-wrap:wrap;align-items:center"><button type="button" class="btn" id="mc_trcopy"${n ? "" : " disabled"}>${esc(t("trCopy", { n: String(n) }))}</button><label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" id="mc_trall"${TRALL ? " checked" : ""}> ${esc(t("trAll"))}</label></div>
+    <textarea class="inp" id="mc_trtext" rows="4" placeholder="${esc(t("trHint"))}" style="margin-top:8px;resize:vertical"></textarea>
+    <div class="row" style="gap:8px;margin-top:6px"><button type="button" class="btn primary" id="mc_truse">${esc(t("trUse"))}</button><button type="button" class="btn" id="mc_trp2">${esc(t("cancel"))}</button></div>
+    <div class="msg">${esc(TRMSG || (n ? "" : t("trNone")))}</div></div>` : ""}`;
+}
+async function trUse() {
+  const el = $("mc_trtext"), raw = (el ? el.value : "").trim().replace(/^```\w*\s*|\s*```$/g, "").trim().replace(/^NXS-CASES-TR\s*/, ""); let j = null; try { j = JSON.parse(raw); } catch (e) {}
+  if (!j || typeof j !== "object" || !OFFICER_LANGS.some((l) => j[l] && typeof j[l] === "object")) { TRMSG = t("trBad"); return render(); }
+  const items = {}; for (const l of OFFICER_LANGS) for (const [k, v] of Object.entries(j[l] || {})) if (typeof v === "string" && v.trim()) (items[k] = items[k] || {})[l] = v.trim();
+  try { const r = await api("txset", { items }); if (Array.isArray(r.cases)) CASES = r.cases; TRMSG = t("trDone", { n: String(r.done || 0) }); if (el) el.value = ""; } catch (e) { TRMSG = t("err", { e: e.message }); }
+  render();
+}
 const t = (k, v = {}) => { let s = (T[lang] || T.en)[k]; if (s == null) s = T.en[k]; return typeof s === "string" ? Object.entries(v).reduce((a, [x, y]) => a.replaceAll("{" + x + "}", y), s) : s; };
 const code = (c) => "NXS-" + String(c.n).padStart(3, "0");
 const day = (ms) => new Date(ms).toISOString().slice(0, 10);
@@ -234,6 +259,7 @@ function render() {
     .sort((a, b) => (a.st === "closed") - (b.st === "closed") || b.at - a.at);
   const hs = new Map(); for (const c of CASES) if (c.h) hs.set(c.h.id, c.h.name);
   const C = t("cols"), keep = document.activeElement && document.activeElement.id, pos = keep && document.activeElement.selectionStart;
+  const trKeep = $("mc_trtext") ? $("mc_trtext").value : "";
   app.innerHTML = `<div class="mc-stats"><span class="mc-stat">${esc(t("sCases"))}<b>${CASES.length}</b></span><span class="mc-stat">${esc(t("sOpen"))}<b>${CASES.filter((c) => c.st !== "closed").length}</b></span><span class="mc-stat">${esc(t("sWarn"))}<b>${CASES.filter((c) => c.warn && c.warn.sent).length}</b></span></div>
     <div class="row mc-edit" style="margin:4px 0 10px"><button type="button" class="btn primary" id="mc_new"${FORM ? " hidden" : ""}>${esc(t("add"))}</button></div>
     ${FORM ? formHtml() : ""}
@@ -246,7 +272,9 @@ function render() {
         <tr class="mc-row${c.st === "closed" ? " mc-closed" : ""}${OPEN === c.n ? " on" : ""}" data-open="${c.n}"><td><b>${code(c)}</b></td><td>${esc(c.name)}${c.pid ? `<div class="muted" style="font-size:12px">${esc(c.pid)}</div>` : ""}</td><td>${esc(catName(c.cat))}</td><td>${esc(nth(c))}</td><td>${esc(c.h ? c.h.name : "—")}</td>
           <td><span class="mc-pill ${c.st}">${esc(t("st")[c.st])}</span></td><td>${c.warn && c.warn.sent ? `<span class="mc-pill sent">${esc(t("wSent"))}</span><div class="muted" style="font-size:12px">${esc(c.warn.at || "")}</div>` : esc(t("wNot"))}</td>
           <td><div class="mc-what">${esc(tx(c.what, "c" + c.n))}</div></td><td>${esc(c.by && c.by.name || "")}</td><td style="white-space:nowrap">${day(c.at)}</td></tr>`).join("")}</tbody></table></div>`}
+      ${trHtml()}
     </div>`;
+  if (trKeep && $("mc_trtext")) $("mc_trtext").value = trKeep;
   if (keep && $(keep)) { const el = $(keep); el.focus(); try { if (pos != null && el.setSelectionRange) el.setSelectionRange(pos, pos); } catch (e) {} }
   const oc = OPEN && CASES.find((c) => c.n === OPEN); if (oc) showPics(oc.n, [...(oc.pics || []), ...(oc.log || []).flatMap((l) => l.pics || [])]);
 }
@@ -267,6 +295,7 @@ function bind() {
     else if (id === "mc_fq") { F.q = el.value; render(); } });
   app.addEventListener("change", (e) => { const el = e.target, id = el.id;
     if (id === "mc_cat") { NEW.cat = el.value; render(); } else if (id === "mc_g") NEW.g = el.checked;
+    else if (id === "mc_trall") { TRALL = el.checked; render(); }
     else if (id === "mc_fst") { F.st = el.value; render(); } else if (id === "mc_fh") { F.h = el.value; render(); }
     else if (["mc_dst", "mc_dh", "mc_dcat", "mc_dg", "mc_dw", "mc_dwd", "mc_dwc"].includes(id)) saveFields();
     else if (el.dataset && el.dataset.file) { const box = el.dataset.file === "new" ? NEW : NOTE; takePics(box, [...el.files]); el.value = ""; } });
@@ -282,6 +311,9 @@ function bind() {
     if (d.open) { const n = +d.open; OPEN = OPEN === n && el.tagName !== "A" ? 0 : n; NOTE = { text: "", imgs: [] }; MSG = ""; EDITING = false; DELQ = 0; if (el.closest("#mc_form")) { FORM = false; } render(); const dc = $("mc_detail"); if (dc && dc.scrollIntoView) dc.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
     const c = CASES.find((x) => x.n === OPEN);
     switch (el.id) {
+      case "mc_trp": case "mc_trp2": TRP = !TRP; TRMSG = ""; return render();
+      case "mc_trcopy": { const txt = trCopyText(); (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { TRMSG = t("copied"); render(); }).catch(() => { const el = $("mc_trtext"); if (el) { el.value = txt; el.select(); } }); return; }
+      case "mc_truse": return void trUse();
       case "mc_new": FORM = true; MSG = ""; players(); return render();
       case "mc_cancel": FORM = false; NEW = NEW0(); MSG = ""; return render();
       case "mc_save": {
