@@ -2518,7 +2518,7 @@ async function attendRoute(env, stub, user, body, token, mayEdit, perms) {
    or word about, the site or the officer page (players and other alliances must not learn about them). Players give their name, player ID,
    alliance, whether they have a building to upgrade on Day 1, how much General Speedup they will use on Day 1 / 2 / 4, the half-hours they
    are online on those days (stored in UTC) and up to 7 screenshots (asked: the backpack's speedup totals and the Truegold count).
-   Stored here only, never in the repo, never given to the AI: "kvk-cfg" (open / deadline), "kvk-list", "kvk-img:<player id>:<n>" (JPEG).
+   The same page can sit on a Cloudflare Pages project with a neutral address (kvk-pages/_worker.js passes everything here through a service binding, so the players never see this Worker's address). Stored here only, never in the repo, never given to the AI: "kvk-cfg" (open / deadline), "kvk-list", "kvk-img:<player id>:<n>" (JPEG).
    Officers who may open 📅 Events read it at /kvk (login); its editors open / close it and fill in the numbers read from the screenshots. */
 const KVK_ALLY = ["NXS", "nxs", "RED", "NRD", "ESA", "Other"];
 const kvkHits = new Map();   // ip -> [timestamps] in the last hour (best-effort, per Worker instance)
@@ -2532,7 +2532,7 @@ async function kvkPublic(req, env, path) {
   const pj = (o, s = 200) => Response.json(o, { status: s, headers: { "Cache-Control": "no-store" } });
   if (req.method !== "POST" || req.headers.get("Origin") !== url.origin) return pj({ error: "forbidden" }, 403);
   if (!stub) return pj({ error: "not_set_up" }, 503);
-  if (!kvkRate(req.headers.get("CF-Connecting-IP") || "?", 80)) return pj({ error: "slow_down" }, 429);
+  if (!kvkRate(req.headers.get("X-KVK-IP") || req.headers.get("CF-Connecting-IP") || "?", 80)) return pj({ error: "slow_down" }, 429);   // X-KVK-IP: the player's IP passed on by the Pages front (kvk-pages/_worker.js), else every player would share one limit
   const c = (await stub.kvGet("kvk-cfg")) || {};
   if (path === "/kvk/cfg") return pj({ open: kvkOpen(c), until: c.until || 0, days: c.days || "" });
   if (!kvkOpen(c)) return pj({ error: "closed" }, 403);
