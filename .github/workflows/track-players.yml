@@ -1,0 +1,38 @@
+name: Tracked players
+# 🔎 full record of a few chosen players outside NXS / nxs, one snapshot added per run — see scripts/track-players.js
+on:
+  workflow_dispatch:
+    inputs:
+      ids: { description: 'Player IDs to add (space-separated)', required: false, default: '' }
+      remove: { description: 'Player IDs to stop tracking', required: false, default: '' }
+concurrency:
+  group: update-roster   # shares the MightPulse rate limit with the roster / Scout jobs
+  cancel-in-progress: false
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/track-players.js
+        env:
+          MIGHTPULSE_API_KEY: ${{ secrets.MIGHTPULSE_API_KEY }}
+          DATA_KEY: ${{ secrets.DATA_KEY }}
+          TRACK_IDS: ${{ inputs.ids }}
+          UNTRACK_IDS: ${{ inputs.remove }}
+      - run: |
+          git config user.name "track-bot"
+          git config user.email "actions@github.com"
+          git add data/track-players-x7k2p9.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Tracked players"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null
+            sleep 5
+          done
+          exit 1
