@@ -2643,6 +2643,7 @@ button:disabled{opacity:.5}
 <div class="shot"><b>More (optional, up to 5)</b><input type="file" accept="image/*" multiple id="more"><div id="moreList" class="note"></div></div>
 </section>
 <section>
+<label>Show the times in</label><div class="yn" style="margin:0 0 12px" id="modeSw"><button type="button" data-mode="local" aria-pressed="true">My local time</button><button type="button" data-mode="utc">UTC (game time)</button></div>
 <p class="note" style="margin:0 0 10px">General Speedups: the first line of the totals screen in screenshot 1 (it shows days, hours and minutes). Write how much of it you plan to use on each day; the three days together can't be more than you have. Construction, Research and Training Speedups are read from your screenshot, you don't need to write them.</p>
 <h2>Day 1 · Construction (Chief Minister)</h2>
 <label>Do you have a building to upgrade on Day 1?</label>
@@ -2676,16 +2677,19 @@ var shift=Math.round(off/30);
 var files=[null,null], more=[], yn={b1:null}, sel={1:{},2:{},4:{}};
 function hm(i){var m=((i%48)+48)%48;return (m>>1<10?"0":"")+(m>>1)+":"+(m%2?"30":"00")}
 function msg(t){var m=$("msg");m.textContent=t||"";m.hidden=!t}
+var mode="local";
+function slotOf(i){return mode==="utc"?i:((i-shift)%48+48)%48}
 function grid(d){
   var box=document.querySelector('[data-day="'+d+'"]');
-  var h='<div class="note">Big number = <b>your local time</b> ('+tz+'). Small grey number = the same time in <b>UTC</b> (game time). Tap every half-hour you can be online.</div><div class="grid">';
-  for(var i=0;i<48;i++)h+='<button type="button" data-d="'+d+'" data-s="'+i+'">'+hm(i)+(shift?'<small>'+hm(i-shift)+'</small>':'')+'</button>';
+  var h='<div class="note">'+(mode==="utc"?'Big number = <b>UTC</b> (game time)'+(shift?'. Small grey number = your local time ('+tz+')':''):'Big number = <b>your local time</b> ('+tz+')'+(shift?'. Small grey number = <b>UTC</b> (game time)':''))+'. Tap every half-hour you can be online.</div><div class="grid">';
+  for(var i=0;i<48;i++){var u=slotOf(i);h+='<button type="button" data-d="'+d+'" data-s="'+u+'">'+hm(i)+(shift?'<small>'+hm(mode==="utc"?i+shift:i-shift)+'</small>':'')+'</button>'}
   h+='</div><div class="tools"><button type="button" data-all="'+d+'">All day</button><button type="button" data-none="'+d+'">Clear</button>'+(d!==1?'<button type="button" data-copy="'+d+'">Same as Day 1</button>':'')+'</div>';
-  box.innerHTML=h;
+  box.innerHTML=h;paint(d);
 }
 function paint(d){document.querySelectorAll('[data-d="'+d+'"]').forEach(function(b){b.classList.toggle("on",!!sel[d][b.dataset.s])})}
 function gd(d){var a=+$("g"+d).value.replace(/[^\d.]/g,"")||0,b=+$("g"+d+"h").value.replace(/[^\d.]/g,"")||0;return Math.round((a+b/24)*100)/100}
-function toUtc(d){var o=[];for(var k in sel[d])if(sel[d][k])o.push(((+k-shift)%48+48)%48);return o}
+function toUtc(d){var o=[];for(var k in sel[d])if(sel[d][k])o.push(+k);return o}
+function setMode(m){mode=m;document.querySelectorAll("[data-mode]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.mode===m)});[1,2,4].forEach(grid)}
 function shrink(file){return new Promise(function(res,rej){var r=new FileReader();r.onerror=rej;r.onload=function(){var im=new Image();im.onerror=rej;im.onload=function(){
   var W=Math.min(1000,im.width),H=Math.round(im.height*W/im.width);if(H>2400){H=2400;W=Math.round(im.width*H/im.height)}
   var c=document.createElement("canvas");c.width=W;c.height=H;c.getContext("2d").drawImage(im,0,0,W,H);
@@ -2693,6 +2697,7 @@ function shrink(file){return new Promise(function(res,rej){var r=new FileReader(
 function post(p,b){return fetch(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return{error:"network"}})})}
 [1,2,4].forEach(grid);
 document.addEventListener("click",function(e){var t=e.target.closest("button");if(!t)return;
+  if(t.dataset.mode){setMode(t.dataset.mode);return}
   if(t.dataset.s!=null){var d=t.dataset.d;sel[d][t.dataset.s]=!sel[d][t.dataset.s];paint(d)}
   else if(t.dataset.all){for(var i=0;i<48;i++)sel[t.dataset.all][i]=true;paint(t.dataset.all)}
   else if(t.dataset.none){sel[t.dataset.none]={};paint(t.dataset.none)}
