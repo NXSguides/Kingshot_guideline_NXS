@@ -9,7 +9,7 @@
 (function () {
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const PUB = AUTH_API + "/kvk";
+const PUB = "https://2189kvk-signup.pages.dev";   // the Pages front (kvk-pages/_worker.js → Worker /kvk via a service binding); AUTH_API + "/kvk" still works too
 const T = {
   en: { t: "🗓️ KvK position sign-up", intro: "Players fill a separate page (English, no link to this site). Everything stays on our server.", link: "Sign-up page", copy: "📋 Copy link", copied: "Copied",
     open: "Open", closed: "Closed", until: "Closes at (UTC)", days: "KvK prep dates shown on the page", saveCfg: "💾 Save", reload: "↻ Reload", zip: "⬇️ All screenshots (zip)", zipping: "Packing {n} / {t}…",
