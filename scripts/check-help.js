@@ -156,6 +156,7 @@ const FEATURES = [
   ["Ranking: ④ 👤 Special roles (one person, every building)", /👤 Special roles \(特殊任務/, /{ s: "#tbCard \.tb-rl", k: "rk19p", e: 1 }/],
   ["Ranking: ④ 🧩 Sort a long note into the table (keyword rules)", /🧩 Sort a long note into the table \(把長筆記/, /{ s: "#tbCard \.tb-ns", k: "rk19n", e: 1 }/],
   ["Ranking: ④ 🔥 Tanks (extra job, they keep their place)", /🔥 Tanks \(坦克/, /{ s: "#tbCard \.tb-tk", k: "rk19k", e: 1 }/],
+  ["Ranking: ④ 🔭 Scout & Coordinator / 🪙 Mercenary Officer (extra jobs)", /🔭 Scout & Coordinator \(偵察兼協調\)/, /{ s: "#tbCard \.tb-xj", k: "rk19x", e: 1 }/],
   // [name, AI (worker OFFICER_HELP or scripts/build-ai-context.js), Little Sparrow (js/sparrow.js)]
   ["Post: formatting toolbar", /Word-like toolbar/, /po02b:/],
   ["Post: looks / scroll themes", /"Look" \(樣式\)/, /po05:/],

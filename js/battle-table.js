@@ -82,6 +82,12 @@
     if (!L.length) return "";
     return `<div class="bt-phase"><div class="bt-pht">🔥 ${esc(tr("Tanks", lang))}</div><div class="bt-grid"><div class="bt-card" data-n="${esc("|" + L.join("|") + "|")}" style="--c:#e9c9b8"><div class="bt-r"><span class="bt-ps">${pills(L, lang)}</span></div>${String(T.tankNote || "").trim() ? `<div class="bt-n">${esc(tr(T.tankNote, lang))}</div>` : ""}</div></div></div>`;
   }
+  /* 🔭 Scout & Coordinator, 🪙 Mercenary Officer (Sherry 2026-12-24): extra jobs like the Tanks — their names and what they do */
+  const XJ_T = { sc: ["🔭", "Scout & Coordinator", "#cfe0d6"], mc: ["🪙", "Mercenary Officer", "#e8dcb8"] };
+  function xjHtml(T, lang) {
+    return (Array.isArray(T.jobs) ? T.jobs : []).filter((j) => j && XJ_T[j.k] && Array.isArray(j.names) && j.names.some((x) => typeof x === "string" && x)).map((j) => { const L = j.names.filter((x) => typeof x === "string" && x), [ic, t, c] = XJ_T[j.k];
+      return `<div class="bt-phase"><div class="bt-pht">${ic} ${esc(tr(t, lang))}</div><div class="bt-grid"><div class="bt-card" data-n="${esc("|" + L.join("|") + "|")}" style="--c:${c}"><div class="bt-r"><span class="bt-ps">${pills(L, lang)}</span></div>${String(j.note || "").trim() ? `<div class="bt-n">${esc(tr(j.note, lang))}</div>` : ""}</div></div></div>`; }).join("");
+  }
   /* 👤 special roles (Sherry 2026-12-13): one person, what they do in every building */
   function rlHtml(T, lang) {
     const L = (Array.isArray(T.roles) ? T.roles : []).filter((r) => r && typeof r.n === "string" && r.n && typeof r.t === "string" && r.t);
@@ -136,8 +142,8 @@
     TX = T && T.tx && typeof T.tx === "object" ? T.tx : null;
     if (!T || !Array.isArray(T.groups)) return "";
     const ev = tr(T.ev === "tri" ? "Tri-Alliance Clash" : "Swordland Showdown", lang);
-    return `<div class="bt-title">${T.ev === "tri" ? "🔱" : "⚔️"} ${esc(ev)}${T.name ? ` <span class="bt-plan">${esc(T.name)}</span>` : ""}</div>` + pickHtml([...T.groups, { att: Array.isArray(T.tanks) ? T.tanks : [] }, { att: (Array.isArray(T.roles) ? T.roles : []).map((r) => r && r.n).filter(Boolean) }], lang)
-      + (T.ev === "tri" ? triHtml(T, lang) : ssHtml(T, lang)) + rlHtml(T, lang) + (T.ev === "tri" ? "" : tkHtml(T, lang)) + remHtml(T.rem, lang, tr("Important reminders", lang));
+    return `<div class="bt-title">${T.ev === "tri" ? "🔱" : "⚔️"} ${esc(ev)}${T.name ? ` <span class="bt-plan">${esc(T.name)}</span>` : ""}</div>` + pickHtml([...T.groups, { att: Array.isArray(T.tanks) ? T.tanks : [] }, { att: (Array.isArray(T.roles) ? T.roles : []).map((r) => r && r.n).filter(Boolean) }, { att: (Array.isArray(T.jobs) ? T.jobs : []).flatMap((j) => (j && Array.isArray(j.names) ? j.names : [])).filter((x) => typeof x === "string" && x) }], lang)
+      + (T.ev === "tri" ? triHtml(T, lang) : ssHtml(T, lang)) + rlHtml(T, lang) + (T.ev === "tri" ? "" : tkHtml(T, lang) + xjHtml(T, lang)) + remHtml(T.rem, lang, tr("Important reminders", lang));
   }
 
   /* ---- loading: the word list only when a table is on the page ---- */
