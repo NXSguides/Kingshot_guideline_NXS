@@ -292,6 +292,7 @@ function whoTop() {
 OFFICER.can = (tab, what = "view") => {
   const uid = OFFICER.previewAs || (OFFICER.user && OFFICER.user.id);
   if (tab === "perms") return OFFICER.isAdmin();
+  if (tab === "cases") tab = "board";   // 📁 member cases: the same people as the board (Sherry 2026-12-25)
   if (tab === "ws") return OFFICER.isAdmin() || !!(uid && OFFICER.perms.users[uid]);   // 🗂️ every officer on the 👥 table has their own private workspace (2026-12-02)
   if (OFFICER.PERMS_TRIAL) return true;                               // 🔓 until the login system is rolled out: every tab open to every officer (👥 stays admin-only)
   if (!uid) return false;                                             // only Discord logins get in now
@@ -326,7 +327,7 @@ OFFICER.applyPerms = () => {
   if (whoGuard()) return;   // 🏰 a page kept per alliance was started for the other alliance: the page starts over
   previewBar(); whoTop();
   const bp = document.getElementById("pg-board"); if (bp) bp.classList.toggle("view-only", !OFFICER.can("board", "edit"));
-  document.querySelectorAll(".tabs a[data-tab]").forEach((a) => { const k = a.dataset.tab; a.hidden = k === "board" || k === "attend" ? !((OFFICER.user || OFFICER.pw) && OFFICER.can(k)) : !OFFICER.can(k, "view"); });
+  document.querySelectorAll(".tabs a[data-tab]").forEach((a) => { const k = a.dataset.tab; a.hidden = k === "board" || k === "cases" || k === "attend" ? !((OFFICER.user || OFFICER.pw) && OFFICER.can(k)) : !OFFICER.can(k, "view"); });
   const ro = { zh: "👁️ 這個分頁你只能看，不能修改。", en: "👁️ View only: you can look at this tab but not change it.", pt: "👁️ Só leitura: você pode ver esta aba, mas não mudar nada.", ar: "👁️ للعرض فقط: يمكنك مشاهدة هذا القسم دون تعديله.", ko: "👁️ 보기 전용: 이 탭은 볼 수만 있고 수정할 수 없습니다." }[OFFICER.lang] || "";
   for (const k of TABS) { const pg = document.getElementById("pg-" + k); if (pg) { pg.classList.toggle("readonly", !OFFICER.can(k, "edit")); pg.dataset.ro = ro; } }
   // links into a tab they can't open (📊 Ranking / 📢 Post buttons on the to-do cards…) disappear too: body.no-<tab> + CSS
@@ -339,7 +340,7 @@ OFFICER.applyPerms = () => {
 };
 const OFFICER_PAGES = {};
 const GROUPS = { research: OFFICER.RESEARCH };   // 🔬 one main tab, sub-tabs inside (Sherry 2026-11-04: too many tabs)
-const TABS = ["events", "ranking", "post", "watch", "views", "map", "plan", "move", "hunt", "attack", "cb", "tr", "growth", "hr", "bearplan", "vv", "rg", "tb", "ls", "ma", "gn", "ms", "bh", "iv", "bt", "board", "attend", "ws", "perms"];
+const TABS = ["events", "ranking", "post", "watch", "views", "map", "plan", "move", "hunt", "attack", "cb", "tr", "growth", "hr", "bearplan", "vv", "rg", "tb", "ls", "ma", "gn", "ms", "bh", "iv", "bt", "board", "cases", "attend", "ws", "perms"];
 const inited = {};
 /* start another tab's module without showing it (the 👥 tab uses the Post tab's owner tools) */
 OFFICER.ensure = async (k) => { const p = OFFICER_PAGES[k]; if (!p) return; if (!inited[k]) inited[k] = p.init() || true; try { await inited[k]; } catch (e) { inited[k] = null; console.error(e); } };
@@ -501,7 +502,7 @@ function loadScripts(list) {
   }))), Promise.resolve());
 }
 /* tabs: #events / #ranking / #post / #watch (the part after "?" is kept for the page) */
-function currentTab() { const m = (location.hash || "").match(/^#(events|ranking|post|watch|views|map|plan|move|hunt|attack|cb|tr|growth|hr|bearplan|vv|rg|tb|ls|ma|gn|ms|bh|iv|bt|board|attend|ws|perms)/); return m ? m[1] : "events"; }
+function currentTab() { const m = (location.hash || "").match(/^#(events|ranking|post|watch|views|map|plan|move|hunt|attack|cb|tr|growth|hr|bearplan|vv|rg|tb|ls|ma|gn|ms|bh|iv|bt|board|cases|attend|ws|perms)/); return m ? m[1] : "events"; }
 let lastTab = null, keepY = 0, tabClick = false;
 addEventListener("click", (e) => { if (e.target.closest && e.target.closest(".tabs a")) { keepY = window.scrollY; tabClick = true; } }, true);   // where we were before the hash changes
 async function showTab() {

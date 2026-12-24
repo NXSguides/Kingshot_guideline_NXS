@@ -36,6 +36,7 @@ kexp /kvk/cfg '{}' '"open":false'
 kexp /kvk/submit '{"pid":"123456","name":"x"}' '"closed"'
 expect /kvk/cfg '{}' '"forbidden"'
 expect /kvkadm '{"op":"list"}' '"logged_out"'
+expect /cases '{"op":"list"}' '"logged_out"'
 expect /colsub '{"text":"a fun paper about chickens","name":"t","lang":"en"}' '"ok":true'   # 🐦 column submission box (no login)
 expect /colsub '{"text":"x"}' '"empty"'
 # the officer password alone no longer opens anything (Discord login only, 2026-10-16)

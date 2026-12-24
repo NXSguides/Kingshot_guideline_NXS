@@ -1083,6 +1083,40 @@
   .pg.readonly .inp, .pg.readonly textarea, .pg.readonly select:not(#langBtn), .pg.readonly input:not([type="search"]):not([type="checkbox"]):not([type="radio"]) {
     pointer-events: none; border-color: transparent; background: transparent; box-shadow: none; appearance: none; -webkit-appearance: none; padding-left: 0; padding-right: 0; }
   .pg.readonly input[type="checkbox"], .pg.readonly input[type="radio"] { pointer-events: none; opacity: .6; }
+  /* 📁 member cases */
+  #pg-cases .mc-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  #pg-cases .mc-stat { padding: 6px 12px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--rule); font-size: 13px; }
+  #pg-cases .mc-stat b { font-size: 16px; margin-inline-start: 6px; }
+  #pg-cases .mc-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  #pg-cases .mc-filters .inp { width: auto; flex: 0 1 190px; }
+  #pg-cases .mc-wrap { overflow-x: auto; }
+  #pg-cases table.mc-t { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 760px; }
+  #pg-cases .mc-t th, #pg-cases .mc-t td { padding: 7px 8px; border-bottom: 1px solid var(--rule); text-align: start; vertical-align: top; }
+  #pg-cases .mc-t th { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+  #pg-cases .mc-t tr.mc-row { cursor: pointer; }
+  #pg-cases .mc-t tr.mc-row td:first-child { white-space: nowrap; }
+  #pg-cases .mc-t tr.mc-row:hover td, #pg-cases .mc-t tr.mc-row.on td { background: var(--panel-2); }
+  #pg-cases .mc-t tr.mc-closed td { color: var(--text-muted); }
+  #pg-cases .mc-what { max-width: 280px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  #pg-cases .mc-pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; border: 1px solid var(--rule); }
+  #pg-cases .mc-pill.open { background: color-mix(in srgb, #3b82f6 18%, var(--panel)); border-color: #3b82f6; }
+  #pg-cases .mc-pill.wait { background: color-mix(in srgb, #f0a500 22%, var(--panel)); border-color: #f0a500; }
+  #pg-cases .mc-pill.closed { background: color-mix(in srgb, #16a34a 16%, var(--panel)); border-color: #16a34a; }
+  #pg-cases .mc-pill.sent { background: color-mix(in srgb, #dc2626 14%, var(--panel)); border-color: #dc2626; }
+  #pg-cases .mc-detail { border: 2px solid var(--accent); scroll-margin-top: 10px; }
+  #pg-cases .mc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 10px 0; }
+  #pg-cases .mc-grid label { display: grid; gap: 4px; font-size: 12.5px; color: var(--text-muted); }
+  #pg-cases .mc-text { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14.5px; line-height: 1.5; }
+  #pg-cases .mc-log { display: grid; gap: 8px; margin: 10px 0; }
+  #pg-cases .mc-line { padding: 8px 10px; border-radius: 10px; background: var(--panel); border: 1px solid var(--rule); }
+  #pg-cases .mc-line .who { font-size: 12px; color: var(--text-muted); margin-bottom: 2px; }
+  #pg-cases .mc-line.mc-ev { font-size: 13px; color: var(--text-muted); background: none; border-style: dashed; }
+  #pg-cases .mc-pics { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  #pg-cases .mc-pics img { max-width: min(100%, 300px); max-height: 220px; border-radius: 8px; border: 1px solid var(--rule); cursor: zoom-in; }
+  #pg-cases .mc-pics .ph { width: 84px; height: 84px; border-radius: 8px; border: 1px dashed var(--rule); display: grid; place-items: center; font-size: 20px; }
+  #pg-cases .mc-dup { border: 2px solid #f0a500; background: color-mix(in srgb, #f0a500 14%, var(--panel)); border-radius: 10px; padding: 10px 12px; margin: 8px 0; font-size: 14px; }
+  #pg-cases .mc-orig { font-size: 12px; }
+  #pg-cases.view-only .mc-edit { display: none !important; }
   /* 💬 board: @mentions and 📋 tasks */
   #pg-board .bd-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; position: relative; }
   #pg-board .bd-tools .btn { padding: 3px 9px; font-size: 12.5px; }
@@ -1537,6 +1571,7 @@
     <a href="#events" data-tab="events">📅 Events</a>
     <a href="#ws" data-tab="ws" id="wsTab" hidden>🗂️ My workspace</a>
     <a href="#board" data-tab="board" id="boardTab" hidden>💬 Board</a>
+    <a href="#cases" data-tab="cases" id="casesTab" hidden>📁 Member cases</a>
     <a href="#post" data-tab="post">📢 Post</a>
     <a href="#ranking" data-tab="ranking">📊 Roster</a>
     <a href="#attend" data-tab="attend" id="attendTab" hidden>📋 Attendance</a>
@@ -2067,6 +2102,16 @@
     </div>
   </div>
 </section>
+<section class="pg" id="pg-cases" hidden>
+  <div class="top">
+    <div>
+      <h1 id="mc_title"></h1>
+      <div class="muted" id="mc_sub"></div>
+    </div>
+    <div class="row" style="gap:6px"><button class="btn" id="mc_reload" aria-label="Refresh">↻</button></div>
+  </div>
+  <div id="mc_app"></div>
+</section>
 <section class="pg" id="pg-attend" hidden>
   <div class="top"><div><h1 id="at_title"></h1><div class="muted" id="at_sub"></div></div><div class="row"><button class="btn small" id="at_newBtn"></button></div></div>
   <div class="card" id="at_login" hidden></div>
@@ -2269,6 +2314,7 @@
 <script src="js/officer/tr.js"></script>
 <script src="js/officer/bt.js"></script>
 <script src="js/officer/board.js"></script>
+<script src="js/officer/cases.js"></script>
 <script src="js/officer/perms.js"></script>
 <script src="js/officer/attend.js"></script>
 <script src="js/officer/intel.js"></script>

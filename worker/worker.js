@@ -91,7 +91,7 @@ async function handle(req, env, ctx) {
     if (path === "/outposts-live") {   // 🎮 who holds each Outpost (alliances only, same shape as data/outposts-live.json); no login: the repo file is public too
       const v = await env.LIMITS.get("op-live"); return new Response(v || "{}", { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
     }
-    if (path.startsWith("/auth/") || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/ssres" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws" || path === "/kvkadm") return authRoute(req, env, path, ctx);   // 🔑 officer login with Discord
+    if (path.startsWith("/auth/") || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/ssres" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws" || path === "/kvkadm" || path === "/cases") return authRoute(req, env, path, ctx);   // 🔑 officer login with Discord
     if (path === "/push/save" || path === "/push/test") {
       if (req.method !== "POST" || req.headers.get("Origin") !== SITE_ORIGIN) return json({ error: "forbidden" }, 403);
       return pushRoute(req, env, path);
@@ -552,6 +552,7 @@ NEWER TOOLS (officers)
 [move] - 🚚 Move (搬家, its own tab): only admins see it unless the 👥 table gives it. Load the moving plan: Kingshot Mapper (ksmapper.pages.dev) → Export → CSV file, cities labelled with member names (a .json from another planner also works; with several alliances in one file, ours is found by colour), "🧭 Move steps" (搬家步驟) and the moving table: each member's current X:Y → new spot (tap to copy), ✓ Moved, progress bar, "Only not moved yet". A member whose current position in 👥 Member positions already equals the new spot gets ✅ automatically. "➕ Add / change a spot" gives someone a spot or moves them; their old spot becomes free. "🧭 Move steps" lists the plan in order from the banner labels in the CSV: road R1… → early hive banners P1… / take down KILL banners → move the HQ → stage 1 S1-… → BT2-side members move → stage 2 S2-… → BT1-side members move → Bear Traps last; ▶ marks the current step. ✅ comes by itself when the map already shows it (our banner standing at that X Y on 🗺️ Map, the HQ / a Bear Trap / a member already at the new X Y); officers with the move edit right tap an item to tick it by hand, then 💾 Save. Under the steps: banners standing + blueprint banners still to build against the 285 limit, with a warning to take down old banners first when it is over. Blueprint CSV labels on banners: R1… road, P1… early hive banners, S1-1… stage 1, S2-1… stage 2, "KILL TTT" = another alliance's banner to take down; Bear Traps labelled "Bear Trap 1" / "Bear Trap 2".
 [board] - 💬 Board: the people offered under @ and 📋 Assign are the ones on the 👥 officer table, under the names shown there (since 2026-12-20: someone taken off the table is no longer offered, a rename there shows at once).
 [board] - 💬 Board: in a post, the reader's own @name and @all show in a different colour from the other mentions, so a person finds their own name in a long list.
+[board] - 📁 MEMBER CASES (成員案件, 2026-12-25, Sherry): its own tab next to 💬 Board, for the same people as the board (who may read the board reads the cases, who may post adds and updates). One table of incidents with members: case number (NXS-001…), player and ID, category (Truegold before KvK Prep, another alliance rule, behaviour, other, or a typed one), which warning it is for that player, who handles it, status (Open / Awaiting reply / Closed), whether the warning was sent (date, channel), what happened, who reported it, date. ➕ New case: type a name or ID and pick the player from our two rosters or fill name and ID by hand, category, what happened, up to 4 screenshots, and a tick for "Reminder only" (not a warning). If the player already has a case that is not closed, it is shown first with who handles it, so nobody does the same thing twice. Tap a row to open it: change status, handler (a list of officers, or 🙋 I'll handle it), category, reminder only, warning sent + date + channel, then 💾 Save; add an update (text and screenshots) under History; the reporter or an admin can ✏️ edit the description. Every change adds a line to the History with who and when — nothing is overwritten. The player's other cases are listed at the bottom. The warning count is worked out by itself over the cases whose warning was sent; a reminder does not count. Texts are translated in the background (Chinese, English, Korean; Portuguese and Arabic readers get the English), with a "Show the original" link. Filters: status, handler, search; cases that are not closed stay on top. Admins can 🗑 delete a case (it stays on the server). The cases are stored only on the site's server: not on GitHub, and their content is NOT given to this assistant — it cannot answer what a case says or who has cases; it can only explain how the tab works. Facts only: no score and no rating of people.
 [board] - 🗄️ BOARD BACKUP (留言板備份, 2026-12-10, Sherry: the board is stored on the site's server, not on GitHub, so it gets its own safety net): (1) SENDING: a message is cleared from the box only after the server confirmed it — if sending fails the text stays in the box with the error, and an unsent draft is also kept on that device. (2) DAILY COPY: once a day the server copies every topic and message (text), kept 30 days. (3) DELETED ITEMS: a deleted message or a whole deleted topic (with its pictures) is kept 400 days. Admins have a folded "🗄️ Deleted (kept 400 days)" card under the topic list: each entry shows the topic title or the start of the message, who wrote it and when it was deleted, with ↩︎ Restore (asks once more). A single message whose topic was deleted too cannot go back alone — restore the topic. Non-admins who lost something: ask an admin.
 [board] - ↕️ ORDER BY HAND (排順序, 2026-12-10, Sherry): small ▲ ▼ buttons move a topic one place. (1) PINNED TOPICS in the topic list: ▲ ▼ on each pinned topic set which pinned one comes first (pinned topics stay above the rest; un-pinned topics are always by newest activity and cannot be arranged). (2) SUB-TOPICS: in a big topic's Sub-topics card, ▲ ▼ on each row. The groups keep their order — 🟢 in progress first, then the plain ones, 🔨 decided last — and ▲ ▼ arrange within a group. A newly pinned topic or a new sub-topic goes after the arranged ones until someone moves it. "Move under…" is a different thing: it puts a topic inside a big topic (or takes it out), it is not an order. Anyone who may post can arrange.
 [board] - ☑️ TO DECIDE (待決定事項, 2026-12-10): every topic (big or sub-topic) has a "☑️ To decide" list right under its description — one line per question the topic has to settle, with a tick box. Anyone who may post can add a line (type it, ➕ Add or Enter), tick it when it is settled (the line shows who ticked it and when; ticking again takes it off), write a short result next to a ticked line with ✍️ (for example "stays 02:00 UTC"), change a line's words with ✏️ (its translations are dropped and can be made again), and remove a line with ✕ (tap twice). The card title and the topic list show the count, e.g. "☑️ 3/9" (in the list a big topic counts its sub-topics too). This is separate from 🔨 Decision (one message that is the topic's final decision) and from 🟢 In progress (which nobody's ticks change). Translation: when some lines or results are not in the reader's language, the card shows "🌐 Translate to …" — one tap translates all of them into that language at once and keeps it for everyone who reads that language (view-only officers may press it too). A result that is changed loses its translation and can be translated again the same way. The site owner (Sparrow) also has "✍️ Paste translations" on the card: "📋 Copy the original for Claude" copies the whole list as an NXS-LIST block, and the NXS-LIST-TR block that comes back is pasted in to set the translations of all lines at once (no AI call). At most 40 lines per topic.
@@ -1350,6 +1351,7 @@ export class PushTimers extends DurableObject {
   }
   nameOf(uid) { const n = this.kvGet("names"); if (n && n[uid]) return n[uid]; const p = this.kvGet("perms"); return (p && p.users && p.users[uid] && p.users[uid].name) || null; }
   kvDelPrefix(p) { if (!/^[\w:-]{4,60}$/.test(p)) return 0; return this.sql.exec(`DELETE FROM kv WHERE substr(k, 1, ?) = ?`, p.length, p).rowsWritten; }   // 🗓️ KvK sign-up: drop a player's screenshots in one call
+  kvPrefix(p) { if (!/^[\w:-]{2,60}$/.test(p)) return []; const out = []; for (const r of this.sql.exec(`SELECT v FROM kv WHERE substr(k, 1, ?) = ? ORDER BY k`, p.length, p)) { try { out.push(JSON.parse(r.v)); } catch (e) {} } return out; }   // 📁 member cases: every case in one call
   kvGet(k) { const r = [...this.sql.exec(`SELECT v FROM kv WHERE k = ?`, k)][0]; try { return r ? JSON.parse(r.v) : null; } catch (e) { return null; } }
   kvSet(k, obj) { const v = JSON.stringify(obj); const r = [...this.sql.exec(`SELECT v FROM kv WHERE k = ?`, k)][0]; if (r && r.v === v) return false; this.sql.exec(`INSERT OR REPLACE INTO kv VALUES (?, ?, ?)`, k, v, Date.now()); return true; }
   /* ---- 💬 board ---- */
@@ -2562,6 +2564,92 @@ async function kvkPublic(req, env, path) {
   }
   return pj({ error: "bad request" }, 404);
 }
+/* 📁 MEMBER CASES (成員案件, Sherry 2026-12-25) — a shared table of member incidents (a rule broken, a warning, behaviour), so every officer knows
+   about it, sees who handles it and finds the history when it happens again. Its own tab next to 💬 Board (same permission as the board:
+   whoever may read the board reads the cases, whoever may post may add and update). Kept apart from the board so discussions do not bury cases.
+   Stored only here (kv "mc:<number>", pictures "mcimg:<number>:<i>", deleted ones "mcdel:<number>") — never in the repo, never given to the AI,
+   never in a log. Facts only: no score, no rating of people. Nothing is overwritten: every change adds a line to the case's log. */
+const CASE_ST = ["open", "wait", "closed"];
+const caseKey = (n) => "mc:" + String(n).padStart(5, "0");
+function caseTxLater(env, ctx, stub, n, li, text) {   // translated in the background (li = null: the description, a number: that log line)
+  const job = (async () => {
+    const tr = await boardTranslate(env, "", text);
+    const c = await stub.kvGet(caseKey(n)); if (!c) return;
+    const slot = li == null ? c.what : c.log[li] && c.log[li].t;
+    if (!slot || slot.orig !== text) return;   // changed meanwhile
+    if (!tr.ok) slot.x = (slot.x || 0) + 1;   // tried and failed (the list tries again, twice at most)
+    else if (li == null) c.what = tr.text; else c.log[li].t = tr.text;
+    await stub.kvSet(caseKey(n), c);
+  })().catch(() => {});
+  if (ctx && ctx.waitUntil) ctx.waitUntil(job);
+}
+async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
+  const admin = roleOf(perms, user.id) === "admin", pu = perms && perms.users && perms.users[user.id];
+  if (!admin && !(pu && pu.perms && pu.perms.board && pu.perms.board !== "none")) return json({ error: "no_access", token }, 403);
+  const op = String(body.op || "list"), ok = (o) => json({ ok: true, token, ...o }), bad = () => json({ error: "bad request", token }, 400);
+  const by = { id: user.id, name: String(user.name || "").slice(0, 40) }, now = Date.now();
+  const str = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim().slice(0, n);
+  const pics = (a) => (Array.isArray(a) ? a : []).filter((d) => typeof d === "string" && /^data:image\/(webp|jpeg|png);base64,/.test(d) && d.length < 1200000).slice(0, 4);
+  if (op === "list") {
+    const cases = await stub.kvPrefix("mc:"), todo = [], bare = (x, at) => x && x.orig && !x.zh && !x.en && !x.ko && !(x.x >= 2) && now - at > 30000;
+    // a text still without its translations (the translator was busy, or another change was saved over it): tried again, two per look
+    for (const c of cases) { if (bare(c.what, c.at)) todo.push([c.n, null, c.what.orig]); (c.log || []).forEach((l, i) => { if (bare(l.t, l.at)) todo.push([c.n, i, l.t.orig]); }); }
+    for (const [cn, li, text] of todo.slice(0, 2)) caseTxLater(env, ctx, stub, cn, li, text);
+    return ok({ cases, edit: mayEdit, admin });
+  }
+  const n = Math.round(+body.n);
+  if (op === "img") { const i = Math.round(+body.i); if (!(n > 0) || !(i >= 0 && i < 400)) return bad(); return ok({ img: (await stub.kvGet("mcimg:" + n + ":" + i)) || "" }); }
+  if (!mayEdit) return json({ error: "view_only", token }, 403);
+  if (op === "add") {
+    const pid = str(body.pid, 12).replace(/\D/g, ""), name = str(body.name, 60), what = str(body.what, 3000), imgs = pics(body.imgs);
+    if (!name || !what || (pid && !/^\d{5,12}$/.test(pid))) return bad();
+    const seq = (await stub.kvGet("mcseq")) || { n: 0 }; seq.n++; await stub.kvSet("mcseq", seq);
+    const c = { n: seq.n, pid, name, al: str(body.al, 12), cat: str(body.cat, 40) || "other", g: !!body.g, what: { orig: what }, st: "open", warn: null, h: null, by, at: now, img: imgs.length, log: [] };
+    for (const [i, d] of imgs.entries()) await stub.kvSet("mcimg:" + c.n + ":" + i, d);
+    if (imgs.length) c.pics = imgs.map((_, i) => i);
+    await stub.kvSet(caseKey(c.n), c); caseTxLater(env, ctx, stub, c.n, null, what);
+    return ok({ case: c });
+  }
+  const c = n > 0 ? await stub.kvGet(caseKey(n)) : null; if (!c) return json({ error: "gone", token }, 404);
+  const own = admin || (c.by && c.by.id === user.id);
+  if (op === "note") {
+    const text = str(body.text, 3000), imgs = pics(body.imgs); if (!text && !imgs.length) return bad();
+    if (c.log.length >= 300) return json({ error: "full", token }, 400);
+    const ids = []; for (const d of imgs) { await stub.kvSet("mcimg:" + c.n + ":" + c.img, d); ids.push(c.img); c.img++; }
+    c.log.push({ at: now, by, ...(text ? { t: { orig: text } } : {}), ...(ids.length ? { pics: ids } : {}) });
+    await stub.kvSet(caseKey(c.n), c); if (text) caseTxLater(env, ctx, stub, c.n, c.log.length - 1, text);
+    return ok({ case: c });
+  }
+  if (op === "upd") {
+    const s = body.set || {}, ev = [];
+    if (s.st != null && CASE_ST.includes(s.st) && s.st !== c.st) { ev.push(["st", c.st, s.st]); c.st = s.st; }
+    if (s.g != null && !!s.g !== !!c.g) { ev.push(["g", !!c.g, !!s.g]); c.g = !!s.g; }
+    if (s.cat != null) { const v = str(s.cat, 40) || "other"; if (v !== c.cat) { ev.push(["cat", c.cat, v]); c.cat = v; } }
+    if (s.warn !== undefined) {
+      const w = s.warn && s.warn.sent ? { sent: true, at: /^\d{4}-\d\d-\d\d$/.test(s.warn.at || "") ? s.warn.at : new Date(now).toISOString().slice(0, 10), ch: str(s.warn.ch, 40) } : null;
+      if (JSON.stringify(w) !== JSON.stringify(c.warn || null)) { ev.push(["warn", c.warn || null, w]); c.warn = w; }
+    }
+    if (s.h !== undefined) {
+      const id = s.h === "me" ? user.id : str(s.h, 24);
+      const h = !id ? null : id === user.id ? by : (perms.users && perms.users[id]) || ADMIN_IDS.includes(id) ? { id, name: String((await stub.nameOf(id)) || "").slice(0, 40) } : undefined;
+      if (h === undefined) return bad();
+      if ((h && h.id) !== (c.h && c.h.id)) { ev.push(["h", c.h ? c.h.name : "", h ? h.name : ""]); c.h = h; }
+    }
+    let tx = null;
+    if (own && s.what != null) { const v = str(s.what, 3000); if (v && v !== c.what.orig) { ev.push(["what", c.what.orig, ""]); c.what = { orig: v }; tx = v; } }
+    if (own && s.name != null) { const v = str(s.name, 60), p = str(s.pid, 12).replace(/\D/g, ""); if (!v || (p && !/^\d{5,12}$/.test(p))) return bad();
+      if (v !== c.name || p !== c.pid) { ev.push(["who", c.name + " " + c.pid, v + " " + p]); c.name = v; c.pid = p; if (s.al != null) c.al = str(s.al, 12); } }
+    if (!ev.length) return ok({ case: c });
+    c.log.push({ at: now, by, ev }); await stub.kvSet(caseKey(c.n), c); if (tx) caseTxLater(env, ctx, stub, c.n, null, tx);
+    return ok({ case: c });
+  }
+  if (op === "del") {   // admins only; the case and its pictures stay on the server under "mcdel:"
+    if (!admin) return json({ error: "no_access", token }, 403);
+    await stub.kvSet("mcdel:" + String(c.n).padStart(5, "0"), { ...c, delBy: by, delAt: now }); await stub.kvDelPrefix(caseKey(c.n));
+    return ok({ gone: c.n });
+  }
+  return bad();
+}
 async function kvkRoute(stub, user, body, token, perms) {
   const admin = roleOf(perms, user.id) === "admin", u = perms && perms.users && perms.users[user.id];
   if (!admin && !(u && u.perms && u.perms.events && u.perms.events !== "none")) return json({ error: "no_access", token }, 403);
@@ -3159,7 +3247,7 @@ async function authRoute(req, env, path, ctx) {
       return back("login=" + session);
     } catch (e) { return back("login_error=discord"); }
   }
-  if (path === "/auth/me" || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/ssres" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws" || path === "/kvkadm") {
+  if (path === "/auth/me" || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/ssres" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws" || path === "/kvkadm" || path === "/cases") {
     if (req.method !== "POST" || req.headers.get("Origin") !== SITE_ORIGIN) return json({ error: "forbidden" }, 403);
     let body; try { body = await req.json(); } catch (e) { return json({ error: "bad request" }, 400); }
     const c = await sessionCheck(req, env, body.token);   // Discord login only (the officer password alone no longer opens anything)
@@ -3192,6 +3280,7 @@ async function authRoute(req, env, path, ctx) {
     if (path === "/board") return boardRoute(env, ctx, stub, u, body, token, canEdit(perms, s.u.id, "board"), perms);
     if (path === "/ssres") return ssresRoute(env, stub, u, body, token, perms);
     if (path === "/kvkadm") return kvkRoute(stub, u, body, token, perms);
+    if (path === "/cases") return casesRoute(env, ctx, stub, u, body, token, canEdit(perms, s.u.id, "board"), perms);
     if (path === "/attend") return attendRoute(env, stub, u, body, token, canEdit(perms, s.u.id, "attend"), perms);
     if (path === "/plans") return plansRoute(env, stub, u, body, token, perms);
     if (path === "/rewards") return rewardsRoute(stub, u, body, token, perms);
