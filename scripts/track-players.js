@@ -77,8 +77,7 @@ function who() {
   const day = new Date().toISOString().slice(0, 10), file = `${DIR}/${day}-x7k2p9.json`;
   const db = readData(file) || { date: day, runs: [], players: {}, events: {}, kingdoms: {} };
   db.events = db.events || {}; db.kingdoms = db.kingdoms || {};
-  const firstToday = !db.runs.length;
-  const perRun = list.length * 2 + (firstToday ? list.length : 0) + kids.size * (BOARDS.length + 1);
+  const perRun = list.length * 2 + list.filter((x) => !db.events[x]).length + kids.size * (BOARDS.length + 1);
   console.log(`players: ${list.length}, kingdoms: ${kids.size}, requests needed about ${perRun}`);
   if (usage && usage.left < perRun + 200) console.log("⚠️ not enough daily allowance for everything — the run stops when it runs out");
   const at = new Date().toISOString(), recs = {};
@@ -102,9 +101,9 @@ function who() {
   for (const id of list) if (recs[id] && recs[id].player) { ok++; added += addSnap(db.players, id, at, clean(recs[id])); }
   // 2. event-score history, once a day
   let ev = 0;
-  if (firstToday) {
+  {   // players without today's event history (normally everyone on the day's first run)
     const jobs = [];
-    for (const id of list) { await pace(1); jobs.push(get(`/players/${id}/event-scores?limit=50`).then((r) => { if (r.status === 200 && r.body) { db.events[id] = clean(r.body.events || r.body.entries || r.body); ev++; } })); await sleep(250); }
+    for (const id of list.filter((x) => !db.events[x])) { await pace(1); jobs.push(get(`/players/${id}/event-scores?limit=50`).then((r) => { if (r.status === 200 && r.body) { db.events[id] = clean(r.body.events || r.body.entries || r.body); ev++; } })); await sleep(250); }
     await Promise.all(jobs);
   }
   // 3. kingdom totals and every leaderboard
