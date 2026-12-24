@@ -2000,7 +2000,7 @@ const TERMS = [
   "cat": "Masters Guinevere & Wilson, pet capture (12 languages, 2026-12-21)",
   "note": "From Sherry's screenshots in all 12 languages (2026-12-21). — = not shown in that language. ID keeps many names in English, as in the game.",
   "rows": [
-   ["Guinevere", "桂妮", "기네", "Guinevere", "Guinevere", "Guinevere", "Guinevere", "Guinevere", "Гвиневра", "กวินนี่", "غوينيفير", "Guinevere", "Master (Sword Queen). EN in-game name not seen yet (web: Guinevere)."],
+   ["Guinevere", "桂妮", "기네", "Guinevere", "Guinevere", "Guinevere", "Guinevere", "Guinevere", "Гвиневра", "กวินนี่", "غوينيفير", "Guinevere", "Master (Sword Queen). EN seen on her master page 2026-12-24 (Acquaintance 1, Relationship Advancement, Squads' Lethality / Health)."],
    ["Queen of Holy Sword", "聖劍王后", "성검의 여왕", "Königin des Heiligen Schwertes", "Reine de l'Épée sacrée", "Rainha da Espada Sagrada", "Kutsal Kılıç Kraliçesi", "Ratu Pedang Suci", "Королева Святого меча", "ราชินีแห่งดาบศักดิ์สิทธิ์", "ملكة السيف المقدس", "Reina de la Espada Sagrada", "Guinevere's master title."],
    ["Holy Sword Domain", "聖劍領域", "성검의 영역", "Gebiet des Heiligen Schwertes", "Domaine de l'Épée sacrée", "Domínio da Espada Sagrada", "Kutsal Kılıç Bölgesi", "Holy Sword Domain", "Владения Святого меча", "อาณาเขตดาบศักดิ์สิทธิ์", "مجال السيف المقدس", "Dominio de la Espada Sagrada", "Talent name (from the talent's level table, 2026-12-21)."],
    ["Max Efficiency", "事半功倍", "효율적인 일 처리", "Maximale Effizienz", "Efficacité décuplée", "Eficiência Máxima", "Maks. Verimlilik", "Max Efficiency", "Максимальная эффективность", "ลงแรงครึ่งเดียวได้ผลสองเท่า", "كفاءة قصوى", "Eficiencia máxima", "Guinevere skill 1: Relic Coins (聖契幣) gained +100% at Lv10."],
