@@ -86,7 +86,8 @@ const save = () => { try { if (!planId && localShown && !planApplying) store.loc
 let lang = OFFICER.lang;
 /* how the roster is sorted is one setting for both alliances on this device (Sherry 2026-12-25: nxs was not in R order while NXS was) */
 const VIEW_LS = "nxs-roster-view-v1";
-const view = (() => { try { return JSON.parse(localStorage.getItem(VIEW_LS)) || null; } catch (e) { return null; } })() || {};
+const view = (() => { try { return JSON.parse(localStorage.getItem(VIEW_LS)) || null; } catch (e) { return null; } })()
+  || (() => { try { const m = JSON.parse(localStorage.getItem("nxs-roster-v2")) || {}; return "byRank" in m ? { byRank: m.byRank, sortKey: m.sortKey, sortDir: m.sortDir } : {}; } catch (e) { return {}; } })();   // first time: what the device already uses on NXS
 const saveView = () => { try { localStorage.setItem(VIEW_LS, JSON.stringify({ byRank: store.byRank, sortKey, sortDir })); } catch (e) {} };
 if ("byRank" in view) store.byRank = view.byRank;
 let data = null, sortKey = view.sortKey || store.sortKey || "rank", sortDir = view.sortDir || store.sortDir || -1;
