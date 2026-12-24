@@ -141,7 +141,7 @@ try { const v = localStorage.getItem("nxs-plan-by"); if (v && / · 📍/.test(v)
 OFFICER.OWNER = "1547403844374368327";   // Sparrow: always admin, can't be demoted or removed (so nobody can lock everyone out)
 OFFICER.ADMINS = [];                       // filled from the table (admin: true) by loadPerms
 OFFICER.PERMS_TRIAL = false;   // 2026-10-16: the login system is live — the 👥 table decides   // the 👥 table is kept and editable, but not enforced yet (set false when the login system goes live)
-OFFICER.PERM_TABS = ["events", "board", "map", "plan", "ranking", "attend", "post", "watch", "views", "move", "hunt", "attack", "cb", "tr", "research"];   // 🏰 cb: Castle Battle groups (2026-12-20), everyone looks by default · 🧳 tr: Kingdom Transfer list (2026-11-08), nobody by default
+OFFICER.PERM_TABS = ["events", "board", "cases", "map", "plan", "ranking", "attend", "post", "watch", "views", "move", "hunt", "attack", "cb", "tr", "research"];   // 🏰 cb: Castle Battle groups (2026-12-20), everyone looks by default · 🧳 tr: Kingdom Transfer list (2026-11-08), nobody by default
 /* 🔬 one permission for all research reports (Sherry 2026-11-04). Older tables still have one key per report: until "research" is set, the best of those counts. */
 OFFICER.RESEARCH = ["iv", "growth", "hr", "ms", "bh", "bearplan", "vv", "rg", "tb", "ls", "ma", "gn"];
 /* 🐻 one Bear page (Sherry 2026-11-11): the members' report (#bh) and the officers' reports (#bearplan?r=…) share this row of chips; the
@@ -292,13 +292,13 @@ function whoTop() {
 OFFICER.can = (tab, what = "view") => {
   const uid = OFFICER.previewAs || (OFFICER.user && OFFICER.user.id);
   if (tab === "perms") return OFFICER.isAdmin();
-  if (tab === "cases") tab = "board";   // 📁 member cases: the same people as the board (Sherry 2026-12-25)
   if (tab === "ws") return OFFICER.isAdmin() || !!(uid && OFFICER.perms.users[uid]);   // 🗂️ every officer on the 👥 table has their own private workspace (2026-12-02)
   if (OFFICER.PERMS_TRIAL) return true;                               // 🔓 until the login system is rolled out: every tab open to every officer (👥 stays admin-only)
   if (!uid) return false;                                             // only Discord logins get in now
   if (OFFICER.ADMINS.includes(uid) || OFFICER.ADMIN_IDS.includes(uid)) return true;
   const u = OFFICER.perms.users[uid], p = u && u.perms;
-  const lv = (tab === "research" || OFFICER.RESEARCH.includes(tab)) ? OFFICER.researchLevel(p) : (p && p[tab]) || (tab === "cb" && u ? "view" : "none");   // 🏰 Castle Battle groups came after most officers were on the 👥 table: no setting yet = may look (Sherry 2026-12-20)
+  const lv = (tab === "research" || OFFICER.RESEARCH.includes(tab)) ? OFFICER.researchLevel(p) : (p && p[tab]) || (tab === "cases" ? (p && p.board) || "none" : tab === "cb" && u ? "view" : "none");   // 📁 member cases: no setting yet on the 👥 table = the same as their 💬 Board (Sherry 2026-12-25)
+  //   // 🏰 Castle Battle groups came after most officers were on the 👥 table: no setting yet = may look (Sherry 2026-12-20)
   return what === "edit" ? lv === "edit" : lv !== "none";
 };
 /* tab list + read-only look follow the rights (called after login, after a change on the 👥 tab, and when previewing) */

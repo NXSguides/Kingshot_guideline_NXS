@@ -16,7 +16,7 @@ const T = {
     cat: { tg: "Truegold before KvK Prep", rule: "Another alliance rule", behav: "Behaviour", other: "Other" }, catX: "Another category…", catXp: "Category name",
     nth: "Warning {n}", guide: "Reminder only", review: "—",
     nH: "New case", nWho: "Player", nPick: "Type a name or ID, then pick", nId: "Player ID", nName: "Name", nAl: "Alliance", nCat: "Category", nWhat: "What happened", nG: "Reminder only (no warning is meant)",
-    nPics: "🖼️ Screenshots", nSave: "Save the case", nSaveDup: "Add it as a new case anyway", cancel: "Cancel", need: "A player name and what happened are needed.", badId: "The player ID is 5 to 12 digits.", saving: "Saving…",
+    nPics: "🖼️ Screenshots", nSave: "Save the case", nSaveDup: "Add it as a new case anyway", cancel: "Cancel", need: "A player name and what happened are needed.", badId: "The player ID is 5 to 12 digits.", saved: "✓ Saved", saving: "Saving…",
     dupH: "⚠️ This player already has a case that is not closed:", dupBy: "handled by {h}", dupNo: "nobody handles it yet", dupOpen: "Open it",
     dWhat: "What happened", dOrig: "Show the original", dTr: "Show the translation", dEdit: "✏️ Edit", dSaveText: "Save the text",
     dSt: "Status", dH: "Handled by", dMe: "🙋 I'll handle it", dCat: "Category", dG: "Reminder only", dW: "Warning sent", dWd: "Date", dWc: "Channel (in-game chat, Discord…)", dSave: "💾 Save",
@@ -33,7 +33,7 @@ const T = {
     cat: { tg: "KvK 準備前升級黃金", rule: "其他聯盟規定", behav: "行為", other: "其他" }, catX: "其他類別…", catXp: "類別名稱",
     nth: "第 {n} 次警告", guide: "只是提醒", review: "—",
     nH: "新增案件", nWho: "玩家", nPick: "輸入名字或 ID 再選", nId: "玩家 ID", nName: "名字", nAl: "聯盟", nCat: "類別", nWhat: "發生了什麼", nG: "只是提醒（不算警告）",
-    nPics: "🖼️ 截圖", nSave: "儲存案件", nSaveDup: "還是新增一筆", cancel: "取消", need: "需要玩家名字和發生了什麼。", badId: "玩家 ID 是 5 到 12 位數字。", saving: "儲存中…",
+    nPics: "🖼️ 截圖", nSave: "儲存案件", nSaveDup: "還是新增一筆", cancel: "取消", need: "需要玩家名字和發生了什麼。", badId: "玩家 ID 是 5 到 12 位數字。", saved: "✓ 已儲存", saving: "儲存中…",
     dupH: "⚠️ 這個玩家已經有未結案的案件：", dupBy: "處理人：{h}", dupNo: "還沒有人處理", dupOpen: "打開",
     dWhat: "發生了什麼", dOrig: "看原文", dTr: "看翻譯", dEdit: "✏️ 修改", dSaveText: "儲存文字",
     dSt: "狀態", dH: "處理人", dMe: "🙋 我來處理", dCat: "類別", dG: "只是提醒", dW: "已發警告", dWd: "日期", dWc: "管道（遊戲內聊天、Discord…）", dSave: "💾 儲存",
@@ -50,7 +50,7 @@ const T = {
     cat: { tg: "Ouro Verdadeiro antes da preparação do KvK", rule: "Outra regra da aliança", behav: "Comportamento", other: "Outro" }, catX: "Outra categoria…", catXp: "Nome da categoria",
     nth: "Aviso {n}", guide: "Só um lembrete", review: "—",
     nH: "Novo caso", nWho: "Jogador", nPick: "Digite um nome ou ID e escolha", nId: "ID do jogador", nName: "Nome", nAl: "Aliança", nCat: "Categoria", nWhat: "O que aconteceu", nG: "Só um lembrete (não é um aviso)",
-    nPics: "🖼️ Prints", nSave: "Salvar o caso", nSaveDup: "Adicionar como novo caso mesmo assim", cancel: "Cancelar", need: "É preciso o nome do jogador e o que aconteceu.", badId: "O ID do jogador tem de 5 a 12 dígitos.", saving: "Salvando…",
+    nPics: "🖼️ Prints", nSave: "Salvar o caso", nSaveDup: "Adicionar como novo caso mesmo assim", cancel: "Cancelar", need: "É preciso o nome do jogador e o que aconteceu.", badId: "O ID do jogador tem de 5 a 12 dígitos.", saved: "✓ Salvo", saving: "Salvando…",
     dupH: "⚠️ Este jogador já tem um caso que não foi fechado:", dupBy: "responsável: {h}", dupNo: "ninguém cuida ainda", dupOpen: "Abrir",
     dWhat: "O que aconteceu", dOrig: "Ver o original", dTr: "Ver a tradução", dEdit: "✏️ Editar", dSaveText: "Salvar o texto",
     dSt: "Status", dH: "Responsável", dMe: "🙋 Eu cuido disso", dCat: "Categoria", dG: "Só um lembrete", dW: "Aviso enviado", dWd: "Data", dWc: "Canal (chat do jogo, Discord…)", dSave: "💾 Salvar",
@@ -67,7 +67,7 @@ const T = {
     cat: { tg: "الذهب الحقيقي قبل تحضير KvK", rule: "قاعدة أخرى للتحالف", behav: "السلوك", other: "أخرى" }, catX: "فئة أخرى…", catXp: "اسم الفئة",
     nth: "التحذير {n}", guide: "تذكير فقط", review: "—",
     nH: "حالة جديدة", nWho: "اللاعب", nPick: "اكتب اسمًا أو معرّفًا ثم اختر", nId: "معرّف اللاعب", nName: "الاسم", nAl: "التحالف", nCat: "الفئة", nWhat: "ماذا حدث", nG: "تذكير فقط (ليس تحذيرًا)",
-    nPics: "🖼️ لقطات الشاشة", nSave: "حفظ الحالة", nSaveDup: "أضفها كحالة جديدة على أي حال", cancel: "إلغاء", need: "مطلوب اسم اللاعب وما حدث.", badId: "معرّف اللاعب من 5 إلى 12 رقمًا.", saving: "جارٍ الحفظ…",
+    nPics: "🖼️ لقطات الشاشة", nSave: "حفظ الحالة", nSaveDup: "أضفها كحالة جديدة على أي حال", cancel: "إلغاء", need: "مطلوب اسم اللاعب وما حدث.", badId: "معرّف اللاعب من 5 إلى 12 رقمًا.", saved: "✓ تم الحفظ", saving: "جارٍ الحفظ…",
     dupH: "⚠️ لهذا اللاعب حالة لم تُغلق بعد:", dupBy: "يتابعها {h}", dupNo: "لا أحد يتابعها بعد", dupOpen: "افتحها",
     dWhat: "ماذا حدث", dOrig: "عرض الأصل", dTr: "عرض الترجمة", dEdit: "✏️ تعديل", dSaveText: "حفظ النص",
     dSt: "الوضع", dH: "المتابِع", dMe: "🙋 سأتابعها أنا", dCat: "الفئة", dG: "تذكير فقط", dW: "أُرسل التحذير", dWd: "التاريخ", dWc: "القناة (دردشة اللعبة، Discord…)", dSave: "💾 حفظ",
@@ -84,7 +84,7 @@ const T = {
     cat: { tg: "KvK 준비 전 트루골드 업그레이드", rule: "다른 연맹 규칙", behav: "행동", other: "기타" }, catX: "다른 분류…", catXp: "분류 이름",
     nth: "경고 {n}회", guide: "안내만", review: "—",
     nH: "새 사건", nWho: "플레이어", nPick: "이름이나 ID를 입력하고 선택", nId: "플레이어 ID", nName: "이름", nAl: "연맹", nCat: "분류", nWhat: "무슨 일이 있었나", nG: "안내만 (경고 아님)",
-    nPics: "🖼️ 스크린샷", nSave: "사건 저장", nSaveDup: "그래도 새 사건으로 추가", cancel: "취소", need: "플레이어 이름과 내용이 필요해요.", badId: "플레이어 ID는 5~12자리 숫자예요.", saving: "저장 중…",
+    nPics: "🖼️ 스크린샷", nSave: "사건 저장", nSaveDup: "그래도 새 사건으로 추가", cancel: "취소", need: "플레이어 이름과 내용이 필요해요.", badId: "플레이어 ID는 5~12자리 숫자예요.", saved: "✓ 저장됨", saving: "저장 중…",
     dupH: "⚠️ 이 플레이어는 아직 종결되지 않은 사건이 있어요:", dupBy: "담당: {h}", dupNo: "아직 담당자 없음", dupOpen: "열기",
     dWhat: "무슨 일이 있었나", dOrig: "원문 보기", dTr: "번역 보기", dEdit: "✏️ 수정", dSaveText: "글 저장",
     dSt: "상태", dH: "담당자", dMe: "🙋 제가 처리할게요", dCat: "분류", dG: "안내만", dW: "경고 보냄", dWd: "날짜", dWc: "채널 (게임 채팅, Discord…)", dSave: "💾 저장",
@@ -97,6 +97,7 @@ let lang = "en", CASES = [], LOADED = false, ERR = "", MAY = false, ADMIN = fals
 const F = { st: "", h: "", q: "" }, IMG = {}, ORIG = new Set();
 const NEW0 = () => ({ pid: "", name: "", al: "", cat: "tg", catx: "", g: false, what: "", imgs: [], q: "" });
 let NEW = NEW0(), NOTE = { text: "", imgs: [] };
+let SAVED = 0;
 const t = (k, v = {}) => { let s = (T[lang] || T.en)[k]; if (s == null) s = T.en[k]; return typeof s === "string" ? Object.entries(v).reduce((a, [x, y]) => a.replaceAll("{" + x + "}", y), s) : s; };
 const code = (c) => "NXS-" + String(c.n).padStart(3, "0");
 const day = (ms) => new Date(ms).toISOString().slice(0, 10);
@@ -213,8 +214,8 @@ function detailHtml(c) {
       <label>${esc(t("dWd"))}<input class="inp" type="date" id="mc_dwd" value="${esc(c.warn && c.warn.at || "")}"></label>
       <label>${esc(t("dWc"))}<input class="inp" id="mc_dwc" maxlength="40" value="${esc(c.warn && c.warn.ch || "")}"></label>
     </div>
-    <div class="row mc-edit" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn primary" id="mc_dsave"${BUSY ? " disabled" : ""}>${esc(t("dSave"))}</button>${!(c.h && OFFICER.user && c.h.id === OFFICER.user.id) ? `<button type="button" class="btn" id="mc_me">${esc(t("dMe"))}</button>` : ""}${ADMIN ? `<button type="button" class="btn" id="mc_del">${esc(DELQ === c.n ? t("dDelQ") : t("dDel"))}</button>` : ""}</div>
-    <div class="msg">${esc(MSG)}</div>
+    <div class="row mc-edit" style="gap:8px;flex-wrap:wrap">${!(c.h && OFFICER.user && c.h.id === OFFICER.user.id) ? `<button type="button" class="btn" id="mc_me">${esc(t("dMe"))}</button>` : ""}${ADMIN ? `<button type="button" class="btn" id="mc_del">${esc(DELQ === c.n ? t("dDelQ") : t("dDel"))}</button>` : ""}</div>
+    <div class="msg">${esc(MSG || (BUSY ? t("saving") : Date.now() - SAVED < 4000 ? t("saved") : ""))}</div>
     <div class="muted" style="margin-top:12px">${esc(t("dLog"))} · ${esc(c.by && c.by.name || "")} · ${when(c.at)}</div>
     <div class="mc-log">${log}</div>
     <div class="mc-edit"><textarea class="inp" id="mc_note" rows="2" maxlength="3000" placeholder="${esc(t("dNote"))}" style="resize:vertical">${esc(NOTE.text)}</textarea>
@@ -249,6 +250,13 @@ function render() {
   if (keep && $(keep)) { const el = $(keep); el.focus(); try { if (pos != null && el.setSelectionRange) el.setSelectionRange(pos, pos); } catch (e) {} }
   const oc = OPEN && CASES.find((c) => c.n === OPEN); if (oc) showPics(oc.n, [...(oc.pics || []), ...(oc.log || []).flatMap((l) => l.pics || [])]);
 }
+/* the fields of an open case save by themselves when one is changed (Sherry 2026-12-25) */
+function saveFields() {
+  const c = CASES.find((x) => x.n === OPEN); if (!c || !$("mc_dst")) return;
+  const sent = $("mc_dw").checked;
+  const set = { st: $("mc_dst").value, h: $("mc_dh").value, cat: $("mc_dcat").value, g: $("mc_dg").checked, warn: sent ? { sent: true, at: $("mc_dwd").value, ch: $("mc_dwc").value } : null };
+  run(async () => { const j = await api("upd", { n: c.n, set }); if (j.case) put(j.case); MSG = ""; SAVED = Date.now(); });
+}
 async function run(fn) { if (BUSY) return; BUSY = true; MSG = ""; render(); try { await fn(); } catch (e) { MSG = t("err", { e: e.message }); } BUSY = false; render(); }
 function bind() {
   const app = $("mc_app");
@@ -260,6 +268,7 @@ function bind() {
   app.addEventListener("change", (e) => { const el = e.target, id = el.id;
     if (id === "mc_cat") { NEW.cat = el.value; render(); } else if (id === "mc_g") NEW.g = el.checked;
     else if (id === "mc_fst") { F.st = el.value; render(); } else if (id === "mc_fh") { F.h = el.value; render(); }
+    else if (["mc_dst", "mc_dh", "mc_dcat", "mc_dg", "mc_dw", "mc_dwd", "mc_dwc"].includes(id)) saveFields();
     else if (el.dataset && el.dataset.file) { const box = el.dataset.file === "new" ? NEW : NOTE; takePics(box, [...el.files]); el.value = ""; } });
   app.addEventListener("click", (e) => {
     const el = e.target.closest("button, a, tr.mc-row, img[data-zoom]"); if (!el) return;
@@ -280,11 +289,6 @@ function bind() {
         if (!NEW.name.trim() || !NEW.what.trim()) { MSG = t("need"); return render(); }
         if (NEW.pid && !/^\d{5,12}$/.test(NEW.pid)) { MSG = t("badId"); return render(); }
         return run(async () => { const j = await api("add", { pid: NEW.pid, name: NEW.name.trim(), al: NEW.al.trim(), cat, g: NEW.g, what: NEW.what.trim(), imgs: NEW.imgs }); if (j.case) { put(j.case); OPEN = j.case.n; } FORM = false; NEW = NEW0(); });
-      }
-      case "mc_dsave": if (!c) return; {
-        const sent = $("mc_dw").checked;
-        const set = { st: $("mc_dst").value, h: $("mc_dh").value, cat: $("mc_dcat").value, g: $("mc_dg").checked, warn: sent ? { sent: true, at: $("mc_dwd").value, ch: $("mc_dwc").value } : null };
-        return run(async () => { const j = await api("upd", { n: c.n, set }); if (j.case) put(j.case); });
       }
       case "mc_me": if (!c) return; return run(async () => { const j = await api("upd", { n: c.n, set: { h: "me" } }); if (j.case) put(j.case); });
       case "mc_nadd": if (!c) return; if (!NOTE.text.trim() && !NOTE.imgs.length) return; return run(async () => { const j = await api("note", { n: c.n, text: NOTE.text.trim(), imgs: NOTE.imgs }); if (j.case) put(j.case); NOTE = { text: "", imgs: [] }; });
