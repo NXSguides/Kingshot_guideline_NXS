@@ -84,7 +84,12 @@ const save = () => { try { if (!planId && localShown && !planApplying) store.loc
 
 /* one language for all officer tabs (set from the main site when you enter, and by the language button on any tab) */
 let lang = OFFICER.lang;
-let data = null, sortKey = store.sortKey || "rank", sortDir = store.sortDir || -1;
+/* how the roster is sorted is one setting for both alliances on this device (Sherry 2026-12-25: nxs was not in R order while NXS was) */
+const VIEW_LS = "nxs-roster-view-v1";
+const view = (() => { try { return JSON.parse(localStorage.getItem(VIEW_LS)) || null; } catch (e) { return null; } })() || {};
+const saveView = () => { try { localStorage.setItem(VIEW_LS, JSON.stringify({ byRank: store.byRank, sortKey, sortDir })); } catch (e) {} };
+if ("byRank" in view) store.byRank = view.byRank;
+let data = null, sortKey = view.sortKey || store.sortKey || "rank", sortDir = view.sortDir || store.sortDir || -1;
 let picked = new Set(store.picked || []);
 let subs = new Set(store.subs || []);   // 備取 substitutes: ticked, but on the bench (not ranked, imported as "sub" by the 📋 Attendance tab)
 let rep = (store.rep && typeof store.rep === "object") ? { ...store.rep } : {};   // ✅ registration replies (see RG below)
@@ -132,6 +137,7 @@ function applyTexts() {
 /* the Squad Power column is our own estimate for Swordland Showdown → shown only while the plan's event is Swordland (Sherry 2026-11-11) */
 const spOn = () => { try { return !!TB && TB.ev === "swordland"; } catch (e) { return false; } };
 function renderList() {
+  guests();
   const q = norm($("rk_q").value), only = $("rk_onlyTicked").checked, byRank = $("rk_byRank").checked;
   // 🏆 the ranking (was its own card ③ until 2026-10-30): ticked starters numbered by score; "Sort by ranking" puts them in that order, everyone else after them
   const rk = ranking(true, true, false), pos = new Map(rk.map((m, i) => [m.id, i])), num = new Map(), scoreOf = new Map(rk.map((m) => [m.id, m.score])); { let n = 0; for (const m of rk) if (!m.isSub) num.set(m.id, ++n); }
@@ -160,7 +166,7 @@ function renderList() {
       <td class="ck main"><input type="checkbox" ${picked.has(m.id) && !subs.has(m.id) ? "checked" : ""} tabindex="-1" aria-label="${esc(tr("colMain"))}"></td>
       <td class="ck"><input type="checkbox" class="ck-sub" ${subs.has(m.id) ? "checked" : ""} tabindex="-1" aria-label="${esc(tr("sub"))}"></td>
       <td class="num rk-no">${num.has(m.id) ? num.get(m.id) : ""}</td>
-      <td class="name">${btBoxes(m)}${regBtns(m)}<span class="nm" data-card="${m.id}"><bdi>${esc(m.name)}</bdi></span>${isTank(m.id) ? ' <span class="rk-tk" title="Tank">🔥</span>' : ""}${xjOf(m.id).map((J) => ` <span class="rk-tk" title="${J.term}">${J.ic}</span>`).join("")}${missTag(m)}</td>${mode === "w" ? `<td class="num">${scoreOf.has(m.id) ? scoreOf.get(m.id).toFixed(1) : ""}</td>` : ""}
+      <td class="name">${btBoxes(m)}${regBtns(m)}<span class="nm" data-card="${m.id}"><bdi>${esc(m.name)}</bdi></span>${m.away ? ` <small class="muted" style="white-space:nowrap">→ ${esc(m.away)}</small>` : ""}${isTank(m.id) ? ' <span class="rk-tk" title="Tank">🔥</span>' : ""}${xjOf(m.id).map((J) => ` <span class="rk-tk" title="${J.term}">${J.ic}</span>`).join("")}${missTag(m)}</td>${mode === "w" ? `<td class="num">${scoreOf.has(m.id) ? scoreOf.get(m.id).toFixed(1) : ""}</td>` : ""}
       <td>${esc(rankLabel(m))}</td>
       <td class="num">${tcText(m.tc)}</td>
       <td class="num">${big(m.power)}</td>
@@ -195,7 +201,26 @@ const isSafe = (id) => SAFE.has(String(id));
 const confirmed = () => true;
 /* 🚪 ticked, but no longer on the roster: kept in the plan (and on the 📋 Attendance list made from it), never ranked, grouped or placed */
 let RIDS = null, GONE_N = null;
-const inRoster = (id) => { if (!data) return true; if (!RIDS || RIDS.d !== data) RIDS = { d: data, s: new Set(data.members.map((m) => String(m.id))) }; return RIDS.s.has(String(id)); };
+/* 🔁 People move between NXS and nxs (Sherry 2026-12-25): someone ticked on a plan stays on THAT plan's list after they change alliance —
+   their row is taken from the other alliance's roster and marked "→ tag". Plans that did not tick them do not show them. Only someone who
+   is in neither roster is listed as "left" above the table. */
+const OTHER_TAG = OFFICER.who() === "f" ? "NXS" : "nxs", OTHER_URL = OFFICER.who() === "f" ? "data/roster-x7k2p9.json" : "data/n2-roster-x7k2p9.json";
+let OTHER = null, GUEST_KEY = null;
+function guests() {
+  if (!data || !OTHER) return;
+  if (!data._base) data = { ...data, _base: data.members };   // a copy: the roster object itself may be shared with other tabs
+  const key = [data, picked, picked.size, OTHER];
+  if (GUEST_KEY && key.every((x, i) => x === GUEST_KEY[i])) return;
+  GUEST_KEY = key;
+  const own = new Set(data._base.map((m) => String(m.id))), add = [];
+  for (const id of picked) { const k = String(id); if (!own.has(k) && OTHER.has(k)) add.push({ ...OTHER.get(k), id, away: OTHER_TAG }); }
+  data.members = add.length ? data._base.concat(add) : data._base; RIDS = null;
+}
+async function guestsLoad() {
+  try { const d = await OfficerData.fetchJson(OTHER_URL); OTHER = new Map(((d && d.members) || []).map((m) => [String(m.id), m])); } catch (e) { return; }
+  guests(); if (data && data.members !== data._base) { renderAll(); try { tbRender(); } catch (e) {} }
+}
+const inRoster = (id) => { if (!data) return true; guests(); if (!RIDS || RIDS.d !== data) RIDS = { d: data, s: new Set(data.members.map((m) => String(m.id))) }; return RIDS.s.has(String(id)); };
 const goneIds = () => [...picked].filter((id) => !inRoster(id));
 function goneHtml() {
   const g = goneIds(); if (!g.length) return "";
@@ -261,6 +286,7 @@ let mode = store.mode || "sp";   // "sp" = Squad Power fit · "w" = the old powe
 /* all = ignore "show top N"; withSubs = also the substitutes (shown in ③, marked) — ③ groups and ④ table use starters only */
 function ranking(all, withSubs, anyReply) {   // 🔥 Tanks stay in the ranking and on their buildings: Tank is an extra job on top of their place (Armada 2026-12-13)
     // anyReply: also ⏳ / ❌ (only 📋 Copy list uses it — "not replied yet" must list them)
+  guests();
   const everyone = data.members.filter((m) => picked.has(m.id)), sel = everyone.filter((m) => (withSubs || !subs.has(m.id)) && (anyReply || confirmed(m.id)));   // everyone ticked but ❌ is ranked and placed (Sherry 2026-11-28)
   const ks = Object.keys(wts).filter((k) => wts[k] > 0), tot = ks.reduce((a, k) => a + wts[k], 0) || 1;
   // the top of each stat = 100, counted over starters AND subs, so the scores in ③ and ③ are the same numbers
@@ -458,7 +484,7 @@ async function init() {
   $("rk_app").hidden = false;
   setWeights(wts);
   renderAll(); histReset();
-  plansInit(); missLoad();
+  plansInit(); missLoad(); guestsLoad();
 }
 /* ❗ no-shows from the 📋 Attendance tab (Sherry 2026-11-15): every list's starters who didn't show up (excused and subs not counted, the same rule as
    that tab), over all events; a list nobody has been ticked on yet isn't counted */
@@ -482,7 +508,7 @@ function setLang(l) { lang = l; persist(); if (data) { renderAll(); try { planRe
 $("rk_q").oninput = renderList;
 $("rk_onlyTicked").onchange = renderList;
 $("rk_byRank").checked = store.byRank !== false;   // the ranking is the default view (it replaced the ③ card)
-$("rk_byRank").onchange = (e) => { store.byRank = e.target.checked; saveLocal(); renderList(); };
+$("rk_byRank").onchange = (e) => { store.byRank = e.target.checked; saveLocal(); saveView(); renderList(); };
 $("rk_wRow").addEventListener("change", (e) => {
   const k = e.target.dataset.wk; if (!k) return;
   const w = { ...wts }; if (e.target.checked) w[k] = w[k] || 20; else delete w[k];
@@ -519,7 +545,7 @@ $("noneBtn").onclick = () => { picked.clear(); subs.clear(); persist(); renderRe
 ROOT.querySelectorAll("th[data-sort]").forEach((th) => th.onclick = () => {
   const k = th.dataset.sort;
   if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = k === "name" ? 1 : -1; }
-  $("rk_byRank").checked = false; store.byRank = false; saveLocal();
+  $("rk_byRank").checked = false; store.byRank = false; saveLocal(); saveView();
   persist(); renderList();
 });
 $("pasteBtn").onclick = () => {
