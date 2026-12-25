@@ -20,6 +20,7 @@ const T = {
   en: { csT: "🐦 Column submissions", csNone: "Nothing sent in yet.", csDel: "Remove", csAnon: "no name", stripAB: "🗂️ Today: {a} to-dos, {b} messages from Sparrow → open My workspace", stripA: "🗂️ Today: {a} to-dos → open My workspace", stripB: "🗂️ {b} messages from Sparrow → open My workspace", tdH: "✅ To-dos", igEd: "📋 In-game guides ({n})", igAdd: "+ Add a guide", igNone: "No in-game guides yet.", xevT: "➕ Also remind me about", xevSub: "Events you don't run but want to follow: their to-dos show here too, and your 🛠️ reminders include them.", xevTag: "following", tdSpan: "{n} days in a row", tdAllT: "📋 All event to-dos", tdAllSub: "Every to-do on every event, with who is responsible. Tidy the old ones here; after that each owner keeps their own in 🎯 My events.", tdAllNone: "no one", tdAllEmpty: "No to-dos on any event.", tdB: "{n} d before", tdS: "start day", tdA: "start +{n} d", sbHot: "⚔️ Battle day: tap the final time of each one below — the message, the ⏰ reminders, the day timeline and the 🗺️ map follow.", title: "🗂️ My workspace", lead: "Only you can see this page. The site AI and Little Sparrow never read it.", leadO: "Sparrow can also open it (read only) to check that it works.",
     seeing: "Whose page", mine: "Mine", ro: "👁️ You are looking at {n}'s page. You can't change it.", utc: "UTC",
     tdEd: "✏️ Edit to-dos & guides", tdAdd: "+ To-do", tdSave: "💾 Save", tdErr: "Could not save — try again (needs the officer GitHub key).", tdNone: "No to-dos yet.", ev: "🎯 My events", evNone: "None of your events is running today or starts in the next 2 days.", evLater: "Later", evOther: "Also on today:", evPick: "✏️ Choose my events", evPickFor: "Tick the events this person is responsible for.", evNoPick: "No events chosen yet.",
+    respT: "📌 My responsibilities", respEv: "🎯 Events",
     duty: "📌 Standing duties", partPh: "their part of it (optional)", dutyPh: "Standing duties that are not an event — one per line",
     day: "Day {a} of {b}", starts: "starts in {n} d · {d}", ours: "our times", today: "Today", tomorrow: "Tomorrow",
     bearOn: "{b} is on the registration deadline day ({d}, our times {t}).", bearBefore: "{b} is the day before the registration deadline ({d}, our times {t}); none on the deadline day itself.",
@@ -31,6 +32,7 @@ const T = {
   zh: { csT: "🐦 專欄投稿", csNone: "還沒有人投稿。", csDel: "刪除", csAnon: "未留名", stripAB: "🗂️ 今天你有 {a} 件待辦、{b} 則 Sparrow 的訊息 → 打開我的工作區", stripA: "🗂️ 今天你有 {a} 件待辦 → 打開我的工作區", stripB: "🗂️ 你有 {b} 則 Sparrow 的訊息 → 打開我的工作區", tdH: "✅ 待辦", igEd: "📋 小攻略（{n}）", igAdd: "+ 新增小攻略", igNone: "還沒有小攻略。", xevT: "➕ 也要提醒我的活動", xevSub: "不是你負責、但想跟著的活動：它們的待辦也會出現在這裡，🛠️ 提醒也會算進去。", xevTag: "跟著", tdSpan: "連續 {n} 天", tdAllT: "📋 全部待辦總覽", tdAllSub: "每個活動的每條待辦，和誰負責。舊的可以在這裡整理掉；之後各負責人在 🎯 我負責的活動裡自己維護。", tdAllNone: "沒人負責", tdAllEmpty: "所有活動都沒有待辦。", tdB: "開始前 {n} 天", tdS: "開始當天", tdA: "開始後 {n} 天", sbHot: "⚔️ 今天是戰鬥日：在下面點每個的最終時間——訊息、⏰ 提醒、當日時間表和 🗺️ 地圖都會跟著更新。", title: "🗂️ 我的工作區", lead: "這一頁只有你自己看得到。網站 AI 和小麻雀都不會讀這裡的內容。", leadO: "Sparrow 也能打開（只能看），用來確認有沒有問題。",
     seeing: "看誰的", mine: "我的", ro: "👁️ 你正在看 {n} 的頁面，不能修改。", utc: "UTC",
     tdEd: "✏️ 編輯待辦和小攻略", tdAdd: "＋ 待辦", tdSave: "💾 儲存", tdErr: "沒有存成功，請再試一次（需要幹部的 GitHub 金鑰）。", tdNone: "還沒有待辦。", ev: "🎯 我負責的活動", evNone: "今天和未來 2 天沒有你負責的活動。", evLater: "之後", evOther: "今天還有：", evPick: "✏️ 選擇我負責的活動", evPickFor: "勾選這個人負責的活動。", evNoPick: "還沒選活動。",
+    respT: "📌 我的職責", respEv: "🎯 活動",
     duty: "📌 固定職責", partPh: "負責的部分（可不填）", dutyPh: "不屬於活動的固定職責，一行一項",
     day: "第 {a} 天／共 {b} 天", starts: "{n} 天後開始 · {d}", ours: "我們的時間", today: "今天", tomorrow: "明天",
     bearOn: "{b}在報名截止當天（{d}，我們的時間 {t}）。", bearBefore: "{b}在報名截止前一天（{d}，我們的時間 {t}）；截止當天沒有熊。",
@@ -42,6 +44,7 @@ const T = {
   pt: { csT: "🐦 Envios para a coluna", csNone: "Nada enviado ainda.", csDel: "Remover", csAnon: "sem nome", stripAB: "🗂️ Hoje: {a} tarefas, {b} mensagens da Sparrow → abrir Meu espaço", stripA: "🗂️ Hoje: {a} tarefas → abrir Meu espaço", stripB: "🗂️ {b} mensagens da Sparrow → abrir Meu espaço", tdH: "✅ Tarefas", igEd: "📋 Guias do jogo ({n})", igAdd: "+ Adicionar guia", igNone: "Ainda sem guias.", xevT: "➕ Também me lembrar de", xevSub: "Eventos que você não comanda mas quer acompanhar: as tarefas deles aparecem aqui e entram nos seus lembretes 🛠️.", xevTag: "acompanhando", tdSpan: "{n} dias seguidos", tdAllT: "📋 Todas as tarefas dos eventos", tdAllSub: "Todas as tarefas de cada evento e quem é o responsável. Arrume as antigas aqui; depois cada responsável cuida das suas em 🎯 Meus eventos.", tdAllNone: "ninguém", tdAllEmpty: "Nenhum evento tem tarefas.", tdB: "{n} d antes", tdS: "dia do início", tdA: "início +{n} d", sbHot: "⚔️ Dia da batalha: toque no horário final de cada um abaixo — a mensagem, os ⏰ lembretes, a linha do tempo do dia e o 🗺️ mapa acompanham.", title: "🗂️ Meu espaço", lead: "Só você vê esta página. A IA do site e o Pardalzinho nunca leem o que está aqui.", leadO: "Sparrow também pode abrir (só leitura) para ver se funciona.",
     seeing: "Página de", mine: "Minha", ro: "👁️ Você está vendo a página de {n}. Não dá para mudar.", utc: "UTC",
     tdEd: "✏️ Editar tarefas e guias", tdAdd: "+ Tarefa", tdSave: "💾 Salvar", tdErr: "Não foi possível salvar — tente de novo (precisa da chave do GitHub dos oficiais).", tdNone: "Ainda não há tarefas.", ev: "🎯 Meus eventos", evNone: "Nenhum evento seu está ativo hoje nem começa nos próximos 2 dias.", evLater: "Depois", evOther: "Hoje também:", evPick: "✏️ Escolher meus eventos", evPickFor: "Marque os eventos pelos quais esta pessoa é responsável.", evNoPick: "Nenhum evento escolhido ainda.",
+    respT: "📌 Minhas responsabilidades", respEv: "🎯 Eventos",
     duty: "📌 Funções fixas", partPh: "a parte dela (opcional)", dutyPh: "Funções fixas que não são um evento — uma por linha",
     day: "Dia {a} de {b}", starts: "começa em {n} d · {d}", ours: "nossos horários", today: "Hoje", tomorrow: "Amanhã",
     bearOn: "{b} cai no dia do prazo de inscrição ({d}, nossos horários {t}).", bearBefore: "{b} é no dia antes do prazo de inscrição ({d}, nossos horários {t}); não há urso no dia do prazo.",
@@ -53,6 +56,7 @@ const T = {
   ar: { csT: "🐦 مشاركات العمود", csNone: "لم يُرسل شيء بعد.", csDel: "حذف", csAnon: "بلا اسم", stripAB: "🗂️ اليوم: {a} مهام، {b} رسائل من Sparrow ← افتح مساحتي", stripA: "🗂️ اليوم: {a} مهام ← افتح مساحتي", stripB: "🗂️ {b} رسائل من Sparrow ← افتح مساحتي", tdH: "✅ المهام", igEd: "📋 أدلة اللعبة ({n})", igAdd: "+ إضافة دليل", igNone: "لا توجد أدلة بعد.", xevT: "➕ ذكّرني أيضًا بـ", xevSub: "فعاليات لست مسؤولًا عنها لكن تريد متابعتها: تظهر مهامها هنا أيضًا وتدخل في تذكيرات 🛠️.", xevTag: "متابَعة", tdSpan: "{n} أيام متتالية", tdAllT: "📋 كل مهام الفعاليات", tdAllSub: "كل مهمة في كل فعالية ومن المسؤول عنها. رتّب القديمة هنا؛ بعد ذلك يحافظ كل مسؤول على مهامه في 🎯 فعالياتي.", tdAllNone: "لا أحد", tdAllEmpty: "لا توجد مهام في أي فعالية.", tdB: "قبل {n} أيام", tdS: "يوم البداية", tdA: "بعد البداية بـ {n} أيام", sbHot: "⚔️ يوم المعركة: اضغط على الوقت النهائي لكل واحد بالأسفل — الرسالة وتذكيرات ⏰ وجدول اليوم و🗺️ الخريطة تتبعه.", title: "🗂️ مساحتي", lead: "أنت فقط ترى هذه الصفحة. ذكاء الموقع والعصفور الصغير لا يقرآن ما فيها أبدًا.", leadO: "يستطيع Sparrow فتحها أيضًا (للعرض فقط) للتأكد من أنها تعمل.",
     seeing: "صفحة مَن", mine: "صفحتي", ro: "👁️ أنت تشاهد صفحة {n}. لا يمكنك تعديلها.", utc: "UTC",
     tdEd: "✏️ تعديل المهام والأدلة", tdAdd: "+ مهمة", tdSave: "💾 حفظ", tdErr: "تعذّر الحفظ — حاول مرة أخرى (يتطلب مفتاح GitHub للمسؤولين).", tdNone: "لا توجد مهام بعد.", ev: "🎯 أحداثي", evNone: "لا يوجد حدث من أحداثك اليوم ولا يبدأ خلال اليومين القادمين.", evLater: "لاحقًا", evOther: "اليوم أيضًا:", evPick: "✏️ اختيار أحداثي", evPickFor: "ضع علامة على الأحداث التي يتولاها هذا الشخص.", evNoPick: "لم تُختر أحداث بعد.",
+    respT: "📌 مسؤولياتي", respEv: "🎯 الفعاليات",
     duty: "📌 مهام ثابتة", partPh: "الجزء الخاص به (اختياري)", dutyPh: "المهام الثابتة التي ليست حدثًا — واحدة في كل سطر",
     day: "اليوم {a} من {b}", starts: "يبدأ بعد {n} يوم · {d}", ours: "أوقاتنا", today: "اليوم", tomorrow: "غدًا",
     bearOn: "{b} في يوم انتهاء التسجيل ({d}، أوقاتنا {t}).", bearBefore: "{b} في اليوم السابق لانتهاء التسجيل ({d}، أوقاتنا {t})؛ لا دب في يوم الانتهاء.",
@@ -64,6 +68,7 @@ const T = {
   ko: { csT: "🐦 칼럼 투고", csNone: "아직 보낸 것이 없어요.", csDel: "삭제", csAnon: "이름 없음", stripAB: "🗂️ 오늘 할 일 {a}개, Sparrow 메시지 {b}개 → 내 작업 공간 열기", stripA: "🗂️ 오늘 할 일 {a}개 → 내 작업 공간 열기", stripB: "🗂️ Sparrow 메시지 {b}개 → 내 작업 공간 열기", tdH: "✅ 할 일", igEd: "📋 게임 내 공략 ({n})", igAdd: "+ 공략 추가", igNone: "아직 공략이 없어요.", xevT: "➕ 이것도 알려 줘", xevSub: "담당은 아니지만 따라가고 싶은 이벤트: 그 할 일도 여기 나오고 🛠️ 알림에도 들어가요.", xevTag: "팔로우", tdSpan: "{n}일 연속", tdAllT: "📋 모든 이벤트 할 일", tdAllSub: "모든 이벤트의 모든 할 일과 담당자. 오래된 것은 여기서 정리하고, 그다음부터는 각 담당자가 🎯 내 이벤트에서 직접 관리합니다.", tdAllNone: "담당자 없음", tdAllEmpty: "어떤 이벤트에도 할 일이 없습니다.", tdB: "{n}일 전", tdS: "시작일", tdA: "시작 후 {n}일", sbHot: "⚔️ 전투일: 아래에서 각각의 최종 시간을 탭하세요 — 메시지, ⏰ 알림, 하루 일정표, 🗺️ 지도가 따라 바뀝니다.", title: "🗂️ 내 작업 공간", lead: "이 페이지는 본인만 볼 수 있어요. 사이트 AI와 작은 참새는 여기 내용을 읽지 않아요.", leadO: "Sparrow도 열어 볼 수 있어요(보기 전용). 문제가 없는지 확인하려는 거예요.",
     seeing: "누구 페이지", mine: "내 것", ro: "👁️ {n}의 페이지를 보고 있어요. 수정할 수 없어요.", utc: "UTC",
     tdEd: "✏️ 할 일·공략 수정", tdAdd: "+ 할 일", tdSave: "💾 저장", tdErr: "저장하지 못했어요 — 다시 시도하세요 (간부 GitHub 키가 필요해요).", tdNone: "아직 할 일이 없어요.", ev: "🎯 내 담당 이벤트", evNone: "오늘과 앞으로 2일 동안 담당 이벤트가 없어요.", evLater: "이후", evOther: "오늘 다른 이벤트:", evPick: "✏️ 내 담당 이벤트 고르기", evPickFor: "이 사람이 담당하는 이벤트에 체크하세요.", evNoPick: "아직 고른 이벤트가 없어요.",
+    respT: "📌 내 담당 업무", respEv: "🎯 이벤트",
     duty: "📌 고정 담당", partPh: "맡은 부분 (선택)", dutyPh: "이벤트가 아닌 고정 담당 — 한 줄에 하나",
     day: "{b}일 중 {a}일차", starts: "{n}일 후 시작 · {d}", ours: "우리 시간", today: "오늘", tomorrow: "내일",
     bearOn: "{b}: 등록 마감일에 있어요 ({d}, 우리 시간 {t}).", bearBefore: "{b}: 등록 마감 전날에 있어요 ({d}, 우리 시간 {t}). 마감일에는 없어요.",
@@ -199,6 +204,15 @@ const tdBox = (k, w = "") => (TDED === w + k && tdCan() ? `<h4 class="ws-edh">${
   <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button type="button" class="btn primary small" id="ws_tdSave">${esc(t("tdSave"))}</button><button type="button" class="btn small" id="ws_tdCancel">${esc(t("cancel"))}</button><span class="msg">${esc(TDMSG)}</span></div>` : "");
 const IGE = () => { try { return EV().igEd || null; } catch (e) { return null; } };
 const igCan = () => !RO() && !!IGE() && IGE().can();
+/* 📌 the first card on everyone's page (Sherry 2026-12-25: "要在一開始就讓大家清楚明瞭自己的職責 而不是藏在下面"): what this person is responsible for —
+   the standing duties and every event of theirs with their part of it — from the officers' responsibility table (the same data as "✏️ Choose my events") */
+function respCard() {
+  if (!MYEV.length && !MYDUTY.length) return "";
+  let h = `<div class="card" id="ws_resp"><h2>${esc(t("respT"))}</h2>`;
+  if (MYDUTY.length) h += `<div id="ws_duty"><h3>${esc(t("duty"))}</h3>${MYDUTY.map((x) => `<div class="ws-du">· ${esc(x)}${dutyLocal(x)}</div>`).join("")}</div>`;
+  if (MYEV.length) h += `<h3>${esc(t("respEv"))}</h3>${MYEV.map((k) => `<div class="ws-du">· <b>${esc(evName(k))}</b>${MYPARTS[k] ? `: ${esc(MYPARTS[k])}` : ""}</div>`).join("")}`;
+  return h + `</div>`;
+}
 function evCard() {
   const today = utcDay(Date.now()), rs = near(MYEV2()), canPick = !RO() || isOwner();
   let h = `<div class="card" id="ws_mine"><h2>${esc(t("ev"))}</h2>`;
@@ -229,7 +243,6 @@ function evCard() {
   if (later.length) h += `<h3>${esc(t("evLater"))}</h3>` + later.map((r) => `<div class="ws-du"><b>${esc(md(r.st))}</b> ${esc(evName(r.k))} ${tdBtn(r.k)} ${MYPARTS[r.k] ? `<div class="ws-part">${esc(MYPARTS[r.k])}</div>` : ""}${coHtml(r.k)}${tdBox(r.k)}</div>`).join("");
   const other = runsOf(today, today + DAY).filter((r) => r.st <= today && r.en > today && !MYEV2().includes(r.k));
   if (other.length) h += `<div class="muted ws-other">${esc(t("evOther"))} ${esc([...new Set(other.map((r) => evName(r.k)))].join(" · "))}</div>`;
-  if (MYDUTY.length) h += `<div id="ws_duty"><h3>${esc(t("duty"))}</h3>${MYDUTY.map((x) => `<div class="ws-du">· ${esc(x)}${dutyLocal(x)}</div>`).join("")}</div>`;
   if (canPick) h += `<div class="row" style="margin-top:8px"><button type="button" class="btn small" id="ws_pk">${esc(t("evPick"))}</button></div>`;
   if (!RO()) { const xev = (D && D.xev) || [], evs = evList().filter((e) => e.start && e.every > 0 && !MYEV.includes(e.id));
     if (evs.length) h += `<details class="ws-co" id="ws_xev" style="margin-top:10px"${xev.length ? "" : ""}><summary>${esc(t("xevT"))}${xev.length ? ` (${xev.length})` : ""}</summary><div class="muted ws-sub">${esc(t("xevSub"))}</div><div class="ws-pick">${evs.map((e) => `<label style="display:inline-flex;gap:4px;margin:2px 10px 2px 0"><input type="checkbox" data-xev="${esc(e.id)}"${xev.includes(e.id) ? " checked" : ""}> ${esc(evName(e.id))}</label>`).join("")}</div></details>`; }
@@ -488,8 +501,8 @@ function render() {
   if (RO()) h += `<div class="card msg">${esc(t("ro").replace("{n}", ([...PEOPLE, ...OTHERS].find((o) => o.id === VIEW) || {}).name || ((OFFICER.perms.users || {})[VIEW] || {}).name || VIEW))}</div>`;
   h += `<div class="msg ${ERR ? "warn" : ""}" id="ws_msg">${esc(ERR)}</div>`;
   if (EDIT) h += formHtml();
-  else if (FULL()) h += todayCard(d) + (sbHot() ? sbCard(d) : "") + evCard() + evnCard(d) + (sbHot() ? "" : sbCard(d)) + tdAllCard() + sharedCard() + peekCard(d) + outboxCard() + colsubCard() + ["proj", "q", "once"].map((k) => (d.items.some((x) => x.k === k && !(k === "once" && (x.date || x.ev))) ? listCard(d, k, { proj: "ws_proj", q: "ws_q", once: "ws_all" }[k], t(k), false, true) : "")).join("") + annCard(d);   // 🚧 / ❓ / 📝 only when they hold something (Sherry 2026-12-15: "these three aren't really needed")
-  else h += todayCard(d) + evCard() + evnCard(d) + sharedCard() + inboxCard() + peekCard(d) + annCard(d) + listCard(d, "once", "ws_all", t("notes"), true);
+  else if (FULL()) h += respCard() + todayCard(d) + (sbHot() ? sbCard(d) : "") + evCard() + evnCard(d) + (sbHot() ? "" : sbCard(d)) + tdAllCard() + sharedCard() + peekCard(d) + outboxCard() + colsubCard() + ["proj", "q", "once"].map((k) => (d.items.some((x) => x.k === k && !(k === "once" && (x.date || x.ev))) ? listCard(d, k, { proj: "ws_proj", q: "ws_q", once: "ws_all" }[k], t(k), false, true) : "")).join("") + annCard(d);   // 🚧 / ❓ / 📝 only when they hold something (Sherry 2026-12-15: "these three aren't really needed")
+  else h += respCard() + todayCard(d) + evCard() + evnCard(d) + sharedCard() + inboxCard() + peekCard(d) + annCard(d) + listCard(d, "once", "ws_all", t("notes"), true);
   root.innerHTML = h; ERR = "";
   /* ▾ every card folds: tap its title. Which ones are folded is remembered on this device only. (Sherry 2026-12-03: the page is long) */
   { const get = () => { try { return JSON.parse(localStorage.getItem("nxs-ws-fold") || "{}") || {}; } catch (e) { return {}; } }, fold = get();
