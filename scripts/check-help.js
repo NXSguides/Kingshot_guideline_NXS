@@ -39,6 +39,7 @@ const FEATURES = [
   ["Events: 🗓️ KvK sign-up — Truegold counts only from Town Center 30", /Truegold only counts when the player's Town Center is level 30 or more \(2026-12-25/, /ev51: "[^"\n]*Truegold only counts for the Day 1 order/],
   ["Events: 🗓️ KvK sign-up — ≈ KvK points column", /the list also has a column "≈ KvK points" \(2026-12-25/, /ev51: "[^\n]*KvK points\\" column is roughly what each backpack is worth/],
   ["Events: 🗓️ KvK sign-up — 🏆 savings ranking", /🏆 Savings ranking\\?" \(2026-12-25/, /ev51: "[^\n]*🏆 Savings ranking lists who has saved the most/],
+  ["Events: 🗓️ KvK sign-up — ➕ other items counted in KvK points", /the other items that give KvK points are entered too, under "➕ Other items"/, /ev51: "[^\n]*➕ Other items in each row takes the rest/],
   ["Events: 🗓️ KvK position sign-up", /🗓️ KVK POSITION SIGN-UP \(2026-12-24/, /{ s: "#kvkCard > summary", k: "ev51" }/],
   ["Events: 📊 resource value vs KvK per point event", /📊 RESOURCE VALUE VS KVK \(2026-12-24/, /{ s: "#todos \.ov-val > summary", k: "ev50" }/],
   ["Events: Alliance Championship rounds as lane-change spans", /🏆 ROUND SPANS \(2026-12-15/, /ev45: "[^\n]*(00:00–11:00)/],
