@@ -1217,31 +1217,50 @@ const LEGION_T = {
 };
 const legionAsked = () => { try { const l = JSON.parse(localStorage.getItem(LEGION_LS)); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
 const legionEvName = (ev) => { const n = LEGION_EV[ev] || ""; return (typeof EVENT_NAMES !== "undefined" && EVENT_NAMES[n] && (EVENT_NAMES[n][currentLang] || EVENT_NAMES[n].en)) || n; };
+/* 👀 Only the plans a visitor asked for are on the board (Sherry 2026-12-25: "沒有想看的就不用露出來 … 說自己是哪個活動的哪個軍團的才可以看到"):
+   the others wait in legionLive, off the board. What was picked is remembered on the device (LEGION_PICK). A wrong answer: the small ⚔️ button
+   on the board asks again. */
+const LEGION_PICK = "nxs-legion-pick-v1";
+let legionLive = [];
+const legionPicked = () => { try { const l = JSON.parse(localStorage.getItem(LEGION_PICK)); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
+function legionShow(list) {
+  try { localStorage.setItem(LEGION_PICK, JSON.stringify([...new Set([...legionPicked(), ...list.map((a) => a.secret)])].slice(-60))); } catch (e) {}
+  const add = list.filter((a) => !announcements.includes(a));
+  legionLive = legionLive.filter((a) => !list.includes(a));
+  if (add.length) { announcements = [...add, ...announcements]; dropExpired(); }
+}
 async function loadLegion() {
   let j = null;
   try { const r = await fetch(LEGION_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}", cache: "no-store" }); j = await r.json(); } catch (e) { return; }
   const list = ((j && j.ok && j.list) || []).filter((x) => x && x.id && x.a && LEGION_EV[x.ev]);
   if (!list.length) return;
+  /* the first visit after 2026-12-25: nothing was remembered as picked before, so whoever already answered is asked once more for the plans that are up */
+  try { if (localStorage.getItem(LEGION_PICK) == null) { const live = new Set(list.map((x) => x.id)); localStorage.setItem(LEGION_LS, JSON.stringify(legionAsked().filter((id) => !live.has(id)))); localStorage.setItem(LEGION_PICK, "[]"); } } catch (e) {}
   for (const x of list) { const a = announcements.find((y) => y.secret === x.id); if (a) a.legion = { ev: x.ev, lg: x.lg || 0 }; }   // already here through its link, or for an officer
-  const add = list.filter((x) => !announcements.some((a) => a.secret === x.id)).map((x) => ({ ...x.a, secret: x.id, images: [], legion: { ev: x.ev, lg: x.lg || 0 } }));
-  if (add.length) {
+  const picked = new Set(legionPicked());
+  const fresh = list.filter((x) => !announcements.some((a) => a.secret === x.id)).map((x) => ({ ...x.a, secret: x.id, images: [], legion: { ev: x.ev, lg: x.lg || 0 } }));
+  legionLive = fresh.filter((a) => !picked.has(a.secret));
+  const add = fresh.filter((a) => picked.has(a.secret));
+  if (add.length || legionLive.length) {
     const keep = announcements[currentAnnIndex];
-    announcements = [...add, ...announcements]; dropExpired();
+    if (add.length) { announcements = [...add, ...announcements]; dropExpired(); }
     const k = keep ? announcements.indexOf(keep) : -1; currentAnnIndex = k >= 0 ? k : 0;
     renderAll();
   }
   legionAsk();
 }
-function legionAsk() {
+function legionAsk(again) {
   if (!langChosen || document.querySelector(".popup-overlay")) return;
-  const asked = new Set(legionAsked());
-  const ev = Object.keys(LEGION_EV).find((e) => announcements.some((a) => a.legion && a.legion.ev === e && !asked.has(a.secret)));
+  const asked = new Set(again ? [] : legionAsked());
+  const pool = again ? legionLive : [...announcements.filter((a) => a.legion), ...legionLive];
+  const ev = Object.keys(LEGION_EV).find((e) => pool.some((a) => a.legion.ev === e && !asked.has(a.secret)));
   if (!ev) return;
-  const items = announcements.filter((a) => a.legion && a.legion.ev === ev).sort((a, b) => a.legion.lg - b.legion.lg);
+  const items = pool.filter((a) => a.legion.ev === ev).sort((a, b) => a.legion.lg - b.legion.lg);
   const done = (open) => {
     try { localStorage.setItem(LEGION_LS, JSON.stringify([...new Set([...legionAsked(), ...items.map((a) => a.secret)])].slice(-60))); } catch (e) {}
     overlay.remove();
-    if (open) goToAnnouncements(announcements.indexOf(open)); else legionAsk();   // the other event, if it has one too
+    if (open) { const l = Array.isArray(open) ? open : [open]; legionShow(l); goToAnnouncements(Math.max(0, announcements.indexOf(l[0]))); }
+    else if (!again) legionAsk();   // the other event, if it has one too
   };
   const lgName = (n) => t(LEGION_T.legion).replace("{n}", n);
   const numbered = items.filter((a) => a.legion.lg > 0), many = new Set(numbered.map((a) => a.legion.lg)).size > 1;
@@ -1250,7 +1269,7 @@ function legionAsk() {
     overlay.innerHTML = `<div class="popup-box"><div class="popup-text"><strong>⚔️ ${escapeHtml(legionEvName(ev))}</strong><br>${escapeHtml(text)}</div><div class="popup-btns">${btns.map((b, i) => `<button type="button" class="${b.alt ? "popup-alt-btn" : "popup-confirm-btn"}" data-i="${i}">${escapeHtml(b.label)}</button>`).join("")}</div></div>`;
     overlay.querySelectorAll("button").forEach((el) => { el.onclick = () => btns[+el.dataset.i].go(); });
   };
-  const second = () => show(t(LEGION_T.sure), [{ label: t(LEGION_T.look), go: () => done(items[0]) }, { label: t(LEGION_T.skip), alt: true, go: () => done(null) }]);
+  const second = () => show(t(LEGION_T.sure), [{ label: t(LEGION_T.look), go: () => done(items) }, { label: t(LEGION_T.skip), alt: true, go: () => done(null) }]);
   if (many) show(t(LEGION_T.which), [...numbered.map((a) => ({ label: lgName(a.legion.lg), go: () => done(a) })), { label: t(LEGION_T.none), alt: true, go: second }]);
   else {
     const a = items.find((x) => !asked.has(x.secret)) || items[0];
@@ -1282,7 +1301,7 @@ function annBodyHtml(a) {
   return `
           <div class="ann-meta">
             <span class="ann-who"><span>${escapeHtml(a.author)}</span><span>${new Date(a.createdAt).toLocaleDateString(HTML_LANG[currentLang] || "en")}</span></span>
-            <span class="ann-acts">${announcements.length > 1 ? ` <button type="button" class="ann-pin${annPinned ? " on" : ""}" onclick="annPinToggle()">${escapeHtml(t(annPinned ? ANN_AUTO : ANN_STAY))}</button>` : ""}${a.secret ? ` <span class="ann-pin" style="cursor:default" aria-hidden="true">${a.legion ? "⚔️" : "🔒"}</span>${annOfficer ? ` <button type="button" class="ann-pin ann-link" onclick="annCopyLink(this,'${String(a.secret).replace(/[^A-Za-z0-9_-]/g, "")}',1)">${escapeHtml(t(ANN_LINK))}</button>` : ""}` : annKey(a) ? ` <button type="button" class="ann-pin ann-link" onclick="annCopyLink(this,'${annKey(a)}')">${escapeHtml(t(ANN_LINK))}</button>` : ""}</span>
+            <span class="ann-acts">${legionLive.length ? ` <button type="button" class="ann-pin" onclick="legionAsk(true)">⚔️ ${escapeHtml(legionEvName(legionLive[0].legion.ev))}</button>` : ""}${announcements.length > 1 ? ` <button type="button" class="ann-pin${annPinned ? " on" : ""}" onclick="annPinToggle()">${escapeHtml(t(annPinned ? ANN_AUTO : ANN_STAY))}</button>` : ""}${a.secret ? ` <span class="ann-pin" style="cursor:default" aria-hidden="true">${a.legion ? "⚔️" : "🔒"}</span>${annOfficer ? ` <button type="button" class="ann-pin ann-link" onclick="annCopyLink(this,'${String(a.secret).replace(/[^A-Za-z0-9_-]/g, "")}',1)">${escapeHtml(t(ANN_LINK))}</button>` : ""}` : annKey(a) ? ` <button type="button" class="ann-pin ann-link" onclick="annCopyLink(this,'${annKey(a)}')">${escapeHtml(t(ANN_LINK))}</button>` : ""}</span>
           </div>
           ${a.style && typeof annThemeHtml === "function"   /* 📜 scroll / theme look (js/ann-themes.js): the paper grows with the text */
             ? annThemeHtml(a.style, a.title ? escapeHtml(annLabel(a)) : "", `<div class="ann-text" dir="auto">${body.replace(/\n[ \t]*\n\s*/g, "<span class=\"sc2-gap\"></span>")}</div>${imgs}`)
