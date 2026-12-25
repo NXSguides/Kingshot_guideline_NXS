@@ -1245,7 +1245,7 @@ function legionAsk() {
   };
   const lgName = (n) => t(LEGION_T.legion).replace("{n}", n);
   const numbered = items.filter((a) => a.legion.lg > 0), many = new Set(numbered.map((a) => a.legion.lg)).size > 1;
-  const overlay = document.createElement("div"); overlay.className = "popup-overlay";
+  const overlay = document.createElement("div"); overlay.className = "popup-overlay"; overlay.dataset.plain = "1";   // a plain question: Little Sparrow's All Out gag is only for the All Out pop-up (Sherry 2026-12-25)
   const show = (text, btns) => {
     overlay.innerHTML = `<div class="popup-box"><div class="popup-text"><strong>⚔️ ${escapeHtml(legionEvName(ev))}</strong><br>${escapeHtml(text)}</div><div class="popup-btns">${btns.map((b, i) => `<button type="button" class="${b.alt ? "popup-alt-btn" : "popup-confirm-btn"}" data-i="${i}">${escapeHtml(b.label)}</button>`).join("")}</div></div>`;
     overlay.querySelectorAll("button").forEach((el) => { el.onclick = () => btns[+el.dataset.i].go(); });

@@ -2862,6 +2862,7 @@
     setTimeout(() => { preload("fly"); preload("hurt"); }, 1200);   // fetched early, so the gag never has to wait for its clip
     const seePopup = () => {
       const ov = document.querySelector(".popup-overlay"); if (!ov || ov.spSeen || ov.querySelector(".sp-gag")) return; ov.spSeen = true;
+      if (ov.dataset.plain) return;   // ⚔️ "which Legion are you in?" is just a question: no bird flying in, no All Out thought
       // the regular sparrow just waits at its perch, behind the pop-up's dimmed backdrop, until it's called after the jump
       try { gagIn(ov); } catch (e) {}
       if (popupCut) popupCut();   // the regular sparrow drops whatever it was saying; it starts over after the jump
