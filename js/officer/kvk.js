@@ -12,7 +12,7 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const PUB = "https://2189kvk-signup.pages.dev";   // the Pages front (kvk-pages/_worker.js → Worker /kvk via a service binding); AUTH_API + "/kvk" still works too
 const T = {
   en: { t: "🗓️ KvK position sign-up", intro: "Players fill a separate page (English, no link to this site). Everything stays on our server.", link: "Sign-up page", copy: "📋 Copy link", copied: "Copied",
-    open: "Open", closed: "Closed", until: "Closes at (UTC)", days: "KvK prep dates shown on the page", saveCfg: "💾 Save", reload: "↻ Reload", zip: "⬇️ All screenshots (zip)", zipping: "Packing {n} / {t}…",
+    open: "Open", closed: "Closed", until: "Closes at (UTC)", days: "KvK prep dates shown on the page", saveCfg: "💾 Save", reload: "↻ Reload", zip: "⬇️ Screenshots not read yet ({n}) (zip)", zipAll: "All (zip)", zipping: "Packing {n} / {t}…",
     clear: "🧹 Delete everything", clearQ: "Delete every sign-up and screenshot? Press again to confirm.", n: "{n} signed up", none: "No sign-ups yet.",
     cols: ["Name", "ID", "Alliance", "Day 1 building", "General per day (1 / 2 / 4)", "Read from the screenshots (days · Truegold)", "Online (½ h) 1 / 2 / 4", "≈ KvK points", ""],
     gt: "General", c: "Constr.", r: "Research", tr: "Training", tg: "Truegold", yes: "Yes", no: "No", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "Delete? Press again.", again: "sent {n}×",
@@ -23,7 +23,7 @@ const T = {
     score1: "{d} days + {tg} Truegold", scoreD: "{d} days", got: "Slots", miss: "No free slot in their online times", skip: "Not ranked", free: "open",
     whyB: "no building to upgrade", whyV: "screenshots not read yet", whyH: "no online time", whyD: "nothing to use on this day", list: "Appointment list (UTC)", err: "Error: {e}", load: "Loading…", saved: "Saved." },
   zh: { t: "🗓️ KvK 職位報名", intro: "玩家在另一個頁面填寫（英文，沒有連到本站）。資料只存在我們的伺服器。", link: "報名頁", copy: "📋 複製連結", copied: "已複製",
-    open: "開放", closed: "關閉", until: "截止時間（UTC）", days: "頁面上顯示的 KvK 備戰日期", saveCfg: "💾 儲存", reload: "↻ 重新載入", zip: "⬇️ 全部截圖（zip）", zipping: "打包中 {n} / {t}…",
+    open: "開放", closed: "關閉", until: "截止時間（UTC）", days: "頁面上顯示的 KvK 備戰日期", saveCfg: "💾 儲存", reload: "↻ 重新載入", zip: "⬇️ 還沒讀的截圖（{n} 人）（zip）", zipAll: "全部（zip）", zipping: "打包中 {n} / {t}…",
     clear: "🧹 全部刪除", clearQ: "刪除所有報名和截圖？再按一次確認。", n: "{n} 人報名", none: "還沒有人報名。",
     cols: ["名字", "ID", "聯盟", "第 1 天有建築要升", "通用加速分配（第 1 / 2 / 4 天）", "截圖讀到的（天數 · 黃金）", "上線（半小時數）1 / 2 / 4", "≈ KvK 積分", ""],
     gt: "通用", c: "建造", r: "研究", tr: "訓練", tg: "黃金", yes: "有", no: "沒有", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "刪除？再按一次。", again: "送了 {n} 次",
@@ -34,7 +34,7 @@ const T = {
     score1: "{d} 天 + 黃金 {tg}", scoreD: "{d} 天", got: "時段", miss: "上線時段都被排滿", skip: "不排", free: "開放",
     whyB: "沒有建築要升", whyV: "截圖還沒讀", whyH: "沒填上線時間", whyD: "這一天沒有可用的加速", list: "任命清單（UTC）", err: "錯誤：{e}", load: "載入中…", saved: "已儲存。" },
   pt: { t: "🗓️ Inscrição para cargos do KvK", intro: "Os jogadores preenchem uma página separada (em inglês, sem link para este site). Tudo fica no nosso servidor.", link: "Página de inscrição", copy: "📋 Copiar link", copied: "Copiado",
-    open: "Aberta", closed: "Fechada", until: "Fecha em (UTC)", days: "Datas da preparação do KvK mostradas na página", saveCfg: "💾 Salvar", reload: "↻ Recarregar", zip: "⬇️ Todos os prints (zip)", zipping: "Empacotando {n} / {t}…",
+    open: "Aberta", closed: "Fechada", until: "Fecha em (UTC)", days: "Datas da preparação do KvK mostradas na página", saveCfg: "💾 Salvar", reload: "↻ Recarregar", zip: "⬇️ Prints ainda não lidos ({n}) (zip)", zipAll: "Todos (zip)", zipping: "Empacotando {n} / {t}…",
     clear: "🧹 Apagar tudo", clearQ: "Apagar todas as inscrições e prints? Toque de novo para confirmar.", n: "{n} inscritos", none: "Nenhuma inscrição ainda.",
     cols: ["Nome", "ID", "Aliança", "Construção no Dia 1", "Geral por dia (1 / 2 / 4)", "Lido dos prints (dias · Adamante)", "Online (½ h) 1 / 2 / 4", "≈ Pontos de KvK", ""],
     gt: "Geral", c: "Constr.", r: "Pesquisa", tr: "Treino", tg: "Adamante", yes: "Sim", no: "Não", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "Apagar? Toque de novo.", again: "enviou {n}×",
@@ -45,7 +45,7 @@ const T = {
     score1: "{d} dias + {tg} Adamante", scoreD: "{d} dias", got: "Horários", miss: "Sem horário livre quando está online", skip: "Fora da escala", free: "livre",
     whyB: "nada para construir", whyV: "prints ainda não lidos", whyH: "sem horário online", whyD: "nada para usar neste dia", list: "Lista de nomeação (UTC)", err: "Erro: {e}", load: "Carregando…", saved: "Salvo." },
   ar: { t: "🗓️ التسجيل لمناصب KvK", intro: "يملأ اللاعبون صفحة منفصلة (بالإنجليزية، بلا رابط إلى هذا الموقع). كل شيء يبقى على خادمنا.", link: "صفحة التسجيل", copy: "📋 نسخ الرابط", copied: "تم النسخ",
-    open: "مفتوح", closed: "مغلق", until: "يغلق في (UTC)", days: "تواريخ تحضير KvK الظاهرة في الصفحة", saveCfg: "💾 حفظ", reload: "↻ إعادة تحميل", zip: "⬇️ كل اللقطات (zip)", zipping: "جارٍ التجميع {n} / {t}…",
+    open: "مفتوح", closed: "مغلق", until: "يغلق في (UTC)", days: "تواريخ تحضير KvK الظاهرة في الصفحة", saveCfg: "💾 حفظ", reload: "↻ إعادة تحميل", zip: "⬇️ اللقطات غير المقروءة ({n}) (zip)", zipAll: "الكل (zip)", zipping: "جارٍ التجميع {n} / {t}…",
     clear: "🧹 حذف الكل", clearQ: "حذف كل التسجيلات واللقطات؟ اضغط مرة أخرى للتأكيد.", n: "{n} مسجلين", none: "لا تسجيلات بعد.",
     cols: ["الاسم", "المعرّف", "التحالف", "مبنى لليوم 1", "العام لكل يوم (1 / 2 / 4)", "المقروء من اللقطات (أيام · ذهب خالص)", "متصل (½ س) 1 / 2 / 4", "≈ نقاط KvK", ""],
     gt: "عام", c: "بناء", r: "بحث", tr: "تدريب", tg: "الذهب الخالص", yes: "نعم", no: "لا", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "حذف؟ اضغط مرة أخرى.", again: "أرسل {n} مرة",
@@ -56,7 +56,7 @@ const T = {
     score1: "{d} أيام + {tg} ذهب خالص", scoreD: "{d} أيام", got: "الخانات", miss: "لا خانة فارغة في أوقات اتصاله", skip: "خارج الترتيب", free: "مفتوح",
     whyB: "لا مبنى للترقية", whyV: "اللقطات لم تُقرأ بعد", whyH: "بلا وقت اتصال", whyD: "لا شيء لاستخدامه في هذا اليوم", list: "قائمة التعيين (UTC)", err: "خطأ: {e}", load: "جارٍ التحميل…", saved: "تم الحفظ." },
   ko: { t: "🗓️ KvK 관직 신청", intro: "플레이어는 별도 페이지(영어, 이 사이트 링크 없음)에서 신청해. 모든 자료는 우리 서버에만 있어.", link: "신청 페이지", copy: "📋 링크 복사", copied: "복사했어",
-    open: "열림", closed: "닫힘", until: "마감 (UTC)", days: "페이지에 표시할 KvK 준비 날짜", saveCfg: "💾 저장", reload: "↻ 새로고침", zip: "⬇️ 스크린샷 전부 (zip)", zipping: "묶는 중 {n} / {t}…",
+    open: "열림", closed: "닫힘", until: "마감 (UTC)", days: "페이지에 표시할 KvK 준비 날짜", saveCfg: "💾 저장", reload: "↻ 새로고침", zip: "⬇️ 아직 안 읽은 스크린샷 ({n}) (zip)", zipAll: "전부 (zip)", zipping: "묶는 중 {n} / {t}…",
     clear: "🧹 전부 삭제", clearQ: "신청과 스크린샷을 전부 삭제할까? 한 번 더 누르면 삭제돼.", n: "{n}명 신청", none: "아직 신청이 없어.",
     cols: ["이름", "ID", "연맹", "1일차 건물", "공용 가속 배분 (1 / 2 / 4일차)", "스크린샷에서 읽은 값 (일 · 순금)", "접속 (30분) 1 / 2 / 4", "≈ KvK 점수", ""],
     gt: "공용", c: "건설", r: "연구", tr: "훈련", tg: "순금", yes: "있음", no: "없음", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "삭제? 한 번 더.", again: "{n}번 보냄",
@@ -249,7 +249,7 @@ function draw() {
       <label>${esc(t("until"))}<br><input class="inp" type="datetime-local" id="kvUntil" value="${esc(untilVal)}"></label>
       <label>${esc(t("days"))}<br><input class="inp" id="kvDays" maxlength="40" value="${esc(c.days || "")}"></label>
       <button class="btn primary small" id="kvCfg">${esc(t("saveCfg"))}</button></div>` : ""}
-    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn small" id="kvReload">${esc(t("reload"))}</button><button class="btn small" id="kvZip"${L && L.length ? "" : " disabled"}>${esc(t("zip"))}</button>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn small" id="kvReload">${esc(t("reload"))}</button><button class="btn small" id="kvZip"${L && L.some((e) => !e.v) ? "" : " disabled"}>${esc(t("zip", { n: String((L || []).filter((e) => !e.v).length) }))}</button><button class="btn small" id="kvZipAll"${L && L.length ? "" : " disabled"}>${esc(t("zipAll"))}</button>
       ${ed && OFFICER.isAdmin && OFFICER.isAdmin() ? `<button class="btn small" id="kvClear">${esc(S.clearArm ? t("clearQ") : t("clear"))}</button>` : ""}</div>
     <div class="msg" id="kvMsg">${esc(S.msg)}</div>
     ${L ? (L.length ? `<div class="muted" style="margin:6px 0">${esc(t("n", { n: L.length }))}</div><div style="overflow-x:auto"><table class="tbl"><thead><tr>${t("cols").map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${L.map(rowHtml).join("")}</tbody></table></div>` : `<p class="muted">${esc(t("none"))}</p>`) : ""}
@@ -275,8 +275,10 @@ function zipBlob(files) {
   return new Blob([...parts, ...cen, le(0x06054b50, 4), le(0, 2), le(0, 2), le(files.length, 2), le(files.length, 2), le(csz, 4), le(off, 4), le(0, 2)], { type: "application/zip" });
 }
 const durl2bytes = (u) => { const b = atob(u.split(",")[1] || ""); const a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; };
-async function doZip() {
-  const L = S.list || [], jobs = []; L.forEach((e) => { for (let i = 0; i < (e.n || 0); i++) if ((e.up || 0) & (1 << i)) jobs.push([e, i]); });
+/* by default only the people whose numbers are not in yet (Sherry 2026-12-25: the same screenshots should not be fetched again and again); someone who sends the form again
+   has their numbers cleared by the Worker, so they come back into this download by themselves. all = everyone. */
+async function doZip(all) {
+  const L = (S.list || []).filter((e) => all || !e.v), jobs = []; L.forEach((e) => { for (let i = 0; i < (e.n || 0); i++) if ((e.up || 0) & (1 << i)) jobs.push([e, i]); });
   const files = [{ name: "list.json", data: new TextEncoder().encode(JSON.stringify(L.map((e) => ({ pid: e.pid, name: e.name, ally: e.ally === "Other" ? e.ally2 || "Other" : e.ally, b1: e.b1, g: e.g, h: e.h, n: e.n, note: e.note || "", v: e.v || null })), null, 1)) }];
   let n = 0;
   for (const [e, i] of jobs) { n++; const m = $("kvMsg"); if (m) m.textContent = t("zipping", { n, t: jobs.length });
@@ -298,6 +300,7 @@ document.addEventListener("click", async (ev) => {
   if (id === "kvCopy") { try { await navigator.clipboard.writeText(PUB); b.textContent = t("copied"); } catch (e) {} return; }
   if (id === "kvCfg") return run(async () => { const u = $("kvUntil").value; const j = await api("cfg", { open: $("kvOpen").checked, until: u ? Date.parse(u + ":00Z") : 0, days: $("kvDays").value }); S.cfg = j.cfg; S.msg = t("saved"); });
   if (id === "kvZip") { b.disabled = true; return doZip(); }
+  if (id === "kvZipAll") { b.disabled = true; return doZip(true); }
   if (id === "kvClear") { if (!S.clearArm) { S.clearArm = true; return draw(); } S.clearArm = false; return run(async () => { const j = await api("clear"); S.list = j.list; S.plan = null; }); }
   if (id === "kvTc") return void tcLoad(true);
   if (id === "kvImpGo") return run(async () => { const items = parseImport($("kvImp").value); const j = await api("vals", { items }); S.list = j.list; S.msg = t("impOk", { n: j.n }); });
