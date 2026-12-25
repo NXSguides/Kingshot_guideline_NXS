@@ -311,9 +311,9 @@ function todayCard(d) {
   const cal = runsOf(today - 40 * DAY, today + 15 * DAY).filter((r) => MYEV2().includes(r.k) && r.en > today).flatMap((r) => todosOn(r, today).map((x) => ({ cal: x, r, at: x.at })));
   const all = [...due, ...cal].sort((a, b) => (a.at || "99") < (b.at || "99") ? -1 : (a.at || "99") > (b.at || "99") ? 1 : 0);
   const row = (x) => { const it = x.it, on = isDone(d, x);
-    return `<div class="ws-it${on ? " done" : ""}"><label class="ws-row" style="flex:1;border:0;padding:0"><input type="checkbox" data-tick="${esc(x.key || "")}" data-id="${esc(it.id)}"${on ? " checked" : ""}><span class="ws-tx">${x.at ? `<b>${esc(x.at)}</b> ` : ""}${it.k === "once" ? (on && it.cp ? alTag(it) + esc(cpLines(it)[0] || "") : noteTx(it)) : esc(it.text)}${it.k === "event" || (it.k === "once" && it.ev) ? ` <span class="muted">· ${esc(evName(it.ev))}</span>` : ""}${x.late ? ` <span class="ws-late">${esc(t("late"))} ${esc(it.date.slice(5))}</span>` : ""}${it.note ? `<small>${esc(it.note)}</small>` : ""}</span></label><span class="ws-bt"><button type="button" class="btn small" data-edit="${esc(it.id)}">${t("edit")}</button></span></div>`; };
+    return `<div class="ws-it${on ? " done" : ""}"><label class="ws-row" style="flex:1;border:0;padding:0"><input type="checkbox" data-tick="${esc(x.key || "")}" data-id="${esc(it.id)}"${on ? " checked" : ""}${RO() ? " disabled" : ""}><span class="ws-tx">${x.at ? `<b>${esc(x.at)}</b> ` : ""}${it.k === "once" ? (on && it.cp ? alTag(it) + esc(cpLines(it)[0] || "") : noteTx(it)) : esc(it.text)}${it.k === "event" || (it.k === "once" && it.ev) ? ` <span class="muted">· ${esc(evName(it.ev))}</span>` : ""}${x.late ? ` <span class="ws-late">${esc(t("late"))} ${esc(it.date.slice(5))}</span>` : ""}${it.note ? `<small>${esc(it.note)}</small>` : ""}</span></label><span class="ws-bt">${RO() ? "" : `<button type="button" class="btn small" data-edit="${esc(it.id)}">${t("edit")}</button>`}</span></div>`; };
   return `<div class="card" id="ws_today"><h2>${esc(t("todayC"))} · ${esc(md(today))} <span class="muted" style="font-weight:400">(${esc(t("utc"))})</span></h2>${all.length ? all.map((x) => (x.cal ? `<div class="ws-it">${evTask(x.cal, "📅 " + evName(x.r.k))}</div>` : row(x))).join("") : `<div class="muted">${esc(t("none"))}</div>`}
-    <div class="row" style="margin-top:8px"><button type="button" class="btn small" id="ws_rep">${esc(t("rep"))}</button></div></div>`;
+    ${FULL() ? `<div class="row" style="margin-top:8px"><button type="button" class="btn small" id="ws_rep">${esc(t("rep"))}</button></div>` : ""}</div>`;
 }
 /* one simple list of a kind: tick, quick add, edit, delete */
 /* 🏯 Sanctuary Battle sign-up (Sherry 2026-12-02): she taps what we signed up for and the hours of each, and copies a short message;
@@ -489,7 +489,7 @@ function render() {
   h += `<div class="msg ${ERR ? "warn" : ""}" id="ws_msg">${esc(ERR)}</div>`;
   if (EDIT) h += formHtml();
   else if (FULL()) h += todayCard(d) + (sbHot() ? sbCard(d) : "") + evCard() + evnCard(d) + (sbHot() ? "" : sbCard(d)) + tdAllCard() + sharedCard() + peekCard(d) + outboxCard() + colsubCard() + ["proj", "q", "once"].map((k) => (d.items.some((x) => x.k === k && !(k === "once" && (x.date || x.ev))) ? listCard(d, k, { proj: "ws_proj", q: "ws_q", once: "ws_all" }[k], t(k), false, true) : "")).join("") + annCard(d);   // 🚧 / ❓ / 📝 only when they hold something (Sherry 2026-12-15: "these three aren't really needed")
-  else h += evCard() + evnCard(d) + sharedCard() + inboxCard() + peekCard(d) + annCard(d) + listCard(d, "once", "ws_all", t("notes"), true);
+  else h += todayCard(d) + evCard() + evnCard(d) + sharedCard() + inboxCard() + peekCard(d) + annCard(d) + listCard(d, "once", "ws_all", t("notes"), true);
   root.innerHTML = h; ERR = "";
   /* ▾ every card folds: tap its title. Which ones are folded is remembered on this device only. (Sherry 2026-12-03: the page is long) */
   { const get = () => { try { return JSON.parse(localStorage.getItem("nxs-ws-fold") || "{}") || {}; } catch (e) { return {}; } }, fold = get();

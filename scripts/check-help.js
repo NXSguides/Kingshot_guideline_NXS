@@ -144,6 +144,7 @@ const FEATURES = [
   ["Workspace: 📝 notes under an event + 📋 text to copy", /📝 Notes can be put under one event \("Show under an event"\)/, /Edit a note to put it under an event/],
   ["Workspace: 👁️ Preview as shows that person's own workspace (read only)", /Preview as \(👥\) for someone, the 🗂️ My workspace tab shows that person's own page/, /Their 🗂️ My workspace shows as they see it \(read only\)/],
   ["Workspace 🔮 Sneak peek card (official event previews)", /🔮 Sneak peek \(on everyone's page since 2026-12-02/, /\{ s: "#ws_peek", k: "ws06" \}/],
+  ["Workspace: ✅ Today card on everyone's page", /✅ Today \(top card on everyone's page since 2026-12-25/, /{ s: "#ws_today", k: "ws16" }/],
   ["My workspace tab (🗂️ private page per admin)", /🗂️ MY WORKSPACE \(我的工作區/, /ws: \[\{ s: "#ws_title", k: "ws01" \}/],
   ["Guide notes tab (📺 research)", /📺 GUIDE NOTES \(🔬 Research sub-tab/, /gn: \[\{ s: "#gn_title", k: "gn01" \}\]/],
   ["📺 From guide videos cards on research pages", /📺 From guide videos card \(added 2026-11-12/, /Most research pages also have a 📺 From guide videos card/],
