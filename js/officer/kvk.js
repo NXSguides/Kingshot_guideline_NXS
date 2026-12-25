@@ -21,7 +21,7 @@ const T = {
     planH: "📋 Schedule", minD: "At least {x} days to be ranked", per: "One slot holds up to {x} days (0 = no limit)", cap: "At most {x} slots a person", run: "Make the schedule", dl: "⬇️ Download schedule (all 3 days, CSV / Excel)", dlCols: ["Day","Position","Time (UTC)","Name","Player ID","Alliance"],
     dayT: ["Day 1 · Chief Minister · Construction", "Day 2 · Chief Minister · Research", "Day 4 · Noble Advisor · Training"],
     score1: "{d} days + {tg} Truegold", scoreD: "{d} days", got: "Slots", miss: "No free slot in their online times", skip: "Not ranked", free: "open",
-    whyB: "no building to upgrade", whyV: "screenshots not read yet", whyH: "no online time", whyD: "under the minimum", list: "Appointment list (UTC)", err: "Error: {e}", load: "Loading…", saved: "Saved." },
+    whyB: "no building to upgrade", whyV: "screenshots not read yet", whyH: "no online time", whyD: "nothing to use on this day", list: "Appointment list (UTC)", err: "Error: {e}", load: "Loading…", saved: "Saved." },
   zh: { t: "🗓️ KvK 職位報名", intro: "玩家在另一個頁面填寫（英文，沒有連到本站）。資料只存在我們的伺服器。", link: "報名頁", copy: "📋 複製連結", copied: "已複製",
     open: "開放", closed: "關閉", until: "截止時間（UTC）", days: "頁面上顯示的 KvK 備戰日期", saveCfg: "💾 儲存", reload: "↻ 重新載入", zip: "⬇️ 全部截圖（zip）", zipping: "打包中 {n} / {t}…",
     clear: "🧹 全部刪除", clearQ: "刪除所有報名和截圖？再按一次確認。", n: "{n} 人報名", none: "還沒有人報名。",
@@ -32,7 +32,7 @@ const T = {
     planH: "📋 排班", minD: "至少 {x} 天才排", per: "一個時段最多用掉 {x} 天（0 = 不限）", cap: "每人最多 {x} 個時段", run: "排班", dl: "⬇️ 下載班表（3 天，CSV／Excel 可開）", dlCols: ["天","職位","時間（UTC）","名字","玩家 ID","聯盟"],
     dayT: ["第 1 天 · 總理大臣 · 建造", "第 2 天 · 總理大臣 · 研究", "第 4 天 · 參謀長 · 訓練"],
     score1: "{d} 天 + 黃金 {tg}", scoreD: "{d} 天", got: "時段", miss: "上線時段都被排滿", skip: "不排", free: "開放",
-    whyB: "沒有建築要升", whyV: "截圖還沒讀", whyH: "沒填上線時間", whyD: "不到門檻", list: "任命清單（UTC）", err: "錯誤：{e}", load: "載入中…", saved: "已儲存。" },
+    whyB: "沒有建築要升", whyV: "截圖還沒讀", whyH: "沒填上線時間", whyD: "這一天沒有可用的加速", list: "任命清單（UTC）", err: "錯誤：{e}", load: "載入中…", saved: "已儲存。" },
   pt: { t: "🗓️ Inscrição para cargos do KvK", intro: "Os jogadores preenchem uma página separada (em inglês, sem link para este site). Tudo fica no nosso servidor.", link: "Página de inscrição", copy: "📋 Copiar link", copied: "Copiado",
     open: "Aberta", closed: "Fechada", until: "Fecha em (UTC)", days: "Datas da preparação do KvK mostradas na página", saveCfg: "💾 Salvar", reload: "↻ Recarregar", zip: "⬇️ Todos os prints (zip)", zipping: "Empacotando {n} / {t}…",
     clear: "🧹 Apagar tudo", clearQ: "Apagar todas as inscrições e prints? Toque de novo para confirmar.", n: "{n} inscritos", none: "Nenhuma inscrição ainda.",
@@ -43,7 +43,7 @@ const T = {
     planH: "📋 Escala", minD: "Pelo menos {x} dias para entrar", per: "Um horário comporta até {x} dias (0 = sem limite)", cap: "No máximo {x} horários por pessoa", run: "Montar a escala", dl: "⬇️ Baixar escala (3 dias, CSV / Excel)", dlCols: ["Dia","Cargo","Horário (UTC)","Nome","ID","Aliança"],
     dayT: ["Dia 1 · Chief Minister · Construção", "Dia 2 · Chief Minister · Pesquisa", "Dia 4 · Noble Advisor · Treino"],
     score1: "{d} dias + {tg} Adamante", scoreD: "{d} dias", got: "Horários", miss: "Sem horário livre quando está online", skip: "Fora da escala", free: "livre",
-    whyB: "nada para construir", whyV: "prints ainda não lidos", whyH: "sem horário online", whyD: "abaixo do mínimo", list: "Lista de nomeação (UTC)", err: "Erro: {e}", load: "Carregando…", saved: "Salvo." },
+    whyB: "nada para construir", whyV: "prints ainda não lidos", whyH: "sem horário online", whyD: "nada para usar neste dia", list: "Lista de nomeação (UTC)", err: "Erro: {e}", load: "Carregando…", saved: "Salvo." },
   ar: { t: "🗓️ التسجيل لمناصب KvK", intro: "يملأ اللاعبون صفحة منفصلة (بالإنجليزية، بلا رابط إلى هذا الموقع). كل شيء يبقى على خادمنا.", link: "صفحة التسجيل", copy: "📋 نسخ الرابط", copied: "تم النسخ",
     open: "مفتوح", closed: "مغلق", until: "يغلق في (UTC)", days: "تواريخ تحضير KvK الظاهرة في الصفحة", saveCfg: "💾 حفظ", reload: "↻ إعادة تحميل", zip: "⬇️ كل اللقطات (zip)", zipping: "جارٍ التجميع {n} / {t}…",
     clear: "🧹 حذف الكل", clearQ: "حذف كل التسجيلات واللقطات؟ اضغط مرة أخرى للتأكيد.", n: "{n} مسجلين", none: "لا تسجيلات بعد.",
@@ -54,7 +54,7 @@ const T = {
     planH: "📋 الجدول", minD: "على الأقل {x} أيام للترتيب", per: "الخانة الواحدة تتسع حتى {x} أيام (0 = بلا حد)", cap: "على الأكثر {x} خانات للشخص", run: "إعداد الجدول", dl: "⬇️ تنزيل الجدول (3 أيام، CSV / Excel)", dlCols: ["اليوم","المنصب","الوقت (UTC)","الاسم","المعرّف","التحالف"],
     dayT: ["اليوم 1 · Chief Minister · البناء", "اليوم 2 · Chief Minister · البحث", "اليوم 4 · Noble Advisor · التدريب"],
     score1: "{d} أيام + {tg} ذهب خالص", scoreD: "{d} أيام", got: "الخانات", miss: "لا خانة فارغة في أوقات اتصاله", skip: "خارج الترتيب", free: "مفتوح",
-    whyB: "لا مبنى للترقية", whyV: "اللقطات لم تُقرأ بعد", whyH: "بلا وقت اتصال", whyD: "أقل من الحد", list: "قائمة التعيين (UTC)", err: "خطأ: {e}", load: "جارٍ التحميل…", saved: "تم الحفظ." },
+    whyB: "لا مبنى للترقية", whyV: "اللقطات لم تُقرأ بعد", whyH: "بلا وقت اتصال", whyD: "لا شيء لاستخدامه في هذا اليوم", list: "قائمة التعيين (UTC)", err: "خطأ: {e}", load: "جارٍ التحميل…", saved: "تم الحفظ." },
   ko: { t: "🗓️ KvK 관직 신청", intro: "플레이어는 별도 페이지(영어, 이 사이트 링크 없음)에서 신청해. 모든 자료는 우리 서버에만 있어.", link: "신청 페이지", copy: "📋 링크 복사", copied: "복사했어",
     open: "열림", closed: "닫힘", until: "마감 (UTC)", days: "페이지에 표시할 KvK 준비 날짜", saveCfg: "💾 저장", reload: "↻ 새로고침", zip: "⬇️ 스크린샷 전부 (zip)", zipping: "묶는 중 {n} / {t}…",
     clear: "🧹 전부 삭제", clearQ: "신청과 스크린샷을 전부 삭제할까? 한 번 더 누르면 삭제돼.", n: "{n}명 신청", none: "아직 신청이 없어.",
@@ -65,7 +65,7 @@ const T = {
     planH: "📋 배치", minD: "최소 {x}일 이상만 배치", per: "한 칸에 최대 {x}일 (0 = 제한 없음)", cap: "1인 최대 {x}칸", run: "배치 만들기", dl: "⬇️ 배치표 받기 (3일, CSV / Excel)", dlCols: ["일차","관직","시간 (UTC)","이름","ID","연맹"],
     dayT: ["1일차 · 총리대신 · 건설", "2일차 · 총리대신 · 연구", "4일차 · 참모장 · 훈련"],
     score1: "{d}일 + 순금 {tg}", scoreD: "{d}일", got: "칸", miss: "접속 시간에 빈 칸 없음", skip: "배치 안 함", free: "비어 있음",
-    whyB: "올릴 건물 없음", whyV: "스크린샷 아직 안 읽음", whyH: "접속 시간 없음", whyD: "기준 미달", list: "임명 목록 (UTC)", err: "오류: {e}", load: "불러오는 중…", saved: "저장했어." },
+    whyB: "올릴 건물 없음", whyV: "스크린샷 아직 안 읽음", whyH: "접속 시간 없음", whyD: "이 날 쓸 가속 없음", list: "임명 목록 (UTC)", err: "오류: {e}", load: "불러오는 중…", saved: "저장했어." },
 };
 let lang = OFFICER.lang || "en";
 const t = (k, v = {}) => { const s = (T[lang] || T.en)[k] ?? T.en[k]; return typeof s === "string" ? s.replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "") : s; };
@@ -112,7 +112,7 @@ async function tcLoad(force) {
 /* what each person spends on a day: Day 1 = (Construction + General for Day 1) days + Truegold, Day 2 = Research + General, Day 4 = Training + General */
 function spend(e, D, i) { const v = e.v; if (!v) return null; return (+v[D.k] || 0) + (+(e.g && e.g[i]) || 0); }
 function plan() {
-  const { min, per, cap } = S.set, out = [];
+  const cap = 1, out = [];   // whoever has more goes first, no minimum, and one slot per person per day (Sherry 2026-12-25)
   DAYS.forEach((D, di) => {
     const cands = [], skip = [];
     for (const e of S.list) {
@@ -120,9 +120,11 @@ function plan() {
       if (D.d === 1 && !e.b1) { skip.push([e, t("whyB")]); continue; }
       if (!e.v) { skip.push([e, t("whyV")]); continue; }
       if (!av.length) { skip.push([e, t("whyH")]); continue; }
-      const days = spend(e, D, di); if (days < min || days <= 0) { skip.push([e, t("whyD")]); continue; }
-      const score = D.d === 1 ? days * 1440 * 30 + (tgOk(e) ? (+e.v.tg || 0) * 2000 : 0) : days;   // Day 1: both in KvK points (speedup 30 / min, Truegold 2,000); Truegold only from Town Center 30
-      const need = per > 0 ? Math.min(cap, Math.max(1, Math.ceil(days / per))) : 1;
+      const days = spend(e, D, di);
+      // Day 1: both in KvK points (speedup 30 / min, Truegold 2,000); Truegold only from Town Center 30
+      const score = D.d === 1 ? days * 1440 * 30 + (tgOk(e) ? (+e.v.tg || 0) * 2000 : 0) : days;
+      if (!(score > 0)) { skip.push([e, t("whyD")]); continue; }
+      const need = 1;
       cands.push({ e, av, days, score, need, got: [] });
     }
     cands.sort((a, b) => b.score - a.score);
@@ -182,9 +184,6 @@ function draw() {
     ${ed && L && L.length ? `<div class="row" style="margin-top:8px"><button class="btn small" id="kvTc">${esc(t("tcRe"))}</button></div>` : ""}
     ${ed && L && L.length ? `<details style="margin-top:10px"><summary>${esc(t("impH"))}</summary><div class="muted" style="font-size:12.5px;margin:4px 0">${esc(t("impNote"))}</div><textarea class="inp" id="kvImp" style="width:100%;min-height:90px;box-sizing:border-box"></textarea><button class="btn small" id="kvImpGo">${esc(t("imp"))}</button></details>` : ""}
     ${L && L.length ? `<h3 style="margin:14px 0 6px">${esc(t("planH"))}</h3><div class="row" style="gap:10px;flex-wrap:wrap;align-items:center;font-size:13px">
-      <label>${t("minD", { x: `<input class="inp" id="kvMin" type="number" min="0" step="0.5" value="${S.set.min}" style="width:64px">` })}</label>
-      <label>${t("per", { x: `<input class="inp" id="kvPer" type="number" min="0" step="1" value="${S.set.per}" style="width:64px">` })}</label>
-      <label>${t("cap", { x: `<input class="inp" id="kvCap" type="number" min="1" max="6" value="${S.set.cap}" style="width:56px">` })}</label>
       <button class="btn primary small" id="kvRun">${esc(t("run"))}</button></div>${planHtml()}` : ""}`;
 }
 /* a plain .zip (stored, no compression — JPEGs don't shrink) of every screenshot plus list.json (names / IDs / answers), made in the browser */
@@ -227,7 +226,7 @@ document.addEventListener("click", async (ev) => {
   if (id === "kvClear") { if (!S.clearArm) { S.clearArm = true; return draw(); } S.clearArm = false; return run(async () => { const j = await api("clear"); S.list = j.list; S.plan = null; }); }
   if (id === "kvTc") return void tcLoad(true);
   if (id === "kvImpGo") return run(async () => { const items = parseImport($("kvImp").value); const j = await api("vals", { items }); S.list = j.list; S.msg = t("impOk", { n: j.n }); });
-  if (id === "kvRun") { S.set = { min: +$("kvMin").value || 0, per: +$("kvPer").value || 0, cap: Math.max(1, Math.min(6, +$("kvCap").value || 1)) }; S.plan = plan(); return draw(); }
+  if (id === "kvRun") { S.plan = plan(); return draw(); }
   if (id === "kvDl" && S.plan) {   // every slot of the three days, open ones included; UTF-8 with BOM so Excel shows the names right
     const q = (x) => `"${String(x ?? "").replace(/"/g, '""')}"`, rows = [t("dlCols")];
     S.plan.forEach((P, di) => P.slot.forEach((p, i) => rows.push([t("dayT")[di].split(" · ")[0], t("dayT")[di].split(" · ")[1], `${hm(i)}–${hm(i + 1 === 48 ? 0 : i + 1)}`, p ? p.e.name : t("free"), p ? p.e.pid : "", p ? (p.e.ally === "Other" ? p.e.ally2 || "Other" : p.e.ally) : ""])));
