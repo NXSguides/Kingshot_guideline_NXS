@@ -186,6 +186,7 @@ const FEATURES = [
   ["Board: 😀 emoji reactions on messages", /😀 REACTIONS \(表情符號, 2026-12-10/, /{ s: "#bd_first .bd-rxadd", k: "bd11r" }/],
   ["Board: 🟢 in progress mark + the opening message as the topic description", /🟢 IN PROGRESS \+ TOPIC DESCRIPTION \(2026-12-10/, /{ s: "#bd_tact", k: "bd12a" }/],
   ["Board: 🗂️ sub-topics under a big topic (new, move, list)", /🗂️ SUB-TOPICS \(小主題, 2026-12-10/, /{ s: "#bd_subs", k: "bd12s", e: 1 }/],
+  ["Board: ⬆️ make a message the topic's description", /⬆️ MAKE THIS THE DESCRIPTION \(設為主題說明, 2026-12-25/, /⬆️ Make this the description \(on every message except the first\)/],
   ["Board: 📌 pin a topic to the top / pin messages in a topic", /📌 PINS \(釘選, 2026-12-10/, /{ s: "#bd_tpin", k: "bd12p" }/],
   ["Board: 🌐 Translate for everyone / Translate to …", /Translate for everyone/, /bd08t:/],
   ["Board: ☑️ To decide — a tick list of questions in each topic", /☑️ TO DECIDE \(待決定事項, 2026-12-10/, /{ s: "#bd_chk .bd-chk", k: "bd12c" }/],

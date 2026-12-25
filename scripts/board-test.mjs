@@ -35,6 +35,7 @@ const board = (b) => { const ok = (o) => ({ ok: true, token: "t", stamp: ++stamp
   if (b.op === "react") { const t = find(b.post), p = t.posts.find((x) => x.id === b.post); p.rx = p.rx || {}; const l = (p.rx[b.emo] || []).filter((x) => x !== ME.id); if (b.on) l.push(ME.id); if (l.length) p.rx[b.emo] = l; else delete p.rx[b.emo]; return ok({ topic: thread(t.id) }); }
   if (b.op === "active") { T.get(b.id).act = b.on ? Date.now() : 0; return ok({ topic: thread(b.id) }); }
   if (b.op === "pintopic") { T.get(b.id).pin = b.on ? Date.now() : 0; return ok({ topic: thread(b.id) }); }
+  if (b.op === "first") { const t = find(b.post), i = t.posts.findIndex((x) => x.id === b.post); if (i > 0) t.posts.unshift(t.posts.splice(i, 1)[0]); return ok({ topic: thread(t.id) }); }
   if (b.op === "pinpost") { const t = find(b.post); t.pins = t.pins.filter((x) => x !== b.post); if (b.on) t.pins.push(b.post); return ok({ topic: thread(t.id) }); }
   if (b.op === "decide") { const t = b.post ? find(b.post) : T.get(b.id); t.dec = b.post || null; if (b.post) t.act = 0; t.dby = ME; t.dat = Date.now(); return ok({ topic: thread(t.id) }); }
   if (b.op === "move") { const t = T.get(b.id); t.par = b.par || null; return ok({ topic: thread(b.id) }); }
@@ -92,6 +93,9 @@ await must("to decide: add two lines, tick one (1/2 + who), note a result, edit 
 await must("react: open the panel, pick 👍 → a chip with 1; tap the chip → gone", async () => { await page.click("#bd_first .bd-rxadd"); await page.waitForTimeout(300); await page.click('#bd_first .bd-rxpanel [data-emo="👍"]'); await page.waitForTimeout(500);
   if ((await page.locator("#bd_first .bd-rxc.on").count()) !== 1 || !/👍\s*1/.test(await txt("#bd_first .bd-rxc.on")) || (await page.locator("#bd_first .bd-rxpanel").count()) !== 0) return false;
   await page.click("#bd_first .bd-rxc.on"); await page.waitForTimeout(500); return (await page.locator("#bd_first .bd-rxc.on").count()) === 0; });
+await must("⬆️ a reply becomes the description, the old one a normal message", async () => { const fid = () => page.locator("#bd_first [data-pin]").first().getAttribute("data-pin"), a = await fid(), want = await page.locator("#bd_posts [data-mkfirst]").last().getAttribute("data-mkfirst");
+  page.once("dialog", (d) => d.accept()); await page.locator("#bd_posts [data-mkfirst]").last().click(); await page.waitForTimeout(500); const b2 = await fid(), none = await page.locator("#bd_first [data-mkfirst]").count(), below = await page.locator(`#bd_posts [data-mkfirst="${a}"]`).count();
+  page.once("dialog", (d) => d.accept()); await page.locator(`#bd_posts [data-mkfirst="${a}"]`).click(); await page.waitForTimeout(500); return b2 === want && a !== b2 && none === 0 && below === 1 && (await fid()) === a; });
 await must("pin a message → Pinned card", async () => { await page.locator("#bd_posts [data-pin]").last().click(); await page.waitForTimeout(500); return (await page.locator("#bd_pins .bd-pin").count()) === 1; });
 await must("unpin from the card", async () => { await page.click("#bd_pins [data-pin]"); await page.waitForTimeout(500); return (await page.locator("#bd_pins").count()) === 0; });
 await must("pin the topic", async () => { await page.click("#bd_tpin"); await page.waitForTimeout(500); return (await page.locator("#bd_tpin.on").count()) === 1; });
