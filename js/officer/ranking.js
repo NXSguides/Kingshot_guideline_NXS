@@ -1076,7 +1076,6 @@ async function tbTriExcel() {
     rem.forEach((x) => { const sub = !/^[•*\-]/.test(x), txt = sub ? x : "• " + x.replace(/^[•*\-]\s*/, ""), r = ws.addRow([txt]); ws.mergeCells(r.number, 1, r.number, n);
       r.getCell(1).font = { ...F, bold: sub }; r.getCell(1).fill = fill("F6F8FB"); r.getCell(1).alignment = { wrapText: true, vertical: "top", indent: 1 };
       r.height = lines(txt, stW + tW * teams.length) * 15.5 + 3; }); }
-  ws.views = [{ showGridLines: false, state: "frozen", xSplit: 1, ySplit: 3 }];
   ws.pageSetup = { orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0 };
   const blob = new Blob([await wb.xlsx.writeBuffer()], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = tbFile("xlsx"); document.body.appendChild(a); a.click(); a.remove();
