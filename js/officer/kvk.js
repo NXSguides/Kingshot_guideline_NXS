@@ -168,24 +168,45 @@ function rankHtml() {
    An .xlsx is a zip of small XML files; zipBlob below makes the zip, so no library is needed. Numbers are written as numbers, the rest as text. */
 function xlsxDown(sheets, name) {
   const x = (v) => String(v ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "");
-  const cell = (v) => (typeof v === "number" && isFinite(v) ? `<c><v>${v}</v></c>` : `<c t="inlineStr"><is><t xml:space="preserve">${x(v)}</t></is></c>`);
-  const sheet = (rows) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${rows.map((r) => `<row>${r.map(cell).join("")}</row>`).join("")}</sheetData></worksheet>`;
+  // a cell is a value, or { v, s } with a style: 1 header, 2 a taken slot, 3 an open slot / plain boxed text, 4 a whole number with separators, 5 the time column, 6 days (one decimal… as typed)
+  const cell = (c) => { const o = c && typeof c === "object" ? c : { v: c }, st = o.s ? ` s="${o.s}"` : "";
+    return typeof o.v === "number" && isFinite(o.v) ? `<c${st}><v>${o.v}</v></c>` : `<c${st} t="inlineStr"><is><t xml:space="preserve">${x(o.v)}</t></is></c>`; };
+  const sheet = (sh) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane xSplit="${sh.fx || 0}" ySplit="1" topLeftCell="${String.fromCharCode(65 + (sh.fx || 0))}2" activePane="${sh.fx ? "bottomRight" : "bottomLeft"}" state="frozen"/></sheetView></sheetViews><cols>${(sh.widths || []).map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("")}</cols><sheetData>${sh.rows.map((r, i) => `<row${i === 0 ? ' ht="30" customHeight="1"' : sh.ht ? ` ht="${sh.ht}" customHeight="1"` : ""}>${r.map(cell).join("")}</row>`).join("")}</sheetData></worksheet>`;
+  const bd = `<border><left style="thin"><color rgb="FFB9AE9C"/></left><right style="thin"><color rgb="FFB9AE9C"/></right><top style="thin"><color rgb="FFB9AE9C"/></top><bottom style="thin"><color rgb="FFB9AE9C"/></bottom><diagonal/></border>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0"/></numFmts>
+<fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>
+<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF3D3329"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFBE3B5"/></patternFill></fill></fills>
+<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>${bd}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+<cellXfs count="7"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+<xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
+<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>
+<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1"/>
+<xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+<xf numFmtId="164" fontId="2" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/></cellXfs></styleSheet>`;
   const enc = new TextEncoder(), f = (n, t2) => ({ name: n, data: enc.encode(t2) });
   const files = [
-    f("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`),
+    f("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`),
     f("_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`),
     f("xl/workbook.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((sh, i) => `<sheet name="${x(sh.name).replace(/"/g, "&quot;").slice(0, 31)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets></workbook>`),
-    f("xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}</Relationships>`),
-    ...sheets.map((sh, i) => f(`xl/worksheets/sheet${i + 1}.xml`, sheet(sh.rows)))];
+    f("xl/_rels/workbook.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`),
+    f("xl/styles.xml", styles),
+    ...sheets.map((sh, i) => f(`xl/worksheets/sheet${i + 1}.xml`, sheet(sh)))];
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([zipBlob(files)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
   a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
 }
+/* sheet 1, made to be read at a glance (Sherry 2026-12-25: the long list "does not look good"): one row per half hour, one column per day, a taken slot
+   coloured with "name [alliance] · ID", open slots left empty; the header row and the time column stay in place while scrolling.
+   sheet 2: the savings ranking, the total coloured, numbers with separators. */
 function xlsxBoth() {
   if (!S.plan) S.plan = plan();
-  const sch = [t("dlCols")];
-  S.plan.forEach((P, di) => P.slot.forEach((p, i) => sch.push([t("dayT")[di].split(" · ")[0], t("dayT")[di].split(" · ")[1], `${hm(i)}–${hm(i + 1 === 48 ? 0 : i + 1)}`, p ? p.e.name : t("free"), p ? String(p.e.pid) : "", p ? allyOf(p.e) : ""])));
-  const rk = [[...t("rankCsv"), ...t("xN")], ...ranked().map((r, i) => { const v = r.e.v; return [i + 1, r.e.name, String(r.e.pid), allyOf(r.e), r.e.tc != null ? tcLabel(r.e.tc) : "", +v.gt || 0, +v.c || 0, +v.r || 0, +v.t || 0, +v.tg || 0, Math.round(r.p.sp), Math.round(r.p.tg), Math.round(r.p.ot), Math.round(r.p.all), ...XK.map((k) => +v[k] || 0)]; })];
-  xlsxDown([{ name: t("shS"), rows: sch }, { name: t("shR"), rows: rk }], `kvk-${new Date().toISOString().slice(0, 10)}.xlsx`);
+  const E = (k) => T.en[k];   // the file is always in English, whatever language the page is in (Sherry 2026-12-25)
+  const H = (v) => ({ v, s: 1 });
+  const sch = [[H(E("dlCols")[2]), ...S.plan.map((P, di) => H(E("dayT")[di]))]];
+  for (let i = 0; i < 48; i++) sch.push([{ v: `${hm(i)}–${hm(i + 1 === 48 ? 0 : i + 1)}`, s: 5 }, ...S.plan.map((P) => { const p = P.slot[i]; return p ? { v: `${p.e.name} [${allyOf(p.e)}] · ${p.e.pid}`, s: 2 } : { v: "", s: 3 }; })]);
+  const n4 = (v) => ({ v: Math.round(v), s: 4 }), tx = (v) => ({ v, s: 3 }), d1 = (v) => ({ v: +v || 0, s: 3 });
+  const rk = [[...E("rankCsv"), ...E("xN")].map(H), ...ranked().map((r, i) => { const v = r.e.v; return [{ v: i + 1, s: 5 }, { v: r.e.name, s: 2 }, tx(String(r.e.pid)), tx(allyOf(r.e)), tx(r.e.tc != null ? tcLabel(r.e.tc) : ""), d1(v.gt), d1(v.c), d1(v.r), d1(v.t), n4(+v.tg || 0), n4(r.p.sp), n4(r.p.tg), n4(r.p.ot), { v: Math.round(r.p.all), s: 6 }, ...XK.map((k) => (k === "l" ? d1(v[k]) : n4(+v[k] || 0)))]; })];
+  xlsxDown([{ name: E("shS"), rows: sch, widths: [14, 38, 38, 38], fx: 1, ht: 20 }, { name: E("shR"), rows: rk, widths: [7, 22, 13, 10, 11, ...Array(22).fill(14)], fx: 2 }], `kvk-${new Date().toISOString().slice(0, 10)}.xlsx`);
   draw();
 }
 function rowHtml(e) {
