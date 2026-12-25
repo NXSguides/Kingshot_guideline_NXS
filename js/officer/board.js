@@ -331,7 +331,9 @@ function renderTopic0() {
   /* 📝 the opening message is the topic's description: right under the title, above the decision / pins / sub-topics; the replies follow below (2026-12-10) */
   $("bd_first").innerHTML = cur.posts.length ? postHtml(cur.posts[0], 0) : "";
   chkRender();
-  $("bd_posts").innerHTML = cur.posts.slice(1).map((p, i) => postHtml(p, i + 1)).join("");
+  /* 📌 pinned messages come first among the replies — under the description, never above it — in the order they were pinned; the rest stay in time order (Sherry 2026-12-25) */
+  { const rest = cur.posts.slice(1), pinIds = (cur.pins || []).filter((id) => rest.some((p) => p.id === id)), top = pinIds.map((id) => rest.find((p) => p.id === id));
+    $("bd_posts").innerHTML = [...top, ...rest.filter((p) => !pinIds.includes(p.id))].map((p, i) => postHtml(p, i + 1)).join(""); }
   // 🌐 a background translation is running → look again soon (not only every 45 s)
   clearTimeout(pendT);
   if (cur.posts.some((p) => p.txt.pend && !p.txt.err && p.txt.src !== lang && !p.txt[lang])) { const id = cur.id; pendT = setTimeout(() => { if (cur && cur.id === id && !editing) loadTopic(id, true); }, 8000); }
