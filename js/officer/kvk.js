@@ -132,7 +132,8 @@ function plan() {
     const slot = Array(48).fill(null), miss = [];
     for (let round = 1; round <= cap; round++) for (const p of cands) {
       if (p.need < round || p.got.length !== round - 1) continue;
-      let best = -1; for (const i of p.av) if (!slot[i] && (best < 0 || dem[i] < dem[best])) best = i;
+      // the earlier the better (Sherry 2026-12-25): in rank order, each person gets the earliest slot of their own online times that is still free
+      let best = -1; for (const i of [...p.av].sort((x, y) => x - y)) if (!slot[i]) { best = i; break; }
       if (best < 0) { if (round === 1) miss.push(p); continue; }
       slot[best] = p; p.got.push(best);
     }
