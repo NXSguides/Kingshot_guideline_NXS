@@ -1894,7 +1894,7 @@ function onShow() {
 }
 async function init() {
   await loadScripts(["data/kingdom-map.js"]);
-  G = KINGDOM_MAP; build(); await loadPlan(); exportOutposts(PLAN); importFromLink(); drawMap(); $("km_svg").classList.toggle("terr", terrOn); drawPlan(); drawFlags(); flagEvents(); applyTexts(); rwInit(); renderList(); renderPlan(); ready = true; loadGrid(); loadEx(); loadOt(); loadRewards();
+  G = KINGDOM_MAP; build(); await loadPlan(); KM_SHARED.ok = 1; exportOutposts(PLAN); importFromLink(); drawMap(); $("km_svg").classList.toggle("terr", terrOn); drawPlan(); drawFlags(); flagEvents(); applyTexts(); rwInit(); renderList(); renderPlan(); ready = true; loadGrid(); loadEx(); loadOt(); loadRewards();
   if (window.MemberMap) MemberMap.init(G);   // 👥 member positions (js/officer/members.js)
   $("km_in").onclick = () => setZoom(Z * 1.5); $("km_out").onclick = () => setZoom(Z / 1.5);
   mouseControls();
@@ -1905,8 +1905,11 @@ window.KM_SHARED = {
   cityDraw: () => drawAc(),
   /* 🗂️ My workspace's "final times" text: " (72 km, march 2-3 min)" for one Fortress / Sanctuary, from that alliance's own Plains HQ. The march time
      counts the Hunting Lodges of the alliance the map is on, so it is given only for that alliance; the other one gets the km alone. "" = not known yet */
-  gmDist: (id, nxs) => { try { const b = BY[String(id).toLowerCase()]; if (!b || !G || !PLAN) return "";
-    const L = nxs ? (PLAN.farm && PLAN.farm.hq) || [] : G.hq || [], h = L.find((x) => x[2] !== 2) || L[0]; if (!h) return "";
+  /* works before the 🗺️ Map tab was ever opened (2026-12-25, Sherry: "the distance is gone" — it only came once the Map had been opened): the positions are read
+     from the map data itself, and prep() loads the plan (nxs's HQ, the Hunting Lodges for the march time) once */
+  prep: async () => { if (!KM_SHARED.ok) { try { await loadScripts(["data/kingdom-map.js"]); await loadPlan(); } catch (e) {} KM_SHARED.ok = 1; } },
+  gmDist: (id, nxs) => { try { const M = G || (typeof KINGDOM_MAP !== "undefined" ? KINGDOM_MAP : null), m = /^([FS])(\d+)$/i.exec(String(id)), p = M && m && (m[1].toUpperCase() === "F" ? M.fortress : M.sanctuary)[+m[2] - 1]; if (!p || !PLAN) return "";
+    const b = { x: p[0], y: p[1] }, L = nxs ? (PLAN.farm && PLAN.farm.hq) || [] : M.hq || [], h = L.find((x) => x[2] !== 2) || L[0]; if (!h) return "";
     const d = Math.round(Math.hypot(b.x - h[0], b.y - h[1])); return ` (${d} km${(curW() === "f") === !!nxs ? ", march " + gmMarch(d) : ""})`; } catch (e) { return ""; } },
   ownAt: (x, y) => { if (!OWN_A) { if (!G || !PLAN) return 0; ownBuild(); } return x >= 0 && y >= 0 && x < FN && y < FN ? OWN_A[y * FN + x] : 0; },   // 🐝 Hive: who really holds a tile now (first built keeps it): 0 nobody · 1 NXS · 2 nxs · 3 someone else
   whoName: () => (PMODE && PWHO === "f" ? fTag() : "NXS"),

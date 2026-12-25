@@ -342,6 +342,8 @@ function sbTexts(d0, a = SBA) {
 }
 function sbCard(d) {
   if (!MYEV.includes("sanctuary-battle")) return "";
+  // the distances in the final-times text need the map's plan: loaded once, then the card is drawn again
+  if (window.KM_SHARED && KM_SHARED.prep && !KM_SHARED.ok && !sbCard.asked) { sbCard.asked = 1; KM_SHARED.prep().then(() => { try { render(); } catch (e) {} }); }
   const { su, fi, ks } = sbTexts(d), ro = RO(), f = sbFinal(d), S0 = sbS(d);
   const bt = (on, attr, tx) => `<button type="button" ${attr} class="ws-sbb${on ? " on" : ""}">${tx}</button>`;
   const out = (txt, k, lbl) => txt ? `<div class="ws-sub muted" style="margin-top:10px">${esc(lbl)}</div><div class="ws-cp" dir="ltr">${esc(txt)}</div><button type="button" class="btn small" data-sbcp="${k}">${esc(t("cpBtn"))}</button>` : "";
