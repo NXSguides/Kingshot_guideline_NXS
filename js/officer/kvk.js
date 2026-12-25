@@ -14,9 +14,9 @@ const T = {
   en: { t: "🗓️ KvK position sign-up", intro: "Players fill a separate page (English, no link to this site). Everything stays on our server.", link: "Sign-up page", copy: "📋 Copy link", copied: "Copied",
     open: "Open", closed: "Closed", until: "Closes at (UTC)", days: "KvK prep dates shown on the page", saveCfg: "💾 Save", reload: "↻ Reload", zip: "⬇️ All screenshots (zip)", zipping: "Packing {n} / {t}…",
     clear: "🧹 Delete everything", clearQ: "Delete every sign-up and screenshot? Press again to confirm.", n: "{n} signed up", none: "No sign-ups yet.",
-    cols: ["Name", "ID", "Alliance", "Day 1 building", "General per day (1 / 2 / 4)", "Read from the screenshots (days · Truegold)", "Online (½ h) 1 / 2 / 4", ""],
+    cols: ["Name", "ID", "Alliance", "Day 1 building", "General per day (1 / 2 / 4)", "Read from the screenshots (days · Truegold)", "Online (½ h) 1 / 2 / 4", "≈ KvK points", ""],
     gt: "General", c: "Constr.", r: "Research", tr: "Training", tg: "Truegold", yes: "Yes", no: "No", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "Delete? Press again.", again: "sent {n}×",
-    tcLow: "Town Center below 30: Truegold is not counted", tcNo: "Town Center not found yet: Truegold is not counted", tcRe: "↻ Town Center levels", over: "⚠️ plans more General than the screenshot shows", unread: "not read yet",
+    rankH: "🏆 Savings ranking", rankCols: ["#", "Name", "ID", "Alliance", "≈ KvK points", "Speedups", "Truegold"], rankDl: "⬇️ Download the ranking (CSV / Excel)", rankCsv: ["Rank", "Name", "ID", "Alliance", "Town Center", "General (days)", "Construction (days)", "Research (days)", "Training (days)", "Truegold", "Speedup points", "Truegold points", "Total KvK points"], ptsSp: "speedups {a}", ptsTg: "Truegold {a}", ptsNote: "≈ KvK points: only what was read from the screenshots — every speedup at 30 a minute (General, Construction, Research, Training) and Truegold at 2,000 (from Town Center 30). Other items in the backpack are not counted.", tcLow: "Town Center below 30: Truegold is not counted", tcNo: "Town Center not found yet: Truegold is not counted", tcRe: "↻ Town Center levels", over: "⚠️ plans more General than the screenshot shows", unread: "not read yet",
     impH: "📥 Import numbers", impNote: "Paste a list: one line per player — ID, General, Construction, Research, Training (days), Truegold. Or the JSON Claude gives.", imp: "Import", impOk: "{n} updated",
     planH: "📋 Schedule", minD: "At least {x} days to be ranked", per: "One slot holds up to {x} days (0 = no limit)", cap: "At most {x} slots a person", run: "Make the schedule", dl: "⬇️ Download schedule (all 3 days, CSV / Excel)", dlCols: ["Day","Position","Time (UTC)","Name","Player ID","Alliance"],
     dayT: ["Day 1 · Chief Minister · Construction", "Day 2 · Chief Minister · Research", "Day 4 · Noble Advisor · Training"],
@@ -25,9 +25,9 @@ const T = {
   zh: { t: "🗓️ KvK 職位報名", intro: "玩家在另一個頁面填寫（英文，沒有連到本站）。資料只存在我們的伺服器。", link: "報名頁", copy: "📋 複製連結", copied: "已複製",
     open: "開放", closed: "關閉", until: "截止時間（UTC）", days: "頁面上顯示的 KvK 備戰日期", saveCfg: "💾 儲存", reload: "↻ 重新載入", zip: "⬇️ 全部截圖（zip）", zipping: "打包中 {n} / {t}…",
     clear: "🧹 全部刪除", clearQ: "刪除所有報名和截圖？再按一次確認。", n: "{n} 人報名", none: "還沒有人報名。",
-    cols: ["名字", "ID", "聯盟", "第 1 天有建築要升", "通用加速分配（第 1 / 2 / 4 天）", "截圖讀到的（天數 · 黃金）", "上線（半小時數）1 / 2 / 4", ""],
+    cols: ["名字", "ID", "聯盟", "第 1 天有建築要升", "通用加速分配（第 1 / 2 / 4 天）", "截圖讀到的（天數 · 黃金）", "上線（半小時數）1 / 2 / 4", "≈ KvK 積分", ""],
     gt: "通用", c: "建造", r: "研究", tr: "訓練", tg: "黃金", yes: "有", no: "沒有", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "刪除？再按一次。", again: "送了 {n} 次",
-    tcLow: "城鎮中心未滿 30：黃金不計入", tcNo: "還沒查到城鎮中心等級：黃金不計入", tcRe: "↻ 城鎮中心等級", over: "⚠️ 分配的通用加速比截圖多", unread: "還沒讀",
+    rankH: "🏆 資源儲蓄排行", rankCols: ["#", "名字", "ID", "聯盟", "≈ KvK 積分", "加速", "黃金"], rankDl: "⬇️ 下載排行（CSV／Excel 可開）", rankCsv: ["名次", "名字", "ID", "聯盟", "城鎮中心", "通用（天）", "建造（天）", "研究（天）", "訓練（天）", "黃金", "加速積分", "黃金積分", "KvK 積分合計"], ptsSp: "加速 {a}", ptsTg: "黃金 {a}", ptsNote: "≈ KvK 積分：只算截圖讀到的——所有加速每分鐘 30 分（通用、建造、研究、訓練），黃金每個 2,000 分（城鎮中心 30 以上才算）。背包裡其他道具沒有算進去。", tcLow: "城鎮中心未滿 30：黃金不計入", tcNo: "還沒查到城鎮中心等級：黃金不計入", tcRe: "↻ 城鎮中心等級", over: "⚠️ 分配的通用加速比截圖多", unread: "還沒讀",
     impH: "📥 匯入數字", impNote: "貼上清單：每行一人——ID、通用、建造、研究、訓練（天）、黃金。也可以貼 Claude 給的 JSON。", imp: "匯入", impOk: "更新了 {n} 人",
     planH: "📋 排班", minD: "至少 {x} 天才排", per: "一個時段最多用掉 {x} 天（0 = 不限）", cap: "每人最多 {x} 個時段", run: "排班", dl: "⬇️ 下載班表（3 天，CSV／Excel 可開）", dlCols: ["天","職位","時間（UTC）","名字","玩家 ID","聯盟"],
     dayT: ["第 1 天 · 總理大臣 · 建造", "第 2 天 · 總理大臣 · 研究", "第 4 天 · 參謀長 · 訓練"],
@@ -36,9 +36,9 @@ const T = {
   pt: { t: "🗓️ Inscrição para cargos do KvK", intro: "Os jogadores preenchem uma página separada (em inglês, sem link para este site). Tudo fica no nosso servidor.", link: "Página de inscrição", copy: "📋 Copiar link", copied: "Copiado",
     open: "Aberta", closed: "Fechada", until: "Fecha em (UTC)", days: "Datas da preparação do KvK mostradas na página", saveCfg: "💾 Salvar", reload: "↻ Recarregar", zip: "⬇️ Todos os prints (zip)", zipping: "Empacotando {n} / {t}…",
     clear: "🧹 Apagar tudo", clearQ: "Apagar todas as inscrições e prints? Toque de novo para confirmar.", n: "{n} inscritos", none: "Nenhuma inscrição ainda.",
-    cols: ["Nome", "ID", "Aliança", "Construção no Dia 1", "Geral por dia (1 / 2 / 4)", "Lido dos prints (dias · Adamante)", "Online (½ h) 1 / 2 / 4", ""],
+    cols: ["Nome", "ID", "Aliança", "Construção no Dia 1", "Geral por dia (1 / 2 / 4)", "Lido dos prints (dias · Adamante)", "Online (½ h) 1 / 2 / 4", "≈ Pontos de KvK", ""],
     gt: "Geral", c: "Constr.", r: "Pesquisa", tr: "Treino", tg: "Adamante", yes: "Sim", no: "Não", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "Apagar? Toque de novo.", again: "enviou {n}×",
-    tcLow: "Centro da Cidade abaixo de 30: o Adamante não conta", tcNo: "Centro da Cidade ainda não encontrado: o Adamante não conta", tcRe: "↻ Níveis do Centro da Cidade", over: "⚠️ planeja mais Geral do que o print mostra", unread: "ainda não lido",
+    rankH: "🏆 Ranking de reservas", rankCols: ["#", "Nome", "ID", "Aliança", "≈ Pontos de KvK", "Acelerações", "Adamante"], rankDl: "⬇️ Baixar o ranking (CSV / Excel)", rankCsv: ["Posição", "Nome", "ID", "Aliança", "Centro da Cidade", "Geral (dias)", "Construção (dias)", "Pesquisa (dias)", "Treino (dias)", "Adamante", "Pontos de aceleração", "Pontos de Adamante", "Total de pontos de KvK"], ptsSp: "acelerações {a}", ptsTg: "Adamante {a}", ptsNote: "≈ Pontos de KvK: só o que foi lido dos prints — toda aceleração a 30 por minuto (Geral, Construção, Pesquisa, Treino) e Adamante a 2.000 (a partir do Centro da Cidade 30). Outros itens da mochila não entram.", tcLow: "Centro da Cidade abaixo de 30: o Adamante não conta", tcNo: "Centro da Cidade ainda não encontrado: o Adamante não conta", tcRe: "↻ Níveis do Centro da Cidade", over: "⚠️ planeja mais Geral do que o print mostra", unread: "ainda não lido",
     impH: "📥 Importar números", impNote: "Cole uma lista: uma linha por jogador — ID, Geral, Construção, Pesquisa, Treino (dias), Adamante. Ou o JSON que o Claude der.", imp: "Importar", impOk: "{n} atualizados",
     planH: "📋 Escala", minD: "Pelo menos {x} dias para entrar", per: "Um horário comporta até {x} dias (0 = sem limite)", cap: "No máximo {x} horários por pessoa", run: "Montar a escala", dl: "⬇️ Baixar escala (3 dias, CSV / Excel)", dlCols: ["Dia","Cargo","Horário (UTC)","Nome","ID","Aliança"],
     dayT: ["Dia 1 · Chief Minister · Construção", "Dia 2 · Chief Minister · Pesquisa", "Dia 4 · Noble Advisor · Treino"],
@@ -47,9 +47,9 @@ const T = {
   ar: { t: "🗓️ التسجيل لمناصب KvK", intro: "يملأ اللاعبون صفحة منفصلة (بالإنجليزية، بلا رابط إلى هذا الموقع). كل شيء يبقى على خادمنا.", link: "صفحة التسجيل", copy: "📋 نسخ الرابط", copied: "تم النسخ",
     open: "مفتوح", closed: "مغلق", until: "يغلق في (UTC)", days: "تواريخ تحضير KvK الظاهرة في الصفحة", saveCfg: "💾 حفظ", reload: "↻ إعادة تحميل", zip: "⬇️ كل اللقطات (zip)", zipping: "جارٍ التجميع {n} / {t}…",
     clear: "🧹 حذف الكل", clearQ: "حذف كل التسجيلات واللقطات؟ اضغط مرة أخرى للتأكيد.", n: "{n} مسجلين", none: "لا تسجيلات بعد.",
-    cols: ["الاسم", "المعرّف", "التحالف", "مبنى لليوم 1", "العام لكل يوم (1 / 2 / 4)", "المقروء من اللقطات (أيام · ذهب خالص)", "متصل (½ س) 1 / 2 / 4", ""],
+    cols: ["الاسم", "المعرّف", "التحالف", "مبنى لليوم 1", "العام لكل يوم (1 / 2 / 4)", "المقروء من اللقطات (أيام · ذهب خالص)", "متصل (½ س) 1 / 2 / 4", "≈ نقاط KvK", ""],
     gt: "عام", c: "بناء", r: "بحث", tr: "تدريب", tg: "الذهب الخالص", yes: "نعم", no: "لا", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "حذف؟ اضغط مرة أخرى.", again: "أرسل {n} مرة",
-    tcLow: "مركز المدينة أقل من 30: الذهب الخالص لا يُحتسب", tcNo: "لم يُعثر على مستوى مركز المدينة بعد: الذهب الخالص لا يُحتسب", tcRe: "↻ مستويات مركز المدينة", over: "⚠️ يخطط لعام أكثر مما في اللقطة", unread: "لم يُقرأ بعد",
+    rankH: "🏆 ترتيب المدّخرات", rankCols: ["#", "الاسم", "المعرّف", "التحالف", "≈ نقاط KvK", "التسريعات", "الذهب الخالص"], rankDl: "⬇️ تنزيل الترتيب (CSV / Excel)", rankCsv: ["الترتيب", "الاسم", "المعرّف", "التحالف", "مركز المدينة", "عام (أيام)", "بناء (أيام)", "بحث (أيام)", "تدريب (أيام)", "الذهب الخالص", "نقاط التسريع", "نقاط الذهب الخالص", "مجموع نقاط KvK"], ptsSp: "التسريعات {a}", ptsTg: "الذهب الخالص {a}", ptsNote: "≈ نقاط KvK: فقط ما قُرئ من اللقطات — كل تسريع بـ 30 للدقيقة (عام، بناء، بحث، تدريب) والذهب الخالص بـ 2,000 (من مركز المدينة 30). بقية عناصر الحقيبة غير محسوبة.", tcLow: "مركز المدينة أقل من 30: الذهب الخالص لا يُحتسب", tcNo: "لم يُعثر على مستوى مركز المدينة بعد: الذهب الخالص لا يُحتسب", tcRe: "↻ مستويات مركز المدينة", over: "⚠️ يخطط لعام أكثر مما في اللقطة", unread: "لم يُقرأ بعد",
     impH: "📥 استيراد الأرقام", impNote: "الصق قائمة: سطر لكل لاعب — المعرّف، عام، بناء، بحث، تدريب (أيام)، الذهب الخالص. أو JSON الذي يعطيه Claude.", imp: "استيراد", impOk: "تم تحديث {n}",
     planH: "📋 الجدول", minD: "على الأقل {x} أيام للترتيب", per: "الخانة الواحدة تتسع حتى {x} أيام (0 = بلا حد)", cap: "على الأكثر {x} خانات للشخص", run: "إعداد الجدول", dl: "⬇️ تنزيل الجدول (3 أيام، CSV / Excel)", dlCols: ["اليوم","المنصب","الوقت (UTC)","الاسم","المعرّف","التحالف"],
     dayT: ["اليوم 1 · Chief Minister · البناء", "اليوم 2 · Chief Minister · البحث", "اليوم 4 · Noble Advisor · التدريب"],
@@ -58,9 +58,9 @@ const T = {
   ko: { t: "🗓️ KvK 관직 신청", intro: "플레이어는 별도 페이지(영어, 이 사이트 링크 없음)에서 신청해. 모든 자료는 우리 서버에만 있어.", link: "신청 페이지", copy: "📋 링크 복사", copied: "복사했어",
     open: "열림", closed: "닫힘", until: "마감 (UTC)", days: "페이지에 표시할 KvK 준비 날짜", saveCfg: "💾 저장", reload: "↻ 새로고침", zip: "⬇️ 스크린샷 전부 (zip)", zipping: "묶는 중 {n} / {t}…",
     clear: "🧹 전부 삭제", clearQ: "신청과 스크린샷을 전부 삭제할까? 한 번 더 누르면 삭제돼.", n: "{n}명 신청", none: "아직 신청이 없어.",
-    cols: ["이름", "ID", "연맹", "1일차 건물", "공용 가속 배분 (1 / 2 / 4일차)", "스크린샷에서 읽은 값 (일 · 순금)", "접속 (30분) 1 / 2 / 4", ""],
+    cols: ["이름", "ID", "연맹", "1일차 건물", "공용 가속 배분 (1 / 2 / 4일차)", "스크린샷에서 읽은 값 (일 · 순금)", "접속 (30분) 1 / 2 / 4", "≈ KvK 점수", ""],
     gt: "공용", c: "건설", r: "연구", tr: "훈련", tg: "순금", yes: "있음", no: "없음", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "삭제? 한 번 더.", again: "{n}번 보냄",
-    tcLow: "도시센터 30 미만: 순금은 계산하지 않음", tcNo: "도시센터 레벨을 아직 찾지 못함: 순금은 계산하지 않음", tcRe: "↻ 도시센터 레벨", over: "⚠️ 스크린샷보다 공용 가속을 많이 배분함", unread: "아직 안 읽음",
+    rankH: "🏆 자원 저축 순위", rankCols: ["#", "이름", "ID", "연맹", "≈ KvK 점수", "가속", "순금"], rankDl: "⬇️ 순위 받기 (CSV / Excel)", rankCsv: ["순위", "이름", "ID", "연맹", "도시센터", "공용 (일)", "건설 (일)", "연구 (일)", "훈련 (일)", "순금", "가속 점수", "순금 점수", "KvK 점수 합계"], ptsSp: "가속 {a}", ptsTg: "순금 {a}", ptsNote: "≈ KvK 점수: 스크린샷에서 읽은 것만 — 모든 가속은 분당 30점(공용, 건설, 연구, 훈련), 순금은 개당 2,000점(도시센터 30부터). 배낭의 다른 아이템은 계산하지 않음.", tcLow: "도시센터 30 미만: 순금은 계산하지 않음", tcNo: "도시센터 레벨을 아직 찾지 못함: 순금은 계산하지 않음", tcRe: "↻ 도시센터 레벨", over: "⚠️ 스크린샷보다 공용 가속을 많이 배분함", unread: "아직 안 읽음",
     impH: "📥 숫자 가져오기", impNote: "목록 붙여넣기: 한 줄에 한 명 — ID, 공용, 건설, 연구, 훈련(일), 순금. Claude가 준 JSON도 돼.", imp: "가져오기", impOk: "{n}명 업데이트",
     planH: "📋 배치", minD: "최소 {x}일 이상만 배치", per: "한 칸에 최대 {x}일 (0 = 제한 없음)", cap: "1인 최대 {x}칸", run: "배치 만들기", dl: "⬇️ 배치표 받기 (3일, CSV / Excel)", dlCols: ["일차","관직","시간 (UTC)","이름","ID","연맹"],
     dayT: ["1일차 · 총리대신 · 건설", "2일차 · 총리대신 · 연구", "4일차 · 참모장 · 훈련"],
@@ -140,6 +140,24 @@ function plan() {
   });
   return out;
 }
+/* ≈ KvK points of what was read from the screenshots (Sherry 2026-12-25: "also list roughly how many KvK points everyone's backpack is worth"):
+   every speedup 30 a minute, Truegold 2,000 — and Truegold only from Town Center 30. Nothing else from the backpack is entered, so nothing else is counted. */
+function pts(e) { const v = e.v; if (!v) return null; const sp = ((+v.gt || 0) + (+v.c || 0) + (+v.r || 0) + (+v.t || 0)) * 1440 * 30, tg = tgOk(e) ? (+v.tg || 0) * 2000 : 0; return { sp, tg, all: sp + tg }; }
+const big = (n) => (n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 1 : 2) + "M" : Math.round(n).toLocaleString("en-US"));
+/* 🏆 who has saved the most (Sherry 2026-12-25: the two things we give out are the schedule and this ranking): by ≈ KvK points, most first */
+const allyOf = (e) => (e.ally === "Other" ? e.ally2 || "Other" : e.ally);
+const ranked = () => (S.list || []).map((e) => ({ e, p: pts(e) })).filter((x) => x.p).sort((a, b2) => b2.p.all - a.p.all);
+function rankHtml() {
+  const R = ranked(); if (!R.length) return "";
+  return `<h3 style="margin:16px 0 6px">${esc(t("rankH"))}</h3><div style="overflow-x:auto"><table class="tbl" id="kvRank"><thead><tr>${t("rankCols").map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${R.map((x, i) =>
+    `<tr><td>${i + 1}</td><td>${esc(x.e.name)}</td><td>${esc(x.e.pid)}</td><td>${esc(allyOf(x.e))}</td><td><b>${big(x.p.all)}</b></td><td>${big(x.p.sp)}</td><td>${big(x.p.tg)}</td></tr>`).join("")}</tbody></table></div>
+    <div class="row" style="margin-top:8px"><button class="btn small" id="kvDlR">${esc(t("rankDl"))}</button></div>`;
+}
+function csvDown(rows, name) {   // UTF-8 with BOM so Excel shows the names right
+  const q = (x) => `"${String(x ?? "").replace(/"/g, '""')}"`, a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + rows.map((r) => r.map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
+  a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+}
 function rowHtml(e) {
   const ed = mayEdit(), v = e.v || {}, g = e.g || [0, 0, 0], h = e.h || {};
   const gsum = (+g[0] || 0) + (+g[1] || 0) + (+g[2] || 0), over = e.v && gsum > (+v.gt || 0) + 0.05;
@@ -150,8 +168,9 @@ function rowHtml(e) {
     <td><div class="row" style="gap:4px;flex-wrap:wrap;align-items:center">${inp("gt", 48)}${inp("c", 48)}${inp("r", 48)}${inp("t", 48)}${inp("tg", 64)}${ed ? `<button class="btn small" data-kvsave="${esc(e.pid)}">${t("save")}</button>` : ""}</div>
       <div class="muted" style="font-size:11px">${esc([t("gt"), t("c"), t("r"), t("tr"), t("tg")].join(" · "))}${e.v ? "" : " — " + esc(t("unread"))}</div>${over ? `<div class="msg warn" style="font-size:12px">${esc(t("over"))}</div>` : ""}${e.v && +v.tg > 0 && !tgOk(e) ? `<div class="msg warn" style="font-size:12px">${esc(t(e.tc == null ? "tcNo" : "tcLow"))}</div>` : ""}</td>
     <td>${[1, 2, 4].map((d) => (h[d] || []).length).join(" / ")}</td>
+    <td>${(() => { const p = pts(e); return p ? `<b>${big(p.all)}</b><div class="muted" style="font-size:11px;white-space:nowrap">${esc(t("ptsSp", { a: big(p.sp) }))}<br>${esc(t("ptsTg", { a: big(p.tg) }))}</div>` : "—"; })()}</td>
     <td><button class="btn small" data-kvshots="${esc(e.pid)}">${esc(t("shots", { n: shotN }))}</button>${ed ? ` <button class="btn small" data-kvdel="${esc(e.pid)}">${S.delArm === e.pid ? esc(t("delQ")) : t("del")}</button>` : ""}</td></tr>
-    ${S.shots[e.pid] ? `<tr><td colspan="8"><div class="row" style="gap:6px;flex-wrap:wrap">${S.shots[e.pid].map((u) => (u ? `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" style="max-height:220px;border-radius:6px"></a>` : "")).join("")}</div></td></tr>` : ""}`;
+    ${S.shots[e.pid] ? `<tr><td colspan="9"><div class="row" style="gap:6px;flex-wrap:wrap">${S.shots[e.pid].map((u) => (u ? `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" style="max-height:220px;border-radius:6px"></a>` : "")).join("")}</div></td></tr>` : ""}`;
 }
 function planHtml() {
   if (!S.plan) return "";
@@ -181,10 +200,11 @@ function draw() {
       ${ed && OFFICER.isAdmin && OFFICER.isAdmin() ? `<button class="btn small" id="kvClear">${esc(S.clearArm ? t("clearQ") : t("clear"))}</button>` : ""}</div>
     <div class="msg" id="kvMsg">${esc(S.msg)}</div>
     ${L ? (L.length ? `<div class="muted" style="margin:6px 0">${esc(t("n", { n: L.length }))}</div><div style="overflow-x:auto"><table class="tbl"><thead><tr>${t("cols").map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${L.map(rowHtml).join("")}</tbody></table></div>` : `<p class="muted">${esc(t("none"))}</p>`) : ""}
+    ${L && L.length ? `<div class="muted" style="font-size:12px;margin-top:6px">${esc(t("ptsNote"))}</div>` : ""}
     ${ed && L && L.length ? `<div class="row" style="margin-top:8px"><button class="btn small" id="kvTc">${esc(t("tcRe"))}</button></div>` : ""}
     ${ed && L && L.length ? `<details style="margin-top:10px"><summary>${esc(t("impH"))}</summary><div class="muted" style="font-size:12.5px;margin:4px 0">${esc(t("impNote"))}</div><textarea class="inp" id="kvImp" style="width:100%;min-height:90px;box-sizing:border-box"></textarea><button class="btn small" id="kvImpGo">${esc(t("imp"))}</button></details>` : ""}
     ${L && L.length ? `<h3 style="margin:14px 0 6px">${esc(t("planH"))}</h3><div class="row" style="gap:10px;flex-wrap:wrap;align-items:center;font-size:13px">
-      <button class="btn primary small" id="kvRun">${esc(t("run"))}</button></div>${planHtml()}` : ""}`;
+      <button class="btn primary small" id="kvRun">${esc(t("run"))}</button></div>${planHtml()}${rankHtml()}` : ""}`;
 }
 /* a plain .zip (stored, no compression — JPEGs don't shrink) of every screenshot plus list.json (names / IDs / answers), made in the browser */
 const CRC = (() => { const tb = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; tb[n] = c >>> 0; } return (u) => { let c = 0xffffffff; for (let i = 0; i < u.length; i++) c = tb[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }; })();
@@ -227,6 +247,7 @@ document.addEventListener("click", async (ev) => {
   if (id === "kvTc") return void tcLoad(true);
   if (id === "kvImpGo") return run(async () => { const items = parseImport($("kvImp").value); const j = await api("vals", { items }); S.list = j.list; S.msg = t("impOk", { n: j.n }); });
   if (id === "kvRun") { S.plan = plan(); return draw(); }
+  if (id === "kvDlR") { const R = ranked(); return csvDown([t("rankCsv"), ...R.map((x, i) => { const v = x.e.v; return [i + 1, x.e.name, x.e.pid, allyOf(x.e), x.e.tc != null ? tcLabel(x.e.tc) : "", v.gt, v.c, v.r, v.t, v.tg, Math.round(x.p.sp), Math.round(x.p.tg), Math.round(x.p.all)]; })], `kvk-savings-${new Date().toISOString().slice(0, 10)}.csv`); }
   if (id === "kvDl" && S.plan) {   // every slot of the three days, open ones included; UTF-8 with BOM so Excel shows the names right
     const q = (x) => `"${String(x ?? "").replace(/"/g, '""')}"`, rows = [t("dlCols")];
     S.plan.forEach((P, di) => P.slot.forEach((p, i) => rows.push([t("dayT")[di].split(" · ")[0], t("dayT")[di].split(" · ")[1], `${hm(i)}–${hm(i + 1 === 48 ? 0 : i + 1)}`, p ? p.e.name : t("free"), p ? p.e.pid : "", p ? (p.e.ally === "Other" ? p.e.ally2 || "Other" : p.e.ally) : ""])));
