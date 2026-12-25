@@ -1192,6 +1192,8 @@ async function loadOfficerSecrets() {
   if (!add.length) return;
   const keep = announcements[currentAnnIndex];
   announcements = [...announcements.filter((a) => a.secret), ...add, ...announcements.filter((a) => !a.secret)];
+  /* an officer has every link-only announcement on the board anyway: those are not "hidden plans" any more, so the ⚔️ ask-again button goes */
+  if (typeof legionLive !== "undefined" && legionLive.length) { for (const h of legionLive) { const o = announcements.find((x) => x.secret === h.secret); if (o && !o.legion) o.legion = h.legion; } legionLive = legionLive.filter((h) => !announcements.some((x) => x.secret === h.secret)); }
   dropExpired();
   const i = keep ? announcements.indexOf(keep) : -1; currentAnnIndex = i >= 0 ? i : 0;
   if (langChosen) renderAll();
