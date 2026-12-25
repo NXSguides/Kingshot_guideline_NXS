@@ -2684,7 +2684,7 @@ async function kvkRoute(stub, user, body, token, perms, env) {
     const ids = list.filter((e) => /^\d{5,12}$/.test(e.pid) && due(e)).slice(0, 40).map((e) => e.pid);
     if (!ids.length) return json({ ok: true, token, left: 0, list: out(list) });
     const got = new Map();
-    try { const res = await fetch("https://api.mightpulse.com/v1/players?ids=" + ids.join(",") + "&include=base&max_age=21600", { headers: { Authorization: "Bearer " + env.MIGHTPULSE_API_KEY } });
+    try { const res = await fetch("https://api.mightpulse.com/v1/players?ids=" + ids.join(",") + "&include=base&max_age=21600&wait=20"   /* wait: a player MightPulse has never seen is looked up in the game during this call */, { headers: { Authorization: "Bearer " + env.MIGHTPULSE_API_KEY } });
       if (res.status === 429) return json({ error: "busy", token }, 429);
       const j = await res.json().catch(() => null);
       for (const x of (j && j.players) || []) { const lv = x && x.player && x.player.town_center_level; if (x && x.governor_id != null && lv != null) got.set(String(x.governor_id), Math.round(+lv) || 0); }

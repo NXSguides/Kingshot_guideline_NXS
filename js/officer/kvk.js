@@ -87,7 +87,9 @@ const tcLabel = (lv) => (lv == null ? "" : +lv >= 35 ? "TG" + Math.floor((+lv - 
 const tgOk = (e) => +e.tc >= 30;
 async function tcLoad(force) {
   if (!mayEdit()) return;
-  for (let i = 0; i < 12; i++) { let j; try { j = await api("tc", force ? { force: 1 } : {}); } catch (e) { return; } if (j.list) { S.list = j.list; draw(); } if (!(j.left > 0)) return; }
+  for (let i = 0; i < 12; i++) { let j; try { j = await api("tc", force ? { force: 1 } : {}); } catch (e) { return; } if (j.list) { S.list = j.list; draw(); } if (!(j.left > 0)) break; }
+  // someone still without a level (a player MightPulse had never seen is being looked up in the game): asked once more two minutes later
+  if (!force && !tcLoad.again && S.list.some((e) => e.tc == null)) { tcLoad.again = 1; setTimeout(() => { tcLoad(); }, 125000); }
 }
 /* what each person spends on a day: Day 1 = (Construction + General for Day 1) days + Truegold, Day 2 = Research + General, Day 4 = Training + General */
 function spend(e, D, i) { const v = e.v; if (!v) return null; return (+v[D.k] || 0) + (+(e.g && e.g[i]) || 0); }
