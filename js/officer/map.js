@@ -245,13 +245,15 @@ const rwe = (k, v = {}) => String((RWE[lang] || RWE.en)[k] ?? RWE.en[k]).replace
 const RW_WIKI = {   // [phase 1 … 8] per building number
   sanctuary: { 1: "JS HB SU TP ES HB SU XP", 2: "TP JS HB XP XP ES HB SU", 3: "SU TP JS HB SU XP ES HB", 4: "HB SU TP CB TP SU XP ES", 5: "JS DB SU EM ES DB SU XP", 6: "TP JS DB SU XP ES DB SU",
     7: "SU TP JS TP SU XP ES DB", 8: "DB SU TP XP TP SU XP ES", 9: "JS DP SU DB ES DP SU XP", 10: "TP JS DP CB XP ES DP SU", 11: "SU TP JS EM SU XP ES DP", 12: "DP SU TP SU TP SU XP ES" },
-  fortress: { 1: "SS EX EM JS SS EX EM JS", 2: "CB SS EX CB CB SS EX CB", 3: "EM CB SS EX EM CB CB EX", 4: "EX EM CB SS EX EM SS SS" },
+  fortress: { 1: "SS EX EM JS HS EX EM JS", 2: "CB SS EX CB CB SS EX CB", 3: "EM CB SS EX EM CB CB EX", 4: "EX EM CB SS EX EM SS SS" },
 };
-const RW_CODE = { JS: "jabel", SS: "saul", EX: "enhxp", EM: "expbook", CB: "conqbook", HB: "hp2", SU: "gen1h", TP: "teleport", ES: "epicchest", XP: "heroxp10k", DB: "dmg2", DP: "deploy2" };
+const RW_CODE = { JS: "jabel", SS: "saul", HS: "hilde", EX: "enhxp", EM: "expbook", CB: "conqbook", HB: "hp2", SU: "gen1h", TP: "teleport", ES: "epicchest", XP: "heroxp10k", DB: "dmg2", DP: "deploy2" };
 /* amounts: the game screens (phases 3 and 5) and the Wiki's icon table (sanctuary books in phase 4 ×600). The Wiki shows the
    sanctuary Jabel Shard as ×420, the game showed ×200 (10-15 and Sparrow's list) — the game wins until a screen says otherwise. */
-const RW_QTY = { sanctuary: { gen1h: 400, hp2: 60, dmg2: 60, deploy2: 60, jabel: 200, teleport: 90, epicchest: 300, heroxp10k: 300, conqbook: 600, expbook: 600 }, fortress: { expbook: 600, conqbook: 600, saul: 420, enhxp: 500, jabel: 420 } };   // fortress Jabel ×420: the Wiki's icon table (Sparrow, 10-30)
-const RW_CHECKED = { 1: "2026-11-24", 3: "2026-10-15", 5: "2026-10-30", 8: "2026-11-22" };   // phases whose built-in list was read off the game screen
+const RW_QTY = { sanctuary: { gen1h: 400, hp2: 60, dmg2: 60, deploy2: 60, jabel: 200, teleport: 90, epicchest: 300, heroxp10k: 300, conqbook: 600, expbook: 600 }, fortress: { expbook: 600, conqbook: 600, saul: 420, hilde: 420, enhxp: 500, jabel: 420 } };   // fortress Jabel ×420: the Wiki's icon table (Sparrow, 10-30)
+/* 2026-12-25 (Season 4 Phase 5, Sherry's screenshot): Fortress No. 1 gives Hilde Shard ×420 where Season 3 gave the Saul Shard — the rest of that phase is unchanged.
+   Only that one cell is known to have changed; the other Saul / Jabel cells stay as they were until a screen shows otherwise. */
+const RW_CHECKED = { 1: "2026-11-24", 3: "2026-10-15", 5: "2026-12-25", 8: "2026-11-22" };   // phases whose built-in list was read off the game screen
 const RW_P1 = Date.UTC(2026, 8, 26), RW_WK = 7 * 864e5;   // Season 3 Phase 1 began Sat 2026-09-26 00:00 UTC (Phase 5 ended 10-31 00:00 UTC)
 const rwNow = () => { const w = Math.floor((Date.now() - RW_P1) / RW_WK); return { season: 3 + Math.floor(w / 8), phase: ((w % 8) + 8) % 8 + 1 }; };
 let RW_SAVED = {}, RW_PHASE = rwNow().phase;   // RW_SAVED[phase] = { special, season, by, at } from the Worker
@@ -318,7 +320,7 @@ function rwEdit() {
     catch (x) { msg.textContent = rwe("err", { e: x.message }); e.target.disabled = false; }
   };
 }
-const RCOL = { gen1h: "#2b6cc4", jabel: "#c0640a", saul: "#c0640a", teleport: "#2e7d32", dmg2: "#b3261e", hp2: "#b3261e", deploy2: "#b3261e", expbook: "#7b4bb7", conqbook: "#7b4bb7", enhxp: "#5d6876", epicchest: "#6a3fa0", heroxp10k: "#2b7f9e" };
+const RCOL = { gen1h: "#2b6cc4", jabel: "#c0640a", saul: "#c0640a", hilde: "#c0640a", teleport: "#2e7d32", dmg2: "#b3261e", hp2: "#b3261e", deploy2: "#b3261e", expbook: "#7b4bb7", conqbook: "#7b4bb7", enhxp: "#5d6876", epicchest: "#6a3fa0", heroxp10k: "#2b7f9e" };
 const rwText = (b) => { const sp = specialOf(b); return sp ? `${iName(sp[0])} ×${sp[1] ?? "?"}` : ""; };
 const rwPhaseLabel = () => { const nw = rwNow(); return rwe("phaseL", { s: RW_PHASE >= nw.phase ? nw.season : nw.season + 1, p: RW_PHASE }); };
 const specialOf = (b) => G.rewards && G.rewards[b.kind] && G.rewards[b.kind].special[b.n];

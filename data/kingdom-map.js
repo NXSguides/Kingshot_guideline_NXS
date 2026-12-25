@@ -1040,6 +1040,13 @@ const KINGDOM_MAP = {
     "ko": "살로 파편",
     "ar": "شظية شاول"
    },
+   "hilde": {
+    "en": "Hilde Shard",
+    "zh": "希爾德碎片",
+    "pt": "Fragmento de Hilde",
+    "ko": "힐데 파편",
+    "ar": "شظية هيلدي"
+   },
    "jabel": {
     "en": "Jabel Shard",
     "zh": "潔貝爾碎片",
