@@ -1040,6 +1040,48 @@ function tbRender() {
    A cell holds that team's rows for that stage (a team can have more than one, e.g. Team D – Path I and Path II). */
 const teamList = () => { const l = listOf(TB.teams); return l.length ? l : listOf(TB_EV.tri().teams); };
 const sameTeam = (a, b) => String(a || "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "") === String(b || "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+/* 📊 the Excel file of the 🔱 table: the same sheet as on the page and in the picture (Sherry 2026-12-25) —
+   dark title bar, blue header, one row per stage, one column per team, light-blue stage column, reminders below */
+async function tbTriExcel() {
+  tbSync();
+  const teams = teamList(), st = stList(), n = teams.length + 1, wb = new ExcelJS.Workbook(), ws = wb.addWorksheet("Tri-Alliance Clash", { views: [{ showGridLines: false }] });
+  const F = { name: "Arial", size: 11 }, fill = (c) => ({ type: "pattern", pattern: "solid", fgColor: { argb: "FF" + c } }), stW = 26, tW = 46;
+  const edge = { style: "thin", color: { argb: "FFFFFFFF" } }, box = { top: edge, left: edge, bottom: edge, right: edge };
+  ws.columns = [{ width: stW }, ...teams.map(() => ({ width: tW }))];
+  const lines = (txt, w) => String(txt || "").split(/\r?\n/).reduce((a, x) => a + Math.max(1, Math.ceil(x.length / (w * 1.05))), 0);
+  const band = (text, size) => { const r = ws.addRow([text]); ws.mergeCells(r.number, 1, r.number, n); r.height = size > 13 ? 30 : 24;
+    r.getCell(1).font = { ...F, bold: true, size, color: { argb: "FFFFFFFF" } }; r.getCell(1).fill = fill("1B2A41"); r.getCell(1).alignment = { vertical: "middle", indent: 1 }; };
+  const pn = tbPlanName();
+  band("TRI ALLIANCE CLASH" + (pn ? "  ·  " + pn : ""), 14);
+  ws.addRow([]).height = 8;
+  const h = ws.addRow([String(TB.cols.stage || "Stage").toUpperCase(), ...teams.map((t) => t.toUpperCase())]); h.height = 26;
+  h.eachCell((c) => { c.font = { ...F, bold: true, color: { argb: "FFFFFFFF" } }; c.fill = fill("2C5175"); c.alignment = { vertical: "middle", wrapText: true, indent: 1 }; });
+  /* a cell = its groups, each: heading in bold (building + label if it isn't just the team name), Lead, Team, Back-up, Task */
+  const cellParts = (si, ti) => { const P = [];
+    TB.groups.filter((x) => x.sec === si && (x.team || 0) === ti).forEach((x, k) => { const r = x.rows[0]; if (k) P.push({ t: "", b: false });
+      const lab = sameTeam(r.tl, teams[ti]) ? "" : r.tl || "", head = [String(r.target || "").trim(), lab].filter(Boolean).join(" · ");
+      if (TB.show.target && head) P.push({ t: head, b: true });
+      PEOPLE_COLS.filter((c) => TB.show[c] && r[c].length).forEach((c) => P.push({ t: `${TB.cols[c]}: ${r[c].map(chipLabel).join(", ")}`, b: false }));
+      if (TB.show.note && (r.note || "").trim()) P.push({ t: r.note.trim(), b: false }); });
+    return P; };
+  st.forEach((sn, si) => { const r = ws.addRow([]), stT = sn.replace(/\s+—\s+/g, "\n"); let most = lines(stT, stW);
+    const c0 = r.getCell(1); c0.value = stT; c0.font = { ...F, bold: true }; c0.fill = fill("DCE6F1"); c0.border = box; c0.alignment = { wrapText: true, vertical: "top", indent: 1 };
+    teams.forEach((t, ti) => { const P = cellParts(si, ti), c = r.getCell(ti + 2);
+      c.value = P.length ? { richText: P.map((x, i) => ({ text: x.t + (i < P.length - 1 ? "\n" : ""), font: { ...F, bold: x.b } })) } : "";
+      c.font = { ...F }; c.fill = fill(si % 2 ? "FFFFFF" : "EEF2F8"); c.border = box; c.alignment = { wrapText: true, vertical: "top", indent: 1 };
+      most = Math.max(most, P.reduce((a, x) => a + lines(x.t, tW), 0)); });
+    r.height = Math.max(2, most) * 15.5 + 8; });
+  const rem = String(TB.rem || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+  if (rem.length) { ws.addRow([]).height = 8; band("📌 IMPORTANT REMINDERS", 12);
+    rem.forEach((x) => { const sub = !/^[•*\-]/.test(x), txt = sub ? x : "• " + x.replace(/^[•*\-]\s*/, ""), r = ws.addRow([txt]); ws.mergeCells(r.number, 1, r.number, n);
+      r.getCell(1).font = { ...F, bold: sub }; r.getCell(1).fill = fill("F6F8FB"); r.getCell(1).alignment = { wrapText: true, vertical: "top", indent: 1 };
+      r.height = lines(txt, stW + tW * teams.length) * 15.5 + 3; }); }
+  ws.views = [{ showGridLines: false, state: "frozen", xSplit: 1, ySplit: 3 }];
+  ws.pageSetup = { orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0 };
+  const blob = new Blob([await wb.xlsx.writeBuffer()], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = tbFile("xlsx"); document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
 function tbTriGrid(cell) {
   const teams = teamList();
   const one = (g, gi) => { const r = g.rows[0], ri = 0;
@@ -1567,6 +1609,7 @@ async function tbExcel(btn) {
   const old = btn.textContent; btn.textContent = "…";
   try {
     await loadScripts(["js/vendor/exceljs-4.4.0.min.js"]);
+    if (TB.ev === "tri") { await tbTriExcel(); btn.textContent = "✓"; setTimeout(() => (btn.textContent = old), 1500); return; }
     const { keys, head, secs } = tbSections(), wb = new ExcelJS.Workbook(), ws = wb.addWorksheet("Battle Assignments", { views: [{ showGridLines: false }] });
     const n = head.length, F = { name: "Arial" }, line = { style: "thin", color: { argb: "FF9A9A9A" } }, box = { top: line, left: line, bottom: line, right: line };
     const argb = (c) => "FF" + String(c || "#ffffff").replace("#", "").toUpperCase().padEnd(6, "F").slice(0, 6);
