@@ -1207,6 +1207,7 @@ const LEGION_T = {
   which: { en: "The battle plan is out. Which Legion are you in?", zh: "作戰公告出來了。你是哪個軍團？", ko: "전투 공지가 올라왔어요. 어느 군단인가요?", de: "Der Schlachtplan ist da. In welcher Legion bist du?", fr: "Le plan de bataille est disponible. Dans quelle Légion es-tu ?", pt: "O plano de batalha saiu. Em qual Legião você está?", tr: "Savaş planı yayınlandı. Hangi Lejyondasın?", id: "Rencana pertempuran sudah keluar. Kamu di Legiun mana?", ru: "План битвы опубликован. В каком вы Легионе?", th: "แผนการรบออกแล้ว คุณอยู่กองทัพไหน?", ar: "صدرت خطة المعركة. في أي كتيبة أنت؟", es: "El plan de batalla ya está disponible. ¿En qué Legión estás?" },
   one: { en: "The battle plan for {lg} is out. Are you in {lg}?", zh: "{lg}的作戰公告出來了。你是{lg}嗎？", ko: "{lg} 전투 공지가 올라왔어요. {lg}인가요?", de: "Der Schlachtplan für {lg} ist da. Bist du in {lg}?", fr: "Le plan de bataille de la {lg} est disponible. Es-tu dans la {lg} ?", pt: "O plano de batalha da {lg} saiu. Você está na {lg}?", tr: "{lg} savaş planı yayınlandı. {lg} içinde misin?", id: "Rencana pertempuran {lg} sudah keluar. Apakah kamu di {lg}?", ru: "План битвы для «{lg}» опубликован. Вы в «{lg}»?", th: "แผนการรบของ{lg}ออกแล้ว คุณอยู่{lg}ใช่ไหม?", ar: "صدرت خطة المعركة لـ{lg}. هل أنت في {lg}؟", es: "El plan de batalla de la {lg} ya está disponible. ¿Estás en la {lg}?" },
   part: { en: "The battle plan is out. Are you taking part?", zh: "作戰公告出來了。你有參加嗎？", ko: "전투 공지가 올라왔어요. 참가하시나요?", de: "Der Schlachtplan ist da. Nimmst du teil?", fr: "Le plan de bataille est disponible. Est-ce que tu participes ?", pt: "O plano de batalha saiu. Você vai participar?", tr: "Savaş planı yayınlandı. Katılıyor musun?", id: "Rencana pertempuran sudah keluar. Apakah kamu ikut?", ru: "План битвы опубликован. Вы участвуете?", th: "แผนการรบออกแล้ว คุณเข้าร่วมไหม?", ar: "صدرت خطة المعركة. هل ستشارك؟", es: "El plan de batalla ya está disponible. ¿Vas a participar?" },
+  whichEv: { en: "The battle plans are out. Which event are you taking part in?", zh: "作戰公告出來了。你參加的是哪個活動？", ko: "전투 공지가 올라왔어요. 어느 이벤트에 참가하시나요?", de: "Die Schlachtpläne sind da. An welchem Event nimmst du teil?", fr: "Les plans de bataille sont disponibles. À quel évènement participes-tu ?", pt: "Os planos de batalha saíram. De qual evento você vai participar?", tr: "Savaş planları yayınlandı. Hangi etkinliğe katılıyorsun?", id: "Rencana pertempuran sudah keluar. Kamu ikut event yang mana?", ru: "Планы битв опубликованы. В каком событии вы участвуете?", th: "แผนการรบออกแล้ว คุณเข้าร่วมกิจกรรมไหน?", ar: "صدرت خطط المعركة. في أي فعالية ستشارك؟", es: "Los planes de batalla ya están. ¿En qué evento participas?" },
   legion: { en: "Legion {n}", zh: "軍團{n}", ko: "군단 {n}", de: "Legion {n}", fr: "Légion {n}", pt: "Legião {n}", tr: "{n}. Lejyon", id: "Legiun {n}", ru: "Легион {n}", th: "กองทัพ {n}", ar: "الكتيبة {n}", es: "Legión {n}" },
   yes: { en: "Yes", zh: "是", ko: "네", de: "Ja", fr: "Oui", pt: "Sim", tr: "Evet", id: "Ya", ru: "Да", th: "ใช่", ar: "نعم", es: "Sí" },
   no: { en: "No", zh: "不是", ko: "아니요", de: "Nein", fr: "Non", pt: "Não", tr: "Hayır", id: "Tidak", ru: "Нет", th: "ไม่ใช่", ar: "لا", es: "No" },
@@ -1253,9 +1254,13 @@ function legionAsk(again) {
   if (!langChosen || document.querySelector(".popup-overlay")) return;
   const asked = new Set(again ? [] : legionAsked());
   const pool = again ? legionLive : [...announcements.filter((a) => a.legion), ...legionLive];
-  const ev = Object.keys(LEGION_EV).find((e) => pool.some((a) => a.legion.ev === e && !asked.has(a.secret)));
-  if (!ev) return;
-  const items = pool.filter((a) => a.legion.ev === ev).sort((a, b) => a.legion.lg - b.legion.lg);
+  /* 🔑 the pop-up is the key (Sherry 2026-12-25): plans of two events up at once → first "which event?", then "which Legion?" when that event has
+     more than one up; only what was picked goes on the board. The event that was not picked is asked about on a later visit (or with the ⚔️ button). */
+  const evs = Object.keys(LEGION_EV).filter((e) => pool.some((a) => a.legion.ev === e && !asked.has(a.secret)));
+  if (!evs.length) return;
+  let ev = evs[0], items = [];
+  const setEv = (e) => { ev = e; items = pool.filter((a) => a.legion.ev === e).sort((a, b) => a.legion.lg - b.legion.lg); };
+  const allItems = () => pool.filter((a) => evs.includes(a.legion.ev));
   const done = (open) => {
     try { localStorage.setItem(LEGION_LS, JSON.stringify([...new Set([...legionAsked(), ...items.map((a) => a.secret)])].slice(-60))); } catch (e) {}
     overlay.remove();
@@ -1263,18 +1268,24 @@ function legionAsk(again) {
     else if (!again) legionAsk();   // the other event, if it has one too
   };
   const lgName = (n) => t(LEGION_T.legion).replace("{n}", n);
-  const numbered = items.filter((a) => a.legion.lg > 0), many = new Set(numbered.map((a) => a.legion.lg)).size > 1;
-  const overlay = document.createElement("div"); overlay.className = "popup-overlay"; overlay.dataset.plain = "1";   // a plain question: Little Sparrow's All Out gag is only for the All Out pop-up (Sherry 2026-12-25)
+  const overlay = document.createElement("div"); overlay.className = "popup-overlay";
   const show = (text, btns) => {
-    overlay.innerHTML = `<div class="popup-box"><div class="popup-text"><strong>⚔️ ${escapeHtml(legionEvName(ev))}</strong><br>${escapeHtml(text)}</div><div class="popup-btns">${btns.map((b, i) => `<button type="button" class="${b.alt ? "popup-alt-btn" : "popup-confirm-btn"}" data-i="${i}">${escapeHtml(b.label)}</button>`).join("")}</div></div>`;
+    overlay.innerHTML = `<div class="popup-box"><div class="popup-text"><strong>⚔️ ${escapeHtml(items.length && items.length < allItems().length || evs.length === 1 ? legionEvName(ev) : evs.map(legionEvName).join(" · "))}</strong><br>${escapeHtml(text)}</div><div class="popup-btns">${btns.map((b, i) => `<button type="button" class="${b.alt ? "popup-alt-btn" : "popup-confirm-btn"}" data-i="${i}">${escapeHtml(b.label)}</button>`).join("")}</div></div>`;
     overlay.querySelectorAll("button").forEach((el) => { el.onclick = () => btns[+el.dataset.i].go(); });
   };
   const second = () => show(t(LEGION_T.sure), [{ label: t(LEGION_T.look), go: () => done(items) }, { label: t(LEGION_T.skip), alt: true, go: () => done(null) }]);
-  if (many) show(t(LEGION_T.which), [...numbered.map((a) => ({ label: lgName(a.legion.lg), go: () => done(a) })), { label: t(LEGION_T.none), alt: true, go: second }]);
-  else {
-    const a = items.find((x) => !asked.has(x.secret)) || items[0];
-    show(a.legion.lg ? t(LEGION_T.one).replace(/\{lg\}/g, lgName(a.legion.lg)) : t(LEGION_T.part), [{ label: t(LEGION_T.yes), go: () => done(a) }, { label: t(LEGION_T.no), alt: true, go: second }]);
-  }
+  const askLegion = () => {
+    const numbered = items.filter((a) => a.legion.lg > 0), many = new Set(numbered.map((a) => a.legion.lg)).size > 1;
+    if (many) show(t(LEGION_T.which), [...numbered.map((a) => ({ label: lgName(a.legion.lg), go: () => done(a) })), { label: t(LEGION_T.none), alt: true, go: second }]);
+    else {
+      const a = items.find((x) => !asked.has(x.secret)) || items[0];
+      if (evs.length > 1) return done(a);   // the event was just picked and it has one plan: that was the answer
+      show(a.legion.lg ? t(LEGION_T.one).replace(/\{lg\}/g, lgName(a.legion.lg)) : t(LEGION_T.part), [{ label: t(LEGION_T.yes), go: () => done(a) }, { label: t(LEGION_T.no), alt: true, go: second }]);
+    }
+  };
+  if (evs.length > 1) { items = allItems();   // "not taking part" here covers every event that is up
+    show(t(LEGION_T.whichEv), [...evs.map((e) => ({ label: legionEvName(e), go: () => { setEv(e); askLegion(); } })), { label: t(LEGION_T.none), alt: true, go: second }]); }
+  else { setEv(ev); askLegion(); }
   document.body.appendChild(overlay);
 }
 function dropExpired() {
@@ -1301,7 +1312,7 @@ function annBodyHtml(a) {
   return `
           <div class="ann-meta">
             <span class="ann-who"><span>${escapeHtml(a.author)}</span><span>${new Date(a.createdAt).toLocaleDateString(HTML_LANG[currentLang] || "en")}</span></span>
-            <span class="ann-acts">${legionLive.length ? ` <button type="button" class="ann-pin" onclick="legionAsk(true)">⚔️ ${escapeHtml(legionEvName(legionLive[0].legion.ev))}</button>` : ""}${announcements.length > 1 ? ` <button type="button" class="ann-pin${annPinned ? " on" : ""}" onclick="annPinToggle()">${escapeHtml(t(annPinned ? ANN_AUTO : ANN_STAY))}</button>` : ""}${a.secret ? ` <span class="ann-pin" style="cursor:default" aria-hidden="true">${a.legion ? "⚔️" : "🔒"}</span>${annOfficer ? ` <button type="button" class="ann-pin ann-link" onclick="annCopyLink(this,'${String(a.secret).replace(/[^A-Za-z0-9_-]/g, "")}',1)">${escapeHtml(t(ANN_LINK))}</button>` : ""}` : annKey(a) ? ` <button type="button" class="ann-pin ann-link" onclick="annCopyLink(this,'${annKey(a)}')">${escapeHtml(t(ANN_LINK))}</button>` : ""}</span>
+            <span class="ann-acts">${legionLive.length ? ` <button type="button" class="ann-pin" onclick="legionAsk(true)">⚔️ ${escapeHtml([...new Set(legionLive.map((a) => a.legion.ev))].map(legionEvName).join(" · "))}</button>` : ""}${announcements.length > 1 ? ` <button type="button" class="ann-pin${annPinned ? " on" : ""}" onclick="annPinToggle()">${escapeHtml(t(annPinned ? ANN_AUTO : ANN_STAY))}</button>` : ""}${a.secret ? ` <span class="ann-pin" style="cursor:default" aria-hidden="true">${a.legion ? "⚔️" : "🔒"}</span>${annOfficer ? ` <button type="button" class="ann-pin ann-link" onclick="annCopyLink(this,'${String(a.secret).replace(/[^A-Za-z0-9_-]/g, "")}',1)">${escapeHtml(t(ANN_LINK))}</button>` : ""}` : annKey(a) ? ` <button type="button" class="ann-pin ann-link" onclick="annCopyLink(this,'${annKey(a)}')">${escapeHtml(t(ANN_LINK))}</button>` : ""}</span>
           </div>
           ${a.style && typeof annThemeHtml === "function"   /* 📜 scroll / theme look (js/ann-themes.js): the paper grows with the text */
             ? annThemeHtml(a.style, a.title ? escapeHtml(annLabel(a)) : "", `<div class="ann-text" dir="auto">${body.replace(/\n[ \t]*\n\s*/g, "<span class=\"sc2-gap\"></span>")}</div>${imgs}`)
@@ -2098,7 +2109,7 @@ function shouldShowEventPopup() {
 function renderEventPopup() {
   popupShown = true;
   const overlay = document.createElement("div");
-  overlay.className = "popup-overlay";
+  overlay.className = "popup-overlay"; overlay.dataset.gag = "1";   // 🐦 Little Sparrow's All Out gag belongs to this pop-up only (Sherry 2026-12-25)
   overlay.innerHTML = `
     <div class="popup-box">
       <div class="popup-text">${rich(t(EVENT_POPUP.message))}</div>
