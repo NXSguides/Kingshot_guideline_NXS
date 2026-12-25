@@ -36,6 +36,7 @@ const FEATURES = [
   ["Cases: ✍️ paste translations (Sparrow only)", /✍️ Paste translations" under the table/, /{ s: "#mc_trp", k: "mc05" }/],
   ["Roster: 🔁 a ticked player who changes alliance stays on that plan", /🔁 PEOPLE WHO CHANGE ALLIANCE STAY ON THEIR PLAN \(2026-12-25/, /{ s: "#rk_byRankL", k: "rk31" }/],
   ["Workspace: 🏯 final time can be any of the five hours", /also one we did not sign up for \(2026-12-25/, /ws07: "[^"\n]*faded ones are hours we did not sign up for/],
+  ["Events: 🗓️ KvK sign-up — Truegold counts only from Town Center 30", /Truegold only counts when the player's Town Center is level 30 or more \(2026-12-25/, /ev51: "[^"\n]*Truegold only counts for the Day 1 order/],
   ["Events: 🗓️ KvK position sign-up", /🗓️ KVK POSITION SIGN-UP \(2026-12-24/, /{ s: "#kvkCard > summary", k: "ev51" }/],
   ["Events: 📊 resource value vs KvK per point event", /📊 RESOURCE VALUE VS KVK \(2026-12-24/, /{ s: "#todos \.ov-val > summary", k: "ev50" }/],
   ["Events: Alliance Championship rounds as lane-change spans", /🏆 ROUND SPANS \(2026-12-15/, /ev45: "[^\n]*(00:00–11:00)/],

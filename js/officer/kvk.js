@@ -16,7 +16,7 @@ const T = {
     clear: "🧹 Delete everything", clearQ: "Delete every sign-up and screenshot? Press again to confirm.", n: "{n} signed up", none: "No sign-ups yet.",
     cols: ["Name", "ID", "Alliance", "Day 1 building", "General per day (1 / 2 / 4)", "Read from the screenshots (days · Truegold)", "Online (½ h) 1 / 2 / 4", ""],
     gt: "General", c: "Constr.", r: "Research", tr: "Training", tg: "Truegold", yes: "Yes", no: "No", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "Delete? Press again.", again: "sent {n}×",
-    over: "⚠️ plans more General than the screenshot shows", unread: "not read yet",
+    tcLow: "Town Center below 30: Truegold is not counted", tcNo: "Town Center not found yet: Truegold is not counted", tcRe: "↻ Town Center levels", over: "⚠️ plans more General than the screenshot shows", unread: "not read yet",
     impH: "📥 Import numbers", impNote: "Paste a list: one line per player — ID, General, Construction, Research, Training (days), Truegold. Or the JSON Claude gives.", imp: "Import", impOk: "{n} updated",
     planH: "📋 Schedule", minD: "At least {x} days to be ranked", per: "One slot holds up to {x} days (0 = no limit)", cap: "At most {x} slots a person", run: "Make the schedule", dl: "⬇️ Download schedule (all 3 days, CSV / Excel)", dlCols: ["Day","Position","Time (UTC)","Name","Player ID","Alliance"],
     dayT: ["Day 1 · Chief Minister · Construction", "Day 2 · Chief Minister · Research", "Day 4 · Noble Advisor · Training"],
@@ -27,7 +27,7 @@ const T = {
     clear: "🧹 全部刪除", clearQ: "刪除所有報名和截圖？再按一次確認。", n: "{n} 人報名", none: "還沒有人報名。",
     cols: ["名字", "ID", "聯盟", "第 1 天有建築要升", "通用加速分配（第 1 / 2 / 4 天）", "截圖讀到的（天數 · 黃金）", "上線（半小時數）1 / 2 / 4", ""],
     gt: "通用", c: "建造", r: "研究", tr: "訓練", tg: "黃金", yes: "有", no: "沒有", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "刪除？再按一次。", again: "送了 {n} 次",
-    over: "⚠️ 分配的通用加速比截圖多", unread: "還沒讀",
+    tcLow: "城鎮中心未滿 30：黃金不計入", tcNo: "還沒查到城鎮中心等級：黃金不計入", tcRe: "↻ 城鎮中心等級", over: "⚠️ 分配的通用加速比截圖多", unread: "還沒讀",
     impH: "📥 匯入數字", impNote: "貼上清單：每行一人——ID、通用、建造、研究、訓練（天）、黃金。也可以貼 Claude 給的 JSON。", imp: "匯入", impOk: "更新了 {n} 人",
     planH: "📋 排班", minD: "至少 {x} 天才排", per: "一個時段最多用掉 {x} 天（0 = 不限）", cap: "每人最多 {x} 個時段", run: "排班", dl: "⬇️ 下載班表（3 天，CSV／Excel 可開）", dlCols: ["天","職位","時間（UTC）","名字","玩家 ID","聯盟"],
     dayT: ["第 1 天 · 總理大臣 · 建造", "第 2 天 · 總理大臣 · 研究", "第 4 天 · 參謀長 · 訓練"],
@@ -38,7 +38,7 @@ const T = {
     clear: "🧹 Apagar tudo", clearQ: "Apagar todas as inscrições e prints? Toque de novo para confirmar.", n: "{n} inscritos", none: "Nenhuma inscrição ainda.",
     cols: ["Nome", "ID", "Aliança", "Construção no Dia 1", "Geral por dia (1 / 2 / 4)", "Lido dos prints (dias · Adamante)", "Online (½ h) 1 / 2 / 4", ""],
     gt: "Geral", c: "Constr.", r: "Pesquisa", tr: "Treino", tg: "Adamante", yes: "Sim", no: "Não", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "Apagar? Toque de novo.", again: "enviou {n}×",
-    over: "⚠️ planeja mais Geral do que o print mostra", unread: "ainda não lido",
+    tcLow: "Centro da Cidade abaixo de 30: o Adamante não conta", tcNo: "Centro da Cidade ainda não encontrado: o Adamante não conta", tcRe: "↻ Níveis do Centro da Cidade", over: "⚠️ planeja mais Geral do que o print mostra", unread: "ainda não lido",
     impH: "📥 Importar números", impNote: "Cole uma lista: uma linha por jogador — ID, Geral, Construção, Pesquisa, Treino (dias), Adamante. Ou o JSON que o Claude der.", imp: "Importar", impOk: "{n} atualizados",
     planH: "📋 Escala", minD: "Pelo menos {x} dias para entrar", per: "Um horário comporta até {x} dias (0 = sem limite)", cap: "No máximo {x} horários por pessoa", run: "Montar a escala", dl: "⬇️ Baixar escala (3 dias, CSV / Excel)", dlCols: ["Dia","Cargo","Horário (UTC)","Nome","ID","Aliança"],
     dayT: ["Dia 1 · Chief Minister · Construção", "Dia 2 · Chief Minister · Pesquisa", "Dia 4 · Noble Advisor · Treino"],
@@ -49,7 +49,7 @@ const T = {
     clear: "🧹 حذف الكل", clearQ: "حذف كل التسجيلات واللقطات؟ اضغط مرة أخرى للتأكيد.", n: "{n} مسجلين", none: "لا تسجيلات بعد.",
     cols: ["الاسم", "المعرّف", "التحالف", "مبنى لليوم 1", "العام لكل يوم (1 / 2 / 4)", "المقروء من اللقطات (أيام · ذهب خالص)", "متصل (½ س) 1 / 2 / 4", ""],
     gt: "عام", c: "بناء", r: "بحث", tr: "تدريب", tg: "الذهب الخالص", yes: "نعم", no: "لا", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "حذف؟ اضغط مرة أخرى.", again: "أرسل {n} مرة",
-    over: "⚠️ يخطط لعام أكثر مما في اللقطة", unread: "لم يُقرأ بعد",
+    tcLow: "مركز المدينة أقل من 30: الذهب الخالص لا يُحتسب", tcNo: "لم يُعثر على مستوى مركز المدينة بعد: الذهب الخالص لا يُحتسب", tcRe: "↻ مستويات مركز المدينة", over: "⚠️ يخطط لعام أكثر مما في اللقطة", unread: "لم يُقرأ بعد",
     impH: "📥 استيراد الأرقام", impNote: "الصق قائمة: سطر لكل لاعب — المعرّف، عام، بناء، بحث، تدريب (أيام)، الذهب الخالص. أو JSON الذي يعطيه Claude.", imp: "استيراد", impOk: "تم تحديث {n}",
     planH: "📋 الجدول", minD: "على الأقل {x} أيام للترتيب", per: "الخانة الواحدة تتسع حتى {x} أيام (0 = بلا حد)", cap: "على الأكثر {x} خانات للشخص", run: "إعداد الجدول", dl: "⬇️ تنزيل الجدول (3 أيام، CSV / Excel)", dlCols: ["اليوم","المنصب","الوقت (UTC)","الاسم","المعرّف","التحالف"],
     dayT: ["اليوم 1 · Chief Minister · البناء", "اليوم 2 · Chief Minister · البحث", "اليوم 4 · Noble Advisor · التدريب"],
@@ -60,7 +60,7 @@ const T = {
     clear: "🧹 전부 삭제", clearQ: "신청과 스크린샷을 전부 삭제할까? 한 번 더 누르면 삭제돼.", n: "{n}명 신청", none: "아직 신청이 없어.",
     cols: ["이름", "ID", "연맹", "1일차 건물", "공용 가속 배분 (1 / 2 / 4일차)", "스크린샷에서 읽은 값 (일 · 순금)", "접속 (30분) 1 / 2 / 4", ""],
     gt: "공용", c: "건설", r: "연구", tr: "훈련", tg: "순금", yes: "있음", no: "없음", shots: "🖼 {n}", save: "💾", del: "🗑", delQ: "삭제? 한 번 더.", again: "{n}번 보냄",
-    over: "⚠️ 스크린샷보다 공용 가속을 많이 배분함", unread: "아직 안 읽음",
+    tcLow: "도시센터 30 미만: 순금은 계산하지 않음", tcNo: "도시센터 레벨을 아직 찾지 못함: 순금은 계산하지 않음", tcRe: "↻ 도시센터 레벨", over: "⚠️ 스크린샷보다 공용 가속을 많이 배분함", unread: "아직 안 읽음",
     impH: "📥 숫자 가져오기", impNote: "목록 붙여넣기: 한 줄에 한 명 — ID, 공용, 건설, 연구, 훈련(일), 순금. Claude가 준 JSON도 돼.", imp: "가져오기", impOk: "{n}명 업데이트",
     planH: "📋 배치", minD: "최소 {x}일 이상만 배치", per: "한 칸에 최대 {x}일 (0 = 제한 없음)", cap: "1인 최대 {x}칸", run: "배치 만들기", dl: "⬇️ 배치표 받기 (3일, CSV / Excel)", dlCols: ["일차","관직","시간 (UTC)","이름","ID","연맹"],
     dayT: ["1일차 · 총리대신 · 건설", "2일차 · 총리대신 · 연구", "4일차 · 참모장 · 훈련"],
@@ -81,7 +81,14 @@ async function api(op, extra = {}) {
   if (!r.ok || j.error) throw new Error(j.error || "HTTP " + r.status);
   return j;
 }
-async function load() { S.msg = t("load"); draw(); try { const j = await api("list"); S.list = j.list || []; S.cfg = j.cfg || {}; S.msg = ""; } catch (e) { S.msg = t("err", { e: e.message }); } draw(); }
+async function load() { S.msg = t("load"); draw(); try { const j = await api("list"); S.list = j.list || []; S.cfg = j.cfg || {}; S.msg = ""; tcLoad(); } catch (e) { S.msg = t("err", { e: e.message }); } draw(); }
+/* 🏰 Town Center level by player ID (the Worker looks it up, 40 players a call, kept 6 hours). Truegold only counts for the Day 1 order from Town Center 30 (Sherry 2026-12-25). */
+const tcLabel = (lv) => (lv == null ? "" : +lv >= 35 ? "TG" + Math.floor((+lv - 30) / 5) + ((+lv - 30) % 5 ? "-" + ((+lv - 30) % 5) : "") : +lv > 30 ? "TC30-" + (+lv - 30) : "TC" + lv);
+const tgOk = (e) => +e.tc >= 30;
+async function tcLoad(force) {
+  if (!mayEdit()) return;
+  for (let i = 0; i < 12; i++) { let j; try { j = await api("tc", force ? { force: 1 } : {}); } catch (e) { return; } if (j.list) { S.list = j.list; draw(); } if (!(j.left > 0)) return; }
+}
 /* what each person spends on a day: Day 1 = (Construction + General for Day 1) days + Truegold, Day 2 = Research + General, Day 4 = Training + General */
 function spend(e, D, i) { const v = e.v; if (!v) return null; return (+v[D.k] || 0) + (+(e.g && e.g[i]) || 0); }
 function plan() {
@@ -94,7 +101,7 @@ function plan() {
       if (!e.v) { skip.push([e, t("whyV")]); continue; }
       if (!av.length) { skip.push([e, t("whyH")]); continue; }
       const days = spend(e, D, di); if (days < min || days <= 0) { skip.push([e, t("whyD")]); continue; }
-      const score = D.d === 1 ? days * 1440 * 30 + (+e.v.tg || 0) * 2000 : days;   // Day 1: both in KvK points (speedup 30 / min, Truegold 2,000)
+      const score = D.d === 1 ? days * 1440 * 30 + (tgOk(e) ? (+e.v.tg || 0) * 2000 : 0) : days;   // Day 1: both in KvK points (speedup 30 / min, Truegold 2,000); Truegold only from Town Center 30
       const need = per > 0 ? Math.min(cap, Math.max(1, Math.ceil(days / per))) : 1;
       cands.push({ e, av, days, score, need, got: [] });
     }
@@ -116,10 +123,10 @@ function rowHtml(e) {
   const gsum = (+g[0] || 0) + (+g[1] || 0) + (+g[2] || 0), over = e.v && gsum > (+v.gt || 0) + 0.05;
   const inp = (k, w) => ed ? `<input class="inp kv-n" data-pid="${esc(e.pid)}" data-k="${k}" value="${e.v ? esc(v[k]) : ""}" inputmode="decimal" style="width:${w}px" title="${esc(t(k === "t" ? "tr" : k))}">` : `<span>${e.v ? nf(v[k]) : "—"}</span>`;
   const shotN = [...Array(e.n || 0).keys()].filter((i) => (e.up || 0) & (1 << i)).length;
-  return `<tr data-pid="${esc(e.pid)}"><td>${esc(e.name)}${e.times > 1 ? `<div class="muted" style="font-size:11px">${esc(t("again", { n: e.times }))}</div>` : ""}</td><td>${esc(e.pid)}</td><td>${esc(e.ally === "Other" ? e.ally2 || "Other" : e.ally)}</td>
+  return `<tr data-pid="${esc(e.pid)}"><td>${esc(e.name)}${e.times > 1 ? `<div class="muted" style="font-size:11px">${esc(t("again", { n: e.times }))}</div>` : ""}</td><td>${esc(e.pid)}${e.tc != null ? `<div class="muted" style="font-size:11px">${esc(tcLabel(e.tc))}</div>` : ""}</td><td>${esc(e.ally === "Other" ? e.ally2 || "Other" : e.ally)}</td>
     <td>${e.b1 ? t("yes") : t("no")}</td><td>${g.map(nf).join(" / ")}</td>
     <td><div class="row" style="gap:4px;flex-wrap:wrap;align-items:center">${inp("gt", 48)}${inp("c", 48)}${inp("r", 48)}${inp("t", 48)}${inp("tg", 64)}${ed ? `<button class="btn small" data-kvsave="${esc(e.pid)}">${t("save")}</button>` : ""}</div>
-      <div class="muted" style="font-size:11px">${esc([t("gt"), t("c"), t("r"), t("tr"), t("tg")].join(" · "))}${e.v ? "" : " — " + esc(t("unread"))}</div>${over ? `<div class="msg warn" style="font-size:12px">${esc(t("over"))}</div>` : ""}</td>
+      <div class="muted" style="font-size:11px">${esc([t("gt"), t("c"), t("r"), t("tr"), t("tg")].join(" · "))}${e.v ? "" : " — " + esc(t("unread"))}</div>${over ? `<div class="msg warn" style="font-size:12px">${esc(t("over"))}</div>` : ""}${e.v && +v.tg > 0 && !tgOk(e) ? `<div class="msg warn" style="font-size:12px">${esc(t(e.tc == null ? "tcNo" : "tcLow"))}</div>` : ""}</td>
     <td>${[1, 2, 4].map((d) => (h[d] || []).length).join(" / ")}</td>
     <td><button class="btn small" data-kvshots="${esc(e.pid)}">${esc(t("shots", { n: shotN }))}</button>${ed ? ` <button class="btn small" data-kvdel="${esc(e.pid)}">${S.delArm === e.pid ? esc(t("delQ")) : t("del")}</button>` : ""}</td></tr>
     ${S.shots[e.pid] ? `<tr><td colspan="8"><div class="row" style="gap:6px;flex-wrap:wrap">${S.shots[e.pid].map((u) => (u ? `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="" style="max-height:220px;border-radius:6px"></a>` : "")).join("")}</div></td></tr>` : ""}`;
@@ -152,6 +159,7 @@ function draw() {
       ${ed && OFFICER.isAdmin && OFFICER.isAdmin() ? `<button class="btn small" id="kvClear">${esc(S.clearArm ? t("clearQ") : t("clear"))}</button>` : ""}</div>
     <div class="msg" id="kvMsg">${esc(S.msg)}</div>
     ${L ? (L.length ? `<div class="muted" style="margin:6px 0">${esc(t("n", { n: L.length }))}</div><div style="overflow-x:auto"><table class="tbl"><thead><tr>${t("cols").map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${L.map(rowHtml).join("")}</tbody></table></div>` : `<p class="muted">${esc(t("none"))}</p>`) : ""}
+    ${ed && L && L.length ? `<div class="row" style="margin-top:8px"><button class="btn small" id="kvTc">${esc(t("tcRe"))}</button></div>` : ""}
     ${ed && L && L.length ? `<details style="margin-top:10px"><summary>${esc(t("impH"))}</summary><div class="muted" style="font-size:12.5px;margin:4px 0">${esc(t("impNote"))}</div><textarea class="inp" id="kvImp" style="width:100%;min-height:90px;box-sizing:border-box"></textarea><button class="btn small" id="kvImpGo">${esc(t("imp"))}</button></details>` : ""}
     ${L && L.length ? `<h3 style="margin:14px 0 6px">${esc(t("planH"))}</h3><div class="row" style="gap:10px;flex-wrap:wrap;align-items:center;font-size:13px">
       <label>${t("minD", { x: `<input class="inp" id="kvMin" type="number" min="0" step="0.5" value="${S.set.min}" style="width:64px">` })}</label>
@@ -197,6 +205,7 @@ document.addEventListener("click", async (ev) => {
   if (id === "kvCfg") return run(async () => { const u = $("kvUntil").value; const j = await api("cfg", { open: $("kvOpen").checked, until: u ? Date.parse(u + ":00Z") : 0, days: $("kvDays").value }); S.cfg = j.cfg; S.msg = t("saved"); });
   if (id === "kvZip") { b.disabled = true; return doZip(); }
   if (id === "kvClear") { if (!S.clearArm) { S.clearArm = true; return draw(); } S.clearArm = false; return run(async () => { const j = await api("clear"); S.list = j.list; S.plan = null; }); }
+  if (id === "kvTc") return void tcLoad(true);
   if (id === "kvImpGo") return run(async () => { const items = parseImport($("kvImp").value); const j = await api("vals", { items }); S.list = j.list; S.msg = t("impOk", { n: j.n }); });
   if (id === "kvRun") { S.set = { min: +$("kvMin").value || 0, per: +$("kvPer").value || 0, cap: Math.max(1, Math.min(6, +$("kvCap").value || 1)) }; S.plan = plan(); return draw(); }
   if (id === "kvDl" && S.plan) {   // every slot of the three days, open ones included; UTF-8 with BOM so Excel shows the names right
