@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-24T06:14:14.430Z",
+ "updated": "2026-12-25T06:11:31.678Z",
  "timezone": "UTC",
- "from": "2026-12-24",
+ "from": "2026-12-25",
  "days": 42,
  "events": [
   {
@@ -113,30 +113,6 @@
    "guide": "tri-alliance-clash"
   },
   {
-   "id": "fishing-tournament",
-   "emoji": "🎣",
-   "name": {
-    "en": "Fishing Tournament",
-    "zh": "釣魚大賽",
-    "ko": "낚시 선수권 대회",
-    "de": "Fischerturnier",
-    "fr": "Tournoi de Pêche",
-    "pt": "Torneio de Pesca",
-    "tr": "Balık Avı Turnuvası",
-    "id": "Turnamen Memancing",
-    "ru": "Рыболовный турнир",
-    "th": "ทัวร์นาเมนต์ตกปลา",
-    "ar": "مسابقة الصيد",
-    "es": "Torneo de Pesca"
-   },
-   "start": "2026-12-22",
-   "end": "2026-12-24",
-   "days": 3,
-   "fightDays": [],
-   "times": {},
-   "guide": "fishing-tournament"
-  },
-  {
    "id": "Sanctuary Battle",
    "emoji": "🏯",
    "name": {
@@ -183,61 +159,6 @@
    "days": 3,
    "fightDays": [],
    "times": {}
-  },
-  {
-   "id": "Officer Project",
-   "emoji": "🎖️",
-   "name": {
-    "en": "Officer Project",
-    "zh": "士官計畫",
-    "ko": "사관의 계획",
-    "de": "Offiziersprojekt",
-    "fr": "Projet d'Officier",
-    "pt": "Projeto de Oficial",
-    "tr": "Subay Projesi",
-    "id": "Proyek Petugas",
-    "ru": "Обучение офицеров",
-    "th": "โครงการพัฒนาฮีโร่",
-    "ar": "مسؤول المشروع",
-    "es": "Proyecto de oficial"
-   },
-   "start": "2026-12-23",
-   "end": "2026-12-24",
-   "days": 2,
-   "fightDays": [],
-   "times": {}
-  },
-  {
-   "id": "bear-hunt",
-   "emoji": "🐻",
-   "name": {
-    "en": "Bear Hunt",
-    "zh": "狩獵巨熊",
-    "ko": "자이언트 베어 사냥",
-    "de": "Bärenjagd",
-    "fr": "Chasse à l'Ours",
-    "pt": "Caça ao Urso",
-    "tr": "Ayı Avı",
-    "id": "Bear Hunt",
-    "ru": "Охота на медведя",
-    "th": "ล่าหมี",
-    "ar": "صيد الدببة",
-    "es": "Cacería del Oso"
-   },
-   "start": "2026-12-24",
-   "end": "2026-12-24",
-   "days": 1,
-   "fightDays": [
-    1
-   ],
-   "times": {
-    "1": [
-     "13:00",
-     "19:00",
-     "22:00"
-    ]
-   },
-   "guide": "bear-hunt"
   },
   {
    "id": "Armament Competition",
@@ -2703,6 +2624,38 @@
    "days": 2,
    "fightDays": [],
    "times": {}
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-02-04",
+   "end": "2027-02-04",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
   }
  ]
 }
