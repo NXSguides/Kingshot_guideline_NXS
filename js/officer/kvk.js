@@ -85,8 +85,26 @@ async function load() { S.msg = t("load"); draw(); try { const j = await api("li
 /* 🏰 Town Center level by player ID (the Worker looks it up, 40 players a call, kept 6 hours). Truegold only counts for the Day 1 order from Town Center 30 (Sherry 2026-12-25). */
 const tcLabel = (lv) => (lv == null ? "" : +lv >= 35 ? "TG" + Math.floor((+lv - 30) / 5) + ((+lv - 30) % 5 ? "-" + ((+lv - 30) % 5) : "") : +lv > 30 ? "TC30-" + (+lv - 30) : "TC" + lv);
 const tgOk = (e) => +e.tc >= 30;
+/* what the site already has comes first (Sherry 2026-12-25: "use what we have stored first, that is faster"): our two rosters, and — only when someone is
+   not in them — the newest player-tracking file (every tracked player of the kingdom). The Worker asks MightPulse only for the players not found here. */
+async function tcKnown() {
+  const want = new Set(S.list.filter((e) => e.tc == null).map((e) => String(e.pid))), known = {};
+  if (!want.size) return known;
+  for (const f of ["data/roster-x7k2p9.json", "data/n2-roster-x7k2p9.json"]) {
+    try { const d = await OfficerData.fetchJson(f); for (const m of (d && d.members) || []) if (want.has(String(m.id)) && m.tc != null) { known[m.id] = +m.tc; want.delete(String(m.id)); } } catch (e) {}
+  }
+  for (const back of [0, 1]) {
+    if (!want.size) break;
+    try { const d = await OfficerData.fetchJson("data/track/" + new Date(Date.now() - back * 86400000).toISOString().slice(0, 10) + "-x7k2p9.json");
+      for (const id of [...want]) { const sn = d && d.players && d.players[id]; let lv = null; for (const x of sn || []) { const p = x.parts && x.parts.player; if (p && p.town_center_level != null) lv = +p.town_center_level; }
+        if (lv != null) { known[id] = lv; want.delete(id); } }
+    } catch (e) {}
+  }
+  return known;
+}
 async function tcLoad(force) {
   if (!mayEdit()) return;
+  if (!force) { try { const known = await tcKnown(); if (Object.keys(known).length) { const j = await api("tc", { known }); if (j.list) { S.list = j.list; draw(); } if (!(j.left > 0) && !S.list.some((e) => e.tc == null)) return; } } catch (e) {} }
   for (let i = 0; i < 12; i++) { let j; try { j = await api("tc", force ? { force: 1 } : {}); } catch (e) { return; } if (j.list) { S.list = j.list; draw(); } if (!(j.left > 0)) break; }
   // someone still without a level (a player MightPulse had never seen is being looked up in the game): asked once more two minutes later
   if (!force && !tcLoad.again && S.list.some((e) => e.tc == null)) { tcLoad.again = 1; setTimeout(() => { tcLoad(); }, 125000); }
