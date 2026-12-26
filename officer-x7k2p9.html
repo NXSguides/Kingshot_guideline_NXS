@@ -1083,6 +1083,48 @@
   .pg.readonly .inp, .pg.readonly textarea, .pg.readonly select:not(#langBtn), .pg.readonly input:not([type="search"]):not([type="checkbox"]):not([type="radio"]) {
     pointer-events: none; border-color: transparent; background: transparent; box-shadow: none; appearance: none; -webkit-appearance: none; padding-left: 0; padding-right: 0; }
   .pg.readonly input[type="checkbox"], .pg.readonly input[type="radio"] { pointer-events: none; opacity: .6; }
+  /* 🔎 changes between two fetched records */
+  #pg-chg .cg-bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+  #pg-chg .cg-bar label { display: grid; gap: 4px; font-size: 12.5px; color: var(--text-muted); min-width: 0; }
+  #pg-chg .cg-bar .inp { width: auto; max-width: 100%; }
+  #pg-chg .cg-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+  #pg-chg .cg-evh { margin: 8px 2px; font-size: 13px; line-height: 1.5; }
+  #pg-chg .cg-count { margin: 12px 2px 8px; font-size: 14px; }
+  #pg-chg .cg-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; width: 100%; text-align: start; padding: 9px 12px; margin-bottom: 6px; border-radius: 10px; background: var(--panel); border: 1px solid var(--rule); color: inherit; font: inherit; cursor: pointer; }
+  #pg-chg .cg-row:hover { background: var(--panel-2); }
+  #pg-chg .cg-who { flex: 0 1 190px; min-width: 0; overflow-wrap: anywhere; }
+  #pg-chg .cg-who small { color: var(--text-muted); }
+  #pg-chg .cg-chips { flex: 1 1 260px; display: flex; flex-wrap: wrap; gap: 5px; }
+  #pg-chg .cg-chip { padding: 2px 8px; border-radius: 999px; font-size: 12px; white-space: nowrap; border: 1px solid var(--rule); background: var(--panel-2); }
+  #pg-chg .cg-chip.tot { font-weight: 700; }
+  #pg-chg .cg-chip.sum { font-weight: 700; border-color: var(--accent); }
+  #pg-chg .cg-chip.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--panel)); }
+  #pg-chg .cg-chip.hot { border-color: #f0a500; background: color-mix(in srgb, #f0a500 22%, var(--panel)); font-weight: 700; }
+  #pg-chg .cg-card h3 { margin: 16px 0 6px; font-size: 14px; }
+  #pg-chg .cg-top { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+  #pg-chg .cg-top h2 { margin: 0; font-size: 19px; overflow-wrap: anywhere; }
+  #pg-chg .cg-when { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0; font-size: 13px; color: var(--text-muted); }
+  #pg-chg .cg-wrap { overflow-x: auto; }
+  #pg-chg table.cg-t { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  #pg-chg .cg-t th, #pg-chg .cg-t td { padding: 6px 8px; border-bottom: 1px solid var(--rule); text-align: start; }
+  #pg-chg .cg-t th { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+  #pg-chg .cg-t .num { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #pg-chg .cg-t tr.ch td, #pg-chg .cg-tr .ch, #pg-chg .cg-g.ch, #pg-chg .cg-hn span.ch { background: rgba(240, 165, 0, .22); }
+  #pg-chg .cg-t td:first-child { white-space: nowrap; }
+  #pg-chg .cg-tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+  #pg-chg .cg-tr > div { display: grid; gap: 2px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--rule); font-size: 13px; }
+  #pg-chg .cg-tr span { color: var(--text-muted); font-size: 12px; }
+  #pg-chg .cg-h { display: grid; grid-template-columns: minmax(120px, 170px) 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  #pg-chg .cg-hn { font-size: 12.5px; line-height: 1.5; min-width: 0; }
+  #pg-chg .cg-hn span.ch { border-radius: 4px; padding: 0 3px; }
+  #pg-chg .cg-hn i, #pg-chg .cg-g i { display: block; font-size: 11.5px; color: var(--text-muted); }
+  #pg-chg .cg-gs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 6px; }
+  #pg-chg .cg-g { display: grid; gap: 1px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--rule); font-size: 12.5px; min-width: 0; overflow-wrap: anywhere; }
+  #pg-chg .cg-g small { color: var(--text-muted); text-transform: capitalize; }
+  #pg-chg .cg-g.red { border-inline-start: 3px solid #dc2626; }
+  #pg-chg .cg-g.myth { border-inline-start: 3px solid #d4a017; }
+  #pg-chg .cg-note { margin-top: 12px; font-size: 12px; }
+  @media (max-width: 560px) { #pg-chg .cg-h { grid-template-columns: 1fr; } }
   /* 📁 member cases */
   #pg-cases .mc-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
   #pg-cases .mc-stat { padding: 6px 12px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--rule); font-size: 13px; }
@@ -1572,6 +1614,7 @@
     <a href="#ws" data-tab="ws" id="wsTab" hidden>🗂️ My workspace</a>
     <a href="#board" data-tab="board" id="boardTab" hidden>💬 Board</a>
     <a href="#cases" data-tab="cases" id="casesTab" hidden>📁 Member cases</a>
+    <a href="#chg" data-tab="chg" id="chgTab" hidden>🔎 Changes</a>
     <a href="#post" data-tab="post">📢 Post</a>
     <a href="#ranking" data-tab="ranking">📊 Roster</a>
     <a href="#attend" data-tab="attend" id="attendTab" hidden>📋 Attendance</a>
@@ -2113,6 +2156,10 @@
   </div>
   <div id="mc_app"></div>
 </section>
+<section class="pg" id="pg-chg" hidden>
+  <div class="top"><div><h1 id="cg_title"></h1><div class="muted" id="cg_sub"></div></div></div>
+  <div id="cg_app"></div>
+</section>
 <section class="pg" id="pg-attend" hidden>
   <div class="top"><div><h1 id="at_title"></h1><div class="muted" id="at_sub"></div></div><div class="row"><button class="btn small" id="at_newBtn"></button></div></div>
   <div class="card" id="at_login" hidden></div>
@@ -2317,6 +2364,7 @@
 <script src="js/officer/bt.js"></script>
 <script src="js/officer/board.js"></script>
 <script src="js/officer/cases.js"></script>
+<script src="js/officer/chg.js"></script>
 <script src="js/officer/perms.js"></script>
 <script src="js/officer/attend.js"></script>
 <script src="js/officer/intel.js"></script>

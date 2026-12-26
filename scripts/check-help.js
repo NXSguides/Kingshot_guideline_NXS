@@ -32,6 +32,7 @@ const FEATURES = [
   ["My workspace: 2nd tab + red count + strip on Events", /🔴 MY WORKSPACE, EASIER TO SEE/, /ev47: "🗂️ When something is waiting/],
   ["Site top row: ‹ 🏠 › back / forward", /‹ 🏠 › BACK \/ HOME \/ FORWARD/, /nv01: "‹ 🏠 ›: ‹ goes back/],
   ["Officer top bar: ‹ back one tab + 🏠 Home", /‹ BACK \+ 🏠 HOME \(2026-12-15/, /ob01: "🏠 Back to the main site[^"]*‹/],
+  ["Changes: 🔎 before / after of tracked players, by event", /🔎 CHANGES \(資料變化, 2026-12-26/, /{ s: "#cg_ev", k: "cg02" }/],
   ["Cases: 📁 member cases tab (table, new case, handler, history)", /📁 MEMBER CASES \(成員案件, 2026-12-25/, /{ s: "#mc_new", k: "mc02", e: 1 }/],
   ["Cases: ✍️ paste translations (Sparrow only)", /✍️ Paste translations" under the table/, /{ s: "#mc_trp", k: "mc05" }/],
   ["Roster: 🔁 a ticked player who changes alliance stays on that plan", /🔁 PEOPLE WHO CHANGE ALLIANCE STAY ON THEIR PLAN \(2026-12-25/, /{ s: "#rk_byRankL", k: "rk31" }/],
