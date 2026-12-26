@@ -82,8 +82,8 @@
     if (!L.length) return "";
     return `<div class="bt-phase"><div class="bt-pht">🔥 ${esc(tr("Tanks", lang))}</div><div class="bt-grid"><div class="bt-card" data-n="${esc("|" + L.join("|") + "|")}" style="--c:#e9c9b8"><div class="bt-r"><span class="bt-ps">${pills(L, lang)}</span></div>${String(T.tankNote || "").trim() ? `<div class="bt-n">${esc(tr(T.tankNote, lang))}</div>` : ""}</div></div></div>`;
   }
-  /* 🔭 Scout & Coordinator, 🪙 Mercenary Officer (Sherry 2026-12-24): extra jobs like the Tanks — their names and what they do */
-  const XJ_T = { sc: ["🔭", "Scout & Coordinator", "#cfe0d6"], mc: ["🪙", "Mercenary Officer", "#e8dcb8"] };
+  /* 🔭 Scout & Coordinator (Sherry 2026-12-24): an extra job like the Tanks — the names and what they do */
+  const XJ_T = { sc: ["🔭", "Scout & Coordinator", "#cfe0d6"] };   // no Mercenary Officer (2026-12-26): a plan saved with one no longer shows it
   function xjHtml(T, lang) {
     return (Array.isArray(T.jobs) ? T.jobs : []).filter((j) => j && XJ_T[j.k] && Array.isArray(j.names) && j.names.some((x) => typeof x === "string" && x)).map((j) => { const L = j.names.filter((x) => typeof x === "string" && x), [ic, t, c] = XJ_T[j.k];
       return `<div class="bt-phase"><div class="bt-pht">${ic} ${esc(tr(t, lang))}</div><div class="bt-grid"><div class="bt-card" data-n="${esc("|" + L.join("|") + "|")}" style="--c:${c}"><div class="bt-r"><span class="bt-ps">${pills(L, lang)}</span></div>${String(j.note || "").trim() ? `<div class="bt-n">${esc(tr(j.note, lang))}</div>` : ""}</div></div></div>`; }).join("");
