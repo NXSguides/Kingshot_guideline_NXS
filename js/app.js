@@ -1027,6 +1027,7 @@ function renderGuideRow() {
   const keys = guideKeys();
   const members = { events: [], growth: [] };
   keys.forEach((k) => { const grp = guideGroupOf(k); if (grp) members[grp].push(k); });
+  members.events = [...members.events.filter((k) => !isIrregular(k)), ...members.events.filter(isIrregular)];   // the irregular (不定期) events go last (Sherry 2026-12-26)
 
   let html = `<div class="guide-groups">`;
   if (keys.includes(HOME_GUIDE)) html += `<span class="nav-trio" id="navTrio"><button type="button" class="guide-chip nav-arrow" aria-label="Back" onclick="history.back()"${navCur > 0 ? "" : " disabled"}>‹</button>`
@@ -1092,7 +1093,7 @@ window.pickGuideChip = pickGuideChip;
 const GUIDE_ORDER = ["recent-events", "new-here", "nap-rules", "formations-rally-tips", "f2p-heroes", "hero-cards", "hero-roulette", "master-academy", "general-tips", "mystic-trial", "pet", "bear-hunt", "swordland-showdown", "kvk"];
 
 function guideKeys() {
-  const all = Object.keys(GUIDES).filter((k) => !GUIDES[k].hidden);
+  const all = Object.keys(GUIDES).filter((k) => !GUIDES[k].hidden && !GUIDES[k].calOnly);   // calOnly: on the calendar, not a guide in the menu (Hall of Heroes — Sherry 2026-12-26: "只有說要在行事曆裡面而已")
   return GUIDE_ORDER.filter((k) => all.includes(k)).concat(all.filter((k) => !GUIDE_ORDER.includes(k)));
 }
 
@@ -1722,7 +1723,7 @@ function todayCardHtml() {
     if (it.ann !== undefined) return `<button type="button" class="td-row" onclick="goToAnnouncements(${it.ann});setTimeout(()=>{const x=document.querySelector('.ann-tab.active');if(x)x.scrollIntoView({behavior:'smooth',block:'start'})},150)"><span class="emoji">${it.emoji}</span>
       <span class="td-main"><b dir="auto">${escapeHtml(it.name)}</b><span class="td-meta">${meta}</span></span><span class="arrow">›</span></button>`;
     const g = GUIDES[it.key];
-    return `<button type="button" class="td-row" onclick="switchGuide('${it.key}')"><span class="emoji">${it.repair ? REPAIR_EMOJI : it.prep ? g.emoji : (PHASED[it.key] || {}).fight || g.emoji}</span>
+    return `<button type="button" class="td-row"${g.calOnly ? "" : ` onclick="switchGuide('${it.key}')"`}><span class="emoji">${it.repair ? REPAIR_EMOJI : it.prep ? g.emoji : (PHASED[it.key] || {}).fight || g.emoji}</span>
       <span class="td-main"><b dir="auto">${escapeHtml(t(g.name))}</b><span class="td-meta">${meta}${it.repair ? " · " + escapeHtml(t(CAL_TXT.repair)) : it.prep ? " · " + escapeHtml(t(CAL_TXT.prepPhase)) : ""}</span>${it.repair || it.prep ? "" : times(it.key, it.day)}${it.bt ? `<span class="td-bt" role="link" tabindex="0" onclick="event.stopPropagation();location.href='./bear-calculator.html?lang=${currentLang}#${CALC_TAB[it.key] || "bear"}'">${escapeHtml(t(it.key === "viking-vengeance" ? CALC_LINK : BT_LINK))}</span>` : ""}</span><span class="arrow">›</span></button>`; };
   const when = (u) => u === 1 ? t(TODAY_TXT.tomorrow) : fill(t(TODAY_TXT.inDays), { n: u });
   let h = `<div class="today-card"><div class="td-title">${escapeHtml(t(TODAY_TXT.title))}</div>`;
@@ -1732,7 +1733,7 @@ function todayCardHtml() {
   if (also.length) h += `<div class="td-also">${escapeHtml(t(TODAY_TXT.also))} ${also.map((it) => `<span class="td-chip">${it.emoji} ${escapeHtml(it.name)} <small>${it.day}/${it.days}</small></span>`).join(" ")}</div>`;
   // coming up: one line per day, events starting that day side by side (short — the 📆 calendar has the details)
   const chip = (it) => { const name = it.note ? it.name : it.ann !== undefined ? it.name : t(GUIDES[it.key].name), em = it.note || it.ann !== undefined ? it.emoji : GUIDES[it.key].emoji;
-    const on = it.key ? ` role="link" tabindex="0" onclick="switchGuide('${it.key}')"` : it.ann !== undefined ? ` role="link" tabindex="0" onclick="goToAnnouncements(${it.ann})"` : "";
+    const on = it.key && !(GUIDES[it.key] || {}).calOnly ? ` role="link" tabindex="0" onclick="switchGuide('${it.key}')"` : it.ann !== undefined ? ` role="link" tabindex="0" onclick="goToAnnouncements(${it.ann})"` : "";
     return `<span class="td-chip${on ? " link" : ""}"${on}>${em} ${escapeHtml(name)}${it.key && it.day && em !== "⚔️" ? " ⚔️" : ""}</span>`; };
   if (soon.length) { const by = []; for (const it of soon) { const g = by.find((x) => x.u === it.until); g ? g.l.push(it) : by.push({ u: it.until, l: [it] }); }
     h += `<div class="td-h">${escapeHtml(t(TODAY_TXT.soon))}</div><div class="td-soon">` + by.map((g) => `<div class="td-sline"><span class="td-when">${escapeHtml(when(g.u))}</span><span class="td-chips">${g.l.map(chip).join("")}</span></div>`).join("") + `</div>`; }

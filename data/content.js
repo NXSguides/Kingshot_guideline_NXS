@@ -11486,6 +11486,7 @@ const GUIDES = {
     }
   },
   "hall-of-heroes": {
+    calOnly: true,   // only an entry on the calendar, not a guide in the menu
     emoji: "🏛️",
     name: { en: "Hall of Heroes", zh: "英雄殿堂", ko: "영웅의 전당", de: "Halle der Helden", fr: "Temple des Héros", pt: "Hall dos Heróis", tr: "Kahraman Salonu", id: "Aula Pahlawan", ru: "Зал героев", th: "หอฮีโร่", ar: "قاعة الأبطال", es: "Sala de los héroes" },
     sections: {
