@@ -52,8 +52,8 @@ const t = (k, v = {}) => Object.entries(v).reduce((s, [a, b]) => s.replace("{" +
 const DIR = "data/track/", KID = 2189, OURS = ["NXS", "nxs"], PAGE = 150;
 const PARTS = [["troop_power", "troop"], ["building_power", "build"], ["research_power", "res"], ["hero_power", "hero"], ["hero_gear_power", "hgear"], ["governor_gear_power", "ggear"], ["governor_charm_power", "charm"], ["pet_power", "pet"], ["master_power", "master"]];
 /* what the list is about (Sherry 2026-12-26: "the point is the KvK resources"): the parts KvK resources go into. Troop power is left out of the list — training and healing move it for
-   almost everyone every day — and so are kills, names and rank fields; the card still shows all of them. Players below Town Center 30 are not listed either. */
-const CATS = ["tc", "tier", "build", "res", "hero", "hgear", "ggear", "charm", "pet", "master"], MIN_TC = 30;
+   almost everyone every day — research is too (only speedups go into it, and speedups cannot be policed: Sherry), and so are kills, names and rank fields; the card still shows all of them. Players below Town Center 30 are not listed either. */
+const CATS = ["tc", "tier", "build", "hero", "hgear", "ggear", "charm", "pet", "master"], MIN_TC = 30;
 const ICON = { power: "💪", tc: "🏰", tier: "🎖️", troop: "⚔️", build: "🏗️", res: "🔬", hero: "🦸", hgear: "🛡️", ggear: "👑", charm: "💎", pet: "🐾", master: "🎓", id: "🏷️", kills: "☠️", other: "📋" };
 /* which parts of a record move when the KvK resources that score in an event are used (Project doc event-points-vs-kvk-2026-12-24):
    speedups → buildings / research / troops / Town Center · Truegold → Town Center / buildings / troop level · Mithril, Widgets, Forgehammers → Hero Gear ·
@@ -61,16 +61,16 @@ const ICON = { power: "💪", tc: "🏰", tier: "🎖️", troop: "⚔️", buil
    Armament Competition and Officer Project each have two versions; which one a run is follows the weekday it starts on (same table as 📊 event values, evval.js):
    Armament Mon = A (shards, Master Emblems), Fri = B (Mithril, Widgets, Forgehammers); Officer Project Wed = A (Forgehammers, Charm score, training), Sun = B (shards, Gear score). */
 const EVENTS = {
-  "Armament Competition|A": ["ggear", "tc", "tier", "build", "hero", "master", "res"],
-  "Armament Competition|B": ["hgear", "ggear", "tc", "tier", "build", "res", "master"],   // in-game list 2026-12-26: Truegold 100, Governor Gear score 3, Forgehammer 800, Widget 1,600, four speedups (construction, research, training, master skills) 1 / min
+  "Armament Competition|A": ["ggear", "tc", "tier", "build", "hero", "master"],
+  "Armament Competition|B": ["hgear", "ggear", "tc", "tier", "build", "master"],   // in-game list 2026-12-26: Truegold 100, Governor Gear score 3, Forgehammer 800, Widget 1,600, four speedups (construction, research, training, master skills) 1 / min
   "Officer Project|A": ["hgear", "charm"],
   "Officer Project|B": ["hgear", "hero", "ggear"],
-  "Alliance Brawl": ["charm", "tc", "tier", "build", "pet", "hero", "ggear", "res", "master", "hgear"],
-  "Strongest Governor": ["tc", "tier", "build", "res", "hero", "hgear", "ggear", "charm", "pet", "master"],
+  "Alliance Brawl": ["charm", "tc", "tier", "build", "pet", "hero", "ggear", "master", "hgear"],
+  "Strongest Governor": ["tc", "tier", "build", "hero", "hgear", "ggear", "charm", "pet", "master"],
 };
 const VER = { "Armament Competition": { 1: "A", 5: "B" }, "Officer Project": { 3: "A", 0: "B" } };
 const evKey = (e) => { const v = VER[e.id]; if (!v) return e.id; const w = v[new Date(e.start + "T00:00:00Z").getUTCDay()]; return w ? e.id + "|" + w : ""; };
-const POWER_CATS = ["build", "res", "hero", "hgear", "ggear", "charm", "pet", "master"];
+const POWER_CATS = ["build", "hero", "hgear", "ggear", "charm", "pet", "master"];
 let CAL = null;
 const cal = () => CAL || (CAL = fetch("data/calendar.json").then((r) => r.json()).catch(() => null));
 const evName = (key) => { const [id, v] = key.split("|"), e = S.cal && (S.cal.events || []).find((x) => x.id === id); return (e ? (e.emoji ? e.emoji + " " : "") + ((e.name && (e.name[OFFICER.lang] || e.name.en)) || id) : id) + (v ? " " + v : ""); };
@@ -184,7 +184,7 @@ function chips(d, w) {
   const out = [], c = d.cats, on = (k) => w && w.includes(k) ? " on" : "";
   const tcRow = d.key.find((k) => k[0] === "tc" && k[3]); if (tcRow) out.push(`<span class="cg-chip hot">${ICON.tc} ${esc(tcText(tcRow[1]))} → ${esc(tcText(tcRow[2]))}</span>`);
   for (const x of d.troops) if (x[3]) out.push(`<span class="cg-chip hot">${ICON.tier} ${esc(t(x[0]))} ${esc(x[1])} → ${esc(x[2])}</span>`);
-  for (const k of ["build", "res", "hero", "hgear", "ggear", "charm", "pet", "master"]) if (k in c) out.push(`<span class="cg-chip${on(k)}">${ICON[k]} ${esc(t("c_" + k))}${c[k] ? " " + esc(sign(c[k], short)) : ""}</span>`);
+  for (const k of ["build", "hero", "hgear", "ggear", "charm", "pet", "master"]) if (k in c) out.push(`<span class="cg-chip${on(k)}">${ICON[k]} ${esc(t("c_" + k))}${c[k] ? " " + esc(sign(c[k], short)) : ""}</span>`);
   return out.join("");
 }
 const arrow = (x, y, ch, f = (v) => esc(v ?? "–")) => ch ? `${f(x)} → <b>${f(y)}</b>` : f(y);
