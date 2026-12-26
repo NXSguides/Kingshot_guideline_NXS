@@ -77,7 +77,7 @@ const cal = () => CAL || (CAL = fetch("data/calendar.json").then((r) => r.json()
 const evName = (key) => { const [id, v] = key.split("|"), e = S.cal && (S.cal.events || []).find((x) => x.id === id); return (e ? (e.emoji ? e.emoji + " " : "") + ((e.name && (e.name[OFFICER.lang] || e.name.en)) || id) : id) + (v ? " " + v : ""); };
 /* the mapped events that run on any day from the "before" day to the "after" day */
 const evOn = () => { if (!S.cal || !S.A || !S.B) return []; const lo = S.A.date, hi = S.B.date; return [...new Set((S.cal.events || []).filter((e) => e.start <= hi && e.end >= lo).map(evKey).filter((k) => k && EVENTS[k]))]; };
-const S = { cal: null, ev: "", files: {}, a: null, b: null, scope: "ours", cat: "", q: "", rows: null, open: null, shown: PAGE, busy: 0, err: "" };
+const S = { cal: null, ev: "", files: {}, a: null, b: null, scope: "kid", cat: "", q: "", rows: null, open: null, shown: PAGE, busy: 0, err: "" };
 
 const ymd = (d) => new Date(d).toISOString().slice(0, 10);
 const hm = (iso) => String(iso).slice(5, 16).replace("T", " ") + " UTC";
@@ -126,7 +126,7 @@ function diff(a, b) {
   for (const [k, lab] of [["infantry", "inf"], ["cavalry", "cav"], ["archer", "arc"]]) {
     const x = ta[k], y = tb[k]; if (!y) continue;
     const txt = (z) => !z ? null : "T" + (z.tier ?? "?") + (z.truegold_level ? " TG" + z.truegold_level : "");
-    const ch = !!x && txt(x) !== txt(y); d.troops.push([lab, txt(x), txt(y), ch]); if (ch) hit("tier");
+    const ch = !!x && txt(x) !== txt(y); d.troops.push([lab, txt(x), txt(y), ch]); if (ch && +x.tier >= 10 && +y.tier >= 10) hit("tier");   // only from T10 on (Truegold levels): getting to T10 is plain training
   }
   const sa = a.stats || {}, sb = b.stats || {};
   for (const [k, c] of [...PARTS, ["hero_total_power", ""]]) {
@@ -185,7 +185,7 @@ const level = (r) => { const w = want() || ["tc", "tier"], c = r.d.cats; return 
 function chips(d, w, tg) {
   const out = [], c = d.cats, on = (k) => w && w.includes(k) ? " on" : "";
   const tcRow = tg && d.key.find((k) => k[0] === "tc" && k[3]); if (tcRow) out.push(`<span class="cg-chip hot">${ICON.tc} ${esc(tcText(tcRow[1]))} → ${esc(tcText(tcRow[2]))}</span>`);
-  for (const x of d.troops) if (x[3]) out.push(`<span class="cg-chip hot">${ICON.tier} ${esc(t(x[0]))} ${esc(x[1])} → ${esc(x[2])}</span>`);
+  if ("tier" in c) for (const x of d.troops) if (x[3] && /^T1\d/.test(x[1] || "")) out.push(`<span class="cg-chip hot">${ICON.tier} ${esc(t(x[0]))} ${esc(x[1])} → ${esc(x[2])}</span>`);
   for (const k of ["build", "hero", "hgear", "ggear", "charm", "pet", "master"]) if (k in c && (tg || k !== "build")) out.push(`<span class="cg-chip${on(k)}">${ICON[k]} ${esc(t("c_" + k))}${c[k] ? " " + esc(sign(c[k], short)) : ""}</span>`);
   return out.join("");
 }
@@ -221,7 +221,7 @@ function draw() {
   const app = $("cg_app"); if (!app) return;
   const side = (k, lab) => { const s = S[k] || {}; return `<label><span>${esc(lab)}</span><span class="cg-pick"><input type="date" class="inp" data-cg-date="${k}" value="${esc(s.date || "")}" max="${ymd(Date.now())}"><select class="btn" data-cg-run="${k}">${runOpts(S.files[s.date], s.at)}</select></span></label>`; };
   const bar = `<div class="card cg-bar" id="cg_bar">${side("a", t("from"))}${side("b", t("to"))}
-    <label><span>${esc(t("scope"))}</span><select class="btn" id="cg_scope">${[["ours", "sOurs"], ["kid", "sKid"], ["all", "sAll"]].map(([v, k]) => `<option value="${v}"${S.scope === v ? " selected" : ""}>${esc(t(k))}</option>`).join("")}</select></label>
+    <label><span>${esc(t("scope"))}</span><select class="btn" id="cg_scope">${[["kid", "sKid"], ["ours", "sOurs"], ["all", "sAll"]].map(([v, k]) => `<option value="${v}"${S.scope === v ? " selected" : ""}>${esc(t(k))}</option>`).join("")}</select></label>
     <label><span>${esc(t("ev"))}</span><select class="btn" id="cg_ev"><option value="">${esc(t("evNone"))}</option>${(() => { const on = evOn(); return (on.length ? `<optgroup label="${esc(t("evOn"))}">${on.map((id) => `<option value="${esc(id)}"${S.ev === id ? " selected" : ""}>${esc(evName(id))}</option>`).join("")}</optgroup>` : "") + Object.keys(EVENTS).filter((id) => !on.includes(id)).map((id) => `<option value="${esc(id)}"${S.ev === id ? " selected" : ""}>${esc(evName(id))}</option>`).join(""); })()}</select></label>
     <label><span>${esc(t("what"))}</span><select class="btn" id="cg_cat"><option value="">${esc(t("wAny"))}</option>${CATS.map((c) => `<option value="${c}"${S.cat === c ? " selected" : ""}>${ICON[c]} ${esc(t("c_" + c))}</option>`).join("")}</select></label>
     <label><span>${esc(t("find"))}</span><input class="inp" id="cg_q" value="${esc(S.q)}" autocomplete="off"></label></div>${S.ev && !S.cat ? `<div class="muted cg-evh" id="cg_evh">${esc(t("evHelp", { e: evName(S.ev) }))} ${EVENTS[S.ev].map((c) => ICON[c] + " " + esc(t("c_" + c))).join(" · ")}</div>` : ""}`;
