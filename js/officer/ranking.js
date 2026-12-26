@@ -376,11 +376,11 @@ function renderPresets() {
 const TAC_SPOT = { tl: [300, 90], tr: [1600, 85], b: [370, 1255] };   // label centres on figures/tri-v3.webp (1800 px wide)
 const TAC_CCW = { b: "tr", tr: "tl", tl: "b" }, TAC_CW = { b: "tl", tl: "tr", tr: "b" };   // counter-clockwise on this map: bottom, top right, top left
 const TAC_T = {
-  en: { side: "Our corner this time (see the game's Tri-Alliance Clash screen):", tl: "Blue · top left", tr: "Red · top right", b: "Purple · bottom", none: "Not set", dl: "⬇️ Download map" },
-  zh: { side: "這次我們在哪一角（看遊戲裡三盟爭霸的畫面）：", tl: "藍 · 左上", tr: "紅 · 右上", b: "紫 · 下面", none: "不標", dl: "⬇️ 下載地圖" },
-  pt: { side: "Nosso canto desta vez (veja a tela do Confronto Tri-Aliança no jogo):", tl: "Azul · em cima à esquerda", tr: "Vermelho · em cima à direita", b: "Roxo · embaixo", none: "Sem marcar", dl: "⬇️ Baixar mapa" },
-  ar: { side: "زاويتنا هذه المرة (انظر شاشة صراع التحالف الثلاثي في اللعبة):", tl: "أزرق · أعلى اليسار", tr: "أحمر · أعلى اليمين", b: "بنفسجي · الأسفل", none: "بدون", dl: "⬇️ تنزيل الخريطة" },
-  ko: { side: "이번 우리 위치 (게임의 삼대 연맹전 화면 참고):", tl: "파랑 · 왼쪽 위", tr: "빨강 · 오른쪽 위", b: "보라 · 아래", none: "표시 안 함", dl: "⬇️ 지도 받기" },
+  en: { side: "Our corner this time (see the game's Tri-Alliance Clash screen):", tl: "Blue · top left", tr: "Red · top right", b: "Purple · bottom", none: "Not set", dl: "⬇️ Download map", push: "📢 Put this map in the published announcement" },
+  zh: { side: "這次我們在哪一角（看遊戲裡三盟爭霸的畫面）：", tl: "藍 · 左上", tr: "紅 · 右上", b: "紫 · 下面", none: "不標", dl: "⬇️ 下載地圖", push: "📢 把這張地圖換到已發布的公告" },
+  pt: { side: "Nosso canto desta vez (veja a tela do Confronto Tri-Aliança no jogo):", tl: "Azul · em cima à esquerda", tr: "Vermelho · em cima à direita", b: "Roxo · embaixo", none: "Sem marcar", dl: "⬇️ Baixar mapa", push: "📢 Colocar este mapa no anúncio publicado" },
+  ar: { side: "زاويتنا هذه المرة (انظر شاشة صراع التحالف الثلاثي في اللعبة):", tl: "أزرق · أعلى اليسار", tr: "أحمر · أعلى اليمين", b: "بنفسجي · الأسفل", none: "بدون", dl: "⬇️ تنزيل الخريطة", push: "📢 ضع هذه الخريطة في الإعلان المنشور" },
+  ko: { side: "이번 우리 위치 (게임의 삼대 연맹전 화면 참고):", tl: "파랑 · 왼쪽 위", tr: "빨강 · 오른쪽 위", b: "보라 · 아래", none: "표시 안 함", dl: "⬇️ 지도 받기", push: "📢 이 지도를 올라간 공지에 넣기" },
 };
 const tacT = (k) => (TAC_T[lang] || TAC_T.en)[k];
 function tacPic() {
@@ -388,7 +388,7 @@ function tacPic() {
   const btn = (k) => `<button type="button" class="btn small${side === k ? " on" : ""}" data-tacside="${k}">${esc(tacT(k || "none"))}</button>`;
   return `<div class="grp-img" id="rk_tacMap"><div class="row" id="rk_tacSide" style="gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><span class="muted" style="font-size:12.5px">${esc(tacT("side"))}</span>${["tl", "tr", "b", ""].map(btn).join("")}</div>`
     + `<canvas style="display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--rule)"></canvas>`
-    + `<button type="button" class="btn small" data-tacdl="1" style="margin-top:6px">${esc(tacT("dl"))}</button></div>`;
+    + `<button type="button" class="btn small" data-tacdl="1" style="margin-top:6px">${esc(tacT("dl"))}</button> <button type="button" class="btn small" data-tacpush="1" style="margin-top:6px">${esc(tacT("push"))}</button></div>`;
 }
 let tacImg = null;
 function tacPill(x, cx, cy, lines, fill, ink, fs) {
@@ -423,7 +423,9 @@ async function tacPostMap() {
   try { await tacReady(); const c = document.createElement("canvas"); tacPaint(c); return c.toDataURL("image/jpeg", 0.88); } catch (e) { return "figures/tri-v3.webp"; }
 }
 document.addEventListener("click", (e) => {
-  const b = e.target.closest && e.target.closest("#rk_tacMap [data-tacside], #rk_tacMap [data-tacdl]"); if (!b) return;
+  const b = e.target.closest && e.target.closest("#rk_tacMap [data-tacside], #rk_tacMap [data-tacdl], #rk_tacMap [data-tacpush]"); if (!b) return;
+  // 📢 only the map of an announcement that is already up (Sherry 2026-12-26): the picture goes to 📢 Post, which has the upload and the list
+  if (b.dataset.tacpush) { tacPostMap().then((map) => { try { sessionStorage.setItem("nxs-carry-mapswap", map); } catch (err) {} location.hash = "#post"; }); return; }
   if (b.dataset.tacdl) {
     const c = document.querySelector("#rk_tacMap canvas"); if (!c || !c.width) return;
     const a = document.createElement("a"); a.download = `tac-map${TB.side ? "-" + TB.side : ""}.png`; a.href = c.toDataURL("image/png"); document.body.appendChild(a); a.click(); a.remove(); return;
