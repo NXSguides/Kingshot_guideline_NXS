@@ -1105,11 +1105,11 @@ $("secReload").onclick = () => loadSec();
    Showdown / Tri-Alliance Clash announcement is recognised by its TITLE (the event and "Legion n") and published the link-only way (never in the
    repo), but open to everyone on the site until the event ends; the site asks each visitor once whether they are in that Legion. No lock. */
 for (const [l, o] of Object.entries({
-  en: { legHead: "⚔️ Battle announcement: {ev} · {lg}", legAll: "every Legion", legL: "Legion {n}", legNote: "Read from the title. Everyone who opens the site is asked once whether they are in this Legion and taken to it — no link to send. It is not kept on the site: it disappears when the event ends ({t} UTC), or when you delete it. Untick for an ordinary announcement.", legOk: "Published ✅ It is on the site for everyone until the event ends.", legConfirm: "Publish this as a battle announcement? Everyone who opens the site can read it until the event ends." },
-  zh: { legHead: "⚔️ 作戰公告：{ev} · {lg}", legAll: "所有軍團", legL: "軍團{n}", legNote: "從標題判斷的。每個打開網站的人都會被問一次是不是這個軍團，然後直接帶到這則公告，不用傳連結。它不會留在網站上：活動結束（UTC {t}）或你刪掉它就消失。一般公告請取消勾選。", legOk: "已發布 ✅ 活動結束前，打開網站的人都看得到。", legConfirm: "要發布成作戰公告嗎？活動結束前，打開網站的人都看得到。" },
-  pt: { legHead: "⚔️ Anúncio de batalha: {ev} · {lg}", legAll: "todas as Legiões", legL: "Legião {n}", legNote: "Lido do título. Quem abrir o site recebe uma pergunta, uma vez, se está nesta Legião e é levado ao anúncio — sem link para enviar. Não fica no site: desaparece quando o evento termina ({t} UTC) ou quando você o apaga. Desmarque para um anúncio comum.", legOk: "Publicado ✅ Está no site para todos até o evento terminar.", legConfirm: "Publicar como anúncio de batalha? Quem abrir o site pode ler até o evento terminar." },
-  ar: { legHead: "⚔️ إعلان معركة: {ev} · {lg}", legAll: "كل الكتائب", legL: "الكتيبة {n}", legNote: "قُرئ من العنوان. كل من يفتح الموقع يُسأل مرة واحدة هل هو في هذه الكتيبة ثم يُنقل إلى الإعلان — لا حاجة لإرسال رابط. لا يبقى في الموقع: يختفي عند انتهاء الفعالية ({t} UTC) أو عند حذفه. أزل العلامة لإعلان عادي.", legOk: "تم النشر ✅ يظهر في الموقع للجميع حتى انتهاء الفعالية.", legConfirm: "هل تنشره كإعلان معركة؟ كل من يفتح الموقع يستطيع قراءته حتى انتهاء الفعالية." },
-  ko: { legHead: "⚔️ 전투 공지: {ev} · {lg}", legAll: "모든 군단", legL: "군단 {n}", legNote: "제목에서 읽었어요. 사이트를 여는 모든 사람에게 이 군단인지 한 번 묻고 바로 공지로 데려가요 — 링크를 보낼 필요가 없어요. 사이트에 남지 않아요: 이벤트가 끝나면({t} UTC) 또는 삭제하면 사라져요. 일반 공지라면 체크를 해제하세요.", legOk: "게시됨 ✅ 이벤트가 끝날 때까지 사이트에서 누구나 볼 수 있어요.", legConfirm: "전투 공지로 게시할까요? 이벤트가 끝날 때까지 사이트를 여는 누구나 읽을 수 있어요." },
+  en: { legStartL: "⏱️ This Legion's battle starts (UTC):", legWhen: "🗑️ Deleted by itself 1 hour after the start: {t} UTC ({l} your time).", legNeed: "Set when this Legion's battle starts (date and time, UTC) so the announcement can delete itself 1 hour later — or pick an auto-delete time above.", legNoStart: "No start time yet: set it and this announcement deletes itself 1 hour after the battle starts.", legHead: "⚔️ Battle announcement: {ev} · {lg}", legAll: "every Legion", legL: "Legion {n}", legNote: "Read from the title. Everyone who opens the site is asked once whether they are in this Legion and taken to it — no link to send. It is not kept on the site: it disappears when the event ends ({t} UTC), or when you delete it. Untick for an ordinary announcement.", legOk: "Published ✅ It is on the site for everyone until the event ends.", legConfirm: "Publish this as a battle announcement? Everyone who opens the site can read it until the event ends." },
+  zh: { legStartL: "⏱️ 這個軍團的開戰時間（UTC）：", legWhen: "🗑️ 開戰 1 小時後自動刪除：UTC {t}（你的時間 {l}）。", legNeed: "請填這個軍團的開戰時間（日期和時間，UTC），公告才能在 1 小時後自動刪除；或在上面選一個自動刪除時間。", legNoStart: "還沒填開戰時間：填了之後，這則公告會在開戰 1 小時後自動刪除。", legHead: "⚔️ 作戰公告：{ev} · {lg}", legAll: "所有軍團", legL: "軍團{n}", legNote: "從標題判斷的。每個打開網站的人都會被問一次是不是這個軍團，然後直接帶到這則公告，不用傳連結。它不會留在網站上：活動結束（UTC {t}）或你刪掉它就消失。一般公告請取消勾選。", legOk: "已發布 ✅ 活動結束前，打開網站的人都看得到。", legConfirm: "要發布成作戰公告嗎？活動結束前，打開網站的人都看得到。" },
+  pt: { legStartL: "⏱️ Início da batalha desta Legião (UTC):", legWhen: "🗑️ Apagado sozinho 1 hora após o início: {t} UTC ({l} no seu horário).", legNeed: "Informe quando começa a batalha desta Legião (data e hora, UTC) para o anúncio se apagar 1 hora depois — ou escolha acima um horário para apagar.", legNoStart: "Ainda sem horário de início: informe e este anúncio se apaga 1 hora após o início da batalha.", legHead: "⚔️ Anúncio de batalha: {ev} · {lg}", legAll: "todas as Legiões", legL: "Legião {n}", legNote: "Lido do título. Quem abrir o site recebe uma pergunta, uma vez, se está nesta Legião e é levado ao anúncio — sem link para enviar. Não fica no site: desaparece quando o evento termina ({t} UTC) ou quando você o apaga. Desmarque para um anúncio comum.", legOk: "Publicado ✅ Está no site para todos até o evento terminar.", legConfirm: "Publicar como anúncio de batalha? Quem abrir o site pode ler até o evento terminar." },
+  ar: { legStartL: "⏱️ بداية معركة هذه الكتيبة (UTC):", legWhen: "🗑️ يُحذف تلقائياً بعد ساعة من البداية: {t} UTC ({l} بتوقيتك).", legNeed: "حدّد موعد بداية معركة هذه الكتيبة (التاريخ والوقت، UTC) ليُحذف الإعلان بعد ساعة — أو اختر وقت الحذف التلقائي في الأعلى.", legNoStart: "لا يوجد وقت بداية بعد: حدّده وسيُحذف هذا الإعلان بعد ساعة من بداية المعركة.", legHead: "⚔️ إعلان معركة: {ev} · {lg}", legAll: "كل الكتائب", legL: "الكتيبة {n}", legNote: "قُرئ من العنوان. كل من يفتح الموقع يُسأل مرة واحدة هل هو في هذه الكتيبة ثم يُنقل إلى الإعلان — لا حاجة لإرسال رابط. لا يبقى في الموقع: يختفي عند انتهاء الفعالية ({t} UTC) أو عند حذفه. أزل العلامة لإعلان عادي.", legOk: "تم النشر ✅ يظهر في الموقع للجميع حتى انتهاء الفعالية.", legConfirm: "هل تنشره كإعلان معركة؟ كل من يفتح الموقع يستطيع قراءته حتى انتهاء الفعالية." },
+  ko: { legStartL: "⏱️ 이 군단의 전투 시작 (UTC):", legWhen: "🗑️ 시작 1시간 뒤 자동 삭제: {t} UTC (내 시간 {l}).", legNeed: "이 군단의 전투 시작 시간(날짜와 시간, UTC)을 넣어야 공지가 1시간 뒤에 자동으로 삭제돼요 — 아니면 위에서 자동 삭제 시간을 고르세요.", legNoStart: "아직 시작 시간이 없어요: 넣으면 이 공지는 전투 시작 1시간 뒤에 자동으로 삭제돼요.", legHead: "⚔️ 전투 공지: {ev} · {lg}", legAll: "모든 군단", legL: "군단 {n}", legNote: "제목에서 읽었어요. 사이트를 여는 모든 사람에게 이 군단인지 한 번 묻고 바로 공지로 데려가요 — 링크를 보낼 필요가 없어요. 사이트에 남지 않아요: 이벤트가 끝나면({t} UTC) 또는 삭제하면 사라져요. 일반 공지라면 체크를 해제하세요.", legOk: "게시됨 ✅ 이벤트가 끝날 때까지 사이트에서 누구나 볼 수 있어요.", legConfirm: "전투 공지로 게시할까요? 이벤트가 끝날 때까지 사이트를 여는 누구나 읽을 수 있어요." },
 })) Object.assign(T[l] || (T[l] = {}), o);
 /* var, not const / let: showEditing() runs during start-up, before this part of the file, and calls legPaint() */
 var LEG_EV = { ss: { id: "swordland-showdown", en: "Swordland Showdown", zh: "聖劍爭奪", ko: "성검 쟁탈", pt: "Confronto entre Espadas", ar: "مواجهة أرض السيوف" },
@@ -1137,7 +1137,11 @@ function legEnd(ev) {
 var legSeen = "";   // the detection the tick was last set for: a new one ticks the box again, the officer's untick is kept while it stays the same
 function legFound() { return editing || editingSched || atValue() ? null : legOf($("annTitle").value); }
 function legNow() { const g = legFound(); return g && $("legChk") && $("legChk").checked ? g : null; }
-function legExp(g) { const own = $("expSel").value !== "never" ? expValue() : ""; return own || legEnd(g.ev); }
+/* ⏱️ when this Legion's battle starts (Sherry 2026-12-27: the 12/26 plans were still up after the battle — "設定好這個軍團是什麼時候開始，一個小時後直接被刪掉"):
+   the announcement deletes itself 1 hour after it. An auto-delete time picked by hand above still wins. */
+function legStart() { const d = $("legDate") && $("legDate").value, t = $("legTime") && $("legTime").value; const ms = d && t ? Date.parse(d + "T" + t + ":00Z") : NaN; return isNaN(ms) ? 0 : ms; }
+function legOwn() { return $("expSel").value !== "never" ? expValue() : ""; }
+function legExp(g) { const st = legStart(); return legOwn() || (st ? new Date(st + 36e5).toISOString() : legEnd(g.ev)); }
 function legPaint() {   // called by showEditing(), which every change of the form already runs
   const box = $("legBox"); if (!box || !LEG_EV) return;
   const g = legFound();
@@ -1148,8 +1152,14 @@ function legPaint() {   // called by showEditing(), which every change of the fo
     $("legHead").textContent = tr("legHead").replace("{ev}", E[ui] || E.en).replace("{lg}", g.lg ? tr("legL").replace("{n}", g.lg) : tr("legAll"));
     $("legNote").textContent = tr("legNote").replace("{t}", expFmt(legExp(g)));
   }
+  const row = $("legTimeRow"); if (row) {
+    const on = !!(g && $("legChk").checked); row.hidden = !on; row.style.display = on ? "flex" : "none";
+    if (on) { $("legStartL").textContent = tr("legStartL"); if (!$("legDate").value) $("legDate").value = new Date().toISOString().slice(0, 10);
+      const st = legStart(), end = st ? new Date(st + 36e5) : null;
+      $("legWhen").textContent = legOwn() ? "" : end ? tr("legWhen").replace("{t}", expFmt(end.toISOString())).replace("{l}", end.toLocaleString(undefined, { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })) : tr("legNoStart"); }
+  }
 }
-["annTitle", "expSel", "expDate", "expHour", "pubAt"].forEach((id) => { const el = $(id); if (el) { el.addEventListener("input", showEditing); el.addEventListener("change", showEditing); } });
+["annTitle", "expSel", "expDate", "expHour", "pubAt", "legChk", "legDate", "legTime"].forEach((id) => { const el = $(id); if (el) { el.addEventListener("input", showEditing); el.addEventListener("change", showEditing); } });
 showEditing();
 $("legChk").onchange = () => showEditing();
 $("secChk").onchange = () => showEditing();
@@ -1162,6 +1172,8 @@ $("publishBtn").onclick = async () => {
   if ($("expSel").value !== "never" && (!expires || Date.parse(expires) <= Date.now())) { showMsg("pubMsg", "err", tr("expPast")); return; }
   const at = atValue();   // ⏰ publish later
   const leg = legNow();   // ⚔️ a battle announcement: saved the link-only way, open to everyone until the event ends
+  if (leg && !legOwn() && !legStart()) { showMsg("pubMsg", "err", tr("legNeed")); return; }
+  if (leg && Date.parse(legExp(leg)) <= Date.now()) { showMsg("pubMsg", "err", tr("expPast")); return; }
   if (leg) { await secPublish({ author, title, expires: legExp(leg), leg }); showEditing(); return; }
   if ($("secChk").checked) {   // 🔒 link only: never into the repo
     if (at || editing || editingSched) { showMsg("pubMsg", "err", tr("secNoSched")); return; }

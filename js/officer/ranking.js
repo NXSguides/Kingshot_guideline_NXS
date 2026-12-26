@@ -1321,6 +1321,7 @@ function tbRulesDraft() {
   }
   snake([s1, s2, s3, s4]); snake([hr, mc, b3, b4]);   // Phase 2 joiners by area: Royal Stables team → Hall, Bell Tower team → Camp; the Sanctum teams stay (Stay behind joiners: tbFollow)
   TB.groups = [s1, s2, s3, s4, ...abbeys, sw, mc, hr, b1, b2, b3, b4, b5];
+  if (!tkIds().length) TB.tanks = r.slice(0, 4).map((m) => m.id);   // 🔥 Tanks = the four attackers (Sherry 2026-12-27), unless some were picked by hand before the draft
   tbTog(); tbFollow();
 }
 

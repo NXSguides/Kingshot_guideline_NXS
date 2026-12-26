@@ -25,6 +25,7 @@ const FEATURES = [
   ["Officer page: 🐦 the column box shows here too", /🐦 COLUMN ON THE OFFICER PAGE \(2026-12-17\)/, /po14: "[^"\n]*also shows here on the officer page/],
   ["Post: 🐦 column look (off the board, shown as the site's column box)", /📢 Post → 🐦 COLUMN \(2026-12-17/, /{ s: "#annStyle", k: "po14", e: 1 }/],
   ["Site: 🐦 Sparrow's little column (box on the right / beside the page)", /🐦 SPARROW\\'S LITTLE COLUMN \(2026-12-17\)/, /nv03: "🐦 Sparrow's little column/],
+  ["Post: ⏱️ battle start time, the announcement deletes itself 1 hour later", /⏱️ BATTLE START TIME \(2026-12-27/, /Fill in ⏱️ when this Legion's battle starts \(UTC\)/],
   ["Post: ⚔️ battle announcement from the title (open to everyone until the event ends)", /⚔️ BATTLE ANNOUNCEMENT \(2026-12-17/, /{ s: "#annTitle", k: "po13", e: 1 }/],
   ["Site: ⚔️ battle plan question (which Legion) + board mark", /⚔️ BATTLE ANNOUNCEMENTS \(2026-12-17\)/, /nv02: "⚔️ Battle plans: before Swordland Showdown/],
   ["Calendar strip: one row per event, grouped, sticky names", /📅 CALENDAR STRIP, ONE ROW PER EVENT/, /ev01: "[^\n]*One row per event, always the same row/],
