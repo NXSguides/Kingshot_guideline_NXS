@@ -56,19 +56,24 @@ const ICON = { power: "💪", tc: "🏰", tier: "🎖️", troop: "⚔️", buil
 /* which parts of a record move when the KvK resources that score in an event are used (Project doc event-points-vs-kvk-2026-12-24):
    speedups → buildings / research / troops / Town Center · Truegold → Town Center / buildings / troop level · Mithril, Widgets, Forgehammers → Hero Gear ·
    shards → heroes · Master Emblems, Manuscripts → Masters · Taming Marks, pet advancement → pets · Charm score → Governor Charms · Gear score → Governor Gear · training → troops.
-   Armament Competition has two versions (A / B) on alternating runs; both are listed together because the calendar does not say which one a run is. */
+   Armament Competition and Officer Project each have two versions; which one a run is follows the weekday it starts on (same table as 📊 event values, evval.js):
+   Armament Mon = A (shards, Master Emblems), Fri = B (Mithril, Widgets, Forgehammers); Officer Project Wed = A (Forgehammers, Charm score, training), Sun = B (shards, Gear score). */
 const EVENTS = {
-  "Armament Competition": ["ggear", "hgear", "tc", "tier", "build", "hero", "master", "res", "troop"],
-  "Officer Project": ["hgear", "charm", "ggear", "hero", "troop"],
+  "Armament Competition|A": ["ggear", "tc", "tier", "build", "hero", "master", "res", "troop"],
+  "Armament Competition|B": ["hgear", "ggear", "tc", "tier", "build", "res", "troop"],
+  "Officer Project|A": ["hgear", "charm", "troop"],
+  "Officer Project|B": ["hgear", "hero", "ggear"],
   "Alliance Brawl": ["charm", "tc", "tier", "build", "pet", "hero", "ggear", "res", "troop", "master", "hgear"],
   "Strongest Governor": ["tc", "tier", "build", "res", "troop", "hero", "hgear", "ggear", "charm", "pet", "master"],
 };
+const VER = { "Armament Competition": { 1: "A", 5: "B" }, "Officer Project": { 3: "A", 0: "B" } };
+const evKey = (e) => { const v = VER[e.id]; if (!v) return e.id; const w = v[new Date(e.start + "T00:00:00Z").getUTCDay()]; return w ? e.id + "|" + w : ""; };
 const POWER_CATS = ["troop", "build", "res", "hero", "hgear", "ggear", "charm", "pet", "master"];
 let CAL = null;
 const cal = () => CAL || (CAL = fetch("data/calendar.json").then((r) => r.json()).catch(() => null));
-const evName = (id) => { const e = S.cal && (S.cal.events || []).find((x) => x.id === id); return e ? (e.emoji ? e.emoji + " " : "") + ((e.name && (e.name[OFFICER.lang] || e.name.en)) || id) : id; };
+const evName = (key) => { const [id, v] = key.split("|"), e = S.cal && (S.cal.events || []).find((x) => x.id === id); return (e ? (e.emoji ? e.emoji + " " : "") + ((e.name && (e.name[OFFICER.lang] || e.name.en)) || id) : id) + (v ? " " + v : ""); };
 /* the mapped events that run on any day from the "before" day to the "after" day */
-const evOn = () => { if (!S.cal || !S.A || !S.B) return []; const lo = S.A.date, hi = S.B.date; return [...new Set((S.cal.events || []).filter((e) => EVENTS[e.id] && e.start <= hi && e.end >= lo).map((e) => e.id))]; };
+const evOn = () => { if (!S.cal || !S.A || !S.B) return []; const lo = S.A.date, hi = S.B.date; return [...new Set((S.cal.events || []).filter((e) => e.start <= hi && e.end >= lo).map(evKey).filter((k) => k && EVENTS[k]))]; };
 const S = { cal: null, ev: "", files: {}, a: null, b: null, scope: "ours", cat: "", q: "", rows: null, open: null, shown: PAGE, busy: 0, err: "" };
 
 const ymd = (d) => new Date(d).toISOString().slice(0, 10);
