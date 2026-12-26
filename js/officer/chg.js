@@ -105,13 +105,13 @@ function diff(a, b) {
   const KNOWN = { power: "power", kills: "kills", town_center_level: "tc" };
   for (const k of ["power", "kills", "town_center_level", ...Object.keys(pb).filter((k) => !(k in KNOWN))]) {
     const x = pa[k], y = pb[k];
-    if (k === "nick_name" || k === "alliance" || k === "alliance_abbr" || skip(k, y) || (y != null && typeof y === "object")) continue;
+    if (k === "nick_name" || k === "alliance" || k === "alliance_abbr" || k === "x" || k === "y" || k === "uid" || k === "fid" || k === "language" || skip(k, y) || (y != null && typeof y === "object")) continue;
     const ch = x != null && y != null && String(x) !== String(y);
     if (KNOWN[k]) { d.key.push([KNOWN[k], x, y, ch, k === "town_center_level" ? "tc" : ""]); if (ch) hit(KNOWN[k], +y - +x); }
     else if (ch) { d.key.push([k, x, y, 1, "raw"]); hit("other"); }
   }
   const ra = a.ranks || {}, rb = b.ranks || {};
-  for (const k of Object.keys(rb)) { const x = ra[k], y = rb[k]; if (y == null || typeof y === "object" || skip(k, y) || x == null || String(x) === String(y)) continue; d.key.push([k, x, y, 1, "raw"]); if (!/rank/i.test(k)) hit("other"); }
+  for (const k of Object.keys(rb)) { const x = ra[k], y = rb[k]; if (y == null || typeof y === "object" || skip(k, y) || k === "power" || k === "kills" || k === "town_center_level" || x == null || String(x) === String(y)) continue; d.key.push([k, x, y, 1, "raw"]); if (!/rank/i.test(k)) hit("other"); }
   const la = {}; for (const x of ra.leaderboards || []) la[x.rank_type ?? x.name] = x;
   for (const y of rb.leaderboards || []) { const x = la[y.rank_type ?? y.name]; if (!x || x.value == null || y.value == null || +x.value === +y.value) continue; d.boards.push([y.name || String(y.rank_type), x.value, y.value, x.kingdom_rank, y.kingdom_rank]); }
   const ta = a.troops || {}, tb = b.troops || {};
@@ -128,7 +128,7 @@ function diff(a, b) {
   const ha = {}; for (const h of Array.isArray(a.heroes) ? a.heroes : []) ha[String(h.name || "").toLowerCase()] = h;
   for (const h of [...(Array.isArray(b.heroes) ? b.heroes : [])].sort((p, q) => (p.position ?? 9) - (q.position ?? 9))) {
     const o = ha[String(h.name || "").toLowerCase()], row = { name: h.name || "?", isNew: !o && Array.isArray(a.heroes), f: [], gear: [] };
-    for (const k of Object.keys(h)) { const y = h[k]; if (k === "name" || k === "gear" || skip(k, y) || !scalar(y) || y == null) continue; const x = o ? o[k] : undefined, ch = o != null && x != null && String(flat(x)) !== String(flat(y)); row.f.push([k, flat(x), flat(y), ch]); if (ch) hit("hero"); }
+    for (const k of Object.keys(h)) { const y = h[k]; if (k === "name" || k === "gear" || k === "star_label" || k === "quality" || (k === "star" && h.stars != null) || skip(k, y) || !scalar(y) || y == null) continue; const x = o ? o[k] : undefined, ch = o != null && x != null && String(flat(x)) !== String(flat(y)); row.f.push([k, flat(x), flat(y), ch]); if (ch) hit("hero"); }
     const og = {}; for (const g of (o && Array.isArray(o.gear) ? o.gear : []).filter(Boolean)) og[String(g.slot || g.name).toLowerCase()] = g;
     const had = !!(o && Array.isArray(o.gear) && o.gear.filter(Boolean).length);
     for (const g of (Array.isArray(h.gear) ? h.gear : []).filter(Boolean)) {
@@ -184,7 +184,7 @@ function chips(d, w) {
 }
 const arrow = (x, y, ch, f = (v) => esc(v ?? "–")) => ch ? `${f(x)} → <b>${f(y)}</b>` : f(y);
 const heroName = (n) => { const H = (window.KvkIntel && window.KvkIntel.HZH) || {}, k = String(n || "").toLowerCase().replace(/[^a-z]/g, ""); return OFFICER.lang === "zh" && H[k] ? H[k] : n; };
-const LAB = { level: "lv", stars: "star", star: "star", exclusive_gear_level: "excl" };
+const LAB = { level: "lv", stars: "star", star: "star", exclusive_gear_level: "excl", power: "power" };
 
 function card(r) {
   const d = r.d, sec = (h, body) => body ? `<h3>${esc(h)}</h3>${body}` : "";
