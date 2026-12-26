@@ -240,6 +240,7 @@ const FEATURES = [
   ["Attendance: two fixed sheets SS / TAC, picked from the plan name", /🗂️ TWO FIXED SHEETS \(2026-12-08/, /at05: "[^"\n]*two fixed sheets/],
   ["Attendance: one battle day = one event, Discord copy = no-shows only", /📅 ONE BATTLE DAY = ONE EVENT \(2026-12-08/, /at02: "[^"\n]*Legion 1 and Legion 2 of the same day count as one event/],
   ["Ranking: ⚔️ Swordland Stay behind follows Phase 1", /SWORDLAND STAY BEHIND FOLLOWS PHASE 1 \(2026-11-29/, /Stay behind follows Phase 1 by itself/],
+  ["Ranking: ⚔️ Swordland draft, Phase 2 and Stay behind of 2026-12-27", /Phase 2 \(changed 2026-12-27, the 12\/27 Legion 1 plan\)/, /Phase 2 \(since 12\/27\): #1 \+ #2 attack and #5 \+ #6 defend the Sword Shrine/],
   ["Ranking: a Stay behind cell can be set free (✏️ Adjust here)", /each such cell has "✏️ Adjust here"/, /press ✏️ Adjust here in a Stay behind cell/],
   ["Site: 🔒 officers can copy a link-only announcement's link", /officer also gets 🔗 Copy link next to the 🔒/, /🔗 Copy link next to the 🔒|🔗 複製連結。/],
   ["Post: 🔒 officers see link-only announcements on the board", /🔒 LINK-ONLY FOR OFFICERS \(2026-11-28/, /without the link|不用連結也會/],
