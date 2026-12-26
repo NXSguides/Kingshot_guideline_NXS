@@ -816,7 +816,7 @@ function applyTexts() {
   if (typeof showEditing === "function") showEditing();
   if (cur) fillEditLang();
 }
-function showApp() { $("setupCard").hidden = true; $("po_app").hidden = false; draftRestore().finally(() => { renderPreview(); loadList(); loadSched(); loadSec(); takeCarriedImage(); takeMapSwap(); }); }
+function showApp() { $("setupCard").hidden = true; $("po_app").hidden = false; draftRestore().finally(() => { renderPreview(); loadList(); loadSched(); loadSec(); takeCarriedImage(); takeMapSwap(); takeTabSwap(); }); }
 /* ===== 💾 unsent draft (Sherry 2026-11-28: "重新整理整個公告頁面會消失…你能不能有暫存檔") =====
    The Write form is kept on THIS device while you type: the text fields in localStorage, the pictures / battle tables still waiting
    to be uploaded in IndexedDB. A reload or closing the tab brings it back; publishing (or clearing the form) removes it. Not kept
@@ -941,7 +941,14 @@ for (const [l, o] of Object.entries({"en": {"secChk": "🔒 Link only (confident
 const SEC_ALL = ["en", "zh", "ko", "de", "fr", "pt", "tr", "id", "ru", "th", "ar", "es"];
 let secItems = [];
 /* 🗺️ a new 🔱 map handed over from the roster for an announcement that is already up (Sherry 2026-12-26): only the map changes */
-for (const [l, o] of Object.entries({"en": {"mapPick": "🗺️ New map from the roster: choose the 🔱 announcement it goes into. Only the map changes; the text, the table and the link stay.", "mapHere": "🗺️ Put the new map here", "mapCancel": "Cancel", "mapAsk": "Replace the map in this announcement? Only the map changes.", "mapOk": "Map replaced ✅ A new picture shows on the site in about 2–3 minutes.", "mapNone": "No 🔱 Tri-Alliance Clash announcement is up right now, so there is nothing to put the map in.", "mapNo": "This announcement has no map right under its table, so nothing was changed."}, "zh": {"mapPick": "🗺️ 名冊送來了新地圖：選要換進去的 🔱 公告。只換地圖，文字、表格和連結都不變。", "mapHere": "🗺️ 換成新地圖", "mapCancel": "取消", "mapAsk": "要換掉這則公告的地圖嗎？只會換地圖。", "mapOk": "地圖已換好 ✅ 新圖片大約 2–3 分鐘後會出現在網站上。", "mapNone": "現在沒有上線中的 🔱 三盟爭霸公告，所以沒有地方可以換地圖。", "mapNo": "這則公告的表格下面沒有地圖，所以沒有改任何東西。"}, "pt": {"mapPick": "🗺️ Novo mapa vindo da lista: escolha o anúncio 🔱 onde ele entra. Só o mapa muda; o texto, a tabela e o link ficam.", "mapHere": "🗺️ Colocar o novo mapa aqui", "mapCancel": "Cancelar", "mapAsk": "Trocar o mapa deste anúncio? Só o mapa muda.", "mapOk": "Mapa trocado ✅ Uma imagem nova aparece no site em cerca de 2–3 minutos.", "mapNone": "Não há nenhum anúncio do 🔱 Confronto Tri-Aliança no ar agora, então não há onde colocar o mapa.", "mapNo": "Este anúncio não tem mapa logo abaixo da tabela, então nada foi alterado."}, "ar": {"mapPick": "🗺️ خريطة جديدة من القائمة: اختر إعلان 🔱 الذي توضع فيه. تتغيّر الخريطة فقط؛ النص والجدول والرابط تبقى.", "mapHere": "🗺️ ضع الخريطة الجديدة هنا", "mapCancel": "إلغاء", "mapAsk": "استبدال خريطة هذا الإعلان؟ تتغيّر الخريطة فقط.", "mapOk": "تم استبدال الخريطة ✅ تظهر الصورة الجديدة على الموقع خلال 2–3 دقائق تقريبًا.", "mapNone": "لا يوجد إعلان 🔱 صراع التحالف الثلاثي منشور الآن، فلا مكان لوضع الخريطة.", "mapNo": "لا توجد خريطة تحت جدول هذا الإعلان مباشرة، فلم يتغيّر شيء."}, "ko": {"mapPick": "🗺️ 명단에서 새 지도가 왔어요: 넣을 🔱 공지를 고르세요. 지도만 바뀌고 글, 표, 링크는 그대로예요.", "mapHere": "🗺️ 새 지도로 바꾸기", "mapCancel": "취소", "mapAsk": "이 공지의 지도를 바꿀까요? 지도만 바뀝니다.", "mapOk": "지도를 바꿨어요 ✅ 새 그림은 약 2–3분 뒤 사이트에 보입니다.", "mapNone": "지금 올라가 있는 🔱 삼대 연맹전 공지가 없어서 지도를 넣을 곳이 없어요.", "mapNo": "이 공지에는 표 바로 아래에 지도가 없어서 아무것도 바꾸지 않았어요."}})) Object.assign(T[l] = T[l] || {}, o);
+for (const [l, o] of Object.entries({"en": {"mapPick": "🗺️ New map from the roster: choose the 🔱 announcement it goes into. Only the map changes; the text, the table and the link stay.", "mapHere": "🗺️ Put the new map here", "tabPick": "📋 New table from the roster ({n}): choose the announcement it goes into. Only the table changes; the title, the map and the link stay.", "tabNone": "No battle announcement of this event is up right now, so there is nothing to update. Publish it as a new announcement instead.", "tabHere": "📋 Put the new table here", "tabAsk": "Replace the battle table in this announcement? The link stays the same.", "tabOk": "Table replaced ✅ The new one shows on the site in about 2–3 minutes.", "tabNo": "This announcement has no battle table to replace.", "mapCancel": "Cancel", "mapAsk": "Replace the map in this announcement? Only the map changes.", "mapOk": "Map replaced ✅ A new picture shows on the site in about 2–3 minutes.", "mapNone": "No 🔱 Tri-Alliance Clash announcement is up right now, so there is nothing to put the map in.", "mapNo": "This announcement has no map right under its table, so nothing was changed."}, "zh": {"mapPick": "🗺️ 名冊送來了新地圖：選要換進去的 🔱 公告。只換地圖，文字、表格和連結都不變。", "mapHere": "🗺️ 換成新地圖", "tabPick": "📋 名冊送來了新表格（{n}）：選要換進去的公告。只換表格，標題、地圖和連結都不變。", "tabNone": "現在沒有這個活動上線中的戰鬥公告，所以沒有東西可以更新。請改用發新公告。", "tabHere": "📋 換成新表格", "tabAsk": "要換掉這則公告的戰鬥表格嗎？連結不會變。", "tabOk": "表格已換好 ✅ 新的大約 2–3 分鐘後會出現在網站上。", "tabNo": "這則公告裡沒有可以換的戰鬥表格。", "mapCancel": "取消", "mapAsk": "要換掉這則公告的地圖嗎？只會換地圖。", "mapOk": "地圖已換好 ✅ 新圖片大約 2–3 分鐘後會出現在網站上。", "mapNone": "現在沒有上線中的 🔱 三盟爭霸公告，所以沒有地方可以換地圖。", "mapNo": "這則公告的表格下面沒有地圖，所以沒有改任何東西。"}, "pt": {"mapPick": "🗺️ Novo mapa vindo da lista: escolha o anúncio 🔱 onde ele entra. Só o mapa muda; o texto, a tabela e o link ficam.", "mapHere": "🗺️ Colocar o novo mapa aqui", "tabPick": "📋 Nova tabela vinda da lista ({n}): escolha o anúncio onde ela entra. Só a tabela muda; o título, o mapa e o link ficam.", "tabNone": "Não há nenhum anúncio de batalha deste evento no ar agora, então não há o que atualizar. Publique como um novo anúncio.", "tabHere": "📋 Colocar a nova tabela aqui", "tabAsk": "Trocar a tabela de batalha deste anúncio? O link continua o mesmo.", "tabOk": "Tabela trocada ✅ A nova aparece no site em cerca de 2–3 minutos.", "tabNo": "Este anúncio não tem tabela de batalha para trocar.", "mapCancel": "Cancelar", "mapAsk": "Trocar o mapa deste anúncio? Só o mapa muda.", "mapOk": "Mapa trocado ✅ Uma imagem nova aparece no site em cerca de 2–3 minutos.", "mapNone": "Não há nenhum anúncio do 🔱 Confronto Tri-Aliança no ar agora, então não há onde colocar o mapa.", "mapNo": "Este anúncio não tem mapa logo abaixo da tabela, então nada foi alterado."}, "ar": {"mapPick": "🗺️ خريطة جديدة من القائمة: اختر إعلان 🔱 الذي توضع فيه. تتغيّر الخريطة فقط؛ النص والجدول والرابط تبقى.", "mapHere": "🗺️ ضع الخريطة الجديدة هنا", "tabPick": "📋 جدول جديد من القائمة ({n}): اختر الإعلان الذي يوضع فيه. يتغيّر الجدول فقط؛ العنوان والخريطة والرابط تبقى.", "tabNone": "لا يوجد إعلان معركة لهذا الحدث منشور الآن، فلا شيء لتحديثه. انشره كإعلان جديد.", "tabHere": "📋 ضع الجدول الجديد هنا", "tabAsk": "استبدال جدول المعركة في هذا الإعلان؟ الرابط يبقى كما هو.", "tabOk": "تم استبدال الجدول ✅ يظهر الجديد على الموقع خلال 2–3 دقائق تقريبًا.", "tabNo": "لا يوجد في هذا الإعلان جدول معركة لاستبداله.", "mapCancel": "إلغاء", "mapAsk": "استبدال خريطة هذا الإعلان؟ تتغيّر الخريطة فقط.", "mapOk": "تم استبدال الخريطة ✅ تظهر الصورة الجديدة على الموقع خلال 2–3 دقائق تقريبًا.", "mapNone": "لا يوجد إعلان 🔱 صراع التحالف الثلاثي منشور الآن، فلا مكان لوضع الخريطة.", "mapNo": "لا توجد خريطة تحت جدول هذا الإعلان مباشرة، فلم يتغيّر شيء."}, "ko": {"mapPick": "🗺️ 명단에서 새 지도가 왔어요: 넣을 🔱 공지를 고르세요. 지도만 바뀌고 글, 표, 링크는 그대로예요.", "mapHere": "🗺️ 새 지도로 바꾸기", "tabPick": "📋 명단에서 새 표가 왔어요 ({n}): 넣을 공지를 고르세요. 표만 바뀌고 제목, 지도, 링크는 그대로예요.", "tabNone": "지금 올라가 있는 이 이벤트의 전투 공지가 없어서 바꿀 것이 없어요. 새 공지로 올려 주세요.", "tabHere": "📋 새 표로 바꾸기", "tabAsk": "이 공지의 전투 표를 바꿀까요? 링크는 그대로예요.", "tabOk": "표를 바꿨어요 ✅ 새 표는 약 2–3분 뒤 사이트에 보입니다.", "tabNo": "이 공지에는 바꿀 전투 표가 없어요.", "mapCancel": "취소", "mapAsk": "이 공지의 지도를 바꿀까요? 지도만 바뀝니다.", "mapOk": "지도를 바꿨어요 ✅ 새 그림은 약 2–3분 뒤 사이트에 보입니다.", "mapNone": "지금 올라가 있는 🔱 삼대 연맹전 공지가 없어서 지도를 넣을 곳이 없어요.", "mapNo": "이 공지에는 표 바로 아래에 지도가 없어서 아무것도 바꾸지 않았어요."}})) Object.assign(T[l] = T[l] || {}, o);
+/* 📋 a new battle table handed over from the roster for an announcement that is already up (Sherry 2026-12-26) — see takeTabSwap */
+let tabSwap = null;
+function takeTabSwap() {
+  try { const m = sessionStorage.getItem("nxs-carry-tabswap"); sessionStorage.removeItem("nxs-carry-tabswap"); const j = m && JSON.parse(m); if (j && j.img && j.table) tabSwap = j; } catch (e) {}
+  if (!tabSwap) return;
+  renderSec(); const c = $("po_secCard"); if (c && !c.hidden) c.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 let mapSwap = null;
 function takeMapSwap() {
   try { const m = sessionStorage.getItem("nxs-carry-mapswap"); sessionStorage.removeItem("nxs-carry-mapswap"); if (m) mapSwap = m; } catch (e) {}
@@ -964,10 +971,11 @@ async function secCopy(id) {
 }
 function renderSec() {
   const sw = mapSwap ? `<div class="msg info" id="po_mapSwap" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><img src="${esc(mapSwap)}" alt="" style="width:96px;border-radius:6px"><span style="flex:1;min-width:180px">${esc(tr(secItems.some((x) => x.ev === "tac") ? "mapPick" : "mapNone"))}</span><button class="btn small" data-secmapx="1">${esc(tr("mapCancel"))}</button></div>` : "";
-  $("po_sec").innerHTML = sw + (secItems.length ? secItems.map((x) => `
+  const ts = tabSwap ? `<div class="msg info" id="po_tabSwap" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><img src="${esc(tabSwap.img)}" alt="" style="width:120px;border-radius:6px"><span style="flex:1;min-width:180px">${esc(tr(secItems.some((x) => x.ev === tabSwap.ev) ? "tabPick" : "tabNone").replace("{n}", tabSwap.name || "—"))}</span><button class="btn small" data-sectabx="1">${esc(tr("mapCancel"))}</button></div>` : "";
+  $("po_sec").innerHTML = sw + ts + (secItems.length ? secItems.map((x) => `
     <div class="ann"><div><b dir="auto">${x.ev ? "⚔️ " : ""}${esc(x.title || "—")}</b>
       <span class="muted">${esc(x.author || "")} · ${esc(tr("secLangs").replace("{n}", x.langs.length).replace("{t}", SEC_ALL.length))}${x.exp ? " · " + esc(tr("expTag").replace("{t}", expFmt(new Date(x.exp).toISOString()))) : ""}</span></div>
-      <div class="acts">${mapSwap && x.ev === "tac" ? `<button class="btn primary" data-secmap="${esc(x.id)}">${esc(tr("mapHere"))}</button>` : ""}<button class="btn" data-seccopy="${esc(x.id)}">${esc(tr("secCopy"))}</button>${x.langs.length < SEC_ALL.length ? `<button class="btn" data-secmore="${esc(x.id)}">${esc(tr("secMore"))}</button>` : ""}
+      <div class="acts">${tabSwap && x.ev === tabSwap.ev ? `<button class="btn${!tabSwap.lg || !x.lg || x.lg === tabSwap.lg ? " primary" : ""}" data-sectab="${esc(x.id)}">${esc(tr("tabHere"))}</button>` : ""}${mapSwap && x.ev === "tac" ? `<button class="btn primary" data-secmap="${esc(x.id)}">${esc(tr("mapHere"))}</button>` : ""}<button class="btn" data-seccopy="${esc(x.id)}">${esc(tr("secCopy"))}</button>${x.langs.length < SEC_ALL.length ? `<button class="btn" data-secmore="${esc(x.id)}">${esc(tr("secMore"))}</button>` : ""}
       <button class="btn danger" data-secdel="${esc(x.id)}">${esc(tr("secDel"))}</button></div></div>`).join("") : `<p class="muted">${esc(tr("secEmpty"))}</p>`);
 }
 async function loadSec() {
@@ -1038,6 +1046,25 @@ async function secPublish({ author, title, expires, leg }) {
 }
 $("po_sec").onclick = async (e) => {
   if (e.target.closest("[data-secmapx]")) { mapSwap = null; return renderSec(); }
+  if (e.target.closest("[data-sectabx]")) { tabSwap = null; return renderSec(); }
+  const tb = e.target.closest("[data-sectab]"); if (tb) {
+    if (!tabSwap || !(await askYesNo(tr("tabAsk")))) return;
+    tb.disabled = true; showMsg("secMsg", "info", tr("uploadingImg"));
+    try {
+      const stamp = () => `${new Date().toISOString().slice(0, 19).replace(/[-:]/g, "").replace("T", "-")}-${++imgCounter}`;
+      /* the table data: its lines are translated the same way as at a first publication (txTables reads and rewrites pendingImgs) */
+      const tpath = `data/ann/${stamp()}.json`, tblob = new Blob([JSON.stringify(tabSwap.table)], { type: "application/json" });
+      pendingImgs[tpath] = { blob: tblob, url: URL.createObjectURL(tblob) };
+      await txTables([tpath], "secMsg"); showMsg("secMsg", "info", tr("uploadingImg"));
+      const pic = await shrink(new File([await (await fetch(tabSwap.img)).blob()], "table.png", { type: "image/png" }), 2000), ipath = `figures/ann/${stamp()}.jpg`;
+      await putImg(ipath, b64enc(await pic.arrayBuffer()), "New battle table for a battle announcement");
+      await putImg(tpath, b64enc(await pendingImgs[tpath].blob.arrayBuffer()), "New battle table for a battle announcement");
+      delete pendingImgs[tpath];
+      const j = await sapi("swaptable", { id: tb.dataset.sectab, img: ipath, table: tpath });
+      secItems = secItems.map((x) => (x.id === j.item.id ? j.item : x)); tabSwap = null; renderSec(); showMsg("secMsg", "ok", tr("tabOk"));
+    } catch (er) { tb.disabled = false; showMsg("secMsg", "err", er && er.code === "no_table" ? tr("tabNo") : secErr(er)); }
+    return;
+  }
   const mp = e.target.closest("[data-secmap]"); if (mp) {
     if (!mapSwap || !(await askYesNo(tr("mapAsk")))) return;
     mp.disabled = true; showMsg("secMsg", "info", tr("uploadingImg"));
@@ -1226,6 +1253,6 @@ $("dataKeyBtn").onclick = async () => {
 const langFile = (l) => loadScripts(["data/content-" + (/^[a-z]{2}$/.test(l) ? l : "en") + ".js"]).catch((e) => console.error(e));
 $("srcLang").addEventListener("change", () => langFile($("srcLang").value).then(renderPreview));
 OFFICER_PAGES.post = { init: () => loadScripts(["data/content-core.js"]).catch((e) => console.error(e))
-  .then(() => Promise.all([langFile("en"), langFile(store.lang || "en"), loadScripts(["https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"]).catch((e) => console.error(e))])).then(init), applyTexts, setLang, onShow: () => { if (!$("po_app").hidden) { takeCarriedImage(); takeMapSwap(); } } };
+  .then(() => Promise.all([langFile("en"), langFile(store.lang || "en"), loadScripts(["https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"]).catch((e) => console.error(e))])).then(init), applyTexts, setLang, onShow: () => { if (!$("po_app").hidden) { takeCarriedImage(); takeMapSwap(); takeTabSwap(); } } };
 
 })();

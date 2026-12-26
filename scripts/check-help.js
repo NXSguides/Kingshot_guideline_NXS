@@ -243,6 +243,7 @@ const FEATURES = [
   ["Site: 🔒 officers can copy a link-only announcement's link", /officer also gets 🔗 Copy link next to the 🔒/, /🔗 Copy link next to the 🔒|🔗 複製連結。/],
   ["Post: 🔒 officers see link-only announcements on the board", /🔒 LINK-ONLY FOR OFFICERS \(2026-11-28/, /without the link|不用連結也會/],
   ["Post: 💾 unsent draft kept on this device", /💾 UNSENT DRAFT \(2026-11-28/, /draft back|草稿（含圖片）/],
+  ["Ranking: 📋 new battle table into the announcement that is already up", /📋 UPDATE THE PUBLISHED ANNOUNCEMENT \(2026-12-26/, /rk27: "[^\n]*Update the published announcement puts this table/],
   ["Ranking: 🔱 new map into the announcement that is already up", /Put this map in the published announcement\" \(2026-12-26/, /rk14: "[^\n]*changes only the map of a 🔱 announcement that is already up/],
   ["Ranking: 🔱 TAC corner labels (US / clockwise / counter-clockwise)", /🔱 TAC CORNER LABELS \(2026-11-28/, /CLOCKWISE \/ COUNTER-CLOCKWISE/],
   ["Ranking: 🔱 one labelled TAC map for both versions", /🔱 TAC MAP \(2026-11-28/, /labelled A \/ B \/ C TAC map/],
