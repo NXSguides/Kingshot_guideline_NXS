@@ -359,8 +359,8 @@ function renderPresets() {
   if (!document.activeElement || !document.activeElement.closest("#presetCounts")) renderCounts();
   if (!pr) { $("presetOut").innerHTML = ""; return; }
   /* 🔱 TAC: one map for both versions since 2026-11-28 (Sherry: "直接用這個就好") — the labelled A / B / C map from cafe.naver.com/kingshot1, watermark kept.
-     The older maps (figures/tri-v1.webp, figures/tri.webp) stay in the repo. */
-  const img = pr.id === "tri" ? "figures/tri-v3.webp" : pr.img;
+     The older maps (figures/tri-v1.webp, figures/tri.webp, figures/tri-v3.webp) stay in the repo; tri-v4 (2026-12-26, from Sherry) is the same map without the watermark and the bear. */
+  const img = pr.id === "tri" ? "figures/tri-v4.webp" : pr.img;
   const pic = pr.id === "tri" ? tacPic() : pr.id === "swordland" ? `<div class="grp-img" style="position:static"><a href="${img}" target="_blank" rel="noopener"><img src="${img}" alt="${esc(pr.name[lang] || pr.name.en)}" loading="lazy"></a><div id="ssRes"></div></div>`   // ⚔️ battle results under the map
     : img ? `<a class="grp-img" href="${img}" target="_blank" rel="noopener"><img src="${img}" alt="${esc(pr.name[lang] || pr.name.en)}" loading="lazy"></a>` : "";
   if (!picked.size) { $("presetOut").innerHTML = `<p class="empty">${tr("empty")}</p>` + pic; if (pr.id === "tri") tacDraw(); if (pr.id === "swordland") srDraw(); return; }
@@ -373,7 +373,7 @@ function renderPresets() {
 /* 🔱 TAC corner labels (2026-11-28, ELR via Sherry: "people don't know their directions"): officers pick our corner from the game's
    Tri-Alliance Clash screen and the map gets US on our corner and CLOCKWISE / COUNTER-CLOCKWISE on the two enemies, black & white
    (the corner colours never change: blue top left, red top right, purple bottom). Kept with the plan (TB.side), so a shared plan shares it. */
-const TAC_SPOT = { tl: [300, 90], tr: [1600, 85], b: [370, 1255] };   // label centres on figures/tri-v3.webp (1800 px wide)
+const TAC_SPOT = { tl: [300, 90], tr: [1600, 85], b: [370, 1255] };   // label centres on figures/tri-v4.webp (1800 px wide)
 const TAC_CCW = { b: "tr", tr: "tl", tl: "b" }, TAC_CW = { b: "tl", tl: "tr", tr: "b" };   // counter-clockwise on this map: bottom, top right, top left
 const TAC_T = {
   en: { side: "Our corner this time (see the game's Tri-Alliance Clash screen):", tl: "Blue · top left", tr: "Red · top right", b: "Purple · bottom", none: "Not set", dl: "⬇️ Download map", push: "📢 Put this map in the published announcement" },
@@ -409,7 +409,7 @@ function tacPaint(c) {
     tacPill(x, ...TAC_SPOT[TAC_CW[us]], ["\u21BB CLOCKWISE"], "#ffffff", "#111111", 44);
 }
 const tacReady = () => new Promise((ok, no) => {
-  if (!tacImg) { tacImg = new Image(); tacImg.src = "figures/tri-v3.webp"; }
+  if (!tacImg) { tacImg = new Image(); tacImg.src = "figures/tri-v4.webp"; }
   if (tacImg.complete && tacImg.naturalWidth) return ok();
   tacImg.addEventListener("load", ok, { once: true }); tacImg.addEventListener("error", no, { once: true });
 });
@@ -419,8 +419,8 @@ function tacDraw() {
 }
 /* the map for 📢 Post: with our corner set, the labelled picture (uploaded with the announcement); without, the plain map already on the site */
 async function tacPostMap() {
-  if (!TAC_SPOT[TB.side]) return "figures/tri-v3.webp";
-  try { await tacReady(); const c = document.createElement("canvas"); tacPaint(c); return c.toDataURL("image/jpeg", 0.88); } catch (e) { return "figures/tri-v3.webp"; }
+  if (!TAC_SPOT[TB.side]) return "figures/tri-v4.webp";
+  try { await tacReady(); const c = document.createElement("canvas"); tacPaint(c); return c.toDataURL("image/jpeg", 0.88); } catch (e) { return "figures/tri-v4.webp"; }
 }
 document.addEventListener("click", (e) => {
   const b = e.target.closest && e.target.closest("#rk_tacMap [data-tacside], #rk_tacMap [data-tacdl], #rk_tacMap [data-tacpush]"); if (!b) return;
