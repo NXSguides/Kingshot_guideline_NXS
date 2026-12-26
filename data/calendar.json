@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-25T06:11:31.678Z",
+ "updated": "2026-12-26T06:00:43.925Z",
  "timezone": "UTC",
- "from": "2026-12-25",
+ "from": "2026-12-26",
  "days": 42,
  "events": [
   {
@@ -111,54 +111,6 @@
     ]
    },
    "guide": "tri-alliance-clash"
-  },
-  {
-   "id": "Sanctuary Battle",
-   "emoji": "🏯",
-   "name": {
-    "en": "Sanctuary Battle",
-    "zh": "遺跡爭奪",
-    "ko": "유적 쟁탈",
-    "de": "Heiligtumskampf",
-    "fr": "Bataille du Sanctuaire",
-    "pt": "Batalha do Santuário",
-    "tr": "Tapınak Savaşı",
-    "id": "Pertempuran Tempat Perlindungan",
-    "ru": "Битва за святилище",
-    "th": "การต่อสู้ชิงวิหาร",
-    "ar": "معركة المأوى",
-    "es": "Batalla de santuario"
-   },
-   "start": "2026-12-22",
-   "end": "2026-12-25",
-   "days": 4,
-   "fightDays": [
-    4
-   ],
-   "times": {}
-  },
-  {
-   "id": "Champion's Way",
-   "emoji": "🛡️",
-   "name": {
-    "en": "Champion's Way",
-    "zh": "英雄之路",
-    "ko": "영웅의 길",
-    "de": "Weg des Champion",
-    "fr": "Voie du Champion",
-    "pt": "Caminho do Campeão",
-    "tr": "Şampiyonun Yolu",
-    "id": "Jalur Pahlawan",
-    "ru": "Путь чемпиона",
-    "th": "วิถีแชมป์เปี้ยน",
-    "ar": "طريق البطل",
-    "es": "Camino del campeón"
-   },
-   "start": "2026-12-23",
-   "end": "2026-12-25",
-   "days": 3,
-   "fightDays": [],
-   "times": {}
   },
   {
    "id": "Armament Competition",
@@ -2576,7 +2528,9 @@
    "start": "2027-02-02",
    "end": "2027-02-05",
    "days": 4,
-   "fightDays": [],
+   "fightDays": [
+    4
+   ],
    "times": {}
   },
   {
@@ -2656,6 +2610,52 @@
     ]
    },
    "guide": "bear-hunt"
+  },
+  {
+   "id": "Armament Competition",
+   "emoji": "⚒️",
+   "name": {
+    "en": "Armament Competition",
+    "zh": "軍備競演",
+    "ko": "군비 경쟁",
+    "de": "Rüstungswettbewerb",
+    "fr": "Concours d'Armement",
+    "pt": "Competição de Armamentos",
+    "tr": "Silahlanma Yarışı",
+    "id": "Kompetisi Persenjataan",
+    "ru": "Гонка вооружений",
+    "th": "ศึกแข่งอาวุธ",
+    "ar": "مسابقة التسلح",
+    "es": "Competición de Armamento"
+   },
+   "start": "2027-02-05",
+   "end": "2027-02-06",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Mystic Divination",
+   "emoji": "🔮",
+   "name": {
+    "en": "Mystic Divination",
+    "zh": "神秘占卜屋",
+    "ko": "신비한 점집",
+    "de": "Geheimnisvolle Wahrsagung",
+    "fr": "Divination Mystique",
+    "pt": "Adivinhação Mística",
+    "tr": "Mistik Kehanet",
+    "id": "Mystic Divination",
+    "ru": "Таинственное предсказание",
+    "th": "การทำนายศักดิ์สิทธิ์",
+    "ar": "التكهن الغامض",
+    "es": "Adivinación Mística"
+   },
+   "start": "2027-02-05",
+   "end": "2027-02-06",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
   }
  ]
 }
