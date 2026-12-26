@@ -168,7 +168,8 @@ async function compute() {
     const b = stateAt(fb, id, B.at); if (!b || !b.player) continue;
     const a = stateAt(fa, id, A.at);
     const al = alOf(b), kid = kidOf(b), ours = kid === KID && OURS.includes(al);
-    rows.push({ id, name: b.player.nick_name || id, al, kid, ours, power: +b.player.power || 0, tc: +b.player.town_center_level || 0, a, b, d: a ? diff(a, b) : null });
+    // tc = the level in the BEFORE record: 29 → 30 does not count, from 30 on it does (Sherry 2026-12-26)
+    rows.push({ id, name: b.player.nick_name || id, al, kid, ours, power: +b.player.power || 0, tc: +((a && a.player ? a.player : b.player).town_center_level) || 0, a, b, d: a ? diff(a, b) : null });
   }
   rows.sort((x, y) => (y.ours - x.ours) || (x.ours ? OURS.indexOf(x.al) - OURS.indexOf(y.al) : 0) || y.power - x.power);
   S.rows = rows; S.A = A; S.B = B;
