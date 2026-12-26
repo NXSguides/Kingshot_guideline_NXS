@@ -573,7 +573,7 @@ const BLOCKS = {
       if (!ITEM_ICONS.has(k)) return n; if (!plus && !used.includes(k)) used.push(k);
       return `<img class="it-ic" src="figures/items/${k}.png" alt="${n}" title="${n}" loading="lazy">${plus ? " " + n : ""}`; });
     const body = (b.rows || []).map((r) => `<tr>${r.map((c, i) => i ? `<td>${cell(c).replace(/ · /g, "<br>")}</td>` : `<th scope="row">${cell(c)}</th>`).join("")}</tr>`).join("");
-    return `<div class="rt-wrap${b.narrow ? " narrow" : ""}"><table class="rt c${(b.head || []).length}${b.w1 ? " w1" : ""}"><thead><tr>${(b.head || []).map((h) => `<th>${cell(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`
+    return `<div class="rt-wrap${b.narrow ? " narrow" : ""}"><table class="rt c${(b.head || []).length}${b.w1 ? " w1" : ""}${b.cls ? " " + escapeHtml(b.cls) : ""}"><thead><tr>${(b.head || []).map((h) => `<th>${cell(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`
       + (used.length ? `<div class="rt-legend">${used.map((k) => `<span><img class="it-ic" src="figures/items/${k}.png" alt=""> ${nameOf(k)}</span>`).join("")}</div>` : ""); },
   /* the NAP rule: its own card so it stands out (Armada asked), alliance tags as chips */
   nap: (b) => `<div class="nap-card"><div class="nap-t">${rich(b.text)}</div><div class="nap-tags">${(b.tags || []).map((t) => `<span class="nap-tag" dir="ltr">${escapeHtml(t)}</span>`).join("")}</div></div>`,
@@ -626,7 +626,8 @@ const BLOCKS = {
 
   buildings: (b, g) => {
     const legend = b.legend ? `<p class="legend">${rich(b.legend)}</p>` : "";
-    return legend + g.buildings.map((x) => {
+    const wrapB = (h) => (b.fold ? `<details class="fold"><summary>📊 ${rich(b.legend || "")}</summary><div class="fold-body">${h}</div></details>` : legend + h);   // fold: the score cards start closed (Sherry 2026-12-26: the page was too long)
+    return wrapB(g.buildings.map((x) => {
       if (x.gather) {
         return `<div class="bld-card"><div class="bld-head"><span class="bld-name">${rich(`{${x.id}}`)}</span></div>
           <div class="bld-meta">${rich(b.gather)}</div></div>`;
@@ -643,7 +644,7 @@ const BLOCKS = {
         </div>
         <div class="bld-meta">${escapeHtml(c.open)}${escapeHtml(c.sep != null ? c.sep : "：")}${x.opens} ${escapeHtml(c.min)} · ${rich(b.purposes[x.id] || "")}</div>
       </div>`;
-    }).join("");
+    }).join(""));
   },
 
   zones: (b, g) => g.zones.map((z) => {
@@ -675,6 +676,19 @@ const BLOCKS = {
     const cols = b.days.map((d, i) => `<div class="kq-col kc-d${i + 1}"><div class="kq-hd"><b>${rich(d.label)}</b><span>${rich(d.theme)}</span></div><div class="kq-rows">${d.rows.map(([v, n]) => `<div><b>${escapeHtml(v)}</b><span>${rich(n)}</span></div>`).join("")}</div></div>`).join("");
     return `<div class="kvk-sheet"><h3 class="ks-t">${rich(b.title)}</h3><p class="ks-sub">${rich(b.sub)}</p><div class="kq">${cols}</div><div class="kq-foot"><b>${rich(b.foot.title)}</b>${b.foot.lines.map((x) => `<div>${rich(x)}</div>`).join("")}</div></div>`;
   },
+  /* ⚔️ the battle as a drawn timeline (Sherry 2026-12-26: "畫一個時間軸… 可以用成直的 這樣就不用一定要往旁邊滑"): time runs down, one column per role.
+     rows: [{ id, name, bars: [[from, to, colour, text]] }]; a role with one bar for the whole battle is a line under the chart instead of a column.
+     The column (or line) of the role picked at the top of the guide is lit (goJump). */
+  tlchart: (b) => { const whole = (r) => r.bars.length === 1 && r.bars[0][0] === 0 && r.bars[0][1] === 60, cols = (b.rows || []).filter((r) => !whole(r)), notes = (b.rows || []).filter(whole);
+    const row = (a2, z) => `grid-row:${a2 + 2}/${z + 2}`;
+    return `<div class="tlv" style="grid-template-columns:30px repeat(${cols.length},minmax(0,1fr))">
+      <div class="tlv-c"></div>${cols.map((r, i) => `<div class="tlv-h" style="grid-column:${i + 2}"${r.id ? ` data-role="${escapeHtml(r.id)}"` : ""}>${rich(r.name)}</div>`).join("")}
+      ${(b.phases || []).map(([a2, z, tx]) => `<div class="tlv-ax" style="grid-column:1;${row(a2, z)}">${(b.marks || []).some(([m]) => m === a2) ? "" : `<b dir="ltr">${a2}</b>`}<span>${rich(tx)}</span></div>`).join("")}
+      ${cols.map((r, i) => r.bars.map(([a2, z, c2, tx]) => `<div class="tlc-b ${c2}" style="grid-column:${i + 2};${row(a2, z)}"${r.id ? ` data-role="${escapeHtml(r.id)}"` : ""}><span>${rich(tx)}</span></div>`).join("")).join("")}
+      ${(b.marks || []).map(([m]) => `<i class="tlv-m" style="grid-column:1/-1;grid-row:${m + 2}"><b dir="ltr">${m}</b></i>`).join("")}
+    </div>
+    <ul class="tlv-notes">${(b.marks || []).filter(([, tx]) => tx).map(([m, tx]) => `<li><b class="tlv-t" dir="ltr">${m}:00</b> ${rich(tx)}</li>`).join("")}${b.note ? `<li>${rich(b.note)}</li>` : ""}
+      ${notes.map((r) => `<li class="tlv-n"${r.id ? ` data-role="${escapeHtml(r.id)}"` : ""}><b>${rich(r.name)}</b> <span dir="ltr">0–60</span>: ${rich(r.bars[0][3])}</li>`).join("")}</ul>`; },
   timeline: (b) => b.items.map((it) => {
     const groups = (it.groups || []).map((gp) =>
       `${gp.title ? `<div class="tl-sub">${rich(gp.title)}</div>` : ""}${ul(gp.lines)}`).join("");
@@ -2028,6 +2042,8 @@ function jumpCard(doc) {
   const subs = [...doc.querySelectorAll(".sub-h")];
   if (currentGuide === "swordland-showdown") {
     const roles = [["⚔️", 1], ["🛡️", 2], ["🤝", 3]].map(([e, n]) => {
+      const fd = doc.querySelector(`details#sec-role-${n} > summary`);   // the roles are folds now: the button opens yours and closes the others
+      if (fd) return { id: `role-${n}`, el: fd.parentNode, label: e + " " + clean(fd.textContent.replace(/[0-9]\s*[)）]|⚔️|🛡️|🤝/g, "")) };
       const el = subs.find((h) => h.textContent.includes(e) && new RegExp(`${n}\\s*[)）]`).test(h.textContent));
       return el && { id: `role-${n}`, el, label: e + " " + clean(el.textContent.replace(/[0-9]\s*[)）]|⚔️|🛡️|🤝/g, "")) };
     }).filter(Boolean);
@@ -2048,6 +2064,7 @@ function jumpCard(doc) {
 function goJump(id, setUrl) {
   const el = document.getElementById("j-" + id);
   if (!el) return;
+  if (el.tagName === "DETAILS") { document.querySelectorAll('details.fold[id^="j-role-"]').forEach((d) => { d.open = d === el; }); document.querySelectorAll(".tlv [data-role], .tlv-notes [data-role]").forEach((r) => r.classList.toggle("on", r.dataset.role === id)); }
   el.scrollIntoView({ behavior: "smooth", block: "start" });
   el.classList.remove("jump-flash"); void el.offsetWidth; el.classList.add("jump-flash");
   if (setUrl) { try { history.replaceState({ ...(history.state || {}), ix: navCur }, "", `#/${currentLang}/${currentGuide}/${id}`); } catch (e) {} }

@@ -401,41 +401,65 @@ Puntos de Reliquia de Alianza de alto valor
 Genera Puntos de Reliquia de Alianza
 -50% de enfriamiento de teletransporte
 -50% de tiempo de captura de edificios
-ZONAS ASIGNADAS
-R4 asigna equipos y zonas en cada batalla según quién se inscribió; lo que cuenta es el anuncio de esa batalla.
-Puede ser necesaria una rotación según las condiciones de la batalla — vigila siempre el Chat de Escuadrón para más detalles.
-Permanece en tu zona asignada a menos que el liderazgo te indique moverte.
-🟣 Zona Morada — Campanario / Campamento de Mercenarios
-🔵 Zona Azul — Santuario del Noroeste / Abadía
-🟡 Zona Amarilla — Establos Reales / Abadía
-🟢 Zona Verde — Santuario del Sureste / Abadía
-⚪ Centro
+Prioridad de los edificios
+Hay que mantener: #7 Ermita de la Espada, #3.1 Santuario del Noroeste, #3.2 Santuario del Sureste
+Con efecto: #2 Campanario (tiempo de captura 3:00 → 1:30; si lo toman, recupéralo enseguida), #1 Establos Reales (enfriamiento del teletransporte gratis 10 → 5 min), #6 Salón de la Reforma (daño +15 %, daño recibido −15 %, sin comprobar todavía), #5 Campamento de Mercenarios
+Extra: Abadía #4.1 (equipo de Santuario del Noroeste), #4.2 (equipo de Establos Reales), #4.3 (equipo de Santuario del Sureste), #4.4 (equipo de Campanario)
+Recolectar: los Bodegas subterráneas aparecen en dos oleadas, a los 15 min y a los 20 min. Recolectar también da puntos
+Después de 15 minutos (se abren #7, #5 y #6): siempre mantenemos #7, #3.1 y #3.2. Si toman #2, se recupera enseguida. Tomamos #1, #6 y #5 cuando se pueda. Nunca se entrega un edificio clave por un #4.x.
+EQUIPOS
+Los R4 asignan equipos y roles en cada batalla según quién se inscribió — lo que cuenta es el anuncio de esa batalla.
+Actúa con el equipo y el rol que te dieron. No cambies de posición salvo que los líderes te lo indiquen.
+Puede ser necesaria una rotación según las condiciones de la batalla — vigila siempre el Chat de Escuadrón.
+#2 Campanario · #5 Campamento de Mercenarios · #4.4 Abadía
+#1 Establos Reales · #6 Salón de la Reforma · #4.2 Abadía
+#3.1 Santuario del Noroeste · #4.1 Abadía
+#3.2 Santuario del Sureste · #4.3 Abadía
+#7 Ermita de la Espada
 ROLES Y RESPONSABILIDADES
-En cada batalla, R4 reparte las funciones según quién se inscribió y su poder. Las tres habituales son Atacantes, Defensores y Apoyo/Participantes; quién va a dónde está en el anuncio de esa batalla.
-⚔️ 1) ATACANTES
-Quién: Nuestros jugadores más fuertes. Tienen suficientes Teletransportadores Avanzados.
-Tu tarea:
-Teletranspórtate a tu zona y edificio asignados
-Captura los edificios prioritarios
-Ataca en solitario castillos enemigos vulnerables
-Lidera Ataques Conjuntos importantes
-Muévete al siguiente objetivo una vez que un Defensor tome el relevo
-Cuando los enemigos se teletransporten cerca de tu edificio asignado, apunta a castillos más débiles o expuestos
-🛡️ 2) DEFENSORES
-Quién: Nuestros siguientes jugadores más fuertes, con buena capacidad de Ataque Conjunto/guarnición.
-Sigue a tus Atacantes asignados (zona)
-Una vez que un Atacante haya capturado un edificio, toma el control de las guarniciones y pide refuerzos si es necesario
-Refuerza objetivos amenazados
-Libera a los Atacantes para que avancen a su siguiente objetivo
-🤝 3) APOYO / PARTICIPANTES
-Quién: Generalmente miembros de menor poder y participantes de Ataques Conjuntos.
-Deben unirse a los Ataques Conjuntos de los Defensores asignados
-Refuerza los edificios capturados
-Realiza marchas rápidas de refuerzo cuando se solicite
-Opera desde la Zona Segura cuando no seas necesario en otro lugar o estés más alejado del alcance enemigo
-IMPORTANTE: Si el enemigo ataca uno de nuestros edificios capturados y el control pasa al enemigo, teletranspórtate cerca o realiza una marcha rápida de inmediato y recoge el Arsenal Supplies disperso antes que ellos.
-A los 20 minutos de batalla, aparece Bodegas subterráneas. Envía tropas disponibles para recolectarlo y sumar puntos adicionales.
-No dejes marchas inactivas.
+En cada batalla, los R4 asignan los roles según quién se inscribió y su poder: Atacantes, Defensores y Participantes, más un Explorador y coordinador. Quién hace qué está en el anuncio de esa batalla.
+Los tres roles lado a lado
+ | Atacantes | Defensores | Participantes
+Tus marchas | ⚔️ 50:20:30 · 🛡️ 60:20:20 | 🛡️ 60:20:20 | No hacen falta los mejores
+Para unirte | ⚔️ ×2 · Amane / Chenko | ⚔️ ×1 · Chenko · 🛡️ ×2+ · Howard / Gordon / Saul | ⚔️ ×2 · Amane / Chenko · 🛡️ ×3 · Howard / Gordon / Saul
+Potenciadores | 20 % listos, activar si hace falta | 10 % antes de la batalla (≈14.400 Gemas) | 10 % de Capacidad de Despliegue (2.000 Gemas)
+Habilidades de las Mascotas | Todas activadas | Todas activadas | Activadas
+⚔️ = marcha de ataque · 🛡️ = marcha de defensa
+Tus marchas: mejores héroes, mejor equipo, 3 héroes.
+El héroe nombrado va primero, + 2 héroes cualesquiera. Los otros 2 héroes pueden ser cualquiera: solo están para aumentar la capacidad de la marcha
+⚔️ 1) ATACANTES (la mayoría también son Tanques)
+Tarea principal
+Toma edificios enemigos, entrégalos a los Defensores y pasa al siguiente
+4 Tanques: cuando os llamen a un edificio, reuníos alrededor y uníos a los ataques conjuntos de los demás; ataque conjunto doble si hace falta
+El líder de los Tanques explora primero y luego decide: ataque individual, ataque conjunto o ataque conjunto doble
+Después de tomarlo, recoge los Arsenal Supplies enseguida y espera el siguiente objetivo
+Cuidado
+Teletranspórtate un poco lejos del edificio y repártete alrededor con los demás Tanques
+Cuando el ataque conjunto esté a punto de golpear, avisa a todos de que se preparen para recoger los Arsenal Supplies
+Sin órdenes, no te muevas. Sin siguiente objetivo: quédate y refuerza
+Los Tanques no entran en guarnición salvo que se lo pidan, o al final del todo
+🛡️ 2) DEFENSORES (capitanes de guarnición)
+Sigue al Atacante que te han asignado y únete a sus ataques conjuntos todo lo que puedas
+Cuando se tome un edificio, entra enseguida con una marcha de defensa y mantenlo hasta que alguien te releve
+Si no puedes unirte al ataque conjunto: espera cerca y entra en cuanto cambie de manos
+Nunca te teletransportes fuera (tus tropas en el edificio desaparecen). Para recoger los Arsenal Supplies, envía una marcha
+No intentes recuperar un edificio tú solo
+No dejes un edificio para perseguir bajas
+Las marchas de defensa que sobren pueden reforzar edificios cercanos
+Si toman un edificio: avisa cuál → recoge los Arsenal Supplies → cuida los que aún mantienes → únete al ataque conjunto para recuperarlo → vuelve a guarnecer enseguida
+🤝 3) PARTICIPANTES
+En tu equipo, quédate cerca de los Defensores y únete a todos los ataques conjuntos que puedas
+Cuando se tome un edificio, guarnécelo con una marcha de defensa como refuerzo
+Cuando un edificio de tu equipo cambie de manos (lo tomamos nosotros o el enemigo), ve a recoger los Arsenal Supplies
+Cuando aparezcan los Bodegas subterráneas, las coordenadas se publican en el Chat de Escuadrón: ve a recolectar
+No dejes un edificio que guarneces hasta que alguien te releve o te lo indiquen
+Guarda tus marchas antes de la batalla. No las cambies durante ella
+🔭 EXPLORADOR Y COORDINADOR
+Encuentra el siguiente objetivo y díselo al líder de los Tanques
+Indica qué Abadía tomar y envía Tanques a ayudar
+Vigila qué edificio ha acumulado suficientes Arsenal Supplies
+Vigila la aparición de los Bodegas subterráneas y publica las coordenadas
+Vigila cuándo golpean nuestros ataques conjuntos y los del enemigo, y avisa a los que estén cerca de que se preparen para recoger
 ANTES DE LA BATALLA
 Vacía tu Enfermería. Ten todas las marchas disponibles
 Equipa tus héroes/equipo más fuertes
@@ -445,69 +469,54 @@ Mantén Discord abierto si es posible (para consultar el mapa, las asignaciones,
 Revisa el Chat de Alianza y los Mensajes Privados
 ⚠️ IMPORTANTE: El día de la batalla aparecerá una nueva pestaña de Chat de Escuadrón. Vigila el Chat de Escuadrón durante toda la batalla.
 CRONOLOGÍA DE LA BATALLA
-0:00–15:00
 APERTURA
-Asegurar de inmediato
-#4 Campanario
-#7 Establos Reales
-Disputar
-#8 Santuario del Noroeste
-#10 Santuario del Sureste
-Toma Abadía cuando sea práctico, pero no sacrifiques objetivos clave por ello.
-14:30, los jugadores más fuertes se preparan para el centro.
-15:00
-SE ABREN LOS EDIFICIOS DE PODER
-#1 Ermita de la Espada, #2 Campamento de Mercenarios, #3 Salón de la Reforma
-El liderazgo indicará prioridades según las condiciones del campo de batalla.
-⭐ Ermita de la Espada
-Los Atacantes/Defensores más fuertes se teletransportan hacia el centro (no todos)
-Captura Ermita de la Espada
-Una vez asegurado, un Defensor fuerte mantiene la guarnición
-Apoyo/Participantes deben hacer marcha rápida y enviar refuerzos
-⚠️ Miembros en guarnición: no abandonen su edificio por Ermita de la Espada a menos que el liderazgo lo indique. Sigan protegiendo Santuario y otros edificios importantes.
-15:00–45:00
-💪 FASE DE CONTROL
-Objetivo principal: Mantener Ermita de la Espada + Santuario del Noroeste + Santuario del Sureste
-Mantén el control útil de Campanario/Establos Reales
-Usa el bono de Salón de la Reforma en enfrentamientos importantes
-Usa Campamento de Mercenarios para presionar edificios enemigos
-Recoge el Arsenal Supplies disperso después de CADA cambio de control
-Refuerza guarniciones debilitadas
-20:00–60:00
-⛏️ Bodegas subterráneas
-Comienza a aparecer Bodegas subterráneas.
-Los jugadores de apoyo y cualquiera con marchas disponibles deben recolectarlo para puntos adicionales.
-No abandones una defensa o Ataque Conjunto crítico solo para recolectar.
-ÚLTIMOS 15 MINUTOS
-🏁 CIERRE
-SI VAMOS GANANDO
-Protege Ermita de la Espada y Santuario
-Refuerza edificios con puntos acumulados
-Evita el PvP innecesario
-Recupera el Arsenal Supplies disperso de inmediato
-No tomes riesgos innecesarios
-SI VAMOS PERDIENDO
-Presiona los edificios clave del enemigo
-Usa Campamento de Mercenarios antes de ataques coordinados
-Concentra los Ataques Conjuntos en vez de atacar al azar
-Apunta a edificios valiosos en poder del enemigo
-Recoge todos los puntos caídos tras un cambio de control exitoso
-Últimos 5 minutos: Puntos > bajas.
+MITAD
+FINAL
+SE ABREN #7, #5 Y #6
+ÚLTIMOS 5 MINUTOS
+Bodegas subterráneas
+Bodegas subterráneas: oleada 1 a los 15:00, oleada 2 a los 20:00
+Atacantes / Tanques
+a
+Tomar #2 Campanario, #1 Establos Reales, #3.1 Santuario del Noroeste, #3.2 Santuario del Sureste
+d
+#7
+Moverse según las órdenes. Tomar edificios y entregarlos a los Defensores
+y
+SI VAMOS GANANDO: solo buenos objetivos · SI VAMOS PERDIENDO: golpear sus mejores edificios
+k
+Mantener los puntos y recoger los Arsenal Supplies
+Defensores
+b
+Unirse al ataque conjunto, guarnecer cuando se tome el edificio
+Mantener #7, #3.1 y #3.2. Si toman #2, recuperarlo
+Mantener #7, #3.1 y #3.2
+Los edificios clave antes que las bajas
+Participantes
+g
+Unirse a ataques conjuntos → guarnecer con una marcha de defensa → recoger los Arsenal Supplies cuando un edificio cambie de manos
+Equipos #2 / #1
+Mantener #2 / mantener #1
+#5 / #6
+Mantener, y tomar la Abadía de tu equipo: #4.4 / #4.2
+Explorador y coordinador
+n
+Encontrar el siguiente objetivo · vigilar los Arsenal Supplies · publicar coordenadas de los Bodegas subterráneas · vigilar cuándo golpean los ataques conjuntos
 RESUMEN
-Los grupos se dividirán en 3 funciones y se asignarán a una zona:
+Cada uno tiene un equipo y uno de tres roles:
 ATACANTES → TOMAR + PRESIONAR
 DEFENSORES → MANTENER + PROTEGER
-APOYO → REFORZAR + UNIRSE A ATAQUES CONJUNTOS + SAQUEAR + RECOLECTAR
-Sigue tu zona y rol asignados.
+PARTICIPANTES → REFORZAR + ATAQUE CONJUNTO + RECOGER + RECOLECTAR
+Sigue el equipo y el rol que te asignaron.
 Vigila el Chat de Escuadrón.
 Objetivos > bajas al azar.
-Los Atacantes toman — los Defensores mantienen — el Apoyo refuerza.
-Nunca dejes marchas útiles inactivas.
-Recoge el Arsenal Supplies disperso de inmediato.
-Recolecta Bodegas subterráneas con marchas disponibles.
+Los Atacantes toman — los Defensores mantienen — los Participantes refuerzan.
+Nunca dejes inactiva una marcha útil.
+Recoge enseguida los Arsenal Supplies dispersos.
+Recolecta los Bodegas subterráneas con las marchas libres.
 Protege Ermita de la Espada + Santuario.
-No abandones edificios clave por Abadía o por bajas.
-Si el liderazgo indica una rotación, MUÉVETE.
+No abandones edificios clave por una Abadía o por bajas.
+Si los líderes piden una rotación, MUÉVETE.
 ⚔️ LA COORDINACIÓN GANA EN Tierra de espadas
 
 ### GUIDE #formations-rally-tips — Formaciones y Consejos de Ataque Conjunto

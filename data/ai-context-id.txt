@@ -401,41 +401,65 @@ Poin Relik Aliansi bernilai tinggi
 Menghasilkan Poin Relik Aliansi
 -50% interval teleportasi
 -50% waktu yang diperlukan untuk menguasai bangunan
-ZONA YANG DITUGASKAN
-R4 menentukan tim dan zona di setiap pertempuran sesuai siapa yang mendaftar — yang berlaku adalah pengumuman pertempuran itu.
-Rotasi mungkin diperlukan sesuai kondisi pertempuran — selalu pantau Chat Skuad untuk detailnya.
-Tetap di zona yang ditugaskan kecuali pimpinan menyuruhmu berpindah.
-🟣 Zona Ungu — Menara Lonceng / Kamp Tentara Bayaran
-🔵 Zona Biru — Sanctum Barat Laut / Biara
-🟡 Zona Kuning — Kandang Kuda Kerajaan / Biara
-🟢 Zona Hijau — Sanctum Tenggara / Biara
-⚪ Tengah
+Prioritas bangunan
+Wajib dipertahankan: #7 Swordshrine, #3.1 Sanctum Barat Laut, #3.2 Sanctum Tenggara
+Punya efek: #2 Menara Lonceng (waktu merebut 3:00 → 1:30; kalau direbut, segera rebut kembali), #1 Kandang Kuda Kerajaan (jeda teleport gratis 10 → 5 menit), #6 Aula Reformasi (damage +15%, damage diterima −15%, belum dicek), #5 Kamp Tentara Bayaran
+Tambahan: Biara #4.1 (tim Sanctum Barat Laut), #4.2 (tim Kandang Kuda Kerajaan), #4.3 (tim Sanctum Tenggara), #4.4 (tim Menara Lonceng)
+Mengumpulkan: Undercellar muncul dalam dua gelombang, di menit 15 dan menit 20. Mengumpulkan juga memberi poin
+Setelah 15 menit (#7, #5 dan #6 dibuka): #7, #3.1 dan #3.2 selalu kita pertahankan. Kalau #2 direbut, segera rebut kembali. Ambil #1, #6 dan #5 kalau bisa. Jangan pernah melepas bangunan inti demi #4.x.
+TIM
+R4 membagi tim dan peran untuk setiap pertempuran berdasarkan siapa yang mendaftar — yang berlaku adalah pengumuman pertempuran itu.
+Bertindaklah sesuai tim dan peran yang kamu dapat. Jangan pindah posisi kecuali diperintah pimpinan.
+Rotasi mungkin diperlukan sesuai kondisi pertempuran — selalu pantau Chat Skuad.
+#2 Menara Lonceng · #5 Kamp Tentara Bayaran · #4.4 Biara
+#1 Kandang Kuda Kerajaan · #6 Aula Reformasi · #4.2 Biara
+#3.1 Sanctum Barat Laut · #4.1 Biara
+#3.2 Sanctum Tenggara · #4.3 Biara
+#7 Swordshrine
 PERAN DAN TANGGUNG JAWAB
-Di setiap pertempuran, R4 membagi peran sesuai siapa yang mendaftar dan kekuatannya. Biasanya ada tiga: Penyerbu, Pembela, dan Pendukung/Joiner; siapa ke mana ada di pengumuman pertempuran itu.
-⚔️ 1) PENYERBU
-Siapa: Pemain terkuat kita. Punya banyak Teleporter Lanjutan.
-Tugasmu:
-Teleportasi ke zona dan bangunan yang ditugaskan
-Kuasai bangunan prioritas
-Serang kastil musuh yang rentan secara solo
-Pimpin reli penting
-Pindah ke target berikutnya setelah Pembela mengambil alih
-Saat musuh teleportasi ke dekat bangunanmu, incar kastil yang lebih lemah atau terbuka
-🛡️ 2) PEMBELA
-Siapa: Pemain terkuat berikutnya dengan kapasitas reli/garnisun yang baik.
-Ikuti Penyerbu yang ditugaskan (zona)
-Setelah Penyerbu menguasai bangunan, ambil alih garnisun dan minta bala bantuan jika perlu
-Perkuat target yang terancam
-Bebaskan Penyerbu agar bisa pindah ke target berikutnya
-🤝 3) PENDUKUNG / JOINER
-Siapa: Umumnya anggota dengan kekuatan lebih rendah dan joiner reli.
-Wajib bergabung ke reli Pembela yang ditugaskan
-Perkuat bangunan yang sudah dikuasai
-Kirim bala bantuan dengan march cepat saat diminta
-Beroperasi dari Zona Aman saat tidak dibutuhkan di tempat lain atau lebih jauh dari jangkauan musuh
-PENTING: Jika musuh menyerang salah satu bangunan yang kita kuasai dan kontrol berpindah ke musuh, segera teleportasi ke dekat sana atau lakukan march cepat dan kumpulkan Suplai Kereta Bagasi yang berserakan sebelum mereka.
-20 menit setelah pertempuran dimulai, Undercellar muncul. Kirim pasukan yang tersedia untuk mengumpulkannya demi poin tambahan.
-Jangan biarkan march menganggur.
+Untuk setiap pertempuran, R4 membagi peran berdasarkan siapa yang mendaftar dan kekuatannya: Penyerang, Bertahan dan Pengikut reli, ditambah Pengintai & Koordinator. Siapa mengerjakan apa ada di pengumuman pertempuran itu.
+Tiga peran berdampingan
+ | Penyerang | Bertahan | Pengikut reli
+Pasukan sendiri | ⚔️ 50:20:30 · 🛡️ 60:20:20 | 🛡️ 60:20:20 | Tidak perlu yang terbaik
+Untuk ikut reli | ⚔️ ×2 · Amane / Chenko | ⚔️ ×1 · Chenko · 🛡️ ×2+ · Howard / Gordon / Saul | ⚔️ ×2 · Amane / Chenko · 🛡️ ×3 · Howard / Gordon / Saul
+Buff | 20% siap, aktifkan bila perlu | 10% sebelum pertempuran (≈14.400 Permata) | Kapasitas Penerapan 10% (2.000 Permata)
+Skill Peliharaan | Semua aktif | Semua aktif | Aktif
+⚔️ = pasukan serang · 🛡️ = pasukan bertahan
+Pasukan sendiri: hero terbaik, gear terbaik, 3 hero.
+Hero yang disebut di urutan pertama, + 2 hero bebas. 2 hero lainnya boleh siapa saja: mereka hanya untuk menambah kapasitas pasukan
+⚔️ 1) PENYERANG (kebanyakan juga Tank)
+Tugas utama
+Rebut bangunan musuh, serahkan ke tim Bertahan, lanjut ke berikutnya
+4 Tank: saat dipanggil ke sebuah bangunan, berkumpul di sekitarnya dan ikut reli satu sama lain; reli ganda bila perlu
+Pemimpin Tank mengintai dulu, lalu memutuskan: serangan tunggal, reli, atau reli ganda
+Setelah merebut, langsung ambil Suplai Kereta Bagasi dan tunggu target berikutnya
+Perhatikan
+Teleport agak jauh dari bangunan dan menyebar di sekitarnya bersama Tank lain
+Saat reli hampir mengenai, beri tahu semua orang untuk bersiap mengambil Suplai Kereta Bagasi
+Tanpa perintah, jangan bergerak. Tidak ada target berikutnya: tetap di tempat dan perkuat
+Tank tidak masuk garnisun kecuali diperintah, atau di bagian paling akhir
+🛡️ 2) BERTAHAN (kapten garnisun)
+Ikuti Penyerang yang ditugaskan untukmu dan ikut reli serangannya sebanyak mungkin
+Saat bangunan direbut, langsung masuk dengan pasukan bertahan dan pertahankan sampai ada yang mengambil alih
+Tidak bisa ikut reli: tunggu di dekatnya dan masuk begitu bangunan berpindah tangan
+Jangan pernah teleport pergi (pasukanmu di dalam bangunan hilang). Untuk mengambil Suplai Kereta Bagasi, kirim pasukan
+Jangan mencoba merebut kembali bangunan sendirian
+Jangan meninggalkan bangunan untuk mengejar kill
+Pasukan bertahan yang lebih bisa memperkuat bangunan terdekat
+Kalau bangunan direbut: laporkan yang mana → ambil Suplai Kereta Bagasi → jaga yang masih kamu pegang → ikut reli untuk merebutnya kembali → langsung masuk garnisun lagi
+🤝 3) PENGIKUT RELI
+Di timmu, tetap dekat dengan tim Bertahan dan ikut reli sebanyak mungkin
+Saat bangunan direbut, masuk garnisun dengan pasukan bertahan sebagai penguat
+Saat bangunan timmu berpindah tangan (kita yang merebut atau musuh), datang dan ambil Suplai Kereta Bagasi
+Saat Undercellar muncul, koordinatnya diposting di Chat Skuad: datang dan kumpulkan
+Jangan tinggalkan bangunan yang kamu jaga sampai ada yang mengambil alih atau kamu diperintah
+Simpan formasi pasukan sebelum pertempuran. Jangan diubah saat pertempuran
+🔭 PENGINTAI & KOORDINATOR
+Cari target berikutnya dan beri tahu pemimpin Tank
+Tentukan Biara mana yang diambil, dan kirim Tank untuk membantu
+Pantau bangunan mana yang sudah menumpuk cukup Suplai Kereta Bagasi
+Pantau munculnya Undercellar dan posting koordinatnya
+Pantau kapan reli kita dan reli musuh mengenai, dan beri tahu orang di dekatnya untuk bersiap mengambil
 SEBELUM PERTEMPURAN
 Kosongkan Rumah Sakit. Pastikan semua march tersedia
 Pakai hero dan gear terkuatmu
@@ -445,69 +469,54 @@ Biarkan Discord terbuka jika memungkinkan (untuk referensi peta, penugasan, VC o
 Periksa Chat Aliansi dan Pesan Pribadi
 ⚠️ PENTING: Tab Chat Skuad baru akan muncul pada hari pertempuran. Pantau Chat Skuad selama seluruh pertempuran.
 LINI MASA PERTEMPURAN
-0:00–15:00
 PEMBUKAAN
-Segera amankan
-#4 Menara Lonceng
-#7 Kandang Kuda Kerajaan
-Perebutkan
-#8 Sanctum Barat Laut
-#10 Sanctum Tenggara
-Ambil Biara jika memungkinkan, tetapi jangan korbankan target inti demi itu.
-14:30, pemain terkuat bersiap menuju tengah.
-15:00
-BANGUNAN KUAT DIBUKA
-#1 Swordshrine, #2 Kamp Tentara Bayaran, #3 Aula Reformasi
-Pimpinan akan menentukan prioritas sesuai kondisi pertempuran.
-⭐ Swordshrine
-Penyerbu/Pembela terkuat teleportasi ke tengah (tidak semuanya)
-Kuasai Swordshrine
-Setelah aman, satu Pembela kuat menjaga garnisun
-Pendukung/Joiner harus march cepat dan mengirim bala bantuan
-⚠️ Anggota yang menjaga garnisun: jangan tinggalkan bangunanmu demi Swordshrine kecuali pimpinan menyarankan. Terus lindungi Sanctum dan bangunan penting lainnya.
-15:00–45:00
-💪 FASE KONTROL
-Tujuan utama: Pertahankan Swordshrine + Sanctum Barat Laut + Sanctum Tenggara
-Jaga kontrol yang berguna atas Menara Lonceng/Kandang Kuda Kerajaan
-Gunakan buff Aula Reformasi untuk pertempuran besar
-Gunakan Kamp Tentara Bayaran untuk menekan bangunan musuh
-Kumpulkan Suplai Kereta Bagasi yang berserakan setelah SETIAP perpindahan bangunan
-Perkuat garnisun yang melemah
-20:00–60:00
-⛏️ Undercellar
-Undercellar mulai muncul.
-Pemain pendukung dan siapa pun yang punya march tersedia sebaiknya mengumpulkannya demi poin tambahan.
-Jangan tinggalkan pertahanan atau reli penting hanya untuk mengumpulkan.
-15 MENIT TERAKHIR
-🏁 PENUTUP
-JIKA KITA UNGGUL
-Lindungi Swordshrine dan Sanctum
-Perkuat bangunan penghasil poin
-Hindari PvP yang tidak perlu
-Segera ambil kembali Suplai Kereta Bagasi yang berserakan
-Jangan mengambil risiko yang tidak perlu
-JIKA KITA TERTINGGAL
-Tekan bangunan inti musuh
-Gunakan Kamp Tentara Bayaran sebelum serangan terkoordinasi
-Pusatkan reli alih-alih menyerang secara acak
-Incar bangunan bernilai tinggi yang dikuasai musuh
-Kumpulkan semua poin yang jatuh setelah perpindahan yang berhasil
-5 menit terakhir: Poin > kill.
+TENGAH
+AKHIR
+#7, #5 DAN #6 DIBUKA
+5 MENIT TERAKHIR
+Undercellar
+Undercellar: gelombang 1 di 15:00, gelombang 2 di 20:00
+Penyerang / Tank
+a
+Rebut #2 Menara Lonceng, #1 Kandang Kuda Kerajaan, #3.1 Sanctum Barat Laut, #3.2 Sanctum Tenggara
+d
+#7
+Bergerak sesuai perintah. Rebut bangunan dan serahkan ke tim Bertahan
+y
+JIKA KITA UNGGUL: hanya target yang bagus · JIKA KITA TERTINGGAL: serang bangunan terbaik mereka
+k
+Pertahankan poin dan ambil Suplai Kereta Bagasi
+Bertahan
+b
+Ikut reli serangan, masuk garnisun saat bangunan direbut
+Pertahankan #7, #3.1 dan #3.2. Kalau #2 direbut, rebut kembali
+Pertahankan #7, #3.1 dan #3.2
+Bangunan inti lebih penting dari kill
+Pengikut reli
+g
+Ikut reli → masuk garnisun dengan pasukan bertahan → ambil Suplai Kereta Bagasi saat bangunan berpindah tangan
+Tim #2 / #1
+Pertahankan #2 / pertahankan #1
+#5 / #6
+Pertahankan, dan rebut Biara timmu: #4.4 / #4.2
+Pengintai & Koordinator
+n
+Cari target berikutnya · pantau Suplai Kereta Bagasi · posting koordinat Undercellar · pantau waktu reli mengenai
 RINGKASAN
-Anggota dibagi ke dalam 3 fungsi dan ditugaskan ke zona:
-PENYERBU → KUASAI + TEKAN
-PEMBELA → PERTAHANKAN + LINDUNGI
-PENDUKUNG → PERKUAT + RALLY + Suplai Kereta Bagasi + Undercellar
-Ikuti zona dan peran yang ditugaskan.
+Setiap orang punya satu tim dan salah satu dari tiga peran:
+PENYERANG → REBUT + TEKAN
+BERTAHAN → PERTAHANKAN + LINDUNGI
+PENGIKUT RELI → PERKUAT + RELI + AMBIL Suplai Kereta Bagasi + KUMPULKAN
+Ikuti tim dan peran yang kamu dapat.
 Pantau Chat Skuad.
-Target > kill acak.
-Penyerbu menguasai — Pembela bertahan — Pendukung memperkuat.
-Jangan biarkan march yang berguna menganggur.
-Segera kumpulkan Suplai Kereta Bagasi yang berserakan.
-Kumpulkan Undercellar dengan march yang tersedia.
+Objektif > kill acak.
+Penyerang merebut — Bertahan mempertahankan — Pengikut reli memperkuat.
+Jangan biarkan pasukan yang berguna menganggur.
+Segera ambil Suplai Kereta Bagasi yang berserakan.
+Kumpulkan Undercellar dengan pasukan yang tersedia.
 Lindungi Swordshrine + Sanctum.
 Jangan tinggalkan bangunan inti demi Biara atau kill.
-Jika pimpinan memanggil rotasi, BERGERAK.
+Jika pimpinan meminta rotasi, BERGERAK.
 ⚔️ KOORDINASI MEMENANGKAN Swordland
 
 ### GUIDE #formations-rally-tips — Formasi Pasukan & Tips Reli
