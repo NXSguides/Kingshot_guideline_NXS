@@ -190,6 +190,21 @@ function chips(d, w, tg) {
   for (const k of ["build", "hero", "hgear", "ggear", "charm", "pet", "master"]) if (k in c && (tg || k !== "build")) out.push(`<span class="cg-chip${on(k)}">${ICON[k]} ${esc(t("c_" + k))}${c[k] ? " " + esc(sign(c[k], short)) : ""}</span>`);
   return out.join("");
 }
+/* the exact amounts under each name (Sherry 2026-12-26: "list the details — how much it really went up"): one line per counted part, whole numbers,
+   with the hero, gear piece or Governor Gear piece that moved */
+function details(r) {
+  const d = r.d, out = [], part = (c) => { const k = PARTS.find((p) => p[1] === c)[0], x = d.parts.find((p) => p[0] === k); return x && x[3] ? `${full(x[1])} → <b>${full(x[2])}</b> (${esc(sign(+x[2] - +x[1]))})` : ""; };
+  const line = (c, body, extra) => { if (body || extra) out.push(`<div><span>${ICON[c]} ${esc(t("c_" + c))}</span> ${body || ""}${body && extra ? " · " : ""}${extra || ""}</div>`); };
+  const tcRow = d.key.find((k) => k[0] === "tc" && k[3]);
+  if (tcRow && has(r, "tc")) line("tc", `${esc(tcText(tcRow[1]))} → <b>${esc(tcText(tcRow[2]))}</b>`);
+  if (has(r, "tier")) line("tier", d.troops.filter((x) => x[3] && /^T1\d/.test(x[1] || "")).map((x) => `${esc(t(x[0]))} ${esc(x[1])} → <b>${esc(x[2])}</b>`).join(" · "));
+  if (has(r, "build")) line("build", part("build"));
+  if (has(r, "hero")) line("hero", part("hero"), d.heroes.filter((h) => h.f.some((f) => f[3] && f[0] !== "power")).map((h) => `<bdi>${esc(heroName(h.name))}</bdi> ${h.f.filter((f) => f[3] && f[0] !== "power").map((f) => `${esc(LAB[f[0]] ? t(LAB[f[0]]) : f[0].replace(/_/g, " "))} ${esc(f[1])} → <b>${esc(f[2])}</b>`).join(", ")}`).join(" · "));
+  if (has(r, "hgear")) line("hgear", part("hgear"), d.heroes.flatMap((h) => h.gear.filter((g) => g.lv[2] || g.ref[2] || g.was).map((g) => `<bdi>${esc(heroName(h.name))}</bdi> ${esc(g.slot)} ${[g.lv[2] ? `${esc(t("lv"))} ${esc(g.lv[0])} → <b>${esc(g.lv[1])}</b>` : "", g.ref[2] ? `${esc(t("ref"))} ${esc(g.ref[0])} → <b>${esc(g.ref[1])}</b>` : "", g.was ? `← ${esc(g.was)}` : ""].filter(Boolean).join(", ")}`)).join(" · "));
+  if (has(r, "ggear")) line("ggear", part("ggear"), d.gg.filter((g) => g[3]).map((g) => `${esc(g[0])} ${esc(g[1])} → <b>${esc(g[2])}</b>`).join(" · "));
+  for (const c of ["charm", "pet", "master"]) if (has(r, c)) line(c, part(c));
+  return out.join("");
+}
 const arrow = (x, y, ch, f = (v) => esc(v ?? "–")) => ch ? `${f(x)} → <b>${f(y)}</b>` : f(y);
 const heroName = (n) => { const H = (window.KvkIntel && window.KvkIntel.HZH) || {}, k = String(n || "").toLowerCase().replace(/[^a-z]/g, ""); return OFFICER.lang === "zh" && H[k] ? H[k] : n; };
 const LAB = { level: "lv", stars: "star", star: "star", exclusive_gear_level: "excl", power: "power" };
@@ -234,7 +249,7 @@ function draw() {
     else {
       const pool = S.rows.filter(inScope), hit = S.rows.filter(match).sort((x, y) => level(y) - level(x) || amount(y) - amount(x)), w = want();
       body = `<div class="cg-count" id="cg_count"><b>${esc(t("count", { n: pool.filter(changed).length, m: pool.length }))}</b> <span class="muted">${esc(t("pick"))}</span></div>`
-        + (hit.length ? `<div id="cg_list">${hit.slice(0, S.shown).map((r) => `<button type="button" class="cg-row" data-cg-open="${esc(r.id)}"><span class="cg-who"><b><bdi>${esc(r.name)}</bdi></b>${r.al ? ` <small>[${esc(r.al)}]</small>` : ""}</span><span class="cg-chips">${w && amount(r) ? `<span class="cg-chip sum">Σ ${esc(sign(amount(r), short))}</span>` : ""}${r.d ? chips(r.d, w, r.tc >= MIN_TC) : ""}</span></button>`).join("")}</div>${hit.length > S.shown ? `<button type="button" class="btn" id="cg_more">${esc(t("more", { n: Math.min(PAGE, hit.length - S.shown) }))}</button>` : ""}` : `<div class="card muted">${esc(t("none"))}</div>`);
+        + (hit.length ? `<div id="cg_list">${hit.slice(0, S.shown).map((r) => `<button type="button" class="cg-row" data-cg-open="${esc(r.id)}"><span class="cg-who"><b><bdi>${esc(r.name)}</bdi></b>${r.al ? ` <small>[${esc(r.al)}]</small>` : ""}</span><span class="cg-chips">${w && amount(r) ? `<span class="cg-chip sum">Σ ${esc(sign(amount(r), short))}</span>` : ""}</span>${r.d ? `<span class="cg-det">${details(r)}</span>` : ""}</button>`).join("")}</div>${hit.length > S.shown ? `<button type="button" class="btn" id="cg_more">${esc(t("more", { n: Math.min(PAGE, hit.length - S.shown) }))}</button>` : ""}` : `<div class="card muted">${esc(t("none"))}</div>`);
     }
   }
   const q = document.activeElement && document.activeElement.id === "cg_q", pos = q ? document.activeElement.selectionStart : 0;
