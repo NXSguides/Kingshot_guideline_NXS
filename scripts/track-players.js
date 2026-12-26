@@ -14,7 +14,10 @@
 const fs = require("fs");
 const { readData, writeData } = require("./officer-data");
 const KEY = process.env.MIGHTPULSE_API_KEY, BASE = "https://api.mightpulse.com/v1", DIR = "data/track", IDS = "data/track/ids-x7k2p9.json";
-const FRESH = "max_age=7200&wait=30", T0 = Date.now(), BUDGET_MS = 55 * 60000, KEEP_DAILY = 2000;
+// TRACK_ONLY=ours (Sherry 2026-12-26: "I need the newest data at the reset, to see who uses resources on which event day"): only NXS and nxs,
+// records no older than 10 minutes, no event histories and no boards — a 2–3 minute run started at 23:50 UTC, so each day ends (and the next begins) with a record from just before the reset.
+const OURS = process.env.TRACK_ONLY === "ours";
+const FRESH = OURS ? "max_age=600&wait=30" : "max_age=7200&wait=30", T0 = Date.now(), BUDGET_MS = 55 * 60000, KEEP_DAILY = 2000;
 const BOARDS = ["personal_power", "kills", "town_center", "rebel_conquest", "single_hero", "hero_total", "troop_power", "building_power",
   "research_power", "hero_no_equip", "hero_equip", "gov_gear", "gov_charm", "pet_power", "island_prosperity", "migrant_score",
   "mystic_trial", "coliseum", "forest_of_life", "crystal_cave", "knowledge_nexus", "molten_fort", "radiant_spire", "master_power",
@@ -54,6 +57,7 @@ function who() {
   const out = new Set(), add = (x) => { const s = String(x || ""); if (/^\d{5,12}$/.test(s)) out.add(s); };
   const kids = new Set([2189]);
   for (const f of ["data/roster-x7k2p9.json", "data/n2-roster-x7k2p9.json"]) { try { (readData(f).members || []).forEach((m) => add(m.id)); } catch (e) {} }
+  if (OURS) return { ids: out, kids: new Set() };
   for (const f of ["data/watch-x7k2p9.json", "data/watch-n2-x7k2p9.json"]) {
     try { const w = readData(f); for (const a of Object.values((w && w.others) || {})) { if (a.kid) kids.add(+a.kid); (a.members || []).forEach((m) => add(Array.isArray(m) ? m[0] : m && m.id)); } } catch (e) {}
   }
@@ -72,12 +76,15 @@ function who() {
   const plus = String(process.env.TRACK_IDS || "").split(/[\s,]+/).filter((x) => /^\d{5,12}$/.test(x));
   const minus = new Set(String(process.env.UNTRACK_IDS || "").split(/[\s,]+/).filter(Boolean));
   man.add = [...new Set([...(man.add || []), ...plus])].filter((x) => !minus.has(x));
-  const { ids: want, kids } = who(); man.add.forEach((x) => want.add(x)); minus.forEach((x) => want.delete(x));
+  const { ids: want, kids } = who(); if (!OURS) man.add.forEach((x) => want.add(x)); minus.forEach((x) => want.delete(x));
   const list = [...want];
   const day = new Date().toISOString().slice(0, 10), file = `${DIR}/${day}-x7k2p9.json`;
   const db = readData(file) || { date: day, runs: [], players: {}, events: {}, kingdoms: {} };
   db.events = db.events || {}; db.kingdoms = db.kingdoms || {};
-  const perRun = list.length * 2 + list.filter((x) => !db.events[x]).length + kids.size * (BOARDS.length + 1);
+  // a full run that comes less than 3 hours after today's last full run is the same due time started twice (the Worker and GitHub's own schedule): skip it, it would only use up the allowance
+  const lastFull = db.runs.filter((r) => !r.only).map((r) => Date.parse(r.at)).pop() || 0;
+  if (!OURS && !plus.length && !minus.size && Date.now() - lastFull < 3 * 3600000) { console.log("a full run is less than 3 hours old: nothing to do"); return; }
+  const perRun = list.length * 2 + (OURS ? 0 : list.filter((x) => !db.events[x]).length) + kids.size * (BOARDS.length + 1);
   console.log(`players: ${list.length}, kingdoms: ${kids.size}, requests needed about ${perRun}`);
   if (usage && usage.left < perRun + 200) console.log("⚠️ not enough daily allowance for everything — the run stops when it runs out");
   const at = new Date().toISOString(), recs = {};
@@ -103,7 +110,7 @@ function who() {
   let ev = 0;
   {   // players without today's event history (normally everyone on the day's first run)
     const jobs = [];
-    for (const id of list.filter((x) => !db.events[x])) { await pace(1); jobs.push(get(`/players/${id}/event-scores?limit=50`).then((r) => { if (r.status === 200 && r.body) { db.events[id] = clean(r.body.events || r.body.entries || r.body); ev++; } })); await sleep(250); }
+    for (const id of (OURS ? [] : list).filter((x) => !db.events[x])) { await pace(1); jobs.push(get(`/players/${id}/event-scores?limit=50`).then((r) => { if (r.status === 200 && r.body) { db.events[id] = clean(r.body.events || r.body.entries || r.body); ev++; } })); await sleep(250); }
     await Promise.all(jobs);
   }
   // 3. kingdom totals and every leaderboard
@@ -115,7 +122,7 @@ function who() {
     addSnap(db.kingdoms, String(kid), at, rec);
   }
   const u1 = await get("/usage");
-  db.runs.push({ at, n: list.length, ok, events: ev, boards: kb, usage: u1.body && u1.body.daily ? u1.body.daily.remaining : null });
+  db.runs.push({ at, ...(OURS ? { only: "ours" } : {}), n: list.length, ok, events: ev, boards: kb, usage: u1.body && u1.body.daily ? u1.body.daily.remaining : null });
   writeData(file, db); writeData(IDS, man);
   console.log(`read ${ok}/${list.length}, player snapshots added ${added}, event histories ${ev}, boards ${kb}, allowance left ${u1.body && u1.body.daily ? u1.body.daily.remaining : "?"}`);
 })();

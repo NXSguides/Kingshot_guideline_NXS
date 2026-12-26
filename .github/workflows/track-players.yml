@@ -7,6 +7,7 @@ on:
     inputs:
       ids: { description: 'Player IDs to add (space-separated)', required: false, default: '' }
       remove: { description: 'Player IDs to stop tracking', required: false, default: '' }
+      only: { description: 'ours = only NXS and nxs, fresh records, no boards (the 23:50 UTC run before the reset)', required: false, default: '' }
 concurrency:
   group: update-roster   # shares the MightPulse rate limit with the roster / Scout jobs
   cancel-in-progress: false
@@ -26,6 +27,7 @@ jobs:
           DATA_KEY: ${{ secrets.DATA_KEY }}
           TRACK_IDS: ${{ inputs.ids }}
           UNTRACK_IDS: ${{ inputs.remove }}
+          TRACK_ONLY: ${{ inputs.only }}
       - run: |
           git config user.name "track-bot"
           git config user.email "actions@github.com"
