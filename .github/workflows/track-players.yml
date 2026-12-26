@@ -3,6 +3,9 @@ name: Player tracking
 on:
   schedule:
     - cron: "10 0,6,12,18 * * *"   # right after the daily reset (00:00 UTC) and every 6 hours; GitHub may start late or skip
+  push:
+    branches: [main]
+    paths: ["data/track-request.json"]   # a change to this file starts a run now ({ "only": "ours" } = the short run), like data/roster-request.json does for the roster
   workflow_dispatch:
     inputs:
       ids: { description: 'Player IDs to add (space-separated)', required: false, default: '' }
@@ -28,6 +31,7 @@ jobs:
           TRACK_IDS: ${{ inputs.ids }}
           UNTRACK_IDS: ${{ inputs.remove }}
           TRACK_ONLY: ${{ inputs.only }}
+          TRACK_REQ: ${{ github.event_name == 'push' && '1' || '' }}
       - run: |
           git config user.name "track-bot"
           git config user.email "actions@github.com"

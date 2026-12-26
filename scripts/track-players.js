@@ -16,7 +16,9 @@ const { readData, writeData } = require("./officer-data");
 const KEY = process.env.MIGHTPULSE_API_KEY, BASE = "https://api.mightpulse.com/v1", DIR = "data/track", IDS = "data/track/ids-x7k2p9.json";
 // TRACK_ONLY=ours (Sherry 2026-12-26: "I need the newest data at the reset, to see who uses resources on which event day"): only NXS and nxs,
 // records no older than 10 minutes, no event histories and no boards — a 2–3 minute run started at 23:50 UTC, so each day ends (and the next begins) with a record from just before the reset.
-const OURS = process.env.TRACK_ONLY === "ours";
+// TRACK_REQ=1: started by a change to data/track-request.json (not secret: it only says when, and which kind of run)
+let REQ = null; if (process.env.TRACK_REQ) { try { REQ = JSON.parse(require("fs").readFileSync("data/track-request.json", "utf8")); } catch (e) { REQ = {}; } }
+const OURS = process.env.TRACK_ONLY === "ours" || !!(REQ && REQ.only === "ours");
 const FRESH = OURS ? "max_age=600&wait=30" : "max_age=7200&wait=30", T0 = Date.now(), BUDGET_MS = 55 * 60000, KEEP_DAILY = 2000;
 const BOARDS = ["personal_power", "kills", "town_center", "rebel_conquest", "single_hero", "hero_total", "troop_power", "building_power",
   "research_power", "hero_no_equip", "hero_equip", "gov_gear", "gov_charm", "pet_power", "island_prosperity", "migrant_score",
@@ -83,7 +85,7 @@ function who() {
   db.events = db.events || {}; db.kingdoms = db.kingdoms || {};
   // a full run that comes less than 3 hours after today's last full run is the same due time started twice (the Worker and GitHub's own schedule): skip it, it would only use up the allowance
   const lastFull = db.runs.filter((r) => !r.only).map((r) => Date.parse(r.at)).pop() || 0;
-  if (!OURS && !plus.length && !minus.size && Date.now() - lastFull < 3 * 3600000) { console.log("a full run is less than 3 hours old: nothing to do"); return; }
+  if (!OURS && !REQ && !plus.length && !minus.size && Date.now() - lastFull < 3 * 3600000) { console.log("a full run is less than 3 hours old: nothing to do"); return; }
   const perRun = list.length * 2 + (OURS ? 0 : list.filter((x) => !db.events[x]).length) + kids.size * (BOARDS.length + 1);
   console.log(`players: ${list.length}, kingdoms: ${kids.size}, requests needed about ${perRun}`);
   if (usage && usage.left < perRun + 200) console.log("⚠️ not enough daily allowance for everything — the run stops when it runs out");
