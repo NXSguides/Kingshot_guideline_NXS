@@ -4342,11 +4342,11 @@ const GUIDES = {
       { id: "undercellar", gather: true }
     ],
     zones: [
-      { color: "purple", items: [{ n: 4, id: "belltower" }, { n: 5, id: "abbey" }, { n: 2, id: "mercenary" }, { id: "undercellar", x: 2 }] },
-      { color: "blue",   items: [{ n: 8, id: "sanctumNW" }, { n: 9, id: "abbey" }] },
-      { color: "yellow", items: [{ n: 6, id: "abbey" }, { n: 7, id: "stables" }, { n: 3, id: "reformation" }, { id: "undercellar", x: 2 }] },
-      { color: "green",  items: [{ n: 10, id: "sanctumSE" }, { n: 11, id: "abbey" }] },
-      { color: "center", items: [{ n: 1, id: "swordshrine" }] }
+      { color: "purple", items: [{ n: 2, id: "belltower" }, { n: 4.4, id: "abbey" }, { n: 5, id: "mercenary" }, { id: "undercellar", x: 2 }] },
+      { color: "blue",   items: [{ n: 3.1, id: "sanctumNW" }, { n: 4.1, id: "abbey" }] },
+      { color: "yellow", items: [{ n: 4.2, id: "abbey" }, { n: 1, id: "stables" }, { n: 6, id: "reformation" }, { id: "undercellar", x: 2 }] },
+      { color: "green",  items: [{ n: 3.2, id: "sanctumSE" }, { n: 4.3, id: "abbey" }] },
+      { color: "center", items: [{ n: 7, id: "swordshrine" }] }
     ],
     sections: {
       zh: {
@@ -4387,60 +4387,44 @@ const GUIDES = {
               belltower: "建築佔領時長 -50%"
             }
           },
-          { type: "img", src: "figures/NEXUS_SwordlanShowdown_Map.jpeg", alt: "Assigned zones" },
+          { type: "img", src: "figures/swordland-priority-map.webp", alt: "Assigned zones" },
 
-          { type: "h", text: "分配區域" },
-          { type: "p", text: "R4 每場會依報名的人分配小隊和區域，以當場公告為準。" },
-          { type: "p", text: "視戰況可能需要輪調，請隨時關注戰場聊天頻道。" },
-          { type: "p", text: "除非幹部指示移動，否則請留在自己的區域。" },
-          { type: "zones", labels: {
-            purple: "🟣 紫色區域 — {belltower}／{mercenary}",
-            blue: "🔵 藍色區域 — {sanctumNW}／{abbey}",
-            yellow: "🟡 黃色區域 — {stables}／{abbey}",
-            green: "🟢 綠色區域 — {sanctumSE}／{abbey}",
-            center: "⚪ 中央"
-          }},
-          { type: "img", src: "figures/assigned_zone.webp", alt: "Assigned zones" },
+          {"type":"sub","text":"建築優先順序"},
+          {"type":"list","items":["**必守：** #7 {swordshrine}、#3.1 {sanctumNW}、#3.2 {sanctumSE}","**有效果：** #2 {belltower}（佔領時間 3:00 → 1:30；被搶走要立刻搶回）、#1 {stables}（免費遷城冷卻 10 → 5 分鐘）、#6 {reformation}（傷害 +15%、受到傷害 −15%，尚未確認）、#5 {mercenary}","**額外：** {abbey} #4.1（{sanctumNW}隊）、#4.2（{stables}隊）、#4.3（{sanctumSE}隊）、#4.4（{belltower}隊）","**採集：** {undercellar}分兩波出現，15 分鐘和 20 分鐘各一波，採集也有積分"]},
+          {"type":"callout","text":"**15 分鐘後（#7、#5、#6 開啟）：** #7、#3.1、#3.2 一定要守住。#2 被搶走就立刻搶回。#1、#6、#5 能拿就拿。不要為了 #4.x 放掉核心建築。"},
+
+          {"type":"h","text":"分隊"},
+          {"type":"p","text":"R4 每場會依報名的人分配隊伍和角色，以當場公告為準。"},
+          {"type":"p","text":"照自己被分配到的隊伍和角色行動。沒有幹部指示，不要自己換位置。"},
+          {"type":"p","text":"視戰況可能需要調動，請隨時關注戰場聊天。"},
+          {"type":"list","items":["**#2 {belltower}** · #5 {mercenary} · #4.4 {abbey}","**#1 {stables}** · #6 {reformation} · #4.2 {abbey}","**#3.1 {sanctumNW}** · #4.1 {abbey}","**#3.2 {sanctumSE}** · #4.3 {abbey}","**#7 {swordshrine}**"]},
 
           { type: "h", text: "職責分工" },
-          { type: "p", text: "R4 每場依報名的人和戰力分配職責，常見的有 3 種：**攻擊手、防守者、支援／集結加入者**。誰負責哪裡，以當場公告為準。" },
+          {"type":"p","text":"R4 每場依報名的人和戰力分配角色：**攻擊手、防守者、加入者**，另外有偵察兼協調。誰負責什麼，以當場公告為準。"},
 
-          { type: "sub", text: "⚔️ 1）攻擊手" },
-          { type: "p", text: "**人選：** 戰力最強的玩家，備有充足的高級遷城。" },
-          { type: "p", text: "**任務：**" },
-          { type: "list", items: [
-            "遷城到分配的區域與建築",
-            "佔領優先建築",
-            "單打落單的脆弱敵方城池",
-            "主導重要集結",
-            "防守者接手後，立刻移往下一個目標",
-            "敵人遷城到你負責的建築附近時，鎖定較弱或暴露的城池"
-          ]},
-
-          { type: "sub", text: "🛡️ 2）防守者" },
-          { type: "p", text: "**人選：** 戰力次強、集結／駐防容量佳的玩家。" },
-          { type: "p", text: "**任務：**" },
-          { type: "list", items: [
-            "跟著分配到的攻擊手（區域）",
-            "攻擊手拿下建築後接手駐防，需要時呼叫增援",
-            "增援受威脅的目標",
-            "讓攻擊手能空出手前往下一個目標"
-          ]},
-
-          { type: "sub", text: "🤝 3）支援／集結加入者" },
-          { type: "p", text: "**人選：** 一般為戰力較低的成員與集結加入者。" },
-          { type: "p", text: "**任務：**" },
-          { type: "list", items: [
-            "**必須**加入所分配防守者的集結",
-            "增援已佔領的建築",
-            "被要求時急行軍增援",
-            "沒有其他需要時，待在**安全區**或離敵方較遠的地方"
-          ]},
-          { type: "callout", text: "**重要：** 若敵方攻下我方佔領的建築、控制權易主，**立刻遷城到附近或急行軍前往**，搶在對方之前撿取散落的{arsenal}。" },
-          { type: "list", items: [
-            "**開戰滿 20 分鐘後**，{undercellar}開始出現，派出手上有空的部隊前往採集，賺取額外積分。",
-            "不要讓部隊閒置。"
-          ]},
+          {"type":"sub","text":"⚔️ 1）攻擊手（大多同時是坦克）"},
+          {"type":"p","text":"**主要任務**"},
+          {"type":"list","items":["拿下敵方建築，交給防守者，再前往下一棟","4 名坦克：被叫到某棟建築時，聚在建築周圍並加入彼此的集結；需要時雙集結","坦克隊長先偵察再決定：單獨攻擊、集結或雙集結","拿下後立刻撿{arsenal}，等下一個目標"]},
+          {"type":"p","text":"**戰前準備**"},
+          {"type":"list","items":["自己的攻擊部隊 50:20:30：最強英雄、最強裝備、3 名英雄","自己的防守部隊 60:20:20","加入集結用：{amane}排第一 + 任意 2 名英雄，50:20:30；以及{chenko}排第一 + 任意 2 名英雄，50:20:30","另外 2 名英雄誰都可以，只是為了提高出征部隊數量","增益：備好 20% 增益，配對出來後視需要再開","寵物技能：全開"]},
+          {"type":"p","text":"**注意**"},
+          {"type":"list","items":["遷城到離建築稍遠的位置，和其他坦克分散在建築周圍","集結快要打到時，提醒大家準備撿{arsenal}","沒有指令就不要動。沒有下一個目標：留在原地增援","坦克不進駐防，除非有指令，或是到了最後"]},
+          {"type":"sub","text":"🛡️ 2）防守者（駐防隊長）"},
+          {"type":"p","text":"**主要任務**"},
+          {"type":"list","items":["跟著分配給你的攻擊手，盡量加入他的攻擊集結","建築一拿下，立刻派防守部隊進駐，守到有人接手","加入不了集結時：在附近等，建築易主的瞬間就進駐"]},
+          {"type":"p","text":"**戰前準備**"},
+          {"type":"list","items":["自己的防守部隊 60:20:20：最強英雄、最強裝備、3 名英雄","加入集結用：1 支攻擊部隊，{chenko}排第一 + 任意 2 名英雄，50:20:30","加入集結用：至少 2 支防守部隊，{howard}／{gordon}／{saul}排第一 + 任意 2 名英雄，60:20:20","另外 2 名英雄誰都可以，只是為了提高出征部隊數量","增益：開戰前開啟 10% 增益（含反偵察，約 14,400 {gems}）","寵物技能：全開"]},
+          {"type":"p","text":"**注意**"},
+          {"type":"list","items":["**絕對不要遷城離開**（建築裡你的部隊會消失）。要撿{arsenal}就派部隊去","不要自己一個人去搶回建築","不要為了追擊殺而離開建築","多出來的防守部隊可以增援附近的建築","建築被搶走時：回報是哪一棟 → 撿{arsenal} → 顧好還守著的建築 → 加入搶回的集結 → 馬上再進駐"]},
+          {"type":"sub","text":"🤝 3）加入者"},
+          {"type":"p","text":"**主要任務**"},
+          {"type":"list","items":["在自己的隊伍跟在防守者附近，盡量多加入集結","建築拿下後，派防守部隊進駐增援","自己隊伍的建築易主時（我方拿下或被敵方拿下），過去撿{arsenal}","{undercellar}出現時，座標會貼在戰場聊天：過去採集"]},
+          {"type":"p","text":"**戰前準備**"},
+          {"type":"list","items":["不需要最強的英雄或裝備","2 支攻擊部隊：{amane}排第一 + 任意 2 名英雄／{chenko}排第一 + 任意 2 名英雄，50:20:30","3 支防守部隊：{howard}／{gordon}／{saul}排第一 + 任意 2 名英雄，60:20:20","另外 2 名英雄誰都可以，只是為了提高出征部隊數量","增益：開戰前開啟出征部隊數量 10%（2,000 {gems}）","寵物技能：開啟"]},
+          {"type":"p","text":"**注意**"},
+          {"type":"list","items":["進駐的建築不要離開，直到有人接手或收到指令","多出來的防守部隊可以增援附近的建築","部隊在開戰前先存好，戰鬥中不要改"]},
+          {"type":"sub","text":"🔭 偵察兼協調"},
+          {"type":"list","items":["找出下一個目標，告訴坦克隊長","決定拿哪一座{abbey}，並派坦克去幫忙","留意哪棟建築累積了足夠的{arsenal}","留意{undercellar}出現，貼出座標","留意我方和敵方集結的抵達時間，提醒附近的人準備撿{arsenal}"]},
 
           { type: "h", text: "戰前準備" },
           { type: "list", items: [
@@ -4455,63 +4439,18 @@ const GUIDES = {
 
           { type: "h", text: "戰鬥時間軸" },
           { type: "timeline", items: [
-            { time: "0:00–15:00", title: "開場", groups: [
-              { title: "立刻拿下", lines: ["**#4 {belltower}**", "**#7 {stables}**"] },
-              { title: "爭奪", lines: ["**#8 {sanctumNW}**", "**#10 {sanctumSE}**"] },
-              { title: "", lines: [
-                "有餘力時可拿{abbey}，但不要為了{abbey}犧牲核心目標。",
-                "**14:30**，最強的玩家準備前往中央。"
-              ]}
-            ]},
-            { time: "15:00", title: "強力建築開啟", lines: [
-              "**#1 {swordshrine}**、**#2 {mercenary}**、**#3 {reformation}**",
-              "幹部會依戰況指定優先順序。"
-            ], groups: [
-              { title: "⭐ {swordshrine}", lines: [
-                "最強的攻擊手／防守者遷城前往中央（不是全部）",
-                "佔領{swordshrine}",
-                "拿下後由一位強力防守者駐守",
-                "支援／集結加入者需急行軍並派出增援"
-              ]}
-            ], warn: "⚠️ 正在駐防的成員：除非幹部指示，否則不要為了{swordshrine}放棄自己的建築，請繼續守護{sanctum}與其他重要建築。" },
-            { time: "15:00–45:00", title: "💪 控制階段", lines: [
-              "主要目標：**守住{swordshrine}＋{sanctumNW}＋{sanctumSE}**",
-              "維持{belltower}／{stables}的有效控制",
-              "重要交戰時善用{reformation}的增益",
-              "用{mercenary}對敵方建築施壓",
-              "每次建築易主後，都要撿取散落的{arsenal}",
-              "增援防守薄弱的駐防點"
-            ]},
-            { time: "20:00–60:00", title: "⛏️ {undercellar}", lines: [
-              "{undercellar}開始出現。",
-              "支援玩家與任何有空閒部隊的人，都應前往採集，賺取額外積分。",
-              "**不要為了採集而放棄重要防守或集結。**"
-            ]},
-            { time: "最後 15 分鐘", title: "🏁 收尾", groups: [
-              { title: "若我方領先", lines: ["守住{swordshrine}與{sanctum}", "增援有累積積分的建築", "避免不必要的 PvP", "立刻回收散落的{arsenal}", "不要冒不必要的風險"] },
-              { title: "若我方落後", lines: ["對敵方核心建築施壓", "集中攻擊前，先動用{mercenary}", "集中集結火力，不要亂打", "鎖定敵方持有的高價值建築", "每次成功翻盤後，撿光所有掉落的積分"] }
-            ], warn: "**最後 5 分鐘：積分 > 擊殺。**" }
+            {"time":"0:00–15:00","title":"開場","groups":[{"title":"攻擊手／坦克","lines":["拿下 **#2 {belltower}**、**#1 {stables}**、**#3.1 {sanctumNW}**、**#3.2 {sanctumSE}**"]},{"title":"防守者","lines":["加入攻擊集結，建築拿下後進駐"]},{"title":"#2／#1 隊","lines":["守住 #2／守住 #1"]}]},
+            {"time":"15:00","title":"#7、#5、#6 開啟","lines":["攻擊手／坦克：拿下 **#7 {swordshrine}**","#2／#1 隊：拿下 **#5 {mercenary}**／**#6 {reformation}**","{undercellar}：15:00 第一波，20:00 第二波"]},
+            {"time":"15:00–45:00","title":"💪 中段","groups":[{"title":"攻擊手／坦克","lines":["依指令移動。拿下建築，交給防守者"]},{"title":"防守者","lines":["守住 #7、#3.1、#3.2。#2 被搶走就搶回"]},{"title":"#2／#1 隊","lines":["守住，並拿下自己隊的{abbey}：#4.4／#4.2"]}]},
+            {"time":"0:00–60:00","title":"整場","groups":[{"title":"加入者","lines":["加入集結 → 派防守部隊進駐 → 建築易主時撿{arsenal}"]},{"title":"偵察兼協調","lines":["找下一個目標・留意{arsenal}・貼出{undercellar}座標・留意集結抵達時間"]}]},
+            {"time":"45:00–55:00","title":"後段","groups":[{"title":"若我方領先","lines":["攻擊手／坦克：只打好的目標"]},{"title":"若我方落後","lines":["攻擊手／坦克：打對方最好的建築"]},{"title":"防守者","lines":["守住 #7、#3.1、#3.2"]}]},
+            {"time":"55:00–60:00","title":"🏁 最後 5 分鐘","lines":["守住積分，撿{arsenal}","核心建築優先於擊殺"]},
           ]},
 
           { type: "h", text: "總結" },
-          { type: "p", text: "成員分成 3 種職責並分配區域：" },
-          { type: "list", items: [
-            "**攻擊手** → 佔領＋施壓",
-            "**防守者** → 守住＋保護",
-            "**支援** → 增援＋集結＋撿{arsenal}＋採集"
-          ]},
-          { type: "list", items: [
-            "遵守你分配到的區域與職責。",
-            "隨時關注戰場聊天頻道。",
-            "目標優先於亂打擊殺。",
-            "攻擊手負責攻下，防守者負責守住，支援負責增援。",
-            "有用的部隊絕不閒置。",
-            "立刻撿取散落的{arsenal}。",
-            "用有空的部隊採集{undercellar}。",
-            "守護{swordshrine}與{sanctum}。",
-            "不要為了{abbey}或擊殺放棄核心建築。",
-            "幹部呼叫輪調時，立刻移動。"
-          ]},
+          {"type":"p","text":"每個人都有一個隊伍，和三種角色之一："},
+          {"type":"list","items":["**攻擊手** → 佔領＋施壓","**防守者** → 守住＋保護","**加入者** → 增援＋集結＋撿{arsenal}＋採集"]},
+          {"type":"list","items":["遵守你分配到的隊伍和角色。","隨時關注戰場聊天。","目標優先於亂打擊殺。","攻擊手負責攻下，防守者負責守住，加入者負責增援。","有用的部隊絕不閒置。","立刻撿取散落的{arsenal}。","用有空的部隊採集{undercellar}。","守護{swordshrine}與{sanctum}。","不要為了{abbey}或擊殺放棄核心建築。","幹部呼叫調動時，立刻移動。"]},
           { type: "callout", text: "⚔️ **團結協作，贏得聖劍爭奪**" }
         ]
       },
@@ -4554,60 +4493,44 @@ const GUIDES = {
               belltower: "-50% building capture time"
             }
           },
-          { type: "img", src: "figures/NEXUS_SwordlanShowdown_Map.jpeg", alt: "Assigned zones" },
+          { type: "img", src: "figures/swordland-priority-map.webp", alt: "Assigned zones" },
            
-          { type: "h", text: "ASSIGNED ZONES" },
-          { type: "p", text: "R4 assign teams and zones for each battle based on who signed up — the announcement for that battle is what counts." },
-          { type: "p", text: "Rotation may be needed based on battle conditions — always monitor Squad Chat for details." },
-          { type: "p", text: "Stay with your assigned zone unless leadership tells you to move." },
-          { type: "zones", labels: {
-            purple: "🟣 Purple Zone — {belltower} / {mercenary}",
-            blue: "🔵 Blue Zone — {sanctumNW} / {abbey}",
-            yellow: "🟡 Yellow Zone — {stables} / {abbey}",
-            green: "🟢 Green Zone — {sanctumSE} / {abbey}",
-            center: "⚪ Center"
-          }},
-          { type: "img", src: "figures/assigned_zone.webp", alt: "Assigned zones" },
+          {"type":"sub","text":"Building priority"},
+          {"type":"list","items":["**Must hold:** #7 {swordshrine}, #3.1 {sanctumNW}, #3.2 {sanctumSE}","**With an effect:** #2 {belltower} (capture time 3:00 → 1:30; if it is taken, take it back right away), #1 {stables} (free teleport cooldown 10 → 5 min), #6 {reformation} (damage +15%, damage taken −15%, not checked yet), #5 {mercenary}","**Extra:** {abbey} #4.1 ({sanctumNW} team), #4.2 ({stables} team), #4.3 ({sanctumSE} team), #4.4 ({belltower} team)","**Gather:** {undercellar} appear in two waves, at 15 min and at 20 min. Gathering gives points too"]},
+          {"type":"callout","text":"**After 15 minutes (#7, #5 and #6 open):** we always hold #7, #3.1 and #3.2. If #2 is taken, take it back right away. Take #1, #6 and #5 when we can. Never give up a core building for a #4.x."},
+
+          {"type":"h","text":"TEAMS"},
+          {"type":"p","text":"R4 assign teams and roles for each battle based on who signed up — the announcement for that battle is what counts."},
+          {"type":"p","text":"Act with the team and the role you were given. Do not change position unless leadership tells you to."},
+          {"type":"p","text":"Rotation may be needed based on battle conditions — always monitor Squad Chat."},
+          {"type":"list","items":["**#2 {belltower}** · #5 {mercenary} · #4.4 {abbey}","**#1 {stables}** · #6 {reformation} · #4.2 {abbey}","**#3.1 {sanctumNW}** · #4.1 {abbey}","**#3.2 {sanctumSE}** · #4.3 {abbey}","**#7 {swordshrine}**"]},
 
           { type: "h", text: "ROLES & RESPONSIBILITIES" },
-          { type: "p", text: "For each battle, R4 assign roles based on who signed up and their power. The usual three are **Attackers, Defenders and Support/Joiners**; who goes where is in that battle's announcement." },
+          {"type":"p","text":"For each battle, R4 assign roles based on who signed up and their power: **Attackers, Defenders and Joiners**, plus a Scout & Coordinator. Who does what is in that battle's announcement."},
 
-          { type: "sub", text: "⚔️ 1) ATTACKERS" },
-          { type: "p", text: "**Who:** Our strongest players. Have plenty of advanced teleports." },
-          { type: "p", text: "**Your job:**" },
-          { type: "list", items: [
-            "Teleport to your assigned zone & building",
-            "Capture priority buildings",
-            "Solo attack vulnerable enemy castles",
-            "Lead important rallies",
-            "Move to the next objective once a Defender takes over",
-            "When enemies teleport near your assigned building, target weaker or exposed castles"
-          ]},
-
-          { type: "sub", text: "🛡️ 2) DEFENDERS" },
-          { type: "p", text: "**Who:** Our next strongest players with good rally/garrison capacity." },
-          { type: "p", text: "**Your job:**" },
-          { type: "list", items: [
-            "Follow your assigned Attackers (zone)",
-            "Once an Attacker has captured a building, take over garrisons and call for reinforcements if needed",
-            "Reinforce threatened objectives",
-            "Free Attackers to move to their next target"
-          ]},
-
-          { type: "sub", text: "🤝 3) SUPPORT / JOINERS" },
-          { type: "p", text: "**Who:** Generally lower-power members and rally joiners." },
-          { type: "p", text: "**Your job:**" },
-          { type: "list", items: [
-            "**Must** join assigned Defenders' rallies",
-            "Reinforce captured buildings",
-            "Speed-march reinforcements when requested",
-            "Operate from the **Safe Zone** when not needed elsewhere or further from enemy reach"
-          ]},
-          { type: "callout", text: "**IMPORTANT:** If the enemy attacks one of our captured buildings and control switches to the enemy, **teleport nearby or speed-march immediately** and collect the scattered {arsenal} before they do." },
-          { type: "list", items: [
-            "**20 minutes into the battle**, {undercellar} appear. Send available troops to gather them for additional points.",
-            "Do not leave marches idle."
-          ]},
+          {"type":"sub","text":"⚔️ 1) ATTACKERS (most are also Tanks)"},
+          {"type":"p","text":"**Main job**"},
+          {"type":"list","items":["Take enemy buildings, hand them to the Defenders, move to the next one","4 Tanks: when called to a building, gather around it and join each other's rallies; double rally if needed","The Tank leader scouts first, then decides: single attack, rally or double rally","After taking it, collect the {arsenal} right away and wait for the next target"]},
+          {"type":"p","text":"**Before battle**"},
+          {"type":"list","items":["Your own attack march 50:20:30: best heroes, best gear, 3 heroes","Your own defense march 60:20:20","For joining rallies: {amane} first + any 2 heroes, 50:20:30; and {chenko} first + any 2 heroes, 50:20:30","The other 2 heroes can be anyone: they are only there to raise the march capacity","Buffs: have the 20% buffs ready. Turn them on after the matchup is known, if needed","Pet skills: all on"]},
+          {"type":"p","text":"**Watch out**"},
+          {"type":"list","items":["Teleport a little away from the building and spread around it with the other Tanks","When the rally is about to hit, tell everyone to get ready to collect the {arsenal}","No orders, no moving. No next target: stay and reinforce","Tanks do not garrison unless told to, or at the very end"]},
+          {"type":"sub","text":"🛡️ 2) DEFENDERS (garrison captains)"},
+          {"type":"p","text":"**Main job**"},
+          {"type":"list","items":["Follow your assigned Attacker and join his attack rallies as much as you can","When a building is taken, go in at once with a defense march and hold it until someone takes over","Cannot join the rally: wait nearby and go in the moment it changes hands"]},
+          {"type":"p","text":"**Before battle**"},
+          {"type":"list","items":["Your own defense march 60:20:20: best heroes, best gear, 3 heroes","For joining rallies: 1 attack march, {chenko} first + any 2 heroes, 50:20:30","For joining rallies: at least 2 defense marches, {howard} / {gordon} / {saul} first + any 2 heroes, 60:20:20","The other 2 heroes can be anyone: they are only there to raise the march capacity","Buffs: turn on the 10% buffs before the battle (incl. Counter-recon, about 14,400 {gems})","Pet skills: all on"]},
+          {"type":"p","text":"**Watch out**"},
+          {"type":"list","items":["**Never teleport away** (your troops in the building disappear). To collect the {arsenal}, send a march","Do not try to take a building back alone","Do not leave a building to chase kills","Extra defense marches can reinforce nearby buildings","If a building is taken: report which one → collect the {arsenal} → look after the ones you still hold → join the rally to take it back → garrison again right away"]},
+          {"type":"sub","text":"🤝 3) JOINERS"},
+          {"type":"p","text":"**Main job**"},
+          {"type":"list","items":["In your area, stay close to the Defenders and join as many rallies as you can","When a building is taken, garrison it with a defense march as reinforcement","When a building in your area changes hands (we take it or the enemy does), go and collect the {arsenal}","When {undercellar} appear, the coordinates are posted in Squad Chat: go and gather"]},
+          {"type":"p","text":"**Before battle**"},
+          {"type":"list","items":["Best heroes or gear are not needed","2 attack marches: {amane} first + any 2 heroes / {chenko} first + any 2 heroes, 50:20:30","3 defense marches: {howard} / {gordon} / {saul} first + any 2 heroes, 60:20:20","The other 2 heroes can be anyone: they are only there to raise the march capacity","Buffs: turn on 10% Deployment Capacity before the battle (2,000 {gems})","Pet skills: on"]},
+          {"type":"p","text":"**Watch out**"},
+          {"type":"list","items":["Do not leave a building you garrison until someone takes over or you are told to","Extra defense marches can reinforce nearby buildings","Save your marches before the battle. Do not change them during it"]},
+          {"type":"sub","text":"🔭 SCOUT & COORDINATOR"},
+          {"type":"list","items":["Find the next target and tell the Tank leader","Call which {abbey} to take, and send Tanks to help","Watch which building has built up enough {arsenal}","Watch for {undercellar} and post the coordinates","Watch when our and enemy rallies hit, and tell people nearby to get ready for the {arsenal}"]},
 
           { type: "h", text: "BEFORE BATTLE" },
           { type: "list", items: [
@@ -4622,63 +4545,18 @@ const GUIDES = {
 
           { type: "h", text: "BATTLE TIMELINE" },
           { type: "timeline", items: [
-            { time: "0:00–15:00", title: "OPENING", groups: [
-              { title: "Immediately secure", lines: ["**#4 {belltower}**", "**#7 {stables}**"] },
-              { title: "Contest", lines: ["**#8 {sanctumNW}**", "**#10 {sanctumSE}**"] },
-              { title: "", lines: [
-                "Take {abbey} when practical, but do not sacrifice core objectives for them.",
-                "**14:30**, strongest players get ready for the center."
-              ]}
-            ]},
-            { time: "15:00", title: "POWER BUILDINGS OPEN", lines: [
-              "**#1 {swordshrine}**, **#2 {mercenary}**, **#3 {reformation}**",
-              "Leadership will call priorities based on battlefield conditions."
-            ], groups: [
-              { title: "⭐ {swordshrine}", lines: [
-                "Strongest Attackers/Defenders teleport toward the center (not all)",
-                "Capture {swordshrine}",
-                "Once secured, a strong Defender maintains the garrison",
-                "Support/Joiners must speed-march and send reinforcements"
-              ]}
-            ], warn: "⚠️ Garrisoning members: do not abandon your building for {swordshrine} unless leadership advises. Continue protecting {sanctum} and other important buildings." },
-            { time: "15:00–45:00", title: "💪 CONTROL PHASE", lines: [
-              "Primary goal: **Hold {swordshrine} + {sanctumNW} + {sanctumSE}**",
-              "Maintain useful {belltower}/{stables} control",
-              "Use {reformation}'s buff for major engagements",
-              "Use {mercenary} to pressure enemy buildings",
-              "Collect scattered {arsenal} after EVERY building flip",
-              "Reinforce weakened garrisons"
-            ]},
-            { time: "20:00–60:00", title: "⛏️ {undercellar}", lines: [
-              "{undercellar} begin appearing.",
-              "Support players and anyone with available marches should gather them for additional points.",
-              "**Do not abandon a critical defense or rally just to gather.**"
-            ]},
-            { time: "FINAL 15 MINUTES", title: "🏁 CLOSING", groups: [
-              { title: "IF WE ARE AHEAD", lines: ["Protect {swordshrine} and {sanctum}", "Reinforce accumulated-point buildings", "Avoid unnecessary PvP", "Recover scattered {arsenal} immediately", "Don't take unnecessary risks"] },
-              { title: "IF WE ARE BEHIND", lines: ["Pressure enemy core buildings", "Use {mercenary} before coordinated attacks", "Concentrate rallies instead of attacking randomly", "Target valuable enemy-held buildings", "Collect every dropped point after a successful flip"] }
-            ], warn: "**Last 5 minutes: Points > kills.**" }
+            {"time":"0:00–15:00","title":"OPENING","groups":[{"title":"Attackers / Tanks","lines":["Take **#2 {belltower}**, **#1 {stables}**, **#3.1 {sanctumNW}**, **#3.2 {sanctumSE}**"]},{"title":"Defenders","lines":["Join the attack rally, garrison when the building is taken"]},{"title":"#2 / #1 teams","lines":["Hold #2 / hold #1"]}]},
+            {"time":"15:00","title":"#7, #5 AND #6 OPEN","lines":["Attackers / Tanks: take **#7 {swordshrine}**","#2 / #1 teams: take **#5 {mercenary}** / **#6 {reformation}**","{undercellar}: wave 1 at 15:00, wave 2 at 20:00"]},
+            {"time":"15:00–45:00","title":"💪 MIDDLE","groups":[{"title":"Attackers / Tanks","lines":["Move on orders. Take buildings and hand them to the Defenders"]},{"title":"Defenders","lines":["Hold #7, #3.1 and #3.2. If #2 is taken, take it back"]},{"title":"#2 / #1 teams","lines":["Hold, and take your team's {abbey}: #4.4 / #4.2"]}]},
+            {"time":"0:00–60:00","title":"THE WHOLE BATTLE","groups":[{"title":"Joiners","lines":["Join rallies → garrison with a defense march → collect the {arsenal} when a building changes hands"]},{"title":"Scout & Coordinator","lines":["Find the next target · watch the {arsenal} · post {undercellar} coordinates · watch rally hit times"]}]},
+            {"time":"45:00–55:00","title":"FINAL","groups":[{"title":"IF WE ARE AHEAD","lines":["Attackers / Tanks: only good targets"]},{"title":"IF WE ARE BEHIND","lines":["Attackers / Tanks: hit their best buildings"]},{"title":"Defenders","lines":["Hold #7, #3.1 and #3.2"]}]},
+            {"time":"55:00–60:00","title":"🏁 LAST 5 MINUTES","lines":["Hold the points and collect the {arsenal}","Core buildings over kills"]},
           ]},
 
           { type: "h", text: "SUMMARY" },
-          { type: "p", text: "Groups will be divided into 3 functions and assigned a zone:" },
-          { type: "list", items: [
-            "**ATTACKERS** → TAKE + PRESSURE",
-            "**DEFENDERS** → HOLD + PROTECT",
-            "**SUPPORT** → REINFORCE + RALLY + LOOT + GATHER"
-          ]},
-          { type: "list", items: [
-            "Follow your assigned zone and role.",
-            "Monitor Squad Chat.",
-            "Objectives > random kills.",
-            "Attackers take — Defenders hold — Support reinforces.",
-            "Never leave useful marches idle.",
-            "Collect scattered {arsenal} immediately.",
-            "Gather {undercellar} with available marches.",
-            "Protect {swordshrine} + {sanctum}.",
-            "Don't abandon core buildings for {abbey} or kills.",
-            "If leadership calls a rotation, MOVE."
-          ]},
+          {"type":"p","text":"Everyone has a team and one of three roles:"},
+          {"type":"list","items":["**ATTACKERS** → TAKE + PRESSURE","**DEFENDERS** → HOLD + PROTECT","**JOINERS** → REINFORCE + RALLY + LOOT + GATHER"]},
+          {"type":"list","items":["Follow your assigned team and role.","Monitor Squad Chat.","Objectives > random kills.","Attackers take — Defenders hold — Joiners reinforce.","Never leave useful marches idle.","Collect scattered {arsenal} immediately.","Gather {undercellar} with available marches.","Protect {swordshrine} + {sanctum}.","Don't abandon core buildings for {abbey} or kills.","If leadership calls a rotation, MOVE."]},
           { type: "callout", text: "⚔️ **COORDINATION WINS SWORDLAND**" }
         ]
       },
@@ -4725,7 +4603,7 @@ const GUIDES = {
           { type: "list", items: ["첫 점령 보상: 연맹 1,200점 / 개인 600점", "지속 점령 보상: 연맹 +240/분 / 개인 +120/분"] },
           { type: "sub", text: "땅굴(Undercellars)" },
           { type: "list", items: ["주기적으로(총 2번의 웨이브로) 생성되는 채집 장소"] },
-          { type: "img", src: "figures/NEXUS_SwordlanShowdown_Map.jpeg", alt: "Assigned zones" },
+          { type: "img", src: "figures/swordland-priority-map.webp", alt: "Assigned zones" },
            
           { type: "h", text: "🏛️ 건물 오픈 시간 및 우선순위" },
           { type: "sub", text: "🐎 마구간" },
@@ -4743,52 +4621,42 @@ const GUIDES = {
           { type: "sub", text: "⛺ 용병 주둔지 (Mercenary Camp)" },
           { type: "list", items: ["오픈 시간: 15분", "우선순위: 🟡 보통 (MED)", "효과: 적이 점령한 건물 약화"] },
 
-          { type: "h", text: "🗺️ 배정 구역" },
-          { type: "p", text: "R4(임원진)가 매번 신청한 멤버에 맞춰 팀과 구역을 배정합니다. 그 전투의 공지가 기준입니다." },
-          { type: "p", text: "전황에 따라 로테이션이 필요할 수 있으니 — 항상 스쿼드 채팅을 예의 주시해 주세요." },
-          { type: "p", text: "리더십의 지시가 있기 전까지는 배정된 구역에 머물러 주세요." },
-          { type: "img", src: "figures/assigned_zone.webp", alt: "Assigned zones" },
+          {"type":"sub","text":"건물 우선순위"},
+          {"type":"list","items":["**핵심 (반드시 사수):** #7 {swordshrine}, #3.1 {sanctumNW}, #3.2 {sanctumSE}","**효과가 있는 건물:** #2 {belltower} (점령 시간 3:00 → 1:30, 빼앗기면 바로 되찾습니다), #1 {stables} (무료 텔레포트 재사용 대기시간 10 → 5분), #6 {reformation} (피해 +15%, 받는 피해 −15%, 아직 확인 안 됨), #5 {mercenary}","**추가:** {abbey} #4.1 ({sanctumNW} 팀), #4.2 ({stables} 팀), #4.3 ({sanctumSE} 팀), #4.4 ({belltower} 팀)","**채집:** {undercellar}은 15분과 20분에 한 번씩, 두 번 나타납니다. 채집도 점수가 됩니다"]},
+          {"type":"callout","text":"**15분 이후 (#7, #5, #6 개방):** #7, #3.1, #3.2는 항상 지킵니다. #2를 빼앗기면 바로 되찾습니다. #1, #6, #5는 가능할 때 점령합니다. #4.x 때문에 핵심 건물을 포기하지 마세요."},
+
+          {"type":"h","text":"🗺️ 팀 배정"},
+          {"type":"p","text":"R4가 전투마다 신청자를 보고 팀과 역할을 배정합니다. 그 전투의 공지가 기준입니다."},
+          {"type":"p","text":"배정받은 팀과 역할대로 움직이세요. 간부의 지시가 없으면 자리를 바꾸지 마세요."},
+          {"type":"p","text":"전투 상황에 따라 이동이 필요할 수 있습니다. 전장 채팅을 계속 확인하세요."},
+          {"type":"list","items":["**#2 {belltower}** · #5 {mercenary} · #4.4 {abbey}","**#1 {stables}** · #6 {reformation} · #4.2 {abbey}","**#3.1 {sanctumNW}** · #4.1 {abbey}","**#3.2 {sanctumSE}** · #4.3 {abbey}","**#7 {swordshrine}**"]},
 
           { type: "h", text: "👥 역할 및 책임" },
-          { type: "p", text: "R4(임원진)가 매번 신청한 멤버와 전투력에 맞춰 역할을 나눕니다. 보통은 **공격수, 방어수, 지원/참여자**의 3가지이며, 누가 어디를 맡는지는 그 전투의 공지를 따릅니다." },
+          {"type":"p","text":"R4가 전투마다 신청자와 전투력을 보고 역할을 배정합니다: **공격조, 수비조, 지원팀**, 그리고 정찰·조율. 누가 무엇을 맡는지는 그 전투의 공지에 있습니다."},
 
-          { type: "sub", text: "1) ⚔️ 공격수 (ATTACKERS)" },
-          { type: "p", text: "**대상:** 가장 강력한 플레이어들. 고급 도시 이전이 충분히 있는 분들." },
-          { type: "p", text: "**임무:**" },
-          { type: "list", items: [
-            "배정된 구역 및 건물로 도시 이전하기",
-            "우선순위 건물 점령하기",
-            "방어력이 취약한 적의 성을 단독으로 공격하기",
-            "주요 집결(rally) 주도하기",
-            "방어수가 건물을 이어받으면 다음 목표로 이동하기",
-            "배정된 건물 근처로 적이 도시 이전해 오면, 약하거나 노출된 성을 타겟으로 삼기"
-          ]},
-
-          { type: "sub", text: "2) 🛡️ 방어수 (DEFENDERS)" },
-          { type: "p", text: "**대상:** 그다음으로 강력하며, 좋은 집결 및 주둔 수용량을 가진 플레이어들." },
-          { type: "p", text: "**임무:**" },
-          { type: "list", items: [
-            "배정된 공격수(구역)를 따라가기",
-            "공격수가 건물을 점령하면 주둔부대를 이어받고, 필요할 경우 지원 요청하기",
-            "위협받는 목표물 지원하기"
-          ]},
-          { type: "p", text: "*공격수가 다음 목표로 이동할 수 있도록 길을 터주기*" },
-
-          { type: "sub", text: "3) 🤝 지원 및 참여자 (SUPPORT / JOINERS)" },
-          { type: "p", text: "**대상:** 주로 전투력이 낮거나 집결에 참여하는 멤버들." },
-          { type: "p", text: "**임무:**" },
-          { type: "list", items: [
-            "배정된 방어수의 집결에 반드시 참여하기",
-            "점령한 건물 지원하기",
-            "지원 요청 시 가속 행군을 사용하여 지원하기",
-            "다른 곳에 필요하지 않거나 적의 손이 닿지 않는 곳에 있다면 **안전 구역(Safe Zone)**에서 활동하기"
-          ]},
-          { type: "p", text: "**중요 사항**:" },
-          { type: "list", items: [
-            "적이 우리가 점령한 건물을 공격하여 소유권이 적에게 넘어가면, **즉시 근처로 도시 이전하거나 가속 행군을 사용하여** **적이 가져가기 전에 군수 물자/포인트를 수집하기.**",
-            "**전투 시작 후 20분이 지나면** 땅굴(Undercellars)이 남. 가용한 병력을 보내 추가 포인트를 위해 채집하기.",
-            "부대를 대기 상태로 방치하지 않기."
-          ]},
+          {"type":"sub","text":"⚔️ 1) 공격조 (대부분 탱크 겸임)"},
+          {"type":"p","text":"**주요 임무**"},
+          {"type":"list","items":["적 건물을 점령해 수비조에게 넘기고 다음 건물로 이동하세요","탱크 4명: 호출받은 건물 주변에 모여 서로의 집결에 참여하세요. 필요하면 이중 집결","탱크 리더가 먼저 정찰한 뒤 결정합니다: 단독 공격, 집결 또는 이중 집결","점령 후 바로 {arsenal}를 줍고 다음 목표를 기다리세요"]},
+          {"type":"p","text":"**전투 전**"},
+          {"type":"list","items":["내 공격 부대 50:20:30: 최고 영웅, 최고 장비, 영웅 3명","내 수비 부대 60:20:20","집결 참여용: {amane}를 첫 번째 + 아무 영웅 2명, 50:20:30 / {chenko}를 첫 번째 + 아무 영웅 2명, 50:20:30","나머지 영웅 2명은 누구든 괜찮습니다. 출정 수용량을 늘리기 위한 것뿐입니다","버프: 20% 버프를 준비해 두세요. 매칭 상대가 정해진 뒤 필요하면 켜세요","펫 스킬: 전부 켜기"]},
+          {"type":"p","text":"**주의**"},
+          {"type":"list","items":["건물에서 조금 떨어진 곳으로 텔레포트해 다른 탱크들과 건물 주변에 흩어지세요","집결이 곧 도착하면 모두에게 {arsenal}를 주울 준비를 하라고 알리세요","지시가 없으면 움직이지 마세요. 다음 목표가 없으면 그 자리에서 지원 수비하세요","탱크는 지시가 있거나 맨 마지막이 아니면 수비에 들어가지 않습니다"]},
+          {"type":"sub","text":"🛡️ 2) 수비조 (수비 대장)"},
+          {"type":"p","text":"**주요 임무**"},
+          {"type":"list","items":["배정된 공격조를 따라다니며 그 공격 집결에 최대한 참여하세요","건물을 점령하면 즉시 수비 부대로 들어가 다른 사람이 넘겨받을 때까지 지키세요","집결에 참여할 수 없으면 근처에서 기다렸다가 건물 주인이 바뀌는 순간 들어가세요"]},
+          {"type":"p","text":"**전투 전**"},
+          {"type":"list","items":["내 수비 부대 60:20:20: 최고 영웅, 최고 장비, 영웅 3명","집결 참여용: 공격 부대 1개, {chenko}를 첫 번째 + 아무 영웅 2명, 50:20:30","집결 참여용: 수비 부대 2개 이상, {howard} / {gordon} / {saul}를 첫 번째 + 아무 영웅 2명, 60:20:20","나머지 영웅 2명은 누구든 괜찮습니다. 출정 수용량을 늘리기 위한 것뿐입니다","버프: 전투 전에 10% 버프를 켜세요 (정찰 방지 포함, 약 14,400 {gems})","펫 스킬: 전부 켜기"]},
+          {"type":"p","text":"**주의**"},
+          {"type":"list","items":["**절대 텔레포트하지 마세요** (건물 안의 내 병력이 사라집니다). {arsenal}는 부대를 보내서 주우세요","혼자서 건물을 되찾으려 하지 마세요","처치를 쫓아 건물을 떠나지 마세요","남는 수비 부대는 근처 건물을 지원 수비할 수 있습니다","건물을 빼앗기면: 어느 건물인지 보고 → {arsenal} 줍기 → 아직 지키고 있는 건물 챙기기 → 되찾는 집결에 참여 → 바로 다시 수비"]},
+          {"type":"sub","text":"🤝 3) 지원팀"},
+          {"type":"p","text":"**주요 임무**"},
+          {"type":"list","items":["자기 팀에서 수비조 가까이에 있으면서 집결에 최대한 많이 참여하세요","건물을 점령하면 수비 부대로 지원 수비를 보내세요","자기 팀 건물의 주인이 바뀌면(우리가 점령하든 적이 점령하든) 가서 {arsenal}를 주우세요","{undercellar}이 나타나면 전장 채팅에 좌표가 올라옵니다: 가서 채집하세요"]},
+          {"type":"p","text":"**전투 전**"},
+          {"type":"list","items":["최고 영웅이나 장비는 필요 없습니다","공격 부대 2개: {amane}를 첫 번째 + 아무 영웅 2명 / {chenko}를 첫 번째 + 아무 영웅 2명, 50:20:30","수비 부대 3개: {howard} / {gordon} / {saul}를 첫 번째 + 아무 영웅 2명, 60:20:20","나머지 영웅 2명은 누구든 괜찮습니다. 출정 수용량을 늘리기 위한 것뿐입니다","버프: 전투 전에 출정 수용량 10%를 켜세요 (2,000 {gems})","펫 스킬: 켜기"]},
+          {"type":"p","text":"**주의**"},
+          {"type":"list","items":["수비 중인 건물은 누가 넘겨받거나 지시가 있을 때까지 떠나지 마세요","남는 수비 부대는 근처 건물을 지원 수비할 수 있습니다","부대는 전투 전에 저장해 두세요. 전투 중에는 바꾸지 마세요"]},
+          {"type":"sub","text":"🔭 정찰·조율"},
+          {"type":"list","items":["다음 목표를 찾아 탱크 리더에게 알립니다","어느 {abbey}을 점령할지 정하고 탱크를 보내 돕게 합니다","어느 건물에 {arsenal}가 충분히 쌓였는지 지켜봅니다","{undercellar}이 나타나는지 지켜보고 좌표를 올립니다","아군과 적군의 집결이 언제 도착하는지 지켜보고, 근처 사람들에게 {arsenal}를 주울 준비를 하라고 알립니다"]},
 
           { type: "h", text: "⏲️ 전투 전 준비 사항" },
           { type: "list", items: [
@@ -4803,56 +4671,12 @@ const GUIDES = {
 
           { type: "h", text: "⏱️ 전투 타임라인" },
           { type: "timeline", items: [
-            { time: "⏱️ 0:00–15:00", title: "오프닝 단계", groups: [
-              { title: "즉시 확보해야 할 건물:", lines: ["**#4 시계탑 (Bell Tower)**", "**#7 마구간 (Royal Stables)**"] },
-              { title: "경쟁 구역:", lines: ["**#8 북서 성소 (Northwest Sanctum)**", "**#10 남동 성소 (Southeast Sanctum)**"] },
-              { title: "", lines: [
-                "수도원(Abbey)은 여유가 될 때 점령하되, 이를 위해 핵심 목표를 희생하지 마세요.",
-                "**14:30**, 최정예 플레이어들은 중앙 지역을 준비하세요."
-              ]}
-            ]},
-            { time: "‼️ 15:00", title: "핵심 건물 오픈", lines: [
-              "**#1 성검 제단 (Swordshrine)**",
-              "**#2 용병 주둔지 (Mercenary Camp)**",
-              "**#3 교화의 홀 (Hall of Reformation)**",
-              "리더십(임원진)이 전황에 따라 우선순위를 지시할 것입니다."
-            ], groups: [
-              { title: "⭐ 성검 제단 (SWORDSHRINE)", lines: [
-                "최정예 공격수/방어수들은 중앙을 향해 도시 이전 (전원이 다 이동하는 것은 아님)",
-                "성검 제단 점령하기",
-                "일단 확보되면 강력한 방어수가 주둔부대를 유지하기",
-                "지원/참여자들은 가속 행군을 사용해 증원 보내기"
-              ]}
-            ], warn: "⚠️ 주둔 중인 멤버들 — 임원진의 지시가 없는 한 성검 제단을 위해 본인의 건물을 포기하지 마세요. 성소 및 기타 중요 건물들을 계속 보호해야 합니다." },
-            { time: "💪 15:00–45:00", title: "통제 단계", lines: [
-              "주요 목표: **성검 제단 + 북서 성소 + 남동 성소를 사수하세요.**",
-              "시계탑/마구간 통제 유지하기",
-              "주요 교전 시 교화의 홀 버프 활용하기",
-              "적 건물을 압박하기 위해 용병 주둔지 활용하기",
-              "건물의 소유권이 바뀔 때마다(flip) 군수 물자/ 즉시 수집하기",
-              "약화된 주둔부대 지원하기"
-            ]},
-            { time: "⛏️ 20:00–60:00", title: "땅굴 (Undercellars)", lines: [
-              "땅굴이 생성되기 시작합니다.",
-              "지원 플레이어들과 가용한 부대가 있는 누구나 추가 점수를 위해 땅굴을 채집하세요.",
-              "채집만을 위해 중요한 방어나 집결을 포기하지 마세요."
-            ]},
-            { time: "🏁 마지막 15분", title: "", groups: [
-              { title: "우리가 이기고 있을 때", lines: [
-                "성검 제단과 성소 사수하기",
-                "누적 점수 건물 지원하기",
-                "불필요한 PvP 피하기",
-                "군수 물자 즉시 회수하기",
-                "불필요한 위험 감수하지 않기"
-              ]},
-              { title: "우리가 지고 있을 때", lines: [
-                "적의 핵심 건물 압박하기",
-                "협동 공격 전 용병 주둔지 활용하기",
-                "무작위 공격 대신 집결 집중하기",
-                "적이 점령한 가치 있는 건물 타겟팅하기",
-                "성공적으로 소유권을 뒤집은 후 드랍된 모든 포인트 수집하기"
-              ]}
-            ], warn: "**마지막 5분: 무작위 킬보다 목표(Objectives)가 우선입니다.**" }
+            {"time":"0:00–15:00","title":"초반","groups":[{"title":"공격조 / 탱크","lines":["**#2 {belltower}**, **#1 {stables}**, **#3.1 {sanctumNW}**, **#3.2 {sanctumSE}** 점령"]},{"title":"수비조","lines":["공격 집결 참여, 점령하면 수비"]},{"title":"#2 / #1 팀","lines":["#2 지키기 / #1 지키기"]}]},
+            {"time":"15:00","title":"#7, #5, #6 개방","lines":["공격조 / 탱크: **#7 {swordshrine}** 점령","#2 / #1 팀: **#5 {mercenary}** / **#6 {reformation}** 점령","{undercellar}: 15:00에 1차, 20:00에 2차"]},
+            {"time":"15:00–45:00","title":"💪 중반","groups":[{"title":"공격조 / 탱크","lines":["지시에 따라 이동. 건물을 점령해 수비조에게 넘기기"]},{"title":"수비조","lines":["#7, #3.1, #3.2 지키기. #2를 빼앗기면 되찾기"]},{"title":"#2 / #1 팀","lines":["지키면서 자기 팀의 {abbey} 점령: #4.4 / #4.2"]}]},
+            {"time":"0:00–60:00","title":"전투 내내","groups":[{"title":"지원팀","lines":["집결 참여 → 수비 부대로 수비 → 건물 주인이 바뀌면 {arsenal} 줍기"]},{"title":"정찰·조율","lines":["다음 목표 찾기 · {arsenal} 확인 · {undercellar} 좌표 올리기 · 집결 도착 시간 확인"]}]},
+            {"time":"45:00–55:00","title":"후반","groups":[{"title":"우리가 이기고 있을 때","lines":["공격조 / 탱크: 좋은 목표만"]},{"title":"우리가 지고 있을 때","lines":["공격조 / 탱크: 적의 가장 좋은 건물 공격"]},{"title":"수비조","lines":["#7, #3.1, #3.2 지키기"]}]},
+            {"time":"55:00–60:00","title":"🏁 마지막 5분","lines":["점수 유지, {arsenal} 줍기","처치보다 핵심 건물"]},
           ]},
 
           { type: "h", text: "기억해 주세요" },
@@ -4869,24 +4693,9 @@ const GUIDES = {
           ]},
 
           { type: "h", text: "요약" },
-          { type: "p", text: "그룹은 3가지 역할로 나뉘며 지정된 구역에 배치됩니다:" },
-          { type: "list", items: [
-            "**공격수 (ATTACKERS)** → 점령 + 압박",
-            "**방어수 (DEFENDERS)** → 사수 + 보호",
-            "**지원 (SUPPORT)** → 증원 + 집결 + 전리품 획득 + 채집"
-          ]},
-          { type: "list", items: [
-            "배정된 구역과 역할을 따르세요.",
-            "스쿼드 채팅(Squad Chat)을 모니터링하세요.",
-            "무작위 킬보다 목표가 우선입니다.",
-            "공격수는 점령하고 — 방어수는 사수하며 — 지원은 증원합니다.",
-            "유용한 부대를 유휴 상태로 방치하지 마세요.",
-            "군수 물자를 즉시 수집하세요.",
-            "가용한 부대로 땅굴을 채집하세요.",
-            "성검 제단 + 성소를 사수하세요.",
-            "수도원이나 킬을 위해 핵심 건물을 포기하지 마세요.",
-            "리더십이 로테이션을 지시하면 이동하세요."
-          ]},
+          {"type":"p","text":"모두에게 팀 하나와 세 가지 역할 중 하나가 있습니다:"},
+          {"type":"list","items":["**공격조** → 점령 + 압박","**수비조** → 유지 + 보호","**지원팀** → 지원 + 집결 + {arsenal} 줍기 + 채집"]},
+          {"type":"list","items":["배정받은 팀과 역할을 따르세요.","전장 채팅을 계속 확인하세요.","무작위 처치보다 목표가 우선입니다.","공격조는 점령, 수비조는 유지, 지원팀은 지원.","쓸 수 있는 부대를 놀리지 마세요.","흩어진 {arsenal}는 즉시 주우세요.","남는 부대로 {undercellar}을 채집하세요.","{swordshrine}과 {sanctum}를 지키세요.","{abbey}이나 처치 때문에 핵심 건물을 버리지 마세요.","간부가 이동을 지시하면 바로 움직이세요."]},
           { type: "callout", text: "⚔️ 협력이 소드랜드의 승리를 만듭니다" },
           { type: "p", text: "한글 지도 출처: https://m.dcinside.com/board/kingshot/9878?page=5&s_type=subject_m&serval=%EC%84%B1%EA%B2%80" }
         ]
@@ -4931,55 +4740,44 @@ const GUIDES = {
               stables: "-50 % Teleport-Cooldown",
               belltower: "-50 % Zeit für die Kontrolle von Gebäuden"
             } },
-          { type: "img", src: "figures/NEXUS_SwordlanShowdown_Map.jpeg", alt: "Assigned zones" },
+          { type: "img", src: "figures/swordland-priority-map.webp", alt: "Assigned zones" },
            
-          { type: "h", text: "🗺️ ZUGEWIESENE ZONEN" },
-          { type: "p", text: "R4 teilt Teams und Zonen für jede Schlacht nach den Anmeldungen ein – maßgeblich ist die Ankündigung zu dieser Schlacht." },
-          { type: "p", text: "Rotation kann je nach Schlachtbedingungen erforderlich sein - überwache immer den Squad Chat für Details." },
-          { type: "p", text: "Bleib bei deiner zugewiesenen Zone, es sei denn, die Führung sagt dir, dass du dich bewegen sollst." },
-          { type: "zones", labels: { purple: "🟣 Lila Zone — {belltower} / {mercenary}", blue: "🔵 Blaue Zone — {sanctumNW} / {abbey}", yellow: "🟡 Gelbe Zone — {stables} / {abbey}", green: "🟢 Grüne Zone — {sanctumSE} / {abbey}", center: "⚪ Mitte" } },
-          { type: "img", src: "figures/assigned_zone.webp", alt: "Assigned zones" },
+          {"type":"sub","text":"Gebäude-Priorität"},
+          {"type":"list","items":["**Muss gehalten werden:** #7 {swordshrine}, #3.1 {sanctumNW}, #3.2 {sanctumSE}","**Mit Effekt:** #2 {belltower} (Eroberungszeit 3:00 → 1:30; wird er genommen, sofort zurückholen), #1 {stables} (Abklingzeit der kostenlosen Teleports 10 → 5 Min), #6 {reformation} (Schaden +15 %, erlittener Schaden −15 %, noch nicht geprüft), #5 {mercenary}","**Extra:** {abbey} #4.1 (Team {sanctumNW}), #4.2 (Team {stables}), #4.3 (Team {sanctumSE}), #4.4 (Team {belltower})","**Sammeln:** {undercellar} erscheinen in zwei Wellen, nach 15 Min und nach 20 Min. Sammeln gibt auch Punkte"]},
+          {"type":"callout","text":"**Nach 15 Minuten (#7, #5 und #6 öffnen):** #7, #3.1 und #3.2 halten wir immer. Wird #2 genommen, sofort zurückholen. #1, #6 und #5 nehmen, wenn es geht. Nie ein Kerngebäude für ein #4.x aufgeben."},
+
+          {"type":"h","text":"🗺️ TEAMS"},
+          {"type":"p","text":"R4 teilt für jede Schlacht Teams und Rollen nach den Anmeldungen ein — es gilt die Ankündigung dieser Schlacht."},
+          {"type":"p","text":"Handle mit dem Team und der Rolle, die dir zugeteilt wurden. Ohne Anweisung der Führung nicht die Position wechseln."},
+          {"type":"p","text":"Je nach Lage kann eine Rotation nötig sein — behalte immer den Squad-Chat im Blick."},
+          {"type":"list","items":["**#2 {belltower}** · #5 {mercenary} · #4.4 {abbey}","**#1 {stables}** · #6 {reformation} · #4.2 {abbey}","**#3.1 {sanctumNW}** · #4.1 {abbey}","**#3.2 {sanctumSE}** · #4.3 {abbey}","**#7 {swordshrine}**"]},
 
           { type: "h", text: "👥 ROLLEN & VERANTWORTLICHKEITEN" },
-          { type: "p", text: "R4 verteilt die Rollen für jede Schlacht nach den Anmeldungen und der Macht. Üblich sind drei: **Angreifer, Verteidiger und Unterstützung/Beitretende**; wer wohin geht, steht in der Ankündigung zu dieser Schlacht." },
+          {"type":"p","text":"R4 verteilt die Rollen für jede Schlacht nach den Anmeldungen und der Macht: **Angreifer, Verteidiger und Mitläufer**, dazu ein Späher & Koordinator. Wer was macht, steht in der Ankündigung dieser Schlacht."},
 
-          { type: "sub", text: "1) ⚔️ ANGREIFER" },
-          { type: "p", text: "**Wer:** Unsere stärksten Spieler. Haben reichlich Fortgeschrittene Umsiedlungen." },
-          { type: "p", text: "**Deine Aufgabe:**" },
-          { type: "list", items: [
-            "Teleportiere dich in deine zugewiesene Zone & dein Gebäude",
-            "Erobere vorrangige Gebäude",
-            "Greife verwundbare feindliche Burgen im Solo-Angriff an",
-            "Führe wichtige Rallys an",
-            "Bewege dich zum nächsten Ziel, sobald ein Verteidiger übernimmt",
-            "Wenn Feinde in die Nähe deines zugewiesenen Gebäudes teleportieren, ziele auf schwächere oder ungeschützte Burgen"
-          ]},
-
-          { type: "sub", text: "2) 🛡️ VERTEIDIGER" },
-          { type: "p", text: "**Wer:** Unsere nächststärksten Spieler mit guter Rally-/Garnisonskapazität." },
-          { type: "p", text: "**Deine Aufgabe:**" },
-          { type: "list", items: [
-            "Folge deinen zugewiesenen Angreifern (Zone)",
-            "Sobald ein Angreifer ein Gebäude erobert hat, übernimm die Garnisonen, rufe bei Bedarf Verstärkung",
-            "Verstärke bedrohte Ziele",
-            "Befreie Angreifer, damit sie sich zu ihrem nächsten Ziel bewegen können"
-          ]},
-
-          { type: "sub", text: "3) 🤝 UNTERSTÜTZER / JOINER" },
-          { type: "p", text: "**Wer:** Im Allgemeinen Mitglieder mit geringerer Stärke und Rally-Joiner." },
-          { type: "p", text: "**Deine Aufgabe:**" },
-          { type: "list", items: [
-            "Müssen den Rallys der zugewiesenen Verteidiger beitreten",
-            "Verstärke eroberte Gebäude",
-            "Führe Verstärkungen bei Aufforderung im Schnellmarsch aus.",
-            "Operiere aus der **Safe Zone** heraus, wenn du nicht woanders gebraucht wirst oder weiter von der Reichweite des Feindes entfernt bist"
-          ]},
-          { type: "p", text: "**WICHTIG:**" },
-          { type: "list", items: [
-            "Wenn der Feind eines unserer eroberten Gebäude angreift und die Kontrolle zum Feind wechselt, **teleportiere in die Nähe oder führe sofort einen Schnellmarsch aus** und sammle die **Frachtzugvorräte/Punkte, bevor sie es tun.**",
-            "**20 Minuten nach Beginn der Schlacht**, Untergewölbe erscheinen. Sende verfügbare Truppen, um sie für zusätzliche Punkte zu sammeln.",
-            "Lass Märsche nicht untätig."
-          ]},
+          {"type":"sub","text":"⚔️ 1) ANGREIFER (die meisten sind auch Tanks)"},
+          {"type":"p","text":"**Hauptaufgabe**"},
+          {"type":"list","items":["Feindliche Gebäude nehmen, an die Verteidiger übergeben, weiter zum nächsten","4 Tanks: wenn ihr zu einem Gebäude gerufen werdet, sammelt euch darum und tretet den Rallys der anderen bei; bei Bedarf Doppel-Rally","Der Tank-Leader späht zuerst und entscheidet dann: Einzelangriff, Rally oder Doppel-Rally","Nach der Eroberung sofort die {arsenal} einsammeln und auf das nächste Ziel warten"]},
+          {"type":"p","text":"**Vor der Schlacht**"},
+          {"type":"list","items":["Eigener Angriffsmarsch 50:20:30: beste Helden, beste Ausrüstung, 3 Helden","Eigener Verteidigungsmarsch 60:20:20","Zum Beitreten: {amane} an erster Stelle + 2 beliebige Helden, 50:20:30; und {chenko} an erster Stelle + 2 beliebige Helden, 50:20:30","Die anderen 2 Helden sind egal: sie erhöhen nur die Marschkapazität","Buffs: die 20-%-Buffs bereithalten. Erst einschalten, wenn der Gegner feststeht, falls nötig","Begleittierfähigkeiten: alle an"]},
+          {"type":"p","text":"**Achtung**"},
+          {"type":"list","items":["Etwas abseits des Gebäudes teleportieren und sich mit den anderen Tanks darum verteilen","Kurz bevor die Rally trifft: allen sagen, dass sie sich zum Einsammeln der {arsenal} bereit machen","Ohne Befehl nicht bewegen. Kein nächstes Ziel: bleiben und verstärken","Tanks gehen nicht in die Garnison, außer auf Befehl oder ganz am Ende"]},
+          {"type":"sub","text":"🛡️ 2) VERTEIDIGER (Garnisonskapitäne)"},
+          {"type":"p","text":"**Hauptaufgabe**"},
+          {"type":"list","items":["Folge deinem zugewiesenen Angreifer und tritt seinen Angriffs-Rallys so oft wie möglich bei","Ist ein Gebäude genommen, sofort mit einem Verteidigungsmarsch hinein und halten, bis jemand übernimmt","Kein Platz in der Rally: in der Nähe warten und hinein, sobald das Gebäude den Besitzer wechselt"]},
+          {"type":"p","text":"**Vor der Schlacht**"},
+          {"type":"list","items":["Eigener Verteidigungsmarsch 60:20:20: beste Helden, beste Ausrüstung, 3 Helden","Zum Beitreten: 1 Angriffsmarsch, {chenko} an erster Stelle + 2 beliebige Helden, 50:20:30","Zum Beitreten: mindestens 2 Verteidigungsmärsche, {howard} / {gordon} / {saul} an erster Stelle + 2 beliebige Helden, 60:20:20","Die anderen 2 Helden sind egal: sie erhöhen nur die Marschkapazität","Buffs: vor der Schlacht die 10-%-Buffs einschalten (inkl. Gegenaufklärung, etwa 14.400 {gems})","Begleittierfähigkeiten: alle an"]},
+          {"type":"p","text":"**Achtung**"},
+          {"type":"list","items":["**Niemals wegteleportieren** (deine Truppen im Gebäude verschwinden). Zum Einsammeln der {arsenal} einen Marsch schicken","Nicht allein versuchen, ein Gebäude zurückzuholen","Kein Gebäude verlassen, um Kills zu jagen","Übrige Verteidigungsmärsche können Gebäude in der Nähe verstärken","Wird ein Gebäude genommen: melden, welches → {arsenal} einsammeln → um die noch gehaltenen kümmern → der Rally zum Zurückholen beitreten → sofort wieder in die Garnison"]},
+          {"type":"sub","text":"🤝 3) MITLÄUFER"},
+          {"type":"p","text":"**Hauptaufgabe**"},
+          {"type":"list","items":["Bleib in deinem Team nah bei den Verteidigern und tritt so vielen Rallys wie möglich bei","Ist ein Gebäude genommen, mit einem Verteidigungsmarsch als Verstärkung hinein","Wechselt ein Gebäude deines Teams den Besitzer (wir nehmen es oder der Gegner), hingehen und die {arsenal} einsammeln","Wenn {undercellar} erscheinen, stehen die Koordinaten im Squad-Chat: hingehen und sammeln"]},
+          {"type":"p","text":"**Vor der Schlacht**"},
+          {"type":"list","items":["Beste Helden oder Ausrüstung sind nicht nötig","2 Angriffsmärsche: {amane} an erster Stelle + 2 beliebige Helden / {chenko} an erster Stelle + 2 beliebige Helden, 50:20:30","3 Verteidigungsmärsche: {howard} / {gordon} / {saul} an erster Stelle + 2 beliebige Helden, 60:20:20","Die anderen 2 Helden sind egal: sie erhöhen nur die Marschkapazität","Buffs: vor der Schlacht 10 % Einsatzkapazität einschalten (2.000 {gems})","Begleittierfähigkeiten: an"]},
+          {"type":"p","text":"**Achtung**"},
+          {"type":"list","items":["Ein Gebäude, in dem du stehst, nicht verlassen, bis jemand übernimmt oder du den Befehl bekommst","Übrige Verteidigungsmärsche können Gebäude in der Nähe verstärken","Märsche vor der Schlacht speichern. Während der Schlacht nicht ändern"]},
+          {"type":"sub","text":"🔭 SPÄHER & KOORDINATOR"},
+          {"type":"list","items":["Das nächste Ziel finden und dem Tank-Leader sagen","Ansagen, welche {abbey} genommen wird, und Tanks zur Hilfe schicken","Beobachten, in welchem Gebäude sich genug {arsenal} angesammelt haben","Auf {undercellar} achten und die Koordinaten posten","Beobachten, wann unsere und feindliche Rallys treffen, und den Leuten in der Nähe sagen, dass sie sich zum Einsammeln bereit machen"]},
 
           { type: "h", text: "⏲️ VOR DER SCHLACHT" },
           { type: "list", items: [
@@ -4994,76 +4792,17 @@ const GUIDES = {
 
           { type: "h", text: "⏱️ SCHLACHT-ZEITPLAN" },
           { type: "timeline", items: [
-            { time: "0:00–15:00", title: "ERÖFFNUNG", groups: [
-              { title: "Sofort sichern:", lines: ["**#4 Glockenturm**", "**#7 Königliche Ställe**"] },
-              { title: "Umkämpfen:", lines: ["**#8 {sanctumNW}**", "**#10 {sanctumSE}**"] },
-              { title: "", lines: [
-                "Nehmt Abteien, wenn es praktikabel ist, aber opfert dafür keine Kernziele.",
-                "~ **14:30**, stärkste Spieler machen sich für das Zentrum bereit."
-              ]}
-            ]},
-            { time: "15:00", title: "MACHTGEBÄUDE ÖFFNEN", lines: [
-              "**#1 Schwertschrein**",
-              "**#2 Söldnerlager**",
-              "**#3 Reformationshalle**",
-              "Die Führung wird Prioritäten basierend auf den Schlachtbedingungen ansagen."
-            ], groups: [
-              { title: "⭐ SCHWERTSCHREIN", lines: [
-                "Stärkste Angreifer/Verteidiger teleportieren sich zum Zentrum (nicht alle)",
-                "Erobert den Schwertschrein",
-                "Sobald gesichert, hält ein starker Verteidiger die Garnison",
-                "Unterstützer/Joiner müssen im Schnellmarsch Verstärkung senden"
-              ]}
-            ], warn: "⚠️ Mitglieder in Garnison - verlasst euer Gebäude nicht für den Schwertschrein, es sei denn, die Führung rät dazu. Schützt weiterhin die Heiligtums und andere wichtige Gebäude." },
-            { time: "💪 15:00–45:00", title: "KONTROLLPHASE", lines: [
-              "Hauptziel: **Haltet Schwertschrein + {sanctumNW} + {sanctumSE}.**",
-              "Haltet nützliche Kontrolle über Glockenturm/Königliche Ställe aufrecht",
-              "Nutzt den Buff der Reformationshalle für große Gefechte",
-              "Nutzt das Söldnerlager, um feindliche Gebäude unter Druck zu setzen",
-              "Sammelt Frachtzugvorräte nach JEDEM Gebäudewechsel ein",
-              "Verstärkt geschwächte Garnisonen"
-            ]},
-            { time: "⛏️ 20:00-60:00", title: "Untergewölbe", lines: [
-              "Untergewölbe erscheinen.",
-              "Unterstützer und alle mit verfügbaren Märschen sollten sie für zusätzliche Punkte sammeln.",
-              "**Verlasst nicht eine kritische Verteidigung oder Rally, nur um zu sammeln.**"
-            ]},
-            { time: "🏁 LETZTE 15 MINUTEN", title: "", groups: [
-              { title: "WENN WIR VORNE LIEGEN", lines: [
-                "Schützt Schwertschrein und Heiligtums",
-                "Verstärkt Gebäude mit angesammelten Punkten",
-                "Vermeidet unnötiges PvP",
-                "Holt Frachtzugvorräte sofort zurück",
-                "Geht keine unnötigen Risiken ein"
-              ]},
-              { title: "WENN WIR HINTEN LIEGEN", lines: [
-                "Setzt feindliche Kerngebäude unter Druck",
-                "Nutzt das Söldnerlager vor koordinierten Angriffen",
-                "Konzentriert Rallys, anstatt wahllos anzugreifen",
-                "Zielt auf wertvolle feindliche Gebäude",
-                "Sammelt jeden gefallenen Punkt nach einem erfolgreichen Wechsel ein"
-              ]}
-            ], warn: "**Letzte 5 Minuten: Ziele > zufällige Kills.**" }
+            {"time":"0:00–15:00","title":"ERÖFFNUNG","groups":[{"title":"Angreifer / Tanks","lines":["**#2 {belltower}**, **#1 {stables}**, **#3.1 {sanctumNW}**, **#3.2 {sanctumSE}** nehmen"]},{"title":"Verteidiger","lines":["Der Angriffs-Rally beitreten, nach der Eroberung in die Garnison"]},{"title":"Teams #2 / #1","lines":["#2 halten / #1 halten"]}]},
+            {"time":"15:00","title":"#7, #5 UND #6 ÖFFNEN","lines":["Angreifer / Tanks: **#7 {swordshrine}** nehmen","Teams #2 / #1: **#5 {mercenary}** / **#6 {reformation}** nehmen","{undercellar}: Welle 1 um 15:00, Welle 2 um 20:00"]},
+            {"time":"15:00–45:00","title":"💪 MITTE","groups":[{"title":"Angreifer / Tanks","lines":["Auf Befehl bewegen. Gebäude nehmen und an die Verteidiger übergeben"]},{"title":"Verteidiger","lines":["#7, #3.1 und #3.2 halten. Wird #2 genommen, zurückholen"]},{"title":"Teams #2 / #1","lines":["Halten und die {abbey} des eigenen Teams nehmen: #4.4 / #4.2"]}]},
+            {"time":"0:00–60:00","title":"DIE GANZE SCHLACHT","groups":[{"title":"Mitläufer","lines":["Rallys beitreten → mit einem Verteidigungsmarsch in die Garnison → {arsenal} einsammeln, wenn ein Gebäude den Besitzer wechselt"]},{"title":"Späher & Koordinator","lines":["Nächstes Ziel finden · {arsenal} beobachten · Koordinaten der {undercellar} posten · Ankunftszeiten der Rallys beobachten"]}]},
+            {"time":"45:00–55:00","title":"ENDPHASE","groups":[{"title":"WENN WIR VORNE LIEGEN","lines":["Angreifer / Tanks: nur gute Ziele"]},{"title":"WENN WIR HINTEN LIEGEN","lines":["Angreifer / Tanks: ihre besten Gebäude angreifen"]},{"title":"Verteidiger","lines":["#7, #3.1 und #3.2 halten"]}]},
+            {"time":"55:00–60:00","title":"🏁 LETZTE 5 MINUTEN","lines":["Punkte halten und {arsenal} einsammeln","Kerngebäude vor Kills"]},
           ]},
           { type: "h", text: "📌 ZUSAMMENFASSUNG" },
-          { type: "p", text: "Die Gruppen werden in 3 Funktionen aufgeteilt und einer Zone zugewiesen:" },
-          { type: "list", items: [
-            "**ANGREIFER** → EINNEHMEN + DRUCK MACHEN",
-            "**VERTEIDIGER** → HALTEN + SCHÜTZEN",
-            "**UNTERSTÜTZER** → VERSTÄRKEN + RALLY + AUFSAMMELN + SAMMELN"
-          ] },
-          { type: "list", items: [
-            "Folge deiner zugewiesenen Zone und Rolle.",
-            "Überwache den Squad-Chat.",
-            "Ziele > zufällige Kills.",
-            "Angreifer erobern — Verteidiger halten — Unterstützer verstärkt.",
-            "Lass nützliche Märsche nie untätig.",
-            "Sammle verstreute {arsenal} sofort ein.",
-            "Sammle {undercellar} mit verfügbaren Märschen.",
-            "Schütze {swordshrine} + {sanctum}.",
-            "Verlasse Kerngebäude nicht für {abbey} oder Kills.",
-            "Wenn die Führung eine Rotation ausruft, BEWEGE DICH."
-          ] },
+          {"type":"p","text":"Jeder hat ein Team und eine von drei Rollen:"},
+          {"type":"list","items":["**ANGREIFER** → EINNEHMEN + DRUCK MACHEN","**VERTEIDIGER** → HALTEN + SCHÜTZEN","**MITLÄUFER** → VERSTÄRKEN + RALLY + AUFSAMMELN + SAMMELN"]},
+          {"type":"list","items":["Folge deinem zugeteilten Team und deiner Rolle.","Behalte den Squad-Chat im Blick.","Ziele > zufällige Kills.","Angreifer nehmen — Verteidiger halten — Mitläufer verstärken.","Lass nützliche Märsche nie untätig.","Sammle verstreute {arsenal} sofort ein.","Sammle {undercellar} mit freien Märschen.","Schütze {swordshrine} + {sanctum}.","Gib Kerngebäude nicht für {abbey} oder Kills auf.","Wenn die Führung eine Rotation ansagt, BEWEGE DICH."]},
           { type: "callout", text: "⚔️ **KOORDINATION GEWINNT {swordland}**" }
         ]
       },
@@ -5106,60 +4845,44 @@ const GUIDES = {
               belltower: "-50 % du temps nécessaire pour contrôler les bâtiments"
             }
           },
-          { type: "img", src: "figures/NEXUS_SwordlanShowdown_Map.jpeg", alt: "Assigned zones" },
+          { type: "img", src: "figures/swordland-priority-map.webp", alt: "Assigned zones" },
            
-          { type: "h", text: "ZONES ASSIGNÉES" },
-          { type: "p", text: "Les R4 répartissent les équipes et les zones à chaque bataille selon les inscrits — c'est l'annonce de cette bataille qui compte." },
-          { type: "p", text: "Une rotation peut être nécessaire selon la situation : surveillez toujours le chat d'escouade pour les détails." },
-          { type: "p", text: "Restez dans votre zone assignée, sauf ordre contraire des officiers." },
-          { type: "zones", labels: {
-            purple: "🟣 Zone violette — {belltower} / {mercenary}",
-            blue: "🔵 Zone bleue — {sanctumNW} / {abbey}",
-            yellow: "🟡 Zone jaune — {stables} / {abbey}",
-            green: "🟢 Zone verte — {sanctumSE} / {abbey}",
-            center: "⚪ Centre"
-          }},
-          { type: "img", src: "figures/assigned_zone.webp", alt: "Assigned zones" },
+          {"type":"sub","text":"Priorité des bâtiments"},
+          {"type":"list","items":["**À tenir absolument :** #7 {swordshrine}, #3.1 {sanctumNW}, #3.2 {sanctumSE}","**Avec un effet :** #2 {belltower} (temps de capture 3:00 → 1:30 ; s'il est pris, le reprendre tout de suite), #1 {stables} (délai de téléportation gratuite 10 → 5 min), #6 {reformation} (dégâts +15 %, dégâts subis −15 %, pas encore vérifié), #5 {mercenary}","**En plus :** {abbey} #4.1 (équipe {sanctumNW}), #4.2 (équipe {stables}), #4.3 (équipe {sanctumSE}), #4.4 (équipe {belltower})","**Récolte :** les {undercellar} apparaissent en deux vagues, à 15 min et à 20 min. La récolte donne aussi des points"]},
+          {"type":"callout","text":"**Après 15 minutes (#7, #5 et #6 ouvrent) :** nous tenons toujours #7, #3.1 et #3.2. Si #2 est pris, le reprendre tout de suite. Prendre #1, #6 et #5 quand c'est possible. Ne jamais abandonner un bâtiment clé pour un #4.x."},
+
+          {"type":"h","text":"ÉQUIPES"},
+          {"type":"p","text":"Les R4 répartissent les équipes et les rôles à chaque bataille selon les inscrits — c'est l'annonce de cette bataille qui compte."},
+          {"type":"p","text":"Agissez avec l'équipe et le rôle qui vous ont été donnés. Ne changez pas de position sans ordre des officiers."},
+          {"type":"p","text":"Une rotation peut être nécessaire selon la situation : surveillez toujours le chat d'escouade."},
+          {"type":"list","items":["**#2 {belltower}** · #5 {mercenary} · #4.4 {abbey}","**#1 {stables}** · #6 {reformation} · #4.2 {abbey}","**#3.1 {sanctumNW}** · #4.1 {abbey}","**#3.2 {sanctumSE}** · #4.3 {abbey}","**#7 {swordshrine}**"]},
 
           { type: "h", text: "RÔLES ET RESPONSABILITÉS" },
-          { type: "p", text: "À chaque bataille, les R4 répartissent les rôles selon les inscrits et leur puissance. Les trois habituels sont **attaquants, défenseurs et soutien/participants aux ralliements** ; qui va où figure dans l'annonce de cette bataille." },
+          {"type":"p","text":"À chaque bataille, les R4 attribuent les rôles selon les inscrits et leur puissance : **Attaquants, Défenseurs et Renforts**, plus un Éclaireur et coordinateur. Qui fait quoi est indiqué dans l'annonce de cette bataille."},
 
-          { type: "sub", text: "⚔️ 1) ATTAQUANTS" },
-          { type: "p", text: "**Qui :** nos joueurs les plus puissants, avec de nombreuses Relocalisations Avancées." },
-          { type: "p", text: "**Votre mission :**" },
-          { type: "list", items: [
-            "Vous téléporter vers votre zone et votre bâtiment assignés",
-            "Capturer les bâtiments prioritaires",
-            "Attaquer en solo les châteaux ennemis vulnérables",
-            "Mener les ralliements importants",
-            "Passer à l'objectif suivant dès qu'un défenseur prend le relais",
-            "Quand des ennemis se téléportent près de votre bâtiment assigné, viser les châteaux plus faibles ou exposés"
-          ]},
-
-          { type: "sub", text: "🛡️ 2) DÉFENSEURS" },
-          { type: "p", text: "**Qui :** nos joueurs suivants les plus puissants, avec une bonne capacité de ralliement et de garnison." },
-          { type: "p", text: "**Votre mission :**" },
-          { type: "list", items: [
-            "Suivre les attaquants qui vous sont assignés (zone)",
-            "Une fois qu'un attaquant a capturé un bâtiment, prendre le relais de la garnison et demander des renforts si nécessaire",
-            "Renforcer les objectifs menacés",
-            "Libérer les attaquants pour qu'ils puissent passer à leur cible suivante"
-          ]},
-
-          { type: "sub", text: "🤝 3) SOUTIEN / PARTICIPANTS AUX RALLIEMENTS" },
-          { type: "p", text: "**Qui :** en général les membres moins puissants et les participants aux ralliements." },
-          { type: "p", text: "**Votre mission :**" },
-          { type: "list", items: [
-            "**Doivent** rejoindre les ralliements des défenseurs assignés",
-            "Renforcer les bâtiments capturés",
-            "Envoyer des renforts en marche accélérée sur demande",
-            "Rester dans la **zone sûre** quand vous n'êtes pas nécessaire ailleurs, ou plus loin de la portée de l'ennemi"
-          ]},
-          { type: "callout", text: "**IMPORTANT :** si l'ennemi attaque l'un de nos bâtiments capturés et en prend le contrôle, **téléportez-vous à proximité ou lancez immédiatement une marche accélérée** pour récupérer les {arsenal} dispersées avant lui." },
-          { type: "list", items: [
-            "**20 minutes après le début de la bataille**, les {undercellar} apparaissent. Envoyez les troupes disponibles les récolter pour obtenir des points supplémentaires.",
-            "Ne laissez aucune marche inactive."
-          ]},
+          {"type":"sub","text":"⚔️ 1) ATTAQUANTS (la plupart sont aussi Tanks)"},
+          {"type":"p","text":"**Tâche principale**"},
+          {"type":"list","items":["Prendre les bâtiments ennemis, les passer aux Défenseurs, aller au suivant","4 Tanks : quand on vous appelle sur un bâtiment, regroupez-vous autour et rejoignez les ralliements des autres ; double ralliement si besoin","Le chef des Tanks repère d'abord, puis décide : attaque seule, ralliement ou double ralliement","Après la prise, ramasser tout de suite les {arsenal} et attendre la cible suivante"]},
+          {"type":"p","text":"**Avant la bataille**"},
+          {"type":"list","items":["Votre marche d'attaque 50:20:30 : meilleurs héros, meilleur équipement, 3 héros","Votre marche de défense 60:20:20","Pour rejoindre les ralliements : {amane} en premier + 2 héros au choix, 50:20:30 ; et {chenko} en premier + 2 héros au choix, 50:20:30","Les 2 autres héros peuvent être n'importe lesquels : ils servent seulement à augmenter la capacité de marche","Bonus : gardez les bonus de 20 % prêts. Activez-les une fois l'adversaire connu, si besoin","Compétences animalières : toutes activées"]},
+          {"type":"p","text":"**Attention**"},
+          {"type":"list","items":["Se téléporter un peu à l'écart du bâtiment et se répartir autour avec les autres Tanks","Quand le ralliement va frapper, prévenir tout le monde de se préparer à ramasser les {arsenal}","Pas d'ordre, pas de mouvement. Pas de cible suivante : rester et renforcer","Les Tanks ne vont pas en garnison, sauf sur ordre ou tout à la fin"]},
+          {"type":"sub","text":"🛡️ 2) DÉFENSEURS (capitaines de garnison)"},
+          {"type":"p","text":"**Tâche principale**"},
+          {"type":"list","items":["Suivez l'Attaquant qui vous est assigné et rejoignez ses ralliements d'attaque autant que possible","Dès qu'un bâtiment est pris, y entrer avec une marche de défense et le tenir jusqu'à ce que quelqu'un prenne le relais","Impossible de rejoindre le ralliement : attendre à proximité et entrer dès que le bâtiment change de camp"]},
+          {"type":"p","text":"**Avant la bataille**"},
+          {"type":"list","items":["Votre marche de défense 60:20:20 : meilleurs héros, meilleur équipement, 3 héros","Pour rejoindre les ralliements : 1 marche d'attaque, {chenko} en premier + 2 héros au choix, 50:20:30","Pour rejoindre les ralliements : au moins 2 marches de défense, {howard} / {gordon} / {saul} en premier + 2 héros au choix, 60:20:20","Les 2 autres héros peuvent être n'importe lesquels : ils servent seulement à augmenter la capacité de marche","Bonus : activez les bonus de 10 % avant la bataille (Anti-repérage compris, environ 14 400 {gems})","Compétences animalières : toutes activées"]},
+          {"type":"p","text":"**Attention**"},
+          {"type":"list","items":["**Ne vous téléportez jamais ailleurs** (vos troupes dans le bâtiment disparaissent). Pour ramasser les {arsenal}, envoyez une marche","N'essayez pas de reprendre un bâtiment seul","Ne quittez pas un bâtiment pour courir après les éliminations","Les marches de défense en trop peuvent renforcer les bâtiments proches","Si un bâtiment est pris : dire lequel → ramasser les {arsenal} → s'occuper de ceux que vous tenez encore → rejoindre le ralliement pour le reprendre → se remettre en garnison aussitôt"]},
+          {"type":"sub","text":"🤝 3) RENFORTS"},
+          {"type":"p","text":"**Tâche principale**"},
+          {"type":"list","items":["Dans votre équipe, restez près des Défenseurs et rejoignez le plus de ralliements possible","Quand un bâtiment est pris, y envoyer une marche de défense en renfort","Quand un bâtiment de votre équipe change de camp (pris par nous ou par l'ennemi), aller ramasser les {arsenal}","Quand les {undercellar} apparaissent, les coordonnées sont données dans le chat d'escouade : aller récolter"]},
+          {"type":"p","text":"**Avant la bataille**"},
+          {"type":"list","items":["Pas besoin des meilleurs héros ni du meilleur équipement","2 marches d'attaque : {amane} en premier + 2 héros au choix / {chenko} en premier + 2 héros au choix, 50:20:30","3 marches de défense : {howard} / {gordon} / {saul} en premier + 2 héros au choix, 60:20:20","Les 2 autres héros peuvent être n'importe lesquels : ils servent seulement à augmenter la capacité de marche","Bonus : activez 10 % de Capacité de Déploiement avant la bataille (2 000 {gems})","Compétences animalières : activées"]},
+          {"type":"p","text":"**Attention**"},
+          {"type":"list","items":["Ne quittez pas un bâtiment où vous êtes en garnison tant que personne ne prend le relais ou qu'on ne vous le demande pas","Les marches de défense en trop peuvent renforcer les bâtiments proches","Enregistrez vos marches avant la bataille. Ne les changez pas pendant"]},
+          {"type":"sub","text":"🔭 ÉCLAIREUR ET COORDINATEUR"},
+          {"type":"list","items":["Trouver la cible suivante et la donner au chef des Tanks","Annoncer quelle {abbey} prendre et envoyer des Tanks aider","Surveiller quel bâtiment a accumulé assez de {arsenal}","Surveiller l'apparition des {undercellar} et publier les coordonnées","Surveiller quand nos ralliements et ceux de l'ennemi frappent, et prévenir les joueurs proches de se préparer à ramasser"]},
 
           { type: "h", text: "AVANT LA BATAILLE" },
           { type: "list", items: [
@@ -5174,63 +4897,18 @@ const GUIDES = {
 
           { type: "h", text: "CHRONOLOGIE DE LA BATAILLE" },
           { type: "timeline", items: [
-            { time: "0:00–15:00", title: "OUVERTURE", groups: [
-              { title: "À sécuriser immédiatement", lines: ["**#4 {belltower}**", "**#7 {stables}**"] },
-              { title: "À disputer", lines: ["**#8 {sanctumNW}**", "**#10 {sanctumSE}**"] },
-              { title: "", lines: [
-                "Capturez les {abbey}s quand c'est réalisable, mais ne sacrifiez pas les objectifs principaux pour elles.",
-                "**14:30**, les joueurs les plus forts se préparent pour le centre."
-              ]}
-            ]},
-            { time: "15:00", title: "OUVERTURE DES BÂTIMENTS PUISSANTS", lines: [
-              "**#1 {swordshrine}**, **#2 {mercenary}**, **#3 {reformation}**",
-              "Les officiers annonceront les priorités selon la situation."
-            ], groups: [
-              { title: "⭐ {swordshrine}", lines: [
-                "Les meilleurs attaquants/défenseurs se téléportent vers le centre (pas tous)",
-                "Capturez le {swordshrine}",
-                "Une fois sécurisé, un défenseur solide tient la garnison",
-                "Le soutien et les participants doivent envoyer des renforts en marche accélérée"
-              ]}
-            ], warn: "⚠️ Membres en garnison : n'abandonnez pas votre bâtiment pour le {swordshrine}, sauf consigne des officiers. Continuez à protéger les {sanctum}s et les autres bâtiments importants." },
-            { time: "15:00–45:00", title: "💪 PHASE DE CONTRÔLE", lines: [
-              "Objectif principal : **tenir le {swordshrine} + le {sanctumNW} + le {sanctumSE}**",
-              "Conserver un contrôle utile du {belltower} et des {stables}",
-              "Utiliser le bonus de la {reformation} pour les grands affrontements",
-              "Utiliser le {mercenary} pour mettre la pression sur les bâtiments ennemis",
-              "Récupérer les {arsenal} dispersées après CHAQUE changement de camp d'un bâtiment",
-              "Renforcer les garnisons affaiblies"
-            ]},
-            { time: "20:00–60:00", title: "⛏️ {undercellar}", lines: [
-              "Les {undercellar} commencent à apparaître.",
-              "Le soutien et tous ceux qui ont des marches disponibles doivent les récolter pour obtenir des points supplémentaires.",
-              "**N'abandonnez pas une défense ou un ralliement critique juste pour récolter.**"
-            ]},
-            { time: "DERNIÈRES 15 MINUTES", title: "🏁 FINALE", groups: [
-              { title: "SI NOUS SOMMES EN TÊTE", lines: ["Protégez le {swordshrine} et les {sanctum}s", "Renforcez les bâtiments qui accumulent des points", "Évitez le PvP inutile", "Récupérez immédiatement les {arsenal} dispersées", "Ne prenez aucun risque inutile"] },
-              { title: "SI NOUS SOMMES DERRIÈRE", lines: ["Mettez la pression sur les bâtiments principaux ennemis", "Utilisez le {mercenary} avant les attaques coordonnées", "Concentrez les ralliements au lieu d'attaquer au hasard", "Visez les bâtiments de valeur tenus par l'ennemi", "Récupérez chaque point tombé après un changement de camp réussi"] }
-            ], warn: "**5 dernières minutes : points > éliminations.**" }
+            {"time":"0:00–15:00","title":"OUVERTURE","groups":[{"title":"Attaquants / Tanks","lines":["Prendre **#2 {belltower}**, **#1 {stables}**, **#3.1 {sanctumNW}**, **#3.2 {sanctumSE}**"]},{"title":"Défenseurs","lines":["Rejoindre le ralliement d'attaque, se mettre en garnison une fois le bâtiment pris"]},{"title":"Équipes #2 / #1","lines":["Tenir #2 / tenir #1"]}]},
+            {"time":"15:00","title":"#7, #5 ET #6 OUVRENT","lines":["Attaquants / Tanks : prendre **#7 {swordshrine}**","Équipes #2 / #1 : prendre **#5 {mercenary}** / **#6 {reformation}**","{undercellar} : vague 1 à 15:00, vague 2 à 20:00"]},
+            {"time":"15:00–45:00","title":"💪 MILIEU","groups":[{"title":"Attaquants / Tanks","lines":["Se déplacer sur ordre. Prendre des bâtiments et les passer aux Défenseurs"]},{"title":"Défenseurs","lines":["Tenir #7, #3.1 et #3.2. Si #2 est pris, le reprendre"]},{"title":"Équipes #2 / #1","lines":["Tenir, et prendre l'{abbey} de votre équipe : #4.4 / #4.2"]}]},
+            {"time":"0:00–60:00","title":"TOUTE LA BATAILLE","groups":[{"title":"Renforts","lines":["Rejoindre les ralliements → se mettre en garnison avec une marche de défense → ramasser les {arsenal} quand un bâtiment change de camp"]},{"title":"Éclaireur et coordinateur","lines":["Trouver la cible suivante · surveiller les {arsenal} · publier les coordonnées des {undercellar} · surveiller l'arrivée des ralliements"]}]},
+            {"time":"45:00–55:00","title":"FIN","groups":[{"title":"SI NOUS SOMMES EN TÊTE","lines":["Attaquants / Tanks : seulement les bonnes cibles"]},{"title":"SI NOUS SOMMES DERRIÈRE","lines":["Attaquants / Tanks : frapper leurs meilleurs bâtiments"]},{"title":"Défenseurs","lines":["Tenir #7, #3.1 et #3.2"]}]},
+            {"time":"55:00–60:00","title":"🏁 5 DERNIÈRES MINUTES","lines":["Garder les points et ramasser les {arsenal}","Les bâtiments clés avant les éliminations"]},
           ]},
 
           { type: "h", text: "RÉSUMÉ" },
-          { type: "p", text: "Les membres sont répartis en 3 fonctions et assignés à une zone :" },
-          { type: "list", items: [
-            "**ATTAQUANTS** → CAPTURER + PRESSER",
-            "**DÉFENSEURS** → TENIR + PROTÉGER",
-            "**SOUTIEN** → RENFORCER + RALLIER + RÉCUPÉRER + RÉCOLTER"
-          ]},
-          { type: "list", items: [
-            "Suivez votre zone et votre rôle assignés.",
-            "Surveillez le chat d'escouade.",
-            "Objectifs > éliminations au hasard.",
-            "Les attaquants capturent, les défenseurs tiennent, le soutien renforce.",
-            "Ne laissez jamais de marches utiles inactives.",
-            "Récupérez immédiatement les {arsenal} dispersées.",
-            "Récoltez les {undercellar} avec les marches disponibles.",
-            "Protégez le {swordshrine} + les {sanctum}s.",
-            "N'abandonnez pas les bâtiments principaux pour les {abbey}s ou les éliminations.",
-            "Si les officiers ordonnent une rotation, BOUGEZ."
-          ]},
+          {"type":"p","text":"Chacun a une équipe et l'un des trois rôles :"},
+          {"type":"list","items":["**ATTAQUANTS** → PRENDRE + METTRE LA PRESSION","**DÉFENSEURS** → TENIR + PROTÉGER","**RENFORTS** → RENFORCER + RALLIEMENT + RAMASSER + RÉCOLTER"]},
+          {"type":"list","items":["Suivez l'équipe et le rôle qui vous sont assignés.","Surveillez le chat d'escouade.","Les objectifs avant les éliminations au hasard.","Les Attaquants prennent — les Défenseurs tiennent — les Renforts renforcent.","Ne laissez jamais une marche utile inactive.","Ramassez tout de suite les {arsenal} dispersées.","Récoltez les {undercellar} avec les marches libres.","Protégez {swordshrine} + {sanctum}.","N'abandonnez pas les bâtiments clés pour une {abbey} ou des éliminations.","Si les officiers annoncent une rotation, BOUGEZ."]},
           { type: "callout", text: "⚔️ **LA COORDINATION, CLÉ DE LA VICTOIRE AUX {swordland}**" }
         ]
       },
@@ -5272,60 +4950,44 @@ const GUIDES = {
               belltower: "-50% de tiempo de captura de edificios"
             }
           },
-          { type: "img", src: "figures/NEXUS_SwordlanShowdown_Map.jpeg", alt: "Assigned zones" },
+          { type: "img", src: "figures/swordland-priority-map.webp", alt: "Assigned zones" },
 
-          { type: "h", text: "ZONAS ASIGNADAS" },
-          { type: "p", text: "R4 asigna equipos y zonas en cada batalla según quién se inscribió; lo que cuenta es el anuncio de esa batalla." },
-          { type: "p", text: "Puede ser necesaria una rotación según las condiciones de la batalla — vigila siempre el Chat de Escuadrón para más detalles." },
-          { type: "p", text: "Permanece en tu zona asignada a menos que el liderazgo te indique moverte." },
-          { type: "zones", labels: {
-            purple: "🟣 Zona Morada — {belltower} / {mercenary}",
-            blue: "🔵 Zona Azul — {sanctumNW} / {abbey}",
-            yellow: "🟡 Zona Amarilla — {stables} / {abbey}",
-            green: "🟢 Zona Verde — {sanctumSE} / {abbey}",
-            center: "⚪ Centro"
-          }},
-          { type: "img", src: "figures/assigned_zone.webp", alt: "Assigned zones" },
+          {"type":"sub","text":"Prioridad de los edificios"},
+          {"type":"list","items":["**Hay que mantener:** #7 {swordshrine}, #3.1 {sanctumNW}, #3.2 {sanctumSE}","**Con efecto:** #2 {belltower} (tiempo de captura 3:00 → 1:30; si lo toman, recupéralo enseguida), #1 {stables} (enfriamiento del teletransporte gratis 10 → 5 min), #6 {reformation} (daño +15 %, daño recibido −15 %, sin comprobar todavía), #5 {mercenary}","**Extra:** {abbey} #4.1 (equipo de {sanctumNW}), #4.2 (equipo de {stables}), #4.3 (equipo de {sanctumSE}), #4.4 (equipo de {belltower})","**Recolectar:** los {undercellar} aparecen en dos oleadas, a los 15 min y a los 20 min. Recolectar también da puntos"]},
+          {"type":"callout","text":"**Después de 15 minutos (se abren #7, #5 y #6):** siempre mantenemos #7, #3.1 y #3.2. Si toman #2, se recupera enseguida. Tomamos #1, #6 y #5 cuando se pueda. Nunca se entrega un edificio clave por un #4.x."},
+
+          {"type":"h","text":"EQUIPOS"},
+          {"type":"p","text":"Los R4 asignan equipos y roles en cada batalla según quién se inscribió — lo que cuenta es el anuncio de esa batalla."},
+          {"type":"p","text":"Actúa con el equipo y el rol que te dieron. No cambies de posición salvo que los líderes te lo indiquen."},
+          {"type":"p","text":"Puede ser necesaria una rotación según las condiciones de la batalla — vigila siempre el Chat de Escuadrón."},
+          {"type":"list","items":["**#2 {belltower}** · #5 {mercenary} · #4.4 {abbey}","**#1 {stables}** · #6 {reformation} · #4.2 {abbey}","**#3.1 {sanctumNW}** · #4.1 {abbey}","**#3.2 {sanctumSE}** · #4.3 {abbey}","**#7 {swordshrine}**"]},
 
           { type: "h", text: "ROLES Y RESPONSABILIDADES" },
-          { type: "p", text: "En cada batalla, R4 reparte las funciones según quién se inscribió y su poder. Las tres habituales son **Atacantes, Defensores y Apoyo/Participantes**; quién va a dónde está en el anuncio de esa batalla." },
+          {"type":"p","text":"En cada batalla, los R4 asignan los roles según quién se inscribió y su poder: **Atacantes, Defensores y Participantes**, más un Explorador y coordinador. Quién hace qué está en el anuncio de esa batalla."},
 
-          { type: "sub", text: "⚔️ 1) ATACANTES" },
-          { type: "p", text: "**Quién:** Nuestros jugadores más fuertes. Tienen suficientes Teletransportadores Avanzados." },
-          { type: "p", text: "**Tu tarea:**" },
-          { type: "list", items: [
-            "Teletranspórtate a tu zona y edificio asignados",
-            "Captura los edificios prioritarios",
-            "Ataca en solitario castillos enemigos vulnerables",
-            "Lidera Ataques Conjuntos importantes",
-            "Muévete al siguiente objetivo una vez que un Defensor tome el relevo",
-            "Cuando los enemigos se teletransporten cerca de tu edificio asignado, apunta a castillos más débiles o expuestos"
-          ]},
-
-          { type: "sub", text: "🛡️ 2) DEFENSORES" },
-          { type: "p", text: "**Quién:** Nuestros siguientes jugadores más fuertes, con buena capacidad de Ataque Conjunto/guarnición." },
-          { type: "p", text: "**Tu tarea:**" },
-          { type: "list", items: [
-            "Sigue a tus Atacantes asignados (zona)",
-            "Una vez que un Atacante haya capturado un edificio, toma el control de las guarniciones y pide refuerzos si es necesario",
-            "Refuerza objetivos amenazados",
-            "Libera a los Atacantes para que avancen a su siguiente objetivo"
-          ]},
-
-          { type: "sub", text: "🤝 3) APOYO / PARTICIPANTES" },
-          { type: "p", text: "**Quién:** Generalmente miembros de menor poder y participantes de Ataques Conjuntos." },
-          { type: "p", text: "**Tu tarea:**" },
-          { type: "list", items: [
-            "**Deben** unirse a los Ataques Conjuntos de los Defensores asignados",
-            "Refuerza los edificios capturados",
-            "Realiza marchas rápidas de refuerzo cuando se solicite",
-            "Opera desde la **Zona Segura** cuando no seas necesario en otro lugar o estés más alejado del alcance enemigo"
-          ]},
-          { type: "callout", text: "**IMPORTANTE:** Si el enemigo ataca uno de nuestros edificios capturados y el control pasa al enemigo, **teletranspórtate cerca o realiza una marcha rápida de inmediato** y recoge el {arsenal} disperso antes que ellos." },
-          { type: "list", items: [
-            "**A los 20 minutos de batalla**, aparece {undercellar}. Envía tropas disponibles para recolectarlo y sumar puntos adicionales.",
-            "No dejes marchas inactivas."
-          ]},
+          {"type":"sub","text":"⚔️ 1) ATACANTES (la mayoría también son Tanques)"},
+          {"type":"p","text":"**Tarea principal**"},
+          {"type":"list","items":["Toma edificios enemigos, entrégalos a los Defensores y pasa al siguiente","4 Tanques: cuando os llamen a un edificio, reuníos alrededor y uníos a los ataques conjuntos de los demás; ataque conjunto doble si hace falta","El líder de los Tanques explora primero y luego decide: ataque individual, ataque conjunto o ataque conjunto doble","Después de tomarlo, recoge los {arsenal} enseguida y espera el siguiente objetivo"]},
+          {"type":"p","text":"**Antes de la batalla**"},
+          {"type":"list","items":["Tu marcha de ataque 50:20:30: mejores héroes, mejor equipo, 3 héroes","Tu marcha de defensa 60:20:20","Para unirte a ataques conjuntos: {amane} primero + 2 héroes cualesquiera, 50:20:30; y {chenko} primero + 2 héroes cualesquiera, 50:20:30","Los otros 2 héroes pueden ser cualquiera: solo están para aumentar la capacidad de la marcha","Potenciadores: ten listos los de 20 %. Actívalos cuando se conozca el rival, si hace falta","Habilidades de las Mascotas: todas activadas"]},
+          {"type":"p","text":"**Cuidado**"},
+          {"type":"list","items":["Teletranspórtate un poco lejos del edificio y repártete alrededor con los demás Tanques","Cuando el ataque conjunto esté a punto de golpear, avisa a todos de que se preparen para recoger los {arsenal}","Sin órdenes, no te muevas. Sin siguiente objetivo: quédate y refuerza","Los Tanques no entran en guarnición salvo que se lo pidan, o al final del todo"]},
+          {"type":"sub","text":"🛡️ 2) DEFENSORES (capitanes de guarnición)"},
+          {"type":"p","text":"**Tarea principal**"},
+          {"type":"list","items":["Sigue al Atacante que te han asignado y únete a sus ataques conjuntos todo lo que puedas","Cuando se tome un edificio, entra enseguida con una marcha de defensa y mantenlo hasta que alguien te releve","Si no puedes unirte al ataque conjunto: espera cerca y entra en cuanto cambie de manos"]},
+          {"type":"p","text":"**Antes de la batalla**"},
+          {"type":"list","items":["Tu marcha de defensa 60:20:20: mejores héroes, mejor equipo, 3 héroes","Para unirte a ataques conjuntos: 1 marcha de ataque, {chenko} primero + 2 héroes cualesquiera, 50:20:30","Para unirte a ataques conjuntos: al menos 2 marchas de defensa, {howard} / {gordon} / {saul} primero + 2 héroes cualesquiera, 60:20:20","Los otros 2 héroes pueden ser cualquiera: solo están para aumentar la capacidad de la marcha","Potenciadores: activa los de 10 % antes de la batalla (incluido Antirreconocimiento, unas 14.400 {gems})","Habilidades de las Mascotas: todas activadas"]},
+          {"type":"p","text":"**Cuidado**"},
+          {"type":"list","items":["**Nunca te teletransportes fuera** (tus tropas en el edificio desaparecen). Para recoger los {arsenal}, envía una marcha","No intentes recuperar un edificio tú solo","No dejes un edificio para perseguir bajas","Las marchas de defensa que sobren pueden reforzar edificios cercanos","Si toman un edificio: avisa cuál → recoge los {arsenal} → cuida los que aún mantienes → únete al ataque conjunto para recuperarlo → vuelve a guarnecer enseguida"]},
+          {"type":"sub","text":"🤝 3) PARTICIPANTES"},
+          {"type":"p","text":"**Tarea principal**"},
+          {"type":"list","items":["En tu equipo, quédate cerca de los Defensores y únete a todos los ataques conjuntos que puedas","Cuando se tome un edificio, guarnécelo con una marcha de defensa como refuerzo","Cuando un edificio de tu equipo cambie de manos (lo tomamos nosotros o el enemigo), ve a recoger los {arsenal}","Cuando aparezcan los {undercellar}, las coordenadas se publican en el Chat de Escuadrón: ve a recolectar"]},
+          {"type":"p","text":"**Antes de la batalla**"},
+          {"type":"list","items":["No hacen falta los mejores héroes ni el mejor equipo","2 marchas de ataque: {amane} primero + 2 héroes cualesquiera / {chenko} primero + 2 héroes cualesquiera, 50:20:30","3 marchas de defensa: {howard} / {gordon} / {saul} primero + 2 héroes cualesquiera, 60:20:20","Los otros 2 héroes pueden ser cualquiera: solo están para aumentar la capacidad de la marcha","Potenciadores: activa 10 % de Capacidad de Despliegue antes de la batalla (2.000 {gems})","Habilidades de las Mascotas: activadas"]},
+          {"type":"p","text":"**Cuidado**"},
+          {"type":"list","items":["No dejes un edificio que guarneces hasta que alguien te releve o te lo indiquen","Las marchas de defensa que sobren pueden reforzar edificios cercanos","Guarda tus marchas antes de la batalla. No las cambies durante ella"]},
+          {"type":"sub","text":"🔭 EXPLORADOR Y COORDINADOR"},
+          {"type":"list","items":["Encuentra el siguiente objetivo y díselo al líder de los Tanques","Indica qué {abbey} tomar y envía Tanques a ayudar","Vigila qué edificio ha acumulado suficientes {arsenal}","Vigila la aparición de los {undercellar} y publica las coordenadas","Vigila cuándo golpean nuestros ataques conjuntos y los del enemigo, y avisa a los que estén cerca de que se preparen para recoger"]},
 
           { type: "h", text: "ANTES DE LA BATALLA" },
           { type: "list", items: [
@@ -5340,63 +5002,18 @@ const GUIDES = {
 
           { type: "h", text: "CRONOLOGÍA DE LA BATALLA" },
           { type: "timeline", items: [
-            { time: "0:00–15:00", title: "APERTURA", groups: [
-              { title: "Asegurar de inmediato", lines: ["**#4 {belltower}**", "**#7 {stables}**"] },
-              { title: "Disputar", lines: ["**#8 {sanctumNW}**", "**#10 {sanctumSE}**"] },
-              { title: "", lines: [
-                "Toma {abbey} cuando sea práctico, pero no sacrifiques objetivos clave por ello.",
-                "**14:30**, los jugadores más fuertes se preparan para el centro."
-              ]}
-            ]},
-            { time: "15:00", title: "SE ABREN LOS EDIFICIOS DE PODER", lines: [
-              "**#1 {swordshrine}**, **#2 {mercenary}**, **#3 {reformation}**",
-              "El liderazgo indicará prioridades según las condiciones del campo de batalla."
-            ], groups: [
-              { title: "⭐ {swordshrine}", lines: [
-                "Los Atacantes/Defensores más fuertes se teletransportan hacia el centro (no todos)",
-                "Captura {swordshrine}",
-                "Una vez asegurado, un Defensor fuerte mantiene la guarnición",
-                "Apoyo/Participantes deben hacer marcha rápida y enviar refuerzos"
-              ]}
-            ], warn: "⚠️ Miembros en guarnición: no abandonen su edificio por {swordshrine} a menos que el liderazgo lo indique. Sigan protegiendo {sanctum} y otros edificios importantes." },
-            { time: "15:00–45:00", title: "💪 FASE DE CONTROL", lines: [
-              "Objetivo principal: **Mantener {swordshrine} + {sanctumNW} + {sanctumSE}**",
-              "Mantén el control útil de {belltower}/{stables}",
-              "Usa el bono de {reformation} en enfrentamientos importantes",
-              "Usa {mercenary} para presionar edificios enemigos",
-              "Recoge el {arsenal} disperso después de CADA cambio de control",
-              "Refuerza guarniciones debilitadas"
-            ]},
-            { time: "20:00–60:00", title: "⛏️ {undercellar}", lines: [
-              "Comienza a aparecer {undercellar}.",
-              "Los jugadores de apoyo y cualquiera con marchas disponibles deben recolectarlo para puntos adicionales.",
-              "**No abandones una defensa o Ataque Conjunto crítico solo para recolectar.**"
-            ]},
-            { time: "ÚLTIMOS 15 MINUTOS", title: "🏁 CIERRE", groups: [
-              { title: "SI VAMOS GANANDO", lines: ["Protege {swordshrine} y {sanctum}", "Refuerza edificios con puntos acumulados", "Evita el PvP innecesario", "Recupera el {arsenal} disperso de inmediato", "No tomes riesgos innecesarios"] },
-              { title: "SI VAMOS PERDIENDO", lines: ["Presiona los edificios clave del enemigo", "Usa {mercenary} antes de ataques coordinados", "Concentra los Ataques Conjuntos en vez de atacar al azar", "Apunta a edificios valiosos en poder del enemigo", "Recoge todos los puntos caídos tras un cambio de control exitoso"] }
-            ], warn: "**Últimos 5 minutos: Puntos > bajas.**" }
+            {"time":"0:00–15:00","title":"APERTURA","groups":[{"title":"Atacantes / Tanques","lines":["Tomar **#2 {belltower}**, **#1 {stables}**, **#3.1 {sanctumNW}**, **#3.2 {sanctumSE}**"]},{"title":"Defensores","lines":["Unirse al ataque conjunto, guarnecer cuando se tome el edificio"]},{"title":"Equipos #2 / #1","lines":["Mantener #2 / mantener #1"]}]},
+            {"time":"15:00","title":"SE ABREN #7, #5 Y #6","lines":["Atacantes / Tanques: tomar **#7 {swordshrine}**","Equipos #2 / #1: tomar **#5 {mercenary}** / **#6 {reformation}**","{undercellar}: oleada 1 a los 15:00, oleada 2 a los 20:00"]},
+            {"time":"15:00–45:00","title":"💪 MITAD","groups":[{"title":"Atacantes / Tanques","lines":["Moverse según las órdenes. Tomar edificios y entregarlos a los Defensores"]},{"title":"Defensores","lines":["Mantener #7, #3.1 y #3.2. Si toman #2, recuperarlo"]},{"title":"Equipos #2 / #1","lines":["Mantener, y tomar la {abbey} de tu equipo: #4.4 / #4.2"]}]},
+            {"time":"0:00–60:00","title":"TODA LA BATALLA","groups":[{"title":"Participantes","lines":["Unirse a ataques conjuntos → guarnecer con una marcha de defensa → recoger los {arsenal} cuando un edificio cambie de manos"]},{"title":"Explorador y coordinador","lines":["Encontrar el siguiente objetivo · vigilar los {arsenal} · publicar coordenadas de los {undercellar} · vigilar cuándo golpean los ataques conjuntos"]}]},
+            {"time":"45:00–55:00","title":"FINAL","groups":[{"title":"SI VAMOS GANANDO","lines":["Atacantes / Tanques: solo buenos objetivos"]},{"title":"SI VAMOS PERDIENDO","lines":["Atacantes / Tanques: golpear sus mejores edificios"]},{"title":"Defensores","lines":["Mantener #7, #3.1 y #3.2"]}]},
+            {"time":"55:00–60:00","title":"🏁 ÚLTIMOS 5 MINUTOS","lines":["Mantener los puntos y recoger los {arsenal}","Los edificios clave antes que las bajas"]},
           ]},
 
           { type: "h", text: "RESUMEN" },
-          { type: "p", text: "Los grupos se dividirán en 3 funciones y se asignarán a una zona:" },
-          { type: "list", items: [
-            "**ATACANTES** → TOMAR + PRESIONAR",
-            "**DEFENSORES** → MANTENER + PROTEGER",
-            "**APOYO** → REFORZAR + UNIRSE A ATAQUES CONJUNTOS + SAQUEAR + RECOLECTAR"
-          ]},
-          { type: "list", items: [
-            "Sigue tu zona y rol asignados.",
-            "Vigila el Chat de Escuadrón.",
-            "Objetivos > bajas al azar.",
-            "Los Atacantes toman — los Defensores mantienen — el Apoyo refuerza.",
-            "Nunca dejes marchas útiles inactivas.",
-            "Recoge el {arsenal} disperso de inmediato.",
-            "Recolecta {undercellar} con marchas disponibles.",
-            "Protege {swordshrine} + {sanctum}.",
-            "No abandones edificios clave por {abbey} o por bajas.",
-            "Si el liderazgo indica una rotación, MUÉVETE."
-          ]},
+          {"type":"p","text":"Cada uno tiene un equipo y uno de tres roles:"},
+          {"type":"list","items":["**ATACANTES** → TOMAR + PRESIONAR","**DEFENSORES** → MANTENER + PROTEGER","**PARTICIPANTES** → REFORZAR + ATAQUE CONJUNTO + RECOGER + RECOLECTAR"]},
+          {"type":"list","items":["Sigue el equipo y el rol que te asignaron.","Vigila el Chat de Escuadrón.","Objetivos > bajas al azar.","Los Atacantes toman — los Defensores mantienen — los Participantes refuerzan.","Nunca dejes inactiva una marcha útil.","Recoge enseguida los {arsenal} dispersos.","Recolecta los {undercellar} con las marchas libres.","Protege {swordshrine} + {sanctum}.","No abandones edificios clave por una {abbey} o por bajas.","Si los líderes piden una rotación, MUÉVETE."]},
           { type: "callout", text: "⚔️ **LA COORDINACIÓN GANA EN {swordland}**" }
         ]
       },
@@ -5438,60 +5055,44 @@ const GUIDES = {
               belltower: "Binaları kontrol etme süresi -%50"
             }
           },
-          { type: "img", src: "figures/NEXUS_SwordlanShowdown_Map.jpeg", alt: "Assigned zones" },
+          { type: "img", src: "figures/swordland-priority-map.webp", alt: "Assigned zones" },
            
-          { type: "h", text: "ATANAN BÖLGELER" },
-          { type: "p", text: "R4 her savaşta takımları ve bölgeleri kayıt olanlara göre belirler; geçerli olan o savaşın duyurusudur." },
-          { type: "p", text: "Savaş koşullarına göre rotasyon gerekebilir; ayrıntılar için her zaman Ekip Sohbeti'ni takip et." },
-          { type: "p", text: "Yönetim başka yere geçmeni söylemedikçe atandığın bölgede kal." },
-          { type: "zones", labels: {
-            purple: "🟣 Mor Bölge — {belltower} / {mercenary}",
-            blue: "🔵 Mavi Bölge — {sanctumNW} / {abbey}",
-            yellow: "🟡 Sarı Bölge — {stables} / {abbey}",
-            green: "🟢 Yeşil Bölge — {sanctumSE} / {abbey}",
-            center: "⚪ Merkez"
-          }},
+          {"type":"sub","text":"Bina önceliği"},
+          {"type":"list","items":["**Mutlaka tutulacak:** #7 {swordshrine}, #3.1 {sanctumNW}, #3.2 {sanctumSE}","**Etkisi olanlar:** #2 {belltower} (ele geçirme süresi 3:00 → 1:30; alınırsa hemen geri al), #1 {stables} (ücretsiz ışınlanma bekleme süresi 10 → 5 dk), #6 {reformation} (hasar +%15, alınan hasar −%15, henüz doğrulanmadı), #5 {mercenary}","**Ek:** {abbey} #4.1 ({sanctumNW} takımı), #4.2 ({stables} takımı), #4.3 ({sanctumSE} takımı), #4.4 ({belltower} takımı)","**Toplama:** {undercellar} iki dalga halinde çıkar: 15. dakikada ve 20. dakikada. Toplamak da puan verir"]},
+          {"type":"callout","text":"**15 dakikadan sonra (#7, #5 ve #6 açılır):** #7, #3.1 ve #3.2 her zaman bizde kalır. #2 alınırsa hemen geri al. #1, #6 ve #5 mümkün olduğunda alınır. Bir #4.x için asla ana binayı bırakma."},
+
+          {"type":"h","text":"TAKIMLAR"},
+          {"type":"p","text":"R4'ler her savaşta kayıt olanlara göre takımları ve rolleri belirler — o savaşın duyurusu geçerlidir."},
+          {"type":"p","text":"Sana verilen takım ve rolle hareket et. Liderlik söylemedikçe yerini değiştirme."},
+          {"type":"p","text":"Savaş koşullarına göre rotasyon gerekebilir; her zaman Ekip Sohbeti'ni takip et."},
+          {"type":"list","items":["**#2 {belltower}** · #5 {mercenary} · #4.4 {abbey}","**#1 {stables}** · #6 {reformation} · #4.2 {abbey}","**#3.1 {sanctumNW}** · #4.1 {abbey}","**#3.2 {sanctumSE}** · #4.3 {abbey}","**#7 {swordshrine}**"]},
 
           { type: "h", text: "ROLLER VE SORUMLULUKLAR" },
-          { type: "p", text: "R4 her savaşta görevleri kayıt olanlara ve güce göre dağıtır. Genelde üç görev vardır: **Hücumcular, Savunucular ve Destek/Katılımcılar**; kimin nereye gideceği o savaşın duyurusundadır." },
-          { type: "img", src: "figures/assigned_zone.webp", alt: "Assigned zones" },
+          {"type":"p","text":"R4'ler her savaşta kayıt olanlara ve güçlerine göre rolleri belirler: **Saldırganlar, Savunmacılar ve Katılımcılar**, ayrıca bir Keşif ve Koordinatör. Kimin ne yapacağı o savaşın duyurusunda yazar."},
 
-          { type: "sub", text: "⚔️ 1) HÜCUMCULAR" },
-          { type: "p", text: "**Kimler:** En güçlü oyuncularımız. Yeterince Gelişmiş Işınlayıcı'ya sahip olanlar." },
-          { type: "p", text: "**Görevin:**" },
-          { type: "list", items: [
-            "Atandığın bölgeye ve binaya ışınlanmak",
-            "Öncelikli binaları ele geçirmek",
-            "Savunmasız düşman şehirlerine tek başına saldırmak",
-            "Önemli seferberlikleri yönetmek",
-            "Bir Savunucu devraldığında sonraki hedefe geçmek",
-            "Düşmanlar atandığın binanın yakınına ışınlandığında daha zayıf veya açıkta kalan şehirleri hedef almak"
-          ]},
-
-          { type: "sub", text: "🛡️ 2) SAVUNUCULAR" },
-          { type: "p", text: "**Kimler:** Sonraki en güçlü oyuncular; iyi seferberlik/garnizon kapasitesine sahip olanlar." },
-          { type: "p", text: "**Görevin:**" },
-          { type: "list", items: [
-            "Atandığın Hücumcuları (bölgeyi) takip etmek",
-            "Hücumcu bir binayı ele geçirdiğinde garnizonu devralmak ve gerekirse takviye çağırmak",
-            "Tehdit altındaki hedeflere takviye yapmak",
-            "Hücumcuların sonraki hedeflerine geçebilmesi için onları serbest bırakmak"
-          ]},
-
-          { type: "sub", text: "🤝 3) DESTEK / KATILIMCILAR" },
-          { type: "p", text: "**Kimler:** Genellikle gücü daha düşük üyeler ve seferberliklere katılanlar." },
-          { type: "p", text: "**Görevin:**" },
-          { type: "list", items: [
-            "Atanan Savunucuların seferberliklerine **mutlaka** katılmak",
-            "Ele geçirilen binalara takviye yapmak",
-            "İstendiğinde hızlı yürüyüşle takviye göndermek",
-            "Başka yerde ihtiyaç olmadığında veya düşmanın menzilinden uzakken **Güvenli Bölge**'de beklemek"
-          ]},
-          { type: "callout", text: "**ÖNEMLİ:** Düşman ele geçirdiğimiz binalardan birine saldırıp kontrol düşmana geçerse, **hemen yakına ışınlan veya hızlı yürüyüşle git** ve saçılan {arsenal}'ni onlardan önce topla." },
-          { type: "list", items: [
-            "**Savaşın 20. dakikasında** {undercellar} belirir. Boştaki birlikleri göndererek onları ek puan için topla.",
-            "Birlik intikallerini boşta bırakma."
-          ]},
+          {"type":"sub","text":"⚔️ 1) SALDIRGANLAR (çoğu aynı zamanda Tank)"},
+          {"type":"p","text":"**Ana görev**"},
+          {"type":"list","items":["Düşman binalarını al, Savunmacılara devret, sıradakine geç","4 Tank: bir binaya çağrıldığınızda etrafında toplanın ve birbirinizin seferberliklerine katılın; gerekirse çift seferberlik","Tank lideri önce keşif yapar, sonra karar verir: tek saldırı, seferberlik veya çift seferberlik","Aldıktan sonra {arsenal} hemen topla ve sıradaki hedefi bekle"]},
+          {"type":"p","text":"**Savaştan önce**"},
+          {"type":"list","items":["Kendi saldırı seferin 50:20:30: en iyi kahramanlar, en iyi donanım, 3 kahraman","Kendi savunma seferin 60:20:20","Seferberliğe katılmak için: {amane} ilk sırada + herhangi 2 kahraman, 50:20:30; ve {chenko} ilk sırada + herhangi 2 kahraman, 50:20:30","Diğer 2 kahraman kim olursa olsun: sadece sefer kapasitesini artırmak için oradalar","Takviyeler: %20'lik takviyeleri hazır tut. Rakip belli olduktan sonra, gerekirse aç","Pet Yetenekleri: hepsi açık"]},
+          {"type":"p","text":"**Dikkat**"},
+          {"type":"list","items":["Binadan biraz uzağa ışınlan ve diğer Tanklarla binanın etrafına dağıl","Seferberlik vurmak üzereyken herkese {arsenal} toplamaya hazır olmasını söyle","Emir yoksa hareket etme. Sıradaki hedef yoksa: kal ve takviye yap","Tanklar, söylenmedikçe veya en sonda olmadıkça garnizona girmez"]},
+          {"type":"sub","text":"🛡️ 2) SAVUNMACILAR (garnizon kaptanları)"},
+          {"type":"p","text":"**Ana görev**"},
+          {"type":"list","items":["Sana atanan Saldırganı takip et ve onun saldırı seferberliklerine olabildiğince katıl","Bir bina alındığında hemen bir savunma seferiyle gir ve biri devralana kadar tut","Seferberliğe katılamadıysan: yakında bekle ve bina el değiştirdiği anda gir"]},
+          {"type":"p","text":"**Savaştan önce**"},
+          {"type":"list","items":["Kendi savunma seferin 60:20:20: en iyi kahramanlar, en iyi donanım, 3 kahraman","Seferberliğe katılmak için: 1 saldırı seferi, {chenko} ilk sırada + herhangi 2 kahraman, 50:20:30","Seferberliğe katılmak için: en az 2 savunma seferi, {howard} / {gordon} / {saul} ilk sırada + herhangi 2 kahraman, 60:20:20","Diğer 2 kahraman kim olursa olsun: sadece sefer kapasitesini artırmak için oradalar","Takviyeler: savaştan önce %10'luk takviyeleri aç (Gözetleme Önleyen dahil, yaklaşık 14.400 {gems})","Pet Yetenekleri: hepsi açık"]},
+          {"type":"p","text":"**Dikkat**"},
+          {"type":"list","items":["**Asla ışınlanıp gitme** (binadaki birliklerin kaybolur). {arsenal} toplamak için bir sefer gönder","Bir binayı tek başına geri almaya çalışma","Öldürme peşinde binayı bırakma","Fazla savunma seferleri yakındaki binalara takviye yapabilir","Bir bina alınırsa: hangisi olduğunu bildir → {arsenal} topla → hâlâ tuttuklarına bak → geri alma seferberliğine katıl → hemen yeniden garnizona gir"]},
+          {"type":"sub","text":"🤝 3) KATILIMCILAR"},
+          {"type":"p","text":"**Ana görev**"},
+          {"type":"list","items":["Kendi takımında Savunmacılara yakın dur ve olabildiğince çok seferberliğe katıl","Bir bina alındığında, takviye olarak bir savunma seferiyle garnizona gir","Takımının bir binası el değiştirdiğinde (biz alsak da düşman alsa da) git ve {arsenal} topla","{undercellar} çıktığında koordinatlar Ekip Sohbeti'ne yazılır: git ve topla"]},
+          {"type":"p","text":"**Savaştan önce**"},
+          {"type":"list","items":["En iyi kahramanlar veya donanım gerekmez","2 saldırı seferi: {amane} ilk sırada + herhangi 2 kahraman / {chenko} ilk sırada + herhangi 2 kahraman, 50:20:30","3 savunma seferi: {howard} / {gordon} / {saul} ilk sırada + herhangi 2 kahraman, 60:20:20","Diğer 2 kahraman kim olursa olsun: sadece sefer kapasitesini artırmak için oradalar","Takviyeler: savaştan önce %10 Konuşlandırma Kapasitesi aç (2.000 {gems})","Pet Yetenekleri: açık"]},
+          {"type":"p","text":"**Dikkat**"},
+          {"type":"list","items":["Garnizonunda olduğun binayı, biri devralana veya sana söylenene kadar bırakma","Fazla savunma seferleri yakındaki binalara takviye yapabilir","Seferlerini savaştan önce kaydet. Savaş sırasında değiştirme"]},
+          {"type":"sub","text":"🔭 KEŞİF VE KOORDİNATÖR"},
+          {"type":"list","items":["Sıradaki hedefi bul ve Tank liderine söyle","Hangi {abbey} alınacağını söyle ve yardıma Tank gönder","Hangi binada yeterince {arsenal} biriktiğini izle","{undercellar} çıkışını izle ve koordinatları yaz","Bizim ve düşmanın seferberliklerinin ne zaman vuracağını izle ve yakındakilere toplamaya hazır olmalarını söyle"]},
 
           { type: "h", text: "SAVAŞ ÖNCESİ" },
           { type: "list", items: [
@@ -5506,63 +5107,18 @@ const GUIDES = {
 
           { type: "h", text: "SAVAŞ ZAMAN ÇİZELGESİ" },
           { type: "timeline", items: [
-            { time: "0:00–15:00", title: "AÇILIŞ", groups: [
-              { title: "Hemen ele geçir", lines: ["**#4 {belltower}**", "**#7 {stables}**"] },
-              { title: "Mücadele et", lines: ["**#8 {sanctumNW}**", "**#10 {sanctumSE}**"] },
-              { title: "", lines: [
-                "Uygun olduğunda {abbey}lar da alınabilir, ancak bunlar için ana hedeflerden vazgeçme.",
-                "**14:30**'da en güçlü oyuncular merkez için hazırlanır."
-              ]}
-            ]},
-            { time: "15:00", title: "GÜÇLÜ BİNALAR AÇILIR", lines: [
-              "**#1 {swordshrine}**, **#2 {mercenary}**, **#3 {reformation}**",
-              "Yönetim, savaş durumuna göre öncelikleri bildirecek."
-            ], groups: [
-              { title: "⭐ {swordshrine}", lines: [
-                "En güçlü Hücumcular/Savunucular merkeze ışınlanır (hepsi değil)",
-                "{swordshrine} ele geçirilir",
-                "Ele geçirildikten sonra güçlü bir Savunucu garnizonu tutar",
-                "Destek/Katılımcılar hızlı yürüyüşle takviye göndermelidir"
-              ]}
-            ], warn: "⚠️ Garnizondaki üyeler: Yönetim önermedikçe binanızı {swordshrine} için terk etmeyin. {sanctum}ları ve diğer önemli binaları korumaya devam edin." },
-            { time: "15:00–45:00", title: "💪 KONTROL AŞAMASI", lines: [
-              "Ana hedef: **{swordshrine} + {sanctumNW} + {sanctumSE} elde tutulacak.**",
-              "{belltower} ve {stables} üzerindeki faydalı kontrolü sürdür",
-              "Büyük çatışmalarda {reformation}'nun bonusundan yararlan",
-              "Düşman binalarına baskı kurmak için {mercenary}'ndan yararlan",
-              "HER bina el değiştirdiğinde saçılan {arsenal}'ni topla",
-              "Zayıflayan garnizonlara takviye yap"
-            ]},
-            { time: "20:00–60:00", title: "⛏️ {undercellar}", lines: [
-              "{undercellar} belirmeye başlar.",
-              "Destek oyuncuları ve boşta intikali olan herkes ek puan için onları toplamalı.",
-              "**Sırf toplamak için kritik bir savunmayı veya seferberliği bırakma.**"
-            ]},
-            { time: "SON 15 DAKİKA", title: "🏁 FİNAL", groups: [
-              { title: "ÖNDEYSEK", lines: ["{swordshrine}'nı ve {sanctum}ları koru", "Puan biriktiren binalara takviye yap", "Gereksiz PvP'den kaçın", "Saçılan {arsenal}'ni hemen geri topla", "Gereksiz risk alma"] },
-              { title: "GERİDEYSEK", lines: ["Düşmanın ana binalarına baskı kur", "Koordineli saldırılardan önce {mercenary}'ndan yararlan", "Rastgele saldırmak yerine seferberliklere odaklan", "Düşmanın elindeki değerli binaları hedef al", "Başarılı bir el değiştirmeden sonra düşen tüm puanları topla"] }
-            ], warn: "**Son 5 dakika: Puanlar > ölümler.**" }
+            {"time":"0:00–15:00","title":"AÇILIŞ","groups":[{"title":"Saldırganlar / Tanklar","lines":["**#2 {belltower}**, **#1 {stables}**, **#3.1 {sanctumNW}**, **#3.2 {sanctumSE}** alınır"]},{"title":"Savunmacılar","lines":["Saldırı seferberliğine katıl, bina alınınca garnizona gir"]},{"title":"#2 / #1 takımları","lines":["#2'yi tut / #1'i tut"]}]},
+            {"time":"15:00","title":"#7, #5 VE #6 AÇILIR","lines":["Saldırganlar / Tanklar: **#7 {swordshrine}** alınır","#2 / #1 takımları: **#5 {mercenary}** / **#6 {reformation}** alınır","{undercellar}: 1. dalga 15:00'te, 2. dalga 20:00'de"]},
+            {"time":"15:00–45:00","title":"💪 ORTA","groups":[{"title":"Saldırganlar / Tanklar","lines":["Emre göre hareket et. Binaları al ve Savunmacılara devret"]},{"title":"Savunmacılar","lines":["#7, #3.1 ve #3.2'yi tut. #2 alınırsa geri al"]},{"title":"#2 / #1 takımları","lines":["Tut ve takımının {abbey} binasını al: #4.4 / #4.2"]}]},
+            {"time":"0:00–60:00","title":"TÜM SAVAŞ BOYUNCA","groups":[{"title":"Katılımcılar","lines":["Seferberliklere katıl → savunma seferiyle garnizona gir → bina el değiştirince {arsenal} topla"]},{"title":"Keşif ve Koordinatör","lines":["Sıradaki hedefi bul · {arsenal} durumunu izle · {undercellar} koordinatlarını yaz · seferberliklerin vuruş zamanını izle"]}]},
+            {"time":"45:00–55:00","title":"FİNAL","groups":[{"title":"ÖNDEYSEK","lines":["Saldırganlar / Tanklar: sadece iyi hedefler"]},{"title":"GERİDEYSEK","lines":["Saldırganlar / Tanklar: onların en iyi binalarına vur"]},{"title":"Savunmacılar","lines":["#7, #3.1 ve #3.2'yi tut"]}]},
+            {"time":"55:00–60:00","title":"🏁 SON 5 DAKİKA","lines":["Puanları koru ve {arsenal} topla","Öldürmelerden önce ana binalar"]},
           ]},
 
           { type: "h", text: "ÖZET" },
-          { type: "p", text: "Üyeler 3 göreve ayrılır ve bir bölgeye atanır:" },
-          { type: "list", items: [
-            "**HÜCUMCULAR** → ELE GEÇİR + BASKI KUR",
-            "**SAVUNUCULAR** → TUT + KORU",
-            "**DESTEK** → TAKVİYE + SEFERBERLİK + {arsenal} + {undercellar}"
-          ]},
-          { type: "list", items: [
-            "Atandığın bölgeyi ve görevi takip et.",
-            "Ekip Sohbeti'ni takip et.",
-            "Hedefler > rastgele ölümler.",
-            "Hücumcular ele geçirir — Savunucular tutar — Destek takviye eder.",
-            "Faydalı intikalleri asla boşta bırakma.",
-            "Saçılan {arsenal}'ni hemen topla.",
-            "Boştaki birliklerle {undercellar}'i topla.",
-            "{swordshrine}'nı ve {sanctum}ları koru.",
-            "{abbey}lar veya ölümler uğruna ana binaları terk etme.",
-            "Yönetim rotasyon çağırırsa HEMEN HAREKET ET."
-          ]},
+          {"type":"p","text":"Herkesin bir takımı ve üç rolden biri vardır:"},
+          {"type":"list","items":["**SALDIRGANLAR** → AL + BASKI KUR","**SAVUNMACILAR** → TUT + KORU","**KATILIMCILAR** → TAKVİYE + SEFERBERLİK + {arsenal} TOPLA + TOPLA"]},
+          {"type":"list","items":["Sana verilen takımı ve rolü takip et.","Ekip Sohbeti'ni takip et.","Hedefler > rastgele öldürmeler.","Saldırganlar alır — Savunmacılar tutar — Katılımcılar takviye yapar.","İşe yarar seferleri asla boşta bırakma.","Dağılan {arsenal} hemen topla.","Boştaki seferlerle {undercellar} topla.","{swordshrine} + {sanctum} koru.","{abbey} veya öldürme için ana binaları bırakma.","Liderlik rotasyon derse, HAREKET ET."]},
           { type: "callout", text: "⚔️ **KOORDİNASYON, {swordland}'nda ZAFERİN ANAHTARIDIR**" }
         ]
       },
@@ -5605,60 +5161,44 @@ const GUIDES = {
               belltower: "-50% waktu yang diperlukan untuk menguasai bangunan"
             }
           },
-          { type: "img", src: "figures/NEXUS_SwordlanShowdown_Map.jpeg", alt: "Assigned zones" },
+          { type: "img", src: "figures/swordland-priority-map.webp", alt: "Assigned zones" },
            
-          { type: "h", text: "ZONA YANG DITUGASKAN" },
-          { type: "p", text: "R4 menentukan tim dan zona di setiap pertempuran sesuai siapa yang mendaftar — yang berlaku adalah pengumuman pertempuran itu." },
-          { type: "p", text: "Rotasi mungkin diperlukan sesuai kondisi pertempuran — selalu pantau Chat Skuad untuk detailnya." },
-          { type: "p", text: "Tetap di zona yang ditugaskan kecuali pimpinan menyuruhmu berpindah." },
-          { type: "zones", labels: {
-            purple: "🟣 Zona Ungu — {belltower} / {mercenary}",
-            blue: "🔵 Zona Biru — {sanctumNW} / {abbey}",
-            yellow: "🟡 Zona Kuning — {stables} / {abbey}",
-            green: "🟢 Zona Hijau — {sanctumSE} / {abbey}",
-            center: "⚪ Tengah"
-          }},
-          { type: "img", src: "figures/assigned_zone.webp", alt: "Assigned zones" },
+          {"type":"sub","text":"Prioritas bangunan"},
+          {"type":"list","items":["**Wajib dipertahankan:** #7 {swordshrine}, #3.1 {sanctumNW}, #3.2 {sanctumSE}","**Punya efek:** #2 {belltower} (waktu merebut 3:00 → 1:30; kalau direbut, segera rebut kembali), #1 {stables} (jeda teleport gratis 10 → 5 menit), #6 {reformation} (damage +15%, damage diterima −15%, belum dicek), #5 {mercenary}","**Tambahan:** {abbey} #4.1 (tim {sanctumNW}), #4.2 (tim {stables}), #4.3 (tim {sanctumSE}), #4.4 (tim {belltower})","**Mengumpulkan:** {undercellar} muncul dalam dua gelombang, di menit 15 dan menit 20. Mengumpulkan juga memberi poin"]},
+          {"type":"callout","text":"**Setelah 15 menit (#7, #5 dan #6 dibuka):** #7, #3.1 dan #3.2 selalu kita pertahankan. Kalau #2 direbut, segera rebut kembali. Ambil #1, #6 dan #5 kalau bisa. Jangan pernah melepas bangunan inti demi #4.x."},
+
+          {"type":"h","text":"TIM"},
+          {"type":"p","text":"R4 membagi tim dan peran untuk setiap pertempuran berdasarkan siapa yang mendaftar — yang berlaku adalah pengumuman pertempuran itu."},
+          {"type":"p","text":"Bertindaklah sesuai tim dan peran yang kamu dapat. Jangan pindah posisi kecuali diperintah pimpinan."},
+          {"type":"p","text":"Rotasi mungkin diperlukan sesuai kondisi pertempuran — selalu pantau Chat Skuad."},
+          {"type":"list","items":["**#2 {belltower}** · #5 {mercenary} · #4.4 {abbey}","**#1 {stables}** · #6 {reformation} · #4.2 {abbey}","**#3.1 {sanctumNW}** · #4.1 {abbey}","**#3.2 {sanctumSE}** · #4.3 {abbey}","**#7 {swordshrine}**"]},
 
           { type: "h", text: "PERAN DAN TANGGUNG JAWAB" },
-          { type: "p", text: "Di setiap pertempuran, R4 membagi peran sesuai siapa yang mendaftar dan kekuatannya. Biasanya ada tiga: **Penyerbu, Pembela, dan Pendukung/Joiner**; siapa ke mana ada di pengumuman pertempuran itu." },
+          {"type":"p","text":"Untuk setiap pertempuran, R4 membagi peran berdasarkan siapa yang mendaftar dan kekuatannya: **Penyerang, Bertahan dan Pengikut reli**, ditambah Pengintai & Koordinator. Siapa mengerjakan apa ada di pengumuman pertempuran itu."},
 
-          { type: "sub", text: "⚔️ 1) PENYERBU" },
-          { type: "p", text: "**Siapa:** Pemain terkuat kita. Punya banyak Teleporter Lanjutan." },
-          { type: "p", text: "**Tugasmu:**" },
-          { type: "list", items: [
-            "Teleportasi ke zona dan bangunan yang ditugaskan",
-            "Kuasai bangunan prioritas",
-            "Serang kastil musuh yang rentan secara solo",
-            "Pimpin reli penting",
-            "Pindah ke target berikutnya setelah Pembela mengambil alih",
-            "Saat musuh teleportasi ke dekat bangunanmu, incar kastil yang lebih lemah atau terbuka"
-          ]},
-
-          { type: "sub", text: "🛡️ 2) PEMBELA" },
-          { type: "p", text: "**Siapa:** Pemain terkuat berikutnya dengan kapasitas reli/garnisun yang baik." },
-          { type: "p", text: "**Tugasmu:**" },
-          { type: "list", items: [
-            "Ikuti Penyerbu yang ditugaskan (zona)",
-            "Setelah Penyerbu menguasai bangunan, ambil alih garnisun dan minta bala bantuan jika perlu",
-            "Perkuat target yang terancam",
-            "Bebaskan Penyerbu agar bisa pindah ke target berikutnya"
-          ]},
-
-          { type: "sub", text: "🤝 3) PENDUKUNG / JOINER" },
-          { type: "p", text: "**Siapa:** Umumnya anggota dengan kekuatan lebih rendah dan joiner reli." },
-          { type: "p", text: "**Tugasmu:**" },
-          { type: "list", items: [
-            "**Wajib** bergabung ke reli Pembela yang ditugaskan",
-            "Perkuat bangunan yang sudah dikuasai",
-            "Kirim bala bantuan dengan march cepat saat diminta",
-            "Beroperasi dari **Zona Aman** saat tidak dibutuhkan di tempat lain atau lebih jauh dari jangkauan musuh"
-          ]},
-          { type: "callout", text: "**PENTING:** Jika musuh menyerang salah satu bangunan yang kita kuasai dan kontrol berpindah ke musuh, **segera teleportasi ke dekat sana atau lakukan march cepat** dan kumpulkan {arsenal} yang berserakan sebelum mereka." },
-          { type: "list", items: [
-            "**20 menit setelah pertempuran dimulai**, {undercellar} muncul. Kirim pasukan yang tersedia untuk mengumpulkannya demi poin tambahan.",
-            "Jangan biarkan march menganggur."
-          ]},
+          {"type":"sub","text":"⚔️ 1) PENYERANG (kebanyakan juga Tank)"},
+          {"type":"p","text":"**Tugas utama**"},
+          {"type":"list","items":["Rebut bangunan musuh, serahkan ke tim Bertahan, lanjut ke berikutnya","4 Tank: saat dipanggil ke sebuah bangunan, berkumpul di sekitarnya dan ikut reli satu sama lain; reli ganda bila perlu","Pemimpin Tank mengintai dulu, lalu memutuskan: serangan tunggal, reli, atau reli ganda","Setelah merebut, langsung ambil {arsenal} dan tunggu target berikutnya"]},
+          {"type":"p","text":"**Sebelum pertempuran**"},
+          {"type":"list","items":["Pasukan serang sendiri 50:20:30: hero terbaik, gear terbaik, 3 hero","Pasukan bertahan sendiri 60:20:20","Untuk ikut reli: {amane} di urutan pertama + 2 hero bebas, 50:20:30; dan {chenko} di urutan pertama + 2 hero bebas, 50:20:30","2 hero lainnya boleh siapa saja: mereka hanya untuk menambah kapasitas pasukan","Buff: siapkan buff 20%. Aktifkan setelah lawan diketahui, bila perlu","Skill Peliharaan: semua aktif"]},
+          {"type":"p","text":"**Perhatikan**"},
+          {"type":"list","items":["Teleport agak jauh dari bangunan dan menyebar di sekitarnya bersama Tank lain","Saat reli hampir mengenai, beri tahu semua orang untuk bersiap mengambil {arsenal}","Tanpa perintah, jangan bergerak. Tidak ada target berikutnya: tetap di tempat dan perkuat","Tank tidak masuk garnisun kecuali diperintah, atau di bagian paling akhir"]},
+          {"type":"sub","text":"🛡️ 2) BERTAHAN (kapten garnisun)"},
+          {"type":"p","text":"**Tugas utama**"},
+          {"type":"list","items":["Ikuti Penyerang yang ditugaskan untukmu dan ikut reli serangannya sebanyak mungkin","Saat bangunan direbut, langsung masuk dengan pasukan bertahan dan pertahankan sampai ada yang mengambil alih","Tidak bisa ikut reli: tunggu di dekatnya dan masuk begitu bangunan berpindah tangan"]},
+          {"type":"p","text":"**Sebelum pertempuran**"},
+          {"type":"list","items":["Pasukan bertahan sendiri 60:20:20: hero terbaik, gear terbaik, 3 hero","Untuk ikut reli: 1 pasukan serang, {chenko} di urutan pertama + 2 hero bebas, 50:20:30","Untuk ikut reli: minimal 2 pasukan bertahan, {howard} / {gordon} / {saul} di urutan pertama + 2 hero bebas, 60:20:20","2 hero lainnya boleh siapa saja: mereka hanya untuk menambah kapasitas pasukan","Buff: aktifkan buff 10% sebelum pertempuran (termasuk Kontra-pengintaian, sekitar 14.400 {gems})","Skill Peliharaan: semua aktif"]},
+          {"type":"p","text":"**Perhatikan**"},
+          {"type":"list","items":["**Jangan pernah teleport pergi** (pasukanmu di dalam bangunan hilang). Untuk mengambil {arsenal}, kirim pasukan","Jangan mencoba merebut kembali bangunan sendirian","Jangan meninggalkan bangunan untuk mengejar kill","Pasukan bertahan yang lebih bisa memperkuat bangunan terdekat","Kalau bangunan direbut: laporkan yang mana → ambil {arsenal} → jaga yang masih kamu pegang → ikut reli untuk merebutnya kembali → langsung masuk garnisun lagi"]},
+          {"type":"sub","text":"🤝 3) PENGIKUT RELI"},
+          {"type":"p","text":"**Tugas utama**"},
+          {"type":"list","items":["Di timmu, tetap dekat dengan tim Bertahan dan ikut reli sebanyak mungkin","Saat bangunan direbut, masuk garnisun dengan pasukan bertahan sebagai penguat","Saat bangunan timmu berpindah tangan (kita yang merebut atau musuh), datang dan ambil {arsenal}","Saat {undercellar} muncul, koordinatnya diposting di Chat Skuad: datang dan kumpulkan"]},
+          {"type":"p","text":"**Sebelum pertempuran**"},
+          {"type":"list","items":["Tidak perlu hero atau gear terbaik","2 pasukan serang: {amane} di urutan pertama + 2 hero bebas / {chenko} di urutan pertama + 2 hero bebas, 50:20:30","3 pasukan bertahan: {howard} / {gordon} / {saul} di urutan pertama + 2 hero bebas, 60:20:20","2 hero lainnya boleh siapa saja: mereka hanya untuk menambah kapasitas pasukan","Buff: aktifkan Kapasitas Penerapan 10% sebelum pertempuran (2.000 {gems})","Skill Peliharaan: aktif"]},
+          {"type":"p","text":"**Perhatikan**"},
+          {"type":"list","items":["Jangan tinggalkan bangunan yang kamu jaga sampai ada yang mengambil alih atau kamu diperintah","Pasukan bertahan yang lebih bisa memperkuat bangunan terdekat","Simpan formasi pasukan sebelum pertempuran. Jangan diubah saat pertempuran"]},
+          {"type":"sub","text":"🔭 PENGINTAI & KOORDINATOR"},
+          {"type":"list","items":["Cari target berikutnya dan beri tahu pemimpin Tank","Tentukan {abbey} mana yang diambil, dan kirim Tank untuk membantu","Pantau bangunan mana yang sudah menumpuk cukup {arsenal}","Pantau munculnya {undercellar} dan posting koordinatnya","Pantau kapan reli kita dan reli musuh mengenai, dan beri tahu orang di dekatnya untuk bersiap mengambil"]},
 
           { type: "h", text: "SEBELUM PERTEMPURAN" },
           { type: "list", items: [
@@ -5673,63 +5213,18 @@ const GUIDES = {
 
           { type: "h", text: "LINI MASA PERTEMPURAN" },
           { type: "timeline", items: [
-            { time: "0:00–15:00", title: "PEMBUKAAN", groups: [
-              { title: "Segera amankan", lines: ["**#4 {belltower}**", "**#7 {stables}**"] },
-              { title: "Perebutkan", lines: ["**#8 {sanctumNW}**", "**#10 {sanctumSE}**"] },
-              { title: "", lines: [
-                "Ambil {abbey} jika memungkinkan, tetapi jangan korbankan target inti demi itu.",
-                "**14:30**, pemain terkuat bersiap menuju tengah."
-              ]}
-            ]},
-            { time: "15:00", title: "BANGUNAN KUAT DIBUKA", lines: [
-              "**#1 {swordshrine}**, **#2 {mercenary}**, **#3 {reformation}**",
-              "Pimpinan akan menentukan prioritas sesuai kondisi pertempuran."
-            ], groups: [
-              { title: "⭐ {swordshrine}", lines: [
-                "Penyerbu/Pembela terkuat teleportasi ke tengah (tidak semuanya)",
-                "Kuasai {swordshrine}",
-                "Setelah aman, satu Pembela kuat menjaga garnisun",
-                "Pendukung/Joiner harus march cepat dan mengirim bala bantuan"
-              ]}
-            ], warn: "⚠️ Anggota yang menjaga garnisun: jangan tinggalkan bangunanmu demi {swordshrine} kecuali pimpinan menyarankan. Terus lindungi {sanctum} dan bangunan penting lainnya." },
-            { time: "15:00–45:00", title: "💪 FASE KONTROL", lines: [
-              "Tujuan utama: **Pertahankan {swordshrine} + {sanctumNW} + {sanctumSE}**",
-              "Jaga kontrol yang berguna atas {belltower}/{stables}",
-              "Gunakan buff {reformation} untuk pertempuran besar",
-              "Gunakan {mercenary} untuk menekan bangunan musuh",
-              "Kumpulkan {arsenal} yang berserakan setelah SETIAP perpindahan bangunan",
-              "Perkuat garnisun yang melemah"
-            ]},
-            { time: "20:00–60:00", title: "⛏️ {undercellar}", lines: [
-              "{undercellar} mulai muncul.",
-              "Pemain pendukung dan siapa pun yang punya march tersedia sebaiknya mengumpulkannya demi poin tambahan.",
-              "**Jangan tinggalkan pertahanan atau reli penting hanya untuk mengumpulkan.**"
-            ]},
-            { time: "15 MENIT TERAKHIR", title: "🏁 PENUTUP", groups: [
-              { title: "JIKA KITA UNGGUL", lines: ["Lindungi {swordshrine} dan {sanctum}", "Perkuat bangunan penghasil poin", "Hindari PvP yang tidak perlu", "Segera ambil kembali {arsenal} yang berserakan", "Jangan mengambil risiko yang tidak perlu"] },
-              { title: "JIKA KITA TERTINGGAL", lines: ["Tekan bangunan inti musuh", "Gunakan {mercenary} sebelum serangan terkoordinasi", "Pusatkan reli alih-alih menyerang secara acak", "Incar bangunan bernilai tinggi yang dikuasai musuh", "Kumpulkan semua poin yang jatuh setelah perpindahan yang berhasil"] }
-            ], warn: "**5 menit terakhir: Poin > kill.**" }
+            {"time":"0:00–15:00","title":"PEMBUKAAN","groups":[{"title":"Penyerang / Tank","lines":["Rebut **#2 {belltower}**, **#1 {stables}**, **#3.1 {sanctumNW}**, **#3.2 {sanctumSE}**"]},{"title":"Bertahan","lines":["Ikut reli serangan, masuk garnisun saat bangunan direbut"]},{"title":"Tim #2 / #1","lines":["Pertahankan #2 / pertahankan #1"]}]},
+            {"time":"15:00","title":"#7, #5 DAN #6 DIBUKA","lines":["Penyerang / Tank: rebut **#7 {swordshrine}**","Tim #2 / #1: rebut **#5 {mercenary}** / **#6 {reformation}**","{undercellar}: gelombang 1 di 15:00, gelombang 2 di 20:00"]},
+            {"time":"15:00–45:00","title":"💪 TENGAH","groups":[{"title":"Penyerang / Tank","lines":["Bergerak sesuai perintah. Rebut bangunan dan serahkan ke tim Bertahan"]},{"title":"Bertahan","lines":["Pertahankan #7, #3.1 dan #3.2. Kalau #2 direbut, rebut kembali"]},{"title":"Tim #2 / #1","lines":["Pertahankan, dan rebut {abbey} timmu: #4.4 / #4.2"]}]},
+            {"time":"0:00–60:00","title":"SEPANJANG PERTEMPURAN","groups":[{"title":"Pengikut reli","lines":["Ikut reli → masuk garnisun dengan pasukan bertahan → ambil {arsenal} saat bangunan berpindah tangan"]},{"title":"Pengintai & Koordinator","lines":["Cari target berikutnya · pantau {arsenal} · posting koordinat {undercellar} · pantau waktu reli mengenai"]}]},
+            {"time":"45:00–55:00","title":"AKHIR","groups":[{"title":"JIKA KITA UNGGUL","lines":["Penyerang / Tank: hanya target yang bagus"]},{"title":"JIKA KITA TERTINGGAL","lines":["Penyerang / Tank: serang bangunan terbaik mereka"]},{"title":"Bertahan","lines":["Pertahankan #7, #3.1 dan #3.2"]}]},
+            {"time":"55:00–60:00","title":"🏁 5 MENIT TERAKHIR","lines":["Pertahankan poin dan ambil {arsenal}","Bangunan inti lebih penting dari kill"]},
           ]},
 
           { type: "h", text: "RINGKASAN" },
-          { type: "p", text: "Anggota dibagi ke dalam 3 fungsi dan ditugaskan ke zona:" },
-          { type: "list", items: [
-            "**PENYERBU** → KUASAI + TEKAN",
-            "**PEMBELA** → PERTAHANKAN + LINDUNGI",
-            "**PENDUKUNG** → PERKUAT + RALLY + {arsenal} + {undercellar}"
-          ]},
-          { type: "list", items: [
-            "Ikuti zona dan peran yang ditugaskan.",
-            "Pantau Chat Skuad.",
-            "Target > kill acak.",
-            "Penyerbu menguasai — Pembela bertahan — Pendukung memperkuat.",
-            "Jangan biarkan march yang berguna menganggur.",
-            "Segera kumpulkan {arsenal} yang berserakan.",
-            "Kumpulkan {undercellar} dengan march yang tersedia.",
-            "Lindungi {swordshrine} + {sanctum}.",
-            "Jangan tinggalkan bangunan inti demi {abbey} atau kill.",
-            "Jika pimpinan memanggil rotasi, BERGERAK."
-          ]},
+          {"type":"p","text":"Setiap orang punya satu tim dan salah satu dari tiga peran:"},
+          {"type":"list","items":["**PENYERANG** → REBUT + TEKAN","**BERTAHAN** → PERTAHANKAN + LINDUNGI","**PENGIKUT RELI** → PERKUAT + RELI + AMBIL {arsenal} + KUMPULKAN"]},
+          {"type":"list","items":["Ikuti tim dan peran yang kamu dapat.","Pantau Chat Skuad.","Objektif > kill acak.","Penyerang merebut — Bertahan mempertahankan — Pengikut reli memperkuat.","Jangan biarkan pasukan yang berguna menganggur.","Segera ambil {arsenal} yang berserakan.","Kumpulkan {undercellar} dengan pasukan yang tersedia.","Lindungi {swordshrine} + {sanctum}.","Jangan tinggalkan bangunan inti demi {abbey} atau kill.","Jika pimpinan meminta rotasi, BERGERAK."]},
           { type: "callout", text: "⚔️ **KOORDINASI MEMENANGKAN {swordland}**" }
         ]
       },
@@ -5772,60 +5267,44 @@ const GUIDES = {
               belltower: "-50% времени захвата зданий"
             }
           },
-          { type: "img", src: "figures/NEXUS_SwordlanShowdown_Map.jpeg", alt: "Assigned zones" },
+          { type: "img", src: "figures/swordland-priority-map.webp", alt: "Assigned zones" },
            
-          { type: "h", text: "НАЗНАЧЕННЫЕ ЗОНЫ" },
-          { type: "p", text: "Офицеры R4 распределяют команды и зоны к каждой битве по тем, кто записался; ориентируйтесь на объявление к этой битве." },
-          { type: "p", text: "В зависимости от ситуации может потребоваться ротация — всегда следите за чатом отряда." },
-          { type: "p", text: "Оставайтесь в назначенной зоне, если офицеры не скажут перемещаться." },
-          { type: "zones", labels: {
-            purple: "🟣 Фиолетовая зона — {belltower} / {mercenary}",
-            blue: "🔵 Синяя зона — {sanctumNW} / {abbey}",
-            yellow: "🟡 Жёлтая зона — {stables} / {abbey}",
-            green: "🟢 Зелёная зона — {sanctumSE} / {abbey}",
-            center: "⚪ Центр"
-          }},
-          { type: "img", src: "figures/assigned_zone.webp", alt: "Assigned zones" },
+          {"type":"sub","text":"Приоритет зданий"},
+          {"type":"list","items":["**Обязательно удерживать:** #7 {swordshrine}, #3.1 {sanctumNW}, #3.2 {sanctumSE}","**С эффектом:** #2 {belltower} (время захвата 3:00 → 1:30; если её отняли, сразу вернуть), #1 {stables} (перезарядка бесплатного телепорта 10 → 5 мин), #6 {reformation} (урон +15%, получаемый урон −15%, ещё не проверено), #5 {mercenary}","**Дополнительно:** {abbey} #4.1 (команда {sanctumNW}), #4.2 (команда {stables}), #4.3 (команда {sanctumSE}), #4.4 (команда {belltower})","**Сбор:** {undercellar} появляются двумя волнами, на 15-й и на 20-й минуте. Сбор тоже даёт очки"]},
+          {"type":"callout","text":"**После 15 минут (открываются #7, #5 и #6):** #7, #3.1 и #3.2 держим всегда. Если отняли #2, сразу вернуть. #1, #6 и #5 берём, когда можем. Никогда не отдавайте ключевое здание ради #4.x."},
+
+          {"type":"h","text":"КОМАНДЫ"},
+          {"type":"p","text":"R4 распределяют команды и роли на каждую битву по тем, кто записался, — действует объявление этой битвы."},
+          {"type":"p","text":"Действуйте в той команде и роли, которые вам дали. Не меняйте позицию без указания руководства."},
+          {"type":"p","text":"В зависимости от ситуации может потребоваться ротация — всегда следите за чатом отряда."},
+          {"type":"list","items":["**#2 {belltower}** · #5 {mercenary} · #4.4 {abbey}","**#1 {stables}** · #6 {reformation} · #4.2 {abbey}","**#3.1 {sanctumNW}** · #4.1 {abbey}","**#3.2 {sanctumSE}** · #4.3 {abbey}","**#7 {swordshrine}**"]},
 
           { type: "h", text: "РОЛИ И ОБЯЗАННОСТИ" },
-          { type: "p", text: "К каждой битве R4 распределяют роли по тем, кто записался, и по силе. Обычно их три: **атакующие, защитники и поддержка/присоединяющиеся**; кто куда идёт — в объявлении к этой битве." },
+          {"type":"p","text":"На каждую битву R4 распределяют роли по тем, кто записался, и по силе: **Атакующие, Защитники и Участники рейдов**, а также Разведчик и координатор. Кто что делает, указано в объявлении этой битвы."},
 
-          { type: "sub", text: "⚔️ 1) АТАКУЮЩИЕ" },
-          { type: "p", text: "**Кто:** наши сильнейшие игроки. Имеют много продвинутых телепортов." },
-          { type: "p", text: "**Ваша задача:**" },
-          { type: "list", items: [
-            "Телепортироваться в назначенную зону и к назначенному зданию",
-            "Захватывать приоритетные здания",
-            "В одиночку атаковать уязвимые вражеские замки",
-            "Возглавлять важные рейды",
-            "Переходить к следующей цели, как только защитник принимает здание",
-            "Когда враги телепортируются рядом с вашим зданием, атаковать более слабые или открытые замки"
-          ]},
-
-          { type: "sub", text: "🛡️ 2) ЗАЩИТНИКИ" },
-          { type: "p", text: "**Кто:** следующие по силе игроки с хорошей вместимостью для рейдов и гарнизона." },
-          { type: "p", text: "**Ваша задача:**" },
-          { type: "list", items: [
-            "Следовать за назначенными атакующими (зона)",
-            "Когда атакующий захватил здание, принять гарнизон и при необходимости звать подкрепление",
-            "Усиливать находящиеся под угрозой цели",
-            "Освобождать атакующих, чтобы они могли идти к следующей цели"
-          ]},
-
-          { type: "sub", text: "🤝 3) ПОДДЕРЖКА / ПРИСОЕДИНЯЮЩИЕСЯ" },
-          { type: "p", text: "**Кто:** как правило, участники с меньшей силой и те, кто присоединяется к рейдам." },
-          { type: "p", text: "**Ваша задача:**" },
-          { type: "list", items: [
-            "**Обязательно** присоединяться к рейдам назначенных защитников",
-            "Усиливать захваченные здания",
-            "По запросу отправлять подкрепление ускоренным маршем",
-            "Находиться в **безопасной зоне**, когда вы не нужны в другом месте или находитесь дальше от досягаемости врага"
-          ]},
-          { type: "callout", text: "**ВАЖНО:** если враг атакует одно из захваченных нами зданий и контроль переходит к нему, **немедленно телепортируйтесь рядом или отправьте ускоренный марш** и соберите разбросанные {arsenal} раньше врага." },
-          { type: "list", items: [
-            "**Через 20 минут после начала битвы** появляются {undercellar}. Отправьте свободные войска собирать их ради дополнительных очков.",
-            "Не оставляйте марши без дела."
-          ]},
+          {"type":"sub","text":"⚔️ 1) АТАКУЮЩИЕ (большинство также Танки)"},
+          {"type":"p","text":"**Главная задача**"},
+          {"type":"list","items":["Берите вражеские здания, передавайте их Защитникам, идите к следующему","4 Танка: когда вас зовут к зданию, соберитесь вокруг него и вступайте в рейды друг друга; при необходимости двойной рейд","Лидер Танков сначала разведывает, затем решает: одиночная атака, рейд или двойной рейд","После захвата сразу соберите {arsenal} и ждите следующую цель"]},
+          {"type":"p","text":"**Перед битвой**"},
+          {"type":"list","items":["Свой атакующий отряд 50:20:30: лучшие герои, лучшее снаряжение, 3 героя","Свой защитный отряд 60:20:20","Для вступления в рейды: {amane} первым + 2 любых героя, 50:20:30; и {chenko} первым + 2 любых героя, 50:20:30","Остальные 2 героя могут быть любыми: они нужны только чтобы увеличить вместимость отряда","Усиления: держите усиления 20% наготове. Включайте после того, как станет известен соперник, если нужно","Навыки питомцев: все включить"]},
+          {"type":"p","text":"**Внимание**"},
+          {"type":"list","items":["Телепортируйтесь немного в стороне от здания и рассредоточьтесь вокруг него с другими Танками","Когда рейд вот-вот ударит, скажите всем приготовиться собирать {arsenal}","Нет приказа — не двигаться. Нет следующей цели: оставайтесь и усиливайте","Танки не входят в гарнизон, если не сказано, или только в самом конце"]},
+          {"type":"sub","text":"🛡️ 2) ЗАЩИТНИКИ (капитаны гарнизона)"},
+          {"type":"p","text":"**Главная задача**"},
+          {"type":"list","items":["Следуйте за назначенным вам Атакующим и вступайте в его атакующие рейды как можно чаще","Когда здание взято, сразу входите защитным отрядом и держите, пока кто-нибудь не сменит","Не попали в рейд: ждите рядом и входите в момент, когда здание меняет владельца"]},
+          {"type":"p","text":"**Перед битвой**"},
+          {"type":"list","items":["Свой защитный отряд 60:20:20: лучшие герои, лучшее снаряжение, 3 героя","Для вступления в рейды: 1 атакующий отряд, {chenko} первым + 2 любых героя, 50:20:30","Для вступления в рейды: минимум 2 защитных отряда, {howard} / {gordon} / {saul} первым + 2 любых героя, 60:20:20","Остальные 2 героя могут быть любыми: они нужны только чтобы увеличить вместимость отряда","Усиления: включите усиления 10% перед битвой (включая Контрразведку, около 14 400 {gems})","Навыки питомцев: все включить"]},
+          {"type":"p","text":"**Внимание**"},
+          {"type":"list","items":["**Никогда не телепортируйтесь прочь** (ваши войска в здании исчезнут). Чтобы собрать {arsenal}, отправьте отряд","Не пытайтесь вернуть здание в одиночку","Не покидайте здание ради убийств","Лишние защитные отряды могут усилить соседние здания","Если здание отняли: сообщите, какое → соберите {arsenal} → следите за теми, что ещё держите → вступите в рейд, чтобы вернуть → сразу снова в гарнизон"]},
+          {"type":"sub","text":"🤝 3) УЧАСТНИКИ РЕЙДОВ"},
+          {"type":"p","text":"**Главная задача**"},
+          {"type":"list","items":["В своей команде держитесь рядом с Защитниками и вступайте в как можно больше рейдов","Когда здание взято, войдите в гарнизон защитным отрядом как подкрепление","Когда здание вашей команды меняет владельца (взяли мы или враг), идите и собирайте {arsenal}","Когда появляются {undercellar}, координаты публикуют в чате отряда: идите и собирайте"]},
+          {"type":"p","text":"**Перед битвой**"},
+          {"type":"list","items":["Лучшие герои и снаряжение не нужны","2 атакующих отряда: {amane} первым + 2 любых героя / {chenko} первым + 2 любых героя, 50:20:30","3 защитных отряда: {howard} / {gordon} / {saul} первым + 2 любых героя, 60:20:20","Остальные 2 героя могут быть любыми: они нужны только чтобы увеличить вместимость отряда","Усиления: включите 10% Вместимости отправления перед битвой (2 000 {gems})","Навыки питомцев: включить"]},
+          {"type":"p","text":"**Внимание**"},
+          {"type":"list","items":["Не покидайте здание, где вы в гарнизоне, пока кто-нибудь не сменит или вам не скажут","Лишние защитные отряды могут усилить соседние здания","Сохраните отряды до битвы. Не меняйте их во время битвы"]},
+          {"type":"sub","text":"🔭 РАЗВЕДЧИК И КООРДИНАТОР"},
+          {"type":"list","items":["Найдите следующую цель и сообщите лидеру Танков","Скажите, какое {abbey} брать, и отправьте Танков помочь","Следите, в каком здании накопилось достаточно {arsenal}","Следите за появлением {undercellar} и публикуйте координаты","Следите, когда ударят наши и вражеские рейды, и говорите тем, кто рядом, приготовиться к сбору"]},
 
           { type: "h", text: "ПЕРЕД БИТВОЙ" },
           { type: "list", items: [
@@ -5840,63 +5319,18 @@ const GUIDES = {
 
           { type: "h", text: "ХРОНОЛОГИЯ БИТВЫ" },
           { type: "timeline", items: [
-            { time: "0:00–15:00", title: "ОТКРЫТИЕ", groups: [
-              { title: "Немедленно захватить", lines: ["**#4 {belltower}**", "**#7 {stables}**"] },
-              { title: "Бороться за", lines: ["**#8 {sanctumNW}**", "**#10 {sanctumSE}**"] },
-              { title: "", lines: [
-                "Захватывайте {abbeyPl}, когда это удобно, но не жертвуйте ради них основными целями.",
-                "**14:30** — сильнейшие игроки готовятся к центру."
-              ]}
-            ]},
-            { time: "15:00", title: "ОТКРЫВАЮТСЯ СИЛЬНЫЕ ЗДАНИЯ", lines: [
-              "**#1 {swordshrine}**, **#2 {mercenary}**, **#3 {reformation}**",
-              "Офицеры объявят приоритеты в зависимости от ситуации."
-            ], groups: [
-              { title: "⭐ {swordshrine}", lines: [
-                "Сильнейшие атакующие/защитники телепортируются к центру (не все)",
-                "Захватите {swordshrine}",
-                "После захвата сильный защитник удерживает гарнизон",
-                "Поддержка/присоединяющиеся должны ускоренным маршем отправлять подкрепление"
-              ]}
-            ], warn: "⚠️ Участники в гарнизоне: не покидайте свое здание ради {swordshrineG}, если офицеры не скажут иначе. Продолжайте защищать {sanctumPl} и другие важные здания." },
-            { time: "15:00–45:00", title: "💪 ФАЗА КОНТРОЛЯ", lines: [
-              "Главная цель: **удерживать {swordshrine} + {sanctumNW} + {sanctumSE}**",
-              "Сохранять полезный контроль: {belltower} / {stables}",
-              "Использовать бонус {reformationG} в крупных столкновениях",
-              "Использовать {mercenary}, чтобы давить на вражеские здания",
-              "Собирать разбросанные {arsenal} после КАЖДОЙ смены владельца здания",
-              "Усиливать ослабленные гарнизоны"
-            ]},
-            { time: "20:00–60:00", title: "⛏️ {undercellar}", lines: [
-              "Начинают появляться {undercellar}.",
-              "Игроки поддержки и все, у кого есть свободные марши, должны собирать их ради дополнительных очков.",
-              "**Не бросайте критически важную оборону или рейд только ради того, чтобы собирать.**"
-            ]},
-            { time: "ПОСЛЕДНИЕ 15 МИНУТ", title: "🏁 ФИНАЛ", groups: [
-              { title: "ЕСЛИ МЫ ВПЕРЕДИ", lines: ["Защищайте {swordshrine} и {sanctumPl}", "Усиливайте здания, накапливающие очки", "Избегайте лишнего PvP", "Сразу возвращайте разбросанные {arsenal}", "Не рискуйте без необходимости"] },
-              { title: "ЕСЛИ МЫ ПОЗАДИ", lines: ["Давите на основные здания врага", "Используйте {mercenary} перед скоординированными атаками", "Концентрируйте рейды вместо беспорядочных атак", "Нацельтесь на ценные здания, удерживаемые врагом", "Собирайте каждое упавшее очко после успешной смены владельца"] }
-            ], warn: "**Последние 5 минут: очки > убийства.**" }
+            {"time":"0:00–15:00","title":"НАЧАЛО","groups":[{"title":"Атакующие / Танки","lines":["Взять **#2 {belltower}**, **#1 {stables}**, **#3.1 {sanctumNW}**, **#3.2 {sanctumSE}**"]},{"title":"Защитники","lines":["Вступить в атакующий рейд, после захвата войти в гарнизон"]},{"title":"Команды #2 / #1","lines":["Держать #2 / держать #1"]}]},
+            {"time":"15:00","title":"ОТКРЫВАЮТСЯ #7, #5 И #6","lines":["Атакующие / Танки: взять **#7 {swordshrine}**","Команды #2 / #1: взять **#5 {mercenary}** / **#6 {reformation}**","{undercellar}: 1-я волна в 15:00, 2-я волна в 20:00"]},
+            {"time":"15:00–45:00","title":"💪 СЕРЕДИНА","groups":[{"title":"Атакующие / Танки","lines":["Двигаться по приказу. Брать здания и передавать их Защитникам"]},{"title":"Защитники","lines":["Держать #7, #3.1 и #3.2. Если отняли #2, вернуть"]},{"title":"Команды #2 / #1","lines":["Держать и взять {abbey} своей команды: #4.4 / #4.2"]}]},
+            {"time":"0:00–60:00","title":"ВСЮ БИТВУ","groups":[{"title":"Участники рейдов","lines":["Вступать в рейды → входить в гарнизон защитным отрядом → собирать {arsenal}, когда здание меняет владельца"]},{"title":"Разведчик и координатор","lines":["Искать следующую цель · следить за {arsenal} · публиковать координаты {undercellar} · следить за временем удара рейдов"]}]},
+            {"time":"45:00–55:00","title":"КОНЕЦ","groups":[{"title":"ЕСЛИ МЫ ВПЕРЕДИ","lines":["Атакующие / Танки: только хорошие цели"]},{"title":"ЕСЛИ МЫ ПОЗАДИ","lines":["Атакующие / Танки: бить по их лучшим зданиям"]},{"title":"Защитники","lines":["Держать #7, #3.1 и #3.2"]}]},
+            {"time":"55:00–60:00","title":"🏁 ПОСЛЕДНИЕ 5 МИНУТ","lines":["Удерживать очки и собирать {arsenal}","Ключевые здания важнее убийств"]},
           ]},
 
           { type: "h", text: "ИТОГ" },
-          { type: "p", text: "Участники делятся на 3 функции и получают зону:" },
-          { type: "list", items: [
-            "**АТАКУЮЩИЕ** → ЗАХВАТ + ДАВЛЕНИЕ",
-            "**ЗАЩИТНИКИ** → УДЕРЖАНИЕ + ЗАЩИТА",
-            "**ПОДДЕРЖКА** → ПОДКРЕПЛЕНИЕ + РЕЙД + {arsenal} + {undercellar}"
-          ]},
-          { type: "list", items: [
-            "Следуйте назначенной зоне и роли.",
-            "Следите за чатом отряда.",
-            "Цели > случайные убийства.",
-            "Атакующие захватывают — защитники удерживают — поддержка усиливает.",
-            "Никогда не оставляйте полезные марши без дела.",
-            "Сразу собирайте разбросанные {arsenal}.",
-            "Собирайте {undercellar} свободными маршами.",
-            "Защищайте {swordshrine} + {sanctumPl}.",
-            "Не бросайте основные здания ради {abbeyG} или убийств.",
-            "Если офицеры объявляют ротацию — ДВИГАЙТЕСЬ."
-          ]},
+          {"type":"p","text":"У каждого есть команда и одна из трёх ролей:"},
+          {"type":"list","items":["**АТАКУЮЩИЕ** → БРАТЬ + ДАВИТЬ","**ЗАЩИТНИКИ** → ДЕРЖАТЬ + ЗАЩИЩАТЬ","**УЧАСТНИКИ РЕЙДОВ** → УСИЛИВАТЬ + РЕЙД + СОБИРАТЬ {arsenal} + СБОР"]},
+          {"type":"list","items":["Следуйте назначенной команде и роли.","Следите за чатом отряда.","Цели важнее случайных убийств.","Атакующие берут — Защитники держат — Участники рейдов усиливают.","Не оставляйте полезные отряды без дела.","Сразу собирайте разбросанные {arsenal}.","Собирайте {undercellar} свободными отрядами.","Защищайте {swordshrine} + {sanctum}.","Не бросайте ключевые здания ради {abbey} или убийств.","Если руководство объявляет ротацию, ДВИГАЙТЕСЬ."]},
           { type: "callout", text: "⚔️ **КООРДИНАЦИЯ ПРИНОСИТ ПОБЕДУ В {swordlandP}**" }
         ]
       },
@@ -5939,60 +5373,44 @@ const GUIDES = {
               belltower: "ลดเวลาที่ใช้ในการยึดครองสิ่งปลูกสร้าง 50%"
             }
           },
-          { type: "img", src: "figures/NEXUS_SwordlanShowdown_Map.jpeg", alt: "Assigned zones" },
+          { type: "img", src: "figures/swordland-priority-map.webp", alt: "Assigned zones" },
            
-          { type: "h", text: "โซนที่กำหนด" },
-          { type: "p", text: "R4 จะจัดกลุ่มและโซนในแต่ละครั้งตามคนที่ลงชื่อ โดยยึดตามประกาศของการสู้รบครั้งนั้น" },
-          { type: "p", text: "อาจต้องสลับหมุนเวียนตามสถานการณ์ — ติดตามแชททีมเพื่อดูรายละเอียดเสมอ" },
-          { type: "p", text: "อยู่ในโซนที่ได้รับมอบหมาย เว้นแต่ผู้บริหารสั่งให้ย้าย" },
-          { type: "zones", labels: {
-            purple: "🟣 โซนม่วง — {belltower} / {mercenary}",
-            blue: "🔵 โซนน้ำเงิน — {sanctumNW} / {abbey}",
-            yellow: "🟡 โซนเหลือง — {stables} / {abbey}",
-            green: "🟢 โซนเขียว — {sanctumSE} / {abbey}",
-            center: "⚪ ศูนย์กลาง"
-          }},
-          { type: "img", src: "figures/assigned_zone.webp", alt: "Assigned zones" },
+          {"type":"sub","text":"ลำดับความสำคัญของสิ่งปลูกสร้าง"},
+          {"type":"list","items":["**ต้องยึดไว้ให้ได้:** #7 {swordshrine}, #3.1 {sanctumNW}, #3.2 {sanctumSE}","**มีเอฟเฟกต์:** #2 {belltower} (เวลายึด 3:00 → 1:30 ถ้าถูกแย่งไปให้ยึดคืนทันที), #1 {stables} (คูลดาวน์เทเลพอร์ตฟรี 10 → 5 นาที), #6 {reformation} (ความเสียหาย +15% ความเสียหายที่ได้รับ −15% ยังไม่ได้ตรวจสอบ), #5 {mercenary}","**เสริม:** {abbey} #4.1 (ทีม {sanctumNW}), #4.2 (ทีม {stables}), #4.3 (ทีม {sanctumSE}), #4.4 (ทีม {belltower})","**เก็บรวบรวม:** {undercellar} จะปรากฏสองระลอก ที่นาทีที่ 15 และนาทีที่ 20 การเก็บรวบรวมก็ได้คะแนนด้วย"]},
+          {"type":"callout","text":"**หลัง 15 นาที (#7, #5 และ #6 เปิด):** เราต้องยึด #7, #3.1 และ #3.2 ไว้เสมอ ถ้า #2 ถูกแย่งไปให้ยึดคืนทันที ยึด #1, #6 และ #5 เมื่อทำได้ อย่าทิ้งสิ่งปลูกสร้างหลักเพื่อ #4.x"},
+
+          {"type":"h","text":"ทีม"},
+          {"type":"p","text":"R4 จะจัดทีมและบทบาทในแต่ละการต่อสู้ตามผู้ที่ลงชื่อ — ให้ยึดตามประกาศของการต่อสู้ครั้งนั้น"},
+          {"type":"p","text":"ทำตามทีมและบทบาทที่คุณได้รับ อย่าเปลี่ยนตำแหน่งเองเว้นแต่ผู้นำสั่ง"},
+          {"type":"p","text":"อาจต้องสลับหมุนเวียนตามสถานการณ์ — ติดตามแชททีมอยู่เสมอ"},
+          {"type":"list","items":["**#2 {belltower}** · #5 {mercenary} · #4.4 {abbey}","**#1 {stables}** · #6 {reformation} · #4.2 {abbey}","**#3.1 {sanctumNW}** · #4.1 {abbey}","**#3.2 {sanctumSE}** · #4.3 {abbey}","**#7 {swordshrine}**"]},
 
           { type: "h", text: "บทบาทและหน้าที่" },
-          { type: "p", text: "ในแต่ละครั้ง R4 จะแบ่งหน้าที่ตามคนที่ลงชื่อและพลัง ปกติมี 3 หน้าที่: **หน่วยบุก หน่วยรับ และหน่วยสนับสนุน/ผู้เข้าร่วมระดมพล** ใครอยู่ตรงไหนดูได้จากประกาศของการสู้รบครั้งนั้น" },
+          {"type":"p","text":"ในแต่ละการต่อสู้ R4 จะจัดบทบาทตามผู้ที่ลงชื่อและพลัง: **ผู้โจมตี ผู้ป้องกัน และผู้ร่วมระดมพล** รวมถึงผู้สอดแนมและผู้ประสานงาน ใครทำอะไรดูได้ในประกาศของการต่อสู้ครั้งนั้น"},
 
-          { type: "sub", text: "⚔️ 1) หน่วยบุก" },
-          { type: "p", text: "**ใคร:** ผู้เล่นที่แข็งแกร่งที่สุดของเรา มีการย้ายถิ่นฐานขั้นสูงเพียงพอ" },
-          { type: "p", text: "**หน้าที่ของคุณ:**" },
-          { type: "list", items: [
-            "ย้ายถิ่นฐานไปยังโซนและสิ่งปลูกสร้างที่ได้รับมอบหมาย",
-            "ยึดครองสิ่งปลูกสร้างที่มีความสำคัญสูง",
-            "โจมตีปราสาทศัตรูที่อ่อนแอเดี่ยว ๆ",
-            "นำทีมระดมพลที่สำคัญ",
-            "ไปยังเป้าหมายถัดไปเมื่อหน่วยรับเข้ามารับช่วง",
-            "เมื่อศัตรูย้ายถิ่นฐานมาใกล้สิ่งปลูกสร้างของคุณ ให้เล็งปราสาทที่อ่อนแอหรือไร้การป้องกัน"
-          ]},
-
-          { type: "sub", text: "🛡️ 2) หน่วยรับ" },
-          { type: "p", text: "**ใคร:** ผู้เล่นที่แข็งแกร่งรองลงมา มีความจุทีมระดมพล/กองรักษาการณ์ที่ดี" },
-          { type: "p", text: "**หน้าที่ของคุณ:**" },
-          { type: "list", items: [
-            "ตามหน่วยบุกที่ได้รับมอบหมาย (โซน)",
-            "เมื่อหน่วยบุกยึดสิ่งปลูกสร้างได้แล้ว ให้รับช่วงกองรักษาการณ์ และเรียกกำลังเสริมหากจำเป็น",
-            "เสริมกำลังเป้าหมายที่ถูกคุกคาม",
-            "ปล่อยให้หน่วยบุกเป็นอิสระเพื่อไปยังเป้าหมายถัดไป"
-          ]},
-
-          { type: "sub", text: "🤝 3) หน่วยสนับสนุน / ผู้เข้าร่วมระดมพล" },
-          { type: "p", text: "**ใคร:** โดยทั่วไปคือสมาชิกที่มีพลังต่ำกว่าและผู้เข้าร่วมระดมพล" },
-          { type: "p", text: "**หน้าที่ของคุณ:**" },
-          { type: "list", items: [
-            "**ต้อง**เข้าร่วมทีมระดมพลของหน่วยรับที่ได้รับมอบหมาย",
-            "เสริมกำลังสิ่งปลูกสร้างที่ยึดได้",
-            "ส่งกำลังเสริมด้วยการเดินทัพเร่งเมื่อถูกร้องขอ",
-            "ปฏิบัติการจาก **เขตปลอดภัย** เมื่อไม่ได้เป็นที่ต้องการที่อื่น หรืออยู่ไกลจากระยะของศัตรู"
-          ]},
-          { type: "callout", text: "**สำคัญ:** หากศัตรูโจมตีสิ่งปลูกสร้างที่เรายึดไว้และการควบคุมตกเป็นของศัตรู **ให้ย้ายถิ่นฐานไปใกล้ ๆ หรือเดินทัพเร่งทันที** และเก็บ {arsenal} ที่กระจัดกระจายก่อนพวกเขา" },
-          { type: "list", items: [
-            "**เมื่อการสู้รบผ่านไป 20 นาที** {undercellar} จะปรากฏขึ้น ส่งกองกำลังที่ว่างไปเก็บเพื่อรับคะแนนเพิ่ม",
-            "อย่าปล่อยให้การเดินทัพว่างเปล่า"
-          ]},
+          {"type":"sub","text":"⚔️ 1) ผู้โจมตี (ส่วนใหญ่เป็นแทงค์ด้วย)"},
+          {"type":"p","text":"**หน้าที่หลัก**"},
+          {"type":"list","items":["ยึดสิ่งปลูกสร้างของศัตรู ส่งต่อให้ผู้ป้องกัน แล้วไปยังจุดต่อไป","แทงค์ 4 คน: เมื่อถูกเรียกไปที่สิ่งปลูกสร้างใด ให้รวมตัวรอบ ๆ และเข้าร่วมทีมระดมพลของกันและกัน ระดมพลซ้อนสองทีมถ้าจำเป็น","หัวหน้าแทงค์สอดแนมก่อน แล้วจึงตัดสินใจ: โจมตีเดี่ยว ระดมพล หรือระดมพลซ้อนสองทีม","หลังยึดได้ ให้เก็บ{arsenal}ทันทีและรอเป้าหมายถัดไป"]},
+          {"type":"p","text":"**ก่อนการต่อสู้**"},
+          {"type":"list","items":["ทัพโจมตีของตัวเอง 50:20:30: ฮีโร่ที่ดีที่สุด อุปกรณ์ที่ดีที่สุด ฮีโร่ 3 ตัว","ทัพป้องกันของตัวเอง 60:20:20","สำหรับเข้าร่วมทีมระดมพล: {amane} เป็นตัวแรก + ฮีโร่ใดก็ได้ 2 ตัว 50:20:30 และ {chenko} เป็นตัวแรก + ฮีโร่ใดก็ได้ 2 ตัว 50:20:30","ฮีโร่อีก 2 ตัวจะเป็นใครก็ได้ มีไว้เพื่อเพิ่มความจุของทัพเท่านั้น","บัฟ: เตรียมบัฟ 20% ไว้ เปิดหลังรู้คู่ต่อสู้แล้ว ถ้าจำเป็น","ทักษะของสัตว์เลี้ยง: เปิดทั้งหมด"]},
+          {"type":"p","text":"**ข้อควรระวัง**"},
+          {"type":"list","items":["เทเลพอร์ตไปห่างจากสิ่งปลูกสร้างเล็กน้อย และกระจายรอบ ๆ กับแทงค์คนอื่น","เมื่อทีมระดมพลใกล้จะถึง ให้บอกทุกคนเตรียมเก็บ{arsenal}","ไม่มีคำสั่งอย่าเคลื่อนที่ ไม่มีเป้าหมายถัดไป: อยู่ที่เดิมและส่งกำลังเสริม","แทงค์ไม่เข้าคุ้มกัน เว้นแต่ได้รับคำสั่ง หรือในช่วงท้ายสุด"]},
+          {"type":"sub","text":"🛡️ 2) ผู้ป้องกัน (หัวหน้ากองคุ้มกัน)"},
+          {"type":"p","text":"**หน้าที่หลัก**"},
+          {"type":"list","items":["ตามผู้โจมตีที่ได้รับมอบหมาย และเข้าร่วมทีมระดมพลโจมตีของเขาให้มากที่สุด","เมื่อยึดสิ่งปลูกสร้างได้ ให้เข้าไปทันทีด้วยทัพป้องกัน และยึดไว้จนกว่าจะมีคนมารับช่วง","เข้าร่วมทีมระดมพลไม่ได้: รออยู่ใกล้ ๆ และเข้าไปทันทีที่สิ่งปลูกสร้างเปลี่ยนมือ"]},
+          {"type":"p","text":"**ก่อนการต่อสู้**"},
+          {"type":"list","items":["ทัพป้องกันของตัวเอง 60:20:20: ฮีโร่ที่ดีที่สุด อุปกรณ์ที่ดีที่สุด ฮีโร่ 3 ตัว","สำหรับเข้าร่วมทีมระดมพล: ทัพโจมตี 1 ทัพ {chenko} เป็นตัวแรก + ฮีโร่ใดก็ได้ 2 ตัว 50:20:30","สำหรับเข้าร่วมทีมระดมพล: ทัพป้องกันอย่างน้อย 2 ทัพ {howard} / {gordon} / {saul} เป็นตัวแรก + ฮีโร่ใดก็ได้ 2 ตัว 60:20:20","ฮีโร่อีก 2 ตัวจะเป็นใครก็ได้ มีไว้เพื่อเพิ่มความจุของทัพเท่านั้น","บัฟ: เปิดบัฟ 10% ก่อนการต่อสู้ (รวมหน่วยป้องกันพิเศษ ประมาณ 14,400 {gems})","ทักษะของสัตว์เลี้ยง: เปิดทั้งหมด"]},
+          {"type":"p","text":"**ข้อควรระวัง**"},
+          {"type":"list","items":["**ห้ามเทเลพอร์ตออกไปเด็ดขาด** (กองทหารของคุณในสิ่งปลูกสร้างจะหายไป) ถ้าจะเก็บ{arsenal}ให้ส่งทัพไป","อย่าพยายามยึดสิ่งปลูกสร้างคืนคนเดียว","อย่าทิ้งสิ่งปลูกสร้างเพื่อไล่ล่าคิล","ทัพป้องกันที่เหลือสามารถไปเสริมสิ่งปลูกสร้างใกล้เคียงได้","ถ้าสิ่งปลูกสร้างถูกแย่งไป: รายงานว่าเป็นที่ใด → เก็บ{arsenal} → ดูแลที่ที่ยังยึดอยู่ → เข้าร่วมทีมระดมพลเพื่อยึดคืน → เข้าคุ้มกันอีกครั้งทันที"]},
+          {"type":"sub","text":"🤝 3) ผู้ร่วมระดมพล"},
+          {"type":"p","text":"**หน้าที่หลัก**"},
+          {"type":"list","items":["ในทีมของคุณ ให้อยู่ใกล้ผู้ป้องกันและเข้าร่วมทีมระดมพลให้มากที่สุด","เมื่อยึดสิ่งปลูกสร้างได้ ให้ส่งทัพป้องกันเข้าคุ้มกันเป็นกำลังเสริม","เมื่อสิ่งปลูกสร้างของทีมคุณเปลี่ยนมือ (เรายึดได้หรือศัตรูยึดไป) ให้ไปเก็บ{arsenal}","เมื่อ{undercellar}ปรากฏ พิกัดจะถูกโพสต์ในแชททีม: ไปเก็บรวบรวม"]},
+          {"type":"p","text":"**ก่อนการต่อสู้**"},
+          {"type":"list","items":["ไม่จำเป็นต้องใช้ฮีโร่หรืออุปกรณ์ที่ดีที่สุด","ทัพโจมตี 2 ทัพ: {amane} เป็นตัวแรก + ฮีโร่ใดก็ได้ 2 ตัว / {chenko} เป็นตัวแรก + ฮีโร่ใดก็ได้ 2 ตัว 50:20:30","ทัพป้องกัน 3 ทัพ: {howard} / {gordon} / {saul} เป็นตัวแรก + ฮีโร่ใดก็ได้ 2 ตัว 60:20:20","ฮีโร่อีก 2 ตัวจะเป็นใครก็ได้ มีไว้เพื่อเพิ่มความจุของทัพเท่านั้น","บัฟ: เปิดความจุการส่งออก 10% ก่อนการต่อสู้ (2,000 {gems})","ทักษะของสัตว์เลี้ยง: เปิด"]},
+          {"type":"p","text":"**ข้อควรระวัง**"},
+          {"type":"list","items":["อย่าออกจากสิ่งปลูกสร้างที่คุณคุ้มกันอยู่ จนกว่าจะมีคนมารับช่วงหรือได้รับคำสั่ง","ทัพป้องกันที่เหลือสามารถไปเสริมสิ่งปลูกสร้างใกล้เคียงได้","บันทึกทัพไว้ก่อนการต่อสู้ อย่าเปลี่ยนระหว่างการต่อสู้"]},
+          {"type":"sub","text":"🔭 ผู้สอดแนมและผู้ประสานงาน"},
+          {"type":"list","items":["หาเป้าหมายถัดไปและบอกหัวหน้าแทงค์","บอกว่าจะยึด{abbey}แห่งใด และส่งแทงค์ไปช่วย","คอยดูว่าสิ่งปลูกสร้างใดสะสม{arsenal}ได้มากพอแล้ว","คอยดูการปรากฏของ{undercellar}และโพสต์พิกัด","คอยดูว่าทีมระดมพลของเราและของศัตรูจะถึงเมื่อใด และบอกคนที่อยู่ใกล้ให้เตรียมเก็บ"]},
 
           { type: "h", text: "ก่อนการสู้รบ" },
           { type: "list", items: [
@@ -6007,63 +5425,18 @@ const GUIDES = {
 
           { type: "h", text: "ไทม์ไลน์การสู้รบ" },
           { type: "timeline", items: [
-            { time: "0:00–15:00", title: "เปิดฉาก", groups: [
-              { title: "ยึดให้ได้ทันที", lines: ["**#4 {belltower}**", "**#7 {stables}**"] },
-              { title: "ช่วงชิง", lines: ["**#8 {sanctumNW}**", "**#10 {sanctumSE}**"] },
-              { title: "", lines: [
-                "ยึด {abbey} เมื่อสะดวก แต่อย่าเสียเป้าหมายหลักเพื่อมัน",
-                "**14:30** ผู้เล่นที่แข็งแกร่งที่สุดเตรียมตัวไปยังศูนย์กลาง"
-              ]}
-            ]},
-            { time: "15:00", title: "สิ่งปลูกสร้างทรงพลังเปิด", lines: [
-              "**#1 {swordshrine}**, **#2 {mercenary}**, **#3 {reformation}**",
-              "ผู้บริหารจะประกาศลำดับความสำคัญตามสถานการณ์การสู้รบ"
-            ], groups: [
-              { title: "⭐ {swordshrine}", lines: [
-                "หน่วยบุก/หน่วยรับที่แข็งแกร่งที่สุดย้ายถิ่นฐานไปยังศูนย์กลาง (ไม่ใช่ทุกคน)",
-                "ยึดครอง {swordshrine}",
-                "เมื่อยึดได้แล้ว หน่วยรับที่แข็งแกร่งคนหนึ่งรักษากองรักษาการณ์",
-                "หน่วยสนับสนุน/ผู้เข้าร่วมต้องเดินทัพเร่งและส่งกำลังเสริม"
-              ]}
-            ], warn: "⚠️ สมาชิกที่ประจำกองรักษาการณ์: อย่าทิ้งสิ่งปลูกสร้างของตนเพื่อ {swordshrine} เว้นแต่ผู้บริหารแนะนำ ปกป้อง {sanctum} และสิ่งปลูกสร้างสำคัญอื่น ๆ ต่อไป" },
-            { time: "15:00–45:00", title: "💪 ช่วงควบคุม", lines: [
-              "เป้าหมายหลัก: **รักษา {swordshrine} + {sanctumNW} + {sanctumSE}**",
-              "รักษาการควบคุม {belltower} / {stables} ที่เป็นประโยชน์",
-              "ใช้เอฟเฟกต์ของ {reformation} ในการปะทะครั้งใหญ่",
-              "ใช้ {mercenary} กดดันสิ่งปลูกสร้างของศัตรู",
-              "เก็บ {arsenal} ที่กระจัดกระจายหลังสิ่งปลูกสร้างเปลี่ยนมือ**ทุกครั้ง**",
-              "เสริมกำลังกองรักษาการณ์ที่อ่อนแอลง"
-            ]},
-            { time: "20:00–60:00", title: "⛏️ {undercellar}", lines: [
-              "{undercellar} เริ่มปรากฏขึ้น",
-              "หน่วยสนับสนุนและทุกคนที่มีการเดินทัพว่างควรไปเก็บเพื่อรับคะแนนเพิ่ม",
-              "**อย่าทิ้งการป้องกันหรือทีมระดมพลที่สำคัญเพียงเพื่อไปเก็บ**"
-            ]},
-            { time: "15 นาทีสุดท้าย", title: "🏁 ช่วงปิดท้าย", groups: [
-              { title: "หากเรานำอยู่", lines: ["ปกป้อง {swordshrine} และ {sanctum}", "เสริมกำลังสิ่งปลูกสร้างที่สะสมคะแนน", "หลีกเลี่ยง PvP ที่ไม่จำเป็น", "เก็บ {arsenal} ที่กระจัดกระจายคืนทันที", "อย่าเสี่ยงโดยไม่จำเป็น"] },
-              { title: "หากเราตามอยู่", lines: ["กดดันสิ่งปลูกสร้างหลักของศัตรู", "ใช้ {mercenary} ก่อนการโจมตีแบบประสานงาน", "รวมกำลังในทีมระดมพลแทนการโจมตีมั่ว", "เล็งสิ่งปลูกสร้างมูลค่าสูงที่ศัตรูยึดครอง", "เก็บทุกคะแนนที่ตกหลังเปลี่ยนมือสำเร็จ"] }
-            ], warn: "**5 นาทีสุดท้าย: คะแนน > การสังหาร**" }
+            {"time":"0:00–15:00","title":"เปิดฉาก","groups":[{"title":"ผู้โจมตี / แทงค์","lines":["ยึด **#2 {belltower}**, **#1 {stables}**, **#3.1 {sanctumNW}**, **#3.2 {sanctumSE}**"]},{"title":"ผู้ป้องกัน","lines":["เข้าร่วมทีมระดมพลโจมตี เข้าคุ้มกันเมื่อยึดสิ่งปลูกสร้างได้"]},{"title":"ทีม #2 / #1","lines":["ยึด #2 ไว้ / ยึด #1 ไว้"]}]},
+            {"time":"15:00","title":"#7, #5 และ #6 เปิด","lines":["ผู้โจมตี / แทงค์: ยึด **#7 {swordshrine}**","ทีม #2 / #1: ยึด **#5 {mercenary}** / **#6 {reformation}**","{undercellar}: ระลอกที่ 1 เวลา 15:00 ระลอกที่ 2 เวลา 20:00"]},
+            {"time":"15:00–45:00","title":"💪 ช่วงกลาง","groups":[{"title":"ผู้โจมตี / แทงค์","lines":["เคลื่อนที่ตามคำสั่ง ยึดสิ่งปลูกสร้างและส่งต่อให้ผู้ป้องกัน"]},{"title":"ผู้ป้องกัน","lines":["ยึด #7, #3.1 และ #3.2 ไว้ ถ้า #2 ถูกแย่งไปให้ยึดคืน"]},{"title":"ทีม #2 / #1","lines":["ยึดไว้ และยึด{abbey}ของทีมตัวเอง: #4.4 / #4.2"]}]},
+            {"time":"0:00–60:00","title":"ตลอดการต่อสู้","groups":[{"title":"ผู้ร่วมระดมพล","lines":["เข้าร่วมทีมระดมพล → เข้าคุ้มกันด้วยทัพป้องกัน → เก็บ{arsenal}เมื่อสิ่งปลูกสร้างเปลี่ยนมือ"]},{"title":"ผู้สอดแนมและผู้ประสานงาน","lines":["หาเป้าหมายถัดไป · คอยดู{arsenal} · โพสต์พิกัด{undercellar} · คอยดูเวลาที่ทีมระดมพลจะถึง"]}]},
+            {"time":"45:00–55:00","title":"ช่วงท้าย","groups":[{"title":"หากเรานำอยู่","lines":["ผู้โจมตี / แทงค์: เฉพาะเป้าหมายที่ดี"]},{"title":"หากเราตามอยู่","lines":["ผู้โจมตี / แทงค์: โจมตีสิ่งปลูกสร้างที่ดีที่สุดของศัตรู"]},{"title":"ผู้ป้องกัน","lines":["ยึด #7, #3.1 และ #3.2 ไว้"]}]},
+            {"time":"55:00–60:00","title":"🏁 5 นาทีสุดท้าย","lines":["รักษาคะแนนและเก็บ{arsenal}","สิ่งปลูกสร้างหลักสำคัญกว่าคิล"]},
           ]},
 
           { type: "h", text: "สรุป" },
-          { type: "p", text: "สมาชิกจะถูกแบ่งเป็น 3 หน้าที่และมอบหมายโซน:" },
-          { type: "list", items: [
-            "**หน่วยบุก** → ยึด + กดดัน",
-            "**หน่วยรับ** → รักษา + ปกป้อง",
-            "**หน่วยสนับสนุน** → เสริมกำลัง + ระดมพล + {arsenal} + {undercellar}"
-          ]},
-          { type: "list", items: [
-            "ทำตามโซนและบทบาทที่ได้รับมอบหมาย",
-            "ติดตามแชททีม",
-            "เป้าหมาย > การสังหารมั่ว ๆ",
-            "หน่วยบุกยึด — หน่วยรับรักษา — หน่วยสนับสนุนเสริมกำลัง",
-            "อย่าปล่อยให้การเดินทัพที่มีประโยชน์ว่างเปล่า",
-            "เก็บ {arsenal} ที่กระจัดกระจายทันที",
-            "เก็บ {undercellar} ด้วยการเดินทัพที่ว่าง",
-            "ปกป้อง {swordshrine} + {sanctum}",
-            "อย่าทิ้งสิ่งปลูกสร้างหลักเพื่อ {abbey} หรือการสังหาร",
-            "หากผู้บริหารเรียกสลับหมุนเวียน ให้ขยับทันที"
-          ]},
+          {"type":"p","text":"ทุกคนมีทีมหนึ่งทีมและหนึ่งในสามบทบาท:"},
+          {"type":"list","items":["**ผู้โจมตี** → ยึด + กดดัน","**ผู้ป้องกัน** → ยึดไว้ + ปกป้อง","**ผู้ร่วมระดมพล** → เสริมกำลัง + ระดมพล + เก็บ{arsenal} + เก็บรวบรวม"]},
+          {"type":"list","items":["ทำตามทีมและบทบาทที่ได้รับ","ติดตามแชททีม","เป้าหมายสำคัญกว่าการไล่ล่าคิล","ผู้โจมตียึด — ผู้ป้องกันยึดไว้ — ผู้ร่วมระดมพลเสริมกำลัง","อย่าปล่อยให้ทัพที่ใช้ได้อยู่ว่าง","เก็บ{arsenal}ที่กระจายอยู่ทันที","ใช้ทัพที่ว่างเก็บ{undercellar}","ปกป้อง{swordshrine} + {sanctum}","อย่าทิ้งสิ่งปลูกสร้างหลักเพื่อ{abbey}หรือคิล","ถ้าผู้นำสั่งให้หมุนเวียน ให้เคลื่อนที่ทันที"]},
           { type: "callout", text: "⚔️ **การประสานงานคือกุญแจสู่ชัยชนะใน {swordland}**" }
         ]
       },
@@ -6106,60 +5479,44 @@ const GUIDES = {
               belltower: "تقليل الوقت المطلوب للسيطرة على المباني بنسبة 50%"
             }
           },
-          { type: "img", src: "figures/NEXUS_SwordlanShowdown_Map.jpeg", alt: "Assigned zones" },
+          { type: "img", src: "figures/swordland-priority-map.webp", alt: "Assigned zones" },
            
-          { type: "h", text: "المناطق المخصصة" },
-          { type: "p", text: "يوزّع R4 المجموعات والمناطق في كل معركة بحسب المسجّلين، والمعتمد هو إعلان تلك المعركة." },
-          { type: "p", text: "قد يلزم التناوب بحسب ظروف المعركة — راقب دردشة الفرقة دائمًا لمعرفة التفاصيل." },
-          { type: "p", text: "ابقَ في منطقتك المخصصة ما لم تطلب منك القيادة الانتقال." },
-          { type: "zones", labels: {
-            purple: "🟣 المنطقة البنفسجية — {belltower} / {mercenary}",
-            blue: "🔵 المنطقة الزرقاء — {sanctumNW} / {abbey}",
-            yellow: "🟡 المنطقة الصفراء — {stables} / {abbey}",
-            green: "🟢 المنطقة الخضراء — {sanctumSE} / {abbey}",
-            center: "⚪ الوسط"
-          }},
-          { type: "img", src: "figures/assigned_zone.webp", alt: "Assigned zones" },
+          {"type":"sub","text":"أولوية المباني"},
+          {"type":"list","items":["**يجب الاحتفاظ بها:** #7 {swordshrine}، #3.1 {sanctumNW}، #3.2 {sanctumSE}","**لها تأثير:** #2 {belltower} (وقت الاستيلاء 3:00 → 1:30؛ إذا أُخذ فاستعده فورًا)، #1 {stables} (مدة انتظار الانتقال المجاني 10 → 5 دقائق)، #6 {reformation} (الضرر +15%، الضرر المتلقى −15%، لم يُتحقق منه بعد)، #5 {mercenary}","**إضافي:** {abbey} #4.1 (فريق {sanctumNW})، #4.2 (فريق {stables})، #4.3 (فريق {sanctumSE})، #4.4 (فريق {belltower})","**الجمع:** تظهر {undercellar} على موجتين، في الدقيقة 15 وفي الدقيقة 20. الجمع يعطي نقاطًا أيضًا"]},
+          {"type":"callout","text":"**بعد 15 دقيقة (تُفتح #7 و#5 و#6):** نحتفظ دائمًا بـ #7 و#3.1 و#3.2. إذا أُخذ #2 فاستعده فورًا. خذ #1 و#6 و#5 عندما نستطيع. لا تتخلَّ أبدًا عن مبنى أساسي من أجل #4.x."},
+
+          {"type":"h","text":"الفرق"},
+          {"type":"p","text":"يوزّع R4 الفرق والأدوار في كل معركة حسب من سجّل — المعتمد هو إعلان تلك المعركة."},
+          {"type":"p","text":"تصرّف ضمن الفريق والدور اللذين أُعطيا لك. لا تغيّر موقعك إلا إذا طلبت القيادة ذلك."},
+          {"type":"p","text":"قد يلزم التناوب بحسب ظروف المعركة — راقب دردشة الفرقة دائمًا."},
+          {"type":"list","items":["**#2 {belltower}** · #5 {mercenary} · #4.4 {abbey}","**#1 {stables}** · #6 {reformation} · #4.2 {abbey}","**#3.1 {sanctumNW}** · #4.1 {abbey}","**#3.2 {sanctumSE}** · #4.3 {abbey}","**#7 {swordshrine}**"]},
 
           { type: "h", text: "الأدوار والمسؤوليات" },
-          { type: "p", text: "في كل معركة يوزّع R4 الأدوار بحسب المسجّلين وقوتهم. المعتاد ثلاثة: **المقتحمون والحماة والدعم/المنضمون**، ومن يذهب إلى أين تجده في إعلان تلك المعركة." },
+          {"type":"p","text":"في كل معركة يوزّع R4 الأدوار حسب من سجّل وقوتهم: **المهاجمون والمدافعون والمنضمّون**، مع الاستطلاع والتنسيق. من يفعل ماذا مذكور في إعلان تلك المعركة."},
 
-          { type: "sub", text: "⚔️ 1) المقتحمون" },
-          { type: "p", text: "**من هم:** أقوى لاعبينا. لديهم الكثير من الناقلات المتقدمة." },
-          { type: "p", text: "**مهمتك:**" },
-          { type: "list", items: [
-            "الانتقال إلى منطقتك ومبناك المخصصين",
-            "السيطرة على المباني ذات الأولوية",
-            "مهاجمة قلاع العدو الضعيفة منفردًا",
-            "قيادة الحشود المهمة",
-            "الانتقال إلى الهدف التالي بمجرد أن يتولى أحد الحماة المبنى",
-            "عندما ينتقل الأعداء بالقرب من مبناك المخصص، استهدف القلاع الأضعف أو المكشوفة"
-          ]},
-
-          { type: "sub", text: "🛡️ 2) الحماة" },
-          { type: "p", text: "**من هم:** اللاعبون الأقوى بعدهم، ولديهم قدرة جيدة على الحشد والحامية." },
-          { type: "p", text: "**مهمتك:**" },
-          { type: "list", items: [
-            "اتبع المقتحمين المخصصين لك (المنطقة)",
-            "بعد أن يسيطر المقتحم على مبنى، تولَّ الحاميات واطلب التعزيزات عند الحاجة",
-            "عزّز الأهداف المهددة",
-            "حرّر المقتحمين ليتمكنوا من الانتقال إلى هدفهم التالي"
-          ]},
-
-          { type: "sub", text: "🤝 3) الدعم / المنضمون" },
-          { type: "p", text: "**من هم:** عمومًا الأعضاء الأقل قوة والمنضمون إلى الحشود." },
-          { type: "p", text: "**مهمتك:**" },
-          { type: "list", items: [
-            "**يجب** الانضمام إلى حشود الحماة المخصصين",
-            "تعزيز المباني التي تمت السيطرة عليها",
-            "إرسال التعزيزات بمسيرة سريعة عند الطلب",
-            "العمل من **المنطقة الآمنة** عندما لا تكون مطلوبًا في مكان آخر أو تكون بعيدًا عن متناول العدو"
-          ]},
-          { type: "callout", text: "**مهم:** إذا هاجم العدو أحد مبانينا التي سيطرنا عليها وانتقلت السيطرة إلى العدو، **فانتقل إلى القرب منه أو قم بمسيرة سريعة فورًا** واجمع {arsenal} المتناثرة قبلهم." },
-          { type: "list", items: [
-            "**بعد مرور 20 دقيقة على بدء المعركة** تظهر {undercellar}. أرسل القوات المتاحة لجمعها للحصول على نقاط إضافية.",
-            "لا تترك أي طابور خاملًا."
-          ]},
+          {"type":"sub","text":"⚔️ 1) المهاجمون (معظمهم دبابات أيضًا)"},
+          {"type":"p","text":"**المهمة الأساسية**"},
+          {"type":"list","items":["خذ مباني العدو، سلّمها للمدافعين، ثم انتقل إلى التالي","4 دبابات: عند استدعائكم إلى مبنى، تجمّعوا حوله وانضموا إلى حشود بعضكم؛ حشد مزدوج إذا لزم","قائد الدبابات يستطلع أولًا ثم يقرر: هجوم منفرد أو حشد أو حشد مزدوج","بعد أخذه، اجمع {arsenal} فورًا وانتظر الهدف التالي"]},
+          {"type":"p","text":"**قبل المعركة**"},
+          {"type":"list","items":["زحفك الهجومي 50:20:30: أفضل الأبطال، أفضل عتاد، 3 أبطال","زحفك الدفاعي 60:20:20","للانضمام إلى الحشود: {amane} أولًا + أي بطلين، 50:20:30؛ و{chenko} أولًا + أي بطلين، 50:20:30","البطلان الآخران يمكن أن يكونا أي بطلين: وجودهما فقط لزيادة سعة الزحف","التعزيزات: جهّز تعزيزات 20%. شغّلها بعد معرفة الخصم، إذا لزم","مهارات الحيوان الأليف: شغّلها كلها"]},
+          {"type":"p","text":"**انتبه**"},
+          {"type":"list","items":["انتقل إلى مكان بعيد قليلًا عن المبنى وتوزّع حوله مع الدبابات الأخرى","عندما يوشك الحشد على الضرب، أخبر الجميع بالاستعداد لجمع {arsenal}","لا أوامر، لا حركة. لا هدف تاليًا: ابقَ وعزّز","الدبابات لا تدخل الحامية إلا إذا طُلب منها، أو في النهاية تمامًا"]},
+          {"type":"sub","text":"🛡️ 2) المدافعون (قادة الحامية)"},
+          {"type":"p","text":"**المهمة الأساسية**"},
+          {"type":"list","items":["اتبع المهاجم المعيَّن لك وانضم إلى حشوده الهجومية قدر ما تستطيع","عند أخذ مبنى، ادخله فورًا بزحف دفاعي واحتفظ به حتى يستلمه شخص آخر","إذا لم تستطع الانضمام إلى الحشد: انتظر قريبًا وادخل لحظة تبدّل المالك"]},
+          {"type":"p","text":"**قبل المعركة**"},
+          {"type":"list","items":["زحفك الدفاعي 60:20:20: أفضل الأبطال، أفضل عتاد، 3 أبطال","للانضمام إلى الحشود: زحف هجومي واحد، {chenko} أولًا + أي بطلين، 50:20:30","للانضمام إلى الحشود: زحفان دفاعيان على الأقل، {howard} / {gordon} / {saul} أولًا + أي بطلين، 60:20:20","البطلان الآخران يمكن أن يكونا أي بطلين: وجودهما فقط لزيادة سعة الزحف","التعزيزات: شغّل تعزيزات 10% قبل المعركة (مع الاستطلاع المضاد، نحو 14,400 {gems})","مهارات الحيوان الأليف: شغّلها كلها"]},
+          {"type":"p","text":"**انتبه**"},
+          {"type":"list","items":["**لا تنتقل بعيدًا أبدًا** (قواتك داخل المبنى تختفي). لجمع {arsenal} أرسل زحفًا","لا تحاول استعادة مبنى وحدك","لا تترك مبنى لمطاردة القتلى","الزحوف الدفاعية الزائدة يمكنها تعزيز المباني القريبة","إذا أُخذ مبنى: أبلغ أيّ مبنى هو ← اجمع {arsenal} ← اعتنِ بالمباني التي ما زلت تحتفظ بها ← انضم إلى الحشد لاستعادته ← ادخل الحامية من جديد فورًا"]},
+          {"type":"sub","text":"🤝 3) المنضمّون"},
+          {"type":"p","text":"**المهمة الأساسية**"},
+          {"type":"list","items":["في فريقك، ابقَ قريبًا من المدافعين وانضم إلى أكبر عدد ممكن من الحشود","عند أخذ مبنى، ادخل حاميته بزحف دفاعي كتعزيز","عندما يتبدّل مالك مبنى من مباني فريقك (أخذناه نحن أو أخذه العدو)، اذهب واجمع {arsenal}","عندما تظهر {undercellar}، تُنشر الإحداثيات في دردشة الفرقة: اذهب واجمع"]},
+          {"type":"p","text":"**قبل المعركة**"},
+          {"type":"list","items":["لا حاجة لأفضل الأبطال أو العتاد","زحفان هجوميان: {amane} أولًا + أي بطلين / {chenko} أولًا + أي بطلين، 50:20:30","3 زحوف دفاعية: {howard} / {gordon} / {saul} أولًا + أي بطلين، 60:20:20","البطلان الآخران يمكن أن يكونا أي بطلين: وجودهما فقط لزيادة سعة الزحف","التعزيزات: شغّل 10% من قدرة النشر قبل المعركة (2,000 {gems})","مهارات الحيوان الأليف: شغّلها"]},
+          {"type":"p","text":"**انتبه**"},
+          {"type":"list","items":["لا تترك مبنى أنت في حاميته حتى يستلمه شخص آخر أو يُطلب منك","الزحوف الدفاعية الزائدة يمكنها تعزيز المباني القريبة","احفظ زحوفك قبل المعركة. لا تغيّرها أثناءها"]},
+          {"type":"sub","text":"🔭 الاستطلاع والتنسيق"},
+          {"type":"list","items":["ابحث عن الهدف التالي وأخبر قائد الدبابات","حدّد أيّ {abbey} نأخذ، وأرسل دبابات للمساعدة","راقب أيّ مبنى تراكم فيه ما يكفي من {arsenal}","راقب ظهور {undercellar} وانشر الإحداثيات","راقب متى تضرب حشودنا وحشود العدو، وأخبر القريبين بالاستعداد للجمع"]},
 
           { type: "h", text: "قبل المعركة" },
           { type: "list", items: [
@@ -6174,63 +5531,18 @@ const GUIDES = {
 
           { type: "h", text: "الجدول الزمني للمعركة" },
           { type: "timeline", items: [
-            { time: "0:00–15:00", title: "الافتتاح", groups: [
-              { title: "أمّن فورًا", lines: ["**#4 {belltower}**", "**#7 {stables}**"] },
-              { title: "نافس على", lines: ["**#8 {sanctumNW}**", "**#10 {sanctumSE}**"] },
-              { title: "", lines: [
-                "استولِ على {abbey} عندما يكون ذلك عمليًا، لكن لا تضحِّ بالأهداف الأساسية من أجلها.",
-                "**14:30**، يستعد أقوى اللاعبين للتوجه إلى الوسط."
-              ]}
-            ]},
-            { time: "15:00", title: "افتتاح المباني القوية", lines: [
-              "**#1 {swordshrine}**، **#2 {mercenary}**، **#3 {reformation}**",
-              "ستحدد القيادة الأولويات بحسب ظروف المعركة."
-            ], groups: [
-              { title: "⭐ {swordshrine}", lines: [
-                "ينتقل أقوى المقتحمين/الحماة إلى الوسط (ليس الجميع)",
-                "السيطرة على {swordshrine}",
-                "بعد تأمينه يحافظ أحد الحماة الأقوياء على الحامية",
-                "على الدعم/المنضمين القيام بمسيرة سريعة وإرسال التعزيزات"
-              ]}
-            ], warn: "⚠️ الأعضاء في الحاميات: لا تتخلَّ عن مبناك من أجل {swordshrine} إلا إذا نصحت القيادة بذلك. واصل حماية {sanctum} والمباني المهمة الأخرى." },
-            { time: "15:00–45:00", title: "💪 مرحلة التحكم", lines: [
-              "الهدف الرئيسي: **حافظ على {swordshrine} + {sanctumNW} + {sanctumSE}**",
-              "أبقِ سيطرتك مفيدة على {belltower} / {stables}",
-              "استخدم تعزيز {reformation} في الاشتباكات الكبرى",
-              "استخدم {mercenary} للضغط على مباني العدو",
-              "اجمع {arsenal} المتناثرة بعد **كل** تغيير في ملكية مبنى",
-              "عزّز الحاميات الضعيفة"
-            ]},
-            { time: "20:00–60:00", title: "⛏️ {undercellar}", lines: [
-              "تبدأ {undercellar} بالظهور.",
-              "على لاعبي الدعم وكل من لديه طوابير متاحة جمعها للحصول على نقاط إضافية.",
-              "**لا تترك دفاعًا حاسمًا أو حشدًا لمجرد الجمع.**"
-            ]},
-            { time: "آخر 15 دقيقة", title: "🏁 الختام", groups: [
-              { title: "إذا كنا متقدمين", lines: ["احمِ {swordshrine} و{sanctum}", "عزّز المباني التي تراكم النقاط", "تجنّب معارك اللاعبين غير الضرورية (PvP)", "استرجع {arsenal} المتناثرة فورًا", "لا تخاطر دون داعٍ"] },
-              { title: "إذا كنا متأخرين", lines: ["اضغط على مباني العدو الأساسية", "استخدم {mercenary} قبل الهجمات المنسقة", "ركّز الحشود بدل الهجوم العشوائي", "استهدف المباني الثمينة التي يسيطر عليها العدو", "اجمع كل نقطة سقطت بعد كل تغيير ناجح"] }
-            ], warn: "**آخر 5 دقائق: النقاط > عمليات القتل.**" }
+            {"time":"0:00–15:00","title":"الافتتاح","groups":[{"title":"المهاجمون / الدبابات","lines":["أخذ **#2 {belltower}**، **#1 {stables}**، **#3.1 {sanctumNW}**، **#3.2 {sanctumSE}**"]},{"title":"المدافعون","lines":["الانضمام إلى حشد الهجوم، ودخول الحامية عند أخذ المبنى"]},{"title":"فريقا #2 / #1","lines":["الاحتفاظ بـ #2 / الاحتفاظ بـ #1"]}]},
+            {"time":"15:00","title":"تُفتح #7 و#5 و#6","lines":["المهاجمون / الدبابات: أخذ **#7 {swordshrine}**","فريقا #2 / #1: أخذ **#5 {mercenary}** / **#6 {reformation}**","{undercellar}: الموجة 1 عند 15:00، الموجة 2 عند 20:00"]},
+            {"time":"15:00–45:00","title":"💪 الوسط","groups":[{"title":"المهاجمون / الدبابات","lines":["التحرك حسب الأوامر. أخذ المباني وتسليمها للمدافعين"]},{"title":"المدافعون","lines":["الاحتفاظ بـ #7 و#3.1 و#3.2. إذا أُخذ #2 فاستعده"]},{"title":"فريقا #2 / #1","lines":["الاحتفاظ، وأخذ {abbey} فريقك: #4.4 / #4.2"]}]},
+            {"time":"0:00–60:00","title":"طوال المعركة","groups":[{"title":"المنضمّون","lines":["الانضمام إلى الحشود ← دخول الحامية بزحف دفاعي ← جمع {arsenal} عند تبدّل مالك المبنى"]},{"title":"الاستطلاع والتنسيق","lines":["البحث عن الهدف التالي · مراقبة {arsenal} · نشر إحداثيات {undercellar} · مراقبة وقت ضرب الحشود"]}]},
+            {"time":"45:00–55:00","title":"النهاية","groups":[{"title":"إذا كنا متقدمين","lines":["المهاجمون / الدبابات: الأهداف الجيدة فقط"]},{"title":"إذا كنا متأخرين","lines":["المهاجمون / الدبابات: ضرب أفضل مبانيهم"]},{"title":"المدافعون","lines":["الاحتفاظ بـ #7 و#3.1 و#3.2"]}]},
+            {"time":"55:00–60:00","title":"🏁 آخر 5 دقائق","lines":["الحفاظ على النقاط وجمع {arsenal}","المباني الأساسية قبل القتلى"]},
           ]},
 
           { type: "h", text: "الملخص" },
-          { type: "p", text: "يُقسَّم الأعضاء إلى 3 وظائف ويُخصَّص لكل منهم منطقة:" },
-          { type: "list", items: [
-            "**المقتحمون** ← السيطرة + الضغط",
-            "**الحماة** ← الحفاظ + الحماية",
-            "**الدعم** ← التعزيز + الحشد + {arsenal} + {undercellar}"
-          ]},
-          { type: "list", items: [
-            "اتبع منطقتك ودورك المخصصين.",
-            "راقب دردشة الفرقة.",
-            "الأهداف > عمليات القتل العشوائية.",
-            "المقتحمون يستولون — الحماة يحافظون — الدعم يعزّز.",
-            "لا تترك الطوابير المفيدة خاملة أبدًا.",
-            "اجمع {arsenal} المتناثرة فورًا.",
-            "اجمع {undercellar} بالطوابير المتاحة.",
-            "احمِ {swordshrine} + {sanctum}.",
-            "لا تتخلَّ عن المباني الأساسية من أجل {abbey} أو عمليات القتل.",
-            "إذا طلبت القيادة التناوب، تحرّك فورًا."
-          ]},
+          {"type":"p","text":"لكل شخص فريق وواحد من ثلاثة أدوار:"},
+          {"type":"list","items":["**المهاجمون** ← الأخذ + الضغط","**المدافعون** ← الاحتفاظ + الحماية","**المنضمّون** ← التعزيز + الحشد + جمع {arsenal} + الجمع"]},
+          {"type":"list","items":["اتبع الفريق والدور المعيَّنين لك.","راقب دردشة الفرقة.","الأهداف قبل القتل العشوائي.","المهاجمون يأخذون — المدافعون يحتفظون — المنضمّون يعزّزون.","لا تترك زحفًا مفيدًا بلا عمل.","اجمع {arsenal} المتناثرة فورًا.","اجمع {undercellar} بالزحوف المتاحة.","احمِ {swordshrine} + {sanctum}.","لا تتخلَّ عن المباني الأساسية من أجل {abbey} أو القتلى.","إذا طلبت القيادة التناوب، تحرّك."]},
           { type: "callout", text: "⚔️ **التنسيق يحقق النصر في {swordland}**" }
         ]
       },
@@ -6273,60 +5585,44 @@ const GUIDES = {
               belltower: "-50% no tempo necessário para assumir o controle das construções"
             }
           },
-          { type: "img", src: "figures/NEXUS_SwordlanShowdown_Map.jpeg", alt: "Assigned zones" },
+          { type: "img", src: "figures/swordland-priority-map.webp", alt: "Assigned zones" },
            
-          { type: "h", text: "ZONAS DESIGNADAS" },
-          { type: "p", text: "Os R4 definem equipes e zonas a cada batalha conforme quem se inscreveu — vale o anúncio daquela batalha." },
-          { type: "p", text: "Pode ser necessário fazer rodízio conforme a situação da batalha — acompanhe sempre o Chat do Esquadrão para saber os detalhes." },
-          { type: "p", text: "Permaneça na zona designada, a menos que a liderança mande você se mover." },
-          { type: "zones", labels: {
-            purple: "🟣 Zona Roxa — {belltower} / {mercenary}",
-            blue: "🔵 Zona Azul — {sanctumNW} / {abbey}",
-            yellow: "🟡 Zona Amarela — {stables} / {abbey}",
-            green: "🟢 Zona Verde — {sanctumSE} / {abbey}",
-            center: "⚪ Centro"
-          }},
-          { type: "img", src: "figures/assigned_zone.webp", alt: "Assigned zones" },
-           
+          {"type":"sub","text":"Prioridade das construções"},
+          {"type":"list","items":["**Manter sempre:** #7 {swordshrine}, #3.1 {sanctumNW}, #3.2 {sanctumSE}","**Com efeito:** #2 {belltower} (tempo de captura 3:00 → 1:30; se for tomado, retome na hora), #1 {stables} (recarga do teletransporte grátis 10 → 5 min), #6 {reformation} (dano +15%, dano recebido −15%, ainda não verificado), #5 {mercenary}","**Extra:** {abbey} #4.1 (time do {sanctumNW}), #4.2 (time do {stables}), #4.3 (time do {sanctumSE}), #4.4 (time do {belltower})","**Coleta:** os {undercellar} aparecem em duas ondas, aos 15 min e aos 20 min. Coletar também dá pontos"]},
+          {"type":"callout","text":"**Depois de 15 minutos (#7, #5 e #6 abrem):** sempre mantemos #7, #3.1 e #3.2. Se o #2 for tomado, retome na hora. Tome #1, #6 e #5 quando der. Nunca abra mão de uma construção principal por um #4.x."},
+
+          {"type":"h","text":"TIMES"},
+          {"type":"p","text":"Os R4 definem times e funções a cada batalha conforme quem se inscreveu — vale o anúncio daquela batalha."},
+          {"type":"p","text":"Aja com o time e a função que você recebeu. Não mude de posição sem ordem da liderança."},
+          {"type":"p","text":"Pode ser necessário fazer rodízio conforme a situação da batalha — acompanhe sempre o Chat do Esquadrão."},
+          {"type":"list","items":["**#2 {belltower}** · #5 {mercenary} · #4.4 {abbey}","**#1 {stables}** · #6 {reformation} · #4.2 {abbey}","**#3.1 {sanctumNW}** · #4.1 {abbey}","**#3.2 {sanctumSE}** · #4.3 {abbey}","**#7 {swordshrine}**"]},
+
           { type: "h", text: "FUNÇÕES E RESPONSABILIDADES" },
-          { type: "p", text: "A cada batalha, os R4 dividem as funções conforme quem se inscreveu e o poder. As três de sempre são **Assaltantes, Guardiões e Apoio/Participantes**; quem vai para onde está no anúncio daquela batalha." },
+          {"type":"p","text":"A cada batalha, os R4 definem as funções conforme quem se inscreveu e o poder: **Atacantes, Defensores e Participantes**, mais um Batedor e Coordenador. Quem faz o quê está no anúncio daquela batalha."},
 
-          { type: "sub", text: "⚔️ 1) ASSALTANTES" },
-          { type: "p", text: "**Quem:** nossos jogadores mais fortes, com bastantes Teletransportadores Avançados." },
-          { type: "p", text: "**Sua missão:**" },
-          { type: "list", items: [
-            "Teletransportar-se para a zona e a construção designadas",
-            "Capturar as construções prioritárias",
-            "Atacar sozinho castelos inimigos vulneráveis",
-            "Liderar os rallies importantes",
-            "Passar para o próximo objetivo assim que um Guardião assumir",
-            "Quando inimigos se teletransportarem para perto da sua construção designada, mirar castelos mais fracos ou expostos"
-          ]},
-
-          { type: "sub", text: "🛡️ 2) GUARDIÕES" },
-          { type: "p", text: "**Quem:** nossos próximos jogadores mais fortes, com boa capacidade de rally/guarnição." },
-          { type: "p", text: "**Sua missão:**" },
-          { type: "list", items: [
-            "Seguir os Assaltantes designados (zona)",
-            "Quando um Assaltante capturar uma construção, assumir a guarnição e pedir reforços se necessário",
-            "Reforçar os objetivos ameaçados",
-            "Liberar os Assaltantes para irem ao próximo alvo"
-          ]},
-
-          { type: "sub", text: "🤝 3) APOIO / PARTICIPANTES" },
-          { type: "p", text: "**Quem:** geralmente membros com menos poder e participantes de rally." },
-          { type: "p", text: "**Sua missão:**" },
-          { type: "list", items: [
-            "**Devem** entrar nos rallies dos Guardiões designados",
-            "Reforçar as construções capturadas",
-            "Enviar reforços em marcha acelerada quando solicitado",
-            "Atuar a partir da **Zona Segura** quando não forem necessários em outro lugar ou estiverem mais longe do alcance do inimigo"
-          ]},
-          { type: "callout", text: "**IMPORTANTE:** se o inimigo atacar uma das construções que capturamos e o controle passar para ele, **teletransporte-se para perto ou faça uma marcha acelerada imediatamente** e recolha os {arsenal} espalhados antes dele." },
-          { type: "list", items: [
-            "**20 minutos após o início da batalha**, os {undercellar} aparecem. Envie as tropas disponíveis para coletá-los e ganhar pontos extras.",
-            "Não deixe nenhuma marcha parada."
-          ]},
+          {"type":"sub","text":"⚔️ 1) ATACANTES (a maioria também é Tanque)"},
+          {"type":"p","text":"**Tarefa principal**"},
+          {"type":"list","items":["Tome construções inimigas, entregue aos Defensores e vá para a próxima","4 Tanques: quando chamados a uma construção, juntem-se ao redor dela e entrem nos rallies uns dos outros; rally duplo se preciso","O líder dos Tanques faz o reconhecimento primeiro e decide: ataque solo, rally ou rally duplo","Depois de tomar, colete os {arsenal} na hora e espere o próximo alvo"]},
+          {"type":"p","text":"**Antes da batalha**"},
+          {"type":"list","items":["Sua marcha de ataque 50:20:30: melhores heróis, melhor equipamento, 3 heróis","Sua marcha de defesa 60:20:20","Para entrar em rallies: {amane} em primeiro + 2 heróis quaisquer, 50:20:30; e {chenko} em primeiro + 2 heróis quaisquer, 50:20:30","Os outros 2 heróis podem ser quaisquer: estão ali só para aumentar a capacidade da marcha","Bônus: deixe os bônus de 20% prontos. Ligue depois de saber o adversário, se preciso","Habilidades dos mascotes: todas ligadas"]},
+          {"type":"p","text":"**Atenção**"},
+          {"type":"list","items":["Teletransporte um pouco longe da construção e espalhe-se ao redor dela com os outros Tanques","Quando o rally estiver para bater, avise todos para se prepararem para coletar os {arsenal}","Sem ordem, não se mova. Sem próximo alvo: fique e reforce","Tanques não guarnecem, a não ser que mandem, ou bem no final"]},
+          {"type":"sub","text":"🛡️ 2) DEFENSORES (capitães de guarnição)"},
+          {"type":"p","text":"**Tarefa principal**"},
+          {"type":"list","items":["Siga o Atacante que lhe foi atribuído e entre nos rallies de ataque dele o máximo que puder","Quando uma construção for tomada, entre na hora com uma marcha de defesa e segure até alguém assumir","Não conseguiu entrar no rally: espere por perto e entre no momento em que ela mudar de dono"]},
+          {"type":"p","text":"**Antes da batalha**"},
+          {"type":"list","items":["Sua marcha de defesa 60:20:20: melhores heróis, melhor equipamento, 3 heróis","Para entrar em rallies: 1 marcha de ataque, {chenko} em primeiro + 2 heróis quaisquer, 50:20:30","Para entrar em rallies: pelo menos 2 marchas de defesa, {howard} / {gordon} / {saul} em primeiro + 2 heróis quaisquer, 60:20:20","Os outros 2 heróis podem ser quaisquer: estão ali só para aumentar a capacidade da marcha","Bônus: ligue os bônus de 10% antes da batalha (com Antirreconhecimento, cerca de 14.400 {gems})","Habilidades dos mascotes: todas ligadas"]},
+          {"type":"p","text":"**Atenção**"},
+          {"type":"list","items":["**Nunca se teletransporte para fora** (suas tropas na construção somem). Para coletar os {arsenal}, mande uma marcha","Não tente retomar uma construção sozinho","Não saia de uma construção para caçar abates","Marchas de defesa sobrando podem reforçar construções próximas","Se uma construção for tomada: avise qual → colete os {arsenal} → cuide das que você ainda mantém → entre no rally para retomar → guarneça de novo na hora"]},
+          {"type":"sub","text":"🤝 3) PARTICIPANTES"},
+          {"type":"p","text":"**Tarefa principal**"},
+          {"type":"list","items":["No seu time, fique perto dos Defensores e entre em quantos rallies puder","Quando uma construção for tomada, guarneça com uma marcha de defesa como reforço","Quando uma construção do seu time mudar de dono (nós tomamos ou o inimigo toma), vá coletar os {arsenal}","Quando os {undercellar} aparecerem, as coordenadas são postadas no Chat do Esquadrão: vá coletar"]},
+          {"type":"p","text":"**Antes da batalha**"},
+          {"type":"list","items":["Não precisa dos melhores heróis nem do melhor equipamento","2 marchas de ataque: {amane} em primeiro + 2 heróis quaisquer / {chenko} em primeiro + 2 heróis quaisquer, 50:20:30","3 marchas de defesa: {howard} / {gordon} / {saul} em primeiro + 2 heróis quaisquer, 60:20:20","Os outros 2 heróis podem ser quaisquer: estão ali só para aumentar a capacidade da marcha","Bônus: ligue 10% de Capacidade de Envio antes da batalha (2.000 {gems})","Habilidades dos mascotes: ligadas"]},
+          {"type":"p","text":"**Atenção**"},
+          {"type":"list","items":["Não saia de uma construção que você guarnece até alguém assumir ou mandarem sair","Marchas de defesa sobrando podem reforçar construções próximas","Salve suas marchas antes da batalha. Não mude durante ela"]},
+          {"type":"sub","text":"🔭 BATEDOR E COORDENADOR"},
+          {"type":"list","items":["Encontre o próximo alvo e avise o líder dos Tanques","Diga qual {abbey} tomar e mande Tanques para ajudar","Observe qual construção já acumulou {arsenal} suficientes","Fique de olho nos {undercellar} e poste as coordenadas","Observe quando os nossos rallies e os do inimigo batem, e avise quem está perto para se preparar para coletar"]},
 
           { type: "h", text: "ANTES DA BATALHA" },
           { type: "list", items: [
@@ -6341,63 +5637,18 @@ const GUIDES = {
 
           { type: "h", text: "LINHA DO TEMPO DA BATALHA" },
           { type: "timeline", items: [
-            { time: "0:00–15:00", title: "ABERTURA", groups: [
-              { title: "Garanta imediatamente", lines: ["**#4 {belltower}**", "**#7 {stables}**"] },
-              { title: "Dispute", lines: ["**#8 {sanctumNW}**", "**#10 {sanctumSE}**"] },
-              { title: "", lines: [
-                "Capture as {abbey}s quando for viável, mas não sacrifique os objetivos principais por elas.",
-                "**14:30**, os jogadores mais fortes se preparam para o centro."
-              ]}
-            ]},
-            { time: "15:00", title: "CONSTRUÇÕES PODEROSAS ABREM", lines: [
-              "**#1 {swordshrine}**, **#2 {mercenary}**, **#3 {reformation}**",
-              "A liderança definirá as prioridades conforme a situação do campo de batalha."
-            ], groups: [
-              { title: "⭐ {swordshrine}", lines: [
-                "Os Assaltantes/Guardiões mais fortes se teletransportam para o centro (nem todos)",
-                "Capture o {swordshrine}",
-                "Depois de garantido, um Guardião forte mantém a guarnição",
-                "Apoio/Participantes devem fazer marcha acelerada e enviar reforços"
-              ]}
-            ], warn: "⚠️ Membros em guarnição: não abandonem sua construção pelo {swordshrine}, a menos que a liderança oriente. Continuem protegendo os {sanctum}s e as outras construções importantes." },
-            { time: "15:00–45:00", title: "💪 FASE DE CONTROLE", lines: [
-              "Objetivo principal: **manter o {swordshrine} + o {sanctumNW} + o {sanctumSE}**",
-              "Manter o controle útil da {belltower} e dos {stables}",
-              "Usar o bônus do {reformation} nos grandes confrontos",
-              "Usar o {mercenary} para pressionar as construções inimigas",
-              "Recolher os {arsenal} espalhados após TODA troca de lado de uma construção",
-              "Reforçar as guarnições enfraquecidas"
-            ]},
-            { time: "20:00–60:00", title: "⛏️ {undercellar}", lines: [
-              "Os {undercellar} começam a aparecer.",
-              "O Apoio e qualquer pessoa com marchas disponíveis devem coletá-los para ganhar pontos extras.",
-              "**Não abandone uma defesa crítica ou um rally só para coletar.**"
-            ]},
-            { time: "ÚLTIMOS 15 MINUTOS", title: "🏁 FINAL", groups: [
-              { title: "SE ESTIVERMOS À FRENTE", lines: ["Proteja o {swordshrine} e os {sanctum}s", "Reforce as construções que acumulam pontos", "Evite PvP desnecessário", "Recolha imediatamente os {arsenal} espalhados", "Não corra riscos desnecessários"] },
-              { title: "SE ESTIVERMOS ATRÁS", lines: ["Pressione as construções principais do inimigo", "Use o {mercenary} antes de ataques coordenados", "Concentre os rallies em vez de atacar aleatoriamente", "Mire as construções valiosas mantidas pelo inimigo", "Recolha cada ponto que cair após uma troca bem-sucedida"] }
-            ], warn: "**Últimos 5 minutos: pontos > abates.**" }
+            {"time":"0:00–15:00","title":"ABERTURA","groups":[{"title":"Atacantes / Tanques","lines":["Tomar **#2 {belltower}**, **#1 {stables}**, **#3.1 {sanctumNW}**, **#3.2 {sanctumSE}**"]},{"title":"Defensores","lines":["Entrar no rally de ataque, guarnecer quando a construção for tomada"]},{"title":"Times #2 / #1","lines":["Manter #2 / manter #1"]}]},
+            {"time":"15:00","title":"#7, #5 E #6 ABREM","lines":["Atacantes / Tanques: tomar **#7 {swordshrine}**","Times #2 / #1: tomar **#5 {mercenary}** / **#6 {reformation}**","{undercellar}: onda 1 aos 15:00, onda 2 aos 20:00"]},
+            {"time":"15:00–45:00","title":"💪 MEIO","groups":[{"title":"Atacantes / Tanques","lines":["Mover-se conforme as ordens. Tomar construções e entregar aos Defensores"]},{"title":"Defensores","lines":["Manter #7, #3.1 e #3.2. Se o #2 for tomado, retomar"]},{"title":"Times #2 / #1","lines":["Manter, e tomar a {abbey} do seu time: #4.4 / #4.2"]}]},
+            {"time":"0:00–60:00","title":"A BATALHA TODA","groups":[{"title":"Participantes","lines":["Entrar em rallies → guarnecer com uma marcha de defesa → coletar os {arsenal} quando uma construção mudar de dono"]},{"title":"Batedor e Coordenador","lines":["Encontrar o próximo alvo · observar os {arsenal} · postar as coordenadas dos {undercellar} · observar quando os rallies batem"]}]},
+            {"time":"45:00–55:00","title":"FINAL","groups":[{"title":"SE ESTIVERMOS À FRENTE","lines":["Atacantes / Tanques: só alvos bons"]},{"title":"SE ESTIVERMOS ATRÁS","lines":["Atacantes / Tanques: bater nas melhores construções deles"]},{"title":"Defensores","lines":["Manter #7, #3.1 e #3.2"]}]},
+            {"time":"55:00–60:00","title":"🏁 ÚLTIMOS 5 MINUTOS","lines":["Manter os pontos e coletar os {arsenal}","Construções principais antes de abates"]},
           ]},
 
           { type: "h", text: "RESUMO" },
-          { type: "p", text: "Os membros serão divididos em 3 funções e designados para uma zona:" },
-          { type: "list", items: [
-            "**ASSALTANTES** → CAPTURAR + PRESSIONAR",
-            "**GUARDIÕES** → MANTER + PROTEGER",
-            "**APOIO** → REFORÇAR + RALLY + {arsenal} + {undercellar}"
-          ]},
-          { type: "list", items: [
-            "Siga sua zona e sua função designadas.",
-            "Acompanhe o Chat do Esquadrão.",
-            "Objetivos > abates aleatórios.",
-            "Assaltantes capturam — Guardiões mantêm — Apoio reforça.",
-            "Nunca deixe marchas úteis paradas.",
-            "Recolha imediatamente os {arsenal} espalhados.",
-            "Colete os {undercellar} com as marchas disponíveis.",
-            "Proteja o {swordshrine} + os {sanctum}s.",
-            "Não abandone as construções principais por {abbey}s ou abates.",
-            "Se a liderança pedir um rodízio, MOVA-SE."
-          ]},
+          {"type":"p","text":"Cada um tem um time e uma de três funções:"},
+          {"type":"list","items":["**ATACANTES** → TOMAR + PRESSIONAR","**DEFENSORES** → MANTER + PROTEGER","**PARTICIPANTES** → REFORÇAR + RALLY + COLETAR OS {arsenal} + COLETAR"]},
+          {"type":"list","items":["Siga o time e a função que você recebeu.","Acompanhe o Chat do Esquadrão.","Objetivos > abates aleatórios.","Atacantes tomam — Defensores mantêm — Participantes reforçam.","Nunca deixe marchas úteis paradas.","Colete os {arsenal} espalhados na hora.","Colete os {undercellar} com as marchas livres.","Proteja {swordshrine} + {sanctum}.","Não abandone construções principais por uma {abbey} ou por abates.","Se a liderança pedir um rodízio, MOVA-SE."]},
           { type: "callout", text: "⚔️ **A COORDENAÇÃO É A CHAVE PARA A VITÓRIA NA {swordland}**" }
         ]
       }

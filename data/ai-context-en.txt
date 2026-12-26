@@ -401,41 +401,72 @@ High-value Alliance Relic Points
 Generates Alliance Relic Points
 -50% teleport cooldown
 -50% building capture time
-ASSIGNED ZONES
-R4 assign teams and zones for each battle based on who signed up — the announcement for that battle is what counts.
-Rotation may be needed based on battle conditions — always monitor Squad Chat for details.
-Stay with your assigned zone unless leadership tells you to move.
-🟣 Purple Zone — Belltower / Mercenary Camp
-🔵 Blue Zone — Northwest Sanctum / Abbey
-🟡 Yellow Zone — Royal Stables / Abbey
-🟢 Green Zone — Southeast Sanctum / Abbey
-⚪ Center
+Building priority
+Must hold: #7 Swordshrine, #3.1 Northwest Sanctum, #3.2 Southeast Sanctum
+With an effect: #2 Belltower (capture time 3:00 → 1:30; if it is taken, take it back right away), #1 Royal Stables (free teleport cooldown 10 → 5 min), #6 Hall of Reformation (damage +15%, damage taken −15%, not checked yet), #5 Mercenary Camp
+Extra: Abbey #4.1 (Northwest Sanctum team), #4.2 (Royal Stables team), #4.3 (Southeast Sanctum team), #4.4 (Belltower team)
+Gather: Undercellar appear in two waves, at 15 min and at 20 min. Gathering gives points too
+After 15 minutes (#7, #5 and #6 open): we always hold #7, #3.1 and #3.2. If #2 is taken, take it back right away. Take #1, #6 and #5 when we can. Never give up a core building for a #4.x.
+TEAMS
+R4 assign teams and roles for each battle based on who signed up — the announcement for that battle is what counts.
+Act with the team and the role you were given. Do not change position unless leadership tells you to.
+Rotation may be needed based on battle conditions — always monitor Squad Chat.
+#2 Belltower · #5 Mercenary Camp · #4.4 Abbey
+#1 Royal Stables · #6 Hall of Reformation · #4.2 Abbey
+#3.1 Northwest Sanctum · #4.1 Abbey
+#3.2 Southeast Sanctum · #4.3 Abbey
+#7 Swordshrine
 ROLES & RESPONSIBILITIES
-For each battle, R4 assign roles based on who signed up and their power. The usual three are Attackers, Defenders and Support/Joiners; who goes where is in that battle's announcement.
-⚔️ 1) ATTACKERS
-Who: Our strongest players. Have plenty of advanced teleports.
-Your job:
-Teleport to your assigned zone & building
-Capture priority buildings
-Solo attack vulnerable enemy castles
-Lead important rallies
-Move to the next objective once a Defender takes over
-When enemies teleport near your assigned building, target weaker or exposed castles
-🛡️ 2) DEFENDERS
-Who: Our next strongest players with good rally/garrison capacity.
-Follow your assigned Attackers (zone)
-Once an Attacker has captured a building, take over garrisons and call for reinforcements if needed
-Reinforce threatened objectives
-Free Attackers to move to their next target
-🤝 3) SUPPORT / JOINERS
-Who: Generally lower-power members and rally joiners.
-Must join assigned Defenders' rallies
-Reinforce captured buildings
-Speed-march reinforcements when requested
-Operate from the Safe Zone when not needed elsewhere or further from enemy reach
-IMPORTANT: If the enemy attacks one of our captured buildings and control switches to the enemy, teleport nearby or speed-march immediately and collect the scattered Arsenal Supplies before they do.
-20 minutes into the battle, Undercellar appear. Send available troops to gather them for additional points.
-Do not leave marches idle.
+For each battle, R4 assign roles based on who signed up and their power: Attackers, Defenders and Joiners, plus a Scout & Coordinator. Who does what is in that battle's announcement.
+⚔️ 1) ATTACKERS (most are also Tanks)
+Main job
+Take enemy buildings, hand them to the Defenders, move to the next one
+4 Tanks: when called to a building, gather around it and join each other's rallies; double rally if needed
+The Tank leader scouts first, then decides: single attack, rally or double rally
+After taking it, collect the Arsenal Supplies right away and wait for the next target
+Before battle
+Your own attack march 50:20:30: best heroes, best gear, 3 heroes
+Your own defense march 60:20:20
+For joining rallies: Amane first + any 2 heroes, 50:20:30; and Chenko first + any 2 heroes, 50:20:30
+The other 2 heroes can be anyone: they are only there to raise the march capacity
+Buffs: have the 20% buffs ready. Turn them on after the matchup is known, if needed
+Pet skills: all on
+Watch out
+Teleport a little away from the building and spread around it with the other Tanks
+When the rally is about to hit, tell everyone to get ready to collect the Arsenal Supplies
+No orders, no moving. No next target: stay and reinforce
+Tanks do not garrison unless told to, or at the very end
+🛡️ 2) DEFENDERS (garrison captains)
+Follow your assigned Attacker and join his attack rallies as much as you can
+When a building is taken, go in at once with a defense march and hold it until someone takes over
+Cannot join the rally: wait nearby and go in the moment it changes hands
+Your own defense march 60:20:20: best heroes, best gear, 3 heroes
+For joining rallies: 1 attack march, Chenko first + any 2 heroes, 50:20:30
+For joining rallies: at least 2 defense marches, Howard / Gordon / Saul first + any 2 heroes, 60:20:20
+Buffs: turn on the 10% buffs before the battle (incl. Counter-recon, about 14,400 Gems)
+Never teleport away (your troops in the building disappear). To collect the Arsenal Supplies, send a march
+Do not try to take a building back alone
+Do not leave a building to chase kills
+Extra defense marches can reinforce nearby buildings
+If a building is taken: report which one → collect the Arsenal Supplies → look after the ones you still hold → join the rally to take it back → garrison again right away
+🤝 3) JOINERS
+In your area, stay close to the Defenders and join as many rallies as you can
+When a building is taken, garrison it with a defense march as reinforcement
+When a building in your area changes hands (we take it or the enemy does), go and collect the Arsenal Supplies
+When Undercellar appear, the coordinates are posted in Squad Chat: go and gather
+Best heroes or gear are not needed
+2 attack marches: Amane first + any 2 heroes / Chenko first + any 2 heroes, 50:20:30
+3 defense marches: Howard / Gordon / Saul first + any 2 heroes, 60:20:20
+Buffs: turn on 10% Deployment Capacity before the battle (2,000 Gems)
+Pet skills: on
+Do not leave a building you garrison until someone takes over or you are told to
+Save your marches before the battle. Do not change them during it
+🔭 SCOUT & COORDINATOR
+Find the next target and tell the Tank leader
+Call which Abbey to take, and send Tanks to help
+Watch which building has built up enough Arsenal Supplies
+Watch for Undercellar and post the coordinates
+Watch when our and enemy rallies hit, and tell people nearby to get ready for the Arsenal Supplies
 BEFORE BATTLE
 Clear your Infirmary. Have all marches available
 Equip your strongest heroes/gear
@@ -447,61 +478,48 @@ Check Alliance Chat and Private Messages
 BATTLE TIMELINE
 0:00–15:00
 OPENING
-Immediately secure
-#4 Belltower
-#7 Royal Stables
-Contest
-#8 Northwest Sanctum
-#10 Southeast Sanctum
-Take Abbey when practical, but do not sacrifice core objectives for them.
-14:30, strongest players get ready for the center.
+Attackers / Tanks
+Take #2 Belltower, #1 Royal Stables, #3.1 Northwest Sanctum, #3.2 Southeast Sanctum
+Defenders
+Join the attack rally, garrison when the building is taken
+#2 / #1 teams
+Hold #2 / hold #1
 15:00
-POWER BUILDINGS OPEN
-#1 Swordshrine, #2 Mercenary Camp, #3 Hall of Reformation
-Leadership will call priorities based on battlefield conditions.
-⭐ Swordshrine
-Strongest Attackers/Defenders teleport toward the center (not all)
-Capture Swordshrine
-Once secured, a strong Defender maintains the garrison
-Support/Joiners must speed-march and send reinforcements
-⚠️ Garrisoning members: do not abandon your building for Swordshrine unless leadership advises. Continue protecting Sanctum and other important buildings.
+#7, #5 AND #6 OPEN
+Attackers / Tanks: take #7 Swordshrine
+#2 / #1 teams: take #5 Mercenary Camp / #6 Hall of Reformation
+Undercellar: wave 1 at 15:00, wave 2 at 20:00
 15:00–45:00
-💪 CONTROL PHASE
-Primary goal: Hold Swordshrine + Northwest Sanctum + Southeast Sanctum
-Maintain useful Belltower/Royal Stables control
-Use Hall of Reformation's buff for major engagements
-Use Mercenary Camp to pressure enemy buildings
-Collect scattered Arsenal Supplies after EVERY building flip
-Reinforce weakened garrisons
-20:00–60:00
-⛏️ Undercellar
-Undercellar begin appearing.
-Support players and anyone with available marches should gather them for additional points.
-Do not abandon a critical defense or rally just to gather.
-FINAL 15 MINUTES
-🏁 CLOSING
+💪 MIDDLE
+Move on orders. Take buildings and hand them to the Defenders
+Hold #7, #3.1 and #3.2. If #2 is taken, take it back
+Hold, and take your team's Abbey: #4.4 / #4.2
+0:00–60:00
+THE WHOLE BATTLE
+Joiners
+Join rallies → garrison with a defense march → collect the Arsenal Supplies when a building changes hands
+Scout & Coordinator
+Find the next target · watch the Arsenal Supplies · post Undercellar coordinates · watch rally hit times
+45:00–55:00
+FINAL
 IF WE ARE AHEAD
-Protect Swordshrine and Sanctum
-Reinforce accumulated-point buildings
-Avoid unnecessary PvP
-Recover scattered Arsenal Supplies immediately
-Don't take unnecessary risks
+Attackers / Tanks: only good targets
 IF WE ARE BEHIND
-Pressure enemy core buildings
-Use Mercenary Camp before coordinated attacks
-Concentrate rallies instead of attacking randomly
-Target valuable enemy-held buildings
-Collect every dropped point after a successful flip
-Last 5 minutes: Points > kills.
+Attackers / Tanks: hit their best buildings
+Hold #7, #3.1 and #3.2
+55:00–60:00
+🏁 LAST 5 MINUTES
+Hold the points and collect the Arsenal Supplies
+Core buildings over kills
 SUMMARY
-Groups will be divided into 3 functions and assigned a zone:
+Everyone has a team and one of three roles:
 ATTACKERS → TAKE + PRESSURE
 DEFENDERS → HOLD + PROTECT
-SUPPORT → REINFORCE + RALLY + LOOT + GATHER
-Follow your assigned zone and role.
+JOINERS → REINFORCE + RALLY + LOOT + GATHER
+Follow your assigned team and role.
 Monitor Squad Chat.
 Objectives > random kills.
-Attackers take — Defenders hold — Support reinforces.
+Attackers take — Defenders hold — Joiners reinforce.
 Never leave useful marches idle.
 Collect scattered Arsenal Supplies immediately.
 Gather Undercellar with available marches.

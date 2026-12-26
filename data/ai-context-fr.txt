@@ -401,41 +401,72 @@ Points de Relique d'Alliance de grande valeur
 Génère des Points de Relique d'Alliance
 -50 % d'intervalle entre les téléportations
 -50 % du temps nécessaire pour contrôler les bâtiments
-ZONES ASSIGNÉES
-Les R4 répartissent les équipes et les zones à chaque bataille selon les inscrits — c'est l'annonce de cette bataille qui compte.
-Une rotation peut être nécessaire selon la situation : surveillez toujours le chat d'escouade pour les détails.
-Restez dans votre zone assignée, sauf ordre contraire des officiers.
-🟣 Zone violette — Clocher / Camp de Mercenaires
-🔵 Zone bleue — Sanctuaire Nord-Ouest / Abbaye
-🟡 Zone jaune — Écuries Royales / Abbaye
-🟢 Zone verte — Sanctuaire Sud-Est / Abbaye
-⚪ Centre
+Priorité des bâtiments
+À tenir absolument : #7 Tombeau du Glaive, #3.1 Sanctuaire Nord-Ouest, #3.2 Sanctuaire Sud-Est
+Avec un effet : #2 Clocher (temps de capture 3:00 → 1:30 ; s'il est pris, le reprendre tout de suite), #1 Écuries Royales (délai de téléportation gratuite 10 → 5 min), #6 Salle des Réformes (dégâts +15 %, dégâts subis −15 %, pas encore vérifié), #5 Camp de Mercenaires
+En plus : Abbaye #4.1 (équipe Sanctuaire Nord-Ouest), #4.2 (équipe Écuries Royales), #4.3 (équipe Sanctuaire Sud-Est), #4.4 (équipe Clocher)
+Récolte : les Caves apparaissent en deux vagues, à 15 min et à 20 min. La récolte donne aussi des points
+Après 15 minutes (#7, #5 et #6 ouvrent) : nous tenons toujours #7, #3.1 et #3.2. Si #2 est pris, le reprendre tout de suite. Prendre #1, #6 et #5 quand c'est possible. Ne jamais abandonner un bâtiment clé pour un #4.x.
+ÉQUIPES
+Les R4 répartissent les équipes et les rôles à chaque bataille selon les inscrits — c'est l'annonce de cette bataille qui compte.
+Agissez avec l'équipe et le rôle qui vous ont été donnés. Ne changez pas de position sans ordre des officiers.
+Une rotation peut être nécessaire selon la situation : surveillez toujours le chat d'escouade.
+#2 Clocher · #5 Camp de Mercenaires · #4.4 Abbaye
+#1 Écuries Royales · #6 Salle des Réformes · #4.2 Abbaye
+#3.1 Sanctuaire Nord-Ouest · #4.1 Abbaye
+#3.2 Sanctuaire Sud-Est · #4.3 Abbaye
+#7 Tombeau du Glaive
 RÔLES ET RESPONSABILITÉS
-À chaque bataille, les R4 répartissent les rôles selon les inscrits et leur puissance. Les trois habituels sont attaquants, défenseurs et soutien/participants aux ralliements ; qui va où figure dans l'annonce de cette bataille.
-⚔️ 1) ATTAQUANTS
-Qui : nos joueurs les plus puissants, avec de nombreuses Relocalisations Avancées.
-Votre mission :
-Vous téléporter vers votre zone et votre bâtiment assignés
-Capturer les bâtiments prioritaires
-Attaquer en solo les châteaux ennemis vulnérables
-Mener les ralliements importants
-Passer à l'objectif suivant dès qu'un défenseur prend le relais
-Quand des ennemis se téléportent près de votre bâtiment assigné, viser les châteaux plus faibles ou exposés
-🛡️ 2) DÉFENSEURS
-Qui : nos joueurs suivants les plus puissants, avec une bonne capacité de ralliement et de garnison.
-Suivre les attaquants qui vous sont assignés (zone)
-Une fois qu'un attaquant a capturé un bâtiment, prendre le relais de la garnison et demander des renforts si nécessaire
-Renforcer les objectifs menacés
-Libérer les attaquants pour qu'ils puissent passer à leur cible suivante
-🤝 3) SOUTIEN / PARTICIPANTS AUX RALLIEMENTS
-Qui : en général les membres moins puissants et les participants aux ralliements.
-Doivent rejoindre les ralliements des défenseurs assignés
-Renforcer les bâtiments capturés
-Envoyer des renforts en marche accélérée sur demande
-Rester dans la zone sûre quand vous n'êtes pas nécessaire ailleurs, ou plus loin de la portée de l'ennemi
-IMPORTANT : si l'ennemi attaque l'un de nos bâtiments capturés et en prend le contrôle, téléportez-vous à proximité ou lancez immédiatement une marche accélérée pour récupérer les Provisions de Train de bagages dispersées avant lui.
-20 minutes après le début de la bataille, les Caves apparaissent. Envoyez les troupes disponibles les récolter pour obtenir des points supplémentaires.
-Ne laissez aucune marche inactive.
+À chaque bataille, les R4 attribuent les rôles selon les inscrits et leur puissance : Attaquants, Défenseurs et Renforts, plus un Éclaireur et coordinateur. Qui fait quoi est indiqué dans l'annonce de cette bataille.
+⚔️ 1) ATTAQUANTS (la plupart sont aussi Tanks)
+Tâche principale
+Prendre les bâtiments ennemis, les passer aux Défenseurs, aller au suivant
+4 Tanks : quand on vous appelle sur un bâtiment, regroupez-vous autour et rejoignez les ralliements des autres ; double ralliement si besoin
+Le chef des Tanks repère d'abord, puis décide : attaque seule, ralliement ou double ralliement
+Après la prise, ramasser tout de suite les Provisions de Train de bagages et attendre la cible suivante
+Avant la bataille
+Votre marche d'attaque 50:20:30 : meilleurs héros, meilleur équipement, 3 héros
+Votre marche de défense 60:20:20
+Pour rejoindre les ralliements : Amane en premier + 2 héros au choix, 50:20:30 ; et Chenko en premier + 2 héros au choix, 50:20:30
+Les 2 autres héros peuvent être n'importe lesquels : ils servent seulement à augmenter la capacité de marche
+Bonus : gardez les bonus de 20 % prêts. Activez-les une fois l'adversaire connu, si besoin
+Compétences animalières : toutes activées
+Attention
+Se téléporter un peu à l'écart du bâtiment et se répartir autour avec les autres Tanks
+Quand le ralliement va frapper, prévenir tout le monde de se préparer à ramasser les Provisions de Train de bagages
+Pas d'ordre, pas de mouvement. Pas de cible suivante : rester et renforcer
+Les Tanks ne vont pas en garnison, sauf sur ordre ou tout à la fin
+🛡️ 2) DÉFENSEURS (capitaines de garnison)
+Suivez l'Attaquant qui vous est assigné et rejoignez ses ralliements d'attaque autant que possible
+Dès qu'un bâtiment est pris, y entrer avec une marche de défense et le tenir jusqu'à ce que quelqu'un prenne le relais
+Impossible de rejoindre le ralliement : attendre à proximité et entrer dès que le bâtiment change de camp
+Votre marche de défense 60:20:20 : meilleurs héros, meilleur équipement, 3 héros
+Pour rejoindre les ralliements : 1 marche d'attaque, Chenko en premier + 2 héros au choix, 50:20:30
+Pour rejoindre les ralliements : au moins 2 marches de défense, Howard / Gordon / Saul en premier + 2 héros au choix, 60:20:20
+Bonus : activez les bonus de 10 % avant la bataille (Anti-repérage compris, environ 14 400 Gemmes)
+Ne vous téléportez jamais ailleurs (vos troupes dans le bâtiment disparaissent). Pour ramasser les Provisions de Train de bagages, envoyez une marche
+N'essayez pas de reprendre un bâtiment seul
+Ne quittez pas un bâtiment pour courir après les éliminations
+Les marches de défense en trop peuvent renforcer les bâtiments proches
+Si un bâtiment est pris : dire lequel → ramasser les Provisions de Train de bagages → s'occuper de ceux que vous tenez encore → rejoindre le ralliement pour le reprendre → se remettre en garnison aussitôt
+🤝 3) RENFORTS
+Dans votre équipe, restez près des Défenseurs et rejoignez le plus de ralliements possible
+Quand un bâtiment est pris, y envoyer une marche de défense en renfort
+Quand un bâtiment de votre équipe change de camp (pris par nous ou par l'ennemi), aller ramasser les Provisions de Train de bagages
+Quand les Caves apparaissent, les coordonnées sont données dans le chat d'escouade : aller récolter
+Pas besoin des meilleurs héros ni du meilleur équipement
+2 marches d'attaque : Amane en premier + 2 héros au choix / Chenko en premier + 2 héros au choix, 50:20:30
+3 marches de défense : Howard / Gordon / Saul en premier + 2 héros au choix, 60:20:20
+Bonus : activez 10 % de Capacité de Déploiement avant la bataille (2 000 Gemmes)
+Compétences animalières : activées
+Ne quittez pas un bâtiment où vous êtes en garnison tant que personne ne prend le relais ou qu'on ne vous le demande pas
+Enregistrez vos marches avant la bataille. Ne les changez pas pendant
+🔭 ÉCLAIREUR ET COORDINATEUR
+Trouver la cible suivante et la donner au chef des Tanks
+Annoncer quelle Abbaye prendre et envoyer des Tanks aider
+Surveiller quel bâtiment a accumulé assez de Provisions de Train de bagages
+Surveiller l'apparition des Caves et publier les coordonnées
+Surveiller quand nos ralliements et ceux de l'ennemi frappent, et prévenir les joueurs proches de se préparer à ramasser
 AVANT LA BATAILLE
 Videz votre infirmerie. Gardez toutes vos marches disponibles
 Équipez vos meilleurs héros et votre meilleur équipement
@@ -447,67 +478,54 @@ Consultez le chat d'alliance et vos messages privés
 CHRONOLOGIE DE LA BATAILLE
 0:00–15:00
 OUVERTURE
-À sécuriser immédiatement
-#4 Clocher
-#7 Écuries Royales
-À disputer
-#8 Sanctuaire Nord-Ouest
-#10 Sanctuaire Sud-Est
-Capturez les Abbayes quand c'est réalisable, mais ne sacrifiez pas les objectifs principaux pour elles.
-14:30, les joueurs les plus forts se préparent pour le centre.
+Attaquants / Tanks
+Prendre #2 Clocher, #1 Écuries Royales, #3.1 Sanctuaire Nord-Ouest, #3.2 Sanctuaire Sud-Est
+Défenseurs
+Rejoindre le ralliement d'attaque, se mettre en garnison une fois le bâtiment pris
+Équipes #2 / #1
+Tenir #2 / tenir #1
 15:00
-OUVERTURE DES BÂTIMENTS PUISSANTS
-#1 Tombeau du Glaive, #2 Camp de Mercenaires, #3 Salle des Réformes
-Les officiers annonceront les priorités selon la situation.
-⭐ Tombeau du Glaive
-Les meilleurs attaquants/défenseurs se téléportent vers le centre (pas tous)
-Capturez le Tombeau du Glaive
-Une fois sécurisé, un défenseur solide tient la garnison
-Le soutien et les participants doivent envoyer des renforts en marche accélérée
-⚠️ Membres en garnison : n'abandonnez pas votre bâtiment pour le Tombeau du Glaive, sauf consigne des officiers. Continuez à protéger les Sanctuaires et les autres bâtiments importants.
+#7, #5 ET #6 OUVRENT
+Attaquants / Tanks : prendre #7 Tombeau du Glaive
+Équipes #2 / #1 : prendre #5 Camp de Mercenaires / #6 Salle des Réformes
+Caves : vague 1 à 15:00, vague 2 à 20:00
 15:00–45:00
-💪 PHASE DE CONTRÔLE
-Objectif principal : tenir le Tombeau du Glaive + le Sanctuaire Nord-Ouest + le Sanctuaire Sud-Est
-Conserver un contrôle utile du Clocher et des Écuries Royales
-Utiliser le bonus de la Salle des Réformes pour les grands affrontements
-Utiliser le Camp de Mercenaires pour mettre la pression sur les bâtiments ennemis
-Récupérer les Provisions de Train de bagages dispersées après CHAQUE changement de camp d'un bâtiment
-Renforcer les garnisons affaiblies
-20:00–60:00
-⛏️ Caves
-Les Caves commencent à apparaître.
-Le soutien et tous ceux qui ont des marches disponibles doivent les récolter pour obtenir des points supplémentaires.
-N'abandonnez pas une défense ou un ralliement critique juste pour récolter.
-DERNIÈRES 15 MINUTES
-🏁 FINALE
+💪 MILIEU
+Se déplacer sur ordre. Prendre des bâtiments et les passer aux Défenseurs
+Tenir #7, #3.1 et #3.2. Si #2 est pris, le reprendre
+Tenir, et prendre l'Abbaye de votre équipe : #4.4 / #4.2
+0:00–60:00
+TOUTE LA BATAILLE
+Renforts
+Rejoindre les ralliements → se mettre en garnison avec une marche de défense → ramasser les Provisions de Train de bagages quand un bâtiment change de camp
+Éclaireur et coordinateur
+Trouver la cible suivante · surveiller les Provisions de Train de bagages · publier les coordonnées des Caves · surveiller l'arrivée des ralliements
+45:00–55:00
+FIN
 SI NOUS SOMMES EN TÊTE
-Protégez le Tombeau du Glaive et les Sanctuaires
-Renforcez les bâtiments qui accumulent des points
-Évitez le PvP inutile
-Récupérez immédiatement les Provisions de Train de bagages dispersées
-Ne prenez aucun risque inutile
+Attaquants / Tanks : seulement les bonnes cibles
 SI NOUS SOMMES DERRIÈRE
-Mettez la pression sur les bâtiments principaux ennemis
-Utilisez le Camp de Mercenaires avant les attaques coordonnées
-Concentrez les ralliements au lieu d'attaquer au hasard
-Visez les bâtiments de valeur tenus par l'ennemi
-Récupérez chaque point tombé après un changement de camp réussi
-5 dernières minutes : points > éliminations.
+Attaquants / Tanks : frapper leurs meilleurs bâtiments
+Tenir #7, #3.1 et #3.2
+55:00–60:00
+🏁 5 DERNIÈRES MINUTES
+Garder les points et ramasser les Provisions de Train de bagages
+Les bâtiments clés avant les éliminations
 RÉSUMÉ
-Les membres sont répartis en 3 fonctions et assignés à une zone :
-ATTAQUANTS → CAPTURER + PRESSER
+Chacun a une équipe et l'un des trois rôles :
+ATTAQUANTS → PRENDRE + METTRE LA PRESSION
 DÉFENSEURS → TENIR + PROTÉGER
-SOUTIEN → RENFORCER + RALLIER + RÉCUPÉRER + RÉCOLTER
-Suivez votre zone et votre rôle assignés.
+RENFORTS → RENFORCER + RALLIEMENT + RAMASSER + RÉCOLTER
+Suivez l'équipe et le rôle qui vous sont assignés.
 Surveillez le chat d'escouade.
-Objectifs > éliminations au hasard.
-Les attaquants capturent, les défenseurs tiennent, le soutien renforce.
-Ne laissez jamais de marches utiles inactives.
-Récupérez immédiatement les Provisions de Train de bagages dispersées.
-Récoltez les Caves avec les marches disponibles.
-Protégez le Tombeau du Glaive + les Sanctuaires.
-N'abandonnez pas les bâtiments principaux pour les Abbayes ou les éliminations.
-Si les officiers ordonnent une rotation, BOUGEZ.
+Les objectifs avant les éliminations au hasard.
+Les Attaquants prennent — les Défenseurs tiennent — les Renforts renforcent.
+Ne laissez jamais une marche utile inactive.
+Ramassez tout de suite les Provisions de Train de bagages dispersées.
+Récoltez les Caves avec les marches libres.
+Protégez Tombeau du Glaive + Sanctuaire.
+N'abandonnez pas les bâtiments clés pour une Abbaye ou des éliminations.
+Si les officiers annoncent une rotation, BOUGEZ.
 ⚔️ LA COORDINATION, CLÉ DE LA VICTOIRE AUX Terres du Glaive
 
 ### GUIDE #formations-rally-tips — Formations de troupe et conseils de ralliement

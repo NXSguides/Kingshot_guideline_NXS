@@ -401,42 +401,72 @@ Hochwertige Allianz-Reliktpunkte
 Erzeugt Allianz-Reliktpunkte
 -50 % Teleport-Cooldown
 -50 % Zeit für die Kontrolle von Gebäuden
-🗺️ ZUGEWIESENE ZONEN
-R4 teilt Teams und Zonen für jede Schlacht nach den Anmeldungen ein – maßgeblich ist die Ankündigung zu dieser Schlacht.
-Rotation kann je nach Schlachtbedingungen erforderlich sein - überwache immer den Squad Chat für Details.
-Bleib bei deiner zugewiesenen Zone, es sei denn, die Führung sagt dir, dass du dich bewegen sollst.
-🟣 Lila Zone — Glockenturm / Söldnerlager
-🔵 Blaue Zone — Nordwestliches Heiligtum / Abtei
-🟡 Gelbe Zone — Königliche Ställe / Abtei
-🟢 Grüne Zone — Südwestliches Heiligtum / Abtei
-⚪ Mitte
+Gebäude-Priorität
+Muss gehalten werden: #7 Schwertschrein, #3.1 Nordwestliches Heiligtum, #3.2 Südwestliches Heiligtum
+Mit Effekt: #2 Glockenturm (Eroberungszeit 3:00 → 1:30; wird er genommen, sofort zurückholen), #1 Königliche Ställe (Abklingzeit der kostenlosen Teleports 10 → 5 Min), #6 Reformationshalle (Schaden +15 %, erlittener Schaden −15 %, noch nicht geprüft), #5 Söldnerlager
+Extra: Abtei #4.1 (Team Nordwestliches Heiligtum), #4.2 (Team Königliche Ställe), #4.3 (Team Südwestliches Heiligtum), #4.4 (Team Glockenturm)
+Sammeln: Untergewölbe erscheinen in zwei Wellen, nach 15 Min und nach 20 Min. Sammeln gibt auch Punkte
+Nach 15 Minuten (#7, #5 und #6 öffnen): #7, #3.1 und #3.2 halten wir immer. Wird #2 genommen, sofort zurückholen. #1, #6 und #5 nehmen, wenn es geht. Nie ein Kerngebäude für ein #4.x aufgeben.
+🗺️ TEAMS
+R4 teilt für jede Schlacht Teams und Rollen nach den Anmeldungen ein — es gilt die Ankündigung dieser Schlacht.
+Handle mit dem Team und der Rolle, die dir zugeteilt wurden. Ohne Anweisung der Führung nicht die Position wechseln.
+Je nach Lage kann eine Rotation nötig sein — behalte immer den Squad-Chat im Blick.
+#2 Glockenturm · #5 Söldnerlager · #4.4 Abtei
+#1 Königliche Ställe · #6 Reformationshalle · #4.2 Abtei
+#3.1 Nordwestliches Heiligtum · #4.1 Abtei
+#3.2 Südwestliches Heiligtum · #4.3 Abtei
+#7 Schwertschrein
 👥 ROLLEN & VERANTWORTLICHKEITEN
-R4 verteilt die Rollen für jede Schlacht nach den Anmeldungen und der Macht. Üblich sind drei: Angreifer, Verteidiger und Unterstützung/Beitretende; wer wohin geht, steht in der Ankündigung zu dieser Schlacht.
-1) ⚔️ ANGREIFER
-Wer: Unsere stärksten Spieler. Haben reichlich Fortgeschrittene Umsiedlungen.
-Deine Aufgabe:
-Teleportiere dich in deine zugewiesene Zone & dein Gebäude
-Erobere vorrangige Gebäude
-Greife verwundbare feindliche Burgen im Solo-Angriff an
-Führe wichtige Rallys an
-Bewege dich zum nächsten Ziel, sobald ein Verteidiger übernimmt
-Wenn Feinde in die Nähe deines zugewiesenen Gebäudes teleportieren, ziele auf schwächere oder ungeschützte Burgen
-2) 🛡️ VERTEIDIGER
-Wer: Unsere nächststärksten Spieler mit guter Rally-/Garnisonskapazität.
-Folge deinen zugewiesenen Angreifern (Zone)
-Sobald ein Angreifer ein Gebäude erobert hat, übernimm die Garnisonen, rufe bei Bedarf Verstärkung
-Verstärke bedrohte Ziele
-Befreie Angreifer, damit sie sich zu ihrem nächsten Ziel bewegen können
-3) 🤝 UNTERSTÜTZER / JOINER
-Wer: Im Allgemeinen Mitglieder mit geringerer Stärke und Rally-Joiner.
-Müssen den Rallys der zugewiesenen Verteidiger beitreten
-Verstärke eroberte Gebäude
-Führe Verstärkungen bei Aufforderung im Schnellmarsch aus.
-Operiere aus der Safe Zone heraus, wenn du nicht woanders gebraucht wirst oder weiter von der Reichweite des Feindes entfernt bist
-WICHTIG:
-Wenn der Feind eines unserer eroberten Gebäude angreift und die Kontrolle zum Feind wechselt, teleportiere in die Nähe oder führe sofort einen Schnellmarsch aus und sammle die Frachtzugvorräte/Punkte, bevor sie es tun.
-20 Minuten nach Beginn der Schlacht, Untergewölbe erscheinen. Sende verfügbare Truppen, um sie für zusätzliche Punkte zu sammeln.
-Lass Märsche nicht untätig.
+R4 verteilt die Rollen für jede Schlacht nach den Anmeldungen und der Macht: Angreifer, Verteidiger und Mitläufer, dazu ein Späher & Koordinator. Wer was macht, steht in der Ankündigung dieser Schlacht.
+⚔️ 1) ANGREIFER (die meisten sind auch Tanks)
+Hauptaufgabe
+Feindliche Gebäude nehmen, an die Verteidiger übergeben, weiter zum nächsten
+4 Tanks: wenn ihr zu einem Gebäude gerufen werdet, sammelt euch darum und tretet den Rallys der anderen bei; bei Bedarf Doppel-Rally
+Der Tank-Leader späht zuerst und entscheidet dann: Einzelangriff, Rally oder Doppel-Rally
+Nach der Eroberung sofort die Frachtzugvorräte einsammeln und auf das nächste Ziel warten
+Vor der Schlacht
+Eigener Angriffsmarsch 50:20:30: beste Helden, beste Ausrüstung, 3 Helden
+Eigener Verteidigungsmarsch 60:20:20
+Zum Beitreten: Amane an erster Stelle + 2 beliebige Helden, 50:20:30; und Chenko an erster Stelle + 2 beliebige Helden, 50:20:30
+Die anderen 2 Helden sind egal: sie erhöhen nur die Marschkapazität
+Buffs: die 20-%-Buffs bereithalten. Erst einschalten, wenn der Gegner feststeht, falls nötig
+Begleittierfähigkeiten: alle an
+Achtung
+Etwas abseits des Gebäudes teleportieren und sich mit den anderen Tanks darum verteilen
+Kurz bevor die Rally trifft: allen sagen, dass sie sich zum Einsammeln der Frachtzugvorräte bereit machen
+Ohne Befehl nicht bewegen. Kein nächstes Ziel: bleiben und verstärken
+Tanks gehen nicht in die Garnison, außer auf Befehl oder ganz am Ende
+🛡️ 2) VERTEIDIGER (Garnisonskapitäne)
+Folge deinem zugewiesenen Angreifer und tritt seinen Angriffs-Rallys so oft wie möglich bei
+Ist ein Gebäude genommen, sofort mit einem Verteidigungsmarsch hinein und halten, bis jemand übernimmt
+Kein Platz in der Rally: in der Nähe warten und hinein, sobald das Gebäude den Besitzer wechselt
+Eigener Verteidigungsmarsch 60:20:20: beste Helden, beste Ausrüstung, 3 Helden
+Zum Beitreten: 1 Angriffsmarsch, Chenko an erster Stelle + 2 beliebige Helden, 50:20:30
+Zum Beitreten: mindestens 2 Verteidigungsmärsche, Howard / Gordon / Saul an erster Stelle + 2 beliebige Helden, 60:20:20
+Buffs: vor der Schlacht die 10-%-Buffs einschalten (inkl. Gegenaufklärung, etwa 14.400 Edelsteine)
+Niemals wegteleportieren (deine Truppen im Gebäude verschwinden). Zum Einsammeln der Frachtzugvorräte einen Marsch schicken
+Nicht allein versuchen, ein Gebäude zurückzuholen
+Kein Gebäude verlassen, um Kills zu jagen
+Übrige Verteidigungsmärsche können Gebäude in der Nähe verstärken
+Wird ein Gebäude genommen: melden, welches → Frachtzugvorräte einsammeln → um die noch gehaltenen kümmern → der Rally zum Zurückholen beitreten → sofort wieder in die Garnison
+🤝 3) MITLÄUFER
+Bleib in deinem Team nah bei den Verteidigern und tritt so vielen Rallys wie möglich bei
+Ist ein Gebäude genommen, mit einem Verteidigungsmarsch als Verstärkung hinein
+Wechselt ein Gebäude deines Teams den Besitzer (wir nehmen es oder der Gegner), hingehen und die Frachtzugvorräte einsammeln
+Wenn Untergewölbe erscheinen, stehen die Koordinaten im Squad-Chat: hingehen und sammeln
+Beste Helden oder Ausrüstung sind nicht nötig
+2 Angriffsmärsche: Amane an erster Stelle + 2 beliebige Helden / Chenko an erster Stelle + 2 beliebige Helden, 50:20:30
+3 Verteidigungsmärsche: Howard / Gordon / Saul an erster Stelle + 2 beliebige Helden, 60:20:20
+Buffs: vor der Schlacht 10 % Einsatzkapazität einschalten (2.000 Edelsteine)
+Begleittierfähigkeiten: an
+Ein Gebäude, in dem du stehst, nicht verlassen, bis jemand übernimmt oder du den Befehl bekommst
+Märsche vor der Schlacht speichern. Während der Schlacht nicht ändern
+🔭 SPÄHER & KOORDINATOR
+Das nächste Ziel finden und dem Tank-Leader sagen
+Ansagen, welche Abtei genommen wird, und Tanks zur Hilfe schicken
+Beobachten, in welchem Gebäude sich genug Frachtzugvorräte angesammelt haben
+Auf Untergewölbe achten und die Koordinaten posten
+Beobachten, wann unsere und feindliche Rallys treffen, und den Leuten in der Nähe sagen, dass sie sich zum Einsammeln bereit machen
 ⏲️ VOR DER SCHLACHT
 Leere dein Lazarett. Halte alle Märsche verfügbar
 Rüste deine stärksten Helden/Ausrüstung aus
@@ -448,68 +478,54 @@ Halte Discord nach Möglichkeit geöffnet (zur Referenz für Karte, Zuweisungen,
 ⏱️ SCHLACHT-ZEITPLAN
 0:00–15:00
 ERÖFFNUNG
-Sofort sichern:
-#4 Glockenturm
-#7 Königliche Ställe
-Umkämpfen:
-#8 Nordwestliches Heiligtum
-#10 Südwestliches Heiligtum
-Nehmt Abteien, wenn es praktikabel ist, aber opfert dafür keine Kernziele.
-~ 14:30, stärkste Spieler machen sich für das Zentrum bereit.
+Angreifer / Tanks
+#2 Glockenturm, #1 Königliche Ställe, #3.1 Nordwestliches Heiligtum, #3.2 Südwestliches Heiligtum nehmen
+Verteidiger
+Der Angriffs-Rally beitreten, nach der Eroberung in die Garnison
+Teams #2 / #1
+#2 halten / #1 halten
 15:00
-MACHTGEBÄUDE ÖFFNEN
-#1 Schwertschrein
-#2 Söldnerlager
-#3 Reformationshalle
-Die Führung wird Prioritäten basierend auf den Schlachtbedingungen ansagen.
-⭐ SCHWERTSCHREIN
-Stärkste Angreifer/Verteidiger teleportieren sich zum Zentrum (nicht alle)
-Erobert den Schwertschrein
-Sobald gesichert, hält ein starker Verteidiger die Garnison
-Unterstützer/Joiner müssen im Schnellmarsch Verstärkung senden
-⚠️ Mitglieder in Garnison - verlasst euer Gebäude nicht für den Schwertschrein, es sei denn, die Führung rät dazu. Schützt weiterhin die Heiligtums und andere wichtige Gebäude.
-💪 15:00–45:00
-KONTROLLPHASE
-Hauptziel: Haltet Schwertschrein + Nordwestliches Heiligtum + Südwestliches Heiligtum.
-Haltet nützliche Kontrolle über Glockenturm/Königliche Ställe aufrecht
-Nutzt den Buff der Reformationshalle für große Gefechte
-Nutzt das Söldnerlager, um feindliche Gebäude unter Druck zu setzen
-Sammelt Frachtzugvorräte nach JEDEM Gebäudewechsel ein
-Verstärkt geschwächte Garnisonen
-⛏️ 20:00-60:00
-Untergewölbe
-Untergewölbe erscheinen.
-Unterstützer und alle mit verfügbaren Märschen sollten sie für zusätzliche Punkte sammeln.
-Verlasst nicht eine kritische Verteidigung oder Rally, nur um zu sammeln.
-🏁 LETZTE 15 MINUTEN
+#7, #5 UND #6 ÖFFNEN
+Angreifer / Tanks: #7 Schwertschrein nehmen
+Teams #2 / #1: #5 Söldnerlager / #6 Reformationshalle nehmen
+Untergewölbe: Welle 1 um 15:00, Welle 2 um 20:00
+15:00–45:00
+💪 MITTE
+Auf Befehl bewegen. Gebäude nehmen und an die Verteidiger übergeben
+#7, #3.1 und #3.2 halten. Wird #2 genommen, zurückholen
+Halten und die Abtei des eigenen Teams nehmen: #4.4 / #4.2
+0:00–60:00
+DIE GANZE SCHLACHT
+Mitläufer
+Rallys beitreten → mit einem Verteidigungsmarsch in die Garnison → Frachtzugvorräte einsammeln, wenn ein Gebäude den Besitzer wechselt
+Späher & Koordinator
+Nächstes Ziel finden · Frachtzugvorräte beobachten · Koordinaten der Untergewölbe posten · Ankunftszeiten der Rallys beobachten
+45:00–55:00
+ENDPHASE
 WENN WIR VORNE LIEGEN
-Schützt Schwertschrein und Heiligtums
-Verstärkt Gebäude mit angesammelten Punkten
-Vermeidet unnötiges PvP
-Holt Frachtzugvorräte sofort zurück
-Geht keine unnötigen Risiken ein
+Angreifer / Tanks: nur gute Ziele
 WENN WIR HINTEN LIEGEN
-Setzt feindliche Kerngebäude unter Druck
-Nutzt das Söldnerlager vor koordinierten Angriffen
-Konzentriert Rallys, anstatt wahllos anzugreifen
-Zielt auf wertvolle feindliche Gebäude
-Sammelt jeden gefallenen Punkt nach einem erfolgreichen Wechsel ein
-Letzte 5 Minuten: Ziele > zufällige Kills.
+Angreifer / Tanks: ihre besten Gebäude angreifen
+#7, #3.1 und #3.2 halten
+55:00–60:00
+🏁 LETZTE 5 MINUTEN
+Punkte halten und Frachtzugvorräte einsammeln
+Kerngebäude vor Kills
 📌 ZUSAMMENFASSUNG
-Die Gruppen werden in 3 Funktionen aufgeteilt und einer Zone zugewiesen:
+Jeder hat ein Team und eine von drei Rollen:
 ANGREIFER → EINNEHMEN + DRUCK MACHEN
 VERTEIDIGER → HALTEN + SCHÜTZEN
-UNTERSTÜTZER → VERSTÄRKEN + RALLY + AUFSAMMELN + SAMMELN
-Folge deiner zugewiesenen Zone und Rolle.
-Überwache den Squad-Chat.
+MITLÄUFER → VERSTÄRKEN + RALLY + AUFSAMMELN + SAMMELN
+Folge deinem zugeteilten Team und deiner Rolle.
+Behalte den Squad-Chat im Blick.
 Ziele > zufällige Kills.
-Angreifer erobern — Verteidiger halten — Unterstützer verstärkt.
+Angreifer nehmen — Verteidiger halten — Mitläufer verstärken.
 Lass nützliche Märsche nie untätig.
 Sammle verstreute Frachtzugvorräte sofort ein.
-Sammle Untergewölbe mit verfügbaren Märschen.
+Sammle Untergewölbe mit freien Märschen.
 Schütze Schwertschrein + Heiligtum.
-Verlasse Kerngebäude nicht für Abtei oder Kills.
-Wenn die Führung eine Rotation ausruft, BEWEGE DICH.
+Gib Kerngebäude nicht für Abtei oder Kills auf.
+Wenn die Führung eine Rotation ansagt, BEWEGE DICH.
 ⚔️ KOORDINATION GEWINNT Schwertland
 
 ### GUIDE #formations-rally-tips — Trupp-Formationen & Rally-Tipps

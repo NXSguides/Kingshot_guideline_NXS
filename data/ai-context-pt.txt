@@ -401,41 +401,72 @@ Pontos de Relíquia da Aliança de alto valor
 Gera Pontos de Relíquia da Aliança
 -50% no intervalo entre teletransportes
 -50% no tempo necessário para assumir o controle das construções
-ZONAS DESIGNADAS
-Os R4 definem equipes e zonas a cada batalha conforme quem se inscreveu — vale o anúncio daquela batalha.
-Pode ser necessário fazer rodízio conforme a situação da batalha — acompanhe sempre o Chat do Esquadrão para saber os detalhes.
-Permaneça na zona designada, a menos que a liderança mande você se mover.
-🟣 Zona Roxa — Torre do Sino / Acampamento Mercenário
-🔵 Zona Azul — Santuário do Noroeste / Abadia
-🟡 Zona Amarela — Estábulos da Realeza / Abadia
-🟢 Zona Verde — Santuário do Sudeste / Abadia
-⚪ Centro
+Prioridade das construções
+Manter sempre: #7 Templo da Espada, #3.1 Santuário do Noroeste, #3.2 Santuário do Sudeste
+Com efeito: #2 Torre do Sino (tempo de captura 3:00 → 1:30; se for tomado, retome na hora), #1 Estábulos da Realeza (recarga do teletransporte grátis 10 → 5 min), #6 Salão da Reforma (dano +15%, dano recebido −15%, ainda não verificado), #5 Acampamento Mercenário
+Extra: Abadia #4.1 (time do Santuário do Noroeste), #4.2 (time do Estábulos da Realeza), #4.3 (time do Santuário do Sudeste), #4.4 (time do Torre do Sino)
+Coleta: os Porões aparecem em duas ondas, aos 15 min e aos 20 min. Coletar também dá pontos
+Depois de 15 minutos (#7, #5 e #6 abrem): sempre mantemos #7, #3.1 e #3.2. Se o #2 for tomado, retome na hora. Tome #1, #6 e #5 quando der. Nunca abra mão de uma construção principal por um #4.x.
+TIMES
+Os R4 definem times e funções a cada batalha conforme quem se inscreveu — vale o anúncio daquela batalha.
+Aja com o time e a função que você recebeu. Não mude de posição sem ordem da liderança.
+Pode ser necessário fazer rodízio conforme a situação da batalha — acompanhe sempre o Chat do Esquadrão.
+#2 Torre do Sino · #5 Acampamento Mercenário · #4.4 Abadia
+#1 Estábulos da Realeza · #6 Salão da Reforma · #4.2 Abadia
+#3.1 Santuário do Noroeste · #4.1 Abadia
+#3.2 Santuário do Sudeste · #4.3 Abadia
+#7 Templo da Espada
 FUNÇÕES E RESPONSABILIDADES
-A cada batalha, os R4 dividem as funções conforme quem se inscreveu e o poder. As três de sempre são Assaltantes, Guardiões e Apoio/Participantes; quem vai para onde está no anúncio daquela batalha.
-⚔️ 1) ASSALTANTES
-Quem: nossos jogadores mais fortes, com bastantes Teletransportadores Avançados.
-Sua missão:
-Teletransportar-se para a zona e a construção designadas
-Capturar as construções prioritárias
-Atacar sozinho castelos inimigos vulneráveis
-Liderar os rallies importantes
-Passar para o próximo objetivo assim que um Guardião assumir
-Quando inimigos se teletransportarem para perto da sua construção designada, mirar castelos mais fracos ou expostos
-🛡️ 2) GUARDIÕES
-Quem: nossos próximos jogadores mais fortes, com boa capacidade de rally/guarnição.
-Seguir os Assaltantes designados (zona)
-Quando um Assaltante capturar uma construção, assumir a guarnição e pedir reforços se necessário
-Reforçar os objetivos ameaçados
-Liberar os Assaltantes para irem ao próximo alvo
-🤝 3) APOIO / PARTICIPANTES
-Quem: geralmente membros com menos poder e participantes de rally.
-Devem entrar nos rallies dos Guardiões designados
-Reforçar as construções capturadas
-Enviar reforços em marcha acelerada quando solicitado
-Atuar a partir da Zona Segura quando não forem necessários em outro lugar ou estiverem mais longe do alcance do inimigo
-IMPORTANTE: se o inimigo atacar uma das construções que capturamos e o controle passar para ele, teletransporte-se para perto ou faça uma marcha acelerada imediatamente e recolha os Suprimentos de Trem de Bagagem espalhados antes dele.
-20 minutos após o início da batalha, os Porões aparecem. Envie as tropas disponíveis para coletá-los e ganhar pontos extras.
-Não deixe nenhuma marcha parada.
+A cada batalha, os R4 definem as funções conforme quem se inscreveu e o poder: Atacantes, Defensores e Participantes, mais um Batedor e Coordenador. Quem faz o quê está no anúncio daquela batalha.
+⚔️ 1) ATACANTES (a maioria também é Tanque)
+Tarefa principal
+Tome construções inimigas, entregue aos Defensores e vá para a próxima
+4 Tanques: quando chamados a uma construção, juntem-se ao redor dela e entrem nos rallies uns dos outros; rally duplo se preciso
+O líder dos Tanques faz o reconhecimento primeiro e decide: ataque solo, rally ou rally duplo
+Depois de tomar, colete os Suprimentos de Trem de Bagagem na hora e espere o próximo alvo
+Antes da batalha
+Sua marcha de ataque 50:20:30: melhores heróis, melhor equipamento, 3 heróis
+Sua marcha de defesa 60:20:20
+Para entrar em rallies: Amane em primeiro + 2 heróis quaisquer, 50:20:30; e Chenko em primeiro + 2 heróis quaisquer, 50:20:30
+Os outros 2 heróis podem ser quaisquer: estão ali só para aumentar a capacidade da marcha
+Bônus: deixe os bônus de 20% prontos. Ligue depois de saber o adversário, se preciso
+Habilidades dos mascotes: todas ligadas
+Atenção
+Teletransporte um pouco longe da construção e espalhe-se ao redor dela com os outros Tanques
+Quando o rally estiver para bater, avise todos para se prepararem para coletar os Suprimentos de Trem de Bagagem
+Sem ordem, não se mova. Sem próximo alvo: fique e reforce
+Tanques não guarnecem, a não ser que mandem, ou bem no final
+🛡️ 2) DEFENSORES (capitães de guarnição)
+Siga o Atacante que lhe foi atribuído e entre nos rallies de ataque dele o máximo que puder
+Quando uma construção for tomada, entre na hora com uma marcha de defesa e segure até alguém assumir
+Não conseguiu entrar no rally: espere por perto e entre no momento em que ela mudar de dono
+Sua marcha de defesa 60:20:20: melhores heróis, melhor equipamento, 3 heróis
+Para entrar em rallies: 1 marcha de ataque, Chenko em primeiro + 2 heróis quaisquer, 50:20:30
+Para entrar em rallies: pelo menos 2 marchas de defesa, Howard / Gordon / Saul em primeiro + 2 heróis quaisquer, 60:20:20
+Bônus: ligue os bônus de 10% antes da batalha (com Antirreconhecimento, cerca de 14.400 Gemas)
+Nunca se teletransporte para fora (suas tropas na construção somem). Para coletar os Suprimentos de Trem de Bagagem, mande uma marcha
+Não tente retomar uma construção sozinho
+Não saia de uma construção para caçar abates
+Marchas de defesa sobrando podem reforçar construções próximas
+Se uma construção for tomada: avise qual → colete os Suprimentos de Trem de Bagagem → cuide das que você ainda mantém → entre no rally para retomar → guarneça de novo na hora
+🤝 3) PARTICIPANTES
+No seu time, fique perto dos Defensores e entre em quantos rallies puder
+Quando uma construção for tomada, guarneça com uma marcha de defesa como reforço
+Quando uma construção do seu time mudar de dono (nós tomamos ou o inimigo toma), vá coletar os Suprimentos de Trem de Bagagem
+Quando os Porões aparecerem, as coordenadas são postadas no Chat do Esquadrão: vá coletar
+Não precisa dos melhores heróis nem do melhor equipamento
+2 marchas de ataque: Amane em primeiro + 2 heróis quaisquer / Chenko em primeiro + 2 heróis quaisquer, 50:20:30
+3 marchas de defesa: Howard / Gordon / Saul em primeiro + 2 heróis quaisquer, 60:20:20
+Bônus: ligue 10% de Capacidade de Envio antes da batalha (2.000 Gemas)
+Habilidades dos mascotes: ligadas
+Não saia de uma construção que você guarnece até alguém assumir ou mandarem sair
+Salve suas marchas antes da batalha. Não mude durante ela
+🔭 BATEDOR E COORDENADOR
+Encontre o próximo alvo e avise o líder dos Tanques
+Diga qual Abadia tomar e mande Tanques para ajudar
+Observe qual construção já acumulou Suprimentos de Trem de Bagagem suficientes
+Fique de olho nos Porões e poste as coordenadas
+Observe quando os nossos rallies e os do inimigo batem, e avise quem está perto para se preparar para coletar
 ANTES DA BATALHA
 Esvazie sua enfermaria. Deixe todas as marchas disponíveis
 Equipe seus melhores heróis e equipamentos
@@ -447,66 +478,53 @@ Confira o chat da Aliança e as mensagens privadas
 LINHA DO TEMPO DA BATALHA
 0:00–15:00
 ABERTURA
-Garanta imediatamente
-#4 Torre do Sino
-#7 Estábulos da Realeza
-Dispute
-#8 Santuário do Noroeste
-#10 Santuário do Sudeste
-Capture as Abadias quando for viável, mas não sacrifique os objetivos principais por elas.
-14:30, os jogadores mais fortes se preparam para o centro.
+Atacantes / Tanques
+Tomar #2 Torre do Sino, #1 Estábulos da Realeza, #3.1 Santuário do Noroeste, #3.2 Santuário do Sudeste
+Defensores
+Entrar no rally de ataque, guarnecer quando a construção for tomada
+Times #2 / #1
+Manter #2 / manter #1
 15:00
-CONSTRUÇÕES PODEROSAS ABREM
-#1 Templo da Espada, #2 Acampamento Mercenário, #3 Salão da Reforma
-A liderança definirá as prioridades conforme a situação do campo de batalha.
-⭐ Templo da Espada
-Os Assaltantes/Guardiões mais fortes se teletransportam para o centro (nem todos)
-Capture o Templo da Espada
-Depois de garantido, um Guardião forte mantém a guarnição
-Apoio/Participantes devem fazer marcha acelerada e enviar reforços
-⚠️ Membros em guarnição: não abandonem sua construção pelo Templo da Espada, a menos que a liderança oriente. Continuem protegendo os Santuários e as outras construções importantes.
+#7, #5 E #6 ABREM
+Atacantes / Tanques: tomar #7 Templo da Espada
+Times #2 / #1: tomar #5 Acampamento Mercenário / #6 Salão da Reforma
+Porões: onda 1 aos 15:00, onda 2 aos 20:00
 15:00–45:00
-💪 FASE DE CONTROLE
-Objetivo principal: manter o Templo da Espada + o Santuário do Noroeste + o Santuário do Sudeste
-Manter o controle útil da Torre do Sino e dos Estábulos da Realeza
-Usar o bônus do Salão da Reforma nos grandes confrontos
-Usar o Acampamento Mercenário para pressionar as construções inimigas
-Recolher os Suprimentos de Trem de Bagagem espalhados após TODA troca de lado de uma construção
-Reforçar as guarnições enfraquecidas
-20:00–60:00
-⛏️ Porões
-Os Porões começam a aparecer.
-O Apoio e qualquer pessoa com marchas disponíveis devem coletá-los para ganhar pontos extras.
-Não abandone uma defesa crítica ou um rally só para coletar.
-ÚLTIMOS 15 MINUTOS
-🏁 FINAL
+💪 MEIO
+Mover-se conforme as ordens. Tomar construções e entregar aos Defensores
+Manter #7, #3.1 e #3.2. Se o #2 for tomado, retomar
+Manter, e tomar a Abadia do seu time: #4.4 / #4.2
+0:00–60:00
+A BATALHA TODA
+Participantes
+Entrar em rallies → guarnecer com uma marcha de defesa → coletar os Suprimentos de Trem de Bagagem quando uma construção mudar de dono
+Batedor e Coordenador
+Encontrar o próximo alvo · observar os Suprimentos de Trem de Bagagem · postar as coordenadas dos Porões · observar quando os rallies batem
+45:00–55:00
+FINAL
 SE ESTIVERMOS À FRENTE
-Proteja o Templo da Espada e os Santuários
-Reforce as construções que acumulam pontos
-Evite PvP desnecessário
-Recolha imediatamente os Suprimentos de Trem de Bagagem espalhados
-Não corra riscos desnecessários
+Atacantes / Tanques: só alvos bons
 SE ESTIVERMOS ATRÁS
-Pressione as construções principais do inimigo
-Use o Acampamento Mercenário antes de ataques coordenados
-Concentre os rallies em vez de atacar aleatoriamente
-Mire as construções valiosas mantidas pelo inimigo
-Recolha cada ponto que cair após uma troca bem-sucedida
-Últimos 5 minutos: pontos > abates.
+Atacantes / Tanques: bater nas melhores construções deles
+Manter #7, #3.1 e #3.2
+55:00–60:00
+🏁 ÚLTIMOS 5 MINUTOS
+Manter os pontos e coletar os Suprimentos de Trem de Bagagem
+Construções principais antes de abates
 RESUMO
-Os membros serão divididos em 3 funções e designados para uma zona:
-ASSALTANTES → CAPTURAR + PRESSIONAR
-GUARDIÕES → MANTER + PROTEGER
-APOIO → REFORÇAR + RALLY + Suprimentos de Trem de Bagagem + Porões
-Siga sua zona e sua função designadas.
+Cada um tem um time e uma de três funções:
+ATACANTES → TOMAR + PRESSIONAR
+DEFENSORES → MANTER + PROTEGER
+PARTICIPANTES → REFORÇAR + RALLY + COLETAR OS Suprimentos de Trem de Bagagem + COLETAR
+Siga o time e a função que você recebeu.
 Acompanhe o Chat do Esquadrão.
 Objetivos > abates aleatórios.
-Assaltantes capturam — Guardiões mantêm — Apoio reforça.
+Atacantes tomam — Defensores mantêm — Participantes reforçam.
 Nunca deixe marchas úteis paradas.
-Recolha imediatamente os Suprimentos de Trem de Bagagem espalhados.
-Colete os Porões com as marchas disponíveis.
-Proteja o Templo da Espada + os Santuários.
-Não abandone as construções principais por Abadias ou abates.
+Colete os Suprimentos de Trem de Bagagem espalhados na hora.
+Colete os Porões com as marchas livres.
+Proteja Templo da Espada + Santuário.
+Não abandone construções principais por uma Abadia ou por abates.
 Se a liderança pedir um rodízio, MOVA-SE.
 ⚔️ A COORDENAÇÃO É A CHAVE PARA A VITÓRIA NA Terra das Espadas
 

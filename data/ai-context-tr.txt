@@ -401,41 +401,72 @@ Yüksek değerli İttifak Yadigâr Puanı
 İttifak Yadigâr Puanı üretir
 Işınlanmalar arasındaki süre -%50
 Binaları kontrol etme süresi -%50
-ATANAN BÖLGELER
-R4 her savaşta takımları ve bölgeleri kayıt olanlara göre belirler; geçerli olan o savaşın duyurusudur.
-Savaş koşullarına göre rotasyon gerekebilir; ayrıntılar için her zaman Ekip Sohbeti'ni takip et.
-Yönetim başka yere geçmeni söylemedikçe atandığın bölgede kal.
-🟣 Mor Bölge — Çan Kulesi / Paralı Asker Kampı
-🔵 Mavi Bölge — Kuzeybatı Tapınağı / Manastır
-🟡 Sarı Bölge — Kraliyet Ahırları / Manastır
-🟢 Yeşil Bölge — Güneydoğu Tapınağı / Manastır
-⚪ Merkez
+Bina önceliği
+Mutlaka tutulacak: #7 Kılıç Altarı, #3.1 Kuzeybatı Tapınağı, #3.2 Güneydoğu Tapınağı
+Etkisi olanlar: #2 Çan Kulesi (ele geçirme süresi 3:00 → 1:30; alınırsa hemen geri al), #1 Kraliyet Ahırları (ücretsiz ışınlanma bekleme süresi 10 → 5 dk), #6 Devrim Salonu (hasar +%15, alınan hasar −%15, henüz doğrulanmadı), #5 Paralı Asker Kampı
+Ek: Manastır #4.1 (Kuzeybatı Tapınağı takımı), #4.2 (Kraliyet Ahırları takımı), #4.3 (Güneydoğu Tapınağı takımı), #4.4 (Çan Kulesi takımı)
+Toplama: Gizli Mahzenler iki dalga halinde çıkar: 15. dakikada ve 20. dakikada. Toplamak da puan verir
+15 dakikadan sonra (#7, #5 ve #6 açılır): #7, #3.1 ve #3.2 her zaman bizde kalır. #2 alınırsa hemen geri al. #1, #6 ve #5 mümkün olduğunda alınır. Bir #4.x için asla ana binayı bırakma.
+TAKIMLAR
+R4'ler her savaşta kayıt olanlara göre takımları ve rolleri belirler — o savaşın duyurusu geçerlidir.
+Sana verilen takım ve rolle hareket et. Liderlik söylemedikçe yerini değiştirme.
+Savaş koşullarına göre rotasyon gerekebilir; her zaman Ekip Sohbeti'ni takip et.
+#2 Çan Kulesi · #5 Paralı Asker Kampı · #4.4 Manastır
+#1 Kraliyet Ahırları · #6 Devrim Salonu · #4.2 Manastır
+#3.1 Kuzeybatı Tapınağı · #4.1 Manastır
+#3.2 Güneydoğu Tapınağı · #4.3 Manastır
+#7 Kılıç Altarı
 ROLLER VE SORUMLULUKLAR
-R4 her savaşta görevleri kayıt olanlara ve güce göre dağıtır. Genelde üç görev vardır: Hücumcular, Savunucular ve Destek/Katılımcılar; kimin nereye gideceği o savaşın duyurusundadır.
-⚔️ 1) HÜCUMCULAR
-Kimler: En güçlü oyuncularımız. Yeterince Gelişmiş Işınlayıcı'ya sahip olanlar.
-Görevin:
-Atandığın bölgeye ve binaya ışınlanmak
-Öncelikli binaları ele geçirmek
-Savunmasız düşman şehirlerine tek başına saldırmak
-Önemli seferberlikleri yönetmek
-Bir Savunucu devraldığında sonraki hedefe geçmek
-Düşmanlar atandığın binanın yakınına ışınlandığında daha zayıf veya açıkta kalan şehirleri hedef almak
-🛡️ 2) SAVUNUCULAR
-Kimler: Sonraki en güçlü oyuncular; iyi seferberlik/garnizon kapasitesine sahip olanlar.
-Atandığın Hücumcuları (bölgeyi) takip etmek
-Hücumcu bir binayı ele geçirdiğinde garnizonu devralmak ve gerekirse takviye çağırmak
-Tehdit altındaki hedeflere takviye yapmak
-Hücumcuların sonraki hedeflerine geçebilmesi için onları serbest bırakmak
-🤝 3) DESTEK / KATILIMCILAR
-Kimler: Genellikle gücü daha düşük üyeler ve seferberliklere katılanlar.
-Atanan Savunucuların seferberliklerine mutlaka katılmak
-Ele geçirilen binalara takviye yapmak
-İstendiğinde hızlı yürüyüşle takviye göndermek
-Başka yerde ihtiyaç olmadığında veya düşmanın menzilinden uzakken Güvenli Bölge'de beklemek
-ÖNEMLİ: Düşman ele geçirdiğimiz binalardan birine saldırıp kontrol düşmana geçerse, hemen yakına ışınlan veya hızlı yürüyüşle git ve saçılan Bagaj Treni Malzemeleri'ni onlardan önce topla.
-Savaşın 20. dakikasında Gizli Mahzenler belirir. Boştaki birlikleri göndererek onları ek puan için topla.
-Birlik intikallerini boşta bırakma.
+R4'ler her savaşta kayıt olanlara ve güçlerine göre rolleri belirler: Saldırganlar, Savunmacılar ve Katılımcılar, ayrıca bir Keşif ve Koordinatör. Kimin ne yapacağı o savaşın duyurusunda yazar.
+⚔️ 1) SALDIRGANLAR (çoğu aynı zamanda Tank)
+Ana görev
+Düşman binalarını al, Savunmacılara devret, sıradakine geç
+4 Tank: bir binaya çağrıldığınızda etrafında toplanın ve birbirinizin seferberliklerine katılın; gerekirse çift seferberlik
+Tank lideri önce keşif yapar, sonra karar verir: tek saldırı, seferberlik veya çift seferberlik
+Aldıktan sonra Bagaj Treni Malzemeleri hemen topla ve sıradaki hedefi bekle
+Savaştan önce
+Kendi saldırı seferin 50:20:30: en iyi kahramanlar, en iyi donanım, 3 kahraman
+Kendi savunma seferin 60:20:20
+Seferberliğe katılmak için: Amane ilk sırada + herhangi 2 kahraman, 50:20:30; ve Chenko ilk sırada + herhangi 2 kahraman, 50:20:30
+Diğer 2 kahraman kim olursa olsun: sadece sefer kapasitesini artırmak için oradalar
+Takviyeler: %20'lik takviyeleri hazır tut. Rakip belli olduktan sonra, gerekirse aç
+Pet Yetenekleri: hepsi açık
+Dikkat
+Binadan biraz uzağa ışınlan ve diğer Tanklarla binanın etrafına dağıl
+Seferberlik vurmak üzereyken herkese Bagaj Treni Malzemeleri toplamaya hazır olmasını söyle
+Emir yoksa hareket etme. Sıradaki hedef yoksa: kal ve takviye yap
+Tanklar, söylenmedikçe veya en sonda olmadıkça garnizona girmez
+🛡️ 2) SAVUNMACILAR (garnizon kaptanları)
+Sana atanan Saldırganı takip et ve onun saldırı seferberliklerine olabildiğince katıl
+Bir bina alındığında hemen bir savunma seferiyle gir ve biri devralana kadar tut
+Seferberliğe katılamadıysan: yakında bekle ve bina el değiştirdiği anda gir
+Kendi savunma seferin 60:20:20: en iyi kahramanlar, en iyi donanım, 3 kahraman
+Seferberliğe katılmak için: 1 saldırı seferi, Chenko ilk sırada + herhangi 2 kahraman, 50:20:30
+Seferberliğe katılmak için: en az 2 savunma seferi, Howard / Gordon / Saul ilk sırada + herhangi 2 kahraman, 60:20:20
+Takviyeler: savaştan önce %10'luk takviyeleri aç (Gözetleme Önleyen dahil, yaklaşık 14.400 Elmas)
+Asla ışınlanıp gitme (binadaki birliklerin kaybolur). Bagaj Treni Malzemeleri toplamak için bir sefer gönder
+Bir binayı tek başına geri almaya çalışma
+Öldürme peşinde binayı bırakma
+Fazla savunma seferleri yakındaki binalara takviye yapabilir
+Bir bina alınırsa: hangisi olduğunu bildir → Bagaj Treni Malzemeleri topla → hâlâ tuttuklarına bak → geri alma seferberliğine katıl → hemen yeniden garnizona gir
+🤝 3) KATILIMCILAR
+Kendi takımında Savunmacılara yakın dur ve olabildiğince çok seferberliğe katıl
+Bir bina alındığında, takviye olarak bir savunma seferiyle garnizona gir
+Takımının bir binası el değiştirdiğinde (biz alsak da düşman alsa da) git ve Bagaj Treni Malzemeleri topla
+Gizli Mahzenler çıktığında koordinatlar Ekip Sohbeti'ne yazılır: git ve topla
+En iyi kahramanlar veya donanım gerekmez
+2 saldırı seferi: Amane ilk sırada + herhangi 2 kahraman / Chenko ilk sırada + herhangi 2 kahraman, 50:20:30
+3 savunma seferi: Howard / Gordon / Saul ilk sırada + herhangi 2 kahraman, 60:20:20
+Takviyeler: savaştan önce %10 Konuşlandırma Kapasitesi aç (2.000 Elmas)
+Pet Yetenekleri: açık
+Garnizonunda olduğun binayı, biri devralana veya sana söylenene kadar bırakma
+Seferlerini savaştan önce kaydet. Savaş sırasında değiştirme
+🔭 KEŞİF VE KOORDİNATÖR
+Sıradaki hedefi bul ve Tank liderine söyle
+Hangi Manastır alınacağını söyle ve yardıma Tank gönder
+Hangi binada yeterince Bagaj Treni Malzemeleri biriktiğini izle
+Gizli Mahzenler çıkışını izle ve koordinatları yaz
+Bizim ve düşmanın seferberliklerinin ne zaman vuracağını izle ve yakındakilere toplamaya hazır olmalarını söyle
 SAVAŞ ÖNCESİ
 Revirini boşalt. Tüm intikallerini kullanılabilir tut
 En güçlü kahramanlarını ve donanımını kuşan
@@ -447,67 +478,54 @@ Mümkünse Discord'u açık tut (harita ve atamalar için; sesli kanal isteğe b
 SAVAŞ ZAMAN ÇİZELGESİ
 0:00–15:00
 AÇILIŞ
-Hemen ele geçir
-#4 Çan Kulesi
-#7 Kraliyet Ahırları
-Mücadele et
-#8 Kuzeybatı Tapınağı
-#10 Güneydoğu Tapınağı
-Uygun olduğunda Manastırlar da alınabilir, ancak bunlar için ana hedeflerden vazgeçme.
-14:30'da en güçlü oyuncular merkez için hazırlanır.
+Saldırganlar / Tanklar
+#2 Çan Kulesi, #1 Kraliyet Ahırları, #3.1 Kuzeybatı Tapınağı, #3.2 Güneydoğu Tapınağı alınır
+Savunmacılar
+Saldırı seferberliğine katıl, bina alınınca garnizona gir
+#2 / #1 takımları
+#2'yi tut / #1'i tut
 15:00
-GÜÇLÜ BİNALAR AÇILIR
-#1 Kılıç Altarı, #2 Paralı Asker Kampı, #3 Devrim Salonu
-Yönetim, savaş durumuna göre öncelikleri bildirecek.
-⭐ Kılıç Altarı
-En güçlü Hücumcular/Savunucular merkeze ışınlanır (hepsi değil)
-Kılıç Altarı ele geçirilir
-Ele geçirildikten sonra güçlü bir Savunucu garnizonu tutar
-Destek/Katılımcılar hızlı yürüyüşle takviye göndermelidir
-⚠️ Garnizondaki üyeler: Yönetim önermedikçe binanızı Kılıç Altarı için terk etmeyin. Tapınakları ve diğer önemli binaları korumaya devam edin.
+#7, #5 VE #6 AÇILIR
+Saldırganlar / Tanklar: #7 Kılıç Altarı alınır
+#2 / #1 takımları: #5 Paralı Asker Kampı / #6 Devrim Salonu alınır
+Gizli Mahzenler: 1. dalga 15:00'te, 2. dalga 20:00'de
 15:00–45:00
-💪 KONTROL AŞAMASI
-Ana hedef: Kılıç Altarı + Kuzeybatı Tapınağı + Güneydoğu Tapınağı elde tutulacak.
-Çan Kulesi ve Kraliyet Ahırları üzerindeki faydalı kontrolü sürdür
-Büyük çatışmalarda Devrim Salonu'nun bonusundan yararlan
-Düşman binalarına baskı kurmak için Paralı Asker Kampı'ndan yararlan
-HER bina el değiştirdiğinde saçılan Bagaj Treni Malzemeleri'ni topla
-Zayıflayan garnizonlara takviye yap
-20:00–60:00
-⛏️ Gizli Mahzenler
-Gizli Mahzenler belirmeye başlar.
-Destek oyuncuları ve boşta intikali olan herkes ek puan için onları toplamalı.
-Sırf toplamak için kritik bir savunmayı veya seferberliği bırakma.
-SON 15 DAKİKA
-🏁 FİNAL
+💪 ORTA
+Emre göre hareket et. Binaları al ve Savunmacılara devret
+#7, #3.1 ve #3.2'yi tut. #2 alınırsa geri al
+Tut ve takımının Manastır binasını al: #4.4 / #4.2
+0:00–60:00
+TÜM SAVAŞ BOYUNCA
+Katılımcılar
+Seferberliklere katıl → savunma seferiyle garnizona gir → bina el değiştirince Bagaj Treni Malzemeleri topla
+Keşif ve Koordinatör
+Sıradaki hedefi bul · Bagaj Treni Malzemeleri durumunu izle · Gizli Mahzenler koordinatlarını yaz · seferberliklerin vuruş zamanını izle
+45:00–55:00
+FİNAL
 ÖNDEYSEK
-Kılıç Altarı'nı ve Tapınakları koru
-Puan biriktiren binalara takviye yap
-Gereksiz PvP'den kaçın
-Saçılan Bagaj Treni Malzemeleri'ni hemen geri topla
-Gereksiz risk alma
+Saldırganlar / Tanklar: sadece iyi hedefler
 GERİDEYSEK
-Düşmanın ana binalarına baskı kur
-Koordineli saldırılardan önce Paralı Asker Kampı'ndan yararlan
-Rastgele saldırmak yerine seferberliklere odaklan
-Düşmanın elindeki değerli binaları hedef al
-Başarılı bir el değiştirmeden sonra düşen tüm puanları topla
-Son 5 dakika: Puanlar > ölümler.
+Saldırganlar / Tanklar: onların en iyi binalarına vur
+#7, #3.1 ve #3.2'yi tut
+55:00–60:00
+🏁 SON 5 DAKİKA
+Puanları koru ve Bagaj Treni Malzemeleri topla
+Öldürmelerden önce ana binalar
 ÖZET
-Üyeler 3 göreve ayrılır ve bir bölgeye atanır:
-HÜCUMCULAR → ELE GEÇİR + BASKI KUR
-SAVUNUCULAR → TUT + KORU
-DESTEK → TAKVİYE + SEFERBERLİK + Bagaj Treni Malzemeleri + Gizli Mahzenler
-Atandığın bölgeyi ve görevi takip et.
+Herkesin bir takımı ve üç rolden biri vardır:
+SALDIRGANLAR → AL + BASKI KUR
+SAVUNMACILAR → TUT + KORU
+KATILIMCILAR → TAKVİYE + SEFERBERLİK + Bagaj Treni Malzemeleri TOPLA + TOPLA
+Sana verilen takımı ve rolü takip et.
 Ekip Sohbeti'ni takip et.
-Hedefler > rastgele ölümler.
-Hücumcular ele geçirir — Savunucular tutar — Destek takviye eder.
-Faydalı intikalleri asla boşta bırakma.
-Saçılan Bagaj Treni Malzemeleri'ni hemen topla.
-Boştaki birliklerle Gizli Mahzenler'i topla.
-Kılıç Altarı'nı ve Tapınakları koru.
-Manastırlar veya ölümler uğruna ana binaları terk etme.
-Yönetim rotasyon çağırırsa HEMEN HAREKET ET.
+Hedefler > rastgele öldürmeler.
+Saldırganlar alır — Savunmacılar tutar — Katılımcılar takviye yapar.
+İşe yarar seferleri asla boşta bırakma.
+Dağılan Bagaj Treni Malzemeleri hemen topla.
+Boştaki seferlerle Gizli Mahzenler topla.
+Kılıç Altarı + Tapınak koru.
+Manastır veya öldürme için ana binaları bırakma.
+Liderlik rotasyon derse, HAREKET ET.
 ⚔️ KOORDİNASYON, Kılıçdiyarı'nda ZAFERİN ANAHTARIDIR
 
 ### GUIDE #formations-rally-tips — Birlik Dizilişleri ve Seferberlik İpuçları
