@@ -52,7 +52,8 @@ const t = (k, v = {}) => Object.entries(v).reduce((s, [a, b]) => s.replace("{" +
 const DIR = "data/track/", KID = 2189, OURS = ["NXS", "nxs"], PAGE = 150;
 const PARTS = [["troop_power", "troop"], ["building_power", "build"], ["research_power", "res"], ["hero_power", "hero"], ["hero_gear_power", "hgear"], ["governor_gear_power", "ggear"], ["governor_charm_power", "charm"], ["pet_power", "pet"], ["master_power", "master"]];
 /* what the list is about (Sherry 2026-12-26: "the point is the KvK resources"): the parts KvK resources go into. Troop power is left out of the list — training and healing move it for
-   almost everyone every day — research is too (only speedups go into it, and speedups cannot be policed: Sherry), and so are kills, names and rank fields; the card still shows all of them. Players below Town Center 30 are not listed either. */
+   almost everyone every day — research is too (only speedups go into it, and speedups cannot be policed: Sherry), and so are kills, names and rank fields; the card still shows all of them. Buildings and Town Center level only count from Town Center 30
+   (Truegold is what matters there, and it is only used from 30); players below 30 are listed for everything else. */
 const CATS = ["tc", "tier", "build", "hero", "hgear", "ggear", "charm", "pet", "master"], MIN_TC = 30;
 const ICON = { power: "💪", tc: "🏰", tier: "🎖️", troop: "⚔️", build: "🏗️", res: "🔬", hero: "🦸", hgear: "🛡️", ggear: "👑", charm: "💎", pet: "🐾", master: "🎓", id: "🏷️", kills: "☠️", other: "📋" };
 /* which parts of a record move when the KvK resources that score in an event are used (Project doc event-points-vs-kvk-2026-12-24):
@@ -172,19 +173,20 @@ async function compute() {
   rows.sort((x, y) => (y.ours - x.ours) || (x.ours ? OURS.indexOf(x.al) - OURS.indexOf(y.al) : 0) || y.power - x.power);
   S.rows = rows; S.A = A; S.B = B;
 }
-const inScope = (r) => r.tc >= MIN_TC && (S.scope === "all" || (S.scope === "kid" ? r.kid === KID : r.ours));
-const changed = (r) => r.d && CATS.some((c) => c in r.d.cats);
+const inScope = (r) => (S.scope === "all" || (S.scope === "kid" ? r.kid === KID : r.ours));
+const has = (r, c) => c in r.d.cats && (r.tc >= MIN_TC || (c !== "build" && c !== "tc"));
+const changed = (r) => r.d && CATS.some((c) => has(r, c));
 const want = () => S.cat ? [S.cat] : S.ev && EVENTS[S.ev] ? EVENTS[S.ev] : null;
-const match = (r) => { const w = want(); return inScope(r) && (!w ? changed(r) : r.d && w.some((c) => c in r.d.cats)) && (!S.q || r.name.toLowerCase().includes(S.q) || r.id.includes(S.q)); };
+const match = (r) => { const w = want(); return inScope(r) && (!w ? changed(r) : r.d && w.some((c) => has(r, c))) && (!S.q || r.name.toLowerCase().includes(S.q) || r.id.includes(S.q)); };
 /* how much the picked parts grew (Sherry 2026-12-26: "find who changed a lot"): the sum of the power-by-part differences, as fetched — a level change (Town Center, troop level) goes first */
-const amount = (r) => { const w = want() || POWER_CATS, c = r.d.cats; return w.reduce((n, k) => n + (POWER_CATS.includes(k) ? Math.abs(c[k] || 0) : 0), 0); };
-const level = (r) => { const w = want() || ["tc", "tier"], c = r.d.cats; return (w.includes("tc") && "tc" in c ? 1 : 0) + (w.includes("tier") && "tier" in c ? 1 : 0); };
+const amount = (r) => { const w = want() || POWER_CATS, c = r.d.cats; return w.reduce((n, k) => n + (POWER_CATS.includes(k) && has(r, k) ? Math.abs(c[k] || 0) : 0), 0); };
+const level = (r) => { const w = want() || ["tc", "tier"], c = r.d.cats; return (w.includes("tc") && has(r, "tc") ? 1 : 0) + (w.includes("tier") && "tier" in c ? 1 : 0); };
 
-function chips(d, w) {
+function chips(d, w, tg) {
   const out = [], c = d.cats, on = (k) => w && w.includes(k) ? " on" : "";
-  const tcRow = d.key.find((k) => k[0] === "tc" && k[3]); if (tcRow) out.push(`<span class="cg-chip hot">${ICON.tc} ${esc(tcText(tcRow[1]))} → ${esc(tcText(tcRow[2]))}</span>`);
+  const tcRow = tg && d.key.find((k) => k[0] === "tc" && k[3]); if (tcRow) out.push(`<span class="cg-chip hot">${ICON.tc} ${esc(tcText(tcRow[1]))} → ${esc(tcText(tcRow[2]))}</span>`);
   for (const x of d.troops) if (x[3]) out.push(`<span class="cg-chip hot">${ICON.tier} ${esc(t(x[0]))} ${esc(x[1])} → ${esc(x[2])}</span>`);
-  for (const k of ["build", "hero", "hgear", "ggear", "charm", "pet", "master"]) if (k in c) out.push(`<span class="cg-chip${on(k)}">${ICON[k]} ${esc(t("c_" + k))}${c[k] ? " " + esc(sign(c[k], short)) : ""}</span>`);
+  for (const k of ["build", "hero", "hgear", "ggear", "charm", "pet", "master"]) if (k in c && (tg || k !== "build")) out.push(`<span class="cg-chip${on(k)}">${ICON[k]} ${esc(t("c_" + k))}${c[k] ? " " + esc(sign(c[k], short)) : ""}</span>`);
   return out.join("");
 }
 const arrow = (x, y, ch, f = (v) => esc(v ?? "–")) => ch ? `${f(x)} → <b>${f(y)}</b>` : f(y);
@@ -231,7 +233,7 @@ function draw() {
     else {
       const pool = S.rows.filter(inScope), hit = S.rows.filter(match).sort((x, y) => level(y) - level(x) || amount(y) - amount(x)), w = want();
       body = `<div class="cg-count" id="cg_count"><b>${esc(t("count", { n: pool.filter(changed).length, m: pool.length }))}</b> <span class="muted">${esc(t("pick"))}</span></div>`
-        + (hit.length ? `<div id="cg_list">${hit.slice(0, S.shown).map((r) => `<button type="button" class="cg-row" data-cg-open="${esc(r.id)}"><span class="cg-who"><b><bdi>${esc(r.name)}</bdi></b>${r.al ? ` <small>[${esc(r.al)}]</small>` : ""}</span><span class="cg-chips">${w && amount(r) ? `<span class="cg-chip sum">Σ ${esc(sign(amount(r), short))}</span>` : ""}${r.d ? chips(r.d, w) : ""}</span></button>`).join("")}</div>${hit.length > S.shown ? `<button type="button" class="btn" id="cg_more">${esc(t("more", { n: Math.min(PAGE, hit.length - S.shown) }))}</button>` : ""}` : `<div class="card muted">${esc(t("none"))}</div>`);
+        + (hit.length ? `<div id="cg_list">${hit.slice(0, S.shown).map((r) => `<button type="button" class="cg-row" data-cg-open="${esc(r.id)}"><span class="cg-who"><b><bdi>${esc(r.name)}</bdi></b>${r.al ? ` <small>[${esc(r.al)}]</small>` : ""}</span><span class="cg-chips">${w && amount(r) ? `<span class="cg-chip sum">Σ ${esc(sign(amount(r), short))}</span>` : ""}${r.d ? chips(r.d, w, r.tc >= MIN_TC) : ""}</span></button>`).join("")}</div>${hit.length > S.shown ? `<button type="button" class="btn" id="cg_more">${esc(t("more", { n: Math.min(PAGE, hit.length - S.shown) }))}</button>` : ""}` : `<div class="card muted">${esc(t("none"))}</div>`);
     }
   }
   const q = document.activeElement && document.activeElement.id === "cg_q", pos = q ? document.activeElement.selectionStart : 0;
