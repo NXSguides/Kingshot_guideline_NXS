@@ -60,7 +60,7 @@ const ICON = { power: "💪", tc: "🏰", tier: "🎖️", troop: "⚔️", buil
    Armament Mon = A (shards, Master Emblems), Fri = B (Mithril, Widgets, Forgehammers); Officer Project Wed = A (Forgehammers, Charm score, training), Sun = B (shards, Gear score). */
 const EVENTS = {
   "Armament Competition|A": ["ggear", "tc", "tier", "build", "hero", "master", "res", "troop"],
-  "Armament Competition|B": ["hgear", "ggear", "tc", "tier", "build", "res", "troop"],
+  "Armament Competition|B": ["hgear", "ggear", "tc", "tier", "build", "res", "troop", "master"],   // in-game list 2026-12-26: Truegold 100, Governor Gear score 3, Forgehammer 800, Widget 1,600, four speedups (construction, research, training, master skills) 1 / min
   "Officer Project|A": ["hgear", "charm", "troop"],
   "Officer Project|B": ["hgear", "hero", "ggear"],
   "Alliance Brawl": ["charm", "tc", "tier", "build", "pet", "hero", "ggear", "res", "troop", "master", "hgear"],
@@ -257,6 +257,18 @@ async function first() {
   S.a = fa && fa.runs.length ? { date: pd, at: fa.runs[fa.runs.length - 1].at } : { date: bd, at: fb.runs[0].at };
   await run();
 }
+/* an event picked (Sherry 2026-12-26: "it should start from the day before"): Before = the last record before the run starts (the last one of the day before its
+   first day), After = the last record of its last day, or the newest one while it is still running. A run with no record before it keeps the times as they are. */
+async function evDates() {
+  const run1 = S.cal && S.B && (S.cal.events || []).filter((e) => evKey(e) === S.ev && e.start <= S.B.date).sort((x, y) => (x.end >= S.A.date ? 0 : 1) - (y.end >= S.A.date ? 0 : 1) || (x.start < y.start ? 1 : -1))[0];
+  if (!run1) { draw(); return; }
+  S.busy = 1; draw();
+  const pd = ymd(Date.parse(run1.start) - 864e5), fa = await file(pd), today = ymd(Date.now());
+  let bd = run1.end < today ? run1.end : today, fb = await file(bd);
+  for (let i = 0; i < 3 && !(fb && fb.runs.length) && bd > run1.start; i++) { bd = ymd(Date.parse(bd) - 864e5); fb = await file(bd); }
+  if (fa && fa.runs.length && fb && fb.runs.length) { S.a = { date: pd, at: fa.runs[fa.runs.length - 1].at }; S.b = { date: bd, at: fb.runs[fb.runs.length - 1].at }; }
+  await run();
+}
 function applyTexts() { const a = document.querySelector('.tabs a[data-tab="chg"]'); if (a) a.textContent = t("tab"); if ($("cg_title")) $("cg_title").textContent = t("title"); if ($("cg_sub")) $("cg_sub").textContent = t("sub"); }
 let started = 0;
 function init() {
@@ -267,7 +279,7 @@ function init() {
     if (el.dataset.cgDate) { if (el.value) setDate(el.dataset.cgDate, el.value); }
     else if (el.dataset.cgRun) { S[el.dataset.cgRun].at = el.value; run(); }
     else if (el.id === "cg_scope") { S.scope = el.value; S.shown = PAGE; draw(); }
-    else if (el.id === "cg_ev") { S.ev = el.value; S.cat = ""; S.shown = PAGE; draw(); }
+    else if (el.id === "cg_ev") { S.ev = el.value; S.cat = ""; S.shown = PAGE; evDates(); }
     else if (el.id === "cg_cat") { S.cat = el.value; S.shown = PAGE; draw(); }
   });
   app.addEventListener("input", (e) => { if (e.target.id === "cg_q") { S.q = e.target.value.trim().toLowerCase(); S.shown = PAGE; draw(); } });
