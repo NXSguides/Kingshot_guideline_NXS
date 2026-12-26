@@ -129,7 +129,7 @@
     const show = T.show || {}, cols = T.cols || {}, G = T.groups || [], teams = listOf(T.teams), names = allNames(G);
     return listOf(T.stages).map((sn, si) => {
       const cards = teams.map((tn, ti) => G.filter((g) => (g.sec || 0) === si && (g.team || 0) === ti).map((g) => {
-        const lab = sameTeam(g.tl, tn) ? "" : tr(g.tl, lang), place = [tr(String(g.target || "").trim(), lang), lab].filter(Boolean).join(" · ");
+        const lab = sameTeam(g.tl, tn) ? "" : tr(g.tl, lang), place = [tr(String(g.target || "").trim(), lang), lab].filter(Boolean).filter((x, i, arr) => !i || String(x).trim().toLowerCase() !== String(arr[0]).trim().toLowerCase()).join(" · ");   // the same words twice (building = label) show once
         const rl = ["att", "def", "join"].filter((k) => show[k] && (g[k] || []).length).map((k) => `<div class="bt-r"><span class="bt-rl">${esc(tr(cols[k] || k, lang))}</span><span class="bt-ps">${pills(g[k], lang)}</span></div>`).join("");
         return `<div class="bt-card" data-team="${ti}" data-n="${esc(who(g))}" style="--c:${TEAMC[ti % 4]}"><div class="bt-ch"><span>${esc(tr(tn, lang))}</span></div>${place ? `<div class="bt-place">📍 ${esc(place)}</div>` : ""}${rl}${show.note !== false && String(g.note || "").trim() ? `<div class="bt-n">${noteHtml(g.note, lang, names)}</div>` : ""}</div>`;
       }).join("")).join("");

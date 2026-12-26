@@ -1064,7 +1064,7 @@ async function tbTriExcel() {
   /* a cell = its groups, each: heading in bold (building + label if it isn't just the team name), Lead, Team, Back-up, Task */
   const cellParts = (si, ti) => { const P = [];
     TB.groups.filter((x) => x.sec === si && (x.team || 0) === ti).forEach((x, k) => { const r = x.rows[0]; if (k) P.push({ t: "", b: false });
-      const lab = sameTeam(r.tl, teams[ti]) ? "" : r.tl || "", head = [String(r.target || "").trim(), lab].filter(Boolean).join(" · ");
+      const lab = sameTeam(r.tl, teams[ti]) ? "" : r.tl || "", head = [String(r.target || "").trim(), lab].filter(Boolean).filter(sameOnce).join(" · ");
       if (TB.show.target && head) P.push({ t: head, b: true });
       PEOPLE_COLS.filter((c) => TB.show[c] && r[c].length).forEach((c) => P.push({ t: `${TB.cols[c]}: ${r[c].map(chipLabel).join(", ")}`, b: false }));
       if (TB.show.note && (r.note || "").trim()) P.push({ t: r.note.trim(), b: false }); });
@@ -1187,7 +1187,7 @@ function tbTriCanvas() {
   /* a cell = its rows, each: heading (building + label if it isn't just the team name), Lead, Team, Back-up, Task */
   const cellLines = (si, ti) => { const L = [];
     TB.groups.filter((x) => x.sec === si && (x.team || 0) === ti).forEach((x, k) => { const r = x.rows[0]; if (k) L.push({ t: "", b: 0 });
-      const lab = sameTeam(r.tl, teams[ti]) ? "" : r.tl || "", head = [String(r.target || "").trim(), lab].filter(Boolean).join(" · ");
+      const lab = sameTeam(r.tl, teams[ti]) ? "" : r.tl || "", head = [String(r.target || "").trim(), lab].filter(Boolean).filter(sameOnce).join(" · ");
       if (TB.show.target && head) wrap(head, tW - pad * 2, F(1)).forEach((t) => L.push({ t, b: 1 }));
       PEOPLE_COLS.filter((c) => TB.show[c] && r[c].length).forEach((c) => wrap(`${TB.cols[c]}: ${r[c].map(chipLabel).join(", ")}`, tW - pad * 2, F(0)).forEach((t) => L.push({ t, b: 0 })));
       if (TB.show.note && (r.note || "").trim()) wrap(r.note.trim(), tW - pad * 2, F(0)).forEach((t) => L.push({ t, b: 0 })); });
@@ -1822,6 +1822,8 @@ function tbImage() {
 }
 /* ⚔️🔱 the table as data for an announcement (Sherry 2026-11-01): the site shows it in each reader's language (js/battle-table.js + data/battle-terms.js).
    Only what the picture shows: short names, buildings, notes, reminders. */
+/* 🔱 a row whose building and label say the same thing (Sherry 2026-12-26: the picture said "Enemy Garrison · Enemy Garrison") shows it once */
+const sameOnce = (x, i, arr) => !i || String(x).trim().toLowerCase() !== String(arr[0]).trim().toLowerCase();
 function tbExport() {
   tbSync();
   const ch = (l) => (l || []).map((c) => c.kind === "t" ? { t: c.text } : chipLabel(c));
