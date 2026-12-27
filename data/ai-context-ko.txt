@@ -1756,6 +1756,27 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official ko name)
+Lotte = 로트
+Bayar = 바야르
+Theia = 대야
+Whirlwind of Fury = 불꽃 회오리
+Might Throw = 대검 투척
+Sunder = 방어 파괴
+Indefatigable = 칠전팔기
+Way of the Blades = 쌍검 연격
+Martial Inspiration = 영웅의 쌍검
+Judgment of Heaven = 하늘의 심판
+Purifying Flail = 구마의 도리깨
+Spirit of Resistance = 불굴의 영혼
+Verdict of Sin = 단죄의 심판
+Rallying Cry = 출전 독려
+Breaker Flail = 방패 파괴
+Forest Guardian = 숲의 비호
+Seeds of Denial = 기생 씨앗
+Paralysis Ointment = 마비 독소
+Forest Snare = 숲의 휘감기
+Warding Wood = 숲의 가호
+Green Rage = 숲의 분노
 Champion's Way = 영웅의 길
 Cesares [Elite Rebel] = [반군 정예]
 Help Hilde to hunt the Cesares [Elite Rebel], and the hero will join your town! = 힐데(을)를 도와 [반군 정예]을 추격하면 영웅이 당신의 도시에 합류합니다!
