@@ -339,5 +339,5 @@ function applyTexts() {
 function init() { lang = OFFICER.lang || "en"; applyTexts(); bind(); return load(); }
 function setLang(l) { lang = l; applyTexts(); if ($("mc_app") && $("mc_app").innerHTML) render(); }
 OFFICER_PAGES.cases = { init, applyTexts, setLang, onShow: () => { if (LOADED && !FORM && !OPEN && !BUSY) load(); } };
-document.addEventListener("DOMContentLoaded", () => { try { lang = (window.OFFICER && OFFICER.lang) || lang; applyTexts(); } catch (e) {} });
+document.addEventListener("DOMContentLoaded", () => { try { lang = (typeof OFFICER !== "undefined" && OFFICER.lang) || lang; applyTexts(); } catch (e) {} });
 })();

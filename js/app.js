@@ -1287,7 +1287,11 @@ function legionAsk(again) {
     try { localStorage.setItem(LEGION_LS, JSON.stringify([...new Set([...legionAsked(), ...items.map((a) => a.secret)])].slice(-60))); } catch (e) {}
     overlay.remove();
     if (open) { const l = Array.isArray(open) ? open : [open]; legionShow(l); goToAnnouncements(Math.max(0, announcements.indexOf(l[0]))); }
-    else if (!again) legionAsk();   // the other event, if it has one too
+    else { if (!again) legionAsk();   // the other event, if it has one too
+      /* "No" = straight back to what the visitor came for (Sherry 2026-12-27: "選擇不需要 就讓他們直接可以去他們原本貼上去的連結") — the guide or the
+         announcement their link pointed at; no second question any more */
+      if (!document.querySelector(".popup-overlay")) { if (annLinkHold) goToAnnouncements(currentAnnIndex);
+        else if (currentGuide !== HOME_GUIDE) { const d = document.querySelector("#doc .doc-title") || document.getElementById("doc"); if (d) d.scrollIntoView({ block: "start" }); } } }
   };
   const lgName = (n) => t(LEGION_T.legion).replace("{n}", n);
   const overlay = document.createElement("div"); overlay.className = "popup-overlay";
@@ -1295,7 +1299,7 @@ function legionAsk(again) {
     overlay.innerHTML = `<div class="popup-box"><div class="popup-text"><strong>⚔️ ${escapeHtml(items.length && items.length < allItems().length || evs.length === 1 ? legionEvName(ev) : evs.map(legionEvName).join(" · "))}</strong><br>${escapeHtml(text)}</div><div class="popup-btns">${btns.map((b, i) => `<button type="button" class="${b.alt ? "popup-alt-btn" : "popup-confirm-btn"}" data-i="${i}">${escapeHtml(b.label)}</button>`).join("")}</div></div>`;
     overlay.querySelectorAll("button").forEach((el) => { el.onclick = () => btns[+el.dataset.i].go(); });
   };
-  const second = () => show(t(LEGION_T.sure), [{ label: t(LEGION_T.look), go: () => done(items) }, { label: t(LEGION_T.skip), alt: true, go: () => done(null) }]);
+  const second = () => done(null);   // until 2026-12-27 a second question ("sure you don't want a look?") came first
   const askLegion = () => {
     const numbered = items.filter((a) => a.legion.lg > 0), many = new Set(numbered.map((a) => a.legion.lg)).size > 1;
     if (many) show(t(LEGION_T.which), [...numbered.map((a) => ({ label: lgName(a.legion.lg), go: () => done(a) })), { label: t(LEGION_T.none), alt: true, go: second }]);

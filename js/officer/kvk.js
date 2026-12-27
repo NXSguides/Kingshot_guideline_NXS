@@ -317,5 +317,5 @@ document.addEventListener("click", async (ev) => {
 /* its own tab since 2026-12-27 (Sherry: "放得太下面了我好難找 直接分出一個頁面") — it was a folded card at the bottom of 📅 Events */
 function applyTexts() { const a = $("kvkTab"); if (a) a.textContent = t("tab"); if ($("kv_title")) $("kv_title").textContent = t("t"); }
 OFFICER_PAGES.kvk = { init() { applyTexts(); load(); }, applyTexts, setLang(l) { lang = l; applyTexts(); draw(); }, onShow() { if (S.list) load(); } };
-document.addEventListener("DOMContentLoaded", () => { try { lang = (window.OFFICER && OFFICER.lang) || lang; applyTexts(); } catch (e) {} });
+document.addEventListener("DOMContentLoaded", () => { try { lang = (typeof OFFICER !== "undefined" && OFFICER.lang) || lang; applyTexts(); } catch (e) {} });
 })();
