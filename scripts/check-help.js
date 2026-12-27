@@ -151,6 +151,7 @@ const FEATURES = [
   ["Workspace: 👁️ Preview as shows that person's own workspace (read only)", /Preview as \(👥\) for someone, the 🗂️ My workspace tab shows that person's own page/, /Their 🗂️ My workspace shows as they see it \(read only\)/],
   ["Workspace 🔮 Sneak peek card (official event previews)", /🔮 Sneak peek \(on everyone's page since 2026-12-02/, /\{ s: "#ws_peek", k: "ws06" \}/],
   ["Workspace: 📌 My responsibilities, the first card", /📌 My responsibilities \(the FIRST card on everyone's page/, /{ s: "#ws_resp", k: "ws17" }/],
+  ["Workspace: cards open folded, red dot where something is not done", /CARDS OPEN FOLDED, WITH A RED DOT \(2026-12-28/, /A red dot on a title means something in that card is not done yet/],
   ["Workspace: ✅ Today card on everyone's page", /✅ Today \(second card on everyone's page since 2026-12-25/, /{ s: "#ws_today", k: "ws16" }/],
   ["My workspace tab (🗂️ private page per admin)", /🗂️ MY WORKSPACE \(我的工作區/, /ws: \[\{ s: "#ws_title", k: "ws01" \}/],
   ["Guide notes tab (📺 research)", /📺 GUIDE NOTES \(🔬 Research sub-tab/, /gn: \[\{ s: "#gn_title", k: "gn01" \}\]/],
