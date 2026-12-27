@@ -1727,6 +1727,24 @@ Bitte melde dich nur an, wenn du dir 100% sicher bist, dass du teilnehmen kannst
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official de name)
+Whirlwind of Fury = Wirbelwind des Zorns
+Might Throw = Mächtiger Wurf
+Sunder = Bersten
+Indefatigable = Unermüdlich
+Way of the Blades = Weg der Klinge
+Martial Inspiration = Kämpferische Inspiration
+Judgment of Heaven = Urteil des Himmels
+Purifying Flail = Reinigender Dreschflegel
+Spirit of Resistance = Geist des Widerstands
+Verdict of Sin = Urteil der Sünde
+Rallying Cry = Kampfschrei
+Breaker Flail = Brechender Dreschflegel
+Forest Guardian = Waldwächter
+Seeds of Denial = Keime der Verleugnung
+Paralysis Ointment = Lähmende Salbe
+Forest Snare = Waldschlinge
+Warding Wood = Schutzwald
+Green Rage = Grüne Wut
 Champion's Way = Weg des Champion
 Cesares [Elite Rebel] = Cesares [Elite-Rebellen]
 Help Hilde to hunt the Cesares [Elite Rebel], and the hero will join your town! = Hilf Hilde bei der Jagd auf die Cesares [Elite-Rebellen], und der Held wird sich deiner Stadt anschließen!
