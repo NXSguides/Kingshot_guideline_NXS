@@ -1726,6 +1726,27 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official zh name)
+Lotte = 洛特
+Bayar = 巴亞爾
+Theia = 黛婭
+Whirlwind of Fury = 烈焰旋風
+Might Throw = 飛擲巨劍
+Sunder = 破防一擊
+Indefatigable = 百折不撓
+Way of the Blades = 雙劍齊斬
+Martial Inspiration = 英雄雙劍
+Judgment of Heaven = 天降神罰
+Purifying Flail = 驅邪連枷
+Spirit of Resistance = 不屈靈魂
+Verdict of Sin = 定罪裁決
+Rallying Cry = 戰前激勵
+Breaker Flail = 碎盾破甲
+Forest Guardian = 森林庇護
+Seeds of Denial = 寄生種子
+Paralysis Ointment = 麻痺毒素
+Forest Snare = 森林纏繞
+Warding Wood = 森林加護
+Green Rage = 森林之怒
 Champion's Way = 英雄之路
 Cesares [Elite Rebel] = 【叛軍精銳】
 Help Hilde to hunt the Cesares [Elite Rebel], and the hero will join your town! = 幫助希爾德追捕【叛軍精銳】，英雄將會加入您的城鎮！
