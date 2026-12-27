@@ -1728,6 +1728,24 @@ S'il vous plaît, ne vous inscrivez que si vous êtes sûr à 100 % de pouvoir v
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official fr name)
+Whirlwind of Fury = Tourbillon de Furie
+Might Throw = Lancer Puissant
+Sunder = Scission
+Indefatigable = Infatigable
+Way of the Blades = La Voie des Lames
+Martial Inspiration = Inspiration Martiale
+Judgment of Heaven = Jugement des Cieux
+Purifying Flail = Fléau Purificateur
+Spirit of Resistance = Esprit de la Résistance
+Verdict of Sin = Verdict du Péché
+Rallying Cry = Cri de Ralliement
+Breaker Flail = Fléau Destructeur
+Forest Guardian = Gardienne de la Forêt
+Seeds of Denial = Graines du Déni
+Paralysis Ointment = Onguent Paralysant
+Forest Snare = Piège Forestier
+Warding Wood = Bois Protecteur
+Green Rage = Rage Verte
 Champion's Way = Voie du Champion
 Cesares [Elite Rebel] = [Rebelle Élite] Césarès
 Help Hilde to hunt the Cesares [Elite Rebel], and the hero will join your town! = Aide Hilde à retrouver le [Rebelle Élite] Césarès, et le héros rejoindra ton village !
