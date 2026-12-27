@@ -1726,6 +1726,27 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official th name)
+Lotte = ลอตเต้
+Bayar = บายาร์
+Theia = เธีย
+Whirlwind of Fury = วังวนพิโรธ
+Might Throw = ขว้างดาบทรงพลัง
+Sunder = ทำลายล้าง
+Indefatigable = ไม่รู้จักเหน็ดเหนื่อย
+Way of the Blades = วิถีแห่งดาบ
+Martial Inspiration = แรงบันดาลใจแห่งนักรบ
+Judgment of Heaven = คำพิพากษาแห่งสวรรค์
+Purifying Flail = กระบองชำระล้าง
+Spirit of Resistance = จิตวิญญาณแห่งการต่อต้าน
+Verdict of Sin = คำตัดสินแห่งบาป
+Rallying Cry = เสียงปลุกใจ
+Breaker Flail = กระบองพิฆาต
+Forest Guardian = ผู้พิทักษ์พงไพร
+Seeds of Denial = เมล็ดพันธุ์แห่งการขัดขวาง
+Paralysis Ointment = ยาชาอัมพาต
+Forest Snare = กับดักพงไพร
+Warding Wood = พฤกษาคุ้มครอง
+Green Rage = ความพิโรธสีเขียว
 Champion's Way = วิถีแชมป์เปี้ยน
 Cesares [Elite Rebel] = [กบฏชั้นยอด] แห่งซีซาเรส
 Help Hilde to hunt the Cesares [Elite Rebel], and the hero will join your town! = ช่วย ฮิลเดอร์ ล่า [กบฏชั้นยอด] แห่งซีซาเรส และฮีโร่จะเข้าร่วมกับเมืองของคุณ!
