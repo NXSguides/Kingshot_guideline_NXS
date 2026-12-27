@@ -141,7 +141,7 @@ try { const v = localStorage.getItem("nxs-plan-by"); if (v && / · 📍/.test(v)
 OFFICER.OWNER = "1547403844374368327";   // Sparrow: always admin, can't be demoted or removed (so nobody can lock everyone out)
 OFFICER.ADMINS = [];                       // filled from the table (admin: true) by loadPerms
 OFFICER.PERMS_TRIAL = false;   // 2026-10-16: the login system is live — the 👥 table decides   // the 👥 table is kept and editable, but not enforced yet (set false when the login system goes live)
-OFFICER.PERM_TABS = ["events", "board", "cases", "chg", "map", "plan", "ranking", "attend", "post", "watch", "views", "move", "hunt", "attack", "cb", "tr", "research"];   // 🏰 cb: Castle Battle groups (2026-12-20), everyone looks by default · 🧳 tr: Kingdom Transfer list (2026-11-08), nobody by default
+OFFICER.PERM_TABS = ["events", "kvk", "board", "cases", "chg", "map", "plan", "ranking", "attend", "post", "watch", "views", "move", "hunt", "attack", "cb", "tr", "research"];   // 🏰 cb: Castle Battle groups (2026-12-20), everyone looks by default · 🧳 tr: Kingdom Transfer list (2026-11-08), nobody by default
 /* 🔬 one permission for all research reports (Sherry 2026-11-04). Older tables still have one key per report: until "research" is set, the best of those counts. */
 OFFICER.RESEARCH = ["iv", "growth", "hr", "ms", "bh", "bearplan", "vv", "rg", "tb", "ls", "ma", "gn"];
 /* 🐻 one Bear page (Sherry 2026-11-11): the members' report (#bh) and the officers' reports (#bearplan?r=…) share this row of chips; the
@@ -297,7 +297,7 @@ OFFICER.can = (tab, what = "view") => {
   if (!uid) return false;                                             // only Discord logins get in now
   if (OFFICER.ADMINS.includes(uid) || OFFICER.ADMIN_IDS.includes(uid)) return true;
   const u = OFFICER.perms.users[uid], p = u && u.perms;
-  const lv = (tab === "research" || OFFICER.RESEARCH.includes(tab)) ? OFFICER.researchLevel(p) : (p && p[tab]) || (tab === "cases" ? (p && p.board) || "none" : tab === "cb" && u ? "view" : "none");   // 📁 member cases: no setting yet on the 👥 table = the same as their 💬 Board (Sherry 2026-12-25)
+  const lv = (tab === "research" || OFFICER.RESEARCH.includes(tab)) ? OFFICER.researchLevel(p) : (p && p[tab]) || (tab === "cases" ? (p && p.board) || "none" : tab === "kvk" ? (p && p.events) || "none" : tab === "cb" && u ? "view" : "none");   // 📁 member cases: no setting yet on the 👥 table = the same as their 💬 Board (Sherry 2026-12-25)
   //   // 🏰 Castle Battle groups came after most officers were on the 👥 table: no setting yet = may look (Sherry 2026-12-20)
   return what === "edit" ? lv === "edit" : lv !== "none";
 };
@@ -340,7 +340,7 @@ OFFICER.applyPerms = () => {
 };
 const OFFICER_PAGES = {};
 const GROUPS = { research: OFFICER.RESEARCH };   // 🔬 one main tab, sub-tabs inside (Sherry 2026-11-04: too many tabs)
-const TABS = ["events", "ranking", "post", "watch", "views", "map", "plan", "move", "hunt", "attack", "cb", "tr", "growth", "hr", "bearplan", "vv", "rg", "tb", "ls", "ma", "gn", "ms", "bh", "iv", "bt", "board", "cases", "chg", "attend", "ws", "perms"];
+const TABS = ["events", "kvk", "ranking", "post", "watch", "views", "map", "plan", "move", "hunt", "attack", "cb", "tr", "growth", "hr", "bearplan", "vv", "rg", "tb", "ls", "ma", "gn", "ms", "bh", "iv", "bt", "board", "cases", "chg", "attend", "ws", "perms"];
 const inited = {};
 /* start another tab's module without showing it (the 👥 tab uses the Post tab's owner tools) */
 OFFICER.ensure = async (k) => { const p = OFFICER_PAGES[k]; if (!p) return; if (!inited[k]) inited[k] = p.init() || true; try { await inited[k]; } catch (e) { inited[k] = null; console.error(e); } };
@@ -502,7 +502,7 @@ function loadScripts(list) {
   }))), Promise.resolve());
 }
 /* tabs: #events / #ranking / #post / #watch (the part after "?" is kept for the page) */
-function currentTab() { const m = (location.hash || "").match(/^#(events|ranking|post|watch|views|map|plan|move|hunt|attack|cb|tr|growth|hr|bearplan|vv|rg|tb|ls|ma|gn|ms|bh|iv|bt|board|cases|chg|attend|ws|perms)/); return m ? m[1] : "events"; }
+function currentTab() { const m = (location.hash || "").match(/^#(events|kvk|ranking|post|watch|views|map|plan|move|hunt|attack|cb|tr|growth|hr|bearplan|vv|rg|tb|ls|ma|gn|ms|bh|iv|bt|board|cases|chg|attend|ws|perms)/); return m ? m[1] : "events"; }
 let lastTab = null, keepY = 0, tabClick = false;
 addEventListener("click", (e) => { if (e.target.closest && e.target.closest(".tabs a")) { keepY = window.scrollY; tabClick = true; } }, true);   // where we were before the hash changes
 async function showTab() {

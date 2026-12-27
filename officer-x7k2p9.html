@@ -1084,6 +1084,7 @@
     pointer-events: none; border-color: transparent; background: transparent; box-shadow: none; appearance: none; -webkit-appearance: none; padding-left: 0; padding-right: 0; }
   .pg.readonly input[type="checkbox"], .pg.readonly input[type="radio"] { pointer-events: none; opacity: .6; }
   /* 🔎 changes between two fetched records */
+  #pg-kvk #kvUntil, #pg-kvk #kvDays, #pg-kvk #kvCfg { height: 38px; box-sizing: border-box; }   /* 🗓️ KvK sign-up: the open / close row, one height */
   #pg-chg .cg-bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
   #pg-chg .cg-bar label { display: grid; gap: 4px; font-size: 12.5px; color: var(--text-muted); min-width: 0; }
   #pg-chg .cg-bar .inp { width: auto; max-width: 100%; }
@@ -1621,6 +1622,7 @@
   <div class="shbar"><button type="button" class="btn" id="shBack" disabled aria-label="Back">‹</button><a class="btn" href="./">🏠&nbsp;<span id="shHome"></span></a><button type="button" class="btn" id="shFwd" disabled aria-label="Forward">›</button><button class="btn" id="reloadBtn" title="Refresh" aria-label="Refresh" hidden>↻</button><button class="btn" id="copyUrlBtn" title="Copy link" aria-label="Copy link" hidden>🔗</button><button class="btn" id="themeBtn" title="Light / dark" aria-label="Light / dark">◐</button><span id="tmSlot"></span><select class="btn" id="langBtn" style="margin-inline-start:auto" aria-label="Language"><option value="zh">中文</option><option value="en">English</option><option value="pt">Português</option><option value="ar">العربية</option><option value="ko">한국어</option></select><span id="whoTop" hidden></span><span id="meBox" hidden style="display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:13.5px"><img id="meAv" alt="" width="24" height="24" style="border-radius:50%" hidden><b id="meName"></b><button class="btn" id="meOut" style="padding:0 8px;font-size:12.5px;height:30px"></button></span><a class="btn" id="meIn" href="#" hidden style="margin-left:auto;font-size:12.5px;padding:0 8px;height:30px"></a></div>
   <nav class="tabs">
     <a href="#events" data-tab="events">📅 Events</a>
+    <a href="#kvk" data-tab="kvk" id="kvkTab" hidden>🗓️ KvK sign-up</a>
     <a href="#ws" data-tab="ws" id="wsTab" hidden>🗂️ My workspace</a>
     <a href="#board" data-tab="board" id="boardTab" hidden>💬 Board</a>
     <a href="#cases" data-tab="cases" id="casesTab" hidden>📁 Member cases</a>
@@ -1705,7 +1707,6 @@
       <div class="msg" id="saveMsg"></div>
       <div class="muted msg" data-t="todoNote"></div>
     </div>
-    <details class="card lim-card" id="kvkCard"><summary></summary><div id="kvkBody"></div></details>
     <details class="card lim-card" id="bfCard"><summary></summary><div id="bfBody"></div></details>
     <details class="card lim-card" id="anCard">
       <summary data-t="anTitle"></summary>
@@ -2166,6 +2167,10 @@
     <div class="row" style="gap:6px"><button class="btn" id="mc_reload" aria-label="Refresh">↻</button></div>
   </div>
   <div id="mc_app"></div>
+</section>
+<section class="pg" id="pg-kvk" hidden>
+  <div class="top"><div><h1 id="kv_title"></h1></div></div>
+  <div class="card" id="kvkCard"><div id="kvkBody"></div></div>
 </section>
 <section class="pg" id="pg-chg" hidden>
   <div class="top"><div><h1 id="cg_title"></h1><div class="muted" id="cg_sub"></div></div></div>

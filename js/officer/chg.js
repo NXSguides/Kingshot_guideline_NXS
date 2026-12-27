@@ -317,6 +317,7 @@ function init() {
     if (e.target.id === "cg_more") { S.shown += PAGE; draw(); }
   });
 }
+document.addEventListener("DOMContentLoaded", () => { try { applyTexts(); } catch (e) {} });   // the tab is named in the reader's language before it is first opened (found 2026-12-27: it said "Changes" on a Chinese page)
 OFFICER_PAGES.chg = { init, applyTexts, setLang: () => { applyTexts(); draw(); }, onShow: () => { if (!started) { started = 1; first(); } } };
 OFFICER.chgDiff = diff;   // for the tests
 })();

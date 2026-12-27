@@ -691,7 +691,7 @@
       pm05: "+ Add officer: a name and the 18-digit Discord ID. A new officer starts with Events, Board and Map 👁️ only. Reset to defaults goes back to the built-in admins.",
       pm06: "More (site owner): forget the password on this device, redo the setup, 🔐 the officer data encryption key.", msgs: "💌 Message from THAT Sparrow", pick: "Which tab do you want me to show you?", onlyView: "(you can look, not edit)", ro: "You can look here but not change anything.",
       pm07: "🏰 Alliance: NXS + nxs (both), NXS or nxs. An officer set to one alliance opens 🚩 Territory and 🐝 Hive on that alliance, without the NXS | nxs switch. Admins always have both.",
-      cases: "📁 Member cases", chg: "🔎 Changes", cb: "🏰 Castle groups", ws: "🗂️ My workspace", events: "📅 Events", board: "💬 Board", map: "🗺️ Map", plan: "🚩 Territory", ranking: "📊 Roster", attend: "📋 Attendance", post: "📢 Post", watch: "🕵️ Watchlist", scout: "🔭 Scout", move: "🐝 Hive", hunt: "🎯 Blacklist", attack: "🧾 Battle data", tr: "🧳 Transfer", growth: "🧭 Growth", hr: "🦸 Heroes", bearplan: "🐻 Bear analysis", vv: "🪓 Viking report", rg: "⚔️ Rally & Garrison", tb: "🦣 Terror rallies", ls: "🩹 Battle losses", ma: "🎓 Masters", gn: "📺 Guide notes", ms: "🧳 Migrant Score", bh: "🐻 Bear Hunt report", iv: "💎 Investment", research: "🔬 Research", views: "📈 Views", perms: "👥 Officers",
+      kvk: "🗓️ KvK sign-up", cases: "📁 Member cases", chg: "🔎 Changes", cb: "🏰 Castle groups", ws: "🗂️ My workspace", events: "📅 Events", board: "💬 Board", map: "🗺️ Map", plan: "🚩 Territory", ranking: "📊 Roster", attend: "📋 Attendance", post: "📢 Post", watch: "🕵️ Watchlist", scout: "🔭 Scout", move: "🐝 Hive", hunt: "🎯 Blacklist", attack: "🧾 Battle data", tr: "🧳 Transfer", growth: "🧭 Growth", hr: "🦸 Heroes", bearplan: "🐻 Bear analysis", vv: "🪓 Viking report", rg: "⚔️ Rally & Garrison", tb: "🦣 Terror rallies", ls: "🩹 Battle losses", ma: "🎓 Masters", gn: "📺 Guide notes", ms: "🧳 Migrant Score", bh: "🐻 Bear Hunt report", iv: "💎 Investment", research: "🔬 Research", views: "📈 Views", perms: "👥 Officers",
       },
     zh: {
       ev04v: "📣 公告草稿：接下來活動和我們時間的遊戲聊天公告——由有編輯權限的人在這裡產生並複製。",
@@ -933,7 +933,7 @@
       pm05: "+ 新增幹部：一個名字和 18 位數的 Discord ID。新幹部一開始只有活動、討論板和地圖的 👁️。重設為預設值會回到內建的管理員。",
       pm06: "更多（網站擁有者）：忘記這台裝置上的密碼、重做設定、🔐 幹部資料的加密金鑰。", msgs: "💌 那個麻雀的留言", pick: "想看哪個分頁？", onlyView: "（你只能看，不能改）", ro: "這裡你只能看，不能改。",
       pm07: "🏰 聯盟：NXS + nxs（兩邊）、NXS 或 nxs。設成其中一邊的幹部，🚩 領地規劃和 🐝 蜂巢會直接開在那個聯盟，沒有 NXS｜nxs 切換。管理員固定兩邊都有。",
-      cases: "📁 成員案件", chg: "🔎 資料變化", cb: "🏰 城堡戰分組", ws: "🗂️ 我的工作區", events: "📅 活動", board: "💬 留言板", map: "🗺️ 地圖", plan: "🚩 領地規劃", ranking: "📊 名冊", attend: "📋 出席", post: "📢 公告", watch: "🕵️ 觀察名單", scout: "🔭 偵查", move: "🐝 蜂巢", hunt: "🎯 黑名單", attack: "🧾 作戰資料", tr: "🧳 移民名單", growth: "🧭 發展方向", hr: "🦸 英雄", bearplan: "🐻 熊獵實測", vv: "🪓 維京研究", rg: "⚔️ 集結與駐防", tb: "🦣 巨獸集結", ls: "🩹 戰鬥與損兵", ma: "🎓 大師", gn: "📺 攻略補充", ms: "🧳 遷城分數", bh: "🐻 狩獵巨熊研究", iv: "💎 投資效率", research: "🔬 研究報告", views: "📈 瀏覽", perms: "👥 幹部",
+      kvk: "🗓️ KvK 報名", cases: "📁 成員案件", chg: "🔎 資料變化", cb: "🏰 城堡戰分組", ws: "🗂️ 我的工作區", events: "📅 活動", board: "💬 留言板", map: "🗺️ 地圖", plan: "🚩 領地規劃", ranking: "📊 名冊", attend: "📋 出席", post: "📢 公告", watch: "🕵️ 觀察名單", scout: "🔭 偵查", move: "🐝 蜂巢", hunt: "🎯 黑名單", attack: "🧾 作戰資料", tr: "🧳 移民名單", growth: "🧭 發展方向", hr: "🦸 英雄", bearplan: "🐻 熊獵實測", vv: "🪓 維京研究", rg: "⚔️ 集結與駐防", tb: "🦣 巨獸集結", ls: "🩹 戰鬥與損兵", ma: "🎓 大師", gn: "📺 攻略補充", ms: "🧳 遷城分數", bh: "🐻 狩獵巨熊研究", iv: "💎 投資效率", research: "🔬 研究報告", views: "📈 瀏覽", perms: "👥 幹部",
       },
     pt: {
       ev04v: "📣 Rascunho de anúncio: o post de chat do jogo com os próximos eventos e nossos horários — os editores montam e copiam aqui.",
@@ -1175,7 +1175,7 @@
       pm05: "+ Adicionar oficial: um nome e o ID do Discord de 18 dígitos. Um oficial novo começa só com Eventos, Quadro e Mapa em 👁️. Restaurar padrões volta para os admins embutidos.",
       pm06: "Mais (dono do site): esquecer a senha neste dispositivo, refazer a configuração, 🔐 a chave de criptografia dos dados dos oficiais.", msgs: "💌 Mensagem dAQUELA Sparrow", pick: "Qual aba você quer que eu mostre?", onlyView: "(você pode ver, não editar)", ro: "Aqui você pode ver, mas não mudar nada.",
       pm07: "🏰 Aliança: NXS + nxs (as duas), NXS ou nxs. Um oficial de uma só aliança abre 🚩 Território e 🐝 Colmeia nessa aliança, sem o botão NXS | nxs. Admins sempre têm as duas.",
-      cases: "📁 Casos de membros", chg: "🔎 Mudanças", cb: "🏰 Grupos do Castelo", ws: "🗂️ Meu espaço", events: "📅 Eventos", board: "💬 Quadro", map: "🗺️ Mapa", plan: "🚩 Território", ranking: "📊 Lista de membros", attend: "📋 Presença", post: "📢 Postar", watch: "🕵️ Lista de vigilância", scout: "🔭 Espiar", move: "🐝 Colmeia", hunt: "🎯 Lista negra", attack: "🧾 Dados de batalha", tr: "🧳 Transferência", growth: "🧭 Crescimento", hr: "🦸 Heróis", bearplan: "🐻 Análise do Urso", vv: "🪓 Estudo Viking", rg: "⚔️ Rally e Guarnição", tb: "🦣 Rallies de Terror", ls: "🩹 Perdas em batalha", ma: "🎓 Mestres", gn: "📺 Notas de guias", ms: "🧳 Pontuação de Migração", bh: "🐻 Estudo da Caça ao Urso", iv: "💎 Eficiência de Investimento", research: "🔬 Pesquisas", views: "📈 Visitas", perms: "👥 Oficiais",
+      kvk: "🗓️ Inscrição KvK", cases: "📁 Casos de membros", chg: "🔎 Mudanças", cb: "🏰 Grupos do Castelo", ws: "🗂️ Meu espaço", events: "📅 Eventos", board: "💬 Quadro", map: "🗺️ Mapa", plan: "🚩 Território", ranking: "📊 Lista de membros", attend: "📋 Presença", post: "📢 Postar", watch: "🕵️ Lista de vigilância", scout: "🔭 Espiar", move: "🐝 Colmeia", hunt: "🎯 Lista negra", attack: "🧾 Dados de batalha", tr: "🧳 Transferência", growth: "🧭 Crescimento", hr: "🦸 Heróis", bearplan: "🐻 Análise do Urso", vv: "🪓 Estudo Viking", rg: "⚔️ Rally e Guarnição", tb: "🦣 Rallies de Terror", ls: "🩹 Perdas em batalha", ma: "🎓 Mestres", gn: "📺 Notas de guias", ms: "🧳 Pontuação de Migração", bh: "🐻 Estudo da Caça ao Urso", iv: "💎 Eficiência de Investimento", research: "🔬 Pesquisas", views: "📈 Visitas", perms: "👥 Oficiais",
       },
     ar: {
       ev04v: "📣 مسودة الإعلان: منشور دردشة اللعبة بالأحداث القادمة وأوقاتنا — المحررون ينشئونه وينسخونه من هنا.",
@@ -1417,7 +1417,7 @@
       pm05: "+ إضافة ضابط: اسم ومعرّف Discord المكوّن من 18 رقماً. الضابط الجديد يبدأ بالأحداث واللوحة والخريطة 👁️ فقط. إعادة التعيين إلى الافتراضي يعود إلى المشرفين المدمجين.",
       pm06: "المزيد (مالك الموقع): نسيان كلمة المرور على هذا الجهاز، إعادة الإعداد، 🔐 مفتاح تشفير بيانات الضباط.", msgs: "💌 رسالة من Sparrow تلك", pick: "أي تبويب تريد أن أريك إياه؟", onlyView: "(يمكنك المشاهدة فقط، لا التعديل)", ro: "هنا يمكنك المشاهدة فقط دون تغيير أي شيء.",
       pm07: "🏰 التحالف: NXS + nxs (كلاهما) أو NXS أو nxs. الضابط المحدَّد لتحالف واحد تفتح له 🚩 الأراضي و🐝 الخلية على ذلك التحالف بدون زر NXS | nxs. المشرفون لديهم الاثنان دائماً.",
-      cases: "📁 حالات الأعضاء", chg: "🔎 التغييرات", cb: "🏰 مجموعات القلعة", ws: "🗂️ مساحتي", events: "📅 الأحداث", board: "💬 اللوحة", map: "🗺️ الخريطة", plan: "🚩 الأراضي", ranking: "📊 قائمة الأعضاء", attend: "📋 الحضور", post: "📢 نشر", watch: "🕵️ قائمة المراقبة", scout: "🔭 استطلاع", move: "🐝 الخلية", hunt: "🎯 القائمة السوداء", attack: "🧾 بيانات المعركة", tr: "🧳 قائمة النقل", growth: "🧭 التطوير", hr: "🦸 الأبطال", bearplan: "🐻 تحليل الدب", vv: "🪓 دراسة الفايكنغ", rg: "⚔️ الحشد والحامية", tb: "🦣 حشود الوحوش العملاقة", ls: "🩹 خسائر المعارك", ma: "🎓 المتخصصون", gn: "📺 ملاحظات الأدلة", ms: "🧳 نقاط الهجرة", bh: "🐻 دراسة صيد الدببة", iv: "💎 كفاءة الاستثمار", research: "🔬 تقارير البحث", views: "📈 الزيارات", perms: "👥 الضباط",
+      kvk: "🗓️ تسجيل KvK", cases: "📁 حالات الأعضاء", chg: "🔎 التغييرات", cb: "🏰 مجموعات القلعة", ws: "🗂️ مساحتي", events: "📅 الأحداث", board: "💬 اللوحة", map: "🗺️ الخريطة", plan: "🚩 الأراضي", ranking: "📊 قائمة الأعضاء", attend: "📋 الحضور", post: "📢 نشر", watch: "🕵️ قائمة المراقبة", scout: "🔭 استطلاع", move: "🐝 الخلية", hunt: "🎯 القائمة السوداء", attack: "🧾 بيانات المعركة", tr: "🧳 قائمة النقل", growth: "🧭 التطوير", hr: "🦸 الأبطال", bearplan: "🐻 تحليل الدب", vv: "🪓 دراسة الفايكنغ", rg: "⚔️ الحشد والحامية", tb: "🦣 حشود الوحوش العملاقة", ls: "🩹 خسائر المعارك", ma: "🎓 المتخصصون", gn: "📺 ملاحظات الأدلة", ms: "🧳 نقاط الهجرة", bh: "🐻 دراسة صيد الدببة", iv: "💎 كفاءة الاستثمار", research: "🔬 تقارير البحث", views: "📈 الزيارات", perms: "👥 الضباط",
       },
     ko: {
       ev04v: "📣 공지 초안: 다가오는 이벤트와 우리 시간이 담긴 게임 채팅 공지야 — 편집자가 여기서 만들고 복사해.",
@@ -1659,7 +1659,7 @@
       pm05: "+ 간부 추가야. 이름과 18자리 Discord ID. 새 간부는 이벤트, 게시판, 지도 👁️만으로 시작해. 기본값으로 재설정은 내장 관리자로 되돌려.",
       pm06: "더 보기(사이트 소유자)야. 이 기기의 비밀번호 잊기, 설정 다시 하기, 🔐 간부 데이터 암호화 키.", msgs: "💌 그 Sparrow의 메시지", pick: "어느 탭을 보여줄까요?", onlyView: "(보기만 가능, 수정 불가)", ro: "여기는 보기만 할 수 있고 바꿀 수는 없어요.",
       pm07: "🏰 연맹이야. NXS + nxs(둘 다), NXS, nxs 중 하나. 한 연맹으로 정해진 간부는 🚩 영지 계획과 🐝 하이브가 그 연맹으로 바로 열리고 NXS | nxs 전환이 없어. 관리자는 항상 둘 다야.",
-      cases: "📁 멤버 사건", chg: "🔎 변화", cb: "🏰 성 전투 조", ws: "🗂️ 내 작업 공간", events: "📅 이벤트", board: "💬 게시판", map: "🗺️ 지도", plan: "🚩 영지 계획", ranking: "📊 명단", attend: "📋 출석", post: "📢 공지", watch: "🕵️ 감시 목록", scout: "🔭 정찰", move: "🐝 하이브", hunt: "🎯 블랙리스트", attack: "🧾 전투 데이터", tr: "🧳 이민 명단", growth: "🧭 육성", hr: "🦸 영웅", bearplan: "🐻 곰 사냥 분석", vv: "🪓 바이킹 연구", rg: "⚔️ 집결과 방어", tb: "🦣 괴수 집결", ls: "🩹 전투와 손실", ma: "🎓 거장", gn: "📺 공략 보충", ms: "🧳 이주 점수", bh: "🐻 자이언트 베어 사냥 연구", iv: "💎 투자 효율", research: "🔬 연구 보고서", views: "📈 조회", perms: "👥 간부",
+      kvk: "🗓️ KvK 신청", cases: "📁 멤버 사건", chg: "🔎 변화", cb: "🏰 성 전투 조", ws: "🗂️ 내 작업 공간", events: "📅 이벤트", board: "💬 게시판", map: "🗺️ 지도", plan: "🚩 영지 계획", ranking: "📊 명단", attend: "📋 출석", post: "📢 공지", watch: "🕵️ 감시 목록", scout: "🔭 정찰", move: "🐝 하이브", hunt: "🎯 블랙리스트", attack: "🧾 전투 데이터", tr: "🧳 이민 명단", growth: "🧭 육성", hr: "🦸 영웅", bearplan: "🐻 곰 사냥 분석", vv: "🪓 바이킹 연구", rg: "⚔️ 집결과 방어", tb: "🦣 괴수 집결", ls: "🩹 전투와 손실", ma: "🎓 거장", gn: "📺 공략 보충", ms: "🧳 이주 점수", bh: "🐻 자이언트 베어 사냥 연구", iv: "💎 투자 효율", research: "🔬 연구 보고서", views: "📈 조회", perms: "👥 간부",
       },
   };
   const ot = (k) => (OT[lang()] || OT.en)[k] || OT.en[k];
@@ -1675,7 +1675,6 @@
       { s: "#thisW", k: "ev17" }, { s: "#todos .todo", k: "ev18", e: 1 }, { s: "#todos .ov-ig > summary", k: "ev48", pre: () => { const d = Q("#todos .ov-ig"); if (d) d.open = true; } }, { s: "#todos .ov-val > summary", k: "ev50" },
       { s: "#todos .ov-ig[open] [data-copy]", k: "ev27" }, { s: "#todos .ov-ig[open] [data-igedit]", k: "ev28", e: 1 }, { s: "#todos .todo [data-anone]", k: "ev20", e: 1 }, { s: "#todos .todo .acts a", k: "ev21" }, { s: "#todos .todo [data-edit]", k: "ev29", e: 1 },
       { s: "#addEv", k: "ev25", e: 1 }, { s: "#evOther > summary", k: "ev26" },
-      { s: "#kvkCard > summary", k: "ev51" },
       { s: "#bfCard > summary", k: "ev52" },
       { s: "#anCard > summary", k: "ev04", e: 1, pre: () => { const d = Q("#anCard"); if (d && !d.open) d.open = true; } }, { s: "#anFmt", k: "ev46", e: 1 }, { s: "#anDays", k: "ev05", e: 1 }, { s: "#anGen", k: "ev06", e: 1 }, { s: "#anPick", k: "ev07", e: 1 }, { s: "#anGuides", k: "ev38", e: 1 }, { s: "#anText", k: "ev08", e: 1 }, { s: "#anCopy", k: "ev09", e: 1 },
       { s: "#evSet > summary", k: "ev49", pre: () => { const d = Q("#evSet"); if (d) d.open = true; } },
@@ -1691,6 +1690,7 @@
       { s: "#bd_list .bd-topic", k: "bd09", pre: () => clickQ("#bd_newCancel") }, { s: "#bd_bk", k: "bd09k", e: 1 },
       { s: "#bd_back", k: "bd10", pre: () => clickQ("#bd_list .bd-topic") }, { s: "#bd_first .bd-post", k: "bd11" }, { s: "#bd_first .bd-rxadd", k: "bd11r" }, { s: "#bd_topicView [data-dec]", k: "bd12", e: 1 }, { s: "#bd_chk .bd-chk", k: "bd12c" }, { s: "#bd_tact", k: "bd12a" }, { s: "#bd_tpin", k: "bd12p" }, { s: "#bd_subs", k: "bd12s", e: 1 }, { s: "#bd_subs .bd-ord", k: "bd12o", e: 1 }, { s: "#bd_posts [data-edit]", k: "bd13", e: 1 }, { s: "#bd_posts [data-done]", k: "bd14" }, { s: "#bd_replyText", k: "bd15", e: 1 },
     ],
+    kvk: [{ s: "#kvkCard", k: "ev51" }],
     chg: [{ s: "#cg_bar", k: "cg01" }, { s: "#cg_ev", k: "cg02" }, { s: "#cg_body", k: "cg03" }],
     cases: [{ s: "#pg-cases .mc-stats", k: "mc01" }, { s: "#mc_new", k: "mc02", e: 1 }, { s: "#mc_filters", k: "mc03" }, { s: "#mc_tbl", k: "mc04" }, { s: "#mc_trp", k: "mc05" }],
     move: [

@@ -22,7 +22,7 @@ const server = createServer(async (req, res) => {
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const BASE = `http://127.0.0.1:${server.address().port}`;
 
-const TABS = ["events", "ranking", "post", "watch", "views", "map", "plan", "move", "hunt", "attack", "cb", "tr", "growth", "hr", "bearplan", "vv", "rg", "tb", "ls", "ma", "gn", "ms", "bh", "iv", "board", "cases", "chg", "attend", "ws", "perms"];
+const TABS = ["events", "kvk", "ranking", "post", "watch", "views", "map", "plan", "move", "hunt", "attack", "cb", "tr", "growth", "hr", "bearplan", "vv", "rg", "tb", "ls", "ma", "gn", "ms", "bh", "iv", "board", "cases", "chg", "attend", "ws", "perms"];
 const errors = [];
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 const ctx = await browser.newContext({ locale: "zh-TW" });
@@ -95,6 +95,13 @@ if ((await page.$eval("#bc_lang", (e) => e.value).catch(() => "")) !== "ko") err
 if (!(await page.$eval("#bt_tabVik", (e) => e.classList.contains("primary")).catch(() => false))) errors.push("rally calculator: #viking did not open the Viking tab");
 
 /* 3. officer page: every tab must at least render without throwing (the data stays locked — no password in CI) */
+/* every tab in the tab bar is named in the reader's language as soon as the page opens — before the tab itself is first opened
+   (2026-12-27: a new tab said "Changes" on a Chinese page, because its name was only set when the tab was opened) */
+await page.evaluate(() => { try { localStorage.setItem("ks-lang", "zh"); } catch (e) {} });
+await open("/officer-x7k2p9.html");
+const enTabs = await page.evaluate(() => [...document.querySelectorAll(".tabs a[data-tab]")].filter((a) => !/[\u4e00-\u9fff]/.test(a.textContent)).map((a) => a.dataset.tab + " “" + a.textContent.trim() + "”"));
+if (enTabs.length) errors.push("officer page (Chinese): tab names not translated when the page opens: " + enTabs.join(", "));
+await page.evaluate(() => { try { localStorage.setItem("ks-lang", "ar"); } catch (e) {} });
 await open("/officer-x7k2p9.html");
 const missing = await page.evaluate((tabs) => tabs.filter((t) => !document.getElementById("pg-" + t)), TABS);
 if (missing.length) errors.push("officer page: missing sections " + missing.join(", "));

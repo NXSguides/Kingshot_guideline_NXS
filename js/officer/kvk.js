@@ -1,4 +1,4 @@
-/* NXS officer page — 🗓️ KvK position sign-up (📅 Events, folded card; Sherry 2026-12-24).
+/* NXS officer page — 🗓️ KvK position sign-up (its own tab #kvk since 2026-12-27; before that a folded card in 📅 Events; Sherry 2026-12-24).
    Players fill a public page served by the Worker (…workers.dev/kvk, English, no link to this site): name, player ID, alliance, Day 1 building
    yes / no, General Speedups per day, online half-hours (UTC) and screenshots (speedup totals, Truegold). Everything stays on the Worker
    (/kvkadm, login); never in the repo, never given to the AI. Here: open / close, the list with the screenshots, the numbers read from them
@@ -11,7 +11,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const PUB = "https://2189kvk-signup.pages.dev";   // the Pages front (kvk-pages/_worker.js → Worker /kvk via a service binding); AUTH_API + "/kvk" still works too
 const T = {
-  en: { t: "🗓️ KvK position sign-up", intro: "Players fill a separate page (English, no link to this site). Everything stays on our server.", link: "Sign-up page", copy: "📋 Copy link", copied: "Copied",
+  en: { tab: "🗓️ KvK sign-up", t: "🗓️ KvK position sign-up", intro: "Players fill a separate page (English, no link to this site). Everything stays on our server.", link: "Sign-up page", copy: "📋 Copy link", copied: "Copied",
     open: "Open", closed: "Closed", until: "Closes at (UTC)", days: "KvK prep dates shown on the page", saveCfg: "💾 Save", reload: "↻ Reload", zip: "⬇️ Screenshots not read yet ({n}) (zip)", zipAll: "All (zip)", zipping: "Packing {n} / {t}…",
     clear: "🧹 Delete everything", clearQ: "Delete every sign-up and screenshot? Press again to confirm.", n: "{n} signed up", none: "No sign-ups yet.",
     cols: ["Name", "ID", "Alliance", "Day 1 building", "General per day (1 / 2 / 4)", "Read from the screenshots (days · Truegold)", "Online (½ h) 1 / 2 / 4", "≈ KvK points", ""],
@@ -22,7 +22,7 @@ const T = {
     dayT: ["Day 1 · Chief Minister · Construction", "Day 2 · Chief Minister · Research", "Day 4 · Noble Advisor · Training"],
     score1: "{d} days + {tg} Truegold", scoreD: "{d} days", got: "Slots", miss: "No free slot in their online times", skip: "Not ranked", free: "open",
     whyB: "no building to upgrade", whyV: "screenshots not read yet", whyH: "no online time", whyD: "nothing to use on this day", list: "Appointment list (UTC)", err: "Error: {e}", load: "Loading…", saved: "Saved." },
-  zh: { t: "🗓️ KvK 職位報名", intro: "玩家在另一個頁面填寫（英文，沒有連到本站）。資料只存在我們的伺服器。", link: "報名頁", copy: "📋 複製連結", copied: "已複製",
+  zh: { tab: "🗓️ KvK 報名", t: "🗓️ KvK 職位報名", intro: "玩家在另一個頁面填寫（英文，沒有連到本站）。資料只存在我們的伺服器。", link: "報名頁", copy: "📋 複製連結", copied: "已複製",
     open: "開放", closed: "關閉", until: "截止時間（UTC）", days: "頁面上顯示的 KvK 備戰日期", saveCfg: "💾 儲存", reload: "↻ 重新載入", zip: "⬇️ 還沒讀的截圖（{n} 人）（zip）", zipAll: "全部（zip）", zipping: "打包中 {n} / {t}…",
     clear: "🧹 全部刪除", clearQ: "刪除所有報名和截圖？再按一次確認。", n: "{n} 人報名", none: "還沒有人報名。",
     cols: ["名字", "ID", "聯盟", "第 1 天有建築要升", "通用加速分配（第 1 / 2 / 4 天）", "截圖讀到的（天數 · 黃金）", "上線（半小時數）1 / 2 / 4", "≈ KvK 積分", ""],
@@ -33,7 +33,7 @@ const T = {
     dayT: ["第 1 天 · 總理大臣 · 建造", "第 2 天 · 總理大臣 · 研究", "第 4 天 · 參謀長 · 訓練"],
     score1: "{d} 天 + 黃金 {tg}", scoreD: "{d} 天", got: "時段", miss: "上線時段都被排滿", skip: "不排", free: "開放",
     whyB: "沒有建築要升", whyV: "截圖還沒讀", whyH: "沒填上線時間", whyD: "這一天沒有可用的加速", list: "任命清單（UTC）", err: "錯誤：{e}", load: "載入中…", saved: "已儲存。" },
-  pt: { t: "🗓️ Inscrição para cargos do KvK", intro: "Os jogadores preenchem uma página separada (em inglês, sem link para este site). Tudo fica no nosso servidor.", link: "Página de inscrição", copy: "📋 Copiar link", copied: "Copiado",
+  pt: { tab: "🗓️ Inscrição KvK", t: "🗓️ Inscrição para cargos do KvK", intro: "Os jogadores preenchem uma página separada (em inglês, sem link para este site). Tudo fica no nosso servidor.", link: "Página de inscrição", copy: "📋 Copiar link", copied: "Copiado",
     open: "Aberta", closed: "Fechada", until: "Fecha em (UTC)", days: "Datas da preparação do KvK mostradas na página", saveCfg: "💾 Salvar", reload: "↻ Recarregar", zip: "⬇️ Prints ainda não lidos ({n}) (zip)", zipAll: "Todos (zip)", zipping: "Empacotando {n} / {t}…",
     clear: "🧹 Apagar tudo", clearQ: "Apagar todas as inscrições e prints? Toque de novo para confirmar.", n: "{n} inscritos", none: "Nenhuma inscrição ainda.",
     cols: ["Nome", "ID", "Aliança", "Construção no Dia 1", "Geral por dia (1 / 2 / 4)", "Lido dos prints (dias · Adamante)", "Online (½ h) 1 / 2 / 4", "≈ Pontos de KvK", ""],
@@ -44,7 +44,7 @@ const T = {
     dayT: ["Dia 1 · Chief Minister · Construção", "Dia 2 · Chief Minister · Pesquisa", "Dia 4 · Noble Advisor · Treino"],
     score1: "{d} dias + {tg} Adamante", scoreD: "{d} dias", got: "Horários", miss: "Sem horário livre quando está online", skip: "Fora da escala", free: "livre",
     whyB: "nada para construir", whyV: "prints ainda não lidos", whyH: "sem horário online", whyD: "nada para usar neste dia", list: "Lista de nomeação (UTC)", err: "Erro: {e}", load: "Carregando…", saved: "Salvo." },
-  ar: { t: "🗓️ التسجيل لمناصب KvK", intro: "يملأ اللاعبون صفحة منفصلة (بالإنجليزية، بلا رابط إلى هذا الموقع). كل شيء يبقى على خادمنا.", link: "صفحة التسجيل", copy: "📋 نسخ الرابط", copied: "تم النسخ",
+  ar: { tab: "🗓️ تسجيل KvK", t: "🗓️ التسجيل لمناصب KvK", intro: "يملأ اللاعبون صفحة منفصلة (بالإنجليزية، بلا رابط إلى هذا الموقع). كل شيء يبقى على خادمنا.", link: "صفحة التسجيل", copy: "📋 نسخ الرابط", copied: "تم النسخ",
     open: "مفتوح", closed: "مغلق", until: "يغلق في (UTC)", days: "تواريخ تحضير KvK الظاهرة في الصفحة", saveCfg: "💾 حفظ", reload: "↻ إعادة تحميل", zip: "⬇️ اللقطات غير المقروءة ({n}) (zip)", zipAll: "الكل (zip)", zipping: "جارٍ التجميع {n} / {t}…",
     clear: "🧹 حذف الكل", clearQ: "حذف كل التسجيلات واللقطات؟ اضغط مرة أخرى للتأكيد.", n: "{n} مسجلين", none: "لا تسجيلات بعد.",
     cols: ["الاسم", "المعرّف", "التحالف", "مبنى لليوم 1", "العام لكل يوم (1 / 2 / 4)", "المقروء من اللقطات (أيام · ذهب خالص)", "متصل (½ س) 1 / 2 / 4", "≈ نقاط KvK", ""],
@@ -55,7 +55,7 @@ const T = {
     dayT: ["اليوم 1 · Chief Minister · البناء", "اليوم 2 · Chief Minister · البحث", "اليوم 4 · Noble Advisor · التدريب"],
     score1: "{d} أيام + {tg} ذهب خالص", scoreD: "{d} أيام", got: "الخانات", miss: "لا خانة فارغة في أوقات اتصاله", skip: "خارج الترتيب", free: "مفتوح",
     whyB: "لا مبنى للترقية", whyV: "اللقطات لم تُقرأ بعد", whyH: "بلا وقت اتصال", whyD: "لا شيء لاستخدامه في هذا اليوم", list: "قائمة التعيين (UTC)", err: "خطأ: {e}", load: "جارٍ التحميل…", saved: "تم الحفظ." },
-  ko: { t: "🗓️ KvK 관직 신청", intro: "플레이어는 별도 페이지(영어, 이 사이트 링크 없음)에서 신청해. 모든 자료는 우리 서버에만 있어.", link: "신청 페이지", copy: "📋 링크 복사", copied: "복사했어",
+  ko: { tab: "🗓️ KvK 신청", t: "🗓️ KvK 관직 신청", intro: "플레이어는 별도 페이지(영어, 이 사이트 링크 없음)에서 신청해. 모든 자료는 우리 서버에만 있어.", link: "신청 페이지", copy: "📋 링크 복사", copied: "복사했어",
     open: "열림", closed: "닫힘", until: "마감 (UTC)", days: "페이지에 표시할 KvK 준비 날짜", saveCfg: "💾 저장", reload: "↻ 새로고침", zip: "⬇️ 아직 안 읽은 스크린샷 ({n}) (zip)", zipAll: "전부 (zip)", zipping: "묶는 중 {n} / {t}…",
     clear: "🧹 전부 삭제", clearQ: "신청과 스크린샷을 전부 삭제할까? 한 번 더 누르면 삭제돼.", n: "{n}명 신청", none: "아직 신청이 없어.",
     cols: ["이름", "ID", "연맹", "1일차 건물", "공용 가속 배분 (1 / 2 / 4일차)", "스크린샷에서 읽은 값 (일 · 순금)", "접속 (30분) 1 / 2 / 4", "≈ KvK 점수", ""],
@@ -73,7 +73,7 @@ const S = { list: null, cfg: {}, msg: "", delArm: "", clearArm: false, shots: {}
 const DAYS = [{ d: 1, k: "c" }, { d: 2, k: "r" }, { d: 4, k: "t" }];
 const nf = (n) => (+n || 0).toLocaleString("en-US", { maximumFractionDigits: 1 });
 const hm = (i) => `${String(i >> 1).padStart(2, "0")}:${i % 2 ? "30" : "00"}`;
-const mayEdit = () => !OFFICER.can || OFFICER.can("events", "edit");
+const mayEdit = () => !OFFICER.can || OFFICER.can("kvk", "edit");
 async function api(op, extra = {}) {
   const r = await fetch(AUTH_API + "/kvkadm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...OFFICER.authBody(), op, ...extra }), cache: "no-store" });
   const j = await r.json().catch(() => ({ error: "network" }));
@@ -314,11 +314,8 @@ document.addEventListener("click", async (ev) => {
     const e = (S.list || []).find((x) => x.pid === pid); if (!e) return;
     return run(async () => { const out = []; for (let i = 0; i < (e.n || 0); i++) if ((e.up || 0) & (1 << i)) { const j = await api("img", { pid, i }); out.push(j.img || ""); } S.shots[pid] = out; }); }
 });
-function mount() {
-  const card = $("kvkCard"); if (!card || card.dataset.on) return; card.dataset.on = "1";
-  card.querySelector("summary").textContent = t("t");
-  card.addEventListener("toggle", () => { if (card.open && !S.list) load(); });
-}
-window.KVKSIGN = { mount, setLang(l) { lang = l; const c = $("kvkCard"); if (c) c.querySelector("summary").textContent = t("t"); draw(); } };
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
+/* its own tab since 2026-12-27 (Sherry: "放得太下面了我好難找 直接分出一個頁面") — it was a folded card at the bottom of 📅 Events */
+function applyTexts() { const a = $("kvkTab"); if (a) a.textContent = t("tab"); if ($("kv_title")) $("kv_title").textContent = t("t"); }
+OFFICER_PAGES.kvk = { init() { applyTexts(); load(); }, applyTexts, setLang(l) { lang = l; applyTexts(); draw(); }, onShow() { if (S.list) load(); } };
+document.addEventListener("DOMContentLoaded", () => { try { lang = (window.OFFICER && OFFICER.lang) || lang; applyTexts(); } catch (e) {} });
 })();
