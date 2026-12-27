@@ -1726,6 +1726,27 @@ Language (12 languages): chosen once on the first screen when the site opens. Af
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official ar name)
+Lotte = لوتا
+Bayar = بايار
+Theia = ثيا
+Whirlwind of Fury = دوامة الغضب
+Might Throw = رمية القوة
+Sunder = الانقسام
+Indefatigable = بلا كلل
+Way of the Blades = نهج النصل
+Martial Inspiration = إلهام فنون القتال
+Judgment of Heaven = حكم السماء
+Purifying Flail = جلدة التطهير
+Spirit of Resistance = روح المقاومة
+Verdict of Sin = حكم الخطيئة
+Rallying Cry = صرخة حشد
+Breaker Flail = سوط كاسر
+Forest Guardian = حارس الغابة
+Seeds of Denial = بذور الإنكار
+Paralysis Ointment = مرهم الشلل
+Forest Snare = فخ الغابة
+Warding Wood = حماية الغابة
+Green Rage = الغضب الأخضر
 Champion's Way = طريق البطل
 Cesares [Elite Rebel] = [متمرد النخبة] التابع لسيزاريس
 Help Hilde to hunt the Cesares [Elite Rebel], and the hero will join your town! = ساعد هيلدي في مطاردة [متمرد النخبة] التابع لسيزاريس، وسينضم البطل إلى مدينتك!
