@@ -1140,3 +1140,7 @@ button:active:not(:disabled), .btn:active, .guide-chip:active { transform: scale
 .tlv-m b { position: absolute; left: 0; top: -9px; width: 30px; text-align: center; font-size: 11px; color: #a3301f; background: var(--panel, #e9dcc0); }
 .tlv-notes { margin: 4px 0 10px; } .tlv-t { color: #a3301f; } .tlv-n.on { background: rgba(200, 90, 40, .16); box-shadow: 0 0 0 2px var(--accent); border-radius: 6px; }
 table.rt.cmp { font-size: 13px; } table.rt.cmp th, table.rt.cmp td { padding: 7px 6px; overflow-wrap: normal; word-break: normal; vertical-align: top; line-height: 1.45; } table.rt.cmp tbody th { width: 21%; } table.rt.cmp thead th { text-align: start; }
+/* 🧭 Account direction: comparison tables with sentences and example pictures in the cells */
+table.rt.ad { font-size: 14px; } table.rt.ad td { line-height: 1.5; vertical-align: top; } table.rt.ad tbody th { vertical-align: top; }
+.rt-fig { display: block; } .rt-fig img { display: block; width: 100%; max-width: 300px; height: auto; border-radius: 6px; }
+@media (max-width: 520px) { table.rt.ad { font-size: 13px; } table.rt.ad th, table.rt.ad td { padding: 6px 6px; } }

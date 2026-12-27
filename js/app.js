@@ -572,7 +572,8 @@ const BLOCKS = {
     const cell = (c) => rich(String(c)).replace(/::(\w+?)(\+?)::/g, (m, k, plus) => { const n = nameOf(k);
       if (!ITEM_ICONS.has(k)) return n; if (!plus && !used.includes(k)) used.push(k);
       return `<img class="it-ic" src="figures/items/${k}.png" alt="${n}" title="${n}" loading="lazy">${plus ? " " + n : ""}`; });
-    const body = (b.rows || []).map((r) => `<tr>${r.map((c, i) => i ? `<td>${cell(c).replace(/ · /g, "<br>")}</td>` : `<th scope="row">${cell(c)}</th>`).join("")}</tr>`).join("");
+    const figs = (h) => h.replace(/@@(figures\/[\w\/.-]+\.(?:webp|png|jpe?g))@@/g, (m, src) => `<a class="rt-fig" href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="" loading="lazy"></a>`);   // a picture in a cell (tap = full size)
+    const body = (b.rows || []).map((r) => `<tr>${r.map((c, i) => i ? `<td>${figs(cell(c).replace(/ · /g, "<br>"))}</td>` : `<th scope="row">${cell(c)}</th>`).join("")}</tr>`).join("");
     return `<div class="rt-wrap${b.narrow ? " narrow" : ""}"><table class="rt c${(b.head || []).length}${b.w1 ? " w1" : ""}${b.cls ? " " + escapeHtml(b.cls) : ""}"><thead><tr>${(b.head || []).map((h) => `<th>${cell(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`
       + (used.length ? `<div class="rt-legend">${used.map((k) => `<span><img class="it-ic" src="figures/items/${k}.png" alt=""> ${nameOf(k)}</span>`).join("")}</div>` : ""); },
   /* the NAP rule: its own card so it stands out (Armada asked), alliance tags as chips */

@@ -65,6 +65,7 @@ function build(lang) {
   const parts = [];
   for (const [id, g] of Object.entries(D.GUIDES)) {
     if (id === "recent-events") continue; // only a list of links
+    if (g.hold) continue; // made but not on the site yet (waiting for 上線): the AI does not know it either
     const s = (g.sections && (g.sections[lang] || g.sections.en || g.sections.zh)) || null;
     if (!s) continue;
     const lines = [];
