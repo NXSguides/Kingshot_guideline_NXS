@@ -6,7 +6,8 @@
   },
   {
    "kid": 2130,
-   "auto": false
+   "auto": true,
+   "kvk": 25
   }
  ]
 }
