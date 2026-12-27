@@ -987,7 +987,10 @@ const RESEARCH_PAGES = [
   { r: "tb", emoji: "🦣", name: {"en": "Terror rallies", "zh": "巨獸集結", "ko": "괴수 집결", "de": "Terror-Rallys", "fr": "Ralliements de Terreur", "pt": "Rallies de Terror", "es": "Ataques Conjuntos de Terror", "tr": "Dehşet seferberlikleri", "id": "Reli Terror", "ru": "Рейды на Ужас", "th": "ทีมระดมพลอสูรร้าย", "ar": "حشود الوحوش العملاقة"} },
   { r: "hr", emoji: "🦸", name: {"en": "Heroes", "zh": "英雄", "ko": "영웅", "de": "Helden", "fr": "Héros", "pt": "Heróis", "es": "Héroes", "tr": "Kahramanlar", "id": "Pahlawan", "ru": "Герои", "th": "ฮีโร่", "ar": "الأبطال"} },
   { r: "ma", emoji: "🎓", name: {"en": "Masters", "zh": "大師", "ko": "거장", "de": "Meister", "fr": "Experts", "pt": "Mestres", "es": "Maestros", "tr": "Ustalar", "id": "Master", "ru": "Мастера", "th": "มาสเตอร์", "ar": "المتخصصون"} },
+  /* 🧭 shown under 🌱 Growth Guides, not under 🔬 (Sherry 2026-12-27: "放在養成指南那邊"). hold: the page opens by its address (#/zh/research-growth) but has no chip yet — waiting for her 上線 */
+  { r: "growth", emoji: "🧭", group: "growth", hold: true, name: {"en": "Account direction", "zh": "帳號發展方向", "ko": "계정 육성 방향", "de": "Ausrichtung des Accounts", "fr": "Orientation du compte", "pt": "Direção da conta", "es": "Dirección de la cuenta", "tr": "Hesap yönü", "id": "Arah akun", "ru": "Направление развития", "th": "ทิศทางการพัฒนาบัญชี", "ar": "اتجاه تطوير الحساب"} },
 ];
+const RESEARCH_MENU = RESEARCH_PAGES.filter((p) => !p.group && !p.hold);   // the chips under 🔬
 const researchHref = (r) => (r === "vv" ? "research-viking.html?lang=" : `research.html?r=${r}&lang=`) + currentLang;
 /* Each report is a page of the site like any guide (#/zh/research-rg): same top row, language row, Little Sparrow and AI.
    The report itself is drawn by its own file inside a frame (its styles are the officer page's and must not leak into the site);
@@ -1027,6 +1030,7 @@ function renderGuideRow() {
   const keys = guideKeys();
   const members = { events: [], growth: [] };
   keys.forEach((k) => { const grp = guideGroupOf(k); if (grp) members[grp].push(k); });
+  RESEARCH_PAGES.forEach((p) => { if (p.group && !p.hold && members[p.group]) members[p.group].push("research-" + p.r); });   // a report that lives in a guide group
   members.events = [...members.events.filter((k) => !isIrregular(k)), ...members.events.filter(isIrregular)];   // the irregular (不定期) events go last (Sherry 2026-12-26)
 
   let html = `<div class="guide-groups">`;
@@ -1045,14 +1049,14 @@ function renderGuideRow() {
       <span class="emoji">${grp.emoji}</span><span dir="auto">${escapeHtml(t(grp.name))}</span>
       <span class="gg-n">(${members[id].length})</span>${cur}<span class="gg-arrow">${isOpen ? "▴" : "▾"}</span></button>`;
   }
-  { const isOpen = openGuideGroup === "research", here = !!(GUIDES[currentGuide] && GUIDES[currentGuide].research);
+  { const isOpen = openGuideGroup === "research", here = RESEARCH_MENU.some((p) => "research-" + p.r === currentGuide);
     const cur = here && !isOpen ? `<span class="gg-cur"> · ${GUIDES[currentGuide].emoji} <span dir="auto">${escapeHtml(t(GUIDES[currentGuide].name))}</span></span>` : "";
     html += `<button type="button" id="ggResearch" class="guide-chip guide-group-btn${here ? " active" : ""}${isOpen ? " open" : ""}" onclick="toggleGuideGroup('research')" aria-expanded="${isOpen}">
       <span class="emoji">${RESEARCH_GROUP.emoji}</span><span dir="auto">${escapeHtml(t(RESEARCH_GROUP.name))}</span>
-      <span class="gg-n">(${RESEARCH_PAGES.length})</span>${cur}<span class="gg-arrow">${isOpen ? "▴" : "▾"}</span></button>`; }
+      <span class="gg-n">(${RESEARCH_MENU.length})</span>${cur}<span class="gg-arrow">${isOpen ? "▴" : "▾"}</span></button>`; }
   html += `</div>`;
   if (openGuideGroup === "research") {
-    html += `<div class="guide-group-panel">${RESEARCH_PAGES.map((p) => guideChipHtml("research-" + p.r)).join("")}</div>`;
+    html += `<div class="guide-group-panel">${RESEARCH_MENU.map((p) => guideChipHtml("research-" + p.r)).join("")}</div>`;
   } else if (openGuideGroup && members[openGuideGroup].length) {
     html += `<div class="guide-group-panel">${members[openGuideGroup].map(guideChipHtml).join("")}</div>`;
   }

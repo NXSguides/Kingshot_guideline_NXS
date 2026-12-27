@@ -470,15 +470,17 @@ const RD = {
     unk: "🟡 아직 모름: 집결 대장도 갈라지기 전에 판부터 올려야 하는지; 방어할 때 펫 전투 스킬이 통하는지.",
     note: "단계는 💎 투자 효율 페이지의 +1%당 다이아로 계산한 거야 — 우리 추정이고, 게임 공식 아님.", iv: "💎 레벨별 다이아 → 투자 효율" },
 };
+/* the public page (research.html, members): no "not known" lines, no link to the officer 💎 tab, and no Migrant Score line (its numbers come from the private source) */
+const GR_PUB = typeof window !== "undefined" && typeof window.RESEARCH_MERGE === "function";
 function rdHtml() {
   const R = RD[lang] || RD.en;
   return `<div class="card gr-rd" id="gr_road"><h3>${esc(R.t)}</h3><p class="gr-rule">${esc(R.p)}</p>
     <div class="gr-trunk">${R.trunk.map(([i, s, m, w]) => `<div class="gr-ms"><span class="gr-msi">${i}</span><div><b>${esc(s)}</b> <em>${esc(m)}</em><small>${esc(w)}</small></div></div>`).join("")}</div>
     <div class="gr-fork" aria-hidden="true"><svg viewBox="0 0 400 46" preserveAspectRatio="none"><path d="M200 0 V18 M200 18 C200 30 50 26 50 46 M200 18 C200 30 150 30 150 46 M200 18 C200 30 250 30 250 46 M200 18 C200 30 350 26 350 46" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><span>${esc(R.fork)}</span></div>
-    <div class="gr-brs">${R.br.map(([i, h, l], k) => `<div class="gr-br b${k}"><h4>${i} ${esc(h)}</h4>${ul(l)}</div>`).join("")}</div>
+    <div class="gr-brs">${R.br.map(([i, h, l], k) => `<div class="gr-br b${k}"><h4>${i} ${esc(h)}</h4>${ul(GR_PUB && k === 3 ? l.slice(0, 3) : l)}</div>`).join("")}</div>${GR_PUB ? "" : `
     <div class="gr-vsv" style="margin-top:10px">${esc(R.pet)}</div>
     <p class="muted" style="font-size:12.5px;margin:8px 0 4px">${esc(R.unk)}</p>
-    <p class="muted" style="font-size:12.5px;margin:0"><a href="#iv">${esc(R.iv)}</a></p></div>`;
+    <p class="muted" style="font-size:12.5px;margin:0"><a href="#iv">${esc(R.iv)}</a></p>`}</div>`;
 }
 function render() {
   const L = t(), root = $("gr_root"); if (!root) return;
@@ -514,7 +516,7 @@ const HRT = {
   pt: { title: "🦸 Heróis", intro: "Quão forte é cada herói e o que fazer com os outros: Gen 1–5, pelos nossos relatórios e simulações. Para escolher uma direção: 🧭 Crescimento.", link: "🦸 Comparação de heróis, comparar dois, participantes → Heróis" },
   ar: { title: "🦸 الأبطال", intro: "ما مدى قوة كل بطل وماذا تفعل بالآخرين: الأجيال 1–5، من تقارير معاركنا والمحاكاة. لاختيار الاتجاه: 🧭 التطوير.", link: "🦸 مقارنة الأبطال، مقارنة بطلين، المنضمون ← الأبطال" },
   ko: { title: "🦸 영웅", intro: "영웅별 강함과 나머지 영웅의 활용: 1–5세대, 우리 전투 보고서와 시뮬레이션 기준. 육성 방향은 🧭 육성에서.", link: "🦸 영웅 비교, 두 영웅 비교, 참여자 → 영웅" } };
-if (window.RESEARCH_MERGE) { window.RESEARCH_MERGE("hr", { T, HRT, HC, CMP, SU, HN, G4 }); for (const tb of [HC, CMP, SU, G4]) for (const [l, o] of Object.entries(tb)) Object.assign(T[l], o); }   // public research pages only: 7 more languages from data/research-i18n.js (HC / CMP / SU live inside T, as above)
+if (window.RESEARCH_MERGE) { window.RESEARCH_MERGE("hr", { T, HRT, HC, CMP, SU, HN, G4, RD }); for (const tb of [HC, CMP, SU, G4]) for (const [l, o] of Object.entries(tb)) Object.assign(T[l], o); }   // public research pages only: 7 more languages from data/research-i18n.js (HC / CMP / SU live inside T, as above)
 const HR = () => HRT[lang] || HRT.en;
 function renderHr() {
   const L = t(), root = $("hr_root"); if (!root) return;
