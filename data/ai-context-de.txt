@@ -1484,6 +1484,56 @@ Einberufen — Truppen heilen und auffüllen, solange das Gebäude nicht im Kamp
 Sofortige Wiederbeleben — nach einer Niederlage direkt vor Ort zurückkommen statt im Hauptquartier; kostet Energie, also nur wenn nötig.
 R4 und Legionsleiter sorgen dafür, dass starke Spieler zum Kapitän ernannt werden, damit sie mehr Energie bekommen.
 
+### GUIDE #account-direction — Account-Ausrichtung
+Ressourcen sind begrenzt. Wer alles ausbaut, hat nichts, das stark genug ist. Entscheide zuerst, was du hauptsächlich sein willst.
+ | 🛡️ Besetzung | ⚔️ Angriff
+Aufgabe | Gebäude, Geschütztürme und das Schloss halten | Rallys starten und den meisten Schaden machen
+Investitionsreihenfolge | Infanterie > Kavallerie > Bogenschütze | Bogenschütze > Infanterie > Kavallerie
+Verhältnis | 60:40:0 (keine Bogenschützen) · Wenn du auch angreifst: 60:20:20 | 50:0:50 (keine Kavallerie) · Manchmal: 50:20:30
+Werte zuerst | Infanterie (Gesundheit / Verteidigung) · > Kavallerie (Angriff / Tödlichkeit) · > Infanterie (Angriff / Tödlichkeit) | Infanterie (Gesundheit / Verteidigung) · > Bogenschütze (Angriff / Tödlichkeit) · > Bogenschütze (Gesundheit / Verteidigung)
+Wichtige Helden | Alcar, Margot | Rosa, Petra · Infanterie: Amadeus / Alcar
+Gen 5 | Long Fei mit Margot, das Verhältnis wird 70:30:0 | Long Fei ersetzt Amadeus als dein wichtigster Infanterie-Held im Angriff
+Für beide
+Heldenausrüstung, Gouverneur-Ausrüstung, Gouverneur Talismane, Begleittiere und Forschung: folge der Reihenfolge deiner Richtung.
+Jede Richtung hat zwei Typen: Hybrid (nutzt manchmal ein zweites Verhältnis) und Pur (nur ein Verhältnis). Beide stehen unten.
+🛡️ Besetzung
+Gebäude, Geschütztürme und das Schloss halten
+Werte-Priorität
+1. Infanterie (Gesundheit / Verteidigung)
+2. Kavallerie (Angriff / Tödlichkeit)
+3. Infanterie (Angriff / Tödlichkeit)
+4. Alles andere
+Helden
+Unverzichtbar: Gen 4 Alcar, Margot
+Gen 5: Long Fei (Infanterie-Held aus dem Helden Roulette) mit Margot, das Verhältnis wird 70:30:0. Deine Gen-4-Investition bleibt nützlich.
+Heldenausrüstung
+Komplett rote Ausrüstung für Infanterie; Helm und Stiefel für Kavallerie (Tödlichkeit). Durchwirkungswerte: Verteidigung für Infanterie, Angriff für Kavallerie.
+Begleittiere und Forschung
+Folge der Werte-Priorität oben.
+Hybrid vs. Pur
+ | Hybrid | Pur
+Für | Spieler, die manchmal auch angreifen | Nur Verteidigung
+Investitionsreihenfolge | Infanterie > Kavallerie > Bogenschütze | Infanterie > Kavallerie (keine Bogenschützen)
+Verhältnis | 60:40:0; manchmal 60:20:20 | nur 60:40:0
+Weitere Helden | Gen 3 Eric, Jaeger (schwächer als Gen 4, nur für 60:20:20) | —
+Beispiel | @@figures/guide/ad-garrison-hybrid.webp@@ | @@figures/guide/ad-garrison-pure.webp@@
+Gouverneur-Ausrüstung | Kavallerie T1 0★ / 0★ · Infanterie T1 0★ / T1 0★ · Bogenschütze 0★ / 0★ | Kavallerie T1 0★ / T1 0★ · Infanterie T2 0★ / T2 1★ · Bogenschütze Lila T1 1★ / T1 1★
+Gouverneur Talisman | Kavallerie Lv 4, Infanterie Lv 5, Bogenschütze Lv 3 | Kavallerie Lv 5, Infanterie Lv 7, keine Bogenschützen
+Die Stufen von Gouverneur-Ausrüstung und Talismanen sind Beispiele, die Uigu zufällig gewählt hat, um die Richtung zu zeigen. Es sind keine Regeln. Entscheidend ist, welche Truppenart mehr bekommt.
+⚔️ Angriff
+Startet Rallys, um den meisten Schaden zu machen und gegnerische Truppen auszulöschen (einfache, doppelte oder dreifache Rallys)
+2. Bogenschütze (Angriff / Tödlichkeit)
+3. Bogenschütze (Gesundheit / Verteidigung)
+Unverzichtbar: Gen 4 Rosa, Gen 3 Petra (beide aus dem Helden Roulette); Infanterie-Held: Amadeus oder Alcar
+Gen 5: Long Fei (Infanterie-Held aus dem Helden Roulette) ersetzt Amadeus als dein wichtigster Infanterie-Held im Angriff
+Komplett rote Ausrüstung für Bogenschützen (Angriffs- und Verteidigungs-Buffs); Handschuhe und Brust für Infanterie (Gesundheit), die komplette rote Infanterie-Ausrüstung später.
+Investitionsreihenfolge | Bogenschütze > Infanterie > Kavallerie | Bogenschütze > Infanterie (keine Kavallerie)
+Verhältnis | 50:0:50; manchmal 50:20:30 | nur 50:0:50
+Optionaler Held | Thrud: gut für 50:10:40 (braucht Kavallerie in der Formation) | —
+Beispiel | @@figures/guide/ad-attack-hybrid.webp@@ | @@figures/guide/ad-attack-pure.webp@@
+Gouverneur-Ausrüstung | Kavallerie 0★ / 0★ · Infanterie T1 0★ / T1 0★ · Bogenschütze T1 0★ / 0★ | Kavallerie Lila T1 0★ / T1 0★ · Infanterie 0★ / 0★ · Bogenschütze T2 0★ / T2 0★
+Gouverneur Talisman | Kavallerie Lv 3, Infanterie Lv 4, Bogenschütze Lv 5 | Infanterie Lv 5, Bogenschütze Lv 7, keine Kavallerie
+
 ### JOURNEY CHOICES (shown inside the general guides)
 Schere-Stein-Papier-Duell: Sieg → 1. Mal: 2,000 Edelsteine; 2. Mal: 60 Meister-Manuskript (best); Unentschieden → 2. Mal: 40 Meister-Manuskript; Niederlage → 1. Mal: 800 Edelsteine; 2. Mal: 20 Meister-Manuskript
 Wikinger: Ich kann nicht einfach wegsehen → 3 Silver Goblet (best); Ich habe keine Zeit für Ablenkungen → 2 Silver Goblet

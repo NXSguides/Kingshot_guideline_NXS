@@ -12328,8 +12328,7 @@ Object.assign(GLOSSARY, {
 
 /* 🧭 Account direction (Sherry 2026-12-27, from the officers' sheet "Account direction – full", worked out with Uigu): pick Garrison or Attack,
    then Hybrid or Pure. One template for all 12 languages: the cells that are only game terms and numbers use {tokens}, the sentences are in AD.
-   hidden: true = it opens by its address (#/zh/account-direction) but has no button yet; on 上線 take `hidden` and `hold` off and add the key to
-   GUIDE_GROUPS.growth.guides in js/app.js. */
+   On the site since 2026-12-27, first under 🌱 Growth Guides (GUIDE_GROUPS.growth.guides and GUIDE_ORDER in js/app.js). */
 (function () {
   const AD = {
     en: { name: "Account Direction", title: "Pick one direction for your account", intro: "Resources are limited. If you build everything, nothing is strong enough. First decide which one you mainly want to be.",
@@ -12547,5 +12546,5 @@ Object.assign(GLOSSARY, {
   ] });
   const name = {}, sections = {};
   for (const [l, s] of Object.entries(AD)) { name[l] = s.name; sections[l] = mk(s); }
-  GUIDES["account-direction"] = { emoji: "🧭", name, sections, hidden: true, hold: true };
+  GUIDES["account-direction"] = { emoji: "🧭", name, sections };
 })();

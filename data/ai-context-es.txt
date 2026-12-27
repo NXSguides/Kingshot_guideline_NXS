@@ -1484,6 +1484,56 @@ reclutar: curar y reponer tropas en un edificio que no está en combate.
 Revivir instantáneamente: recuperarte en el sitio tras una derrota en vez de volver al Cuartel General; gasta Energía, úsalo solo cuando haga falta.
 Los R4 y los responsables de legión se aseguran de que los jugadores fuertes sean nombrados Capitán, para que generen más Energía.
 
+### GUIDE #account-direction — Dirección de la cuenta
+Los recursos son limitados. Si lo subes todo, nada es lo bastante fuerte. Primero decide qué quieres ser principalmente.
+ | 🛡️ Guarnición | ⚔️ Ataque
+Función | Mantener edificios, torretas y el castillo | Abrir Ataques Conjuntos y hacer el mayor daño
+Orden de inversión | Infantería > Caballería > Arquero | Arquero > Infantería > Caballería
+Proporción | 60:40:0 (sin arqueros) · Cuando también atacas: 60:20:20 | 50:0:50 (sin caballería) · A veces: 50:20:30
+Atributos primero | Infantería (Salud / Defensa) · > Caballería (Ataque / Letalidad) · > Infantería (Ataque / Letalidad) | Infantería (Salud / Defensa) · > Arquero (Ataque / Letalidad) · > Arquero (Salud / Defensa)
+Héroes clave | Alcar, Margot | Rosa, Petra · Infantería: Amadeus / Alcar
+Gen. 5 | Long Fei con Margot, la proporción pasa a 70:30:0 | Long Fei sustituye a Amadeus como tu héroe de infantería principal en ataque
+Para los dos
+Equipo de Héroe, Equipo de gobernador, Talismanes del Gobernador, mascotas e investigación: sigue el orden de tu dirección.
+Cada dirección tiene dos tipos: Híbrido (a veces usa una segunda proporción) y Puro (una sola proporción). Los dos están abajo.
+🛡️ Guarnición
+Mantener edificios, torretas y el castillo
+Prioridad de atributos
+1. Infantería (Salud / Defensa)
+2. Caballería (Ataque / Letalidad)
+3. Infantería (Ataque / Letalidad)
+4. Todo lo demás
+Héroes
+Imprescindibles: Gen. 4 Alcar, Margot
+Gen. 5: Long Fei (héroe de infantería de la Ruleta de Héroes) con Margot, la proporción pasa a 70:30:0. Tu inversión en la Gen. 4 sigue siendo útil.
+Equipo de Héroe
+Equipo rojo completo para infantería; casco y botas para caballería (Letalidad). Atributos de Imbuición: Defensa para infantería, Ataque para caballería.
+Mascotas e investigación
+Sigue la prioridad de atributos de arriba.
+Híbrido vs Puro
+ | Híbrido | Puro
+Para | Jugadores que a veces también atacan | Solo defensa
+Orden de inversión | Infantería > Caballería > Arquero | Infantería > Caballería (sin arqueros)
+Proporción | 60:40:0; a veces 60:20:20 | solo 60:40:0
+Otros héroes | Gen. 3 Eric, Jaeger (más débiles que la Gen. 4, solo para 60:20:20) | —
+Ejemplo | @@figures/guide/ad-garrison-hybrid.webp@@ | @@figures/guide/ad-garrison-pure.webp@@
+Equipo de gobernador | Caballería T1 0★ / 0★ · Infantería T1 0★ / T1 0★ · Arquero 0★ / 0★ | Caballería T1 0★ / T1 0★ · Infantería T2 0★ / T2 1★ · Arquero Morado T1 1★ / T1 1★
+Talismán del Gobernador | Caballería Lv 4, Infantería Lv 5, Arquero Lv 3 | Caballería Lv 5, Infantería Lv 7, sin arqueros
+Los niveles de Equipo de gobernador y de Talismanes son ejemplos que Uigu puso al azar para mostrar la dirección. No son reglas. Lo que importa es qué tipo de tropa recibe más.
+⚔️ Ataque
+Abre Ataques Conjuntos para hacer el mayor daño y eliminar las tropas enemigas (Ataques Conjuntos simples, dobles o triples)
+2. Arquero (Ataque / Letalidad)
+3. Arquero (Salud / Defensa)
+Imprescindibles: Gen. 4 Rosa, Gen. 3 Petra (las dos de la Ruleta de Héroes); héroe de infantería: Amadeus o Alcar
+Gen. 5: Long Fei (héroe de infantería de la Ruleta de Héroes) sustituye a Amadeus como tu héroe de infantería principal en ataque
+Equipo rojo completo para arqueros (bonificaciones de Ataque y Defensa); guantes y pechera para infantería (Salud), termina el equipo rojo completo de infantería más tarde.
+Orden de inversión | Arquero > Infantería > Caballería | Arquero > Infantería (sin caballería)
+Proporción | 50:0:50; a veces 50:20:30 | solo 50:0:50
+Héroe opcional | Thrud: bueno para 50:10:40 (necesita caballería en la formación) | —
+Ejemplo | @@figures/guide/ad-attack-hybrid.webp@@ | @@figures/guide/ad-attack-pure.webp@@
+Equipo de gobernador | Caballería 0★ / 0★ · Infantería T1 0★ / T1 0★ · Arquero T1 0★ / 0★ | Caballería Morado T1 0★ / T1 0★ · Infantería 0★ / 0★ · Arquero T2 0★ / T2 0★
+Talismán del Gobernador | Caballería Lv 3, Infantería Lv 4, Arquero Lv 5 | Infantería Lv 5, Arquero Lv 7, sin caballería
+
 ### JOURNEY CHOICES (shown inside the general guides)
 Desafío de piedra, papel o tijera: Victoria → 1.ª vez: 2,000 Gemas; 2.ª vez: 60 Manuscrito del maestro (best); Empate → 2.ª vez: 40 Manuscrito del maestro; Derrota → 1.ª vez: 800 Gemas; 2.ª vez: 20 Manuscrito del maestro
 vikingos: No fingiré que no lo he visto → 3 Silver Goblet (best); No tengo tiempo para distracciones → 2 Silver Goblet

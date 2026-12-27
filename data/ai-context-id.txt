@@ -1484,6 +1484,56 @@ wajib militer — sembuhkan dan isi ulang pasukan saat berada di bangunan yang t
 Membangkitkan langsung — bangkit di tempat setelah kalah, bukan kembali ke HQ; memakai Energi, jadi pakai hanya saat perlu.
 R4 dan penanggung jawab legiun memastikan pemain kuat ditunjuk sebagai Kapten, agar mereka menghasilkan lebih banyak Energi.
 
+### GUIDE #account-direction — Arah akun
+Sumber daya terbatas. Kalau semuanya dibangun, tidak ada yang cukup kuat. Putuskan dulu kamu terutama mau jadi yang mana.
+ | 🛡️ Garnisun | ⚔️ Serang
+Tugas | Menahan bangunan, meriam, dan kastil | Membuka reli dan memberi damage terbesar
+Urutan investasi | Infanteri > Kavaleri > Pemanah | Pemanah > Infanteri > Kavaleri
+Rasio | 60:40:0 (tanpa pemanah) · Kalau kamu juga menyerang: 60:20:20 | 50:0:50 (tanpa kavaleri) · Kadang: 50:20:30
+Atribut dulu | Infanteri (Health / Defense) · > Kavaleri (Attack / Lethality) · > Infanteri (Attack / Lethality) | Infanteri (Health / Defense) · > Pemanah (Attack / Lethality) · > Pemanah (Health / Defense)
+Hero kunci | Alcar, Margot | Rosa, Petra · Infanteri: Amadeus / Alcar
+Gen 5 | Long Fei dengan Margot, rasio menjadi 70:30:0 | Long Fei menggantikan Amadeus sebagai hero infanteri utama untuk menyerang
+Untuk keduanya
+Gear Hero, Gear Gubernur, Charm Gubernur, peliharaan, dan penelitian: ikuti urutan arahmu.
+Tiap arah punya dua tipe: Hybrid (kadang memakai rasio kedua) dan Murni (satu rasio saja). Keduanya ada di bawah.
+🛡️ Garnisun
+Menahan bangunan, meriam, dan kastil
+Prioritas atribut
+1. Infanteri (Health / Defense)
+2. Kavaleri (Attack / Lethality)
+3. Infanteri (Attack / Lethality)
+4. Sisanya
+Hero
+Wajib: Gen 4 Alcar, Margot
+Gen 5: Long Fei (hero infanteri dari Rolet Hero) dengan Margot, rasio menjadi 70:30:0. Investasi Gen 4-mu tetap berguna.
+Gear Hero
+Gear merah lengkap untuk infanteri; helm dan sepatu bot untuk kavaleri (Lethality). Stats Penguatan: Defense untuk infanteri, Attack untuk kavaleri.
+Peliharaan dan penelitian
+Ikuti prioritas atribut di atas.
+Hybrid vs Murni
+ | Hybrid | Murni
+Untuk | Pemain yang kadang juga menyerang | Bertahan saja
+Urutan investasi | Infanteri > Kavaleri > Pemanah | Infanteri > Kavaleri (tanpa pemanah)
+Rasio | 60:40:0; kadang 60:20:20 | hanya 60:40:0
+Hero lain | Gen 3 Eric, Jaeger (lebih lemah dari Gen 4, hanya untuk 60:20:20) | —
+Contoh | @@figures/guide/ad-garrison-hybrid.webp@@ | @@figures/guide/ad-garrison-pure.webp@@
+Gear Gubernur | Kavaleri T1 0★ / 0★ · Infanteri T1 0★ / T1 0★ · Pemanah 0★ / 0★ | Kavaleri T1 0★ / T1 0★ · Infanteri T2 0★ / T2 1★ · Pemanah Ungu T1 1★ / T1 1★
+Charm Gubernur | Kavaleri Lv 4, Infanteri Lv 5, Pemanah Lv 3 | Kavaleri Lv 5, Infanteri Lv 7, tanpa pemanah
+Level Gear Gubernur dan Charm adalah contoh yang dipasang Uigu secara acak untuk menunjukkan arahnya. Itu bukan aturan. Yang penting adalah jenis pasukan mana yang mendapat lebih banyak.
+⚔️ Serang
+Membuka reli untuk memberi damage terbesar dan menghabisi pasukan musuh (reli tunggal, ganda, atau tiga)
+2. Pemanah (Attack / Lethality)
+3. Pemanah (Health / Defense)
+Wajib: Gen 4 Rosa, Gen 3 Petra (keduanya hero Rolet Hero); hero infanteri: Amadeus atau Alcar
+Gen 5: Long Fei (hero infanteri dari Rolet Hero) menggantikan Amadeus sebagai hero infanteri utama untuk menyerang
+Gear merah lengkap untuk pemanah (buff Attack dan Defense); sarung tangan dan pelindung dada untuk infanteri (Health), lengkapi gear merah infanteri nanti.
+Urutan investasi | Pemanah > Infanteri > Kavaleri | Pemanah > Infanteri (tanpa kavaleri)
+Rasio | 50:0:50; kadang 50:20:30 | hanya 50:0:50
+Hero opsional | Thrud: bagus untuk 50:10:40 (perlu kavaleri dalam formasi) | —
+Contoh | @@figures/guide/ad-attack-hybrid.webp@@ | @@figures/guide/ad-attack-pure.webp@@
+Gear Gubernur | Kavaleri 0★ / 0★ · Infanteri T1 0★ / T1 0★ · Pemanah T1 0★ / 0★ | Kavaleri Ungu T1 0★ / T1 0★ · Infanteri 0★ / 0★ · Pemanah T2 0★ / T2 0★
+Charm Gubernur | Kavaleri Lv 3, Infanteri Lv 4, Pemanah Lv 5 | Infanteri Lv 5, Pemanah Lv 7, tanpa kavaleri
+
 ### JOURNEY CHOICES (shown inside the general guides)
 Tantangan Batu-Gunting-Kertas: Menang → Pertama kali: 2,000 Permata; Kedua kali: 60 Manuskrip Master (best); Seri → Kedua kali: 40 Manuskrip Master; Kalah → Pertama kali: 800 Permata; Kedua kali: 20 Manuskrip Master
 Viking: Aku tak akan pura-pura tidak melihatnya → 3 Silver Goblet (best); Aku tak punya waktu untuk gangguan → 2 Silver Goblet

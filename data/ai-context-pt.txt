@@ -1484,6 +1484,56 @@ recrutar — curar e repor tropas numa construção que não está em combate.
 Reviver instantaneamente — voltar no mesmo lugar após uma derrota em vez de retornar ao Quartéis-generais; gasta Energia, então use só quando precisar.
 Os R4 e líderes de legião garantem que jogadores fortes sejam nomeados Capitão, para que gerem mais Energia.
 
+### GUIDE #account-direction — Direção da conta
+Os recursos são limitados. Se você evoluir tudo, nada fica forte o bastante. Primeiro decida o que você quer ser principalmente.
+ | 🛡️ Guarnição | ⚔️ Ataque
+Função | Segurar prédios, torreões e o castelo | Abrir rallies e causar o maior dano
+Ordem de investimento | Infantaria > Cavalaria > Arquearia | Arquearia > Infantaria > Cavalaria
+Proporção | 60:40:0 (sem arqueiros) · Quando você também ataca: 60:20:20 | 50:0:50 (sem cavalaria) · Às vezes: 50:20:30
+Atributos primeiro | Infantaria (Vida / Defesa) · > Cavalaria (Ataque / Letalidade) · > Infantaria (Ataque / Letalidade) | Infantaria (Vida / Defesa) · > Arquearia (Ataque / Letalidade) · > Arquearia (Vida / Defesa)
+Heróis principais | Alcar, Margot | Rosa, Petra · Infantaria: Amadeus / Alcar
+Ger. 5 | Long Fei com Margot, a proporção vira 70:30:0 | Long Fei substitui Amadeus como seu principal herói de infantaria no ataque
+Para os dois
+Equipamento do Herói, Equipamento do Chefe, Talismãs do Governador, mascotes e pesquisa: siga a ordem da sua direção.
+Cada direção tem dois tipos: Híbrido (às vezes usa uma segunda proporção) e Puro (uma só proporção). Os dois estão abaixo.
+🛡️ Guarnição
+Segurar prédios, torreões e o castelo
+Prioridade de atributos
+1. Infantaria (Vida / Defesa)
+2. Cavalaria (Ataque / Letalidade)
+3. Infantaria (Ataque / Letalidade)
+4. Todo o resto
+Heróis
+Essenciais: Ger. 4 Alcar, Margot
+Ger. 5: Long Fei (herói de infantaria da Roleta do Herói) com Margot, a proporção vira 70:30:0. Seu investimento na Ger. 4 continua útil.
+Equipamento do Herói
+Equipamento vermelho completo para a infantaria; capacete e botas para a cavalaria (Letalidade). Atributos de Imbuição: Defesa para a infantaria, Ataque para a cavalaria.
+Mascotes e pesquisa
+Siga a prioridade de atributos acima.
+Híbrido vs Puro
+ | Híbrido | Puro
+Para | Jogadores que às vezes também atacam | Só defesa
+Ordem de investimento | Infantaria > Cavalaria > Arquearia | Infantaria > Cavalaria (sem arqueiros)
+Proporção | 60:40:0; às vezes 60:20:20 | só 60:40:0
+Outros heróis | Ger. 3 Eric, Jaeger (mais fracos que a Ger. 4, só para 60:20:20) | —
+Exemplo | @@figures/guide/ad-garrison-hybrid.webp@@ | @@figures/guide/ad-garrison-pure.webp@@
+Equipamento do Chefe | Cavalaria T1 0★ / 0★ · Infantaria T1 0★ / T1 0★ · Arquearia 0★ / 0★ | Cavalaria T1 0★ / T1 0★ · Infantaria T2 0★ / T2 1★ · Arquearia Roxo T1 1★ / T1 1★
+Talismã do Governador | Cavalaria Lv 4, Infantaria Lv 5, Arquearia Lv 3 | Cavalaria Lv 5, Infantaria Lv 7, sem arqueiros
+Os níveis de Equipamento do Chefe e de Talismãs são exemplos que Uigu definiu ao acaso para mostrar a direção. Não são regras. O que importa é qual tipo de tropa recebe mais.
+⚔️ Ataque
+Abre rallies para causar o maior dano e eliminar as tropas inimigas (rallies simples, duplos ou triplos)
+2. Arquearia (Ataque / Letalidade)
+3. Arquearia (Vida / Defesa)
+Essenciais: Ger. 4 Rosa, Ger. 3 Petra (as duas da Roleta do Herói); herói de infantaria: Amadeus ou Alcar
+Ger. 5: Long Fei (herói de infantaria da Roleta do Herói) substitui Amadeus como seu principal herói de infantaria no ataque
+Equipamento vermelho completo para os arqueiros (bônus de Ataque e Defesa); luvas e peitoral para a infantaria (Vida), termine o equipamento vermelho completo da infantaria depois.
+Ordem de investimento | Arquearia > Infantaria > Cavalaria | Arquearia > Infantaria (sem cavalaria)
+Proporção | 50:0:50; às vezes 50:20:30 | só 50:0:50
+Herói opcional | Thrud: bom para 50:10:40 (precisa de cavalaria na formação) | —
+Exemplo | @@figures/guide/ad-attack-hybrid.webp@@ | @@figures/guide/ad-attack-pure.webp@@
+Equipamento do Chefe | Cavalaria 0★ / 0★ · Infantaria T1 0★ / T1 0★ · Arquearia T1 0★ / 0★ | Cavalaria Roxo T1 0★ / T1 0★ · Infantaria 0★ / 0★ · Arquearia T2 0★ / T2 0★
+Talismã do Governador | Cavalaria Lv 3, Infantaria Lv 4, Arquearia Lv 5 | Infantaria Lv 5, Arquearia Lv 7, sem cavalaria
+
 ### JOURNEY CHOICES (shown inside the general guides)
 Desafio de Pedra, Papel e Tesoura: Vencer → 1ª vez: 2,000 Gemas; 2ª vez: 60 Manuscrito de Mestre (best); Empate → 2ª vez: 40 Manuscrito de Mestre; Derrota → 1ª vez: 800 Gemas; 2ª vez: 20 Manuscrito de Mestre
 vikings: Não vou fingir que não vi isso → 3 Silver Goblet (best); Não tenho tempo para distrações → 2 Silver Goblet

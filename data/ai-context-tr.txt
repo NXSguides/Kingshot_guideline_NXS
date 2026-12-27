@@ -1482,6 +1482,56 @@ görevlendirmek — savaşta olmayan bir binadayken askerleri iyileştir ve dold
 Anında diriltmek — yenilince Karargahlar'a dönmek yerine olduğun yerde geri gel; Enerji harcar, sadece gerektiğinde kullan.
 R4'ler ve lejyon sorumluları, güçlü oyuncuların Önder olarak atanmasını sağlar; böylece daha çok Enerji üretirler.
 
+### GUIDE #account-direction — Hesap yönü
+Kaynaklar sınırlı. Her şeyi geliştirirseniz hiçbiri yeterince güçlü olmaz. Önce esas olarak ne olmak istediğinize karar verin.
+ | 🛡️ Garnizon | ⚔️ Saldırı
+Görev | Binaları, taretleri ve şatoyu tutmak | Seferberlik başlatıp en çok hasarı vermek
+Yatırım sırası | Piyade > Süvari > Okçu | Okçu > Piyade > Süvari
+Oran | 60:40:0 (okçu yok) · Saldırıya da çıkıyorsanız: 60:20:20 | 50:0:50 (süvari yok) · Bazen: 50:20:30
+Önce nitelikler | Piyade (Sağlık / Savunma) · > Süvari (Saldırı / Öldürücülük) · > Piyade (Saldırı / Öldürücülük) | Piyade (Sağlık / Savunma) · > Okçu (Saldırı / Öldürücülük) · > Okçu (Sağlık / Savunma)
+Ana kahramanlar | Alcar, Margot | Rosa, Petra · Piyade: Amadeus / Alcar
+5. Nesil | Long Fei ile Margot, oran 70:30:0 olur | Long Fei, saldırıdaki ana piyade kahramanınız olarak Amadeus'un yerini alır
+İkisi için de
+Kahraman Donanımı, Şef Donanımı, Vali Tılsımları, petler ve araştırma: kendi yönünüzün sırasını izleyin.
+Her yönün iki tipi var: Hibrit (bazen ikinci bir oran kullanır) ve Saf (tek oran). İkisi de aşağıda.
+🛡️ Garnizon
+Binaları, taretleri ve şatoyu tutmak
+Nitelik önceliği
+1. Piyade (Sağlık / Savunma)
+2. Süvari (Saldırı / Öldürücülük)
+3. Piyade (Saldırı / Öldürücülük)
+4. Geri kalan her şey
+Kahramanlar
+Şart: 4. Nesil Alcar, Margot
+5. Nesil: Long Fei (Kahraman Ruleti piyade kahramanı) ile Margot, oran 70:30:0 olur. 4. Nesil yatırımınız işe yaramaya devam eder.
+Kahraman Donanımı
+Piyade için tam kırmızı donanım; süvari için miğfer ve bot (Öldürücülük). Aşılama Nitelikleri: piyadeye Savunma, süvariye Saldırı.
+Petler ve araştırma
+Yukarıdaki nitelik önceliğini izleyin.
+Hibrit ve Saf
+ | Hibrit | Saf
+Kimin için | Bazen saldırıya da çıkan oyuncular | Yalnızca savunma
+Yatırım sırası | Piyade > Süvari > Okçu | Piyade > Süvari (okçu yok)
+Oran | 60:40:0; bazen 60:20:20 | yalnızca 60:40:0
+Diğer kahramanlar | 3. Nesil Eric, Jaeger (4. Nesilden zayıf, yalnızca 60:20:20 için) | —
+Örnek | @@figures/guide/ad-garrison-hybrid.webp@@ | @@figures/guide/ad-garrison-pure.webp@@
+Şef Donanımı | Süvari T1 0★ / 0★ · Piyade T1 0★ / T1 0★ · Okçu 0★ / 0★ | Süvari T1 0★ / T1 0★ · Piyade T2 0★ / T2 1★ · Okçu Mor T1 1★ / T1 1★
+Vali Tılsımı | Süvari Lv 4, Piyade Lv 5, Okçu Lv 3 | Süvari Lv 5, Piyade Lv 7, okçu yok
+Şef Donanımı ve Tılsım seviyeleri, yönü göstermek için Uigu'nun rastgele seçtiği örneklerdir. Kural değildir. Önemli olan hangi birlik türünün daha çok aldığıdır.
+⚔️ Saldırı
+En çok hasarı vermek ve düşman birliklerini yok etmek için seferberlik başlatır (tekli, ikili veya üçlü seferberlik)
+2. Okçu (Saldırı / Öldürücülük)
+3. Okçu (Sağlık / Savunma)
+Şart: 4. Nesil Rosa, 3. Nesil Petra (ikisi de Kahraman Ruleti kahramanı); piyade kahramanı: Amadeus veya Alcar
+5. Nesil: Long Fei (Kahraman Ruleti piyade kahramanı), saldırıdaki ana piyade kahramanınız olarak Amadeus'un yerini alır
+Okçu için tam kırmızı donanım (Saldırı ve Savunma takviyeleri); piyade için eldiven ve göğüslük (Sağlık), piyadenin tam kırmızı donanımını sonra tamamlayın.
+Yatırım sırası | Okçu > Piyade > Süvari | Okçu > Piyade (süvari yok)
+Oran | 50:0:50; bazen 50:20:30 | yalnızca 50:0:50
+İsteğe bağlı kahraman | Thrud: 50:10:40 için iyi (dizilişte süvari gerekir) | —
+Örnek | @@figures/guide/ad-attack-hybrid.webp@@ | @@figures/guide/ad-attack-pure.webp@@
+Şef Donanımı | Süvari 0★ / 0★ · Piyade T1 0★ / T1 0★ · Okçu T1 0★ / 0★ | Süvari Mor T1 0★ / T1 0★ · Piyade 0★ / 0★ · Okçu T2 0★ / T2 0★
+Vali Tılsımı | Süvari Lv 3, Piyade Lv 4, Okçu Lv 5 | Piyade Lv 5, Okçu Lv 7, süvari yok
+
 ### JOURNEY CHOICES (shown inside the general guides)
 Taş-Kağıt-Makas Meydan Okuması: Kazan → 1. kez: 2,000 Elmas; 2. kez: 60 Uzmanın El Yazması (best); Berabere → 2. kez: 40 Uzmanın El Yazması; Kaybet → 1. kez: 800 Elmas; 2. kez: 20 Uzmanın El Yazması
 Vikingler: Bunu görmemiş gibi yapmayacağım → 3 Silver Goblet (best); Oyalanmaya vaktim yok → 2 Silver Goblet

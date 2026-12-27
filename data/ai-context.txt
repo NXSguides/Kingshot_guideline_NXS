@@ -1483,6 +1483,56 @@ Conscript — heal and refill troops while in a building that isn't in combat.
 Instantly revive — recover on the spot after defeat instead of going back to Headquarters; it costs Energy, so only use it when needed.
 R4s & Legion commanders make sure strong players are assigned Captain, so they generate more Energy.
 
+### GUIDE #account-direction — Account Direction
+Resources are limited. If you build everything, nothing is strong enough. First decide which one you mainly want to be.
+ | 🛡️ Garrison | ⚔️ Attack
+Job | Hold buildings, towers and the castle | Start rallies and deal the most damage
+Investment path | Infantry > Cavalry > Archer | Archer > Infantry > Cavalry
+Ratio | 60:40:0 (no Archers) · When you also attack: 60:20:20 | 50:0:50 (no Cavalry) · Sometimes: 50:20:30
+Stats first | Infantry (Health / Defense) · > Cavalry (Attack / Lethality) · > Infantry (Attack / Lethality) | Infantry (Health / Defense) · > Archer (Attack / Lethality) · > Archer (Health / Defense)
+Key heroes | Alcar, Margot | Rosa, Petra · Infantry: Amadeus / Alcar
+Gen 5 | Long Fei with Margot, ratio becomes 70:30:0 | Long Fei replaces Amadeus as your main attack Infantry
+For both
+Hero Gear, Governor Gear, Governor Charms, pets and research: follow the order of your direction.
+Each direction has two types: Hybrid (sometimes uses a second ratio) and Pure (one ratio only). Both are shown below.
+🛡️ Garrison
+Hold buildings, towers and the castle
+Stat priority
+1. Infantry (Health / Defense)
+2. Cavalry (Attack / Lethality)
+3. Infantry (Attack / Lethality)
+4. Everything else
+Heroes
+Essential: Gen 4 Alcar, Margot
+Gen 5: Long Fei (Hero Roulette Infantry hero) with Margot, ratio becomes 70:30:0. Your Gen 4 investment stays useful.
+Hero Gear
+Full red gear for Infantry; helmet and boots for Cavalry (Lethality). Imbuement Stats: Defense for Infantry, Attack for Cavalry.
+Pets and research
+Follow the stat priority above.
+Hybrid vs Pure
+ | Hybrid | Pure
+For | Players who also attack sometimes | Defense only
+Investment path | Infantry > Cavalry > Archer | Infantry > Cavalry (no Archers)
+Ratio | 60:40:0; sometimes 60:20:20 | 60:40:0 only
+Other heroes | Gen 3 Eric, Jaeger (weaker than Gen 4, only for 60:20:20) | —
+Example | @@figures/guide/ad-garrison-hybrid.webp@@ | @@figures/guide/ad-garrison-pure.webp@@
+Governor Gear | Cavalry T1 0★ / 0★ · Infantry T1 0★ / T1 0★ · Archer 0★ / 0★ | Cavalry T1 0★ / T1 0★ · Infantry T2 0★ / T2 1★ · Archer Purple T1 1★ / T1 1★
+Governor Charm | Cavalry Lv 4, Infantry Lv 5, Archer Lv 3 | Cavalry Lv 5, Infantry Lv 7, no Archers
+The Governor Gear and Charm levels are examples Uigu set at random to show the direction. They are not rules. What matters is which troop type gets more.
+⚔️ Attack
+Starts rallies to deal the most damage and wipe out enemy troops (single, double or triple rallies)
+2. Archer (Attack / Lethality)
+3. Archer (Health / Defense)
+Essential: Gen 4 Rosa, Gen 3 Petra (both Hero Roulette heroes); Infantry hero: Amadeus or Alcar
+Gen 5: Long Fei (Hero Roulette Infantry hero) replaces Amadeus as your main attack Infantry
+Full red gear for Archer (Attack and Defense buffs); gloves and chest for Infantry (Health), finish full red Infantry gear later.
+Investment path | Archer > Infantry > Cavalry | Archer > Infantry (no Cavalry)
+Ratio | 50:0:50; sometimes 50:20:30 | 50:0:50 only
+Optional hero | Thrud: good for 50:10:40 (needs Cavalry in the formation) | —
+Example | @@figures/guide/ad-attack-hybrid.webp@@ | @@figures/guide/ad-attack-pure.webp@@
+Governor Gear | Cavalry 0★ / 0★ · Infantry T1 0★ / T1 0★ · Archer T1 0★ / 0★ | Cavalry Purple T1 0★ / T1 0★ · Infantry 0★ / 0★ · Archer T2 0★ / T2 0★
+Governor Charm | Cavalry Lv 3, Infantry Lv 4, Archer Lv 5 | Infantry Lv 5, Archer Lv 7, no Cavalry
+
 ### JOURNEY CHOICES (shown inside the general guides)
 Rock-Paper-Scissors Challenge: Win → 1st time: 2,000 Gems; 2nd time: 60 Master's Manuscript (best); Tie → 2nd time: 40 Master's Manuscript; Lose → 1st time: 800 Gems; 2nd time: 20 Master's Manuscript
 Vikings: I won't pretend I didn't see that → 3 Silver Goblet (best); I don't have time for distractions → 2 Silver Goblet

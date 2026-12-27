@@ -975,7 +975,7 @@ const TOP_GUIDES = ["new-here", "nap-rules", "my-spot"];   // guides with their 
 const GUIDE_GROUPS = {
   events: { emoji: "🏆", name: { en:"Event Guides", zh:"活動指南", ko:"이벤트 가이드", de:"Event-Guides", fr:"Guides d'événements", pt:"Guias de eventos", tr:"Etkinlik Rehberleri", id:"Panduan Event", ru:"Гайды по событиям", th:"คู่มือกิจกรรม", ar:"أدلة الفعاليات", es:"Guías de eventos" } },
   growth: { emoji: "🌱", name: { en:"Growth Guides", zh:"養成指南", ko:"육성 가이드", de:"Aufbau-Guides", fr:"Guides de progression", pt:"Guias de evolução", tr:"Gelişim Rehberleri", id:"Panduan Pengembangan", ru:"Гайды по развитию", th:"คู่มือพัฒนา", ar:"أدلة التطوير", es:"Guías de progreso" },
-    guides: ["formations-rally-tips", "f2p-heroes", "hero-cards", "master-academy", "pet", "general-tips"] },
+    guides: ["account-direction", "formations-rally-tips", "f2p-heroes", "hero-cards", "master-academy", "pet", "general-tips"] },
 };
 /* 🔬 Research reports (Sherry 2026-11-21): a third group in the top row, same level as 🔰 New here?. Its chips are links to the
    public research pages (research.html?r=… and research-viking.html), which open in the language the site is in. */
@@ -1095,7 +1095,7 @@ window.toggleGuideGroup = toggleGuideGroup;
 window.pickGuideChip = pickGuideChip;
 
 /* Order of the guide buttons at the top. Guides not listed here are added at the end. */
-const GUIDE_ORDER = ["recent-events", "new-here", "nap-rules", "formations-rally-tips", "f2p-heroes", "hero-cards", "hero-roulette", "master-academy", "general-tips", "mystic-trial", "pet", "bear-hunt", "swordland-showdown", "kvk"];
+const GUIDE_ORDER = ["recent-events", "new-here", "nap-rules", "account-direction", "formations-rally-tips", "f2p-heroes", "hero-cards", "hero-roulette", "master-academy", "general-tips", "mystic-trial", "pet", "bear-hunt", "swordland-showdown", "kvk"];
 
 function guideKeys() {
   const all = Object.keys(GUIDES).filter((k) => !GUIDES[k].hidden && !GUIDES[k].calOnly);   // calOnly: on the calendar, not a guide in the menu (Hall of Heroes — Sherry 2026-12-26: "只有說要在行事曆裡面而已")

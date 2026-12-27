@@ -1485,6 +1485,56 @@ recruter — soigner et compléter vos troupes dans un bâtiment qui n'est pas e
 Réanimer — revenir sur place après une défaite au lieu de retourner au Quartier Général ; cela coûte de l'énergie, à n'utiliser qu'en cas de besoin.
 Les R4 et les responsables de légion veillent à ce que les joueurs forts soient nommés Capitaine, pour qu'ils génèrent plus d'énergie.
 
+### GUIDE #account-direction — Orientation du compte
+Les ressources sont limitées. Si vous montez tout, rien n'est assez fort. Décidez d'abord ce que vous voulez être principalement.
+ | 🛡️ Garnison | ⚔️ Attaque
+Rôle | Tenir les bâtiments, les tourelles et le château | Lancer des ralliements et faire le plus de dégâts
+Ordre d'investissement | Infanterie > Cavalerie > Archer | Archer > Infanterie > Cavalerie
+Ratio | 60:40:0 (sans archers) · Si vous attaquez aussi : 60:20:20 | 50:0:50 (sans cavalerie) · Parfois : 50:20:30
+Stats en premier | Infanterie (Santé / Défense) · > Cavalerie (Attaque / Létalité) · > Infanterie (Attaque / Létalité) | Infanterie (Santé / Défense) · > Archer (Attaque / Létalité) · > Archer (Santé / Défense)
+Héros clés | Alcar, Margot | Rosa, Petra · Infanterie: Amadeus / Alcar
+Gén. 5 | Long Fei avec Margot, le ratio devient 70:30:0 | Long Fei remplace Amadeus comme héros d'infanterie principal en attaque
+Pour les deux
+Équipement de héros, Équipement Chef, Talismans du Gouverneur, animaux et recherche : suivez l'ordre de votre direction.
+Chaque direction a deux types : Hybride (utilise parfois un second ratio) et Pur (un seul ratio). Les deux sont présentés ci-dessous.
+🛡️ Garnison
+Tenir les bâtiments, les tourelles et le château
+Priorité des stats
+1. Infanterie (Santé / Défense)
+2. Cavalerie (Attaque / Létalité)
+3. Infanterie (Attaque / Létalité)
+4. Tout le reste
+Héros
+Indispensables: Gén. 4 Alcar, Margot
+Gén. 5: Long Fei (héros d'infanterie de la Roulette des Héros) avec Margot, le ratio devient 70:30:0. Votre investissement Gén. 4 reste utile.
+Équipement de héros
+Équipement rouge complet pour l'infanterie ; casque et bottes pour la cavalerie (Létalité). Stats d'Incorporation : Défense pour l'infanterie, Attaque pour la cavalerie.
+Animaux et recherche
+Suivez la priorité des stats ci-dessus.
+Hybride vs Pur
+ | Hybride | Pur
+Pour | Les joueurs qui attaquent aussi parfois | Défense uniquement
+Ordre d'investissement | Infanterie > Cavalerie > Archer | Infanterie > Cavalerie (sans archers)
+Ratio | 60:40:0 ; parfois 60:20:20 | 60:40:0 uniquement
+Autres héros | Gén. 3 Éric, Jaeger (plus faibles que la Gén. 4, seulement pour 60:20:20) | —
+Exemple | @@figures/guide/ad-garrison-hybrid.webp@@ | @@figures/guide/ad-garrison-pure.webp@@
+Équipement Chef | Cavalerie T1 0★ / 0★ · Infanterie T1 0★ / T1 0★ · Archer 0★ / 0★ | Cavalerie T1 0★ / T1 0★ · Infanterie T2 0★ / T2 1★ · Archer Violet T1 1★ / T1 1★
+Talisman du Gouverneur | Cavalerie Lv 4, Infanterie Lv 5, Archer Lv 3 | Cavalerie Lv 5, Infanterie Lv 7, sans archers
+Les niveaux d'Équipement Chef et de Talismans sont des exemples choisis au hasard par Uigu pour montrer la direction. Ce ne sont pas des règles. Ce qui compte, c'est quel type de troupe reçoit le plus.
+⚔️ Attaque
+Lance des ralliements pour faire le plus de dégâts et éliminer les troupes ennemies (ralliements simples, doubles ou triples)
+2. Archer (Attaque / Létalité)
+3. Archer (Santé / Défense)
+Indispensables: Gén. 4 Rosa, Gén. 3 Petra (toutes deux de la Roulette des Héros) ; héros d'infanterie : Amadeus ou Alcar
+Gén. 5: Long Fei (héros d'infanterie de la Roulette des Héros) remplace Amadeus comme héros d'infanterie principal en attaque
+Équipement rouge complet pour les archers (bonus d'Attaque et de Défense) ; gants et plastron pour l'infanterie (Santé), terminez l'équipement rouge complet de l'infanterie plus tard.
+Ordre d'investissement | Archer > Infanterie > Cavalerie | Archer > Infanterie (sans cavalerie)
+Ratio | 50:0:50 ; parfois 50:20:30 | 50:0:50 uniquement
+Héros optionnel | Thrud : bien pour 50:10:40 (il faut de la cavalerie dans la formation) | —
+Exemple | @@figures/guide/ad-attack-hybrid.webp@@ | @@figures/guide/ad-attack-pure.webp@@
+Équipement Chef | Cavalerie 0★ / 0★ · Infanterie T1 0★ / T1 0★ · Archer T1 0★ / 0★ | Cavalerie Violet T1 0★ / T1 0★ · Infanterie 0★ / 0★ · Archer T2 0★ / T2 0★
+Talisman du Gouverneur | Cavalerie Lv 3, Infanterie Lv 4, Archer Lv 5 | Infanterie Lv 5, Archer Lv 7, sans cavalerie
+
 ### JOURNEY CHOICES (shown inside the general guides)
 Défi Pierre-Feuille-Ciseaux: Victoire → 1re fois : 2,000 Gemmes ; 2e fois : 60 Manuscrit d'expert (best); Égalité → 2e fois : 40 Manuscrit d'expert; Défaite → 1re fois : 800 Gemmes ; 2e fois : 20 Manuscrit d'expert
 Vikings: Je ne vais pas faire comme si de rien n'était → 3 Silver Goblet (best); Je n'ai pas de temps pour les distractions → 2 Silver Goblet
