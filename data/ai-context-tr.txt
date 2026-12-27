@@ -1725,6 +1725,24 @@ Lütfen yalnızca katılabileceğinizden %100 eminseniz kaydolun. Adil eşleşme
 (see guide #swordland-showdown)
 
 ### GAME TERMS (English = official tr name)
+Whirlwind of Fury = Öfke Kasırgası
+Might Throw = Kudretli Atış
+Sunder = Parçala
+Indefatigable = Yorulmak Bilmez
+Way of the Blades = Kılıçların Öğretisi
+Martial Inspiration = Dövüş Sanatları İlhamı
+Judgment of Heaven = Göğün Hükmü
+Purifying Flail = Arındırıcı Gürz
+Spirit of Resistance = Direniş Ruhu
+Verdict of Sin = Günahın Hükmü
+Rallying Cry = Savaş Çağrısı
+Breaker Flail = Kırıcı Gürz
+Forest Guardian = Orman Muhafızı
+Seeds of Denial = İnkar Tohumları
+Paralysis Ointment = Felç Merhemi
+Forest Snare = Orman Tuzağı
+Warding Wood = Orman Bekçiliği
+Green Rage = Yeşil Öfke
 Champion's Way = Şampiyonun Yolu
 Cesares [Elite Rebel] = Cesares [Seçkin İsyancıları]
 Help Hilde to hunt the Cesares [Elite Rebel], and the hero will join your town! = Hilde adlı oyuncunun Cesares [Seçkin İsyancısını] avlamasına yardım et, kahraman senin şehrine katılsın!
