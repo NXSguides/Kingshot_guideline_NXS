@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-26T06:00:43.925Z",
+ "updated": "2026-12-27T00:21:31.141Z",
  "timezone": "UTC",
- "from": "2026-12-26",
+ "from": "2026-12-27",
  "days": 42,
  "events": [
   {
@@ -24,29 +24,6 @@
    "start": "2026-12-21",
    "end": "2026-12-27",
    "days": 7,
-   "fightDays": [],
-   "times": {}
-  },
-  {
-   "id": "Alliance Mobilization",
-   "emoji": "🔥",
-   "name": {
-    "en": "Alliance Mobilization",
-    "zh": "聯盟總動員",
-    "ko": "연맹 총동원",
-    "de": "Allianzmobilisierung",
-    "fr": "Mobilisation de l'Alliance",
-    "pt": "Mobilização da Aliança",
-    "tr": "İttifak Harekatı",
-    "id": "Pergerakan Aliansi",
-    "ru": "Мобилизация альянса",
-    "th": "การระดมพลของพันธมิตร",
-    "ar": "تعبئة التحالف",
-    "es": "Movilización de Alianzas"
-   },
-   "start": "2026-12-21",
-   "end": "2026-12-26",
-   "days": 6,
    "fightDays": [],
    "times": {}
   },
@@ -80,92 +57,6 @@
     ]
    },
    "guide": "swordland-showdown"
-  },
-  {
-   "id": "tri-alliance-clash",
-   "emoji": "🔱",
-   "name": {
-    "en": "Tri-Alliance Clash",
-    "zh": "三盟爭霸",
-    "ko": "삼대 연맹전",
-    "de": "Drei-Allianz-Wettkampf",
-    "fr": "Conflit Tri-Alliance",
-    "pt": "Confronto Tri-Aliança",
-    "tr": "Üçlü İttifak Çarpışması",
-    "id": "Clash Tiga Aliansi",
-    "ru": "Битва трех альянсов",
-    "th": "สงครามสามพันธมิตร",
-    "ar": "صراع التحالف الثلاثي",
-    "es": "Choque de Tres Alianzas"
-   },
-   "start": "2026-12-21",
-   "end": "2026-12-26",
-   "days": 6,
-   "fightDays": [
-    6
-   ],
-   "times": {
-    "6": [
-     "02:00",
-     "14:00"
-    ]
-   },
-   "guide": "tri-alliance-clash"
-  },
-  {
-   "id": "Armament Competition",
-   "emoji": "⚒️",
-   "name": {
-    "en": "Armament Competition",
-    "zh": "軍備競演",
-    "ko": "군비 경쟁",
-    "de": "Rüstungswettbewerb",
-    "fr": "Concours d'Armement",
-    "pt": "Competição de Armamentos",
-    "tr": "Silahlanma Yarışı",
-    "id": "Kompetisi Persenjataan",
-    "ru": "Гонка вооружений",
-    "th": "ศึกแข่งอาวุธ",
-    "ar": "مسابقة التسلح",
-    "es": "Competición de Armamento"
-   },
-   "start": "2026-12-25",
-   "end": "2026-12-26",
-   "days": 2,
-   "fightDays": [],
-   "times": {}
-  },
-  {
-   "id": "bear-hunt",
-   "emoji": "🐻",
-   "name": {
-    "en": "Bear Hunt",
-    "zh": "狩獵巨熊",
-    "ko": "자이언트 베어 사냥",
-    "de": "Bärenjagd",
-    "fr": "Chasse à l'Ours",
-    "pt": "Caça ao Urso",
-    "tr": "Ayı Avı",
-    "id": "Bear Hunt",
-    "ru": "Охота на медведя",
-    "th": "ล่าหมี",
-    "ar": "صيد الدببة",
-    "es": "Cacería del Oso"
-   },
-   "start": "2026-12-26",
-   "end": "2026-12-26",
-   "days": 1,
-   "fightDays": [
-    1
-   ],
-   "times": {
-    "1": [
-     "13:00",
-     "19:00",
-     "22:00"
-    ]
-   },
-   "guide": "bear-hunt"
   },
   {
    "id": "Officer Project",
@@ -2656,6 +2547,38 @@
    "days": 2,
    "fightDays": [],
    "times": {}
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-02-06",
+   "end": "2027-02-06",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
   }
  ]
 }
