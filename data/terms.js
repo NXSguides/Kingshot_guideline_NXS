@@ -3,6 +3,33 @@
 const TERM_LANGS = ["en", "zh", "ko", "de", "fr", "pt", "tr", "id", "ru", "th", "ar", "es"];
 const TERMS = [
  {
+  "cat": "Gen 9 heroes — Lotte, Bayar, Theia (2026-12-27)",
+  "note": "Hero and skill names from Sparrow's Indonesian-client screenshots (2026-12-27). Skill texts and Lv1–5 values: Project doc claude/hero-gen9-skills-2026-12-27.md. \"—\" = language not seen yet.",
+  "rows": [
+   ["Lotte", "—", "—", "—", "—", "—", "—", "Lotte", "—", "—", "—", "—", "Hero name (Gen 9, Infantry). Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Bayar", "—", "—", "—", "—", "—", "—", "Bayar", "—", "—", "—", "—", "Hero name (Gen 9, Cavalry). Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Theia", "—", "—", "—", "—", "—", "—", "Theia", "—", "—", "—", "—", "Hero name (Gen 9, Archer). Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Whirlwind of Fury", "—", "—", "—", "—", "—", "—", "Whirlwind of Fury", "—", "—", "—", "—", "Lotte · C1. Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Might Throw", "—", "—", "—", "—", "—", "—", "Might Throw", "—", "—", "—", "—", "Lotte · C2. Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Sunder", "—", "—", "—", "—", "—", "—", "Sunder", "—", "—", "—", "—", "Lotte · C3. Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Indefatigable", "—", "—", "—", "—", "—", "—", "Indefatigable", "—", "—", "—", "—", "Lotte · E1 = JOINER skill. Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Way of the Blades", "—", "—", "—", "—", "—", "—", "Way of the Blades", "—", "—", "—", "—", "Lotte · E2 (not Amadeus's 'Way of the Blade'). Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Martial Inspiration", "—", "—", "—", "—", "—", "—", "Martial Inspiration", "—", "—", "—", "—", "Lotte · E3. Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Judgment of Heaven", "—", "—", "—", "—", "—", "—", "Judgment of Heaven", "—", "—", "—", "—", "Bayar · C1. Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Purifying Flail", "—", "—", "—", "—", "—", "—", "Purifying Flail", "—", "—", "—", "—", "Bayar · C2. Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Spirit of Resistance", "—", "—", "—", "—", "—", "—", "Spirit of Resistance", "—", "—", "—", "—", "Bayar · C3. Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Verdict of Sin", "—", "—", "—", "—", "—", "—", "Verdict of Sin", "—", "—", "—", "—", "Bayar · E1 = JOINER skill. Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Rallying Cry", "—", "—", "—", "—", "—", "—", "Rallying Cry", "—", "—", "—", "—", "Bayar · E2. Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Breaker Flail", "—", "—", "—", "—", "—", "—", "Breaker Flail", "—", "—", "—", "—", "Bayar · E3. Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Forest Guardian", "—", "—", "—", "—", "—", "—", "Forest Guardian", "—", "—", "—", "—", "Theia · C1. Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Seeds of Denial", "—", "—", "—", "—", "—", "—", "Seeds of Denial", "—", "—", "—", "—", "Theia · C2. Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Paralysis Ointment", "—", "—", "—", "—", "—", "—", "Paralysis Ointment", "—", "—", "—", "—", "Theia · C3. Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Forest Snare", "—", "—", "—", "—", "—", "—", "Forest Snare", "—", "—", "—", "—", "Theia · E1 = JOINER skill. Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Warding Wood", "—", "—", "—", "—", "—", "—", "Warding Wood", "—", "—", "—", "—", "Theia · E2. Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."],
+   ["Green Rage", "—", "—", "—", "—", "—", "—", "Green Rage", "—", "—", "—", "—", "Theia · E3. Seen in the Indonesian client only (Sparrow's screenshots 2026-12-27; that client shows hero and skill names in English, as it does for Gen 1–8). Other languages not seen yet."]
+  ]
+ },
+ {
   "cat": "Champion's Way (event, 2026-12-23)",
   "note": "From Sparrow's screenshots in ZH, EN, KO, DE, FR, AR, RU, TR, ES, PT (2026-12-23). All 12 languages seen except the calendar line.",
   "rows": [
