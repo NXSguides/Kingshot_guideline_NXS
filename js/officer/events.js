@@ -387,7 +387,7 @@ const EVENTS = {
 EVENTS["kingdom-transfer"] = { emoji: "🧳", en: "Kingdom Transfer", zh: "王國移民", noGuide: true, start: "2026-11-08", every: 56, days: 7,   // next 01/03 (Kingshot Optimizer K2189) → every 56 days, not checked yet
   note: "Phase I Pre-Transfer → II Invitational Transfer → III Transfer Opens · Leading Kingdoms take up to 30, Ordinary Kingdoms up to 55", noteZh: "移民前奏 → 移民邀請 → 自由移民 · 強盛王國最多收 30 人、普通王國最多 55 人" };
 /* one-off events with a guide on the site (Sherry 2026-12-02): cycle not known yet → "every" stays 100000 until the next run is seen */
-EVENTS["blizzard-brawl"] = { emoji: "❄️", en: "Blizzard Brawl", zh: "雪域大亂鬥", start: "2026-12-03", every: 28, days: 2 };   // every 28 days: Kingshot Optimizer K2189 calendar (2026-12-23)
+EVENTS["blizzard-brawl"] = { emoji: "❄️", en: "Blizzard Brawl", zh: "雪域大亂鬥", start: "2026-12-03", every: 28, days: 2 };   // every 28 days: Kingshot Optimizer K2189 calendar (2026-12-23); the 2026-12-31 – 2027-01-01 run matches the in-game calendar (Sparrow's screenshot 2026-12-28)
 EVENTS["mystic-divination"] = { emoji: "🔮", en: "Mystic Divination", zh: "神秘占卜屋", noGuide: true, start: "2026-12-11", every: 28, days: 2 };   // game calendar 12/11 – 12/12; every 28 days: Kingshot Optimizer (2026-12-23)
 EVENTS["treasure-cove"] = { emoji: "🏝️", en: "Treasure Cove", zh: "寶藏海灣", noGuide: true, start: "2026-11-30", every: 28, days: 7 };   // KvK week Mon – Sun; from Kingshot Optimizer K2189 (2026-12-23), not checked in game yet
 /* 🐺 Desert Trial (荒野的試煉): first seen 2026-12-09 – 12-11 in the game calendar (Sherry 2026-12-09: wants it on the calendar); cycle not known yet */
