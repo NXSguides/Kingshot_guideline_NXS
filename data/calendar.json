@@ -1,63 +1,9 @@
 {
- "updated": "2026-12-27T05:52:27.901Z",
+ "updated": "2026-12-28T00:21:31.164Z",
  "timezone": "UTC",
- "from": "2026-12-27",
+ "from": "2026-12-28",
  "days": 42,
  "events": [
-  {
-   "id": "Alliance Championship",
-   "emoji": "🏆",
-   "name": {
-    "en": "Alliance Championship",
-    "zh": "聯盟爭霸賽",
-    "ko": "연맹 챔피언십",
-    "de": "Allianzmeisterschaft",
-    "fr": "Championnat de l'Alliance",
-    "pt": "Campeonato da Aliança",
-    "tr": "İttifak Şampiyonası",
-    "id": "Kejuaraan Aliansi",
-    "ru": "Чемпионат альянса",
-    "th": "การแข่งขันชิงแชมป์พันธมิตร",
-    "ar": "بطولة التحالف",
-    "es": "Campeonato de alianza"
-   },
-   "start": "2026-12-21",
-   "end": "2026-12-27",
-   "days": 7,
-   "fightDays": [],
-   "times": {}
-  },
-  {
-   "id": "swordland-showdown",
-   "emoji": "⚔️",
-   "name": {
-    "en": "Swordland Showdown",
-    "zh": "聖劍爭奪",
-    "ko": "성검 쟁탈",
-    "de": "Schwertland-Showdown",
-    "fr": "Choc du Glaive",
-    "pt": "Confronto entre Espadas",
-    "tr": "Kılıçdiyarı Hesaplaşması",
-    "id": "Swordland Showdown",
-    "ru": "Битва за Страну мечей",
-    "th": "ศึกดวลดินแดนดาบ",
-    "ar": "مواجهة أرض السيوف",
-    "es": "Enfrentamiento en Tierra de espadas"
-   },
-   "start": "2026-12-21",
-   "end": "2026-12-27",
-   "days": 7,
-   "fightDays": [
-    7
-   ],
-   "times": {
-    "7": [
-     "02:00",
-     "14:00"
-    ]
-   },
-   "guide": "swordland-showdown"
-  },
   {
    "id": "Officer Project",
    "emoji": "🎖️",
@@ -2340,8 +2286,15 @@
    "start": "2027-02-01",
    "end": "2027-02-07",
    "days": 7,
-   "fightDays": [],
-   "times": {},
+   "fightDays": [
+    7
+   ],
+   "times": {
+    "7": [
+     "02:00",
+     "14:00"
+    ]
+   },
    "guide": "swordland-showdown"
   },
   {
@@ -2579,6 +2532,29 @@
     ]
    },
    "guide": "bear-hunt"
+  },
+  {
+   "id": "Officer Project",
+   "emoji": "🎖️",
+   "name": {
+    "en": "Officer Project",
+    "zh": "士官計畫",
+    "ko": "사관의 계획",
+    "de": "Offiziersprojekt",
+    "fr": "Projet d'Officier",
+    "pt": "Projeto de Oficial",
+    "tr": "Subay Projesi",
+    "id": "Proyek Petugas",
+    "ru": "Обучение офицеров",
+    "th": "โครงการพัฒนาฮีโร่",
+    "ar": "مسؤول المشروع",
+    "es": "Proyecto de oficial"
+   },
+   "start": "2027-02-07",
+   "end": "2027-02-08",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
   }
  ]
 }
