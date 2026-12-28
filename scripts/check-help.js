@@ -154,6 +154,7 @@ const FEATURES = [
   ["Workspace: cards open folded, red dot where something is not done", /CARDS OPEN FOLDED, WITH A RED DOT \(2026-12-28/, /A red dot on a title means something in that card is not done yet/],
   ["Workspace: ✅ Today card on everyone's page", /✅ Today \(second card on everyone's page since 2026-12-25/, /{ s: "#ws_today", k: "ws16" }/],
   ["My workspace tab (🗂️ private page per admin)", /🗂️ MY WORKSPACE \(我的工作區/, /ws: \[\{ s: "#ws_title", k: "ws01" \}/],
+  ["Heroes across generations tab (🧬 research: seats by generation, lifespan, pairs, stars, every hero)", /🧬 HEROES ACROSS GENERATIONS \(🔬 Research sub-tab/, /hx: \[\{ s: "#hx_title", k: "hx01" \}/],
   ["Guide notes tab (📺 research)", /📺 GUIDE NOTES \(🔬 Research sub-tab/, /gn: \[\{ s: "#gn_title", k: "gn01" \}\]/],
   ["📺 From guide videos cards on research pages", /📺 From guide videos card \(added 2026-11-12/, /Most research pages also have a 📺 From guide videos card/],
   ["Battle losses report (🩹 research)", /🩹 BATTLE LOSSES report/, /ls: \[\{ s: "#ls_title", k: "ls01" \}\]/],
