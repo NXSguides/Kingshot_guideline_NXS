@@ -519,8 +519,10 @@ async function showTab() {
   if (!inited[k]) { inited[k] = p.init() || true; }   // a page whose init returns nothing must still count as started (else its click handlers pile up on every visit)
   try { await inited[k]; } catch (e) { inited[k] = null; console.error(e); }
   if (p.onShow) p.onShow();
-  // another tab always starts at the top — also the 🔬 reports of one group (Sherry 2026-12-17; before: 2026-11-04 kept the place)
-  if (lastTab !== k) window.scrollTo(0, 0);
+  // another tab starts at its own title, not at the very top of the page — the tab rows above it are skipped (Sherry 2026-12-28; before: 2026-12-17 the top
+  // of the page, 2026-11-04 kept the place). The first tab after opening the page still starts at the top.
+  if (lastTab !== k) { const pg = document.getElementById("pg-" + k), h = lastTab && pg && (pg.querySelector("h1") || pg);
+    window.scrollTo(0, h ? Math.max(0, Math.round(h.getBoundingClientRect().top + window.scrollY) - 10) : 0); }
   tabClick = false;
   lastTab = k;
 }
