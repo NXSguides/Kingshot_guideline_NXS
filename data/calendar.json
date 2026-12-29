@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T00:06:07.552Z",
+ "updated": "2026-12-29T00:21:29.364Z",
  "timezone": "UTC",
  "from": "2026-12-29",
  "days": 42,
@@ -329,6 +329,35 @@
     ]
    },
    "guide": "bear-hunt"
+  },
+  {
+   "id": "Castle Battle",
+   "emoji": "🏰",
+   "name": {
+    "en": "Castle Battle",
+    "zh": "決戰王城",
+    "ko": "캐슬 전투",
+    "de": "Schlacht um das Schloss",
+    "fr": "Bataille du Château",
+    "pt": "Batalha do Castelo",
+    "tr": "Şato Savaşı",
+    "id": "Pertempuran Istana",
+    "ru": "Битва за замок",
+    "th": "การต่อสู้ชิงปราสาท",
+    "ar": "معركة القلعة",
+    "es": "Batalla del castillo"
+   },
+   "start": "2027-01-02",
+   "end": "2027-01-02",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "12:00"
+    ]
+   }
   },
   {
    "id": "bear-hunt",
@@ -2038,6 +2067,35 @@
     ]
    },
    "guide": "bear-hunt"
+  },
+  {
+   "id": "Castle Battle",
+   "emoji": "🏰",
+   "name": {
+    "en": "Castle Battle",
+    "zh": "決戰王城",
+    "ko": "캐슬 전투",
+    "de": "Schlacht um das Schloss",
+    "fr": "Bataille du Château",
+    "pt": "Batalha do Castelo",
+    "tr": "Şato Savaşı",
+    "id": "Pertempuran Istana",
+    "ru": "Битва за замок",
+    "th": "การต่อสู้ชิงปราสาท",
+    "ar": "معركة القلعة",
+    "es": "Batalla del castillo"
+   },
+   "start": "2027-01-30",
+   "end": "2027-01-30",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "12:00"
+    ]
+   }
   },
   {
    "id": "bear-hunt",
