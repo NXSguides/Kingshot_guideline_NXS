@@ -1,32 +1,9 @@
 {
- "updated": "2026-12-28T00:21:31.164Z",
+ "updated": "2026-12-29T00:06:07.552Z",
  "timezone": "UTC",
- "from": "2026-12-28",
+ "from": "2026-12-29",
  "days": 42,
  "events": [
-  {
-   "id": "Officer Project",
-   "emoji": "🎖️",
-   "name": {
-    "en": "Officer Project",
-    "zh": "士官計畫",
-    "ko": "사관의 계획",
-    "de": "Offiziersprojekt",
-    "fr": "Projet d'Officier",
-    "pt": "Projeto de Oficial",
-    "tr": "Subay Projesi",
-    "id": "Proyek Petugas",
-    "ru": "Обучение офицеров",
-    "th": "โครงการพัฒนาฮีโร่",
-    "ar": "مسؤول المشروع",
-    "es": "Proyecto de oficial"
-   },
-   "start": "2026-12-27",
-   "end": "2026-12-28",
-   "days": 2,
-   "fightDays": [],
-   "times": {}
-  },
   {
    "id": "Alliance Championship",
    "emoji": "🏆",
@@ -49,38 +26,6 @@
    "days": 7,
    "fightDays": [],
    "times": {}
-  },
-  {
-   "id": "bear-hunt",
-   "emoji": "🐻",
-   "name": {
-    "en": "Bear Hunt",
-    "zh": "狩獵巨熊",
-    "ko": "자이언트 베어 사냥",
-    "de": "Bärenjagd",
-    "fr": "Chasse à l'Ours",
-    "pt": "Caça ao Urso",
-    "tr": "Ayı Avı",
-    "id": "Bear Hunt",
-    "ru": "Охота на медведя",
-    "th": "ล่าหมี",
-    "ar": "صيد الدببة",
-    "es": "Cacería del Oso"
-   },
-   "start": "2026-12-28",
-   "end": "2026-12-28",
-   "days": 1,
-   "fightDays": [
-    1
-   ],
-   "times": {
-    "1": [
-     "13:00",
-     "19:00",
-     "22:00"
-    ]
-   },
-   "guide": "bear-hunt"
   },
   {
    "id": "Golden Glaives",
@@ -207,7 +152,8 @@
      "11:00",
      "14:00",
      "16:00",
-     "18:00"
+     "18:00",
+     "21:00"
     ]
    },
    "guide": "eternity-reach"
@@ -1026,7 +972,8 @@
      "11:00",
      "14:00",
      "16:00",
-     "18:00"
+     "18:00",
+     "21:00"
     ]
    },
    "guide": "eternity-reach"
@@ -1914,7 +1861,8 @@
      "11:00",
      "14:00",
      "16:00",
-     "18:00"
+     "18:00",
+     "21:00"
     ]
    },
    "guide": "eternity-reach"
@@ -2553,6 +2501,107 @@
    "start": "2027-02-07",
    "end": "2027-02-08",
    "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Alliance Championship",
+   "emoji": "🏆",
+   "name": {
+    "en": "Alliance Championship",
+    "zh": "聯盟爭霸賽",
+    "ko": "연맹 챔피언십",
+    "de": "Allianzmeisterschaft",
+    "fr": "Championnat de l'Alliance",
+    "pt": "Campeonato da Aliança",
+    "tr": "İttifak Şampiyonası",
+    "id": "Kejuaraan Aliansi",
+    "ru": "Чемпионат альянса",
+    "th": "การแข่งขันชิงแชมป์พันธมิตร",
+    "ar": "بطولة التحالف",
+    "es": "Campeonato de alianza"
+   },
+   "start": "2027-02-08",
+   "end": "2027-02-14",
+   "days": 7,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-02-08",
+   "end": "2027-02-08",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "Golden Glaives",
+   "emoji": "🪙",
+   "name": {
+    "en": "Golden Glaives",
+    "zh": "黃金與巨刃",
+    "ko": "황금과 검",
+    "de": "Goldene Klingen",
+    "fr": "Glaives Dorés",
+    "pt": "Glaives Douradas",
+    "tr": "Altın Kılıçlar",
+    "id": "Tombak Emas",
+    "ru": "Золотые копья",
+    "th": "จอมโจรดาบทองคำ",
+    "ar": "الرماح الذهبية",
+    "es": "Gujas Doradas"
+   },
+   "start": "2027-02-08",
+   "end": "2027-02-09",
+   "days": 2,
+   "fightDays": [],
+   "times": {}
+  },
+  {
+   "id": "Strongest Governor",
+   "emoji": "💪",
+   "name": {
+    "en": "Strongest Governor",
+    "zh": "至高領主",
+    "ko": "지고의 영주",
+    "de": "Stärkster Gouverneur",
+    "fr": "Haut Gouverneur",
+    "pt": "O Governador mais Forte",
+    "tr": "En Güçlü Vali",
+    "id": "Gubernur Terkuat",
+    "ru": "Сильнейший губернатор",
+    "th": "เจ้าเมืองสุดแข็งแกร่ง",
+    "ar": "الحاكم الأقوى",
+    "es": "Gobernador Más Poderoso"
+   },
+   "start": "2027-02-08",
+   "end": "2027-02-14",
+   "days": 7,
    "fightDays": [],
    "times": {}
   }

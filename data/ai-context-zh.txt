@@ -2533,6 +2533,7 @@ Quarry = 採石場
 Secured Alliance Node = 聯盟安全採集點
 Eternity's Reach = 失落的遺跡
 Explore the Eternity's Reach for strategic resource—Copper Ores! = 探索失落的遺跡，取得極具戰略價值的銅礦石！
+You need to pick a suitable time slot below to sign up (sign-up closes 10 minutes before the battlefield opens) = 您需要在以下時間中選擇一個合適的時段報名（戰場開放前10分鐘停止報名）
 Copper Ore = 銅礦石
 Sign up and battle on the same day = 當日報名，當日參戰
 Registration closes in = 距離報名結束
