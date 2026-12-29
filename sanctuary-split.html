@@ -85,10 +85,10 @@
 (() => {
   "use strict";
   /* Reward of each Sanctuary / Fortress in phases 1–8 of a season (the same table as the officer 🗺️ Map page, js/officer/map.js RW_WIKI):
-     Kingshot Wiki table, read off the game screen for phases 3 (2026-10-15), 5 (2026-10-30) and 8 (2026-11-22). */
+     Kingshot Wiki table, read off the game screen for phases 3 (2026-10-15), 5 (2026-10-30) and 8 (2026-11-22); Hilde in place of Saul at Fortress 1 phase 5 and Fortress 2 phase 6 (2026-12-25 / 12-29). */
   const S = { 1: "JS HB SU TP ES HB SU XP", 2: "TP JS HB XP XP ES HB SU", 3: "SU TP JS HB SU XP ES HB", 4: "HB SU TP CB TP SU XP ES", 5: "JS DB SU EM ES DB SU XP", 6: "TP JS DB SU XP ES DB SU",
     7: "SU TP JS TP SU XP ES DB", 8: "DB SU TP XP TP SU XP ES", 9: "JS DP SU DB ES DP SU XP", 10: "TP JS DP CB XP ES DP SU", 11: "SU TP JS EM SU XP ES DP", 12: "DP SU TP SU TP SU XP ES" };
-  const F = { 1: "SS EX EM JS SS EX EM JS", 2: "CB SS EX CB CB SS EX CB", 3: "EM CB SS EX EM CB CB EX", 4: "EX EM CB SS EX EM SS SS" };
+  const F = { 1: "SS EX EM JS HS EX EM JS", 2: "CB SS EX CB CB HS EX CB", 3: "EM CB SS EX EM CB CB EX", 4: "EX EM CB SS EX EM SS SS" };
   for (const k in S) S[k] = S[k].split(" "); for (const k in F) F[k] = F[k].split(" ");
   const ITEM = {
     SU: { i: "gen1h", q: 400, en: "1h speedup", zh: "1 小時加速", full: { en: "1h General Speedup", zh: "1 小時通用加速" } },
@@ -100,6 +100,7 @@
     XP: { i: "heroxp10k", q: 300, en: "Hero XP", zh: "英雄經驗", full: { en: "10,000 Hero XP", zh: "10,000點英雄經驗值" } },
     JS: { i: "jabel", q: 200, qf: 420, en: "Jabel", zh: "潔貝爾", full: { en: "Jabel Shard", zh: "潔貝爾碎片" } },
     SS: { i: "saul", q: 420, en: "Saul", zh: "薩洛", full: { en: "Saul Shard", zh: "薩洛碎片" } },
+    HS: { i: "hilde", q: 420, en: "Hilde", zh: "希爾德", full: { en: "Hilde Shard", zh: "希爾德碎片" } },
     CB: { i: "conqbook", q: 600, en: "Conquest", zh: "討伐書", full: { en: "Mythic Conquest Skill Book", zh: "傳說討伐技能書" } },
     EM: { i: "expbook", q: 600, en: "Expedition", zh: "遠征書", full: { en: "Mythic Expedition Skill Manual", zh: "傳說遠征技能書" } },
     EX: { i: "enhxp", q: 500, en: "Gear XP", zh: "強化經驗", full: { en: "100 Enhancement XP Part", zh: "100點強化經驗部件" } },
