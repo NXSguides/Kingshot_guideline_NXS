@@ -9,12 +9,10 @@ async function get(p) { for (let i = 0; i < 3; i++) { await sleep(400); try { co
 const shape = (j) => !j ? "-" : Object.entries(j).map(([k, v]) => k + (Array.isArray(v) ? `[${v.length}]` : v && typeof v === "object" ? "{" + Object.keys(v).slice(0, 8).join(",") + "}" : "")).join(" ").slice(0, 260);
 (async () => {
   const S = readData("data/scores-x7k2p9.json"), them = S.kvk.them, now = S.kvk.season, out = { made: new Date().toISOString(), seasons: {} };
-  for (const p of [`/kingdoms/${them}/kvk/history`, `/kingdoms/${them}/kvk/seasons`, `/kvk/seasons`, `/kvk/history`, `/kingdoms/${them}/kvk?history=1`, `/kingdoms/${them}/kvk/scores/${now - 1}`, `/kingdoms/${them}/kvk/${now - 1}`]) { const r = await get(p); console.log(`${p}: ${r.st} ${shape(r.j)}`); }
-  for (const kid of [them, HOME]) for (let s = now; s > now - 5; s--) {
-    const r = await get(`/kingdoms/${kid}/kvk/scores?season=${s}`), j = r.j || {}, days = Array.isArray(j.days) ? j.days : [];
-    const k = await get(`/kingdoms/${kid}/kvk?season=${s}`);
-    console.log(`${kid} season=${s}: scores ${r.st} answered season ${j.season ?? "?"} days ${days.length} with points ${days.filter((d) => +d.kingdom_score > 0).length} · kvk ${k.st} season ${(k.j || {}).season ?? "?"} · fields ${shape(j)}`);
-    if (r.st === 200 && days.length) out.seasons[`${kid}:${s}`] = { asked: s, season: j.season ?? null, opp: (j.opponent && (j.opponent.kid || j.opponent)) || ((k.j || {}).opponent || {}).kid || null, total: [j.score, j.opponent_score], days: days.map((d) => [d.day, d.status, d.kingdom_score, d.opponent_score, d.begin_ts]) };
-  }
+  // a season cannot be asked for (?season= always answers the current one, tried 2026-12-29); /kvk carries previous_season
+  const deep = (v, d = 0) => v == null ? String(v) : Array.isArray(v) ? `[${v.length}${v.length && d < 4 ? ":" + deep(v[0], d + 1) : ""}]` : typeof v === "object" ? "{" + Object.entries(v).map(([k, x]) => k + ":" + (d < 4 ? deep(x, d + 1) : "…")).join(",") + "}" : typeof v;
+  for (const kid of [them, HOME]) { const r = await get(`/kingdoms/${kid}/kvk`), p = r.j && r.j.previous_season; console.log(`${kid} previous_season: ${r.st} ${deep(p).slice(0, 700)}`); if (p != null) out.seasons[kid] = p;
+    const n = p && (typeof p === "object" ? p.season : p);
+    for (const q of [`/kingdoms/${kid}/kvk/scores?phase=previous`, `/kingdoms/${kid}/kvk/scores?previous=1`, `/kingdoms/${kid}/kvk/ranks?type=players&phase=overall&scope=pair&limit=5&season=${n}`, `/kvk/matchups?season=${n}`]) { const x = await get(q); console.log(`  ${q}: ${x.st} season ${(x.j || {}).season ?? "?"} ${shape(x.j)}`); } }
   writeData(OUT, out); console.log(`saved ${Object.keys(out.seasons).length} seasons`);
 })().catch((e) => { console.log("error " + e.message); process.exit(1); });
