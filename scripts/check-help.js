@@ -172,6 +172,7 @@ const FEATURES = [
   ["🔬 Research main tab (reports as sub-tabs)", /🔬 Research \(研究報告/, /🔬 Research: our own research reports/],
   ["🔬 Research reports open with 🔎 What we saw + 💡 Suggestions (working-out folded)", /it opens with one card — 💡 Suggestions/, /Each report starts with 💡 Suggestions/],
   ["Compare tab: three small tabs (KvK, our kingdom, Swordland)", /🗂️ THREE SMALL TABS \(2026-11-29/, /{ s: "#ak_tabs", k: "ak12" }/],
+  ["Battle: 📈 opponent since the first fetch", /📈 Since the first fetch \(從第一次抓到現在/, /ak05: "🎯 KvK opponent intel: 📈/],
   ["Battle: 🎯 KvK opponent intel", /🎯 KvK opponent intel \(KvK 對手情報/, /{ s: "#ak_intel", k: "ak05"/],
   ["Ranking: 💾 Save now (plan)", /💾 Save now \(立即儲存/, /{ s: "#planSaveNow", k: "rk01s" }/],
   ["Ranking: ④ 🔗 Keep together (same building / team in drafts)", /🔗 Keep together \(排在一起/, /{ s: "#tbCard \.tb-tog:not\(\.tb-tk\)", k: "rk19g" }/],
