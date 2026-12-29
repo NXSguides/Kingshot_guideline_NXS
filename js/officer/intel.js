@@ -154,7 +154,9 @@ function growthHtml(kid) {
   if (!GR || GR.length < 2) return `<div class="muted">${esc(g.one)}</div>` + eventsHtml(kid);
   const A = GR[0], Z = GR[GR.length - 1], sum = (x, b) => x[b] ? x[b].rows.reduce((n, r) => n + (+r.score || 0), 0) : null;
   const dm = (d) => d.slice(5).replace("-", "/");
-  const table = (s, name) => `<h4 style="margin:10px 0 4px">${esc(fill(name, { k: s === "us" ? HOME : kid }))}</h4><div class="ak-tw"><table class="ak-t in-t"><thead><tr>${[g.h[0], g.h[1], ...GR.slice(1).map((x) => dm(x.d)), g.h[2]].map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>`
+  /* the source takes the boards just after 00:00 UTC, so a file holds the day that has just ended: name the column after that day */
+  const ran = (x) => { const m = typeof x.at === "number" ? x.at * (x.at < 1e12 ? 1000 : 1) : Date.parse(x.at); return Number.isFinite(m) ? new Date(m - 432e5).toISOString().slice(0, 10) : x.d; };
+  const table = (s, name) => `<h4 style="margin:10px 0 4px">${esc(fill(name, { k: s === "us" ? HOME : kid }))}</h4><div class="ak-tw"><table class="ak-t in-t"><thead><tr>${[g.h[0], g.h[1], ...GR.slice(1).map((x) => dm(ran(x))), g.h[2]].map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>`
     + GB.map((b, i) => { const v = GR.map((x) => sum(x[s], b)); if (v[0] == null || v[v.length - 1] == null) return ""; const d = v[v.length - 1] - v[0];
       return `<tr><th>${esc(g.p[i])}</th><td><b>${signed(d)}</b>${pct(d, v[0])}</td>${v.slice(1).map((x, j) => `<td>${x == null || v[j] == null ? "—" : signed(x - v[j])}</td>`).join("")}<td class="muted">${big(v[0])}</td></tr>`; }).join("") + `</tbody></table></div>`;
   const by = (x, b) => Object.fromEntries(((x[b] || {}).rows || []).map((r) => [String(r.governor_id), r]));
