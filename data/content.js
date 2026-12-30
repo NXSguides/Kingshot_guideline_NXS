@@ -12885,7 +12885,7 @@ Object.assign(GLOSSARY, {
   const NAME = {"en":"Battle Tips","zh":"戰鬥小技巧","ko":"전투 팁","de":"Kampftipps","fr":"Astuces de combat","pt":"Dicas de Batalha","es":"Trucos de batalla","tr":"Savaş İpuçları","id":"Tips Bertempur","ru":"Боевые советы","th":"เคล็ดลับการต่อสู้","ar":"نصائح المعارك"};
   const C = [
     ["🧰", [{ yt: "FNo_iyJAEGw", s: 26, e: 136, by: "Sabrina Brooks", al: "English" }]],
-    ["🔁", [{ src: "figures/switch_hero.mp4", len: 50, by: "TikTok @yelloe_hair", al: "" }, { yt: "R8R6UCr5Dko", s: 125, e: 188, by: "wetcat", al: "English" }]],
+    ["🔁", [{ yt: "d79jNlkd_VQ", s: 11, e: 91, by: "Royce Mclain", al: "English" }, { yt: "R8R6UCr5Dko", s: 125, e: 188, by: "wetcat", al: "English" }]],
     ["🛡️", [{ yt: "R8R6UCr5Dko", s: 235, e: 428, by: "wetcat", al: "English" }]],
     ["⏩", [{ yt: "0yC0uJNc5wI", s: 170, e: 234, by: "Fredostrike", al: "English" }]],
     ["🏰", [{ yt: "pgKJ1k82IVY", s: 28, e: 137, by: "老婆的玩具 Wifetoy", al: "中文" }]],
