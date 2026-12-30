@@ -357,17 +357,33 @@ function kvkWeekday(n) { try { return new Intl.DateTimeFormat(HTML_LANG[currentL
 const ul = (items) =>
   `<ul class="prep-list">${items.map((i) => `<li>${rich(i)}</li>`).join("")}</ul>`;
 
-/* the small video window of the tip cards; nothing is loaded from YouTube before a ▶ is tapped */
+/* the small video window of the tip cards; nothing is loaded from YouTube before a ▶ is tapped.
+   The player is told where to be (Sherry 2026-12-30: it must open at the part to watch): start / end in the address, and — because YouTube sometimes
+   ignores those after an advert or on a phone — the player's own messages are read: playing outside the part → jump to its start; at its end → stop there, back at the start. */
 function openClip(btn) {
   const { yt, s, e, t: title } = btn.dataset;
   const d = document.createElement("dialog"); d.className = "clip-dlg";
   const link = `https://www.youtube.com/watch?v=${yt}&t=${s}s`;
   d.innerHTML = `<div class="clip-h"><b dir="auto"></b><button type="button" class="clip-x" aria-label="✕">✕</button></div>`
-    + `<div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?start=${s}&end=${e}&autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="clip-yt" href="${link}" target="_blank" rel="noopener">YouTube ↗</a>`;
+    + `<div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?start=${s}&end=${e}&autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="clip-yt" href="${link}" target="_blank" rel="noopener">YouTube ↗</a>`;
   d.querySelector("b").textContent = title; const f = d.querySelector("iframe"); if (f) f.title = title;
   d.querySelector(".clip-x").onclick = () => d.close();
   d.addEventListener("click", (ev) => { if (ev.target === d) d.close(); });
-  d.addEventListener("close", () => d.remove());
+  const YT = "https://www.youtube-nocookie.com", S0 = +s, E0 = +e;
+  const say = (o) => { try { f.contentWindow.postMessage(JSON.stringify(o), YT); } catch (er) {} }, cmd = (func, args) => say({ event: "command", func, args: args || [] });
+  let heard = false, lastJump = 0, n = 0;
+  const hello = setInterval(() => { if (heard || ++n > 40) return clearInterval(hello); say({ event: "listening", id: 1, channel: "widget" }); }, 500);
+  const onMsg = (ev) => {
+    if (ev.origin !== YT || ev.source !== f.contentWindow) return;
+    let m; try { m = typeof ev.data === "string" ? JSON.parse(ev.data) : ev.data; } catch (er) { return; }
+    const i = m && m.info; if (!i || typeof i !== "object") return; heard = true;
+    if (typeof i.currentTime === "number") d._t = i.currentTime; if (typeof i.playerState === "number") d._st = i.playerState;
+    const now = Date.now();
+    if (d._st === 0 || (d._st === 1 && d._t > E0 + 1)) { cmd("pauseVideo"); cmd("seekTo", [S0, true]); lastJump = now; d._st = 2; }   // the part is over: stay on it
+    else if (d._st === 1 && typeof d._t === "number" && d._t < S0 - 2 && now - lastJump > 1500) { cmd("seekTo", [S0, true]); lastJump = now; }   // playing before the part (an advert first, or start was ignored)
+  };
+  window.addEventListener("message", onMsg);
+  d.addEventListener("close", () => { clearInterval(hello); window.removeEventListener("message", onMsg); d.remove(); });
   document.body.appendChild(d); d.showModal();
 }
 function youtubeId(u) {
