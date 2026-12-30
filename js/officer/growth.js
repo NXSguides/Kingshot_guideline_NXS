@@ -472,6 +472,7 @@ const RD = {
 };
 /* the public page (research.html, members): no "not known" lines, no link to the officer 💎 tab, and no Migrant Score line (its numbers come from the private source) */
 const GR_PUB = typeof window !== "undefined" && typeof window.RESEARCH_MERGE === "function";
+if (GR_PUB) SU_ROWS.forEach((r) => { r[2] = r[2].filter((id) => id !== "marlin"); });   // members' page: one joiner left out, hard to coordinate (Sherry 2026-12-30)
 function rdHtml() {
   const R = RD[lang] || RD.en;
   return `<div class="card gr-rd" id="gr_road"><h3>${esc(R.t)}</h3><p class="gr-rule">${esc(R.p)}</p>

@@ -6,7 +6,7 @@ const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "../.."), file = path.join(root, "data/research-i18n.js"), src = fs.readFileSync(file, "utf8");
 const head = src.slice(0, src.indexOf("window.RESEARCH_T")), w = {}; new Function("window", src)(w);
 const c = vm.createContext({}); vm.runInContext(fs.readFileSync(path.join(root, "data/terms.js"), "utf8") + ";globalThis.R=TERMS.flatMap((x)=>x.rows);globalThis.G=TERM_LANGS", c);
-const hx = fs.readFileSync(path.join(root, "js/officer/hx.js"), "utf8"), box = vm.createContext({});
+const hx = fs.readFileSync(path.join(root, "js/officer/hx.js"), "utf8"), box = vm.createContext({ window: {} });
 vm.runInContext(hx.slice(hx.indexOf("const NAMES"), hx.indexOf("const LI")) + ";globalThis.N=NAMES", box);
 vm.runInContext(hx.slice(hx.indexOf("const T = {"), hx.indexOf("const L = ()")) + ";globalThis.E=T.en", box);
 const add = require("./heroes-gen.js"), skip = ["none", "wOp", "srcH", "srcs"], bad = [];
