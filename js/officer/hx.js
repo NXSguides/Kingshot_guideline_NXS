@@ -197,11 +197,11 @@ const T = {
     sk: ["{petra} 첫 스킬: 실제 약 43.75%, 공격마다 따로 판정. 두 번째 {petra}는 더해지지 않습니다.", "{zoe}: 첫 스킬은 곰에게 효과가 없고, 세 번째는 {petra}와 같은 종류입니다.", "{rosa} 첫 스킬: 파괴력 종류로 계산되어 여러 명이면 더해집니다.", "{alcar}의 피해 감소 스킬: 쿨타임으로 시작(첫 다섯 턴은 없음)하고, 보병이 모두 쓰러지면 멈춥니다.", "{thrud}: 기병의 일격이 적 세 병종을 동시에 때립니다. 세 번째 스킬은 기병이 조금이라도 있어야 합니다.", "{vivian}: 병종이 두 가지뿐이면 훨씬 덜 발동합니다.", "{triton} \"스킬 피해 +30%\": 스스로 피해를 주는 스킬에만 곱해지고, 패시브 보너스에는 아닙니다.", "{sophia}: 두 번째 스킬은 곰에게 작동하지 않고, 세 번째는 작동합니다.", "{yang} 첫 스킬: 네 턴마다 한 번 — 열 턴짜리 곰 전투에서 두 번(약 20%).", "\"받는 피해 −20%\"는 HP +20%처럼 계산되며 +25%가 아닙니다.", "부속품 스킬: 집결 부속품은 내가 이끄는 공격 집결에서만 작동(단독 출정 제외). 수비 부속품은 집결을 보낼 수 있는 곳이면 어디서나 — 혼자, 일대일이어도 작동합니다.", "수비에서는 스탯과 영웅 스킬이 수비 대장이 아니라 안에 있는 가장 강한 사람에게서 옵니다."],
     srcH: "🔢 출처", srcs: ["베어 사냥 자리와 기준선: 전투 보고서로 검증한 시뮬레이터(1–8세대).", "집결·수비·합류자·경기장 그룹: 같은 테스터들의 세대별 목록, 최상위 그룹만.", "8–9세대 줄은 일부 미리보기입니다. 다른 채널의 의견은 일치하거나 표시한 경우에만 썼습니다.", "성급 곡선: 우리 측정(3성 → 4성), 4성 위는 공략 영상."] } };
 if (window.RESEARCH_MERGE) window.RESEARCH_MERGE("hx", { T, HN: NAMES });   // public research page only: 7 more languages from data/research-i18n.js
-/* the members' page (research.html) leaves one seat out: hard to coordinate (Sherry 2026-12-30). Officers still see it, with one extra line */
+/* the members' page (research.html) leaves one seat out: hard to coordinate (Sherry 2026-12-30). Officers still see it */
 const PUB = typeof window.RESEARCH_MERGE === "function";
-const MJ = { en: "When {rosa} leads the bear, one {marlin} among the joiners helps. (Officers only — not on the members' page.)", zh: "{rosa}帶熊時，加入者裡放一位{marlin}也有幫助。（只有幹部看得到，成員版沒有。）",
-  pt: "Quando {rosa} lidera o urso, um {marlin} entre os participantes ajuda. (Só oficiais — não aparece na página dos membros.)", ar: "عندما تقود {rosa} الدب، وجود {marlin} واحد بين المنضمين يفيد. (للضباط فقط — لا يظهر في صفحة الأعضاء.)",
-  ko: "{rosa}가 베어를 이끌 때 합류자에 {marlin} 한 명이 있으면 도움이 됩니다. (간부 전용 — 멤버 페이지에는 없음.)" };
+const MJ = { en: "When {rosa} leads the bear, one {marlin} among the joiners helps.", zh: "{rosa}帶熊時，加入者裡放一位{marlin}也有幫助。",
+  pt: "Quando {rosa} lidera o urso, um {marlin} entre os participantes ajuda.", ar: "عندما تقود {rosa} الدب، وجود {marlin} واحد بين المنضمين يفيد.",
+  ko: "{rosa}가 베어를 이끌 때 합류자에 {marlin} 한 명이 있으면 도움이 됩니다." };
 if (PUB) {
   const out = (a) => a.filter((x) => (Array.isArray(x) ? x[0] : x) !== "marlin"), seat = SEATS.find((x) => x[0] === "bJoin");
   seat[1] = seat[1].map(out); delete JB.marlin; H.marlin.f = out(H.marlin.f).filter((k) => k !== "j5");
