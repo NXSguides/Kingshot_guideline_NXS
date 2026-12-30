@@ -6,6 +6,11 @@ Videz votre village
 Envoyez TOUTE l'infanterie et la cavalerie renforcer les membres de l'alliance.
 Les archers en trop peuvent rester à la maison — ils ne volent pas de points de renfort.
 Même si vous serez hors ligne pendant l'événement, videz votre village avant ! Vous pouvez quand même marquer des points, et vous laissez aux autres membres la possibilité d'en marquer en vous renforçant.
+Trop de troupes à envoyer ?
+Augmentez d'abord votre capacité de déploiement : la compétence du familier Puissant Bison, le bonus de 10 % ou 20 % de capacité de déploiement et le poste de Maréchal donné par le Roi.
+Encore plus d'infanterie et de cavalerie que ce que toutes vos marches peuvent porter (5 ou 6) ? Envoyez d'abord l'infanterie.
+Si un membre garde encore beaucoup d'infanterie ou de cavalerie chez lui, renforcez plutôt quelqu'un d'autre.
+Faire blesser une partie de vos propres troupes réduit un peu le nombre, mais c'est déconseillé : beaucoup d'efforts pour peu de gain.
 Gardez vos 3 meilleurs héros à la maison
 Laissez vos 3 meilleurs héros de défense/attaque dans votre Poste de Garde.
 F2P : Jabel / Howard / Quinn

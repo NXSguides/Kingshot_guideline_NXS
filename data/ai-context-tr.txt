@@ -6,6 +6,11 @@ NE ZAMAN
 TÜM piyade ve süvarileri ittifak üyelerini güçlendirmeye gönderin.
 Fazla okçular evde kalabilir — güçlendirme puanlarını çalmazlar.
 Etkinlik sırasında çevrimdışı olsanız bile şehrinizi önceden boşaltın! Yine de puan kazanabilirsiniz ve diğer üyelere sizi güçlendirerek puan kazanma fırsatı verirsiniz.
+Gönderilecek birlik çok mu fazla?
+Önce konuşlanma kapasiteni artır: Kudretli Bizon evcil hayvan yeteneği, %10 veya %20 konuşlanma kapasitesi takviyesi ve Kral'ın verdiği Mareşal görevi.
+Piyade ve süvarin hâlâ tüm intikallerinin taşıyabileceğinden fazla mı (5 veya 6)? Önce piyade gönder.
+Bir üyenin evinde hâlâ çok piyade veya süvari varsa başka birini güçlendir.
+Kendi birliklerinin bir kısmını yaralatmak sayıyı biraz azaltır ama önerilmez: çok uğraş, az kazanç.
 En iyi 3 kahramanı evde tutun
 En iyi 3 Savunma/Saldırı kahramanınızı Muhafız İstasyonunuzda bırakın.
 F2P: Jabel / Howard / Quinn

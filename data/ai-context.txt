@@ -6,6 +6,11 @@ Empty Your City
 Send ALL Infantry & Cavalry out to reinforce alliance members.
 Extra Archers can stay home — they won't steal reinforcement points.
 Even if you'll be offline during the event, empty your city beforehand! You can still earn points while giving other members the opportunity to earn points by reinforcing you.
+Too many troops to send out?
+Raise your deployment capacity first: the Mighty Bison pet skill, the 10% or 20% Deployment Capacity buff, and the Marshal position from the King.
+Still more infantry and cavalry than all your marches can carry (5 or 6 marches)? Send infantry first.
+If a member still has a lot of infantry or cavalry at home, reinforce somebody else.
+Getting some of your own troops injured lowers the number a little, but it is not recommended: a lot of work for little gain.
 Keep Best 3 Heroes Home
 Leave your best 3 Defense/Offense heroes in your Guard Station.
 F2P: Jabel / Howard / Quinn

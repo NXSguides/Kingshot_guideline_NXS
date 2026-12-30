@@ -6,6 +6,11 @@ Leere deine Stadt
 Schicke ALLE Infanterie und Kavallerie los, um Allianzmitglieder zu verstärken.
 Überzählige Bogenschützen können zu Hause bleiben — sie stehlen keine Verstärkungspunkte.
 Auch wenn du während des Events offline bist: Leere deine Stadt vorher! Du kannst trotzdem Punkte sammeln und gibst anderen Mitgliedern die Chance, Punkte zu sammeln, indem sie dich verstärken.
+Zu viele Truppen zum Losschicken?
+Erhöhe zuerst deine Einsatzkapazität: Tierfähigkeit des Mächtigen Bisons, der Buff für 10 % oder 20 % Einsatzkapazität und das Amt des Marschalls vom König.
+Immer noch mehr Infanterie und Kavallerie, als alle deine Märsche tragen (5 oder 6)? Schicke zuerst Infanterie.
+Hat ein Mitglied noch viel Infanterie oder Kavallerie zu Hause, verstärke lieber jemand anderen.
+Eigene Truppen absichtlich verletzen zu lassen senkt die Zahl etwas, ist aber nicht empfohlen: viel Aufwand, wenig Nutzen.
 Die besten 3 Helden bleiben zu Hause
 Lass deine besten 3 Verteidigungs-/Angriffshelden in deinem Wachposten.
 F2P: Jabel / Howard / Quinn
