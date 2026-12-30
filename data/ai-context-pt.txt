@@ -724,8 +724,8 @@ Yeonwoo — Gen 1, Arquearia, SR, Crescimento
   Bônus incrível de 15% (aditivo) na velocidade de Pesquisa — prioridade no início. Habilidade de participante de 25% de Letalidade: incrível para Caça ao Urso e rallies de PvP. Combine os 25% de letalidade dela com os 25% de ataque de Amane. Causadora de dano em área no início da Conquista e da Arena para F2P.
   "Enfim a prova de que jogador F2P também ganha coisa boa… de vez em quando…"
 Jabel — Gen 1, Cavalaria, SSR, Combate
-  Caça ao Urso: Capitão do Rally ✅; Caça ao Urso: participante ❌; PvP: Capitão do Rally ✅; Líder de guarnição ✅; PvP: participante ⚠️; Marcha solo ✅; Arena / Conquista ✅
-  A cavalaria inicial favorita de todos, e a única heroína mítica realmente F2P da Gen 1. Melhor cavalaria inicial tanto para F2P quanto para quem gasta. Brilha em guarnições defensivas, e também lidera o ataque na Gen 1. Cuidado como participante: sua habilidade de chance % não acumula com outras parecidas. Ótimo dano em área no início da Conquista e da Arena.
+  Caça ao Urso: Capitão do Rally ✅; Caça ao Urso: participante ❌; PvP: Capitão do Rally ✅; Líder de guarnição ✅; PvP: participante ❌; Marcha solo ✅; Arena / Conquista ✅
+  A cavalaria inicial favorita de todos, e a única heroína mítica realmente F2P da Gen 1. Melhor cavalaria inicial tanto para F2P quanto para quem gasta. Brilha em guarnições defensivas, e também lidera o ataque na Gen 1. Ótimo dano em área no início da Conquista e da Arena.
   "Ela não era apelona. Só chegou primeiro à batalha."
 Saul — Gen 1, Arquearia, SSR, Crescimento
   Caça ao Urso: Capitão do Rally ★★★★ (4-5); Caça ao Urso: participante ❌; PvP: Capitão do Rally ❌; Líder de guarnição ✅; PvP: participante ✅; Marcha solo ✅; Arena / Conquista ★★★ (3/5)
@@ -751,14 +751,14 @@ Peixe Marlin — Gen 2, Arquearia, SSR, Combate
   O primeiro arqueiro de rally realmente ofensivo. Trocar para ele aumenta visivelmente sua pontuação em Caça ao Urso. Dano em área e controle de grupo incríveis na Arena e na Conquista.
   "Marlin tinha uma mira surpreendentemente boa para a quantidade de rum que carregava."
 Petra — Gen 3, Cavalaria, SSR, Combate
-  Caça ao Urso: Capitão do Rally ✅; Caça ao Urso: participante ⚠️; PvP: Capitão do Rally ✅; Líder de guarnição ⚠️; PvP: participante ⚠️; Marcha solo —; Arena / Conquista —
+  Caça ao Urso: Capitão do Rally ✅; Caça ao Urso: participante ❌; PvP: Capitão do Rally ✅; Líder de guarnição ⚠️; PvP: participante ❌; Marcha solo —; Arena / Conquista —
   OBRIGATÓRIO EVOLUIR (Roleta do Herói). Excelente heroína de Caça ao Urso, com valor até a Gen 7. F2P: a cavalaria ofensiva para evoluir via Roleta do Herói.
 Eric — Gen 3, Infantaria, SSR, Combate
   Caça ao Urso: Capitão do Rally ❌; Caça ao Urso: participante ❌; PvP: Capitão do Rally ❌; Líder de guarnição ✅; PvP: participante ✅; Marcha solo —; Arena / Conquista —
   As três habilidades de expedição são defensivas (Vida +25%, dano sofrido −20% duas vezes); Ferramenta defensiva: líder de guarnição puro. Habilidade de participante: Ataque inimigo −20% — útil em guarnições e rallies PvP, inútil contra o Caça ao Urso.
 Jaeger — Gen 3, Arquearia, SSR, Combate
-  Caça ao Urso: Capitão do Rally ⚠️; Caça ao Urso: participante ⚠️; PvP: Capitão do Rally ⚠️; Líder de guarnição ✅; PvP: participante ⚠️; Marcha solo —; Arena / Conquista —
-  Arqueiro defensivo: Letalidade inimiga −20% (chance), mais Vida, chance de causar mais dano. Ferramenta defensiva: o líder de guarnição arqueiro, melhor que Saul. Habilidade de participante por chance.
+  Caça ao Urso: Capitão do Rally ⚠️; Caça ao Urso: participante ❌; PvP: Capitão do Rally ⚠️; Líder de guarnição ✅; PvP: participante ❌; Marcha solo —; Arena / Conquista —
+  Arqueiro defensivo: Letalidade inimiga −20% (chance), mais Vida, chance de causar mais dano. Ferramenta defensiva: o líder de guarnição arqueiro, melhor que Saul.
 Margot — Gen 4, Cavalaria, SSR, Combate
   Caça ao Urso: Capitão do Rally ⚠️; Caça ao Urso: participante ✅; PvP: Capitão do Rally ⚠️; Líder de guarnição ✅; PvP: participante ✅; Marcha solo —; Arena / Conquista —
   Habilidade de participante: o rally inteiro ganha +25% de Ataque — uma das melhores participantes em Caça ao Urso e no PvP. As outras habilidades causam dano, mas a Ferramenta dela é defensiva: como líder, combina mais com guarnição do que com rally.
@@ -766,11 +766,11 @@ Alcar — Gen 4, Infantaria, SSR, Combate
   Caça ao Urso: Capitão do Rally ❌; Caça ao Urso: participante ❌; PvP: Capitão do Rally ⚠️; Líder de guarnição ✅; PvP: participante ⚠️; Marcha solo —; Arena / Conquista —
   Transforma a infantaria em atacante (dano da infantaria até +100%) e reduz o dano que infantaria e arquearia recebem. Ferramenta defensiva: ótimo líder de guarnição. A habilidade de participante só reduz dano às vezes — inútil em Caça ao Urso.
 Rosa — Gen 4, Arquearia, SSR, Combate
-  Caça ao Urso: Capitão do Rally ✅; Caça ao Urso: participante ⚠️; PvP: Capitão do Rally ✅; Líder de guarnição ⚠️; PvP: participante ⚠️; Marcha solo —; Arena / Conquista —
-  Ataque da arquearia +30% (sempre) e 40% de chance de +50% de dano — boa capitã de arquearia em Caça ao Urso. Ferramenta ofensiva: feita para liderar rally. A habilidade de participante depende de sorte.
+  Caça ao Urso: Capitão do Rally ✅; Caça ao Urso: participante ❌; PvP: Capitão do Rally ✅; Líder de guarnição ⚠️; PvP: participante ❌; Marcha solo —; Arena / Conquista —
+  Ataque da arquearia +30% (sempre) e 40% de chance de +50% de dano — boa capitã de arquearia em Caça ao Urso. Ferramenta ofensiva: feita para liderar rally.
 Long Fei — Gen 5, Infantaria, SSR, Combate
-  Caça ao Urso: Capitão do Rally ❌; Caça ao Urso: participante ❌; PvP: Capitão do Rally ⚠️; Líder de guarnição ✅; PvP: participante ⚠️; Marcha solo —; Arena / Conquista —
-  Defesa +25% para todos e chance de dano dobrado: infantaria de linha de frente. Ferramenta defensiva: líder de guarnição. A habilidade de participante reduz dano por sorte — inútil em Caça ao Urso.
+  Caça ao Urso: Capitão do Rally ❌; Caça ao Urso: participante ❌; PvP: Capitão do Rally ⚠️; Líder de guarnição ✅; PvP: participante ❌; Marcha solo —; Arena / Conquista —
+  Defesa +25% para todos e chance de dano dobrado: infantaria de linha de frente. Ferramenta defensiva: líder de guarnição.
 Thrud — Gen 5, Cavalaria, SSR, Combate
   Caça ao Urso: Capitão do Rally ✅; Caça ao Urso: participante ⚠️; PvP: Capitão do Rally ✅; Líder de guarnição ⚠️; PvP: participante ✅; Marcha solo —; Arena / Conquista —
   A cavalaria dela bate mais forte, e o exército inteiro causa mais dano e recebe menos. Ferramenta ofensiva: capitã de rally. Difícil de conseguir (só eventos de ranking).
@@ -781,8 +781,8 @@ Tritão — Gen 6, Infantaria, SSR, Combate
   Caça ao Urso: Capitão do Rally ❌; Caça ao Urso: participante ❌; PvP: Capitão do Rally ⚠️; Líder de guarnição ✅; PvP: participante ✅; Marcha solo —; Arena / Conquista —
   Defesa +25%, dano de habilidade do herói +30% e mais Vida: infantaria defensiva. Ferramenta defensiva: líder de guarnição. A habilidade de participante (Defesa) ajuda no PvP, não em Caça ao Urso.
 Sophia — Gen 6, Cavalaria, SSR, Combate
-  Caça ao Urso: Capitão do Rally ⚠️; Caça ao Urso: participante ❌; PvP: Capitão do Rally ✅; Líder de guarnição ⚠️; PvP: participante ⚠️; Marcha solo —; Arena / Conquista —
-  Combo de medo: a cada 2 turnos o alvo fica com medo e recebe até +200% de dano da cavalaria e +75% do exército todo. Ótima capitã de rally PvP. Ainda não se sabe se o Urso pode ficar com medo. A habilidade de participante só reduz dano por sorte.
+  Caça ao Urso: Capitão do Rally ⚠️; Caça ao Urso: participante ❌; PvP: Capitão do Rally ✅; Líder de guarnição ⚠️; PvP: participante ❌; Marcha solo —; Arena / Conquista —
+  Combo de medo: a cada 2 turnos o alvo fica com medo e recebe até +200% de dano da cavalaria e +75% do exército todo. Ótima capitã de rally PvP. Ainda não se sabe se o Urso pode ficar com medo.
 Yang — Gen 6, Arquearia, SSR, Combate
   Caça ao Urso: Capitão do Rally ✅; Caça ao Urso: participante ✅; PvP: Capitão do Rally ✅; Líder de guarnição ⚠️; PvP: participante ✅; Marcha solo —; Arena / Conquista —
   As três habilidades de Expedição causam dano. Participante: o rally inteiro dá um golpe extra a cada 4 turnos. Ferramenta ofensiva: capitã de rally de arquearia para Caça ao Urso e PvP.
@@ -799,8 +799,8 @@ Diego — Gen 8, Infantaria, SSR, Combate
   Caça ao Urso: Capitão do Rally ⚠️; Caça ao Urso: participante ❌; PvP: Capitão do Rally ⚠️; Líder de guarnição ✅; PvP: participante ✅; Marcha solo —; Arena / Conquista —
   Mistura defesa (Defesa + Vida) com dano (chance de +50%, Letalidade +25%). Ferramenta defensiva: ótimo líder de guarnição. A habilidade de participante (Defesa + Vida) só ajuda no PvP.
 Liz — Gen 8, Cavalaria, SSR, Combate
-  Caça ao Urso: Capitão do Rally ⚠️; Caça ao Urso: participante ⚠️; PvP: Capitão do Rally ⚠️; Líder de guarnição ✅; PvP: participante ⚠️; Marcha solo —; Arena / Conquista —
-  Chance de +50% de Letalidade para o exército todo, Vida +25% e grandes golpes de cavalaria por sorte. Ferramenta defensiva: combina mais com líder de guarnição. A habilidade de participante depende de sorte.
+  Caça ao Urso: Capitão do Rally ⚠️; Caça ao Urso: participante ❌; PvP: Capitão do Rally ⚠️; Líder de guarnição ✅; PvP: participante ❌; Marcha solo —; Arena / Conquista —
+  Chance de +50% de Letalidade para o exército todo, Vida +25% e grandes golpes de cavalaria por sorte. Ferramenta defensiva: combina mais com líder de guarnição.
 Luna — Gen 8, Arquearia, SSR, Combate
   Caça ao Urso: Capitão do Rally ✅; Caça ao Urso: participante ✅; PvP: Capitão do Rally ✅; Líder de guarnição ⚠️; PvP: participante ✅; Marcha solo —; Arena / Conquista —
   Participante: o rally inteiro ganha +25% de Ataque. A arquearia dela causa +50% em todo golpe, sempre. Ferramenta ofensiva: a melhor capitã de arquearia em Caça ao Urso.

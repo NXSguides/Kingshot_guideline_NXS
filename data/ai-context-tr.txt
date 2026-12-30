@@ -723,8 +723,8 @@ Yeonwoo — 1. Nesil, Okçu, SR, Gelişim
   Harika %15 (toplamsal) Araştırma hızı bonusu — erken oyunda öncelik. %25 Öldürücülük katılımcı yeteneği: Ayı Avı ve PvP seferberlikleri için harika. %25 öldürücülüğünü Amane kahramanının %25 saldırısıyla birleştir. F2P için erken Fetih ve Arena'da alan hasarı verici.
   "Sonunda F2P oyuncuların da güzel şeylere sahip olabildiği kanıtlandı… arada sırada…"
 Jabel — 1. Nesil, Süvari, SSR, Savaş
-  Ayı Avı Seferberlik Önderi ✅; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ✅; Garnizon lideri ✅; PvP katılımcısı ⚠️; Tek sefer ✅; Arena / Fetih ✅
-  Herkesin favori erken süvarisi ve 1. Nesil'deki tek gerçek F2P efsanevi kahraman. Hem F2P'ler hem de para harcayanlar için en iyi erken süvari. Savunma garnizonlarında parlar; 1. Nesil'de saldırıya da önderlik eder. Katılımcı olarak dikkat: yüzde şanslı yeteneği benzer yeteneklerle birikmez. Erken Fetih ve Arena'da harika alan hasarı.
+  Ayı Avı Seferberlik Önderi ✅; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ✅; Garnizon lideri ✅; PvP katılımcısı ❌; Tek sefer ✅; Arena / Fetih ✅
+  Herkesin favori erken süvarisi ve 1. Nesil'deki tek gerçek F2P efsanevi kahraman. Hem F2P'ler hem de para harcayanlar için en iyi erken süvari. Savunma garnizonlarında parlar; 1. Nesil'de saldırıya da önderlik eder. Erken Fetih ve Arena'da harika alan hasarı.
   "Aşırı güçlü değildi. Sadece savaşa ilk o gelmişti."
 Saul — 1. Nesil, Okçu, SSR, Gelişim
   Ayı Avı Seferberlik Önderi ★★★★ (4-5); Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ❌; Garnizon lideri ✅; PvP katılımcısı ✅; Tek sefer ✅; Arena / Fetih ★★★ (3/5)
@@ -750,14 +750,14 @@ Marlin — 2. Nesil, Okçu, SSR, Savaş
   İlk gerçek saldırı seferberliği okçusu. Ona geçmek Ayı Avı puanını belirgin şekilde yükseltir. Arena ve Fetih'te harika alan hasarı verici ve kitle kontrolcüsü.
   "Taşıdığı rom miktarına bakılırsa Marlin şaşırtıcı derecede iyi nişan alıyordu."
 Petra — 3. Nesil, Süvari, SSR, Savaş
-  Ayı Avı Seferberlik Önderi ✅; Ayı Avı katılımcısı ⚠️; PvP Seferberlik Önderi ✅; Garnizon lideri ⚠️; PvP katılımcısı ⚠️; Tek sefer —; Arena / Fetih —
+  Ayı Avı Seferberlik Önderi ✅; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ✅; Garnizon lideri ⚠️; PvP katılımcısı ❌; Tek sefer —; Arena / Fetih —
   MUTLAKA GELİŞTİR (Kahraman Ruleti). Mükemmel bir Ayı Avı kahramanı; 7. Nesil'e kadar değerli. F2P: Kahraman Ruleti ile geliştirilecek saldırı süvarisi.
 Eric — 3. Nesil, Piyade, SSR, Savaş
   Ayı Avı Seferberlik Önderi ❌; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ❌; Garnizon lideri ✅; PvP katılımcısı ✅; Tek sefer —; Arena / Fetih —
   Üç sefer becerisi de savunma (Sağlık +%25, alınan hasar iki kez −%20); savunma türü Alet: saf garnizon lideri. Katılımcı becerisi: düşman Saldırı −%20 — garnizonda ve PvP seferberliğinde işe yarar, Ayı Avı için işe yaramaz.
 Jaeger — 3. Nesil, Okçu, SSR, Savaş
-  Ayı Avı Seferberlik Önderi ⚠️; Ayı Avı katılımcısı ⚠️; PvP Seferberlik Önderi ⚠️; Garnizon lideri ✅; PvP katılımcısı ⚠️; Tek sefer —; Arena / Fetih —
-  Savunmacı okçu: düşman Öldürücülük −%20 (şans), daha fazla Sağlık, şansla daha fazla hasar. Savunma türü Alet: okçu garnizon lideri, Saul'dan iyi. Katılımcı becerisi şansa bağlı.
+  Ayı Avı Seferberlik Önderi ⚠️; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ⚠️; Garnizon lideri ✅; PvP katılımcısı ❌; Tek sefer —; Arena / Fetih —
+  Savunmacı okçu: düşman Öldürücülük −%20 (şans), daha fazla Sağlık, şansla daha fazla hasar. Savunma türü Alet: okçu garnizon lideri, Saul'dan iyi.
 Margot — 4. Nesil, Süvari, SSR, Savaş
   Ayı Avı Seferberlik Önderi ⚠️; Ayı Avı katılımcısı ✅; PvP Seferberlik Önderi ⚠️; Garnizon lideri ✅; PvP katılımcısı ✅; Tek sefer —; Arena / Fetih —
   Katılımcı becerisi: tüm seferberliğe +%25 Saldırı — Ayı Avı ve PvP için en iyi katılımcılardan biri. Diğer becerileri hasar verir ama Alet savunma türü; lider olarak seferberlikten çok garnizona uyar.
@@ -765,11 +765,11 @@ Alcar — 4. Nesil, Piyade, SSR, Savaş
   Ayı Avı Seferberlik Önderi ❌; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ⚠️; Garnizon lideri ✅; PvP katılımcısı ⚠️; Tek sefer —; Arena / Fetih —
   Piyadeyi hasar vericiye çevirir (piyade hasarı +%100'e kadar) ve piyade ile okçuların aldığı hasarı azaltır. Savunma Alet: güçlü garnizon lideri. Katılımcı becerisi ara sıra hasar azaltır — Ayı Avı için işe yaramaz.
 Rosa — 4. Nesil, Okçu, SSR, Savaş
-  Ayı Avı Seferberlik Önderi ✅; Ayı Avı katılımcısı ⚠️; PvP Seferberlik Önderi ✅; Garnizon lideri ⚠️; PvP katılımcısı ⚠️; Tek sefer —; Arena / Fetih —
-  Okçu Saldırı +%30 (her zaman) ve %40 şansla +%50 hasar — Ayı Avı için iyi okçu lideri. Saldırı Alet: seferberlik önderi için. Katılımcı becerisi şansa bağlı.
+  Ayı Avı Seferberlik Önderi ✅; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ✅; Garnizon lideri ⚠️; PvP katılımcısı ❌; Tek sefer —; Arena / Fetih —
+  Okçu Saldırı +%30 (her zaman) ve %40 şansla +%50 hasar — Ayı Avı için iyi okçu lideri. Saldırı Alet: seferberlik önderi için.
 Long Fei — 5. Nesil, Piyade, SSR, Savaş
-  Ayı Avı Seferberlik Önderi ❌; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ⚠️; Garnizon lideri ✅; PvP katılımcısı ⚠️; Tek sefer —; Arena / Fetih —
-  Herkese Savunma +%25 ve çift hasar şansı: ön saf piyadesi. Savunma Alet: garnizon lideri. Katılımcı becerisi şansa bağlı hasar azaltır — Ayı Avı için işe yaramaz.
+  Ayı Avı Seferberlik Önderi ❌; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ⚠️; Garnizon lideri ✅; PvP katılımcısı ❌; Tek sefer —; Arena / Fetih —
+  Herkese Savunma +%25 ve çift hasar şansı: ön saf piyadesi. Savunma Alet: garnizon lideri.
 Thrud — 5. Nesil, Süvari, SSR, Savaş
   Ayı Avı Seferberlik Önderi ✅; Ayı Avı katılımcısı ⚠️; PvP Seferberlik Önderi ✅; Garnizon lideri ⚠️; PvP katılımcısı ✅; Tek sefer —; Arena / Fetih —
   Süvarisi daha sert vurur; tüm ordu daha çok hasar verir, daha az alır. Saldırı Alet: seferberlik önderi. Bulması zor (sadece sıralama etkinlikleri).
@@ -780,8 +780,8 @@ Triton — 6. Nesil, Piyade, SSR, Savaş
   Ayı Avı Seferberlik Önderi ❌; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ⚠️; Garnizon lideri ✅; PvP katılımcısı ✅; Tek sefer —; Arena / Fetih —
   Savunma +%25, kahraman beceri hasarı +%30 ve daha fazla Sağlık: savunmacı piyade. Savunma Alet: garnizon lideri. Katılımcı becerisi (Savunma) PvP'de işe yarar, Ayı Avı'ta yaramaz.
 Sophia — 6. Nesil, Süvari, SSR, Savaş
-  Ayı Avı Seferberlik Önderi ⚠️; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ✅; Garnizon lideri ⚠️; PvP katılımcısı ⚠️; Tek sefer —; Arena / Fetih —
-  Korku kombosu: her 2 turda hedef korkar ve süvariden +%200'e kadar, tüm ordudan +%75 hasar alır. Güçlü PvP seferberlik önderi. Ayının korkutulabildiği henüz bilinmiyor. Katılımcı becerisi sadece şansla hasar azaltır.
+  Ayı Avı Seferberlik Önderi ⚠️; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ✅; Garnizon lideri ⚠️; PvP katılımcısı ❌; Tek sefer —; Arena / Fetih —
+  Korku kombosu: her 2 turda hedef korkar ve süvariden +%200'e kadar, tüm ordudan +%75 hasar alır. Güçlü PvP seferberlik önderi. Ayının korkutulabildiği henüz bilinmiyor.
 Yang — 6. Nesil, Okçu, SSR, Savaş
   Ayı Avı Seferberlik Önderi ✅; Ayı Avı katılımcısı ✅; PvP Seferberlik Önderi ✅; Garnizon lideri ⚠️; PvP katılımcısı ✅; Tek sefer —; Arena / Fetih —
   Üç Sefer becerisi de hasar verir. Katılımcı becerisi: tüm seferberlik her 4 turda bir ekstra vuruş yapar. Saldırı Alet: Ayı Avı ve PvP için okçu seferberlik önderi.
@@ -798,8 +798,8 @@ Diego — 8. Nesil, Piyade, SSR, Savaş
   Ayı Avı Seferberlik Önderi ⚠️; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ⚠️; Garnizon lideri ✅; PvP katılımcısı ✅; Tek sefer —; Arena / Fetih —
   Savunmayı (Savunma + Sağlık) hasarla (+%50 şansı, Öldürücülük +%25) birleştirir. Savunma Alet: güçlü garnizon lideri. Katılımcı becerisi (Savunma + Sağlık) sadece PvP'de işe yarar.
 Liz — 8. Nesil, Süvari, SSR, Savaş
-  Ayı Avı Seferberlik Önderi ⚠️; Ayı Avı katılımcısı ⚠️; PvP Seferberlik Önderi ⚠️; Garnizon lideri ✅; PvP katılımcısı ⚠️; Tek sefer —; Arena / Fetih —
-  Tüm orduya şansla +%50 Öldürücülük, Sağlık +%25 ve şansa bağlı büyük süvari vuruşları. Savunma Alet: en çok garnizon liderine uyar. Katılımcı becerisi şansa bağlı.
+  Ayı Avı Seferberlik Önderi ⚠️; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ⚠️; Garnizon lideri ✅; PvP katılımcısı ❌; Tek sefer —; Arena / Fetih —
+  Tüm orduya şansla +%50 Öldürücülük, Sağlık +%25 ve şansa bağlı büyük süvari vuruşları. Savunma Alet: en çok garnizon liderine uyar.
 Luna — 8. Nesil, Okçu, SSR, Savaş
   Ayı Avı Seferberlik Önderi ✅; Ayı Avı katılımcısı ✅; PvP Seferberlik Önderi ✅; Garnizon lideri ⚠️; PvP katılımcısı ✅; Tek sefer —; Arena / Fetih —
   Katılımcı becerisi: tüm seferberliğe +%25 Saldırı. Okçuları her vuruşta +%50 hasar verir, her zaman. Saldırı Alet: Ayı Avı için en iyi okçu lideri.

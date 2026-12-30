@@ -724,8 +724,8 @@ Yeonwoo — Gen 1, Arquero, SR, Crecimiento
   Increíble bono de 15% (aditivo) a la velocidad de Investigación: prioridad al inicio. Habilidad de participante de 25% de Letalidad: increíble para Cacería del Oso y rallies PvP. Combina su 25% de letalidad con el 25% de ataque de Amane. Daño en área al inicio de Conquista y Arena para F2P.
   "Por fin una prueba de que los jugadores F2P también reciben cosas buenas… de vez en cuando…"
 Jabel — Gen 1, Caballería, SSR, Combate
-  Cacería del Oso: líder del rally ✅; Cacería del Oso: participante ❌; PvP: líder del rally ✅; Líder de guarnición ✅; PvP: participante ⚠️; Marcha individual ✅; Arena / Conquista ✅
-  La caballería inicial favorita de todos, y la única heroína mítica realmente F2P de la Gen 1. La mejor caballería inicial, tanto para F2P como para quienes pagan. Destaca en guarniciones defensivas y también lidera el ataque en la Gen 1. Cuidado como participante: su habilidad de probabilidad % no se acumula con otras similares. Gran daño en área al inicio de Conquista y Arena.
+  Cacería del Oso: líder del rally ✅; Cacería del Oso: participante ❌; PvP: líder del rally ✅; Líder de guarnición ✅; PvP: participante ❌; Marcha individual ✅; Arena / Conquista ✅
+  La caballería inicial favorita de todos, y la única heroína mítica realmente F2P de la Gen 1. La mejor caballería inicial, tanto para F2P como para quienes pagan. Destaca en guarniciones defensivas y también lidera el ataque en la Gen 1. Gran daño en área al inicio de Conquista y Arena.
   "No estaba rota. Solo fue la primera en llegar a la batalla."
 Saul — Gen 1, Arquero, SSR, Crecimiento
   Cacería del Oso: líder del rally ★★★★ (4-5); Cacería del Oso: participante ❌; PvP: líder del rally ❌; Líder de guarnición ✅; PvP: participante ✅; Marcha individual ✅; Arena / Conquista ★★★ (3/5)
@@ -751,14 +751,14 @@ Marlin — Gen 2, Arquero, SSR, Combate
   El primer arquero de rally realmente ofensivo. Cambiar a él subirá notablemente tu puntuación en Cacería del Oso. Daño en área y control de masas increíbles en Arena y Conquista.
   "Marlin tenía una puntería sorprendente para todo el ron que cargaba."
 Petra — Gen 3, Caballería, SSR, Combate
-  Cacería del Oso: líder del rally ✅; Cacería del Oso: participante ⚠️; PvP: líder del rally ✅; Líder de guarnición ⚠️; PvP: participante ⚠️; Marcha individual —; Arena / Conquista —
+  Cacería del Oso: líder del rally ✅; Cacería del Oso: participante ❌; PvP: líder del rally ✅; Líder de guarnición ⚠️; PvP: participante ❌; Marcha individual —; Arena / Conquista —
   IMPRESCINDIBLE DESARROLLAR (Ruleta de Héroes). Excelente heroína de Cacería del Oso, con valor hasta la Gen 7. F2P: la caballería ofensiva que conviene desarrollar con Ruleta de Héroes.
 Eric — Gen 3, Infantería, SSR, Combate
   Cacería del Oso: líder del rally ❌; Cacería del Oso: participante ❌; PvP: líder del rally ❌; Líder de guarnición ✅; PvP: participante ✅; Marcha individual —; Arena / Conquista —
   Sus tres habilidades de expedición son defensivas (Salud +25%, daño recibido −20% dos veces); Complemento defensivo: líder de guarnición puro. Habilidad de participante: Ataque enemigo −20% — útil en guarniciones y rallies PvP, inútil contra Cacería del Oso.
 Jaeger — Gen 3, Arquero, SSR, Combate
-  Cacería del Oso: líder del rally ⚠️; Cacería del Oso: participante ⚠️; PvP: líder del rally ⚠️; Líder de guarnición ✅; PvP: participante ⚠️; Marcha individual —; Arena / Conquista —
-  Arquero defensivo: Letalidad enemiga −20% (probabilidad), más Salud, probabilidad de hacer más daño. Complemento defensivo: el líder de guarnición arquero, mejor que Saul. Habilidad de participante por probabilidad.
+  Cacería del Oso: líder del rally ⚠️; Cacería del Oso: participante ❌; PvP: líder del rally ⚠️; Líder de guarnición ✅; PvP: participante ❌; Marcha individual —; Arena / Conquista —
+  Arquero defensivo: Letalidad enemiga −20% (probabilidad), más Salud, probabilidad de hacer más daño. Complemento defensivo: el líder de guarnición arquero, mejor que Saul.
 Margot — Gen 4, Caballería, SSR, Combate
   Cacería del Oso: líder del rally ⚠️; Cacería del Oso: participante ✅; PvP: líder del rally ⚠️; Líder de guarnición ✅; PvP: participante ✅; Marcha individual —; Arena / Conquista —
   Habilidad de participante: todo el rally gana +25% de Ataque — de las mejores participantes para Cacería del Oso y PvP. Sus otras habilidades hacen daño, pero su Complemento es defensivo: como líder encaja mejor en guarniciones que en rallies.
@@ -766,11 +766,11 @@ Alcar — Gen 4, Infantería, SSR, Combate
   Cacería del Oso: líder del rally ❌; Cacería del Oso: participante ❌; PvP: líder del rally ⚠️; Líder de guarnición ✅; PvP: participante ⚠️; Marcha individual —; Arena / Conquista —
   Convierte a la infantería en atacante (daño de infantería hasta +100%) y reduce el daño que reciben infantería y arqueros. Complemento defensivo: muy buen líder de guarnición. Su habilidad de participante solo reduce daño a veces — inútil en Cacería del Oso.
 Rosa — Gen 4, Arquero, SSR, Combate
-  Cacería del Oso: líder del rally ✅; Cacería del Oso: participante ⚠️; PvP: líder del rally ✅; Líder de guarnición ⚠️; PvP: participante ⚠️; Marcha individual —; Arena / Conquista —
-  Ataque de arqueros +30% (siempre) y 40% de probabilidad de +50% de daño — buena líder arquera en Cacería del Oso. Complemento ofensivo: hecha para liderar rallies. Su habilidad de participante depende del azar.
+  Cacería del Oso: líder del rally ✅; Cacería del Oso: participante ❌; PvP: líder del rally ✅; Líder de guarnición ⚠️; PvP: participante ❌; Marcha individual —; Arena / Conquista —
+  Ataque de arqueros +30% (siempre) y 40% de probabilidad de +50% de daño — buena líder arquera en Cacería del Oso. Complemento ofensivo: hecha para liderar rallies.
 Long Fei — Gen 5, Infantería, SSR, Combate
-  Cacería del Oso: líder del rally ❌; Cacería del Oso: participante ❌; PvP: líder del rally ⚠️; Líder de guarnición ✅; PvP: participante ⚠️; Marcha individual —; Arena / Conquista —
-  Defensa +25% para todos y probabilidad de daño doble: infantería de primera línea. Complemento defensivo: líder de guarnición. Su habilidad de participante reduce daño al azar — inútil en Cacería del Oso.
+  Cacería del Oso: líder del rally ❌; Cacería del Oso: participante ❌; PvP: líder del rally ⚠️; Líder de guarnición ✅; PvP: participante ❌; Marcha individual —; Arena / Conquista —
+  Defensa +25% para todos y probabilidad de daño doble: infantería de primera línea. Complemento defensivo: líder de guarnición.
 Thrud — Gen 5, Caballería, SSR, Combate
   Cacería del Oso: líder del rally ✅; Cacería del Oso: participante ⚠️; PvP: líder del rally ✅; Líder de guarnición ⚠️; PvP: participante ✅; Marcha individual —; Arena / Conquista —
   Su caballería golpea más fuerte, y todo el ejército hace más daño y recibe menos. Complemento ofensivo: líder de rally. Difícil de conseguir (solo eventos de ranking).
@@ -781,8 +781,8 @@ Tritón — Gen 6, Infantería, SSR, Combate
   Cacería del Oso: líder del rally ❌; Cacería del Oso: participante ❌; PvP: líder del rally ⚠️; Líder de guarnición ✅; PvP: participante ✅; Marcha individual —; Arena / Conquista —
   Defensa +25%, daño de habilidades del héroe +30% y más Salud: infantería defensiva. Complemento defensivo: líder de guarnición. Su habilidad de participante (Defensa) sirve en PvP, no en Cacería del Oso.
 Sophia — Gen 6, Caballería, SSR, Combate
-  Cacería del Oso: líder del rally ⚠️; Cacería del Oso: participante ❌; PvP: líder del rally ✅; Líder de guarnición ⚠️; PvP: participante ⚠️; Marcha individual —; Arena / Conquista —
-  Combo de miedo: cada 2 turnos el objetivo queda asustado y recibe hasta +200% de daño de caballería y +75% de todo el ejército. Gran líder de rally PvP. Aún no se sabe si al Oso se le puede asustar. Su habilidad de participante solo reduce daño al azar.
+  Cacería del Oso: líder del rally ⚠️; Cacería del Oso: participante ❌; PvP: líder del rally ✅; Líder de guarnición ⚠️; PvP: participante ❌; Marcha individual —; Arena / Conquista —
+  Combo de miedo: cada 2 turnos el objetivo queda asustado y recibe hasta +200% de daño de caballería y +75% de todo el ejército. Gran líder de rally PvP. Aún no se sabe si al Oso se le puede asustar.
 Yang — Gen 6, Arquero, SSR, Combate
   Cacería del Oso: líder del rally ✅; Cacería del Oso: participante ✅; PvP: líder del rally ✅; Líder de guarnición ⚠️; PvP: participante ✅; Marcha individual —; Arena / Conquista —
   Sus tres habilidades de Expedición hacen daño. Participante: todo el rally da un golpe extra cada 4 turnos. Complemento ofensivo: líder arquera de rally para Cacería del Oso y PvP.
@@ -799,8 +799,8 @@ Diego — Gen 8, Infantería, SSR, Combate
   Cacería del Oso: líder del rally ⚠️; Cacería del Oso: participante ❌; PvP: líder del rally ⚠️; Líder de guarnición ✅; PvP: participante ✅; Marcha individual —; Arena / Conquista —
   Mezcla defensa (Defensa + Salud) con daño (probabilidad de +50%, Letalidad +25%). Complemento defensivo: muy buen líder de guarnición. Su habilidad de participante (Defensa + Salud) solo sirve en PvP.
 Liz — Gen 8, Caballería, SSR, Combate
-  Cacería del Oso: líder del rally ⚠️; Cacería del Oso: participante ⚠️; PvP: líder del rally ⚠️; Líder de guarnición ✅; PvP: participante ⚠️; Marcha individual —; Arena / Conquista —
-  Probabilidad de +50% de Letalidad para todo el ejército, Salud +25% y grandes golpes de caballería al azar. Complemento defensivo: encaja mejor como líder de guarnición. Su habilidad de participante depende del azar.
+  Cacería del Oso: líder del rally ⚠️; Cacería del Oso: participante ❌; PvP: líder del rally ⚠️; Líder de guarnición ✅; PvP: participante ❌; Marcha individual —; Arena / Conquista —
+  Probabilidad de +50% de Letalidad para todo el ejército, Salud +25% y grandes golpes de caballería al azar. Complemento defensivo: encaja mejor como líder de guarnición.
 Luna — Gen 8, Arquero, SSR, Combate
   Cacería del Oso: líder del rally ✅; Cacería del Oso: participante ✅; PvP: líder del rally ✅; Líder de guarnición ⚠️; PvP: participante ✅; Marcha individual —; Arena / Conquista —
   Participante: todo el rally gana +25% de Ataque. Sus arqueros hacen +50% en cada golpe, siempre. Complemento ofensivo: la mejor líder arquera en Cacería del Oso.

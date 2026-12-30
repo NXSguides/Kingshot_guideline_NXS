@@ -724,8 +724,8 @@ Yeonwoo — Gen 1, Archer, SR, Growth
   Amazing 15% (additive) Research speed boost — an early-game priority. 25% Lethality joiner skill: amazing for Bear Hunt and PvP rallies. Mix her 25% lethality with Amane's 25% attack. AoE damage dealer in early Conquest and Arena for F2P.
   "Finally there was proof that free-to-play players get nice things… occasionally…"
 Jabel — Gen 1, Cavalry, SSR, Combat
-  Bear Hunt rally lead ✅; Bear Hunt joiner ❌; PvP rally lead ✅; Garrison lead ✅; PvP joiner ⚠️; Solo march ✅; Arena / Conquest ✅
-  Everyone's favorite early cavalry, and the only true F2P mythic hero in Gen 1. Best early cavalry for F2P and spenders alike. Excels in defensive garrisons, and also leads offense in Gen 1. Careful as a joiner: her % chance skill doesn't stack with similar skills. Great AoE damage in early Conquest and Arena.
+  Bear Hunt rally lead ✅; Bear Hunt joiner ❌; PvP rally lead ✅; Garrison lead ✅; PvP joiner ❌; Solo march ✅; Arena / Conquest ✅
+  Everyone's favorite early cavalry, and the only true F2P mythic hero in Gen 1. Best early cavalry for F2P and spenders alike. Excels in defensive garrisons, and also leads offense in Gen 1. Great AoE damage in early Conquest and Arena.
   "She was not overpowered. She was just earliest to battle."
 Saul — Gen 1, Archer, SSR, Growth
   Bear Hunt rally lead ★★★★ (4-5); Bear Hunt joiner ❌; PvP rally lead ❌; Garrison lead ✅; PvP joiner ✅; Solo march ✅; Arena / Conquest ★★★ (3/5)
@@ -751,14 +751,14 @@ Marlin — Gen 2, Archer, SSR, Combat
   The first true offensive rally archer. Switching to him will noticeably raise your Bear Hunt score. Amazing AoE damage dealer and crowd controller in Arena and Conquest.
   "Marlin showed surprisingly good aim given the amount of rum he carried."
 Petra — Gen 3, Cavalry, SSR, Combat
-  Bear Hunt rally lead ✅; Bear Hunt joiner ⚠️; PvP rally lead ✅; Garrison lead ⚠️; PvP joiner ⚠️; Solo march —; Arena / Conquest —
+  Bear Hunt rally lead ✅; Bear Hunt joiner ❌; PvP rally lead ✅; Garrison lead ⚠️; PvP joiner ❌; Solo march —; Arena / Conquest —
   MUST BUILD (Hero Roulette). Excellent Bear Hunt hero, with value through Gen 7. F2P: the offensive cavalry to build from Hero Roulette.
 Eric — Gen 3, Infantry, SSR, Combat
   Bear Hunt rally lead ❌; Bear Hunt joiner ❌; PvP rally lead ❌; Garrison lead ✅; PvP joiner ✅; Solo march —; Arena / Conquest —
   All three expedition skills defend (Health +25%, damage taken −20% twice); defensive Widget: a pure garrison lead. Joiner skill: enemy Attack −20% — useful in garrisons and PvP rallies, no use against the Bear Hunt.
 Jaeger — Gen 3, Archer, SSR, Combat
-  Bear Hunt rally lead ⚠️; Bear Hunt joiner ⚠️; PvP rally lead ⚠️; Garrison lead ✅; PvP joiner ⚠️; Solo march —; Arena / Conquest —
-  Defensive archer: enemy Lethality −20% (chance), more Health, chance to deal more damage. Defensive Widget: the archer garrison lead, better than Saul. Joiner skill is chance-based.
+  Bear Hunt rally lead ⚠️; Bear Hunt joiner ❌; PvP rally lead ⚠️; Garrison lead ✅; PvP joiner ❌; Solo march —; Arena / Conquest —
+  Defensive archer: enemy Lethality −20% (chance), more Health, chance to deal more damage. Defensive Widget: the archer garrison lead, better than Saul.
 Margot — Gen 4, Cavalry, SSR, Combat
   Bear Hunt rally lead ⚠️; Bear Hunt joiner ✅; PvP rally lead ⚠️; Garrison lead ✅; PvP joiner ✅; Solo march —; Arena / Conquest —
   Joiner skill: the whole rally gets +25% Attack — one of the best joiners for Bear Hunt and PvP. Her other skills deal damage, but her Widget is the defensive kind, so as a leader she fits garrisons better than rallies.
@@ -766,11 +766,11 @@ Alcar — Gen 4, Infantry, SSR, Combat
   Bear Hunt rally lead ❌; Bear Hunt joiner ❌; PvP rally lead ⚠️; Garrison lead ✅; PvP joiner ⚠️; Solo march —; Arena / Conquest —
   Turns infantry into damage dealers (infantry damage up to +100%) and cuts the damage infantry and archers take. Defensive Widget: a strong Garrison lead. The joiner skill only cuts damage now and then — no use in Bear Hunt.
 Rosa — Gen 4, Archer, SSR, Combat
-  Bear Hunt rally lead ✅; Bear Hunt joiner ⚠️; PvP rally lead ✅; Garrison lead ⚠️; PvP joiner ⚠️; Solo march —; Arena / Conquest —
-  Archer Attack +30% (always on) plus a 40% chance of +50% damage — a good Bear Hunt archer leader. Offensive Widget: made for rally lead. Her joiner skill is chance-based.
+  Bear Hunt rally lead ✅; Bear Hunt joiner ❌; PvP rally lead ✅; Garrison lead ⚠️; PvP joiner ❌; Solo march —; Arena / Conquest —
+  Archer Attack +30% (always on) plus a 40% chance of +50% damage — a good Bear Hunt archer leader. Offensive Widget: made for rally lead.
 Long Fei — Gen 5, Infantry, SSR, Combat
-  Bear Hunt rally lead ❌; Bear Hunt joiner ❌; PvP rally lead ⚠️; Garrison lead ✅; PvP joiner ⚠️; Solo march —; Arena / Conquest —
-  Defense +25% for everyone and a chance of double damage: a front-line infantry. Defensive Widget: a Garrison lead. His joiner skill is a chance to cut damage — no use in Bear Hunt.
+  Bear Hunt rally lead ❌; Bear Hunt joiner ❌; PvP rally lead ⚠️; Garrison lead ✅; PvP joiner ❌; Solo march —; Arena / Conquest —
+  Defense +25% for everyone and a chance of double damage: a front-line infantry. Defensive Widget: a Garrison lead.
 Thrud — Gen 5, Cavalry, SSR, Combat
   Bear Hunt rally lead ✅; Bear Hunt joiner ⚠️; PvP rally lead ✅; Garrison lead ⚠️; PvP joiner ✅; Solo march —; Arena / Conquest —
   Her cavalry hits harder, and the whole army deals more damage and takes less. Offensive Widget: a rally leader. Hard to get (ranking events only).
@@ -781,8 +781,8 @@ Triton — Gen 6, Infantry, SSR, Combat
   Bear Hunt rally lead ❌; Bear Hunt joiner ❌; PvP rally lead ⚠️; Garrison lead ✅; PvP joiner ✅; Solo march —; Arena / Conquest —
   Defense +25%, hero skill damage +30% and more Health: a defensive infantry. Defensive Widget: a Garrison lead. His joiner skill (Defense) helps in PvP, not in Bear Hunt.
 Sophia — Gen 6, Cavalry, SSR, Combat
-  Bear Hunt rally lead ⚠️; Bear Hunt joiner ❌; PvP rally lead ✅; Garrison lead ⚠️; PvP joiner ⚠️; Solo march —; Arena / Conquest —
-  Fear combo: every 2 turns the target is feared and takes up to +200% cavalry damage and +75% from the whole army. A strong PvP rally lead. Not known yet if the Bear can be feared. Her joiner skill only cuts damage by chance.
+  Bear Hunt rally lead ⚠️; Bear Hunt joiner ❌; PvP rally lead ✅; Garrison lead ⚠️; PvP joiner ❌; Solo march —; Arena / Conquest —
+  Fear combo: every 2 turns the target is feared and takes up to +200% cavalry damage and +75% from the whole army. A strong PvP rally lead. Not known yet if the Bear can be feared.
 Yang — Gen 6, Archer, SSR, Combat
   Bear Hunt rally lead ✅; Bear Hunt joiner ✅; PvP rally lead ✅; Garrison lead ⚠️; PvP joiner ✅; Solo march —; Arena / Conquest —
   All three Expedition skills deal damage. Joiner skill: the whole rally gets an extra hit every 4 turns. Offensive Widget: an archer rally lead for Bear Hunt and PvP.
@@ -799,8 +799,8 @@ Diego — Gen 8, Infantry, SSR, Combat
   Bear Hunt rally lead ⚠️; Bear Hunt joiner ❌; PvP rally lead ⚠️; Garrison lead ✅; PvP joiner ✅; Solo march —; Arena / Conquest —
   Mixes defense (Defense + Health) with damage (a chance of +50%, Lethality +25%). Defensive Widget: a strong Garrison lead. His joiner skill (Defense + Health) helps only in PvP.
 Liz — Gen 8, Cavalry, SSR, Combat
-  Bear Hunt rally lead ⚠️; Bear Hunt joiner ⚠️; PvP rally lead ⚠️; Garrison lead ✅; PvP joiner ⚠️; Solo march —; Arena / Conquest —
-  A chance of +50% Lethality for the whole army, Health +25% and big chance-based cavalry hits. Defensive Widget: fits Garrison lead best. Her joiner skill is chance-based.
+  Bear Hunt rally lead ⚠️; Bear Hunt joiner ❌; PvP rally lead ⚠️; Garrison lead ✅; PvP joiner ❌; Solo march —; Arena / Conquest —
+  A chance of +50% Lethality for the whole army, Health +25% and big chance-based cavalry hits. Defensive Widget: fits Garrison lead best.
 Luna — Gen 8, Archer, SSR, Combat
   Bear Hunt rally lead ✅; Bear Hunt joiner ✅; PvP rally lead ✅; Garrison lead ⚠️; PvP joiner ✅; Solo march —; Arena / Conquest —
   Joiner skill: the whole rally gets +25% Attack. Her archers deal +50% on every hit, always on. Offensive Widget: the top Bear Hunt archer leader.

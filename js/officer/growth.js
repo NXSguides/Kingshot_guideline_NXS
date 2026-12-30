@@ -411,7 +411,7 @@ function suHtml(L) {
     ${SU_ROWS.map(([k, fixed, chance]) => `<div class="gr-sub"><h4 class="gr-h4">${esc(L.suR[k])}</h4>${chance.length ? `<div class="gr-sul">${esc(L.suH[1])}</div>` : ""}<div class="gr-chips">${fixed.filter(([id]) => hrIn(id)).map(([id, p, w]) => c(id, p, w)).join("")}</div>${chance.length ? `<div class="gr-sul">${esc(L.suH[2])}</div><div class="gr-chips">${chance.filter(hrIn).map((id) => c(id)).join("")}</div>` : ""}</div>`).join("")}
     ${grDet(`${ul(L.suRules)}
     <h4 class="gr-h4">${esc(L.spT)}</h4>
-    <div class="gr-sp">${SU_SPECIAL.map((id) => `<div class="gr-spr"><span class="gr-pic"><img src="figures/heroes/hero_${id}.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></span><div><b dir="auto">${esc(hname(id))}</b><div dir="auto">${esc(L.sp[id])}</div></div></div>`).join("")}</div>
+    <div class="gr-sp">${SU_SPECIAL.map((id) => `<div class="gr-spr"><span class="gr-pic"><img src="figures/heroes/hero_${id}.webp" alt="" loading="lazy" onerror="this.style.visibility='hidden'"></span><div><b dir="auto">${esc(hname(id))}</b><div dir="auto">${esc(GR_PUB && id === "zoe" ? noChance(L.sp[id]) : L.sp[id])}</div></div></div>`).join("")}</div>
     <div class="muted" style="font-size:12.5px;margin-top:8px">💡 ${esc(L.greenNote)}</div>`)}</div>`;
 }
 /* heroes for each side: [id, Widget stat in rallies / garrisons, how to get] — claude/kingshot-attack-vs-defense.md */
@@ -472,7 +472,8 @@ const RD = {
 };
 /* the public page (research.html, members): no "not known" lines, no link to the officer 💎 tab, and no Migrant Score line (its numbers come from the private source) */
 const GR_PUB = typeof window !== "undefined" && typeof window.RESEARCH_MERGE === "function";
-if (GR_PUB) SU_ROWS.forEach((r) => { r[2] = r[2].filter((id) => id !== "marlin"); });   // members' page: one joiner left out, hard to coordinate (Sherry 2026-12-30)
+if (GR_PUB) SU_ROWS.forEach((r) => { r[2] = []; });   // members' page: no chance-based joiners, hard to coordinate (Sherry 2026-12-30)
+const noChance = (x) => (/ ถ้าเป็นผู้เข้าร่วม/.test(x) ? x.replace(/ ถ้าเป็นผู้เข้าร่วม.*$/, "") : x.replace(/([.。；;])\s*[^.。；;]+[.。]?$/, (m, c) => (/[；。]/.test(c) ? "。" : ".")));   // drops the last sentence
 function rdHtml() {
   const R = RD[lang] || RD.en;
   return `<div class="card gr-rd" id="gr_road"><h3>${esc(R.t)}</h3><p class="gr-rule">${esc(R.p)}</p>
@@ -529,7 +530,7 @@ function renderHr() {
     ${cmpHtml(L)}
     <div class="card"><h3>${esc(L.gjT)}</h3>
       <div class="gr-tw"><table class="gr-cmp gr-gj"><thead><tr>${L.gjH.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
-      <tbody>${GJ.map(([c, d]) => `<tr><td><div class="gr-chips">${c.map(([id, n]) => chip([id, "", ""]).replace('<span class="gr-pic">', `<span class="gr-pic">${n > 1 ? `<b class="gr-n">×${n}</b>` : ""}`)).join("")}</div></td><td class="gr-gjv">${d ? `−${d}%` : `✅ ${esc(L.gjBest)}`}</td></tr>`).join("")}</tbody></table></div>${grDet(ul(L.gjRules))}</div>
+      <tbody>${GJ.map(([c, d]) => `<tr><td><div class="gr-chips">${c.map(([id, n]) => chip([id, "", ""]).replace('<span class="gr-pic">', `<span class="gr-pic">${n > 1 ? `<b class="gr-n">×${n}</b>` : ""}`)).join("")}</div></td><td class="gr-gjv">${d ? `−${d}%` : `✅ ${esc(L.gjBest)}`}</td></tr>`).join("")}</tbody></table></div>${grDet(ul(GR_PUB ? L.gjRules.slice(0, 3) : L.gjRules))}</div>
     ${suHtml(L)}
     ${g4Html(L)}
     ${OFFICER.vidCard("hr", lang)}
