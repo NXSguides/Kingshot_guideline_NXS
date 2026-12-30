@@ -46,6 +46,7 @@ const html = `<!doctype html>
 ${PUBLIC.map(([id]) => sec(id)).join("\n")}
 </div>
 <script src="data/research-i18n.js"></script>
+<script src="js/dragscroll.js"></script>
 <script>
 (function () {
   const PUBLIC = ${JSON.stringify(PUBLIC)};
