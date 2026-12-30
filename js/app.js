@@ -359,12 +359,11 @@ const ul = (items) =>
 
 /* the small video window of the tip cards; nothing is loaded from YouTube before a ▶ is tapped */
 function openClip(btn) {
-  const { yt, src, s, e, t: title } = btn.dataset;
+  const { yt, s, e, t: title } = btn.dataset;
   const d = document.createElement("dialog"); d.className = "clip-dlg";
-  const link = yt ? `https://www.youtube.com/watch?v=${yt}&t=${s}s` : "";
+  const link = `https://www.youtube.com/watch?v=${yt}&t=${s}s`;
   d.innerHTML = `<div class="clip-h"><b dir="auto"></b><button type="button" class="clip-x" aria-label="✕">✕</button></div>`
-    + (yt ? `<div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?start=${s}&end=${e}&autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="clip-yt" href="${link}" target="_blank" rel="noopener">YouTube ↗</a>`
-      : `<video controls autoplay playsinline src="${escapeHtml(src)}"></video>`);
+    + `<div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?start=${s}&end=${e}&autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="clip-yt" href="${link}" target="_blank" rel="noopener">YouTube ↗</a>`;
   d.querySelector("b").textContent = title; const f = d.querySelector("iframe"); if (f) f.title = title;
   d.querySelector(".clip-x").onclick = () => d.close();
   d.addEventListener("click", (ev) => { if (ev.target === d) d.close(); });
@@ -610,12 +609,9 @@ const BLOCKS = {
   /* a closed box: the title shows, the blocks inside open on tap (details that most readers don't need yet) */
   fold: (b, g) => `<details class="fold"${b.id ? ` id="sec-${escapeHtml(b.id)}"` : ""}><summary>${rich(b.title)}</summary><div class="fold-body">${(b.blocks || []).map((x) => (BLOCKS[x.type] || (() => ""))(x, g)).join("")}</div></details>`,
   img: (b) => `<img class="fig" src="${escapeHtml(b.src)}" alt="${escapeHtml(b.alt || "")}" loading="lazy">`,
-  /* 🎬 tip cards: each ▶ opens the clip in a small window, from its start second to its end second */
-  clips: (b) => `<div class="clip-grid">${(b.items || []).map((c) => `<div class="clip-card"><b class="clip-t"><span class="emoji">${c.e}</span> <span dir="auto">${rich(c.t)}</span></b>${c.p ? `<p dir="auto">${rich(c.p)}</p>` : ""}
-    <div class="clip-v">${(c.v || []).map((v) => { const n = v.len || v.e - v.s; return `<button type="button" class="clip-btn" onclick="openClip(this)" data-yt="${v.yt || ""}" data-src="${v.src || ""}" data-s="${v.s || 0}" data-e="${v.e || 0}" data-t="${escapeHtml(c.t)}">▶ <span dir="ltr">${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}</span><small dir="auto">${v.al ? "🔊 " + escapeHtml(v.al) + " · " : ""}${escapeHtml(v.by)}</small></button>`; }).join("")}</div></div>`).join("")}</div>`,
-  /* 📷 the same tips in pictures: title, short text, then numbered steps */
-  tipsteps: (b) => (b.items || []).map((c) => `<div class="tip-s"><h4 class="tip-t"><span class="emoji">${c.e}</span> <span dir="auto">${rich(c.t)}</span></h4><p dir="auto">${rich(c.p)}</p>${(c.s || []).length ? `
-    <ol class="tip-grid">${c.s.map((x, i) => `<li><img src="${x.img}" alt="" loading="lazy"><span dir="auto"><b>${i + 1}</b> ${rich(x.p)}</span></li>`).join("")}</ol><small class="tip-by" dir="ltr">📷 ${escapeHtml(c.by)} · YouTube</small>` : ""}</div>`).join(""),
+  /* 🎬 battle tips: each one folds open — ▶ (a small window that plays the clip from its start to its end second), the text, the steps in pictures */
+  tips: (b) => (b.items || []).map((c) => `<details class="tip-s"><summary><span class="emoji">${c.e}</span><span class="tip-t" dir="auto">${rich(c.t)}</span></summary><div class="tip-b">${(c.v || []).map((v) => { const n = v.e - v.s; return `<button type="button" class="clip-btn" onclick="openClip(this)" data-yt="${v.yt}" data-s="${v.s}" data-e="${v.e}" data-t="${escapeHtml(c.t)}">▶ <span dir="ltr">${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}</span><small dir="auto">${escapeHtml(v.by)}</small></button>`; }).join("")}<p dir="auto">${rich(c.p)}</p>${(c.s || []).length ? `
+    <ol class="tip-grid">${c.s.map((x, i) => `<li><img src="${x.img}" alt="" loading="lazy"><span dir="auto"><b>${i + 1}</b> ${rich(x.p)}</span></li>`).join("")}</ol><small class="tip-by" dir="ltr">📷 ${escapeHtml(c.by)} · YouTube</small>` : ""}</div></details>`).join(""),
   video: (b) => {
     const cap = b.caption ? `<p class="legend">${rich(b.caption)}</p>` : "";
     const yt = b.url ? youtubeId(b.url) : null;
