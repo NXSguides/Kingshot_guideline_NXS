@@ -1095,18 +1095,15 @@ function renderGuideRow() {
     html += `<button type="button" class="guide-chip guide-group-btn${here ? " active" : ""}${isOpen ? " open" : ""}" onclick="toggleGuideGroup('${id}')" aria-expanded="${isOpen}">
       <span class="emoji">${grp.emoji}</span><span dir="auto">${escapeHtml(t(grp.name))}</span>
       <span class="gg-n">(${members[id].length})</span>${cur}<span class="gg-arrow">${isOpen ? "▴" : "▾"}</span></button>`;
+    if (isOpen) html += `<div class="guide-group-panel">${members[id].map(guideChipHtml).join("")}</div>`;   // right under its own button (2026-12-30: on a phone it used to open below all the groups, far from the one tapped)
   }
   { const isOpen = openGuideGroup === "research", here = RESEARCH_MENU.some((p) => "research-" + p.r === currentGuide);
     const cur = here && !isOpen ? `<span class="gg-cur"> · ${GUIDES[currentGuide].emoji} <span dir="auto">${escapeHtml(t(GUIDES[currentGuide].name))}</span></span>` : "";
     html += `<button type="button" id="ggResearch" class="guide-chip guide-group-btn${here ? " active" : ""}${isOpen ? " open" : ""}" onclick="toggleGuideGroup('research')" aria-expanded="${isOpen}">
       <span class="emoji">${RESEARCH_GROUP.emoji}</span><span dir="auto">${escapeHtml(t(RESEARCH_GROUP.name))}</span>
-      <span class="gg-n">(${RESEARCH_MENU.length})</span>${cur}<span class="gg-arrow">${isOpen ? "▴" : "▾"}</span></button>`; }
+      <span class="gg-n">(${RESEARCH_MENU.length})</span>${cur}<span class="gg-arrow">${isOpen ? "▴" : "▾"}</span></button>`;
+    if (isOpen) html += `<div class="guide-group-panel">${RESEARCH_MENU.map((p) => guideChipHtml("research-" + p.r)).join("")}</div>`; }
   html += `</div>`;
-  if (openGuideGroup === "research") {
-    html += `<div class="guide-group-panel">${RESEARCH_MENU.map((p) => guideChipHtml("research-" + p.r)).join("")}</div>`;
-  } else if (openGuideGroup && members[openGuideGroup].length) {
-    html += `<div class="guide-group-panel">${members[openGuideGroup].map(guideChipHtml).join("")}</div>`;
-  }
   row.innerHTML = html;
 
   if (!document.getElementById("guideGroupStyle")) {
@@ -1120,7 +1117,8 @@ function renderGuideRow() {
       .guide-group-btn .gg-n{opacity:.6;font-weight:400}
       .guide-group-btn .gg-cur{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
       .guide-group-btn .gg-arrow{margin-inline-start:2px}
-      .guide-group-panel{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding:10px;border:1px dashed var(--rule);border-radius:12px}
+      .guide-group-panel{display:flex;flex-wrap:wrap;gap:8px;flex:0 0 100%;box-sizing:border-box;padding:10px;border:1px dashed var(--rule);border-radius:12px}
+      @media (min-width:760px){.guide-group-panel{order:9}}
     `;
     document.head.appendChild(st);
   }
