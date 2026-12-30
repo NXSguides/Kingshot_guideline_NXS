@@ -639,7 +639,7 @@ Grosse amélioration par rapport à Howard.
 Marlin: Remplace Saul.
 GEN 3
 Petra — À DÉVELOPPER ABSOLUMENT (Roulette)
-Excellent héros pour la Chasse à l'Ours, avec une valeur qui dure jusqu'à la Gen 7.
+Excellent héros pour la Chasse à l'Ours, avec une valeur qui dure jusqu'à la Gen 6.
 Éric & Jaeger: À ignorer sauf si vous vous concentrez sur le PvP/la défense de garnison.
 GEN 4
 Rosa — À DÉVELOPPER (Roulette)
@@ -673,7 +673,7 @@ Joueurs F2P : Concentrez-vous sur Zoé (tank d'infanterie), Jabel (cavalerie) et
 Joueurs P2W : Priorisez Amadeus (VIP 7+) et Hilde pour un impact maximal
 
 ### GUIDE #hero-cards — Fiches des héros (Gén 1–8)
-Une fiche par héros : à quoi sert chacun. Les notes viennent du chat en jeu « Heroes Guide », sauvé par la propriétaire du site juste avant sa disparition. Utilisez les filtres pour trouver, par exemple, les meilleurs participants pour Chasse à l'Ours. Les Gén 4–8 sont notées par nous selon les compétences d'expédition et le type de Composant (offensif ou défensif) ; marche solo et Arène ne sont pas encore notées.
+Une fiche par héros : à quoi il sert. Avec les filtres, trouve par exemple les meilleurs participants pour Chasse à l'Ours. Jusqu'à la Gén 3, les notes viennent surtout du chat « Heroes Guide » du jeu ; dès la Gén 4, elles suivent les compétences, le type de Composant et les listes de testeurs.
 [parent] f2p-heroes
 Olive — Gén 1, Archer, R, Croissance
   Chasse à l'Ours : Capitaine de Ralliement ❌; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ❌; Chef de garnison ❌; PvP : participant ❌; Marche solo ❌; Arène / Conquête ✅
@@ -708,7 +708,7 @@ Gordon — Gén 1, Cavalerie, SR, Combat
   Participant pour le PvP d'alliance, surtout les garnisons : sa compétence de participant Santé +25% bat les réductions de dégâts de 20%. Jouable en début de Conquête et d'Arène comme « troisième tank » en dernière ligne — ses stats de cavalerie le font tomber avant que son soin lent n'agisse.
   "Toute grande défense commence par un repas équilibré."
 Howard — Gén 1, Infanterie, SR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ❌; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ✅; Chef de garnison ❌; PvP : participant ✅; Marche solo ❌; Arène / Conquête ✅
+  Chasse à l'Ours : Capitaine de Ralliement ⚠️; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ✅; Chef de garnison ❌; PvP : participant ✅; Marche solo ❌; Arène / Conquête ✅
   Le héros d'infanterie F2P incontournable du début, en expédition comme en arène. Votre principal héros de ralliement d'infanterie jusqu'à Zoé en Gén 2 (F2P). Bon participant PvP, mais souvent surestimé. Reste utile en Conquête pendant plusieurs générations, car l'infanterie F2P est rare.
   "Sa fiche de poste était courte : survivre."
 Amane — Gén 1, Archer, SR, Croissance
@@ -724,7 +724,7 @@ Yeonwoo — Gén 1, Archer, SR, Croissance
   Superbe bonus de vitesse de Recherche : +15% (additif) — une priorité en début de partie. Compétence de participant Létalité +25% : excellente pour Chasse à l'Ours et les ralliements PvP. Combinez ses 25% de létalité avec les 25% d'attaque de Amane. Dégâts de zone en début de Conquête et d'Arène pour les F2P.
   "Enfin la preuve que les joueurs F2P ont droit à de belles choses… parfois…"
 Jabel — Gén 1, Cavalerie, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ✅; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ✅; Chef de garnison ✅; PvP : participant ❌; Marche solo ✅; Arène / Conquête ✅
+  Chasse à l'Ours : Capitaine de Ralliement ✅; PvP : Capitaine de Ralliement ✅; Chef de garnison ✅; Marche solo ✅; Arène / Conquête ✅
   La cavalerie du début préférée de tous, et la seule vraie héroïne mythique F2P de la Gén 1. Meilleure cavalerie du début, pour les F2P comme pour les payants. Excelle en garnison défensive et mène aussi l'attaque en Gén 1. Excellents dégâts de zone en début de Conquête et d'Arène.
   "Elle n'était pas trop forte. Elle est juste arrivée la première sur le champ de bataille."
 Saul — Gén 1, Archer, SSR, Croissance
@@ -736,73 +736,73 @@ Amadeus — Gén 1, Infanterie, SSR, Combat
   Pay-to-win à l'extrême : bonus global permanent (Santé et Létalité) selon son niveau d'étoiles. Capitaine de Ralliement incontesté pour Chasse à l'Ours, toutes générations de héros confondues jusqu'ici. Excellent participant d'expédition, mais vous l'utiliserez presque toujours comme Capitaine de Ralliement. Remplacé par Zoé (Gén 2) en garnison ; tient le ralliement offensif jusqu'en Gén 4/5. Dans les meilleures équipes d'arène jusqu'en Gén 4 ou 5 — placez-le en dernière ligne.
   "À l'époque, le champ de bataille était simple : qui avait Amadeus gagnait."
 Helga — Gén 1, Infanterie, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ✅; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ✅; Chef de garnison ❌; PvP : participant ❌; Marche solo ✅; Arène / Conquête ✅
+  Chasse à l'Ours : Capitaine de Ralliement ✅; PvP : Capitaine de Ralliement ✅; Chef de garnison ❌; Marche solo ✅; Arène / Conquête ✅
   Héroïne pay-to-win à court terme : bonus global permanent (Attaque et Défense) selon son niveau d'étoiles. N°2 des Capitaines de Ralliement d'infanterie pour Chasse à l'Ours, toutes générations confondues (derrière Amadeus) — moins chère, mais décroche plus tôt. Dans toutes les meilleures équipes d'arène en Gén 1, disparue en Gén 3. Tank de première ligne du début ; son étourdissement peut sauter les ultimes ennemis.
   "Pendant quelques jours, Helga fut un symbole de richesse et de pouvoir. Puis vint Amadeus."
 Zoé — Gén 2, Infanterie, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ❌; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ✅; Chef de garnison ✅; PvP : participant ❌; Marche solo ✅; Arène / Conquête ✅
-  La première héroïne d'infanterie mythique accessible aux F2P. Montée à fond, elle bat Amadeus en garnison défensive grâce à son type de Composant. Sa 1re compétence d'expédition ne marche pas sur l'Ours (ni en participante, ni en Capitaine de Ralliement). Dans les meilleures équipes d'arène en Gén 2 et 3 — généralement tank en première ligne.
+  Chasse à l'Ours : Capitaine de Ralliement ⚠️; PvP : Capitaine de Ralliement ✅; Chef de garnison ✅; Marche solo ✅; Arène / Conquête ✅
+  La première héroïne d'infanterie mythique accessible aux F2P. Montée à fond, elle bat Amadeus en garnison défensive grâce à son type de Composant. Sa 1re compétence d'expédition ne marche pas sur l'Ours. Dans les meilleures équipes d'arène en Gén 2 et 3 — généralement tank en première ligne.
   "Le royaume a acclamé l'arrivée de Zoe… surtout les plus pauvres."
 Hilde — Gén 2, Cavalerie, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ❌; Chasse à l'Ours : participant ⚠️; PvP : Capitaine de Ralliement ❌; Chef de garnison ✅; PvP : participant ✅; Marche solo ✅; Arène / Conquête ✅
+  Chasse à l'Ours : Capitaine de Ralliement ❌; Chasse à l'Ours : participant ⚠️; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; PvP : participant ✅; Marche solo ✅; Arène / Conquête ✅
   Cavalerie défensive : un peu mieux que Jabel en chef de garnison (Composant défensif), mais bien plus dure à monter. Solides compétences d'expédition pour les marches solo PvP (toutes à 25% de valeur effective). Participante correcte pour Chasse à l'Ours — mais ne lui laissez pas la place d'un meilleur héros. Superbe en Arène, jusqu'au passage aux stats défensives en Gén 3.
 Marlin — Gén 2, Archer, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ✅; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ✅; Chef de garnison ❌; PvP : participant ❌; Marche solo ✅; Arène / Conquête ✅
+  Chasse à l'Ours : Capitaine de Ralliement ✅; PvP : Capitaine de Ralliement ✅; Chef de garnison ❌; Marche solo ✅; Arène / Conquête ✅
   Le premier vrai archer de ralliement offensif. Passer à lui augmentera nettement votre score à Chasse à l'Ours. Superbe en dégâts de zone et en contrôle de foule en Arène et en Conquête.
   "Marlin visait étonnamment bien, vu la quantité de rhum qu'il transportait."
 Petra — Gén 3, Cavalerie, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ✅; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; PvP : participant ❌; Marche solo —; Arène / Conquête —
-  À MONTER ABSOLUMENT (Roulette des Héros). Excellente héroïne pour Chasse à l'Ours, utile jusqu'en Gén 7. F2P : la cavalerie offensive à monter via Roulette des Héros.
+  Chasse à l'Ours : Capitaine de Ralliement ✅; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; Marche solo ✅; Arène / Conquête ✅
+  À MONTER ABSOLUMENT (Roulette des Héros). Excellente héroïne pour Chasse à l'Ours, utile jusqu'en Gén 6. F2P : la cavalerie offensive à monter via Roulette des Héros.
 Éric — Gén 3, Infanterie, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ❌; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ❌; Chef de garnison ✅; PvP : participant ✅; Marche solo —; Arène / Conquête —
-  Ses trois compétences d'expédition sont défensives (Santé +25%, dégâts subis −20% deux fois) ; Composant défensif : un pur chef de garnison. Compétence de participant : Attaque ennemie −20% — utile en garnison et en ralliement PvP, inutile contre Chasse à l'Ours.
+  Chasse à l'Ours : Capitaine de Ralliement ❌; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ❌; Chef de garnison ✅; PvP : participant ✅; Marche solo ✅; Arène / Conquête ✅
+  Ses trois compétences d'expédition sont défensives (Attaque ennemie −20%, dégâts subis −20%, Santé +25%) ; Composant défensif : un pur chef de garnison. Compétence de participant : Attaque ennemie −20% — utile en garnison et en ralliement PvP, inutile contre Chasse à l'Ours.
 Jaeger — Gén 3, Archer, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ⚠️; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; PvP : participant ❌; Marche solo —; Arène / Conquête —
-  Archer défensif : Létalité ennemie −20% (chance), plus de Santé, chance d'infliger plus de dégâts. Composant défensif : le chef de garnison archer, meilleur que Saul.
+  Chasse à l'Ours : Capitaine de Ralliement ⚠️; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; Marche solo ✅; Arène / Conquête ✅
+  Archer défensif : 20% de chance de réduire la Létalité ennemie de 50% pendant 2 tours, Santé +25%, chance d'infliger plus de dégâts. Composant défensif : le chef de garnison archer, meilleur que Saul.
 Margot — Gén 4, Cavalerie, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ⚠️; Chasse à l'Ours : participant ✅; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; PvP : participant ✅; Marche solo —; Arène / Conquête —
-  Compétence de participant : tout le ralliement gagne +25% d'Attaque — l'une des meilleures pour Chasse à l'Ours et le PvP. Ses autres compétences font des dégâts, mais son Composant est défensif : comme cheffe, elle convient mieux aux garnisons qu'aux ralliements.
+  Chasse à l'Ours : Capitaine de Ralliement ⚠️; Chasse à l'Ours : participant ✅; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; PvP : participant ✅; Marche solo ✅; Arène / Conquête ✅
+  Compétence de participant : tout le ralliement gagne +25% d'Attaque — l'une des meilleures pour Chasse à l'Ours et le PvP. Ses autres compétences : 20% de chance d'esquiver les attaques normales, et des attaques de cavalerie en plus. Son Composant est défensif : comme cheffe, elle convient mieux aux garnisons qu'aux ralliements.
 Alcar — Gén 4, Infanterie, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ❌; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; PvP : participant ⚠️; Marche solo —; Arène / Conquête —
+  Chasse à l'Ours : Capitaine de Ralliement ⚠️; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; PvP : participant ⚠️; Marche solo ✅; Arène / Conquête ✅
   Transforme l'infanterie en attaquants (dégâts d'infanterie jusqu'à +100%) et réduit les dégâts subis par l'infanterie et les archers. Composant défensif : un très bon chef de garnison. Sa compétence de participant ne réduit les dégâts que de temps en temps — inutile pour Chasse à l'Ours.
 Rosa — Gén 4, Archer, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ✅; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; PvP : participant ❌; Marche solo —; Arène / Conquête —
+  Chasse à l'Ours : Capitaine de Ralliement ✅; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; Marche solo ✅; Arène / Conquête ✅
   Attaque des archers +30% (permanent) et 40% de chance de +50% de dégâts — une bonne cheffe archère pour Chasse à l'Ours. Composant offensif : faite pour mener les ralliements.
 Long Fei — Gén 5, Infanterie, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ❌; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; PvP : participant ❌; Marche solo —; Arène / Conquête —
+  Chasse à l'Ours : Capitaine de Ralliement ❌; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; Marche solo ✅; Arène / Conquête ✅
   Défense +25% pour tous et une chance de dégâts doublés : une infanterie de première ligne. Composant défensif : chef de garnison.
 Thrud — Gén 5, Cavalerie, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ✅; Chasse à l'Ours : participant ⚠️; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; PvP : participant ✅; Marche solo —; Arène / Conquête —
+  Chasse à l'Ours : Capitaine de Ralliement ⚠️; Chasse à l'Ours : participant ⚠️; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; PvP : participant ⚠️; Marche solo ✅; Arène / Conquête ✅
   Sa cavalerie frappe plus fort, et toute l'armée inflige plus de dégâts et en subit moins. Composant offensif : cheffe de ralliement. Difficile à obtenir (événements de classement seulement).
 Viviane — Gén 5, Archer, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ✅; Chasse à l'Ours : participant ✅; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; PvP : participant ✅; Marche solo —; Arène / Conquête —
-  Ses trois compétences d'expédition font des dégâts. Compétence de participant : les ennemis subissent +25% de dégâts, toujours (sans hasard). Composant offensif : la meilleure archère pour Chasse à l'Ours et les ralliements PvP jusqu'à la Gén 5.
+  Chasse à l'Ours : Capitaine de Ralliement ❌; Chasse à l'Ours : participant ✅; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; PvP : participant ✅; Marche solo ✅; Arène / Conquête ✅
+  Ses trois compétences d'expédition font des dégâts. Compétence de participant : les ennemis subissent +25% de dégâts, toujours (sans hasard). Composant défensif : cheffe de garnison archère. Pour Chasse à l'Ours et les ralliements d'attaque, Rosa est devant elle.
 Triton — Gén 6, Infanterie, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ❌; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; PvP : participant ✅; Marche solo —; Arène / Conquête —
+  Chasse à l'Ours : Capitaine de Ralliement ❌; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; PvP : participant ✅; Marche solo ✅; Arène / Conquête ✅
   Défense +25%, dégâts des compétences de héros +30% et plus de Santé : une infanterie défensive. Composant défensif : chef de garnison. Sa compétence de participant (Défense) aide en PvP, pas pour Chasse à l'Ours.
 Sophia — Gén 6, Cavalerie, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ⚠️; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; PvP : participant ❌; Marche solo —; Arène / Conquête —
-  Combo peur : tous les 2 tours la cible est apeurée et subit jusqu'à +200% de dégâts de cavalerie et +75% de toute l'armée. Très bonne cheffe de ralliement PvP. On ne sait pas encore si l'Ours peut être apeuré.
+  Chasse à l'Ours : Capitaine de Ralliement ❌; PvP : Capitaine de Ralliement ✅; Chef de garnison ✅; Marche solo ✅; Arène / Conquête ✅
+  Combo peur : tous les 2 tours la cible est apeurée et subit jusqu'à +200% de dégâts de cavalerie et +75% de toute l'armée. Composant défensif : cheffe de garnison, également forte en ralliement d'attaque PvP.
 Yang — Gén 6, Archer, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ✅; Chasse à l'Ours : participant ✅; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; PvP : participant ✅; Marche solo —; Arène / Conquête —
+  Chasse à l'Ours : Capitaine de Ralliement ✅; Chasse à l'Ours : participant ⚠️; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; PvP : participant ⚠️; Marche solo ✅; Arène / Conquête ✅
   Ses trois compétences d'expédition font des dégâts. Compétence de participant : un coup de plus pour tout le ralliement tous les 4 tours. Composant offensif : cheffe archère de ralliement pour Chasse à l'Ours et le PvP.
 Charles — Gén 7, Infanterie, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ❌; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ❌; Chef de garnison ✅; PvP : participant ✅; Marche solo —; Arène / Conquête —
+  Chasse à l'Ours : Capitaine de Ralliement ❌; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ❌; Chef de garnison ✅; PvP : participant ✅; Marche solo ✅; Arène / Conquête ✅
   Ses trois compétences d'expédition sont défensives, avec le plus gros bonus d'infanterie jusqu'à la Gén 7. Composant défensif : le meilleur chef de garnison d'infanterie de sa génération. Sa compétence de participant n'aide qu'en PvP.
 Ava — Gén 7, Cavalerie, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ✅; Chasse à l'Ours : participant ⚠️; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; PvP : participant ✅; Marche solo —; Arène / Conquête —
-  Baisse la Défense ennemie de 25%, fait subir +50% de dégâts de temps en temps et donne Létalité +25%. Composant offensif : cheffe de ralliement de cavalerie. On vérifie encore si la baisse de Défense marche sur l'Ours.
+  Chasse à l'Ours : Capitaine de Ralliement ✅; Chasse à l'Ours : participant ✅; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; PvP : participant ✅; Marche solo ✅; Arène / Conquête ✅
+  Baisse la Défense ennemie de 25%, fait subir +50% de dégâts de temps en temps et donne Létalité +25%. Composant offensif : dès la Gén 7, la capitaine de cavalerie pour Chasse à l'Ours et le PvP, devant Petra.
 Wee & Woo — Gén 7, Archer, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ✅; Chasse à l'Ours : participant ✅; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; PvP : participant ✅; Marche solo —; Arène / Conquête —
+  Chasse à l'Ours : Capitaine de Ralliement ✅; Chasse à l'Ours : participant ✅; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; PvP : participant ✅; Marche solo ✅; Arène / Conquête ✅
   Compétence de participant : Attaque +15% et Létalité +10%. +25% de dégâts contre l'infanterie — et les troupes de l'Ours sont toutes de l'infanterie. Excellents archers pour Chasse à l'Ours. Leur Composant est défensif : comme chefs de ralliement PvP, il leur manque une pièce.
 Diego — Gén 8, Infanterie, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ⚠️; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; PvP : participant ✅; Marche solo —; Arène / Conquête —
+  Chasse à l'Ours : Capitaine de Ralliement ⚠️; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; PvP : participant ✅; Marche solo ✅; Arène / Conquête ✅
   Mélange défense (Défense + Santé) et dégâts (chance de +50%, Létalité +25%). Composant défensif : un très bon chef de garnison. Sa compétence de participant (Défense + Santé) n'aide qu'en PvP.
 Liz — Gén 8, Cavalerie, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ⚠️; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; PvP : participant ❌; Marche solo —; Arène / Conquête —
+  Chasse à l'Ours : Capitaine de Ralliement ⚠️; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; Marche solo ✅; Arène / Conquête ✅
   Chance de +50% de Létalité pour toute l'armée, Santé +25% et gros coups de cavalerie au hasard. Composant défensif : idéale comme cheffe de garnison.
 Luna — Gén 8, Archer, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ✅; Chasse à l'Ours : participant ✅; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; PvP : participant ✅; Marche solo —; Arène / Conquête —
+  Chasse à l'Ours : Capitaine de Ralliement ✅; Chasse à l'Ours : participant ✅; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; PvP : participant ✅; Marche solo ✅; Arène / Conquête ✅
   Compétence de participant : tout le ralliement gagne +25% d'Attaque. Ses archers font +50% à chaque coup, toujours. Composant offensif : la meilleure cheffe archère pour Chasse à l'Ours.
 
 ### GUIDE #kvk — Guide de Préparation et Combat KvK

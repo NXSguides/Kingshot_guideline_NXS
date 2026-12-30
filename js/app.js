@@ -529,7 +529,7 @@ function heroCardsHtml() {
   const card = (h) => {
     const tx = h.t[currentLang] || h.t.en;
     const roles = h.r
-      ? `<ul class="hc-roles">${HC_ROLES.map((r) => `<li class="${f.role === r ? "hl" : ""}"><span>${rich(t(U.roles[r]))}</span><span class="hc-v">${hcVal(h.r[r])}</span></li>`).join("")}</ul>`
+      ? `<ul class="hc-roles">${HC_ROLES.filter((r) => h.r[r]).map((r) => `<li class="${f.role === r ? "hl" : ""}"><span>${rich(t(U.roles[r]))}</span><span class="hc-v">${hcVal(h.r[r])}</span></li>`).join("")}</ul>`
       : `<p class="hc-note">${escapeHtml(t(U.noRatings))}</p>`;
     return `<div class="hc-card">
       <div class="hc-art"><img src="figures/heroes/hero_${h.id}.webp" alt="${escapeHtml(term(h.id))}" loading="lazy" onerror="this.remove()">${h.rarity === "SSR" ? `<b class="hc-gen"><i>S</i>${h.gen}</b>` : ""}

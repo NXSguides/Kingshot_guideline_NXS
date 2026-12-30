@@ -207,7 +207,7 @@ const CHANCE = ["jabel", "helga", "zoe", "marlin", "jaeger", "petra", "rosa", "l
 if (PUB) {
   const keep = (id) => !CHANCE.includes(id), seat = SEATS.find((x) => x[0] === "bJoin");
   seat[1] = seat[1].map((a) => a.filter(keep));
-  [JB, JP, BJ_OK, PJ_OK].forEach((o) => CHANCE.forEach((id) => delete o[id]));
+  [JB, JP, BJ_OK, PJ_OK, BJ_NO, PJ_NO].forEach((o) => CHANCE.forEach((id) => delete o[id]));
   CHANCE.forEach((id) => { H[id].f = H[id].f.filter((k) => k !== "j5" && k !== "one"); });
   VS.forEach((v) => { v[1] = v[1].filter(([u, w]) => !(u === "J" && !keep(w))); });
   PAIR.ok = PAIR.ok.filter((r) => !r[3].some((x) => Array.isArray(x) && x[1] === "join" && !keep(x[0])));

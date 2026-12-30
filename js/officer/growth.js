@@ -179,7 +179,7 @@ const HC_H = {
   thrud: { t: "cav", g: 5, b: 444, dmg: [1.125], dmgT: { inf: 1.15, arc: 1.15, cav: 1.2 }, dr: [.125], drT: { inf: .15, arc: .15 }, w: ["rally", "leth"] },
   saul: { t: "arc", g: 1, b: 200, def_: .10, hp: .15, leth: .25, w: ["gar", "atk"] }, marlin: { t: "arc", g: 2, b: 240, dmg: [1.2, 1.25], dr: [.1], w: ["rally", "leth"] },
   jaeger: { t: "arc", g: 3, b: 290, dmg: [1.2], dr: [.18], hp: .25, w: ["gar", "hp"] }, rosa: { t: "arc", g: 4, b: 370, dmg: [1.2], dr: [.2], atkT: { arc: .30 }, w: ["rally", "leth"] },
-  vivian: { t: "arc", g: 5, b: 444, dmg: [1.25, 1.25], dmgT: { arc: 1.15 }, w: ["rally", "atk"] } };
+  vivian: { t: "arc", g: 5, b: 444, dmg: [1.25, 1.25], dmgT: { arc: 1.15 }, w: ["gar", "def_"] } };
 const HC_T = ["inf", "cav", "arc"], HC_BEAR = { inf: .02, cav: .23, arc: .75 }, HC_OFF = { inf: .2, cav: .4, arc: .4 }, HC_DEF = { inf: .85, cav: 0, arc: .15 };
 /* Widget level wl 0–10 (claude/kingshot-upgrade-efficiency.md): its troop Lethality + Health grow by max ÷ 10 every level (checked on Jabel, Zoe, Petra);
    its skill unlocks at +2 and levels up at +4, +6, +8, +10 (kingshotmastery.com widget guide, 2026-11-03); Lv1 = ⅓ of Lv5 (our screenshots), even steps between (assumed). */
@@ -416,8 +416,8 @@ function suHtml(L) {
 }
 /* heroes for each side: [id, Widget stat in rallies / garrisons, how to get] — claude/kingshot-attack-vs-defense.md */
 const SIDE = {
-  atk: { inf: [["amadeus", "atk", "paid"], ["helga", "leth", "paid"]], cav: [["petra", "atk", "roulette"], ["thrud", "leth", "heavy"]], arc: [["marlin", "leth"], ["rosa", "leth", "roulette"], ["vivian", ""]], seq: { arc: 1 } },
-  def: { inf: [["eric", "def"], ["alcar", "hp"], ["longfei", "atk", "roulette"], ["zoe", "atk", "roulette"]], cav: [["jabel", "leth", "free"], ["margot", ""], ["hilde", "hp"]], arc: [["jaeger", "hp"], ["saul", "atk", "roulette"]] },
+  atk: { inf: [["amadeus", "atk", "paid"], ["helga", "leth", "paid"]], cav: [["petra", "atk", "roulette"], ["thrud", "leth", "heavy"]], arc: [["marlin", "leth"], ["rosa", "leth", "roulette"]], seq: { arc: 1 } },
+  def: { inf: [["eric", "def"], ["alcar", "hp"], ["longfei", "atk", "roulette"], ["zoe", "atk", "roulette"]], cav: [["jabel", "leth", "free"], ["margot", ""], ["hilde", "hp"]], arc: [["jaeger", "hp"], ["saul", "atk", "roulette"], ["vivian", "def"]] },
 };
 const GENS = { amadeus: 1, helga: 1, jabel: 1, saul: 1, zoe: 2, hilde: 2, marlin: 2, eric: 3, petra: 3, jaeger: 3, alcar: 4, margot: 4, rosa: 4, longfei: 5, thrud: 5, vivian: 5 };
 const GJ = [[[["howard", 1], ["saul", 1], ["hilde", 1], ["chenko", 1]], 0], [[["gordon", 2], ["howard", 2]], 5], [[["chenko", 2], ["amane", 2]], 9], [[["gordon", 4]], 19]];
