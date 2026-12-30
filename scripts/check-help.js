@@ -44,6 +44,7 @@ const FEATURES = [
   ["Events: 🗓️ KvK sign-up — ≈ KvK points column", /the list also has a column "≈ KvK points" \(2026-12-25/, /ev51: "[^\n]*KvK points\\" column is roughly what each backpack is worth/],
   ["Events: 🗓️ KvK sign-up — 🏆 savings ranking", /🏆 Savings ranking\\?" \(2026-12-25/, /ev51: "[^\n]*🏆 Savings ranking lists who has saved the most/],
   ["Events: 🗓️ KvK sign-up — ➕ other items counted in KvK points", /the other items that give KvK points are entered too, under "➕ Other items"/, /ev51: "[^\n]*➕ Other items in each row takes the rest/],
+  ["Top row: ⏱️ rally timing", /⏱️ RALLY TIMING \(2026-12-30/, /{ s: "#rtBtn", k: "ev53" }/],
   ["Events: ✅ which buff works in which event", /✅ WHICH BUFF WORKS IN WHICH EVENT \(2026-12-25/, /{ s: "#bfCard > summary", k: "ev52" }/],
   ["🗓️ KvK sign-up: its own tab", /KVK SIGN-UP HAS ITS OWN TAB \(2026-12-27/, /kvk: "🗓️ KvK sign-up", /],
   ["Events: 🗓️ KvK sign-up — a row whose screenshots did not arrive is marked", /KVK SIGN-UP, PICTURES THAT DID NOT ARRIVE \(2026-12-27/, /ev51: "[^\n]*screenshots did not arrive/],
