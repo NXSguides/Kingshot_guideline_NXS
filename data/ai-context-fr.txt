@@ -39,7 +39,7 @@ Ne dépensez PAS de Provision d'Aventure pour Valora — les Provisions de voyag
 GARDEZ vos Provision d'Aventure pour Pan et Roman dans les Terres Perdues une fois découverts.
 Un expert s'installe dans votre village à 1 000 d'affinité.
 PRIORITÉ POUR LES F2P & PETITS PAYEURS
-Pan ➔ Valora ➔ Roman
+Pan ➔ Valora ➔ Wilson ➔ Roman
 1. Pan — l'expert économie (priorité absolue)
 Montez Pan au niv. 60.
 Talent : 5 Coffres de Réserve toutes les 120 min de collecte (max. 30 par jour) — Or Véritable, Gemmes et accélérateurs gratuits.
@@ -51,16 +51,29 @@ Montez-la au niv. 30 (Relation 3 / Connaissance 1).
 Compétence 2 Donner l'exemple : +5 × 100 EXP d'Amélioration par Chasse à l'Ours.
 Compétence 3 Attrait pour les armes : +5 Marteau de Forges par Chasse à l'Ours.
 🔗 Détails : https://kingshotoptimizer.com/masters/valora/
-3. Roman — passif d'Arène
+3. Wilson — récompenses des événements d'alliance
+Aucune compétence de combat : il augmente les récompenses des événements que tu joues déjà, et Décret commercial baisse les prix de Magasin (5% → 15%).
+La plupart des compétences donnent un 2e palier de récompense en plus au niv. 6 et un 3e au niv. 10.
+4. Roman — passif d'Arène
 Débloquez-le simplement (1 000 d'affinité) : son talent donne déjà 50 % de chances d'obtenir des Coffres d'Étoile de l'Arène en plus après chaque combat d'Arène (Fragment de Héross & Marteau de Forges) ; ce n'est qu'au niveau max que cela devient 100 % pour 3 coffres. Pas besoin d'investir beaucoup d'emblèmes d'expert au début.
 🔗 Détails : https://kingshotoptimizer.com/masters/roman/
+JUSQU'OÙ D'ABORD (F2P & PETITS PAYEURS)
+Expert | Compétence | Premier palier
+Pan | Fauconnier · L'art et la manière | Lv. 4
+Valora | Attrait pour les armes · Donner l'exemple | Lv. 3
+Wilson | Maître de la mobilisation · Propagande de championnat | Lv. 6
+Wilson | Prime viking | Lv. 3–4
+Roman | Le gagnant rafle tout · Favori du public | Lv. 3
+Guinevere | Efficacité décuplée | Lv. 7
+D'après des vidéos et sites de guides. Ensuite, termine Pan et Valora : ce sont les moins chers. Cassia coûte de loin le plus ; elle est pour ceux qui mènent des ralliements ou des garnisons.
 PRIORITÉ POUR LES GROS PAYEURS & LEADERS DE RALLIEMENT
-Valora ➔ Roman ➔ Pan
+Valora ➔ Cassia ➔ Roman ➔ Pan
 Valora : maximisez Avantage primitif et Danse de la chasse pour de gros scores au classement.
 Danse de la chasse (compétence 1) : quand vous lancez le ralliement contre l'Ours Enragé, la capacité de tout le ralliement augmente de +30 000 par niveau (niv. 10 : +300 000) — plus de troupes de vos membres peuvent y entrer.
 Avantage primitif (compétence 4) : capacité de votre propre escouade en participant à la Chasse à l'Ours +3 000 par niveau (niv. 10 : +30 000).
+Cassia : la seule dont les compétences servent dans chaque bataille que tu mènes. Monte d'abord Commando et Mobilisation inspirante au niv. 5–10 ; ensuite c'est très cher.
 Roman : Formateur de Champions et Unique souhait (+20 % d'attaque et de PV en combat d'Arène), Le gagnant rafle tout (+50 % de jetons d'arène quotidiens/hebdomadaires), Favori du public (3 articles en plus à -50 % dans l'Arène).
-Pan : à monter en second pour l'Or Véritable passif.
+Pan : pour du Or Véritable passif.
 ℹ️ La compétence 1 Danse de la chasse augmente la capacité de tout le ralliement que vous lancez. La compétence 4 Avantage primitif n'augmente que votre propre escouade — la capacité totale du ralliement dépend de celui qui le lance.
 💬 Voyage dans le royaume : récompenses des questions-réponses
 La liste ci-dessous est compilée à partir du site ci-dessus. Quand un événement apparaît, cherchez-le par sa couleur et son contenu : choisissez une couleur ou un personnage / mot-clé, puis touchez l'événement pour voir la meilleure option (✅).
@@ -265,6 +278,7 @@ Dans les cinq autres zones, les Explorateurs de l'Épreuve fournissent des solda
 🐻 Chasse à l'Ours — Charge Sauvage et Rugissement Intrépide fonctionnent dans le Ralliement que tu lances. Quand tu rejoins les autres, garde 90,000 troupes
 👑 Ralliement : seule la ⚔️ Compétence de l'Animal du lanceur du ralliement compte. Exception, Rugissement Intrépide : tu envoies aussi plus de troupes quand tu rejoins
 🛡️ Garnison : seuls les animaux du défenseur le plus fort comptent (réponse du support Kingshot citée dans une vidéo, pas testée par nous)
+🔱 Conflit Tri-Alliance : les compétences qui augmentent tes stats ou baissent celles de l'ennemi marchent ; troupes en plus, vitesse de marche et capacité de ralliement non (d'après une vidéo)
 📈 Jusqu'où monter chaque animal
 D'après des vidéos de guide, pour les joueurs qui dépensent peu. Les deux images montrent l'ordre après la compétence Niv. 4.
 Tous les animaux, petit à petit : Niv. 40 (compétence Niv. 4). Jusque-là, aucune médaille de promotion n'est nécessaire
@@ -663,7 +677,7 @@ Ava — PRIORITÉ ÉLEVÉE
 Excellent héros pour la Chasse à l'Ours ; remplace Petra.
 Charles: Généralement sûr à ignorer.
 PARCOURS ROULETTE F2P SIMPLIFIÉ
-Zoé ➜ Petra ➜ Rosa ➜ Long Fei ➜ Sophia ➜ Wee & Woo
+Zoé ➜ Petra ➜ Rosa ➜ Long Fei ➜ Sophia ➜ Wee & Woo ➜ Diego ➜ Bayar
 PRIORITÉS DES ÉCLATS MYTHIQUES
 Petra ➜ Yang ➜ Ava
 RÈGLE GÉNÉRALE
@@ -672,9 +686,8 @@ RÉSUMÉ
 Joueurs F2P : Concentrez-vous sur Zoé (tank d'infanterie), Jabel (cavalerie) et Petra (cavalerie offensive) via la roulette de héros
 Joueurs P2W : Priorisez Amadeus (VIP 7+) et Hilde pour un impact maximal
 
-### GUIDE #hero-cards — Fiches des héros (Gén 1–8)
+### GUIDE #hero-cards — Fiches des héros (Gén 1–9)
 Une fiche par héros : à quoi il sert. Avec les filtres, trouve par exemple les meilleurs participants pour Chasse à l'Ours. Jusqu'à la Gén 3, les notes viennent surtout du chat « Heroes Guide » du jeu ; dès la Gén 4, elles suivent les compétences, le type de Composant et les listes de testeurs.
-[parent] f2p-heroes
 Olive — Gén 1, Archer, R, Croissance
   Chasse à l'Ours : Capitaine de Ralliement ❌; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ❌; Chef de garnison ❌; PvP : participant ❌; Marche solo ❌; Arène / Conquête ✅
   Héros de croissance : augmente la production et la collecte de Pain. Ses dégâts de zone aident en Conquête — mais seulement la première semaine d'un nouveau royaume. Vite dépassée en combat ; le bonus économique, lui, reste.
@@ -728,7 +741,7 @@ Jabel — Gén 1, Cavalerie, SSR, Combat
   La cavalerie du début préférée de tous, et la seule vraie héroïne mythique F2P de la Gén 1. Meilleure cavalerie du début, pour les F2P comme pour les payants. Excelle en garnison défensive et mène aussi l'attaque en Gén 1. Excellents dégâts de zone en début de Conquête et d'Arène.
   "Elle n'était pas trop forte. Elle est juste arrivée la première sur le champ de bataille."
 Saul — Gén 1, Archer, SSR, Croissance
-  Chasse à l'Ours : Capitaine de Ralliement ★★★★ (4-5); Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ❌; Chef de garnison ✅; PvP : participant ✅; Marche solo ✅; Arène / Conquête ★★★ (3/5)
+  Chasse à l'Ours : Capitaine de Ralliement ★★★★ (4-5); Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; PvP : participant ✅; Marche solo ✅; Arène / Conquête ★★★ (3/5)
   Héros de croissance assez F2P-friendly : réduit le temps et le coût de Construction. Meilleur archer de départ pour l'Expédition, mais les F2P n'auront pas le temps de le monter à fond avec des gemmes. Bon participant aux compétences mixtes. Au top en Conquête et en Arène en Gén 1 ; devancé en Gén 2, de retour en Gén 4–6 quand la méta 60/40 devient viable.
   "Contre toute attente, il a livré chaque projet à temps et sous le budget."
 Amadeus — Gén 1, Infanterie, SSR, Combat
@@ -747,7 +760,7 @@ Hilde — Gén 2, Cavalerie, SSR, Combat
   Chasse à l'Ours : Capitaine de Ralliement ❌; Chasse à l'Ours : participant ⚠️; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; PvP : participant ✅; Marche solo ✅; Arène / Conquête ✅
   Cavalerie défensive : un peu mieux que Jabel en chef de garnison (Composant défensif), mais bien plus dure à monter. Solides compétences d'expédition pour les marches solo PvP (toutes à 25% de valeur effective). Participante correcte pour Chasse à l'Ours — mais ne lui laissez pas la place d'un meilleur héros. Superbe en Arène, jusqu'au passage aux stats défensives en Gén 3.
 Marlin — Gén 2, Archer, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ✅; PvP : Capitaine de Ralliement ✅; Chef de garnison ❌; Marche solo ✅; Arène / Conquête ✅
+  Chasse à l'Ours : Capitaine de Ralliement ✅; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; Marche solo ✅; Arène / Conquête ✅
   Le premier vrai archer de ralliement offensif. Passer à lui augmentera nettement votre score à Chasse à l'Ours. Superbe en dégâts de zone et en contrôle de foule en Arène et en Conquête.
   "Marlin visait étonnamment bien, vu la quantité de rhum qu'il transportait."
 Petra — Gén 3, Cavalerie, SSR, Combat
@@ -787,7 +800,7 @@ Yang — Gén 6, Archer, SSR, Combat
   Chasse à l'Ours : Capitaine de Ralliement ✅; Chasse à l'Ours : participant ⚠️; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; PvP : participant ⚠️; Marche solo ✅; Arène / Conquête ✅
   Ses trois compétences d'expédition font des dégâts. Compétence de participant : un coup de plus pour tout le ralliement tous les 4 tours. Composant offensif : cheffe archère de ralliement pour Chasse à l'Ours et le PvP.
 Charles — Gén 7, Infanterie, SSR, Combat
-  Chasse à l'Ours : Capitaine de Ralliement ❌; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ❌; Chef de garnison ✅; PvP : participant ✅; Marche solo ✅; Arène / Conquête ✅
+  Chasse à l'Ours : Capitaine de Ralliement ❌; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; PvP : participant ✅; Marche solo ✅; Arène / Conquête ✅
   Ses trois compétences d'expédition sont défensives, avec le plus gros bonus d'infanterie jusqu'à la Gén 7. Composant défensif : le meilleur chef de garnison d'infanterie de sa génération. Sa compétence de participant n'aide qu'en PvP.
 Ava — Gén 7, Cavalerie, SSR, Combat
   Chasse à l'Ours : Capitaine de Ralliement ✅; Chasse à l'Ours : participant ✅; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; PvP : participant ✅; Marche solo ✅; Arène / Conquête ✅
@@ -804,6 +817,15 @@ Liz — Gén 8, Cavalerie, SSR, Combat
 Luna — Gén 8, Archer, SSR, Combat
   Chasse à l'Ours : Capitaine de Ralliement ✅; Chasse à l'Ours : participant ✅; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; PvP : participant ✅; Marche solo ✅; Arène / Conquête ✅
   Compétence de participant : tout le ralliement gagne +25% d'Attaque. Ses archers font +50% à chaque coup, toujours. Composant offensif : la meilleure cheffe archère pour Chasse à l'Ours.
+Lotte — Gén 9, Infanterie, SSR, Combat
+  Chasse à l'Ours : Capitaine de Ralliement ⚠️; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ✅; Chef de garnison ✅; PvP : participant ✅; Marche solo ✅; Arène / Conquête ✅
+  Toute l'armée subit −25% de dégâts. Les attaques d'infanterie donnent Attaque +15% et les ennemis subissent +15% de dégâts. Létalité +25%. Composant défensif : chef de garnison infanterie. Comme participant, utile seulement en PvP, pas pour Chasse à l'Ours. D'après les compétences et les aperçus de testeurs ; pas encore testé par nous.
+Bayar — Gén 9, Cavalerie, SSR, Combat
+  Chasse à l'Ours : Capitaine de Ralliement ⚠️; Chasse à l'Ours : participant ❌; PvP : Capitaine de Ralliement ✅; Chef de garnison ⚠️; PvP : participant ✅; Marche solo ✅; Arène / Conquête ⚠️
+  Létalité ennemie −25%. Tous les 2 tours, toute l'armée inflige +60% de dégâts pendant 1 tour. L'infanterie ennemie subit +30% de dégâts. Composant offensif : capitaine de cavalerie en ralliement PvP. Pour Chasse à l'Ours, Ava reste devant. Comme participant, utile seulement en PvP. D'après les compétences et les aperçus de testeurs ; pas encore testé par nous.
+Theia — Gén 9, Archer, SSR, Combat
+  Chasse à l'Ours : Capitaine de Ralliement ❌; PvP : Capitaine de Ralliement ⚠️; Chef de garnison ✅; Marche solo ✅; Arène / Conquête ✅
+  Attaque +25% (permanent), et des chances de réduire les dégâts et l'Attaque de l'ennemi. Composant défensif : cheffe de garnison archère, bonne aussi en Arène. Pas pour Chasse à l'Ours : Luna reste devant. D'après les compétences et les aperçus de testeurs ; pas encore testé par nous.
 
 ### GUIDE #kvk — Guide de Préparation et Combat KvK
 🗓️ Calendrier du KvK
@@ -1692,7 +1714,8 @@ iPhone / iPad: notifications only work from the app added to the Home Screen (Sa
 🔔 Reminders at the top of the site list the pushes received in the last 24 hours.
 If notifications don't come: open "🔧 Notifications not coming?" under the notifications line in the ⏰ panel. Common causes: blocked for this site/app (allow it in phone Settings → Notifications → NXS, or on a computer in the browser's site settings / on a Mac in System Settings → Notifications → the NXS app); the permission reset after a system or browser update or reinstall; Focus / Do Not Disturb / Low Power Mode; Android battery saving. Last resort: remove the app, add it again and tap Allow.
 🧮 Rally calculator (bear-calculator.html, rebuilt 2026-12-10 from a member's spreadsheet): one page with two tabs — 🐻 Bear Hunt and 🪓 Viking Vengeance (…#bear / …#viking open one directly). You type your troops (infantry, cavalry, archers by tier), your squad size without heroes (what one hero adds is filled in: 13,470 for a level 80 hero — changeable in ⚙️ Fine tuning for lower heroes), pick the Deployment Capacity Boost item you use (none / +10% / +20%) and tick the Marshal position (+3,750 to every squad) if you hold it, pick the level of Valora's Savage Advantage (own squad in Bear Hunt +3,000 / Lv; her rally-size skill is not asked because it does not change the split), and say whether you open a rally and how many more squads you send (− / ＋). It shows one card per squad: the big % of each troop type (what you set in the game) with the troop count under it (− / ＋ sets that squad's hero count), bars with how much of your troops that uses (red = more than you have), ⚙️ Fine tuning (infantry at least, cavalry at least; the most troops in one squad — a button fills in the alliance limit. The shares are of the full squad size, so with a limit set the % on the cards is smaller, e.g. 3% becomes 2%) and 📋 Copy (one line per squad, each troop type as % and count); 🔗 next to the two tabs copies the link to the tab that is open. Bear Hunt — if you open a rally yourself you pick how your own rally is filled: "Same as the others" (it is one more squad in the equal split, and the limit on troops per squad caps it too), "My own ratio" (you type infantry : cavalry : archers — there is no default, people look up the ratio they want themselves; your rally is filled first at that ratio and its full size — your own rally has no join limit — and what is left is shared over the rallies you join by the same rule), or "1 infantry only" (you open the rally with 1 infantry and all your troops go to the rallies you join). Bear Hunt: archers are shared evenly over all squads, infantry stays at a small share (default 3%), cavalry fills the rest. Viking Vengeance: no archers; infantry (at most 60% by default) and cavalry shared evenly; the Alliance HQ squad has its own limit and is not counted in the bars: only waves 10 and 20 attack the HQ, the rest of the time the squads are in other members' cities. Shares are rounded up to whole percent on purpose (the game only takes whole percents), so a total can come out slightly above what you own — the last squad is then a little short. Saved on the device only. It is in all 12 languages of the site (the box at its top switches); linked at the top of the Bear Hunt and Viking Vengeance guides (🧮 Rally calculator), in the ⏰ reminders list next to both events and in the 📅 This week rows. The old calculator (sliders, auto split, generation presets) is gone.
-🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists eight reports (not official), most of them worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies, 🦸 Heroes, 🧬 Heroes across generations (since 2026-12-29, from tests and guide videos: Gen 1–9 — a decision tree for who to build, who holds each seat in each generation, how long each hero is used, who goes with whom and who comes back, heroes often compared, how many stars, Widgets, a card per hero, skills that work differently from their text; Gen 9 untested), 🎓 Masters. Each opens as a page of the site, like a guide, in the language the site is in.
+🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists five reports (not official), worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies. Each opens as a page of the site, like a guide, in the language the site is in. Heroes and Masters moved to 🌱 Growth Guides on 2026-12-30.
+🦸 Heroes page (🌱 Growth Guides → 🦸 Heroes, one page with tabs): 🃏 Hero Cards (Gen 1–9, one card per hero: what it is good for, Widget, where the shards come from, how far to raise, in which generations it is used), 🧬 Compare generations (decision tree, who holds each seat in each generation, how long each hero is used, who goes with whom, heroes often compared, stars, Widgets, skills that work differently from their text; below it a head-to-head comparison of Gen 1–4 with a tool to compare two heroes), 🤝 Joiners (garrison joiners, who is useful as a joiner), 🎯 F2P path. 🎓 Masters page (same menu, two tabs): 📘 Guide (unlocking, order, how far to raise which skill first) and 🔬 Values & costs (our report).
 Top-right buttons (installed app): 🔗 copy the link of this page (briefly shows ✓ when copied), ↻ refresh to the newest version, ☾ / ☀ dark / light mode. 🐦 brings Little Sparrow back if it was turned off.
 🗺️ When an announcement carries a ⚔️ Swordland battle table and the Swordland map picture, the map is drawn with a box at each building of the FIRST phase that has people of its own (normally ① Royal Stables, ② Bell Tower and ③ the two Sanctums — "near home" is the left one by our blue Safe Zone, "near enemy" the right one) listing its Attacker / Defenders / Joiners; the four Abbeys can also be given one by one — table target "4-1" … "4-4" puts a box at the Abbey marked 4.1 … 4.4 on the map (a plain "4" stays one shared Abbey box); rows that only say "Same as above" (④ Abbeys), the later phases (⑤ ⑥ ⑦) and "Stay behind" are not on the map — they are read in the table; it is in the reader's language, the name picked in 🙋 is highlighted in orange, and tapping the map zooms it. Movement arrows are not drawn. 📢 Each announcement has "🔗 Copy link" next to its date: the link (…/#a/…) opens the site straight on that announcement, scrolled to it, in the reader's own language, and it stays on it (no auto-switch) until the reader picks another; if that announcement was deleted or has expired, the link just opens the home page. 📢 Announcements switch to the next one by themselves after a few seconds; ⏸ Stay here (next to the date) stops that on this device, ▶ Auto-switch turns it back on (swipe and tabs still work). A battle table inside an announcement shows in the reader's language (all 12 — buildings, phases, tasks and reminders; player names stay as written); the picture with it stays in English. "🙋 Who are you?" above the table: pick your name and only the buildings (Tri-Alliance: your team) you are in stay, plus any card whose note mentions your name (e.g. the 🔥 Tanks text "ELR and Sparrow are scouting…" stays for ELR and Sparrow — 2026-12-13); a Swordland building with no name assigned to it, and a Tri-Alliance team with no names at all, also stay for everyone (they concern the whole alliance); a Swordland building marked "All" stays for everyone, and one that only says "Same as above" stays for the people named in the building above it; "Show everyone" (or the 👀 Show everyone button next to the menu) shows all again.
 🔒 Link-only announcements: they open only with their link (members) — officers logged in to the officer page see them on the board anyway. Once opened, one stays on that device (browser or app) on every visit until the officers delete it or it expires.

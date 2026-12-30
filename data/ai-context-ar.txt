@@ -39,7 +39,7 @@ P2W: أماديوس أو هيلجا / جبل / شاول
 ادّخر إمدادات المغامرة لـبان ورومان في الأراضي المفقودة بعد اكتشافهما.
 عند الوصول إلى 1000 تقارب، سيستقر المتخصص في البلدة.
 الأولوية للاعبين المجانيين وقليلي الإنفاق
-بان ← فالورا ← رومان
+بان ← فالورا ← ويلسون ← رومان
 1. بان — متخصص الاقتصاد (الأولوية القصوى)
 ارفع بان إلى المستوى 60.
 المواهب: 5 من صناديق الاحتياطي لكل 120 دقيقة جمع (حتى 30 يوميًا) — الذهب الخالص والجواهر وتسريعات مجانية.
@@ -51,16 +51,29 @@ P2W: أماديوس أو هيلجا / جبل / شاول
 المهارة 2 القائد القدوة: +5 × 100 من خبرة تحسين لكل صيد الدببة.
 المهارة 3 هوس السلاح: +5 من مطرقة الحدادة لكل صيد الدببة.
 🔗 التفاصيل: https://kingshotoptimizer.com/masters/valora/
-3. رومان — مهارة الساحة السلبية
+3. ويلسون — مكافآت فعاليات التحالف
+لا مهارات قتالية: يزيد مكافآت الفعاليات التي تلعبها أصلًا، ومرسوم التجارة يخفض أسعار متجر (5% → 15%).
+معظم المهارات تعطي درجة مكافآت إضافية ثانية عند المستوى 6 وثالثة عند المستوى 10.
+4. رومان — مهارة الساحة السلبية
 افتحه فقط (1000 تقارب): موهبته تمنح منذ البداية فرصة 50% للحصول على صناديق نجم الساحة إضافية بعد كل مباراة في الساحة (شظية بطل ومطرقة الحدادة)، ولا تصبح فرصة 100% للحصول على 3 إلا في المستوى الأقصى. لا حاجة لاستثمار كبير في شعارات المتخصصين في البداية.
 🔗 التفاصيل: https://kingshotoptimizer.com/masters/roman/
+إلى أي مستوى أولًا (المجانيون وقليلو الإنفاق)
+المتخصص | المهارة | الهدف الأول
+بان | الصقار · السبل والوسائل | Lv. 4
+فالورا | هوس السلاح · القائد القدوة | Lv. 3
+ويلسون | سيد التعبئة · دعاية البطولة | Lv. 6
+ويلسون | مكافأة الفايكنغ | Lv. 3–4
+رومان | الفائز ينال كل شيء · محبوب الجماهير | Lv. 3
+غوينيفير | كفاءة قصوى | Lv. 7
+من فيديوهات ومواقع الأدلة. بعدها أكمل بان وفالورا: هما الأرخص. كاسيا الأغلى بفارق كبير؛ وهي لمن يقود الحشود أو الحاميات.
 الأولوية لكبار المنفقين وقادة الحشد
-فالورا ← رومان ← بان
+فالورا ← كاسيا ← رومان ← بان
 فالورا: ارفع الأفضلية الوحشية ورقصة الصيد للحد الأقصى لتحقيق نقاط عالية في التصنيف.
 رقصة الصيد (المهارة 1): عند إطلاق حشد الدب الهائج تزيد سعة الحشد بالكامل +30,000 لكل مستوى (المستوى 10: +300,000)، فتتسع لقوات أكثر من الأعضاء.
 الأفضلية الوحشية (المهارة 4): سعة فرقتك الخاصة عند المشاركة في صيد الدببة +3,000 لكل مستوى (المستوى 10: +30,000).
+كاسيا: الوحيدة التي تفيد مهاراتها في كل معركة تقودها. ارفع المغوار وتعبئة ملهمة إلى المستوى 5–10 أولًا؛ بعدها تصبح التكلفة عالية جدًا.
 رومان: معلم الأبطال ورغبة واحدة (+20% للهجوم والصحة في معارك الساحة)، الفائز ينال كل شيء (+50% لمكافآت رموز الساحة اليومية/الأسبوعية)، محبوب الجماهير (3 عناصر إضافية في الساحة بخصم 50%).
-بان: ارفعه ثانيًا للحصول على الذهب الخالص سلبيًا.
+بان: للحصول على الذهب الخالص سلبيًا.
 ℹ️ المهارة 1 رقصة الصيد تزيد سعة الحشد بالكامل الذي تطلقه. المهارة 4 الأفضلية الوحشية تزيد فرقتك فقط، أما السعة الإجمالية للحشد فتعتمد على من أطلقه.
 💬 رحلة العالم: مكافآت الأسئلة والأجوبة
 القائمة أدناه مُجمَّعة من الموقع أعلاه. عندما يظهر حدث، ابحث عنه حسب لونه ومحتواه: اختر لونًا أو شخصية / كلمة مفتاحية، ثم اضغط على الحدث لترى أفضل خيار (✅).
@@ -265,6 +278,7 @@ Discord: https://discord.gg/5RakbEK5RS
 🐻 صيد الدببة — الهجوم الجامح والزئير الشجاع يعملان في الحشد الذي تبدؤه أنت. عند الانضمام إلى الآخرين التزم بـ 90,000 من القوات
 👑 الحشد: تُحتسب ⚔️ مهارة الحيوان الأليف الخاصة بقائد الحشد فقط. أما الزئير الشجاع فمختلف: يتيح لك إرسال قوات أكثر عند الانضمام أيضًا
 🛡️ الحامية: تُحتسب حيوانات أقوى مدافع فقط (رد دعم Kingshot كما نقله فيديو، ولم نختبره نحن)
+🔱 صراع التحالف الثلاثي: المهارات التي ترفع خصائصك أو تخفض خصائص العدو تعمل؛ أما زيادة القوات وسرعة المسير وسعة الحشد فلا (من فيديو)
 📈 إلى أي مستوى ترفع كل حيوان
 من فيديوهات الشرح، لمن ينفق القليل. الصورتان أدناه تبيّنان الترتيب بعد مستوى المهارة 4.
 كل الحيوانات تدريجيًا إلى المستوى 40 (المهارة 4). حتى هنا لا تحتاج ميداليات ترقية
@@ -662,7 +676,7 @@ n
 بطل ممتاز لصيد الدببة؛ يحل محل بيترا.
 تشارلز: يمكن تخطيه بأمان عمومًا.
 مسار روليت مبسّط لللاعبين المجانيين
-زوي ➜ بيترا ➜ روزا ➜ لونغ فِي ➜ صوفيا ➜ ويي و وو
+زوي ➜ بيترا ➜ روزا ➜ لونغ فِي ➜ صوفيا ➜ ويي و وو ➜ دييغو ➜ بايار
 أولويات شظايا الأسطورة
 بيترا ➜ يانج ➜ آفا
 القاعدة العامة
@@ -671,9 +685,8 @@ n
 اللاعبون المجانيون: ركّزوا على زوي (دبابة مشاة)، جبل (فرسان)، وبيترا (فرسان هجومية) من روليت الأبطال
 اللاعبون الداعمون: أعطوا الأولوية لـ أماديوس (VIP 7+) وهيلدي لتحقيق أقصى تأثير
 
-### GUIDE #hero-cards — بطاقات الأبطال (الجيل 1–8)
+### GUIDE #hero-cards — بطاقات الأبطال (الجيل 1–9)
 بطاقة لكل بطل: لماذا يصلح. استخدم الفلاتر لتجد مثلًا أفضل المنضمين في صيد الدببة. حتى الجيل 3 التقييمات أساسًا من دردشة "Heroes Guide" داخل اللعبة؛ ومن الجيل 4 تتبع المهارات ونوع جزء وقوائم المختبرين.
-[parent] f2p-heroes
 أوليف — الجيل 1, الرماة, R, نمو
   قائد الحشد في صيد الدببة ❌; المنضم في صيد الدببة ❌; قائد الحشد في PvP ❌; قائد الحامية ❌; المنضم في PvP ❌; زحف منفرد ❌; الساحة / غزو ✅
   بطلة نمو: تعزز إنتاج الخبز وجمعه. ضرر المنطقة لديها يفيد في غزو — لكن في الأسبوع الأول من المملكة الجديدة فقط. يتجاوزها الآخرون قتاليًا بسرعة؛ أما مكافأة الاقتصاد فتبقى.
@@ -727,7 +740,7 @@ n
   فارسة البداية المفضلة لدى الجميع، والبطلة الأسطورية المجانية الحقيقية الوحيدة في الجيل 1. أفضل فارس في البداية للاعبين المجانيين والمنفقين على حد سواء. تتألق في الحاميات الدفاعية، وتقود الهجوم أيضًا في الجيل 1. ضرر منطقة قوي في غزو والساحة في البداية.
   "لم تكن خارقة القوة. كانت فقط أول من وصل إلى المعركة."
 شاول — الجيل 1, الرماة, SSR, نمو
-  قائد الحشد في صيد الدببة ★★★★ (4-5); المنضم في صيد الدببة ❌; قائد الحشد في PvP ❌; قائد الحامية ✅; المنضم في PvP ✅; زحف منفرد ✅; الساحة / غزو ★★★ (3/5)
+  قائد الحشد في صيد الدببة ★★★★ (4-5); المنضم في صيد الدببة ❌; قائد الحشد في PvP ⚠️; قائد الحامية ✅; المنضم في PvP ✅; زحف منفرد ✅; الساحة / غزو ★★★ (3/5)
   بطل نمو مناسب نوعًا ما للاعبين المجانيين: يقلل وقت البناء وتكلفته. أفضل رامٍ مبدئي للحملة الاستكشافية، لكن اللاعبين المجانيين لن يلحقوا تطويره بالكامل بالجواهر. منضم جيد بمهارات مختلطة. من الصفوة في غزو والساحة في الجيل 1؛ يتراجع في الجيل 2، ويعود في الجيل 4–6 مع صلاحية تشكيلة 60/40.
   "رغم كل الظروف، سلّم كل مشروع في موعده ودون تجاوز الميزانية."
 أماديوس — الجيل 1, المشاة, SSR, قتالي
@@ -746,7 +759,7 @@ n
   قائد الحشد في صيد الدببة ❌; المنضم في صيد الدببة ⚠️; قائد الحشد في PvP ⚠️; قائد الحامية ✅; المنضم في PvP ✅; زحف منفرد ✅; الساحة / غزو ✅
   فارسة دفاعية: أفضل قليلًا من جبل كقائدة حامية (جزء دفاعي)، لكنها أصعب تطويرًا بكثير. مهارات قوية في الحملة الاستكشافية للزحف المنفرد في PvP (كلها بقيمة فعلية 25%). منضمة مقبولة في صيد الدببة — فقط لا تدعها تأخذ مكان بطل أفضل. بطلة ساحة رائعة، حتى التحول إلى الإحصائيات الدفاعية في الجيل 3.
 مارلين — الجيل 2, الرماة, SSR, قتالي
-  قائد الحشد في صيد الدببة ✅; قائد الحشد في PvP ✅; قائد الحامية ❌; زحف منفرد ✅; الساحة / غزو ✅
+  قائد الحشد في صيد الدببة ✅; قائد الحشد في PvP ✅; قائد الحامية ⚠️; زحف منفرد ✅; الساحة / غزو ✅
   أول رامٍ حقيقي لقيادة الحشد الهجومي. الانتقال إليه سيرفع نقاطك في صيد الدببة بشكل ملحوظ. مصدر رائع لضرر المنطقة والتحكم بالحشود في الساحة وغزو.
   "أظهر مارلين دقة تصويب مدهشة، بالنظر إلى كمية الروم التي يحملها."
 بيترا — الجيل 3, الفرسان, SSR, قتالي
@@ -786,7 +799,7 @@ n
   قائد الحشد في صيد الدببة ✅; المنضم في صيد الدببة ⚠️; قائد الحشد في PvP ✅; قائد الحامية ⚠️; المنضم في PvP ⚠️; زحف منفرد ✅; الساحة / غزو ✅
   مهارات الحملة الثلاث كلها ضرر. مهارة المنضم: ضربة إضافية للحشد كله كل 4 جولات. جزء هجومي: قائدة حشد رماة لـ صيد الدببة وPvP.
 تشارلز — الجيل 7, المشاة, SSR, قتالي
-  قائد الحشد في صيد الدببة ❌; المنضم في صيد الدببة ❌; قائد الحشد في PvP ❌; قائد الحامية ✅; المنضم في PvP ✅; زحف منفرد ✅; الساحة / غزو ✅
+  قائد الحشد في صيد الدببة ❌; المنضم في صيد الدببة ❌; قائد الحشد في PvP ⚠️; قائد الحامية ✅; المنضم في PvP ✅; زحف منفرد ✅; الساحة / غزو ✅
   مهارات الحملة الثلاث كلها دفاعية، مع أعلى مكافأة مشاة حتى الجيل 7. جزء دفاعي: أفضل قائد حامية من المشاة في جيله. مهارة المنضم تفيد في PvP فقط.
 آفا — الجيل 7, الفرسان, SSR, قتالي
   قائد الحشد في صيد الدببة ✅; المنضم في صيد الدببة ✅; قائد الحشد في PvP ✅; قائد الحامية ⚠️; المنضم في PvP ✅; زحف منفرد ✅; الساحة / غزو ✅
@@ -803,6 +816,15 @@ n
 لونا — الجيل 8, الرماة, SSR, قتالي
   قائد الحشد في صيد الدببة ✅; المنضم في صيد الدببة ✅; قائد الحشد في PvP ✅; قائد الحامية ⚠️; المنضم في PvP ✅; زحف منفرد ✅; الساحة / غزو ✅
   مهارة المنضم: الحشد كله يحصل على +25% هجوم. رماتها يضيفون +50% في كل ضربة دائمًا. جزء هجومي: أفضل قائدة رماة في صيد الدببة.
+لوتا — الجيل 9, المشاة, SSR, قتالي
+  قائد الحشد في صيد الدببة ⚠️; المنضم في صيد الدببة ❌; قائد الحشد في PvP ✅; قائد الحامية ✅; المنضم في PvP ✅; زحف منفرد ✅; الساحة / غزو ✅
+  الجيش كله يتلقى ضررًا أقل بنسبة 25%. هجمات المشاة تعطي هجوم +15% ويتلقى العدو ضررًا +15%. قوة فتك +25%. جزء دفاعي: قائد حامية المشاة. كمنضم يفيد في PvP فقط، لا في صيد الدببة. بحسب المهارات ومعاينات المختبرين؛ لم نختبره بعد.
+بايار — الجيل 9, الفرسان, SSR, قتالي
+  قائد الحشد في صيد الدببة ⚠️; المنضم في صيد الدببة ❌; قائد الحشد في PvP ✅; قائد الحامية ⚠️; المنضم في PvP ✅; زحف منفرد ✅; الساحة / غزو ⚠️
+  قوة فتك العدو −25%. كل جولتين يُلحق الجيش كله ضررًا +60% لجولة واحدة. مشاة العدو يتلقون ضررًا +30%. جزء هجومي: قائد فرسان في حشود PvP. في صيد الدببة تبقى آفا متقدمة. كمنضم يفيد في PvP فقط. بحسب المهارات ومعاينات المختبرين؛ لم نختبره بعد.
+ثيا — الجيل 9, الرماة, SSR, قتالي
+  قائد الحشد في صيد الدببة ❌; قائد الحشد في PvP ⚠️; قائد الحامية ✅; زحف منفرد ✅; الساحة / غزو ✅
+  هجوم +25% (دائمًا)، مع فرص لخفض ضرر العدو وهجوم لديه. جزء دفاعي: قائدة حامية الرماة، وجيدة في الساحة أيضًا. ليست لـ صيد الدببة: لونا تبقى متقدمة. بحسب المهارات ومعاينات المختبرين؛ لم نختبره بعد.
 
 ### GUIDE #kvk — دليل استعداد وقتال KvK
 🗓️ الجدول الزمني لـ KvK
@@ -1574,7 +1596,7 @@ R4
 إدوين: مقايضة: قايض → 50 مخطوطة المتخصص (best); لا، شكرًا → 30 مخطوطة المتخصص
 ناجٍ: الميتم يحتاج إلى خبز ودواء: تبرّع بالإمدادات → 50 مخطوطة المتخصص (best); غادر → 30 مخطوطة المتخصص
 جوردن / Aena: ابدأ الطهي: ممتاز → 50 مخطوطة المتخصص (best); نصر → 40 مخطوطة المتخصص; فشل → 30 مخطوطة المتخصص
-فالورا / بان / Guinevere / Wilson: ابدأ الطهي: ممتاز → 5 Silver Goblet (best); نصر → 3 Silver Goblet; فشل → 1 Silver Goblet
+فالورا / بان / غوينيفير / ويلسون: ابدأ الطهي: ممتاز → 5 Silver Goblet (best); نصر → 3 Silver Goblet; فشل → 1 Silver Goblet
 كوين: قفل مخصص: اكسره → 150 مخطوطة المتخصص; عطّله → 200 مخطوطة المتخصص (best)
 أسد جريح: أعطه طعامًا → 50 مخطوطة المتخصص (best); غادر → 30 مخطوطة المتخصص
 الفايكنغ: اطرد قطاع الطرق → 50 مخطوطة المتخصص (best); التفّ حوله → 30 مخطوطة المتخصص
@@ -1582,7 +1604,7 @@ R4
 قائد الناقلين: ادفع السعر كاملًا → 100 مخطوطة المتخصص (best); ساوم → 70 مخطوطة المتخصص
 بيترا: هل هناك شيء ممتع؟: اقرأ طالعي لهذا اليوم → 30 مخطوطة المتخصص; هل سمعت عن بطولة الساحة؟ → 30 مخطوطة المتخصص; تعال وساعدنا. لدينا عمل. → 50 مخطوطة المتخصص (best)
 ناجٍ: ساعدني: ساعد → 50 مخطوطة المتخصص (best); تابع → 30 مخطوطة المتخصص
-بان / رومان / Guinevere: صيد السمك: عمق الصيد، 10 أسماك → 150 مخطوطة المتخصص (best); عمق الصيد، 5 أسماك → 100 مخطوطة المتخصص; عمق الصيد، سمكة 1 → 70 مخطوطة المتخصص
+بان / رومان / غوينيفير: صيد السمك: عمق الصيد، 10 أسماك → 150 مخطوطة المتخصص (best); عمق الصيد، 5 أسماك → 100 مخطوطة المتخصص; عمق الصيد، سمكة 1 → 70 مخطوطة المتخصص
 مارلين: صيد السمك: أي عمق، 10 أسماك → 100 مخطوطة المتخصص (best); أي عمق، 5 أسماك → 70 مخطوطة المتخصص; أي عمق، سمكة 1 → 50 مخطوطة المتخصص
 بطل فايكنغ: هيا، قاتلني! → 100 مخطوطة المتخصص (best); اندفع للقتال → 70 مخطوطة المتخصص
 ناجٍ: هذا الشيء يلاحقني منذ زمن: تدخّل → 50 مخطوطة المتخصص (best); اصنع إلهاءً → 40 مخطوطة المتخصص; غادر → 30 مخطوطة المتخصص
@@ -1598,27 +1620,27 @@ Long Fei: حان وقت إعادتك إلى رشدك. → فوز Long Fei، 30 �
 معسكر سيزاريس أمامنا: واجههم مباشرة. → 100 مخطوطة المتخصص (best); ابحث عن طريق آخر. → 70 مخطوطة المتخصص
 فرسان: شارك حصتك من الطعام → 50 مخطوطة المتخصص (best); اذكر الوحدة الأخرى. → 30 مخطوطة المتخصص
 بيترا: اشترِ → 50 مخطوطة المتخصص (best); ارفض. → 30 مخطوطة المتخصص ?
-Cassia: إذن، ستعود إلى ساحة معركة يلوستون... → 1 شعار المتخصص (Cassia); ربما يختلف الأمر هذه المرة. → 1 شعار المتخصص (Cassia)
-Cassia (2): شنّ هجومًا مباشرًا → 1 شعار المتخصص (Cassia); اطلب تعزيزات. → 1 شعار المتخصص (Cassia)
+كاسيا: إذن، ستعود إلى ساحة معركة يلوستون... → 1 شعار المتخصص (كاسيا); ربما يختلف الأمر هذه المرة. → 1 شعار المتخصص (كاسيا)
+كاسيا (2): شنّ هجومًا مباشرًا → 1 شعار المتخصص (كاسيا); اطلب تعزيزات. → 1 شعار المتخصص (كاسيا)
 الفايكنغ: اضغط عليهم: اضغط عليهم. → 30 مخطوطة المتخصص; اكتشف بنفسك. → 50 مخطوطة المتخصص (best)
 فالورا: مقايضة الموارد: قايض الموارد. → 5 شعار المتخصص (فالورا) (best); لا تقايض. → 3 شعار المتخصص (فالورا)
-Cassia: فرز الغنائم: افرز الغنائم → 5 شعار المتخصص (Cassia) (best); تجاوز → 3 شعار المتخصص (Cassia)
-Cassia: مقايضة: قايض → 5 شعار المتخصص (Cassia) (best); لا، شكرًا → 3 شعار المتخصص (Cassia)
+كاسيا: فرز الغنائم: افرز الغنائم → 5 شعار المتخصص (كاسيا) (best); تجاوز → 3 شعار المتخصص (كاسيا)
+كاسيا: مقايضة: قايض → 5 شعار المتخصص (كاسيا) (best); لا، شكرًا → 3 شعار المتخصص (كاسيا)
 ضابط: عرّف بنفسك: كوين الحارس → 50 مخطوطة المتخصص (best); ابحث عن طريق التفافي → 30 مخطوطة المتخصص
 جنود سيزاريس: حقق أكثر → 30 مخطوطة المتخصص; تابع المسير → 50 مخطوطة المتخصص (best)
 قافلة مشبوهة: حقق مع التجار → 30 مخطوطة المتخصص; دعهم وشأنهم → 50 مخطوطة المتخصص (best)
-Wilson: اللقاء الأول: ثق بـ Wilson → 50 مخطوطة المتخصص (best); ابقَ متشككًا → 30 مخطوطة المتخصص
-مجموعة من الفايكنغ: تجاهل الأمر. ركّز على Guinevere → 50 مخطوطة المتخصص (best); اذهب للمساعدة. لا يمكنك الوقوف متفرجًا → 30 مخطوطة المتخصص
+ويلسون: اللقاء الأول: ثق بـ ويلسون → 50 مخطوطة المتخصص (best); ابقَ متشككًا → 30 مخطوطة المتخصص
+مجموعة من الفايكنغ: تجاهل الأمر. ركّز على غوينيفير → 50 مخطوطة المتخصص (best); اذهب للمساعدة. لا يمكنك الوقوف متفرجًا → 30 مخطوطة المتخصص
 مرتزقة: السيف المقدس: استأجر المرتزقة → 30 مخطوطة المتخصص; عد وادعُ ديانا → 30 مخطوطة المتخصص; لا نحتاج إلى أحد آخر → 50 مخطوطة المتخصص (best)
-Grid & Wilson: صدّقها → 50 مخطوطة المتخصص (best); شكّ فيها → 30 مخطوطة المتخصص
+Grid & ويلسون: صدّقها → 50 مخطوطة المتخصص (best); شكّ فيها → 30 مخطوطة المتخصص
 ضحية كارثة: مدّ يد العون → 30 مخطوطة المتخصص; لا تتدخل → 50 مخطوطة المتخصص (best)
 زوي: ساعد في التحقيق → 30 مخطوطة المتخصص; ركّز على مواجهة أرض السيوف → 50 مخطوطة المتخصص (best)
 خلط الصناديق: البداية: [نخبة] – [فضي] – [فضي] → النتيجة: [نخبة] – [فضي] – [فضي]; البداية: [فضي] – [نخبة] – [فضي] → النتيجة: [فضي] – [نخبة] – [فضي]; البداية: [فضي] – [نخبة] – [فضي] → النتيجة: [فضي] – [فضي] – [نخبة]; البداية: [فضي] – [فضي] – [نخبة] → النتيجة: [نخبة] – [فضي] – [فضي]
-Wilson: سؤال: اسأل Grid → 30 مخطوطة المتخصص; فكّر بنفسك → 50 مخطوطة المتخصص (best)
-Guinevere: مساعدة: ساعد في الترتيب → 5 شعار المتخصص (Guinevere) (best); تجاوز → 3 شعار المتخصص (Guinevere)
-Guinevere: مقايضة الموارد: قايض الموارد → 150 مخطوطة المتخصص (best); لا، شكرًا → 100 مخطوطة المتخصص
-Wilson: مقايضة الموارد: قايض الموارد → 5 شعار المتخصص (Wilson) (best); لا، شكرًا → 3 شعار المتخصص (Wilson)
-Wilson: فرز الغنائم: ساعد في فرز الغنائم. → 150 مخطوطة المتخصص (best); تجاوز → 100 مخطوطة المتخصص
+ويلسون: سؤال: اسأل Grid → 30 مخطوطة المتخصص; فكّر بنفسك → 50 مخطوطة المتخصص (best)
+غوينيفير: مساعدة: ساعد في الترتيب → 5 شعار المتخصص (غوينيفير) (best); تجاوز → 3 شعار المتخصص (غوينيفير)
+غوينيفير: مقايضة الموارد: قايض الموارد → 150 مخطوطة المتخصص (best); لا، شكرًا → 100 مخطوطة المتخصص
+ويلسون: مقايضة الموارد: قايض الموارد → 5 شعار المتخصص (ويلسون) (best); لا، شكرًا → 3 شعار المتخصص (ويلسون)
+ويلسون: فرز الغنائم: ساعد في فرز الغنائم. → 150 مخطوطة المتخصص (best); تجاوز → 100 مخطوطة المتخصص
 Aena: شراء طعام: اشترِ طعامًا من إدوين → 30 مخطوطة المتخصص + 1 شعار المتخصص (Aena); شارك طعامك → 50 مخطوطة المتخصص + 1 شعار المتخصص (Aena) (best)
 Aena: جرّب: جرّب → 30 مخطوطة المتخصص + 1 شعار المتخصص (Aena); لدي أمور أقوم بها. → 50 مخطوطة المتخصص + 1 شعار المتخصص (Aena) (best)
 Isnor: جرّب: جرّب → 30 مخطوطة المتخصص + 1 شعار المتخصص (Isnor); أفضّل لا → 50 مخطوطة المتخصص + 1 شعار المتخصص (Isnor) (best)
@@ -1690,7 +1712,8 @@ iPhone / iPad: notifications only work from the app added to the Home Screen (Sa
 🔔 Reminders at the top of the site list the pushes received in the last 24 hours.
 If notifications don't come: open "🔧 Notifications not coming?" under the notifications line in the ⏰ panel. Common causes: blocked for this site/app (allow it in phone Settings → Notifications → NXS, or on a computer in the browser's site settings / on a Mac in System Settings → Notifications → the NXS app); the permission reset after a system or browser update or reinstall; Focus / Do Not Disturb / Low Power Mode; Android battery saving. Last resort: remove the app, add it again and tap Allow.
 🧮 Rally calculator (bear-calculator.html, rebuilt 2026-12-10 from a member's spreadsheet): one page with two tabs — 🐻 Bear Hunt and 🪓 Viking Vengeance (…#bear / …#viking open one directly). You type your troops (infantry, cavalry, archers by tier), your squad size without heroes (what one hero adds is filled in: 13,470 for a level 80 hero — changeable in ⚙️ Fine tuning for lower heroes), pick the Deployment Capacity Boost item you use (none / +10% / +20%) and tick the Marshal position (+3,750 to every squad) if you hold it, pick the level of Valora's Savage Advantage (own squad in Bear Hunt +3,000 / Lv; her rally-size skill is not asked because it does not change the split), and say whether you open a rally and how many more squads you send (− / ＋). It shows one card per squad: the big % of each troop type (what you set in the game) with the troop count under it (− / ＋ sets that squad's hero count), bars with how much of your troops that uses (red = more than you have), ⚙️ Fine tuning (infantry at least, cavalry at least; the most troops in one squad — a button fills in the alliance limit. The shares are of the full squad size, so with a limit set the % on the cards is smaller, e.g. 3% becomes 2%) and 📋 Copy (one line per squad, each troop type as % and count); 🔗 next to the two tabs copies the link to the tab that is open. Bear Hunt — if you open a rally yourself you pick how your own rally is filled: "Same as the others" (it is one more squad in the equal split, and the limit on troops per squad caps it too), "My own ratio" (you type infantry : cavalry : archers — there is no default, people look up the ratio they want themselves; your rally is filled first at that ratio and its full size — your own rally has no join limit — and what is left is shared over the rallies you join by the same rule), or "1 infantry only" (you open the rally with 1 infantry and all your troops go to the rallies you join). Bear Hunt: archers are shared evenly over all squads, infantry stays at a small share (default 3%), cavalry fills the rest. Viking Vengeance: no archers; infantry (at most 60% by default) and cavalry shared evenly; the Alliance HQ squad has its own limit and is not counted in the bars: only waves 10 and 20 attack the HQ, the rest of the time the squads are in other members' cities. Shares are rounded up to whole percent on purpose (the game only takes whole percents), so a total can come out slightly above what you own — the last squad is then a little short. Saved on the device only. It is in all 12 languages of the site (the box at its top switches); linked at the top of the Bear Hunt and Viking Vengeance guides (🧮 Rally calculator), in the ⏰ reminders list next to both events and in the 📅 This week rows. The old calculator (sliders, auto split, generation presets) is gone.
-🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists eight reports (not official), most of them worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies, 🦸 Heroes, 🧬 Heroes across generations (since 2026-12-29, from tests and guide videos: Gen 1–9 — a decision tree for who to build, who holds each seat in each generation, how long each hero is used, who goes with whom and who comes back, heroes often compared, how many stars, Widgets, a card per hero, skills that work differently from their text; Gen 9 untested), 🎓 Masters. Each opens as a page of the site, like a guide, in the language the site is in.
+🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists five reports (not official), worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies. Each opens as a page of the site, like a guide, in the language the site is in. Heroes and Masters moved to 🌱 Growth Guides on 2026-12-30.
+🦸 Heroes page (🌱 Growth Guides → 🦸 Heroes, one page with tabs): 🃏 Hero Cards (Gen 1–9, one card per hero: what it is good for, Widget, where the shards come from, how far to raise, in which generations it is used), 🧬 Compare generations (decision tree, who holds each seat in each generation, how long each hero is used, who goes with whom, heroes often compared, stars, Widgets, skills that work differently from their text; below it a head-to-head comparison of Gen 1–4 with a tool to compare two heroes), 🤝 Joiners (garrison joiners, who is useful as a joiner), 🎯 F2P path. 🎓 Masters page (same menu, two tabs): 📘 Guide (unlocking, order, how far to raise which skill first) and 🔬 Values & costs (our report).
 Top-right buttons (installed app): 🔗 copy the link of this page (briefly shows ✓ when copied), ↻ refresh to the newest version, ☾ / ☀ dark / light mode. 🐦 brings Little Sparrow back if it was turned off.
 🗺️ When an announcement carries a ⚔️ Swordland battle table and the Swordland map picture, the map is drawn with a box at each building of the FIRST phase that has people of its own (normally ① Royal Stables, ② Bell Tower and ③ the two Sanctums — "near home" is the left one by our blue Safe Zone, "near enemy" the right one) listing its Attacker / Defenders / Joiners; the four Abbeys can also be given one by one — table target "4-1" … "4-4" puts a box at the Abbey marked 4.1 … 4.4 on the map (a plain "4" stays one shared Abbey box); rows that only say "Same as above" (④ Abbeys), the later phases (⑤ ⑥ ⑦) and "Stay behind" are not on the map — they are read in the table; it is in the reader's language, the name picked in 🙋 is highlighted in orange, and tapping the map zooms it. Movement arrows are not drawn. 📢 Each announcement has "🔗 Copy link" next to its date: the link (…/#a/…) opens the site straight on that announcement, scrolled to it, in the reader's own language, and it stays on it (no auto-switch) until the reader picks another; if that announcement was deleted or has expired, the link just opens the home page. 📢 Announcements switch to the next one by themselves after a few seconds; ⏸ Stay here (next to the date) stops that on this device, ▶ Auto-switch turns it back on (swipe and tabs still work). A battle table inside an announcement shows in the reader's language (all 12 — buildings, phases, tasks and reminders; player names stay as written); the picture with it stays in English. "🙋 Who are you?" above the table: pick your name and only the buildings (Tri-Alliance: your team) you are in stay, plus any card whose note mentions your name (e.g. the 🔥 Tanks text "ELR and Sparrow are scouting…" stays for ELR and Sparrow — 2026-12-13); a Swordland building with no name assigned to it, and a Tri-Alliance team with no names at all, also stay for everyone (they concern the whole alliance); a Swordland building marked "All" stays for everyone, and one that only says "Same as above" stays for the people named in the building above it; "Show everyone" (or the 👀 Show everyone button next to the menu) shows all again.
 🔒 Link-only announcements: they open only with their link (members) — officers logged in to the officer page see them on the board anyway. Once opened, one stays on that device (browser or app) on every visit until the officers delete it or it expires.

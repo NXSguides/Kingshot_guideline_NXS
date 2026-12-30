@@ -19,6 +19,7 @@ const core = R("js/officer/core.js");
 const tabs = JSON.parse(core.match(/OFFICER\.PERM_TABS = (\[[^\]]*\])/)[1]).concat("perms");
 
 const FEATURES = [
+  ["Site: 🦸 Heroes and 🎓 Masters pages with tabs", /🦸 Heroes page \(🌱 Growth Guides/, /\{ s: "#doc \.page-tabs-r", k: "tb00" \}/],
   ["Workspace: a to-do shows its 📋 in-game guide text + copy button", /📋 TO-DO WITH ITS COPY TEXT \(2026-12-17/, /ws13: "[^"\n]*shows that guide's text and a copy button right under it/],
   ["Workspace: 🐦 column submissions card (Sparrow only)", /🐦 COLUMN SUBMISSIONS CARD \(2026-12-17\)/, /{ s: "#ws_colsub", k: "ws15" }/],
   ["Site: 🐦 column submission box", /🐦 COLUMN SUBMISSION BOX \(2026-12-17\)/, /nv03: "[^"\n]*box to send Sparrow a paper/],

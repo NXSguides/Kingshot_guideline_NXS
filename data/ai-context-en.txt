@@ -39,7 +39,7 @@ Do NOT spend Adventure Supply on Valora — the free Journey Supplies will unloc
 SAVE your Adventure Supply for Pan and Roman in the Lostlands once they are discovered.
 A Master settles in your Town once you reach 1,000 Affinity.
 PRIORITY FOR F2P & LOW SPENDERS
-Pan ➔ Valora ➔ Roman
+Pan ➔ Valora ➔ Wilson ➔ Roman
 1. Pan — the economy Master (top priority)
 Push Pan to Lv. 60.
 Talent: 5 Reserve Chests for every 120 minutes of gathering (up to 30 per day) — free Truegold, Gems and speedups.
@@ -51,16 +51,29 @@ Get her to Lv. 30 (Acquaintance 3 / Casual 1).
 Skill 2 Leader By Example: +5 × 100 Enhancement XP per Bear Hunt.
 Skill 3 Weapon Obsession: +5 Forgehammers per Bear Hunt.
 🔗 Details: https://kingshotoptimizer.com/masters/valora/
-3. Roman — Arena passive
+3. Wilson — alliance event rewards
+No combat skills: he makes the events you already play pay more, and Trade Decree lowers Alliance Shop prices (5% → 15%).
+Most skills give a 2nd extra reward tier at Lv. 6 and a 3rd at Lv. 10.
+4. Roman — Arena passive
 Just unlock him (1,000 Affinity): his Talent already gives a 50% chance of extra Arena Star Chests after each Arena match (Hero Shards & Forgehammers); only at max level does it become a 100% chance of 3. No heavy Master Emblems investment needed early on.
 🔗 Details: https://kingshotoptimizer.com/masters/roman/
+HOW FAR FIRST (F2P & LOW SPENDERS)
+Master | Skill | First stop
+Pan | Falconer · Ways and Means | Lv. 4
+Valora | Weapon Obsession · Leader By Example | Lv. 3
+Wilson | Mobilization Master · Championship Publicity | Lv. 6
+Wilson | Viking Bounty | Lv. 3–4
+Roman | Winner Take All · Crowd Favorite | Lv. 3
+Guinevere | Max Efficiency | Lv. 7
+From guide videos and sites. After that, finish Pan and Valora: they are the cheapest. Cassia costs the most by far; she is for people who lead rallies or garrisons.
 PRIORITY FOR WHALES & RALLY LEADERS
-Valora ➔ Roman ➔ Pan
+Valora ➔ Cassia ➔ Roman ➔ Pan
 Valora: max Savage Advantage and Dance of the Hunt for huge leaderboard scores.
 Dance of the Hunt (Skill 1): when you launch the Raging Bear rally, the whole rally's squad capacity +30,000 per level (Lv.10: +300,000) — more members' troops fit in.
 Savage Advantage (Skill 4): your own march squad capacity when taking part in Bear Hunt +3,000 per level (Lv.10: +30,000).
+Cassia: the only one with stats for every battle you lead. Take Commando and Inspiring Mobilization to Lv. 5–10 first; higher levels get very expensive.
 Roman: Teacher of Champions & One Desire (+20% Arena battle Attack & Health), Winner Take All (+50% daily/weekly Arena Token rewards), Crowd Favorite (3 extra Arena Shop items at 50% off).
-Pan: level him up second for passive Truegold.
+Pan: for passive Truegold.
 ℹ️ Skill 1 Dance of the Hunt raises the capacity of the whole rally you launch. Skill 4 Savage Advantage only raises your own squad — the rally's total capacity still depends on what the rally leader can open.
 💬 Journey Q&A rewards
 The list below is compiled from the site above. When an event pops up, check it by its color and content: pick a color or a character / keyword, then tap the event to see which option is best (✅).
@@ -265,6 +278,7 @@ In the other five zones the Trial Explorers supply Lv.10 soldiers, so just raise
 🐻 Bear Hunt — Wild Charge and Fearless Roar work in the Rally you start. When you join others, keep to 90,000 troops
 👑 Rally: only the rally leader's ⚔️ Pet Skills count. Fearless Roar is different: it also lets you send more troops when you join
 🛡️ Garrison: only the pets of the strongest defender count (Kingshot support's answer, reported in a video — not tested by us)
+🔱 Tri-Alliance Clash: skills that raise your stats or lower the enemy's work; extra troops, march speed and rally capacity don't (from a guide video)
 📈 How far to raise each pet
 From guide videos, for players who spend little. The two pictures show the order once the skill is above Lv. 4.
 All pets, step by step: Lv. 40 (skill Lv. 4). Up to there you need no promotion medals
@@ -663,7 +677,7 @@ Ava — HIGH PRIORITY
 Excellent Bear Hunt hero; replaces Petra.
 Charles: Generally safe to skip.
 SIMPLE F2P ROULETTE PATH
-Zoe ➜ Petra ➜ Rosa ➜ Long Fei ➜ Sophia ➜ Wee & Woo
+Zoe ➜ Petra ➜ Rosa ➜ Long Fei ➜ Sophia ➜ Wee & Woo ➜ Diego ➜ Bayar
 MYTHIC SHARD PRIORITIES
 Petra ➜ Yang ➜ Ava
 RULE OF THUMB
@@ -672,9 +686,8 @@ SUMMARY
 F2P Players: Focus on Zoe (infantry tank), Jabel (cavalry), and Petra (offensive cavalry) from hero roulette
 P2W Players: Prioritize Amadeus (VIP 7+) and Hilde for maximum impact
 
-### GUIDE #hero-cards — Hero Cards (Gen 1–8)
+### GUIDE #hero-cards — Hero Cards (Gen 1–9)
 One card per hero: what each one is good for. Use the filters to find, for example, the best Bear Hunt joiners. Up to Gen 3 the ratings come mainly from the in-game "Heroes Guide" chat; from Gen 4 on they follow each hero's skills, the kind of Widget and testers' lists.
-[parent] f2p-heroes
 Olive — Gen 1, Archer, R, Growth
   Bear Hunt rally lead ❌; Bear Hunt joiner ❌; PvP rally lead ❌; Garrison lead ❌; PvP joiner ❌; Solo march ❌; Arena / Conquest ✅
   Growth hero: boosts Bread production and gathering. Her AoE helps in Conquest — but only in the first week of a new kingdom. Quickly outclassed in combat; the economy bonus lasts.
@@ -728,7 +741,7 @@ Jabel — Gen 1, Cavalry, SSR, Combat
   Everyone's favorite early cavalry, and the only true F2P mythic hero in Gen 1. Best early cavalry for F2P and spenders alike. Excels in defensive garrisons, and also leads offense in Gen 1. Great AoE damage in early Conquest and Arena.
   "She was not overpowered. She was just earliest to battle."
 Saul — Gen 1, Archer, SSR, Growth
-  Bear Hunt rally lead ★★★★ (4-5); Bear Hunt joiner ❌; PvP rally lead ❌; Garrison lead ✅; PvP joiner ✅; Solo march ✅; Arena / Conquest ★★★ (3/5)
+  Bear Hunt rally lead ★★★★ (4-5); Bear Hunt joiner ❌; PvP rally lead ⚠️; Garrison lead ✅; PvP joiner ✅; Solo march ✅; Arena / Conquest ★★★ (3/5)
   Somewhat F2P-friendly growth hero: cuts Construction time and cost. Best starting archer for Expedition, but F2P won't have time to fully build him from gems. Good mixed-skill joiner. Top-tier Gen 1 Conquest and Arena; edged out in Gen 2, back in use in Gen 4–6 as the 60/40 meta becomes viable.
   "Despite all the odds, he somehow delivered every project on time and under budget."
 Amadeus — Gen 1, Infantry, SSR, Combat
@@ -747,7 +760,7 @@ Hilde — Gen 2, Cavalry, SSR, Combat
   Bear Hunt rally lead ❌; Bear Hunt joiner ⚠️; PvP rally lead ⚠️; Garrison lead ✅; PvP joiner ✅; Solo march ✅; Arena / Conquest ✅
   Defensive cavalry: a slight upgrade over Jabel for garrison lead (defensive Widget), but much harder to build. Solid expedition skills for PvP solo marches (all 25% effective value). OK Bear Hunt joiner — just don't let her take a better hero's spot. Amazing Arena hero, until the switch to defensive stats in Gen 3.
 Marlin — Gen 2, Archer, SSR, Combat
-  Bear Hunt rally lead ✅; PvP rally lead ✅; Garrison lead ❌; Solo march ✅; Arena / Conquest ✅
+  Bear Hunt rally lead ✅; PvP rally lead ✅; Garrison lead ⚠️; Solo march ✅; Arena / Conquest ✅
   The first true offensive rally archer. Switching to him will noticeably raise your Bear Hunt score. Amazing AoE damage dealer and crowd controller in Arena and Conquest.
   "Marlin showed surprisingly good aim given the amount of rum he carried."
 Petra — Gen 3, Cavalry, SSR, Combat
@@ -787,7 +800,7 @@ Yang — Gen 6, Archer, SSR, Combat
   Bear Hunt rally lead ✅; Bear Hunt joiner ⚠️; PvP rally lead ✅; Garrison lead ⚠️; PvP joiner ⚠️; Solo march ✅; Arena / Conquest ✅
   All three Expedition skills deal damage. Joiner skill: the whole rally gets an extra hit every 4 turns. Offensive Widget: an archer rally lead for Bear Hunt and PvP.
 Charles — Gen 7, Infantry, SSR, Combat
-  Bear Hunt rally lead ❌; Bear Hunt joiner ❌; PvP rally lead ❌; Garrison lead ✅; PvP joiner ✅; Solo march ✅; Arena / Conquest ✅
+  Bear Hunt rally lead ❌; Bear Hunt joiner ❌; PvP rally lead ⚠️; Garrison lead ✅; PvP joiner ✅; Solo march ✅; Arena / Conquest ✅
   All three Expedition skills are defensive, with the highest infantry bonus up to Gen 7. Defensive Widget: the best infantry Garrison lead of his generation. His joiner skill helps only in PvP.
 Ava — Gen 7, Cavalry, SSR, Combat
   Bear Hunt rally lead ✅; Bear Hunt joiner ✅; PvP rally lead ✅; Garrison lead ⚠️; PvP joiner ✅; Solo march ✅; Arena / Conquest ✅
@@ -804,6 +817,15 @@ Liz — Gen 8, Cavalry, SSR, Combat
 Luna — Gen 8, Archer, SSR, Combat
   Bear Hunt rally lead ✅; Bear Hunt joiner ✅; PvP rally lead ✅; Garrison lead ⚠️; PvP joiner ✅; Solo march ✅; Arena / Conquest ✅
   Joiner skill: the whole rally gets +25% Attack. Her archers deal +50% on every hit, always on. Offensive Widget: the top Bear Hunt archer leader.
+Lotte — Gen 9, Infantry, SSR, Combat
+  Bear Hunt rally lead ⚠️; Bear Hunt joiner ❌; PvP rally lead ✅; Garrison lead ✅; PvP joiner ✅; Solo march ✅; Arena / Conquest ✅
+  The whole army takes −25% damage. Infantry attacks give Attack +15% and make enemies take +15% damage. Lethality +25%. Defensive Widget: an infantry Garrison lead. As a joiner he helps only in PvP, not in Bear Hunt. From the skills and testers' previews; not tested by us yet.
+Bayar — Gen 9, Cavalry, SSR, Combat
+  Bear Hunt rally lead ⚠️; Bear Hunt joiner ❌; PvP rally lead ✅; Garrison lead ⚠️; PvP joiner ✅; Solo march ✅; Arena / Conquest ⚠️
+  Enemy Lethality −25%. Every 2 turns the whole army deals +60% damage for 1 turn. Enemy infantry takes +30% damage. Offensive Widget: a PvP cavalry rally lead. For Bear Hunt Ava stays ahead. As a joiner he helps only in PvP. From the skills and testers' previews; not tested by us yet.
+Theia — Gen 9, Archer, SSR, Combat
+  Bear Hunt rally lead ❌; PvP rally lead ⚠️; Garrison lead ✅; Solo march ✅; Arena / Conquest ✅
+  Attack +25% (always on), plus chances to cut the enemy's damage and Attack. Defensive Widget: an archer Garrison lead, and good in the Arena. Not for Bear Hunt: Luna stays ahead. From the skills and testers' previews; not tested by us yet.
 
 ### GUIDE #kvk — KvK Prep & Battle Guide
 🗓️ KvK timeline
@@ -1690,7 +1712,8 @@ iPhone / iPad: notifications only work from the app added to the Home Screen (Sa
 🔔 Reminders at the top of the site list the pushes received in the last 24 hours.
 If notifications don't come: open "🔧 Notifications not coming?" under the notifications line in the ⏰ panel. Common causes: blocked for this site/app (allow it in phone Settings → Notifications → NXS, or on a computer in the browser's site settings / on a Mac in System Settings → Notifications → the NXS app); the permission reset after a system or browser update or reinstall; Focus / Do Not Disturb / Low Power Mode; Android battery saving. Last resort: remove the app, add it again and tap Allow.
 🧮 Rally calculator (bear-calculator.html, rebuilt 2026-12-10 from a member's spreadsheet): one page with two tabs — 🐻 Bear Hunt and 🪓 Viking Vengeance (…#bear / …#viking open one directly). You type your troops (infantry, cavalry, archers by tier), your squad size without heroes (what one hero adds is filled in: 13,470 for a level 80 hero — changeable in ⚙️ Fine tuning for lower heroes), pick the Deployment Capacity Boost item you use (none / +10% / +20%) and tick the Marshal position (+3,750 to every squad) if you hold it, pick the level of Valora's Savage Advantage (own squad in Bear Hunt +3,000 / Lv; her rally-size skill is not asked because it does not change the split), and say whether you open a rally and how many more squads you send (− / ＋). It shows one card per squad: the big % of each troop type (what you set in the game) with the troop count under it (− / ＋ sets that squad's hero count), bars with how much of your troops that uses (red = more than you have), ⚙️ Fine tuning (infantry at least, cavalry at least; the most troops in one squad — a button fills in the alliance limit. The shares are of the full squad size, so with a limit set the % on the cards is smaller, e.g. 3% becomes 2%) and 📋 Copy (one line per squad, each troop type as % and count); 🔗 next to the two tabs copies the link to the tab that is open. Bear Hunt — if you open a rally yourself you pick how your own rally is filled: "Same as the others" (it is one more squad in the equal split, and the limit on troops per squad caps it too), "My own ratio" (you type infantry : cavalry : archers — there is no default, people look up the ratio they want themselves; your rally is filled first at that ratio and its full size — your own rally has no join limit — and what is left is shared over the rallies you join by the same rule), or "1 infantry only" (you open the rally with 1 infantry and all your troops go to the rallies you join). Bear Hunt: archers are shared evenly over all squads, infantry stays at a small share (default 3%), cavalry fills the rest. Viking Vengeance: no archers; infantry (at most 60% by default) and cavalry shared evenly; the Alliance HQ squad has its own limit and is not counted in the bars: only waves 10 and 20 attack the HQ, the rest of the time the squads are in other members' cities. Shares are rounded up to whole percent on purpose (the game only takes whole percents), so a total can come out slightly above what you own — the last squad is then a little short. Saved on the device only. It is in all 12 languages of the site (the box at its top switches); linked at the top of the Bear Hunt and Viking Vengeance guides (🧮 Rally calculator), in the ⏰ reminders list next to both events and in the 📅 This week rows. The old calculator (sliders, auto split, generation presets) is gone.
-🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists eight reports (not official), most of them worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies, 🦸 Heroes, 🧬 Heroes across generations (since 2026-12-29, from tests and guide videos: Gen 1–9 — a decision tree for who to build, who holds each seat in each generation, how long each hero is used, who goes with whom and who comes back, heroes often compared, how many stars, Widgets, a card per hero, skills that work differently from their text; Gen 9 untested), 🎓 Masters. Each opens as a page of the site, like a guide, in the language the site is in.
+🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists five reports (not official), worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies. Each opens as a page of the site, like a guide, in the language the site is in. Heroes and Masters moved to 🌱 Growth Guides on 2026-12-30.
+🦸 Heroes page (🌱 Growth Guides → 🦸 Heroes, one page with tabs): 🃏 Hero Cards (Gen 1–9, one card per hero: what it is good for, Widget, where the shards come from, how far to raise, in which generations it is used), 🧬 Compare generations (decision tree, who holds each seat in each generation, how long each hero is used, who goes with whom, heroes often compared, stars, Widgets, skills that work differently from their text; below it a head-to-head comparison of Gen 1–4 with a tool to compare two heroes), 🤝 Joiners (garrison joiners, who is useful as a joiner), 🎯 F2P path. 🎓 Masters page (same menu, two tabs): 📘 Guide (unlocking, order, how far to raise which skill first) and 🔬 Values & costs (our report).
 Top-right buttons (installed app): 🔗 copy the link of this page (briefly shows ✓ when copied), ↻ refresh to the newest version, ☾ / ☀ dark / light mode. 🐦 brings Little Sparrow back if it was turned off.
 🗺️ When an announcement carries a ⚔️ Swordland battle table and the Swordland map picture, the map is drawn with a box at each building of the FIRST phase that has people of its own (normally ① Royal Stables, ② Bell Tower and ③ the two Sanctums — "near home" is the left one by our blue Safe Zone, "near enemy" the right one) listing its Attacker / Defenders / Joiners; the four Abbeys can also be given one by one — table target "4-1" … "4-4" puts a box at the Abbey marked 4.1 … 4.4 on the map (a plain "4" stays one shared Abbey box); rows that only say "Same as above" (④ Abbeys), the later phases (⑤ ⑥ ⑦) and "Stay behind" are not on the map — they are read in the table; it is in the reader's language, the name picked in 🙋 is highlighted in orange, and tapping the map zooms it. Movement arrows are not drawn. 📢 Each announcement has "🔗 Copy link" next to its date: the link (…/#a/…) opens the site straight on that announcement, scrolled to it, in the reader's own language, and it stays on it (no auto-switch) until the reader picks another; if that announcement was deleted or has expired, the link just opens the home page. 📢 Announcements switch to the next one by themselves after a few seconds; ⏸ Stay here (next to the date) stops that on this device, ▶ Auto-switch turns it back on (swipe and tabs still work). A battle table inside an announcement shows in the reader's language (all 12 — buildings, phases, tasks and reminders; player names stay as written); the picture with it stays in English. "🙋 Who are you?" above the table: pick your name and only the buildings (Tri-Alliance: your team) you are in stay, plus any card whose note mentions your name (e.g. the 🔥 Tanks text "ELR and Sparrow are scouting…" stays for ELR and Sparrow — 2026-12-13); a Swordland building with no name assigned to it, and a Tri-Alliance team with no names at all, also stay for everyone (they concern the whole alliance); a Swordland building marked "All" stays for everyone, and one that only says "Same as above" stays for the people named in the building above it; "Show everyone" (or the 👀 Show everyone button next to the menu) shows all again.
 🔒 Link-only announcements: they open only with their link (members) — officers logged in to the officer page see them on the board anyway. Once opened, one stays on that device (browser or app) on every visit until the officers delete it or it expires.

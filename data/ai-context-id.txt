@@ -39,7 +39,7 @@ JANGAN pakai Suplai Petualangan untuk Valora — Perbekalan Perjalanan gratis ak
 SIMPAN Suplai Petualangan untuk Pan dan Roman di Tanah Terlupakan setelah mereka ditemukan.
 Master akan menetap di Kota setelah mencapai 1.000 Kedekatan.
 PRIORITAS F2P & LOW SPENDER
-Pan ➔ Valora ➔ Roman
+Pan ➔ Valora ➔ Wilson ➔ Roman
 1. Pan — Master ekonomi (prioritas utama)
 Naikkan Pan ke Lv. 60.
 Talenta: 5 Peti Cadangan setiap 120 menit mengumpulkan (maks. 30 per hari) — Truegold, Permata, dan speedup gratis.
@@ -51,16 +51,29 @@ Naikkan ke Lv. 30.
 Skill 2 Leader By Example: +5 × 100 Enhancement XP per Bear Hunt.
 Skill 3 Weapon Obsession: +5 Forgehammer per Bear Hunt.
 🔗 Detail: https://kingshotoptimizer.com/masters/valora/
-3. Roman — pasif Arena
+3. Wilson — hadiah event aliansi
+Tanpa skill tempur: dia menambah hadiah dari event yang memang kamu mainkan, dan Trade Decree menurunkan harga Toko (5% → 15%).
+Sebagian besar skill memberi tingkat hadiah ekstra ke-2 di Lv. 6 dan ke-3 di Lv. 10.
+4. Roman — pasif Arena
 Cukup buka (1.000 Kedekatan): talentanya sudah memberi peluang 50% dapat Peti Bintang Arena tambahan setelah tiap pertandingan Arena (Fragmen Hero & Forgehammer); baru di level maks menjadi peluang 100% dapat 3. Tidak perlu investasi Emblem Master besar di awal.
 🔗 Detail: https://kingshotoptimizer.com/masters/roman/
+SAMPAI MANA DULU (F2P & LOW SPENDER)
+Master | Skill | Target awal
+Pan | Falconer · Ways and Means | Lv. 4
+Valora | Weapon Obsession · Leader By Example | Lv. 3
+Wilson | Mobilization Master · Championship Publicity | Lv. 6
+Wilson | Viking Bounty | Lv. 3–4
+Roman | Winner Take All · Crowd Favorite | Lv. 3
+Guinevere | Max Efficiency | Lv. 7
+Dari video dan situs panduan. Setelah itu, selesaikan Pan dan Valora: mereka paling murah. Cassia jauh paling mahal; dia untuk yang memimpin reli atau garnisun.
 PRIORITAS WHALE & PEMIMPIN RELI
-Valora ➔ Roman ➔ Pan
+Valora ➔ Cassia ➔ Roman ➔ Pan
 Valora: maksimalkan Savage Advantage dan Dance of the Hunt untuk skor leaderboard besar.
 Dance of the Hunt (Skill 1): saat kamu memulai reli Raging Bear, kapasitas seluruh reli +30.000 per level (Lv.10: +300.000) — lebih banyak pasukan anggota bisa masuk.
 Savage Advantage (Skill 4): kapasitas skuadmu sendiri saat ikut Bear Hunt +3.000 per level (Lv.10: +30.000).
+Cassia: satu-satunya dengan skill yang berguna di setiap pertempuran yang kamu pimpin. Naikkan Commando dan Inspiring Mobilization ke Lv. 5–10 dulu; setelah itu sangat mahal.
 Roman: Teacher of Champions & One Desire (+20% Serangan & HP di pertempuran Arena), Winner Take All (+50% hadiah Token Arena harian/mingguan), Crowd Favorite (3 item ekstra di Arena dengan diskon 50%).
-Pan: naikkan di urutan kedua untuk Truegold pasif.
+Pan: untuk Truegold pasif.
 ℹ️ Skill 1 Dance of the Hunt menaikkan kapasitas seluruh reli yang kamu mulai. Skill 4 Savage Advantage hanya menambah skuadmu sendiri — kapasitas total reli tetap tergantung pada pemimpin reli.
 💬 Perjalanan Alam: hadiah tanya jawab
 Daftar di bawah disusun dari situs di atas. Saat peristiwa muncul, cari berdasarkan warna dan isinya: pilih warna atau tokoh / kata kunci, lalu ketuk peristiwanya untuk melihat pilihan terbaik (✅).
@@ -265,6 +278,7 @@ Di lima zona lainnya, Penjelajah Ujian menyediakan prajurit Lv.10 — cukup ting
 🐻 Bear Hunt — Wild Charge dan Fearless Roar berlaku di reli yang kamu mulai sendiri. Saat bergabung ke reli lain, tetap 90,000 pasukan
 👑 Reli: hanya ⚔️ Skill Hewan Peliharaan milik pemimpin reli yang dihitung. Fearless Roar berbeda: kamu juga bisa mengirim lebih banyak pasukan saat bergabung
 🛡️ Garnisun: hanya peliharaan milik pemain bertahan terkuat yang dihitung (jawaban support Kingshot yang dikutip sebuah video, belum kami uji)
+🔱 Clash Tiga Aliansi: skill yang menaikkan stat-mu atau menurunkan stat musuh berlaku; tambahan pasukan, kecepatan barisan, dan kapasitas reli tidak (dari video)
 📈 Sampai level berapa
 Dari video panduan, untuk pemain yang sedikit belanja. Dua gambar di bawah menunjukkan urutan setelah skill Lv. 4.
 Semua peliharaan, pelan-pelan: Lv. 40 (skill Lv. 4). Sampai di situ tidak perlu medali promosi
@@ -663,7 +677,7 @@ Ava — PRIORITAS TINGGI
 Hero Bear Hunt yang sangat baik; menggantikan Petra.
 Charles: Umumnya aman untuk dilewati.
 JALUR ROULETTE F2P SEDERHANA
-Zoe ➜ Petra ➜ Rosa ➜ Long Fei ➜ Sophia ➜ Wee & Woo
+Zoe ➜ Petra ➜ Rosa ➜ Long Fei ➜ Sophia ➜ Wee & Woo ➜ Diego ➜ Bayar
 PRIORITAS SERPIHAN MITOS
 Petra ➜ Yang ➜ Ava
 ATURAN UMUM
@@ -672,9 +686,8 @@ RINGKASAN
 Pemain F2P: Fokus pada Zoe (tank infanteri), Jabel (kavaleri), dan Petra (kavaleri ofensif) dari hero roulette
 Pemain P2W: Prioritaskan Amadeus (VIP 7+) dan Hilde untuk dampak maksimal
 
-### GUIDE #hero-cards — Kartu Hero (Gen 1–8)
+### GUIDE #hero-cards — Kartu Hero (Gen 1–9)
 Satu kartu per hero: cocok untuk apa. Pakai filter untuk mencari, misalnya, peserta terbaik Bear Hunt. Sampai Gen 3 penilaian terutama dari chat "Heroes Guide" di dalam game; mulai Gen 4 mengikuti skill, jenis Widget, dan daftar para penguji.
-[parent] f2p-heroes
 Olive — Gen 1, Pemanah, R, Pertumbuhan
   Kapten Reli Bear Hunt ❌; Peserta Bear Hunt ❌; Kapten Reli PvP ❌; Pemimpin garnisun ❌; Peserta PvP ❌; Barisan solo ❌; Arena / Penaklukan ✅
   Hero pertumbuhan: meningkatkan produksi dan pengumpulan Roti. AoE-nya membantu di Penaklukan — tapi hanya di minggu pertama kerajaan baru. Cepat kalah saing dalam tempur; bonus ekonominya tetap bertahan.
@@ -728,7 +741,7 @@ Jabel — Gen 1, Kavaleri, SSR, Tempur
   Kavaleri awal favorit semua orang, dan satu-satunya hero mitik F2P sejati di Gen 1. Kavaleri awal terbaik, baik untuk F2P maupun spender. Unggul di garnisun bertahan, dan juga memimpin serangan di Gen 1. Damage AoE hebat di awal Penaklukan dan Arena.
   "Dia tidak overpowered. Dia cuma yang paling dulu turun ke medan perang."
 Saul — Gen 1, Pemanah, SSR, Pertumbuhan
-  Kapten Reli Bear Hunt ★★★★ (4-5); Peserta Bear Hunt ❌; Kapten Reli PvP ❌; Pemimpin garnisun ✅; Peserta PvP ✅; Barisan solo ✅; Arena / Penaklukan ★★★ (3/5)
+  Kapten Reli Bear Hunt ★★★★ (4-5); Peserta Bear Hunt ❌; Kapten Reli PvP ⚠️; Pemimpin garnisun ✅; Peserta PvP ✅; Barisan solo ✅; Arena / Penaklukan ★★★ (3/5)
   Hero pertumbuhan yang cukup ramah F2P: memangkas waktu dan biaya Konstruksi. Pemanah awal terbaik untuk Ekspedisi, tapi F2P tak akan sempat membangunnya penuh dengan permata. Peserta skill campuran yang bagus. Papan atas di Penaklukan dan Arena Gen 1; tergeser di Gen 2, dipakai lagi di Gen 4–6 saat meta 60/40 mulai layak.
   "Melawan segala rintangan, entah bagaimana semua proyeknya selesai tepat waktu dan di bawah anggaran."
 Amadeus — Gen 1, Infanteri, SSR, Tempur
@@ -747,7 +760,7 @@ Hilde — Gen 2, Kavaleri, SSR, Tempur
   Kapten Reli Bear Hunt ❌; Peserta Bear Hunt ⚠️; Kapten Reli PvP ⚠️; Pemimpin garnisun ✅; Peserta PvP ✅; Barisan solo ✅; Arena / Penaklukan ✅
   Kavaleri bertahan: sedikit lebih baik dari Jabel sebagai pemimpin garnisun (Widget bertahan), tapi jauh lebih sulit dibangun. Skill ekspedisi solid untuk barisan solo PvP (semuanya bernilai efektif 25%). Peserta Bear Hunt yang lumayan — asal jangan merebut tempat hero yang lebih baik. Hero Arena luar biasa, sampai peralihan ke stat bertahan di Gen 3.
 Marlin — Gen 2, Pemanah, SSR, Tempur
-  Kapten Reli Bear Hunt ✅; Kapten Reli PvP ✅; Pemimpin garnisun ❌; Barisan solo ✅; Arena / Penaklukan ✅
+  Kapten Reli Bear Hunt ✅; Kapten Reli PvP ✅; Pemimpin garnisun ⚠️; Barisan solo ✅; Arena / Penaklukan ✅
   Pemanah reli serangan sejati pertama. Beralih ke dia akan menaikkan skor Bear Hunt-mu secara nyata. Penghasil damage AoE dan pengendali massa luar biasa di Arena dan Penaklukan.
   "Untuk orang yang membawa rum sebanyak itu, bidikan Marlin jitu luar biasa."
 Petra — Gen 3, Kavaleri, SSR, Tempur
@@ -787,7 +800,7 @@ Yang — Gen 6, Pemanah, SSR, Tempur
   Kapten Reli Bear Hunt ✅; Peserta Bear Hunt ⚠️; Kapten Reli PvP ✅; Pemimpin garnisun ⚠️; Peserta PvP ⚠️; Barisan solo ✅; Arena / Penaklukan ✅
   Ketiga skill Ekspedisi untuk damage. Skill peserta: seluruh reli dapat satu serangan tambahan tiap 4 giliran. Widget menyerang: kapten reli pemanah untuk Bear Hunt dan PvP.
 Charles — Gen 7, Infanteri, SSR, Tempur
-  Kapten Reli Bear Hunt ❌; Peserta Bear Hunt ❌; Kapten Reli PvP ❌; Pemimpin garnisun ✅; Peserta PvP ✅; Barisan solo ✅; Arena / Penaklukan ✅
+  Kapten Reli Bear Hunt ❌; Peserta Bear Hunt ❌; Kapten Reli PvP ⚠️; Pemimpin garnisun ✅; Peserta PvP ✅; Barisan solo ✅; Arena / Penaklukan ✅
   Ketiga skill Ekspedisi bertahan, dengan bonus infanteri tertinggi sampai Gen 7. Widget bertahan: pemimpin garnisun infanteri terbaik di generasinya. Skill pesertanya hanya berguna di PvP.
 Ava — Gen 7, Kavaleri, SSR, Tempur
   Kapten Reli Bear Hunt ✅; Peserta Bear Hunt ✅; Kapten Reli PvP ✅; Pemimpin garnisun ⚠️; Peserta PvP ✅; Barisan solo ✅; Arena / Penaklukan ✅
@@ -804,6 +817,15 @@ Liz — Gen 8, Kavaleri, SSR, Tempur
 Luna — Gen 8, Pemanah, SSR, Tempur
   Kapten Reli Bear Hunt ✅; Peserta Bear Hunt ✅; Kapten Reli PvP ✅; Pemimpin garnisun ⚠️; Peserta PvP ✅; Barisan solo ✅; Arena / Penaklukan ✅
   Skill peserta: seluruh reli dapat +25% Attack. Pemanahnya memberi +50% tiap serangan, selalu aktif. Widget menyerang: kapten pemanah terbaik untuk Bear Hunt.
+Lotte — Gen 9, Infanteri, SSR, Tempur
+  Kapten Reli Bear Hunt ⚠️; Peserta Bear Hunt ❌; Kapten Reli PvP ✅; Pemimpin garnisun ✅; Peserta PvP ✅; Barisan solo ✅; Arena / Penaklukan ✅
+  Seluruh pasukan menerima −25% damage. Serangan infanteri memberi Attack +15% dan musuh menerima +15% damage. Lethality +25%. Widget bertahan: pemimpin garnisun infanteri. Sebagai peserta hanya berguna di PvP, tidak di Bear Hunt. Dari skill dan pratinjau para penguji; belum kami uji.
+Bayar — Gen 9, Kavaleri, SSR, Tempur
+  Kapten Reli Bear Hunt ⚠️; Peserta Bear Hunt ❌; Kapten Reli PvP ✅; Pemimpin garnisun ⚠️; Peserta PvP ✅; Barisan solo ✅; Arena / Penaklukan ⚠️
+  Lethality musuh −25%. Tiap 2 giliran seluruh pasukan memberi +60% damage selama 1 giliran. Infanteri musuh menerima +30% damage. Widget menyerang: kapten kavaleri untuk reli PvP. Untuk Bear Hunt, Ava tetap unggul. Sebagai peserta hanya berguna di PvP. Dari skill dan pratinjau para penguji; belum kami uji.
+Theia — Gen 9, Pemanah, SSR, Tempur
+  Kapten Reli Bear Hunt ❌; Kapten Reli PvP ⚠️; Pemimpin garnisun ✅; Barisan solo ✅; Arena / Penaklukan ✅
+  Attack +25% (selalu aktif), plus peluang menurunkan damage dan Attack musuh. Widget bertahan: pemimpin garnisun pemanah, bagus juga di Arena. Bukan untuk Bear Hunt: Luna tetap unggul. Dari skill dan pratinjau para penguji; belum kami uji.
 
 ### GUIDE #kvk — Panduan Persiapan & Pertempuran KvK
 🗓️ Linimasa KvK
@@ -1691,7 +1713,8 @@ iPhone / iPad: notifications only work from the app added to the Home Screen (Sa
 🔔 Reminders at the top of the site list the pushes received in the last 24 hours.
 If notifications don't come: open "🔧 Notifications not coming?" under the notifications line in the ⏰ panel. Common causes: blocked for this site/app (allow it in phone Settings → Notifications → NXS, or on a computer in the browser's site settings / on a Mac in System Settings → Notifications → the NXS app); the permission reset after a system or browser update or reinstall; Focus / Do Not Disturb / Low Power Mode; Android battery saving. Last resort: remove the app, add it again and tap Allow.
 🧮 Rally calculator (bear-calculator.html, rebuilt 2026-12-10 from a member's spreadsheet): one page with two tabs — 🐻 Bear Hunt and 🪓 Viking Vengeance (…#bear / …#viking open one directly). You type your troops (infantry, cavalry, archers by tier), your squad size without heroes (what one hero adds is filled in: 13,470 for a level 80 hero — changeable in ⚙️ Fine tuning for lower heroes), pick the Deployment Capacity Boost item you use (none / +10% / +20%) and tick the Marshal position (+3,750 to every squad) if you hold it, pick the level of Valora's Savage Advantage (own squad in Bear Hunt +3,000 / Lv; her rally-size skill is not asked because it does not change the split), and say whether you open a rally and how many more squads you send (− / ＋). It shows one card per squad: the big % of each troop type (what you set in the game) with the troop count under it (− / ＋ sets that squad's hero count), bars with how much of your troops that uses (red = more than you have), ⚙️ Fine tuning (infantry at least, cavalry at least; the most troops in one squad — a button fills in the alliance limit. The shares are of the full squad size, so with a limit set the % on the cards is smaller, e.g. 3% becomes 2%) and 📋 Copy (one line per squad, each troop type as % and count); 🔗 next to the two tabs copies the link to the tab that is open. Bear Hunt — if you open a rally yourself you pick how your own rally is filled: "Same as the others" (it is one more squad in the equal split, and the limit on troops per squad caps it too), "My own ratio" (you type infantry : cavalry : archers — there is no default, people look up the ratio they want themselves; your rally is filled first at that ratio and its full size — your own rally has no join limit — and what is left is shared over the rallies you join by the same rule), or "1 infantry only" (you open the rally with 1 infantry and all your troops go to the rallies you join). Bear Hunt: archers are shared evenly over all squads, infantry stays at a small share (default 3%), cavalry fills the rest. Viking Vengeance: no archers; infantry (at most 60% by default) and cavalry shared evenly; the Alliance HQ squad has its own limit and is not counted in the bars: only waves 10 and 20 attack the HQ, the rest of the time the squads are in other members' cities. Shares are rounded up to whole percent on purpose (the game only takes whole percents), so a total can come out slightly above what you own — the last squad is then a little short. Saved on the device only. It is in all 12 languages of the site (the box at its top switches); linked at the top of the Bear Hunt and Viking Vengeance guides (🧮 Rally calculator), in the ⏰ reminders list next to both events and in the 📅 This week rows. The old calculator (sliders, auto split, generation presets) is gone.
-🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists eight reports (not official), most of them worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies, 🦸 Heroes, 🧬 Heroes across generations (since 2026-12-29, from tests and guide videos: Gen 1–9 — a decision tree for who to build, who holds each seat in each generation, how long each hero is used, who goes with whom and who comes back, heroes often compared, how many stars, Widgets, a card per hero, skills that work differently from their text; Gen 9 untested), 🎓 Masters. Each opens as a page of the site, like a guide, in the language the site is in.
+🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists five reports (not official), worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies. Each opens as a page of the site, like a guide, in the language the site is in. Heroes and Masters moved to 🌱 Growth Guides on 2026-12-30.
+🦸 Heroes page (🌱 Growth Guides → 🦸 Heroes, one page with tabs): 🃏 Hero Cards (Gen 1–9, one card per hero: what it is good for, Widget, where the shards come from, how far to raise, in which generations it is used), 🧬 Compare generations (decision tree, who holds each seat in each generation, how long each hero is used, who goes with whom, heroes often compared, stars, Widgets, skills that work differently from their text; below it a head-to-head comparison of Gen 1–4 with a tool to compare two heroes), 🤝 Joiners (garrison joiners, who is useful as a joiner), 🎯 F2P path. 🎓 Masters page (same menu, two tabs): 📘 Guide (unlocking, order, how far to raise which skill first) and 🔬 Values & costs (our report).
 Top-right buttons (installed app): 🔗 copy the link of this page (briefly shows ✓ when copied), ↻ refresh to the newest version, ☾ / ☀ dark / light mode. 🐦 brings Little Sparrow back if it was turned off.
 🗺️ When an announcement carries a ⚔️ Swordland battle table and the Swordland map picture, the map is drawn with a box at each building of the FIRST phase that has people of its own (normally ① Royal Stables, ② Bell Tower and ③ the two Sanctums — "near home" is the left one by our blue Safe Zone, "near enemy" the right one) listing its Attacker / Defenders / Joiners; the four Abbeys can also be given one by one — table target "4-1" … "4-4" puts a box at the Abbey marked 4.1 … 4.4 on the map (a plain "4" stays one shared Abbey box); rows that only say "Same as above" (④ Abbeys), the later phases (⑤ ⑥ ⑦) and "Stay behind" are not on the map — they are read in the table; it is in the reader's language, the name picked in 🙋 is highlighted in orange, and tapping the map zooms it. Movement arrows are not drawn. 📢 Each announcement has "🔗 Copy link" next to its date: the link (…/#a/…) opens the site straight on that announcement, scrolled to it, in the reader's own language, and it stays on it (no auto-switch) until the reader picks another; if that announcement was deleted or has expired, the link just opens the home page. 📢 Announcements switch to the next one by themselves after a few seconds; ⏸ Stay here (next to the date) stops that on this device, ▶ Auto-switch turns it back on (swipe and tabs still work). A battle table inside an announcement shows in the reader's language (all 12 — buildings, phases, tasks and reminders; player names stay as written); the picture with it stays in English. "🙋 Who are you?" above the table: pick your name and only the buildings (Tri-Alliance: your team) you are in stay, plus any card whose note mentions your name (e.g. the 🔥 Tanks text "ELR and Sparrow are scouting…" stays for ELR and Sparrow — 2026-12-13); a Swordland building with no name assigned to it, and a Tri-Alliance team with no names at all, also stay for everyone (they concern the whole alliance); a Swordland building marked "All" stays for everyone, and one that only says "Same as above" stays for the people named in the building above it; "Show everyone" (or the 👀 Show everyone button next to the menu) shows all again.
 🔒 Link-only announcements: they open only with their link (members) — officers logged in to the officer page see them on the board anyway. Once opened, one stays on that device (browser or app) on every visit until the officers delete it or it expires.

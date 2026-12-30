@@ -39,7 +39,7 @@ Valora için Macera Tedariki HARCAMA — ücretsiz Yolculuk Malzemeleri onu kend
 Macera Tedariki'ni Pan ve Roman keşfedildiğinde Kayıp Diyarlar'da kullanmak için SAKLA.
 1.000 Yakınlığa ulaşınca Usta şehrine yerleşir.
 F2P VE AZ HARCAYANLAR İÇİN ÖNCELİK
-Pan ➔ Valora ➔ Roman
+Pan ➔ Valora ➔ Wilson ➔ Roman
 1. Pan — ekonomi Ustası (en yüksek öncelik)
 Pan'ı Sv. 60'a çıkar.
 Yetenek: her 120 dakikalık toplamada 5 Yedek Sandık (günde en fazla 30) — ücretsiz Hasaltın, Elmas ve hızlandırmalar.
@@ -51,16 +51,29 @@ Onu Sv. 30'a çıkar (Tanıdık 3 / Sıradan 1).
 Yetenek 2 Örnek Lider: her Ayı Avı için +5 × 100 Geliştirme TP.
 Yetenek 3 Silah Takıntısı: her Ayı Avı için +5 Demirci Çekici.
 🔗 Ayrıntılar: https://kingshotoptimizer.com/masters/valora/
-3. Roman — Arena pasifi
+3. Wilson — ittifak etkinliği ödülleri
+Savaş yeteneği yok: zaten oynadığın etkinliklerin ödülünü artırır; Ticaret Hükmü de Mağaza fiyatlarını düşürür (%5 → %15).
+Çoğu yetenek 6. seviyede 2., 10. seviyede 3. ek ödül kademesini verir.
+4. Roman — Arena pasifi
 Sadece aç (1.000 Yakınlık): yeteneği zaten her Arena maçından sonra %50 ihtimalle ekstra Arena Yıldızı Sandığı (Kahraman Parçası ve Demirci Çekici) verir; ancak maks. seviyede %100 ihtimalle 3 adet olur. Başta çok fazla Usta Amblemleri yatırımı gerekmez.
 🔗 Ayrıntılar: https://kingshotoptimizer.com/masters/roman/
+ÖNCE NEREYE KADAR (F2P VE AZ HARCAYANLAR)
+Usta | Yetenek | İlk hedef
+Pan | Doğancı · Yollar ve Yöntemler | Lv. 4
+Valora | Silah Takıntısı · Örnek Lider | Lv. 3
+Wilson | Seferberlik Ustası · Şampiyona Reklamı | Lv. 6
+Wilson | Viking Avı Ödülü | Lv. 3–4
+Roman | Kazanan Hepsini Alır · Seyircilerin Gözdesi | Lv. 3
+Guinevere | Maks. Verimlilik | Lv. 7
+Rehber videoları ve sitelerinden. Sonra Pan ve Valora tamamlansın: en ucuzları onlar. Cassia açık ara en pahalısı; seferberlik veya garnizon yönetenler için.
 BALİNALAR VE SEFERBERLİK LİDERLERİ İÇİN ÖNCELİK
-Valora ➔ Roman ➔ Pan
+Valora ➔ Cassia ➔ Roman ➔ Pan
 Valora: Vahşi Avantaj ve Av Dansı yeteneklerini maksimuma çıkar, sıralamada yüksek puan al.
 Av Dansı (Yetenek 1): Öfkeli Ayı seferberliğini başlattığında tüm seferberliğin kapasitesi seviye başına +30.000 artar (Sv. 10: +300.000) — daha fazla üyenin askeri katılabilir.
 Vahşi Avantaj (Yetenek 4): Ayı Avı'na katılırken kendi ekibinin kapasitesi seviye başına +3.000 (Sv. 10: +30.000).
+Cassia: yönettiğin her savaşta işe yarayan yetenekleri olan tek usta. Önce Komando ve İlham Veren Harekat 5–10. seviyeye; sonrası çok pahalı.
 Roman: Şampiyonların Hocası ve Tek Arzu (Arena savaşlarında Saldırı ve Can +%20), Kazanan Hepsini Alır (günlük/haftalık Arena Jetonu ödülleri +%50), Seyircilerin Gözdesi (Arena'da %50 indirimli 3 ekstra ürün).
-Pan: pasif Hasaltın için ikinci sırada yükselt.
+Pan: pasif Hasaltın için.
 ℹ️ Yetenek 1 Av Dansı, başlattığın seferberliğin toplam kapasitesini artırır. Yetenek 4 Vahşi Avantaj sadece kendi ekibini artırır — seferberliğin toplam kapasitesi başlatan kişiye bağlıdır.
 💬 Krallık Yolculuğu: soru-cevap ödülleri
 Aşağıdaki liste yukarıdaki siteden derlendi. Bir etkinlik çıktığında rengine ve içeriğine göre bak: bir renk ya da karakter / anahtar kelime seç, sonra en iyi seçeneği (✅) görmek için etkinliğe dokun.
@@ -265,6 +278,7 @@ Diğer beş bölgede İmtihan Kaşifleri Seviye 10 asker sağlar; sadece bölgen
 🐻 Ayı Avı — Vahşi Hücum ve Korkusuz Kükreme kendi başlattığın seferberlikte işe yarar. Başkalarına katılırken 90,000 birlik sınırına uy
 👑 Seferberlik: Yalnızca seferberliği başlatanın ⚔️ Pet Yeteneği geçerlidir. Korkusuz Kükreme farklıdır: katılırken de daha fazla birlik gönderirsin
 🛡️ Garnizon: Yalnızca en güçlü savunucunun petleri geçerlidir (bir videoda aktarılan Kingshot destek yanıtı, biz test etmedik)
+🔱 Üçlü İttifak Çarpışması: kendi değerlerini artıran veya düşmanınkini düşüren yetenekler çalışır; ek asker, yürüyüş hızı ve seferberlik kapasitesi çalışmaz (bir videodan)
 📈 Her pet nereye kadar
 Rehber videolarından, az harcayan oyuncular için. Aşağıdaki iki resim, yetenek Sv. 4'ten sonraki sırayı gösterir.
 Tüm petler yavaş yavaş Sv. 40 (yetenek Sv. 4). Oraya kadar terfi madalyası gerekmez
@@ -662,7 +676,7 @@ Ava — YÜKSEK ÖNCELİK
 Mükemmel bir Ayı Avı kahramanı; Petra'nın yerini alır.
 Charles: Genellikle güvenle atlanabilir.
 BASİT F2P RULET YOLU
-Zoe ➜ Petra ➜ Rosa ➜ Long Fei ➜ Sophia ➜ Wee & Woo
+Zoe ➜ Petra ➜ Rosa ➜ Long Fei ➜ Sophia ➜ Wee & Woo ➜ Diego ➜ Bayar
 MİTİK PARÇA ÖNCELİKLERİ
 Petra ➜ Yang ➜ Ava
 GENEL KURAL
@@ -671,9 +685,8 @@ Rulet kahramanları genellikle en güvenli F2P yatırımlarındır. Kaynakların
 F2P Oyuncuları: Kahraman ruletinde Zoe (piyade tankı), Jabel (süvari) ve Petra'ya (saldırı süvarisi) odaklan
 P2W Oyuncuları: Maksimum etki için Amadeus (VIP 7+) ve Hilde'ya öncelik ver
 
-### GUIDE #hero-cards — Kahraman Kartları (1–8. Nesil)
+### GUIDE #hero-cards — Kahraman Kartları (1–9. Nesil)
 Her kahraman için bir kart: neye yarar. Filtrelerle örneğin Ayı Avı için en iyi katılımcıları bul. 3. Nesil'e kadar puanlar çoğunlukla oyundaki "Heroes Guide" sohbetinden; 4. Nesil'den itibaren becerilere, Alet türüne ve test edenlerin listelerine göre.
-[parent] f2p-heroes
 Olive — 1. Nesil, Okçu, R, Gelişim
   Ayı Avı Seferberlik Önderi ❌; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ❌; Garnizon lideri ❌; PvP katılımcısı ❌; Tek sefer ❌; Arena / Fetih ✅
   Gelişim kahramanı: Ekmek üretimini ve toplamayı artırır. Alan hasarı Fetih'te işe yarar — ama sadece yeni krallığın ilk haftasında. Savaşta çabuk geride kalır; ekonomi bonusu ise kalıcıdır.
@@ -727,7 +740,7 @@ Jabel — 1. Nesil, Süvari, SSR, Savaş
   Herkesin favori erken süvarisi ve 1. Nesil'deki tek gerçek F2P efsanevi kahraman. Hem F2P'ler hem de para harcayanlar için en iyi erken süvari. Savunma garnizonlarında parlar; 1. Nesil'de saldırıya da önderlik eder. Erken Fetih ve Arena'da harika alan hasarı.
   "Aşırı güçlü değildi. Sadece savaşa ilk o gelmişti."
 Saul — 1. Nesil, Okçu, SSR, Gelişim
-  Ayı Avı Seferberlik Önderi ★★★★ (4-5); Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ❌; Garnizon lideri ✅; PvP katılımcısı ✅; Tek sefer ✅; Arena / Fetih ★★★ (3/5)
+  Ayı Avı Seferberlik Önderi ★★★★ (4-5); Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ⚠️; Garnizon lideri ✅; PvP katılımcısı ✅; Tek sefer ✅; Arena / Fetih ★★★ (3/5)
   Bir ölçüde F2P dostu gelişim kahramanı: İnşaat süresini ve maliyetini düşürür. Sefer için en iyi başlangıç okçusu, ama F2P'ler onu elmaslarla tam geliştirmeye yetişemez. Karışık yetenekli iyi bir katılımcı. 1. Nesil Fetih ve Arena'da en üst seviye; 2. Nesil'de geride kalır, 60/40 meta uygulanabilir olunca 4–6. Nesil'de geri döner.
   "Tüm olasılıklara rağmen her projeyi bir şekilde zamanında ve bütçenin altında teslim etti."
 Amadeus — 1. Nesil, Piyade, SSR, Savaş
@@ -746,7 +759,7 @@ Hilde — 2. Nesil, Süvari, SSR, Savaş
   Ayı Avı Seferberlik Önderi ❌; Ayı Avı katılımcısı ⚠️; PvP Seferberlik Önderi ⚠️; Garnizon lideri ✅; PvP katılımcısı ✅; Tek sefer ✅; Arena / Fetih ✅
   Savunma süvarisi: garnizon lideri olarak Jabel kahramanından biraz iyi (savunma Alet), ama geliştirmesi çok daha zor. PvP tek seferleri için sağlam sefer yetenekleri (hepsi %25 etkin değer). İdare eder bir Ayı Avı katılımcısı — yeter ki daha iyi bir kahramanın yerini almasın. 3. Nesil'de savunma statlarına geçilene kadar harika bir Arena kahramanı.
 Marlin — 2. Nesil, Okçu, SSR, Savaş
-  Ayı Avı Seferberlik Önderi ✅; PvP Seferberlik Önderi ✅; Garnizon lideri ❌; Tek sefer ✅; Arena / Fetih ✅
+  Ayı Avı Seferberlik Önderi ✅; PvP Seferberlik Önderi ✅; Garnizon lideri ⚠️; Tek sefer ✅; Arena / Fetih ✅
   İlk gerçek saldırı seferberliği okçusu. Ona geçmek Ayı Avı puanını belirgin şekilde yükseltir. Arena ve Fetih'te harika alan hasarı verici ve kitle kontrolcüsü.
   "Taşıdığı rom miktarına bakılırsa Marlin şaşırtıcı derecede iyi nişan alıyordu."
 Petra — 3. Nesil, Süvari, SSR, Savaş
@@ -786,7 +799,7 @@ Yang — 6. Nesil, Okçu, SSR, Savaş
   Ayı Avı Seferberlik Önderi ✅; Ayı Avı katılımcısı ⚠️; PvP Seferberlik Önderi ✅; Garnizon lideri ⚠️; PvP katılımcısı ⚠️; Tek sefer ✅; Arena / Fetih ✅
   Üç Sefer becerisi de hasar verir. Katılımcı becerisi: tüm seferberlik her 4 turda bir ekstra vuruş yapar. Saldırı Alet: Ayı Avı ve PvP için okçu seferberlik önderi.
 Charles — 7. Nesil, Piyade, SSR, Savaş
-  Ayı Avı Seferberlik Önderi ❌; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ❌; Garnizon lideri ✅; PvP katılımcısı ✅; Tek sefer ✅; Arena / Fetih ✅
+  Ayı Avı Seferberlik Önderi ❌; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ⚠️; Garnizon lideri ✅; PvP katılımcısı ✅; Tek sefer ✅; Arena / Fetih ✅
   Üç Sefer becerisi de savunma; 7. Nesle kadar en yüksek piyade bonusu. Savunma Alet: neslinin en iyi piyade garnizon lideri. Katılımcı becerisi sadece PvP'de işe yarar.
 Ava — 7. Nesil, Süvari, SSR, Savaş
   Ayı Avı Seferberlik Önderi ✅; Ayı Avı katılımcısı ✅; PvP Seferberlik Önderi ✅; Garnizon lideri ⚠️; PvP katılımcısı ✅; Tek sefer ✅; Arena / Fetih ✅
@@ -803,6 +816,15 @@ Liz — 8. Nesil, Süvari, SSR, Savaş
 Luna — 8. Nesil, Okçu, SSR, Savaş
   Ayı Avı Seferberlik Önderi ✅; Ayı Avı katılımcısı ✅; PvP Seferberlik Önderi ✅; Garnizon lideri ⚠️; PvP katılımcısı ✅; Tek sefer ✅; Arena / Fetih ✅
   Katılımcı becerisi: tüm seferberliğe +%25 Saldırı. Okçuları her vuruşta +%50 hasar verir, her zaman. Saldırı Alet: Ayı Avı için en iyi okçu lideri.
+Lotte — 9. Nesil, Piyade, SSR, Savaş
+  Ayı Avı Seferberlik Önderi ⚠️; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ✅; Garnizon lideri ✅; PvP katılımcısı ✅; Tek sefer ✅; Arena / Fetih ✅
+  Tüm ordu −%25 hasar alır. Piyade saldırıları Saldırı +%15 verir ve düşman +%15 hasar alır. Öldürücülük +%25. Savunma Alet: piyade garnizon lideri. Katılımcı olarak yalnızca PvP'de işe yarar, Ayı Avı için değil. Becerilere ve test edenlerin ön incelemelerine göre; biz henüz denemedik.
+Bayar — 9. Nesil, Süvari, SSR, Savaş
+  Ayı Avı Seferberlik Önderi ⚠️; Ayı Avı katılımcısı ❌; PvP Seferberlik Önderi ✅; Garnizon lideri ⚠️; PvP katılımcısı ✅; Tek sefer ✅; Arena / Fetih ⚠️
+  Düşman Öldürücülük −%25. Her 2 turda bir, tüm ordu 1 tur boyunca +%60 hasar verir. Düşman piyadesi +%30 hasar alır. Saldırı Alet: PvP seferberliğinde süvari önderi. Ayı Avı için Ava hâlâ önde. Katılımcı olarak yalnızca PvP'de işe yarar. Becerilere ve test edenlerin ön incelemelerine göre; biz henüz denemedik.
+Theia — 9. Nesil, Okçu, SSR, Savaş
+  Ayı Avı Seferberlik Önderi ❌; PvP Seferberlik Önderi ⚠️; Garnizon lideri ✅; Tek sefer ✅; Arena / Fetih ✅
+  Saldırı +%25 (her zaman), ayrıca şansla düşmanın hasarını ve Saldırı değerini düşürür. Savunma Alet: okçu garnizon lideri, Arena'da da iyi. Ayı Avı için değil: Luna önde kalır. Becerilere ve test edenlerin ön incelemelerine göre; biz henüz denemedik.
 
 ### GUIDE #kvk — KvK Hazırlık ve Savaş Rehberi
 🗓️ KvK takvimi
@@ -1689,7 +1711,8 @@ iPhone / iPad: notifications only work from the app added to the Home Screen (Sa
 🔔 Reminders at the top of the site list the pushes received in the last 24 hours.
 If notifications don't come: open "🔧 Notifications not coming?" under the notifications line in the ⏰ panel. Common causes: blocked for this site/app (allow it in phone Settings → Notifications → NXS, or on a computer in the browser's site settings / on a Mac in System Settings → Notifications → the NXS app); the permission reset after a system or browser update or reinstall; Focus / Do Not Disturb / Low Power Mode; Android battery saving. Last resort: remove the app, add it again and tap Allow.
 🧮 Rally calculator (bear-calculator.html, rebuilt 2026-12-10 from a member's spreadsheet): one page with two tabs — 🐻 Bear Hunt and 🪓 Viking Vengeance (…#bear / …#viking open one directly). You type your troops (infantry, cavalry, archers by tier), your squad size without heroes (what one hero adds is filled in: 13,470 for a level 80 hero — changeable in ⚙️ Fine tuning for lower heroes), pick the Deployment Capacity Boost item you use (none / +10% / +20%) and tick the Marshal position (+3,750 to every squad) if you hold it, pick the level of Valora's Savage Advantage (own squad in Bear Hunt +3,000 / Lv; her rally-size skill is not asked because it does not change the split), and say whether you open a rally and how many more squads you send (− / ＋). It shows one card per squad: the big % of each troop type (what you set in the game) with the troop count under it (− / ＋ sets that squad's hero count), bars with how much of your troops that uses (red = more than you have), ⚙️ Fine tuning (infantry at least, cavalry at least; the most troops in one squad — a button fills in the alliance limit. The shares are of the full squad size, so with a limit set the % on the cards is smaller, e.g. 3% becomes 2%) and 📋 Copy (one line per squad, each troop type as % and count); 🔗 next to the two tabs copies the link to the tab that is open. Bear Hunt — if you open a rally yourself you pick how your own rally is filled: "Same as the others" (it is one more squad in the equal split, and the limit on troops per squad caps it too), "My own ratio" (you type infantry : cavalry : archers — there is no default, people look up the ratio they want themselves; your rally is filled first at that ratio and its full size — your own rally has no join limit — and what is left is shared over the rallies you join by the same rule), or "1 infantry only" (you open the rally with 1 infantry and all your troops go to the rallies you join). Bear Hunt: archers are shared evenly over all squads, infantry stays at a small share (default 3%), cavalry fills the rest. Viking Vengeance: no archers; infantry (at most 60% by default) and cavalry shared evenly; the Alliance HQ squad has its own limit and is not counted in the bars: only waves 10 and 20 attack the HQ, the rest of the time the squads are in other members' cities. Shares are rounded up to whole percent on purpose (the game only takes whole percents), so a total can come out slightly above what you own — the last squad is then a little short. Saved on the device only. It is in all 12 languages of the site (the box at its top switches); linked at the top of the Bear Hunt and Viking Vengeance guides (🧮 Rally calculator), in the ⏰ reminders list next to both events and in the 📅 This week rows. The old calculator (sliders, auto split, generation presets) is gone.
-🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists eight reports (not official), most of them worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies, 🦸 Heroes, 🧬 Heroes across generations (since 2026-12-29, from tests and guide videos: Gen 1–9 — a decision tree for who to build, who holds each seat in each generation, how long each hero is used, who goes with whom and who comes back, heroes often compared, how many stars, Widgets, a card per hero, skills that work differently from their text; Gen 9 untested), 🎓 Masters. Each opens as a page of the site, like a guide, in the language the site is in.
+🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists five reports (not official), worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies. Each opens as a page of the site, like a guide, in the language the site is in. Heroes and Masters moved to 🌱 Growth Guides on 2026-12-30.
+🦸 Heroes page (🌱 Growth Guides → 🦸 Heroes, one page with tabs): 🃏 Hero Cards (Gen 1–9, one card per hero: what it is good for, Widget, where the shards come from, how far to raise, in which generations it is used), 🧬 Compare generations (decision tree, who holds each seat in each generation, how long each hero is used, who goes with whom, heroes often compared, stars, Widgets, skills that work differently from their text; below it a head-to-head comparison of Gen 1–4 with a tool to compare two heroes), 🤝 Joiners (garrison joiners, who is useful as a joiner), 🎯 F2P path. 🎓 Masters page (same menu, two tabs): 📘 Guide (unlocking, order, how far to raise which skill first) and 🔬 Values & costs (our report).
 Top-right buttons (installed app): 🔗 copy the link of this page (briefly shows ✓ when copied), ↻ refresh to the newest version, ☾ / ☀ dark / light mode. 🐦 brings Little Sparrow back if it was turned off.
 🗺️ When an announcement carries a ⚔️ Swordland battle table and the Swordland map picture, the map is drawn with a box at each building of the FIRST phase that has people of its own (normally ① Royal Stables, ② Bell Tower and ③ the two Sanctums — "near home" is the left one by our blue Safe Zone, "near enemy" the right one) listing its Attacker / Defenders / Joiners; the four Abbeys can also be given one by one — table target "4-1" … "4-4" puts a box at the Abbey marked 4.1 … 4.4 on the map (a plain "4" stays one shared Abbey box); rows that only say "Same as above" (④ Abbeys), the later phases (⑤ ⑥ ⑦) and "Stay behind" are not on the map — they are read in the table; it is in the reader's language, the name picked in 🙋 is highlighted in orange, and tapping the map zooms it. Movement arrows are not drawn. 📢 Each announcement has "🔗 Copy link" next to its date: the link (…/#a/…) opens the site straight on that announcement, scrolled to it, in the reader's own language, and it stays on it (no auto-switch) until the reader picks another; if that announcement was deleted or has expired, the link just opens the home page. 📢 Announcements switch to the next one by themselves after a few seconds; ⏸ Stay here (next to the date) stops that on this device, ▶ Auto-switch turns it back on (swipe and tabs still work). A battle table inside an announcement shows in the reader's language (all 12 — buildings, phases, tasks and reminders; player names stay as written); the picture with it stays in English. "🙋 Who are you?" above the table: pick your name and only the buildings (Tri-Alliance: your team) you are in stay, plus any card whose note mentions your name (e.g. the 🔥 Tanks text "ELR and Sparrow are scouting…" stays for ELR and Sparrow — 2026-12-13); a Swordland building with no name assigned to it, and a Tri-Alliance team with no names at all, also stay for everyone (they concern the whole alliance); a Swordland building marked "All" stays for everyone, and one that only says "Same as above" stays for the people named in the building above it; "Show everyone" (or the 👀 Show everyone button next to the menu) shows all again.
 🔒 Link-only announcements: they open only with their link (members) — officers logged in to the officer page see them on the board anyway. Once opened, one stays on that device (browser or app) on every visit until the officers delete it or it expires.

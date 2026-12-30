@@ -316,7 +316,7 @@ function render() {
     <div id="hx_vs">${vsHtml(t)}</div>
     <div id="hx_star">${starHtml(t)}</div>
     <div id="hx_wid">${widHtml(t)}</div>
-    <div id="hx_cards">${cardsHtml(t, u)}</div>
+    ${PUB ? "" : `<div id="hx_cards">${cardsHtml(t, u)}</div>`}
     <div class="card" id="hx_sk"><h3>${esc(t.skH)}</h3>${ul(t.sk)}</div>
     <details class="card hx-src"><summary>${esc(t.srcH)}</summary>${ul(t.srcs)}</details>`;
   wire();

@@ -39,7 +39,7 @@ P2W: Амадей или Хельга / Явель / Соул
 БЕРЕГИТЕ Припасы для приключений для Пан и Роман в «Забытые земли», когда они будут найдены.
 При 1000 очк. сближения мастер поселится в городе.
 ПРИОРИТЕТ ДЛЯ F2P И МАЛОДОНАТНЫХ
-Пан ➔ Валора ➔ Роман
+Пан ➔ Валора ➔ Уилсон ➔ Роман
 1. Пан — мастер экономики (главный приоритет)
 Прокачайте Пан до ур. 60.
 Талант: 5 шт. «сундуки резервов» за каждые 120 мин сбора (до 30 в день) — бесплатные Аурум, Алмазы и ускорения.
@@ -51,16 +51,29 @@ P2W: Амадей или Хельга / Явель / Соул
 Навык 2 Образцовый лидер: +5 × 100 (опыт усиления) за каждую «Охота на медведя».
 Навык 3 Одержимость снаряжением: +5 (кузнечный молот) за каждую «Охота на медведя».
 🔗 Подробнее: https://kingshotoptimizer.com/masters/valora/
-3. Роман — пассивка арены
+3. Уилсон — награды событий альянса
+Боевых навыков нет: он увеличивает награды событий, в которых вы и так участвуете, а «Торговый указ» снижает цены в Магазин (5% → 15%).
+Большинство навыков дают 2-ю дополнительную ступень наград на 6 ур. и 3-ю на 10 ур.
+4. Роман — пассивка арены
 Просто откройте его (1000 очк. сближения): его талант уже даёт 50% шанс получить дополнительные «сундук звезды арены» после каждого боя на арене (фрагмент героя, кузнечный молот); только на макс. уровне это 3 шт. со 100% шансом. В начале не нужно много вкладывать в эмблемы мастера.
 🔗 Подробнее: https://kingshotoptimizer.com/masters/roman/
+ДО КАКОГО УРОВНЯ СНАЧАЛА (F2P И МАЛОДОНАТНЫЕ)
+Мастер | Навык | Первая цель
+Пан | Сокольник · Методы и средства | Lv. 4
+Валора | Одержимость снаряжением · Образцовый лидер | Lv. 3
+Уилсон | Мастер мобилизации · Открытость чемпионата | Lv. 6
+Уилсон | Награда викингов | Lv. 3–4
+Роман | Победитель получает всё · Любимец публики | Lv. 3
+Гвиневра | Максимальная эффективность | Lv. 7
+По гайдам на видео и сайтах. Потом завершите Пан и Валора: они самые дешёвые. Кассия намного дороже всех; она для тех, кто ведёт сборы или гарнизоны.
 ПРИОРИТЕТ ДЛЯ КИТОВ И ЛИДЕРОВ РЕЙДОВ
-Валора ➔ Роман ➔ Пан
+Валора ➔ Кассия ➔ Роман ➔ Пан
 Валора: максимально прокачайте Беспощадное преимущество и Танец охоты ради высоких мест в рейтинге.
 Танец охоты (навык 1): когда вы запускаете рейд против свирепый медведь, вместимость всего рейда растёт на +30 000 за уровень (ур. 10: +300 000) — в рейд помещается больше войск союзников.
 Беспощадное преимущество (навык 4): вместимость вашего собственного отряда при участии в «Охота на медведя» +3 000 за уровень (ур. 10: +30 000).
+Кассия: единственная, чьи навыки работают в каждом бою, который вы ведёте. Сначала Командос и Вдохновляющая мобилизация до 5–10 ур.; дальше очень дорого.
 Роман: Учитель чемпионов и Единственное желание (+20% к атаке и здоровью в боях арены), Победитель получает всё (+50% к ежедневным/еженедельным наградам «жетоны арены»), Любимец публики (3 доп. товара в «Магазин арены» со скидкой 50%).
-Пан: качайте вторым ради пассивного Аурум.
+Пан: пассивный доход Аурум.
 ℹ️ Навык 1 Танец охоты увеличивает вместимость всего рейда, который вы запускаете. Навык 4 Беспощадное преимущество увеличивает только ваш отряд — общая вместимость рейда зависит от того, кто его запустил.
 💬 «Тропа приключений»: награды за вопросы и ответы
 Список ниже составлен по сайту выше. Когда появится событие, ищите его по цвету и содержанию: выберите цвет или персонажа / ключевое слово, затем нажмите на событие, чтобы увидеть лучший вариант (✅).
@@ -265,6 +278,7 @@ VIP-опыт со скидкой
 🐻 Охота на медведя — Дикий натиск и Бесстрашный рев работают в рейде, который начали вы. Вступая к другим, отправляйте 90,000 войск
 👑 Рейд: учитывается только ⚔️ Навык питомца организатора рейда. Исключение — Бесстрашный рев: при вступлении вы тоже отправляете больше войск
 🛡️ Гарнизон: учитываются только питомцы сильнейшего защитника (ответ поддержки Kingshot из видео, мы не проверяли)
+🔱 Битва трех альянсов: навыки, повышающие ваши показатели или снижающие вражеские, работают; дополнительные войска, скорость марша и вместимость сбора — нет (из видео)
 📈 До какого уровня растить
 По видеогайдам, для тех, кто мало тратит. На двух картинках ниже — порядок после 4 уровня навыка.
 Всех питомцев постепенно до 40 ур. (навык 4 ур.). До этого медали повышения не нужны
@@ -663,7 +677,7 @@ n
 Отличный герой для Охоты на медведя; заменяет Петра.
 Чарльз: Обычно можно спокойно пропустить.
 ПРОСТОЙ ПУТЬ РУЛЕТКИ ДЛЯ F2P
-Зои ➜ Петра ➜ Роза ➜ Лун Фэй ➜ София ➜ Ви и Ву
+Зои ➜ Петра ➜ Роза ➜ Лун Фэй ➜ София ➜ Ви и Ву ➜ Диего ➜ Баяр
 ПРИОРИТЕТЫ МИФИЧЕСКИХ ОСКОЛКОВ
 Петра ➜ Ян ➜ Ава
 ПРАВИЛО ПАЛЬЦА
@@ -672,9 +686,8 @@ n
 Игроки F2P: Сосредоточьтесь на Зои (танк-пехотинец), Явель (кавалерия) и Петра (наступательная кавалерия) в рулетке героев
 Игроки P2W: Отдайте приоритет Амадей (VIP 7+) и Хильда для максимального эффекта
 
-### GUIDE #hero-cards — Карточки героев (1–8-е поколение)
+### GUIDE #hero-cards — Карточки героев (1–9-е поколение)
 Одна карточка на героя: для чего он хорош. С фильтрами можно найти, например, лучших участников для Охота на медведя. До 3-го поколения оценки в основном из игрового чата «Heroes Guide»; с 4-го — по навыкам, типу поделка и спискам тестеров.
-[parent] f2p-heroes
 Олив — 1-е поколение, Стрелок, R, Развитие
   Охота на медведя: капитан сбора ❌; Охота на медведя: участник ❌; PvP: капитан сбора ❌; Лидер гарнизона ❌; PvP: участник ❌; Одиночный марш ❌; Арена / Завоевание ✅
   Герой развития: ускоряет производство и сбор ресурса Хлеб. Её АоЕ-урон помогает в Завоевании — но только в первую неделю нового королевства. В бою быстро устаревает, а экономический бонус остаётся.
@@ -728,7 +741,7 @@ n
   Всеобщая любимица среди ранней кавалерии и единственный по-настоящему F2P мифический герой 1-го поколения. Лучшая ранняя кавалерия и для F2P, и для донатеров. Блестяще держит оборону в гарнизонах, а в 1-м поколении ещё и ведёт атаку. Отличный АоЕ-урон в раннем Завоевании и на Арене.
   "Она не была имбой. Она просто раньше всех пришла на поле боя."
 Соул — 1-е поколение, Стрелок, SSR, Развитие
-  Охота на медведя: капитан сбора ★★★★ (4-5); Охота на медведя: участник ❌; PvP: капитан сбора ❌; Лидер гарнизона ✅; PvP: участник ✅; Одиночный марш ✅; Арена / Завоевание ★★★ (3/5)
+  Охота на медведя: капитан сбора ★★★★ (4-5); Охота на медведя: участник ❌; PvP: капитан сбора ⚠️; Лидер гарнизона ✅; PvP: участник ✅; Одиночный марш ✅; Арена / Завоевание ★★★ (3/5)
   Довольно дружелюбный к F2P герой развития: сокращает время и стоимость Строительство. Лучший стартовый лучник для Экспедиции, но F2P не успеют полностью прокачать его за самоцветы. Хороший участник со смешанными навыками. Топ в Завоевании и на Арене 1-го поколения; во 2-м его теснят, но в 4–6-м он возвращается, когда становится жизнеспособной мета 60/40.
   "Вопреки всему он каким-то образом сдавал каждый проект в срок и дешевле сметы."
 Амадей — 1-е поколение, Пехотинец, SSR, Боевой
@@ -747,7 +760,7 @@ n
   Охота на медведя: капитан сбора ❌; Охота на медведя: участник ⚠️; PvP: капитан сбора ⚠️; Лидер гарнизона ✅; PvP: участник ✅; Одиночный марш ✅; Арена / Завоевание ✅
   Оборонительная кавалерия: чуть лучше Явель в роли лидера гарнизона (оборонительный поделка), но прокачать её куда сложнее. Крепкие навыки экспедиции для одиночных PvP-маршей (все с эффективным значением 25%). Неплохой участник для Охота на медведя — только не отдавайте ей место более сильного героя. Отличный герой Арены — до перехода на оборонительные статы в 3-м поколении.
 Марлин — 2-е поколение, Стрелок, SSR, Боевой
-  Охота на медведя: капитан сбора ✅; PvP: капитан сбора ✅; Лидер гарнизона ❌; Одиночный марш ✅; Арена / Завоевание ✅
+  Охота на медведя: капитан сбора ✅; PvP: капитан сбора ✅; Лидер гарнизона ⚠️; Одиночный марш ✅; Арена / Завоевание ✅
   Первый настоящий атакующий лучник для сборов. Перейдя на него, вы заметно поднимете счёт в Охота на медведя. Отличный АоЕ-дамагер и контроль толпы на Арене и в Завоевании.
   "Для человека, таскающего с собой столько рома, Марлин целился удивительно метко."
 Петра — 3-е поколение, Кавалерист, SSR, Боевой
@@ -787,7 +800,7 @@ n
   Охота на медведя: капитан сбора ✅; Охота на медведя: участник ⚠️; PvP: капитан сбора ✅; Лидер гарнизона ⚠️; PvP: участник ⚠️; Одиночный марш ✅; Арена / Завоевание ✅
   Все три навыка экспедиции наносят урон. Навык участника: весь сбор наносит дополнительный удар каждые 4 хода. Атакующий поделка: капитан-стрелок сбора для Охота на медведя и PvP.
 Чарльз — 7-е поколение, Пехотинец, SSR, Боевой
-  Охота на медведя: капитан сбора ❌; Охота на медведя: участник ❌; PvP: капитан сбора ❌; Лидер гарнизона ✅; PvP: участник ✅; Одиночный марш ✅; Арена / Завоевание ✅
+  Охота на медведя: капитан сбора ❌; Охота на медведя: участник ❌; PvP: капитан сбора ⚠️; Лидер гарнизона ✅; PvP: участник ✅; Одиночный марш ✅; Арена / Завоевание ✅
   Все три навыка экспедиции защитные, самый высокий бонус пехоты до 7-го поколения. Защитный поделка: лучший пехотный лидер гарнизона своего поколения. Навык участника полезен только в PvP.
 Ава — 7-е поколение, Кавалерист, SSR, Боевой
   Охота на медведя: капитан сбора ✅; Охота на медведя: участник ✅; PvP: капитан сбора ✅; Лидер гарнизона ⚠️; PvP: участник ✅; Одиночный марш ✅; Арена / Завоевание ✅
@@ -804,6 +817,15 @@ n
 Луна — 8-е поколение, Стрелок, SSR, Боевой
   Охота на медведя: капитан сбора ✅; Охота на медведя: участник ✅; PvP: капитан сбора ✅; Лидер гарнизона ⚠️; PvP: участник ✅; Одиночный марш ✅; Арена / Завоевание ✅
   Навык участника: весь сбор получает +25% к Атака. Её стрелки наносят +50% каждым ударом, всегда. Атакующий поделка: лучший лидер-стрелок для Охота на медведя.
+Лотте — 9-е поколение, Пехотинец, SSR, Боевой
+  Охота на медведя: капитан сбора ⚠️; Охота на медведя: участник ❌; PvP: капитан сбора ✅; Лидер гарнизона ✅; PvP: участник ✅; Одиночный марш ✅; Арена / Завоевание ✅
+  Вся армия получает −25% урона. Атаки пехоты дают Атака +15%, а враги получают +15% урона. Смертоносность +25%. Защитный поделка: лидер гарнизона пехоты. Как участник полезен только в PvP, не в Охота на медведя. По навыкам и обзорам тестеров; сами ещё не проверяли.
+Баяр — 9-е поколение, Кавалерист, SSR, Боевой
+  Охота на медведя: капитан сбора ⚠️; Охота на медведя: участник ❌; PvP: капитан сбора ✅; Лидер гарнизона ⚠️; PvP: участник ✅; Одиночный марш ✅; Арена / Завоевание ⚠️
+  Смертоносность врага −25%. Каждые 2 хода вся армия 1 ход наносит +60% урона. Пехота врага получает +30% урона. Атакующий поделка: капитан кавалерии в PvP-сборах. В Охота на медведя Ава по-прежнему сильнее. Как участник полезен только в PvP. По навыкам и обзорам тестеров; сами ещё не проверяли.
+Тия — 9-е поколение, Стрелок, SSR, Боевой
+  Охота на медведя: капитан сбора ❌; PvP: капитан сбора ⚠️; Лидер гарнизона ✅; Одиночный марш ✅; Арена / Завоевание ✅
+  Атака +25% (всегда), а также шансы снизить урон и Атака врага. Защитный поделка: лидер гарнизона лучников, хороша и на Арене. Не для Охота на медведя: Луна сильнее. По навыкам и обзорам тестеров; сами ещё не проверяли.
 
 ### GUIDE #kvk — Гайд по подготовке и битве KvK
 🗓️ Расписание KvK
@@ -1575,7 +1597,7 @@ R4 и ответственные за легионы следят, чтобы с
 Эдвин: обмен: Обменять → 50 Рукопись мастера (best); Нет, спасибо → 30 Рукопись мастера
 Выживший: приюту нужны хлеб и лекарства: Пожертвовать припасы → 50 Рукопись мастера (best); Уйти → 30 Рукопись мастера
 Гордон / Aena: начать готовку: Идеально → 50 Рукопись мастера (best); Победа → 40 Рукопись мастера; Провал → 30 Рукопись мастера
-Валора / Пан / Guinevere / Wilson: начать готовку: Идеально → 5 Silver Goblet (best); Победа → 3 Silver Goblet; Провал → 1 Silver Goblet
+Валора / Пан / Гвиневра / Уилсон: начать готовку: Идеально → 5 Silver Goblet (best); Победа → 3 Silver Goblet; Провал → 1 Silver Goblet
 Куинн: особый замок: Взломать → 150 Рукопись мастера; Обезвредить → 200 Рукопись мастера (best)
 Раненый лев: Дать еды → 50 Рукопись мастера (best); Уйти → 30 Рукопись мастера
 викинги: Прогнать бандитов → 50 Рукопись мастера (best); Обойти → 30 Рукопись мастера
@@ -1583,7 +1605,7 @@ R4 и ответственные за легионы следят, чтобы с
 Капитан перевозчиков: Заплатить полную цену → 100 Рукопись мастера (best); Торговаться → 70 Рукопись мастера
 Петра: что-то интересное?: Предскажи мне судьбу на сегодня → 30 Рукопись мастера; Слышал о Чемпионате Арены? → 30 Рукопись мастера; Помоги-ка. У нас есть работа. → 50 Рукопись мастера (best)
 Выживший: помоги мне: Помочь → 50 Рукопись мастера (best); Идти дальше → 30 Рукопись мастера
-Пан / Роман / Guinevere: рыбалка: Глубина улова, 10 рыб → 150 Рукопись мастера (best); Глубина улова, 5 рыб → 100 Рукопись мастера; Глубина улова, 1 рыба → 70 Рукопись мастера
+Пан / Роман / Гвиневра: рыбалка: Глубина улова, 10 рыб → 150 Рукопись мастера (best); Глубина улова, 5 рыб → 100 Рукопись мастера; Глубина улова, 1 рыба → 70 Рукопись мастера
 Марлин: рыбалка: Любая глубина, 10 рыб → 100 Рукопись мастера (best); Любая глубина, 5 рыб → 70 Рукопись мастера; Любая глубина, 1 рыба → 50 Рукопись мастера
 Герой-викинг: Давай, сразись со мной! → 100 Рукопись мастера (best); Броситься в бой → 70 Рукопись мастера
 Выживший: эта тварь давно меня преследует: Вмешаться → 50 Рукопись мастера (best); Отвлечь внимание → 40 Рукопись мастера; Уйти → 30 Рукопись мастера
@@ -1599,27 +1621,27 @@ Long Fei: Пора вправить тебе мозги. → Победа: Long 
 Впереди лагерь цесарцы: Встретить их лицом к лицу. → 100 Рукопись мастера (best); Найти другой путь. → 70 Рукопись мастера
 Кавалерия: Поделиться пайком → 50 Рукопись мастера (best); Упомянуть другой отряд. → 30 Рукопись мастера
 Петра: Купить → 50 Рукопись мастера (best); Отказаться. → 30 Рукопись мастера ?
-Cassia: Значит, ты возвращаешься на поле боя Йеллоустоун... → 1 эмблема мастера (Cassia); Может, на этот раз всё будет иначе. → 1 эмблема мастера (Cassia)
-Cassia (2): Начать прямую атаку → 1 эмблема мастера (Cassia); Искать подкрепление. → 1 эмблема мастера (Cassia)
+Кассия: Значит, ты возвращаешься на поле боя Йеллоустоун... → 1 эмблема мастера (Кассия); Может, на этот раз всё будет иначе. → 1 эмблема мастера (Кассия)
+Кассия (2): Начать прямую атаку → 1 эмблема мастера (Кассия); Искать подкрепление. → 1 эмблема мастера (Кассия)
 викинги: надавить: Надавить. → 30 Рукопись мастера; Выяснить самому. → 50 Рукопись мастера (best)
 Валора: обмен ресурсами: Обменять ресурсы. → 5 эмблема мастера (Валора) (best); Не обменивать. → 3 эмблема мастера (Валора)
-Cassia: разбор добычи: Разобрать добычу → 5 эмблема мастера (Cassia) (best); Пропустить → 3 эмблема мастера (Cassia)
-Cassia: обмен: Обменять → 5 эмблема мастера (Cassia) (best); Нет, спасибо → 3 эмблема мастера (Cassia)
+Кассия: разбор добычи: Разобрать добычу → 5 эмблема мастера (Кассия) (best); Пропустить → 3 эмблема мастера (Кассия)
+Кассия: обмен: Обменять → 5 эмблема мастера (Кассия) (best); Нет, спасибо → 3 эмблема мастера (Кассия)
 Офицер: Представиться: следопыт Куинн → 50 Рукопись мастера (best); Найти обходной путь → 30 Рукопись мастера
 Солдаты цесарцы: Расследовать дальше → 30 Рукопись мастера; Двигаться дальше → 50 Рукопись мастера (best)
 Подозрительный караван: Проверить торговцев → 30 Рукопись мастера; Оставить их в покое → 50 Рукопись мастера (best)
-Wilson: первая встреча: Довериться: Wilson → 50 Рукопись мастера (best); Сохранять скепсис → 30 Рукопись мастера
-Отряд викинги: Не обращать внимания. Главное — Guinevere → 50 Рукопись мастера (best); Пойти помочь. Нельзя просто стоять и смотреть → 30 Рукопись мастера
+Уилсон: первая встреча: Довериться: Уилсон → 50 Рукопись мастера (best); Сохранять скепсис → 30 Рукопись мастера
+Отряд викинги: Не обращать внимания. Главное — Гвиневра → 50 Рукопись мастера (best); Пойти помочь. Нельзя просто стоять и смотреть → 30 Рукопись мастера
 Наёмники: Святой меч: Нанять наёмников → 30 Рукопись мастера; Вернуться и позвать: Диана → 30 Рукопись мастера; Нам больше никто не нужен → 50 Рукопись мастера (best)
-Grid & Wilson: Поверить ей → 50 Рукопись мастера (best); Усомниться в ней → 30 Рукопись мастера
+Grid & Уилсон: Поверить ей → 50 Рукопись мастера (best); Усомниться в ней → 30 Рукопись мастера
 Пострадавший от бедствия: Протянуть руку помощи → 30 Рукопись мастера; Не вмешиваться → 50 Рукопись мастера (best)
 Зои: Помочь в расследовании → 30 Рукопись мастера; Сосредоточиться: Битва за Страну мечей → 50 Рукопись мастера (best)
 Перетасовка сундуков: Начало: [Элитный] – [Серебряный] – [Серебряный] → Итог: [Элитный] – [Серебряный] – [Серебряный]; Начало: [Серебряный] – [Элитный] – [Серебряный] → Итог: [Серебряный] – [Элитный] – [Серебряный]; Начало: [Серебряный] – [Элитный] – [Серебряный] → Итог: [Серебряный] – [Серебряный] – [Элитный]; Начало: [Серебряный] – [Серебряный] – [Элитный] → Итог: [Элитный] – [Серебряный] – [Серебряный]
-Wilson: вопрос: Спросить: Grid → 30 Рукопись мастера; Подумать самому → 50 Рукопись мастера (best)
-Guinevere: помощь: Помочь прибраться → 5 эмблема мастера (Guinevere) (best); Пропустить → 3 эмблема мастера (Guinevere)
-Guinevere: обмен ресурсами: Обменять ресурсы → 150 Рукопись мастера (best); Нет, спасибо → 100 Рукопись мастера
-Wilson: обмен ресурсами: Обменять ресурсы → 5 эмблема мастера (Wilson) (best); Нет, спасибо → 3 эмблема мастера (Wilson)
-Wilson: разбор добычи: Помочь разобрать добычу. → 150 Рукопись мастера (best); Пропустить → 100 Рукопись мастера
+Уилсон: вопрос: Спросить: Grid → 30 Рукопись мастера; Подумать самому → 50 Рукопись мастера (best)
+Гвиневра: помощь: Помочь прибраться → 5 эмблема мастера (Гвиневра) (best); Пропустить → 3 эмблема мастера (Гвиневра)
+Гвиневра: обмен ресурсами: Обменять ресурсы → 150 Рукопись мастера (best); Нет, спасибо → 100 Рукопись мастера
+Уилсон: обмен ресурсами: Обменять ресурсы → 5 эмблема мастера (Уилсон) (best); Нет, спасибо → 3 эмблема мастера (Уилсон)
+Уилсон: разбор добычи: Помочь разобрать добычу. → 150 Рукопись мастера (best); Пропустить → 100 Рукопись мастера
 Aena: покупка еды: Купить еду у торговца: Эдвин → 30 Рукопись мастера + 1 эмблема мастера (Aena); Поделиться едой → 50 Рукопись мастера + 1 эмблема мастера (Aena) (best)
 Aena: попробовать: Попробовать → 30 Рукопись мастера + 1 эмблема мастера (Aena); У меня есть дела. → 50 Рукопись мастера + 1 эмблема мастера (Aena) (best)
 Isnor: попробовать: Попробовать → 30 Рукопись мастера + 1 эмблема мастера (Isnor); Лучше не надо → 50 Рукопись мастера + 1 эмблема мастера (Isnor) (best)
@@ -1691,7 +1713,8 @@ iPhone / iPad: notifications only work from the app added to the Home Screen (Sa
 🔔 Reminders at the top of the site list the pushes received in the last 24 hours.
 If notifications don't come: open "🔧 Notifications not coming?" under the notifications line in the ⏰ panel. Common causes: blocked for this site/app (allow it in phone Settings → Notifications → NXS, or on a computer in the browser's site settings / on a Mac in System Settings → Notifications → the NXS app); the permission reset after a system or browser update or reinstall; Focus / Do Not Disturb / Low Power Mode; Android battery saving. Last resort: remove the app, add it again and tap Allow.
 🧮 Rally calculator (bear-calculator.html, rebuilt 2026-12-10 from a member's spreadsheet): one page with two tabs — 🐻 Bear Hunt and 🪓 Viking Vengeance (…#bear / …#viking open one directly). You type your troops (infantry, cavalry, archers by tier), your squad size without heroes (what one hero adds is filled in: 13,470 for a level 80 hero — changeable in ⚙️ Fine tuning for lower heroes), pick the Deployment Capacity Boost item you use (none / +10% / +20%) and tick the Marshal position (+3,750 to every squad) if you hold it, pick the level of Valora's Savage Advantage (own squad in Bear Hunt +3,000 / Lv; her rally-size skill is not asked because it does not change the split), and say whether you open a rally and how many more squads you send (− / ＋). It shows one card per squad: the big % of each troop type (what you set in the game) with the troop count under it (− / ＋ sets that squad's hero count), bars with how much of your troops that uses (red = more than you have), ⚙️ Fine tuning (infantry at least, cavalry at least; the most troops in one squad — a button fills in the alliance limit. The shares are of the full squad size, so with a limit set the % on the cards is smaller, e.g. 3% becomes 2%) and 📋 Copy (one line per squad, each troop type as % and count); 🔗 next to the two tabs copies the link to the tab that is open. Bear Hunt — if you open a rally yourself you pick how your own rally is filled: "Same as the others" (it is one more squad in the equal split, and the limit on troops per squad caps it too), "My own ratio" (you type infantry : cavalry : archers — there is no default, people look up the ratio they want themselves; your rally is filled first at that ratio and its full size — your own rally has no join limit — and what is left is shared over the rallies you join by the same rule), or "1 infantry only" (you open the rally with 1 infantry and all your troops go to the rallies you join). Bear Hunt: archers are shared evenly over all squads, infantry stays at a small share (default 3%), cavalry fills the rest. Viking Vengeance: no archers; infantry (at most 60% by default) and cavalry shared evenly; the Alliance HQ squad has its own limit and is not counted in the bars: only waves 10 and 20 attack the HQ, the rest of the time the squads are in other members' cities. Shares are rounded up to whole percent on purpose (the game only takes whole percents), so a total can come out slightly above what you own — the last squad is then a little short. Saved on the device only. It is in all 12 languages of the site (the box at its top switches); linked at the top of the Bear Hunt and Viking Vengeance guides (🧮 Rally calculator), in the ⏰ reminders list next to both events and in the 📅 This week rows. The old calculator (sliders, auto split, generation presets) is gone.
-🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists eight reports (not official), most of them worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies, 🦸 Heroes, 🧬 Heroes across generations (since 2026-12-29, from tests and guide videos: Gen 1–9 — a decision tree for who to build, who holds each seat in each generation, how long each hero is used, who goes with whom and who comes back, heroes often compared, how many stars, Widgets, a card per hero, skills that work differently from their text; Gen 9 untested), 🎓 Masters. Each opens as a page of the site, like a guide, in the language the site is in.
+🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists five reports (not official), worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies. Each opens as a page of the site, like a guide, in the language the site is in. Heroes and Masters moved to 🌱 Growth Guides on 2026-12-30.
+🦸 Heroes page (🌱 Growth Guides → 🦸 Heroes, one page with tabs): 🃏 Hero Cards (Gen 1–9, one card per hero: what it is good for, Widget, where the shards come from, how far to raise, in which generations it is used), 🧬 Compare generations (decision tree, who holds each seat in each generation, how long each hero is used, who goes with whom, heroes often compared, stars, Widgets, skills that work differently from their text; below it a head-to-head comparison of Gen 1–4 with a tool to compare two heroes), 🤝 Joiners (garrison joiners, who is useful as a joiner), 🎯 F2P path. 🎓 Masters page (same menu, two tabs): 📘 Guide (unlocking, order, how far to raise which skill first) and 🔬 Values & costs (our report).
 Top-right buttons (installed app): 🔗 copy the link of this page (briefly shows ✓ when copied), ↻ refresh to the newest version, ☾ / ☀ dark / light mode. 🐦 brings Little Sparrow back if it was turned off.
 🗺️ When an announcement carries a ⚔️ Swordland battle table and the Swordland map picture, the map is drawn with a box at each building of the FIRST phase that has people of its own (normally ① Royal Stables, ② Bell Tower and ③ the two Sanctums — "near home" is the left one by our blue Safe Zone, "near enemy" the right one) listing its Attacker / Defenders / Joiners; the four Abbeys can also be given one by one — table target "4-1" … "4-4" puts a box at the Abbey marked 4.1 … 4.4 on the map (a plain "4" stays one shared Abbey box); rows that only say "Same as above" (④ Abbeys), the later phases (⑤ ⑥ ⑦) and "Stay behind" are not on the map — they are read in the table; it is in the reader's language, the name picked in 🙋 is highlighted in orange, and tapping the map zooms it. Movement arrows are not drawn. 📢 Each announcement has "🔗 Copy link" next to its date: the link (…/#a/…) opens the site straight on that announcement, scrolled to it, in the reader's own language, and it stays on it (no auto-switch) until the reader picks another; if that announcement was deleted or has expired, the link just opens the home page. 📢 Announcements switch to the next one by themselves after a few seconds; ⏸ Stay here (next to the date) stops that on this device, ▶ Auto-switch turns it back on (swipe and tabs still work). A battle table inside an announcement shows in the reader's language (all 12 — buildings, phases, tasks and reminders; player names stay as written); the picture with it stays in English. "🙋 Who are you?" above the table: pick your name and only the buildings (Tri-Alliance: your team) you are in stay, plus any card whose note mentions your name (e.g. the 🔥 Tanks text "ELR and Sparrow are scouting…" stays for ELR and Sparrow — 2026-12-13); a Swordland building with no name assigned to it, and a Tri-Alliance team with no names at all, also stay for everyone (they concern the whole alliance); a Swordland building marked "All" stays for everyone, and one that only says "Same as above" stays for the people named in the building above it; "Show everyone" (or the 👀 Show everyone button next to the menu) shows all again.
 🔒 Link-only announcements: they open only with their link (members) — officers logged in to the officer page see them on the board anyway. Once opened, one stays on that device (browser or app) on every visit until the officers delete it or it expires.

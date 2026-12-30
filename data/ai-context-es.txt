@@ -39,7 +39,7 @@ NO gastes Suministro de Aventura en Valora: los Suministros de Travesía gratis 
 GUARDA tus Suministro de Aventura para Pan y Roman en las Tierras Perdidas cuando los descubras.
 Con 1000 de Afinidad, el maestro se establece en tu colonia.
 PRIORIDAD PARA F2P Y QUIEN GASTA POCO
-Pan ➔ Valora ➔ Roman
+Pan ➔ Valora ➔ Wilson ➔ Roman
 1. Pan — el maestro de la economía (máxima prioridad)
 Sube a Pan al Nv. 60.
 Talento: 5 cofres de reserva por cada 120 minutos de recolección (hasta 30 al día): Adamantina, Gemas y aceleradores gratis.
@@ -51,16 +51,29 @@ Súbela al Nv. 30 (Conocido 3 / Cordial 1).
 Habilidad 2 Liderazgo ejemplar: +5 × 100 EXP de mejora por Cacería del Oso.
 Habilidad 3 Obsesión por las armas: +5 Martillo de Forjas por Cacería del Oso.
 🔗 Detalles: https://kingshotoptimizer.com/masters/valora/
-3. Roman — pasiva de Arena
+3. Wilson — recompensas de eventos de alianza
+Sin habilidades de combate: aumenta las recompensas de los eventos que ya juegas, y Decreto comercial baja los precios de Tienda (5% → 15%).
+La mayoría de habilidades dan un 2.º nivel extra de recompensa en el nv. 6 y un 3.º en el nv. 10.
+4. Roman — pasiva de Arena
 Solo desbloquéalo (1000 de Afinidad): su talento ya da un 50% de probabilidad de cofres de Estrella de la Arena extra después de cada combate de Arena (Fragmento de Héroes y Martillo de Forjas); solo al nivel máximo pasa a 100% de probabilidad de conseguir 3. Al principio no hace falta invertir mucho en emblemas de maestro.
 🔗 Detalles: https://kingshotoptimizer.com/masters/roman/
+HASTA DÓNDE PRIMERO (F2P Y QUIEN GASTA POCO)
+Maestro | Habilidad | Primera meta
+Pan | Cetrero · Formas y medios | Lv. 4
+Valora | Obsesión por las armas · Liderazgo ejemplar | Lv. 3
+Wilson | Maestro de movilización · Promoción del campeonato | Lv. 6
+Wilson | Recompensa vikinga | Lv. 3–4
+Roman | El ganador se queda con todo · El favorito de la multitud | Lv. 3
+Guinevere | Eficiencia máxima | Lv. 7
+De vídeos y webs de guías. Después, termina Pan y Valora: son los más baratos. Cassia es con diferencia la más cara; es para quien lidera rallies o guarniciones.
 PRIORIDAD PARA BALLENAS Y LÍDERES DE ATAQUE CONJUNTO
-Valora ➔ Roman ➔ Pan
+Valora ➔ Cassia ➔ Roman ➔ Pan
 Valora: maximiza Ventaja salvaje y Danza de la cacería para grandes puntuaciones en la clasificación.
 Danza de la cacería (habilidad 1): al iniciar el ataque conjunto contra el Oso Enfurecido, la capacidad de todo el ataque aumenta +30.000 por nivel (Nv. 10: +300.000) — caben más tropas de los miembros.
 Ventaja salvaje (habilidad 4): capacidad de tu propio escuadrón al participar en la Cacería del Oso +3.000 por nivel (Nv. 10: +30.000).
+Cassia: la única con habilidades que sirven en cada batalla que lideras. Sube primero Comando e Movilización inspiradora al nv. 5–10; después se vuelve muy caro.
 Roman: Maestro de campeones y Un deseo (+20% de Ataque y Salud en combates de Arena), El ganador se queda con todo (+50% en recompensas diarias/semanales de fichas de arena), El favorito de la multitud (3 artículos extra en la Arena con 50% de descuento).
-Pan: súbelo en segundo lugar para Adamantina pasiva.
+Pan: para Adamantina pasivo.
 ℹ️ La habilidad 1 Danza de la cacería aumenta la capacidad de todo el ataque conjunto que inicias. La habilidad 4 Ventaja salvaje solo aumenta tu propio escuadrón; la capacidad total del ataque depende de quien lo inicia.
 💬 Travesía por el reino: recompensas de preguntas y respuestas
 La lista de abajo está recopilada del sitio de arriba. Cuando aparezca un evento, búscalo por su color y contenido: elige un color o un personaje / palabra clave y toca el evento para ver la mejor opción (✅).
@@ -265,6 +278,7 @@ En las otras cinco zonas, los Exploradores de la Prueba proporcionan Soldados Nv
 🐻 Cacería del Oso — Embestida salvaje y Rugido intrépido funcionan en el Ataque Conjunto que inicias tú. Al unirte a otros, mantén 90,000 tropas
 👑 Ataque Conjunto: solo cuenta la ⚔️ Habilidad de mascota de quien inicia el ataque. Excepción, Rugido intrépido: también envías más tropas cuando te unes
 🛡️ Guarnición: solo cuentan las mascotas del defensor más fuerte (respuesta del soporte de Kingshot citada en un vídeo, no probada por nosotros)
+🔱 Choque de Tres Alianzas: valen las habilidades que suben tus atributos o bajan los del enemigo; tropas extra, velocidad de marcha y capacidad de rally no (de un vídeo)
 📈 Hasta dónde subir cada mascota
 De vídeos de guía, para quien gasta poco. Las dos imágenes muestran el orden después de la habilidad Nv. 4.
 Todas las mascotas, poco a poco: Nv. 40 (habilidad Nv. 4). Hasta ahí no hacen falta medallas de promoción
@@ -663,7 +677,7 @@ Ava — ALTA PRIORIDAD
 Excelente héroe para la Cacería del Oso; reemplaza a Petra.
 Charles: Generalmente seguro de omitir.
 RUTA SIMPLE DE RULETA F2P
-Zoe ➜ Petra ➜ Rosa ➜ Long Fei ➜ Sophia ➜ Wee y Woo
+Zoe ➜ Petra ➜ Rosa ➜ Long Fei ➜ Sophia ➜ Wee y Woo ➜ Diego ➜ Bayar
 PRIORIDAD DE FRAGMENTOS MÍTICOS
 Petra ➜ Yang ➜ Ava
 REGLA GENERAL
@@ -672,9 +686,8 @@ RESUMEN
 Jugadores F2P: Prioriza a Zoe (tanque de infantería), Jabel (caballería) y Petra (caballería ofensiva) de la ruleta de héroes
 Jugadores P2W: Prioriza a Amadeus (VIP 7+) y Hilde para el máximo impacto
 
-### GUIDE #hero-cards — Fichas de héroes (Gen 1–8)
+### GUIDE #hero-cards — Fichas de héroes (Gen 1–9)
 Una ficha por héroe: para qué sirve cada uno. Con los filtros puedes encontrar, por ejemplo, los mejores participantes para Cacería del Oso. Hasta la Gen 3 las notas vienen sobre todo del chat «Heroes Guide» del juego; desde la Gen 4 siguen las habilidades, el tipo de Complemento y las listas de testers.
-[parent] f2p-heroes
 Olive — Gen 1, Arquero, R, Crecimiento
   Cacería del Oso: líder del rally ❌; Cacería del Oso: participante ❌; PvP: líder del rally ❌; Líder de guarnición ❌; PvP: participante ❌; Marcha individual ❌; Arena / Conquista ✅
   Héroe de crecimiento: mejora la producción y recolección de Pan. Su daño en área ayuda en Conquista, pero solo la primera semana de un reino nuevo. En combate se queda atrás pronto; el bono de economía perdura.
@@ -728,7 +741,7 @@ Jabel — Gen 1, Caballería, SSR, Combate
   La caballería inicial favorita de todos, y la única heroína mítica realmente F2P de la Gen 1. La mejor caballería inicial, tanto para F2P como para quienes pagan. Destaca en guarniciones defensivas y también lidera el ataque en la Gen 1. Gran daño en área al inicio de Conquista y Arena.
   "No estaba rota. Solo fue la primera en llegar a la batalla."
 Saul — Gen 1, Arquero, SSR, Crecimiento
-  Cacería del Oso: líder del rally ★★★★ (4-5); Cacería del Oso: participante ❌; PvP: líder del rally ❌; Líder de guarnición ✅; PvP: participante ✅; Marcha individual ✅; Arena / Conquista ★★★ (3/5)
+  Cacería del Oso: líder del rally ★★★★ (4-5); Cacería del Oso: participante ❌; PvP: líder del rally ⚠️; Líder de guarnición ✅; PvP: participante ✅; Marcha individual ✅; Arena / Conquista ★★★ (3/5)
   Héroe de crecimiento bastante amigable para F2P: reduce tiempo y coste de Construcción. El mejor arquero inicial para Expedición, pero un F2P no tendrá tiempo de desarrollarlo del todo con gemas. Buen participante con habilidades mixtas. De lo mejor en Conquista y Arena en Gen 1; desplazado en Gen 2, vuelve en Gen 4–6 cuando el meta 60/40 se vuelve viable.
   "Contra todo pronóstico, entregó cada obra a tiempo y por debajo del presupuesto."
 Amadeus — Gen 1, Infantería, SSR, Combate
@@ -747,7 +760,7 @@ Hilde — Gen 2, Caballería, SSR, Combate
   Cacería del Oso: líder del rally ❌; Cacería del Oso: participante ⚠️; PvP: líder del rally ⚠️; Líder de guarnición ✅; PvP: participante ✅; Marcha individual ✅; Arena / Conquista ✅
   Caballería defensiva: ligera mejora sobre Jabel como líder de guarnición (Complemento defensivo), pero mucho más difícil de desarrollar. Buenas habilidades de Expedición para marcha individual en PvP (todas con 25% de valor efectivo). Participante aceptable en Cacería del Oso; solo no dejes que ocupe el sitio de un héroe mejor. Heroína increíble en Arena, hasta el cambio a estadísticas defensivas en Gen 3.
 Marlin — Gen 2, Arquero, SSR, Combate
-  Cacería del Oso: líder del rally ✅; PvP: líder del rally ✅; Líder de guarnición ❌; Marcha individual ✅; Arena / Conquista ✅
+  Cacería del Oso: líder del rally ✅; PvP: líder del rally ✅; Líder de guarnición ⚠️; Marcha individual ✅; Arena / Conquista ✅
   El primer arquero de rally realmente ofensivo. Cambiar a él subirá notablemente tu puntuación en Cacería del Oso. Daño en área y control de masas increíbles en Arena y Conquista.
   "Marlin tenía una puntería sorprendente para todo el ron que cargaba."
 Petra — Gen 3, Caballería, SSR, Combate
@@ -787,7 +800,7 @@ Yang — Gen 6, Arquero, SSR, Combate
   Cacería del Oso: líder del rally ✅; Cacería del Oso: participante ⚠️; PvP: líder del rally ✅; Líder de guarnición ⚠️; PvP: participante ⚠️; Marcha individual ✅; Arena / Conquista ✅
   Sus tres habilidades de Expedición hacen daño. Participante: todo el rally da un golpe extra cada 4 turnos. Complemento ofensivo: líder arquera de rally para Cacería del Oso y PvP.
 Charles — Gen 7, Infantería, SSR, Combate
-  Cacería del Oso: líder del rally ❌; Cacería del Oso: participante ❌; PvP: líder del rally ❌; Líder de guarnición ✅; PvP: participante ✅; Marcha individual ✅; Arena / Conquista ✅
+  Cacería del Oso: líder del rally ❌; Cacería del Oso: participante ❌; PvP: líder del rally ⚠️; Líder de guarnición ✅; PvP: participante ✅; Marcha individual ✅; Arena / Conquista ✅
   Sus tres habilidades de Expedición son defensivas, con el mayor bono de infantería hasta la Gen 7. Complemento defensivo: el mejor líder de guarnición de infantería de su generación. Su habilidad de participante solo sirve en PvP.
 Ava — Gen 7, Caballería, SSR, Combate
   Cacería del Oso: líder del rally ✅; Cacería del Oso: participante ✅; PvP: líder del rally ✅; Líder de guarnición ⚠️; PvP: participante ✅; Marcha individual ✅; Arena / Conquista ✅
@@ -804,6 +817,15 @@ Liz — Gen 8, Caballería, SSR, Combate
 Luna — Gen 8, Arquero, SSR, Combate
   Cacería del Oso: líder del rally ✅; Cacería del Oso: participante ✅; PvP: líder del rally ✅; Líder de guarnición ⚠️; PvP: participante ✅; Marcha individual ✅; Arena / Conquista ✅
   Participante: todo el rally gana +25% de Ataque. Sus arqueros hacen +50% en cada golpe, siempre. Complemento ofensivo: la mejor líder arquera en Cacería del Oso.
+Lotte — Gen 9, Infantería, SSR, Combate
+  Cacería del Oso: líder del rally ⚠️; Cacería del Oso: participante ❌; PvP: líder del rally ✅; Líder de guarnición ✅; PvP: participante ✅; Marcha individual ✅; Arena / Conquista ✅
+  Todo el ejército recibe −25% de daño. Los ataques de infantería dan Ataque +15% y los enemigos reciben +15% de daño. Letalidad +25%. Complemento defensivo: líder de guarnición de infantería. Como participante solo ayuda en PvP, no en Cacería del Oso. Según las habilidades y avances de testers; aún no lo hemos probado.
+Bayar — Gen 9, Caballería, SSR, Combate
+  Cacería del Oso: líder del rally ⚠️; Cacería del Oso: participante ❌; PvP: líder del rally ✅; Líder de guarnición ⚠️; PvP: participante ✅; Marcha individual ✅; Arena / Conquista ⚠️
+  Letalidad enemiga −25%. Cada 2 turnos todo el ejército hace +60% de daño durante 1 turno. La infantería enemiga recibe +30% de daño. Complemento ofensivo: líder de caballería en rallies PvP. En Cacería del Oso, Ava sigue por delante. Como participante solo ayuda en PvP. Según las habilidades y avances de testers; aún no lo hemos probado.
+Theia — Gen 9, Arquero, SSR, Combate
+  Cacería del Oso: líder del rally ❌; PvP: líder del rally ⚠️; Líder de guarnición ✅; Marcha individual ✅; Arena / Conquista ✅
+  Ataque +25% (siempre), y probabilidades de bajar el daño y el Ataque del enemigo. Complemento defensivo: líder de guarnición arquera, buena también en Arena. No para Cacería del Oso: Luna sigue por delante. Según las habilidades y avances de testers; aún no lo hemos probado.
 
 ### GUIDE #kvk — Guía de Preparación y Batalla KvK
 🗓️ Cronología del KvK
@@ -1691,7 +1713,8 @@ iPhone / iPad: notifications only work from the app added to the Home Screen (Sa
 🔔 Reminders at the top of the site list the pushes received in the last 24 hours.
 If notifications don't come: open "🔧 Notifications not coming?" under the notifications line in the ⏰ panel. Common causes: blocked for this site/app (allow it in phone Settings → Notifications → NXS, or on a computer in the browser's site settings / on a Mac in System Settings → Notifications → the NXS app); the permission reset after a system or browser update or reinstall; Focus / Do Not Disturb / Low Power Mode; Android battery saving. Last resort: remove the app, add it again and tap Allow.
 🧮 Rally calculator (bear-calculator.html, rebuilt 2026-12-10 from a member's spreadsheet): one page with two tabs — 🐻 Bear Hunt and 🪓 Viking Vengeance (…#bear / …#viking open one directly). You type your troops (infantry, cavalry, archers by tier), your squad size without heroes (what one hero adds is filled in: 13,470 for a level 80 hero — changeable in ⚙️ Fine tuning for lower heroes), pick the Deployment Capacity Boost item you use (none / +10% / +20%) and tick the Marshal position (+3,750 to every squad) if you hold it, pick the level of Valora's Savage Advantage (own squad in Bear Hunt +3,000 / Lv; her rally-size skill is not asked because it does not change the split), and say whether you open a rally and how many more squads you send (− / ＋). It shows one card per squad: the big % of each troop type (what you set in the game) with the troop count under it (− / ＋ sets that squad's hero count), bars with how much of your troops that uses (red = more than you have), ⚙️ Fine tuning (infantry at least, cavalry at least; the most troops in one squad — a button fills in the alliance limit. The shares are of the full squad size, so with a limit set the % on the cards is smaller, e.g. 3% becomes 2%) and 📋 Copy (one line per squad, each troop type as % and count); 🔗 next to the two tabs copies the link to the tab that is open. Bear Hunt — if you open a rally yourself you pick how your own rally is filled: "Same as the others" (it is one more squad in the equal split, and the limit on troops per squad caps it too), "My own ratio" (you type infantry : cavalry : archers — there is no default, people look up the ratio they want themselves; your rally is filled first at that ratio and its full size — your own rally has no join limit — and what is left is shared over the rallies you join by the same rule), or "1 infantry only" (you open the rally with 1 infantry and all your troops go to the rallies you join). Bear Hunt: archers are shared evenly over all squads, infantry stays at a small share (default 3%), cavalry fills the rest. Viking Vengeance: no archers; infantry (at most 60% by default) and cavalry shared evenly; the Alliance HQ squad has its own limit and is not counted in the bars: only waves 10 and 20 attack the HQ, the rest of the time the squads are in other members' cities. Shares are rounded up to whole percent on purpose (the game only takes whole percents), so a total can come out slightly above what you own — the last squad is then a little short. Saved on the device only. It is in all 12 languages of the site (the box at its top switches); linked at the top of the Bear Hunt and Viking Vengeance guides (🧮 Rally calculator), in the ⏰ reminders list next to both events and in the 📅 This week rows. The old calculator (sliders, auto split, generation presets) is gone.
-🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists eight reports (not official), most of them worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies, 🦸 Heroes, 🧬 Heroes across generations (since 2026-12-29, from tests and guide videos: Gen 1–9 — a decision tree for who to build, who holds each seat in each generation, how long each hero is used, who goes with whom and who comes back, heroes often compared, how many stars, Widgets, a card per hero, skills that work differently from their text; Gen 9 untested), 🎓 Masters. Each opens as a page of the site, like a guide, in the language the site is in.
+🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists five reports (not official), worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies. Each opens as a page of the site, like a guide, in the language the site is in. Heroes and Masters moved to 🌱 Growth Guides on 2026-12-30.
+🦸 Heroes page (🌱 Growth Guides → 🦸 Heroes, one page with tabs): 🃏 Hero Cards (Gen 1–9, one card per hero: what it is good for, Widget, where the shards come from, how far to raise, in which generations it is used), 🧬 Compare generations (decision tree, who holds each seat in each generation, how long each hero is used, who goes with whom, heroes often compared, stars, Widgets, skills that work differently from their text; below it a head-to-head comparison of Gen 1–4 with a tool to compare two heroes), 🤝 Joiners (garrison joiners, who is useful as a joiner), 🎯 F2P path. 🎓 Masters page (same menu, two tabs): 📘 Guide (unlocking, order, how far to raise which skill first) and 🔬 Values & costs (our report).
 Top-right buttons (installed app): 🔗 copy the link of this page (briefly shows ✓ when copied), ↻ refresh to the newest version, ☾ / ☀ dark / light mode. 🐦 brings Little Sparrow back if it was turned off.
 🗺️ When an announcement carries a ⚔️ Swordland battle table and the Swordland map picture, the map is drawn with a box at each building of the FIRST phase that has people of its own (normally ① Royal Stables, ② Bell Tower and ③ the two Sanctums — "near home" is the left one by our blue Safe Zone, "near enemy" the right one) listing its Attacker / Defenders / Joiners; the four Abbeys can also be given one by one — table target "4-1" … "4-4" puts a box at the Abbey marked 4.1 … 4.4 on the map (a plain "4" stays one shared Abbey box); rows that only say "Same as above" (④ Abbeys), the later phases (⑤ ⑥ ⑦) and "Stay behind" are not on the map — they are read in the table; it is in the reader's language, the name picked in 🙋 is highlighted in orange, and tapping the map zooms it. Movement arrows are not drawn. 📢 Each announcement has "🔗 Copy link" next to its date: the link (…/#a/…) opens the site straight on that announcement, scrolled to it, in the reader's own language, and it stays on it (no auto-switch) until the reader picks another; if that announcement was deleted or has expired, the link just opens the home page. 📢 Announcements switch to the next one by themselves after a few seconds; ⏸ Stay here (next to the date) stops that on this device, ▶ Auto-switch turns it back on (swipe and tabs still work). A battle table inside an announcement shows in the reader's language (all 12 — buildings, phases, tasks and reminders; player names stay as written); the picture with it stays in English. "🙋 Who are you?" above the table: pick your name and only the buildings (Tri-Alliance: your team) you are in stay, plus any card whose note mentions your name (e.g. the 🔥 Tanks text "ELR and Sparrow are scouting…" stays for ELR and Sparrow — 2026-12-13); a Swordland building with no name assigned to it, and a Tri-Alliance team with no names at all, also stay for everyone (they concern the whole alliance); a Swordland building marked "All" stays for everyone, and one that only says "Same as above" stays for the people named in the building above it; "Show everyone" (or the 👀 Show everyone button next to the menu) shows all again.
 🔒 Link-only announcements: they open only with their link (members) — officers logged in to the officer page see them on the board anyway. Once opened, one stays on that device (browser or app) on every visit until the officers delete it or it expires.

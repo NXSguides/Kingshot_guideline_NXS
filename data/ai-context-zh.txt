@@ -39,7 +39,7 @@
 把征程補給存起來，等發現潘和羅曼後在遺忘之地使用。
 好感度達到 1,000，大師就會進駐城鎮。
 無課與小課玩家的優先順序
-潘 ➔ 維拉 ➔ 羅曼
+潘 ➔ 維拉 ➔ 威爾森 ➔ 羅曼
 1. 潘——經濟型大師（最優先）
 把潘練到 Lv. 60。
 天賦：每採集 120 分鐘獲得 5 個儲備寶箱（每日上限 30）——免費的黃金、鑽石和加速。
@@ -51,16 +51,29 @@
 技能 2 經驗傳承：每次狩獵巨熊多 5 個 100 點強化經驗值。
 技能 3 武器專精：每次狩獵巨熊多 5 個鍛造錘。
 🔗 詳細資料： https://kingshotoptimizer.com/masters/valora/
-3. 羅曼——競技場被動
+3. 威爾森——聯盟活動獎勵
+沒有戰鬥技能：讓你本來就在打的活動多給獎勵，貿易法令還會降低聯盟商店的價格（5% → 15%）。
+大部分技能 6 級多第 2 個獎勵檔位，10 級多第 3 個。
+4. 羅曼——競技場被動
 只要解鎖他（好感度 1,000）：天賦一開始就有 50% 機率在每場競技後額外獲得競技明星寶箱（英雄碎片和鍛造錘），要升到最高才會變成 100% 機率拿 3 個。前期不用大量投入大師徽記。
 🔗 詳細資料： https://kingshotoptimizer.com/masters/roman/
+無課、小課：技能先升到哪裡
+大師 | 技能 | 先升到
+潘 | 獵鷹偵查 · 特殊管道 | Lv. 4
+維拉 | 武器專精 · 經驗傳承 | Lv. 3
+威爾森 | 動員大師 · 爭霸宣傳 | Lv. 6
+威爾森 | 維京懸賞 | Lv. 3–4
+羅曼 | 享受勝利 · 邁向榮耀 | Lv. 3
+桂妮 | 事半功倍 | Lv. 7
+整理自攻略影片和網站。之後先把潘和維拉練完，他們最便宜。卡斯蒂利亞貴很多，適合帶集結或駐防的人。
 大課與集結指揮的優先順序
-維拉 ➔ 羅曼 ➔ 潘
+維拉 ➔ 卡斯蒂利亞 ➔ 羅曼 ➔ 潘
 維拉：人數優勢和狩獵之舞練滿，衝排行榜高分。
 狩獵之舞（技能 1）：發動暴怒巨熊集結時，整個集結的部隊容量上限每級 +30,000（10 級 +300,000），能讓更多盟友的部隊加入。
 人數優勢（技能 4）：參與狩獵巨熊時，自己的出征部隊容量上限每級 +3,000（10 級 +30,000）。
+卡斯蒂利亞：只有她的屬性在你帶的每場戰鬥都有用。突擊隊和徵召令先升到 5–10 級，再往上會變很貴。
 羅曼：勇者無懼和萬眾矚目（競技場戰鬥攻擊力與生命值 +20%）、享受勝利（每日／每週結算競技幣獎勵 +50%）、邁向榮耀（競技商店多 3 個 5 折商品）。
-潘：第二順位升級，拿被動黃金。
+潘：拿被動黃金。
 ℹ️ 技能 1 狩獵之舞提升的是自己發動的整個集結容量；技能 4 人數優勢只增加自己的部隊，整體集結能裝多少還是看發動的人能開多少。
 💬 荒野冒險問答獎勵
 以下內容根據上面這個網站整理。遇到事件時，請依事件的顏色和內容查看：先點顏色或人物／關鍵字，再點事件，就能看到哪個選項最好（✅）。
@@ -265,6 +278,7 @@ Discord: https://discord.gg/5RakbEK5RS
 🐻 狩獵巨熊 — 野蠻衝撞和怒不可遏在自己發起的集結有效。加入別人時，兵力照樣是 90,000
 👑 集結：只有發起人的 ⚔️ 寵物技能會生效。怒不可遏例外：加入別人時也能多派兵
 🛡️ 駐防：只算守軍裡最強那一位的寵物（影片轉述的客服回覆，我們還沒測過）
+🔱 三盟爭霸：加自己屬性、減敵人屬性的技能有效；多帶兵、行軍速度、集結容量無效（影片轉述）
 📈 每隻寵物升到哪裡
 整理自攻略影片，適合少課金的玩家。下面兩張圖是技能 4 級以後的優先順序。
 所有寵物慢慢升到 40 級（技能 4 級），到這裡都不用晉升勳章
@@ -662,7 +676,7 @@ n
 優秀的狩獵巨熊英雄，可取代 小佩拉。
 查爾斯：通常可以放心跳過。
 簡易 F2P 輪盤路線
-佐伊 ➜ 小佩拉 ➜ 羅莎 ➜ 龍飛 ➜ 索菲亞 ➜ 威&隆
+佐伊 ➜ 小佩拉 ➜ 羅莎 ➜ 龍飛 ➜ 索菲亞 ➜ 威&隆 ➜ 迪亞哥 ➜ 巴亞爾
 神話碎片優先順序
 小佩拉 ➜ 楊 ➜ 艾瓦
 經驗法則
@@ -671,9 +685,8 @@ n
 F2P 玩家： 從英雄輪盤中優先鎖定 佐伊（步兵坦克）、潔貝爾（騎兵）、小佩拉（進攻型騎兵）
 課金玩家： 優先培養 阿瑪迪斯（VIP 7 以上）與 希爾德，效益最大化
 
-### GUIDE #hero-cards — 英雄卡（第 1–8 代）
+### GUIDE #hero-cards — 英雄卡（第 1–9 代）
 每位英雄一張卡：誰適合做什麼。可以用下面的篩選，例如找出適合狩獵巨熊集結參與的英雄。第 3 代以前的評分主要來自遊戲裡的「Heroes Guide」聊天室；第 4 代起依技能、零件派別和測試者的排行。
-[parent] f2p-heroes
 奧麗芙 — 第 1 代, 弓兵, R, 成長型
   狩獵巨熊・集結隊長 ❌; 狩獵巨熊・集結參與 ❌; PvP・集結隊長 ❌; 駐防隊長 ❌; PvP・集結參與 ❌; 單隊出征 ❌; 競技場／討伐 ✅
   成長型英雄：提升麵包產量與採集。 範圍傷害在討伐有用，但只限新王國的第一週。 戰鬥很快被淘汰，經濟加成則一直有用。
@@ -727,7 +740,7 @@ F2P 玩家： 從英雄輪盤中優先鎖定 佐伊（步兵坦克）、潔貝�
   大家最愛的前期騎兵，第 1 代唯一真正能免費養的傳說英雄。 前期最好的騎兵，免費和課金玩家都適用。 駐防表現出色，第 1 代也能打進攻。 前期討伐、競技場的範圍傷害很強。
   "她不是太強，只是最早上戰場。"
 薩洛 — 第 1 代, 弓兵, SSR, 成長型
-  狩獵巨熊・集結隊長 ★★★★ (4-5); 狩獵巨熊・集結參與 ❌; PvP・集結隊長 ❌; 駐防隊長 ✅; PvP・集結參與 ✅; 單隊出征 ✅; 競技場／討伐 ★★★ (3/5)
+  狩獵巨熊・集結隊長 ★★★★ (4-5); 狩獵巨熊・集結參與 ❌; PvP・集結隊長 ⚠️; 駐防隊長 ✅; PvP・集結參與 ✅; 單隊出征 ✅; 競技場／討伐 ★★★ (3/5)
   算是對免費玩家友善的成長型英雄：減少建造時間和花費。 遠征最好的起手弓兵，但免費玩家來不及用鑽石練滿。 混合技能的集結參與表現好。 第 1 代討伐、競技場頂尖；第 2 代被擠下，第 4–6 代因 60/40 陣容再度回歸。
   "不知怎麼的，他的每個工程都準時完工，還沒超出預算。"
 阿瑪迪斯 — 第 1 代, 步兵, SSR, 戰鬥型
@@ -746,7 +759,7 @@ F2P 玩家： 從英雄輪盤中優先鎖定 佐伊（步兵坦克）、潔貝�
   狩獵巨熊・集結隊長 ❌; 狩獵巨熊・集結參與 ⚠️; PvP・集結隊長 ⚠️; 駐防隊長 ✅; PvP・集結參與 ✅; 單隊出征 ✅; 競技場／討伐 ✅
   防守型騎兵：駐防隊長比潔貝爾稍好（防守零件），但難練很多。 遠征技能適合 PvP 單隊出征（三個都是實際 25%）。 狩獵巨熊集結參與還可以，但別佔掉更好英雄的位置。 競技場超強，直到第 3 代改成防守屬性為止。
 馬林 — 第 2 代, 弓兵, SSR, 戰鬥型
-  狩獵巨熊・集結隊長 ✅; PvP・集結隊長 ✅; 駐防隊長 ❌; 單隊出征 ✅; 競技場／討伐 ✅
+  狩獵巨熊・集結隊長 ✅; PvP・集結隊長 ✅; 駐防隊長 ⚠️; 單隊出征 ✅; 競技場／討伐 ✅
   第一位真正的進攻集結弓兵。 換成他當隊長，狩獵巨熊分數會明顯提高。 競技場、討伐的範圍傷害和控場都很強。
   "以他帶的蘭姆酒份量來說，馬林的準頭好得出奇。"
 小佩拉 — 第 3 代, 騎兵, SSR, 戰鬥型
@@ -786,7 +799,7 @@ F2P 玩家： 從英雄輪盤中優先鎖定 佐伊（步兵坦克）、潔貝�
   狩獵巨熊・集結隊長 ✅; 狩獵巨熊・集結參與 ⚠️; PvP・集結隊長 ✅; 駐防隊長 ⚠️; PvP・集結參與 ⚠️; 單隊出征 ✅; 競技場／討伐 ✅
   三個遠征技能都是輸出。加入技能：全隊每 4 回合多打一次。 集結派零件：狩獵巨熊和 PvP 的弓兵集結隊長。
 查爾斯 — 第 7 代, 步兵, SSR, 戰鬥型
-  狩獵巨熊・集結隊長 ❌; 狩獵巨熊・集結參與 ❌; PvP・集結隊長 ❌; 駐防隊長 ✅; PvP・集結參與 ✅; 單隊出征 ✅; 競技場／討伐 ✅
+  狩獵巨熊・集結隊長 ❌; 狩獵巨熊・集結參與 ❌; PvP・集結隊長 ⚠️; 駐防隊長 ✅; PvP・集結參與 ✅; 單隊出征 ✅; 競技場／討伐 ✅
   三個遠征技能全是防守，步兵加成到第 7 代為止最高。 守城派零件：同代最強的步兵駐防帶頭。加入技能只有 PvP 有用。
 艾瓦 — 第 7 代, 騎兵, SSR, 戰鬥型
   狩獵巨熊・集結隊長 ✅; 狩獵巨熊・集結參與 ✅; PvP・集結隊長 ✅; 駐防隊長 ⚠️; PvP・集結參與 ✅; 單隊出征 ✅; 競技場／討伐 ✅
@@ -803,6 +816,15 @@ F2P 玩家： 從英雄輪盤中優先鎖定 佐伊（步兵坦克）、潔貝�
 露娜 — 第 8 代, 弓兵, SSR, 戰鬥型
   狩獵巨熊・集結隊長 ✅; 狩獵巨熊・集結參與 ✅; PvP・集結隊長 ✅; 駐防隊長 ⚠️; PvP・集結參與 ✅; 單隊出征 ✅; 競技場／討伐 ✅
   加入技能：全隊攻擊力 +25%。她的弓兵每次攻擊固定 +50% 傷害。 集結派零件：狩獵巨熊弓兵隊長首選。
+洛特 — 第 9 代, 步兵, SSR, 戰鬥型
+  狩獵巨熊・集結隊長 ⚠️; 狩獵巨熊・集結參與 ❌; PvP・集結隊長 ✅; 駐防隊長 ✅; PvP・集結參與 ✅; 單隊出征 ✅; 競技場／討伐 ✅
+  全隊受傷 −25%。步兵攻擊時，全隊攻擊力 +15%、敵人受傷 +15%。殺傷力 +25%。 守城派零件：步兵駐防帶頭。加入集結只在 PvP 有用，狩獵巨熊沒用。 依技能和測試者的搶先資料整理，我們還沒實測。
+巴亞爾 — 第 9 代, 騎兵, SSR, 戰鬥型
+  狩獵巨熊・集結隊長 ⚠️; 狩獵巨熊・集結參與 ❌; PvP・集結隊長 ✅; 駐防隊長 ⚠️; PvP・集結參與 ✅; 單隊出征 ✅; 競技場／討伐 ⚠️
+  敵人殺傷力 −25%。每 2 回合，全隊傷害 +60% 持續 1 回合。敵方步兵受傷 +30%。 集結派零件：PvP 集結的騎兵隊長。狩獵巨熊還是艾瓦比較強。加入集結只在 PvP 有用。 依技能和測試者的搶先資料整理，我們還沒實測。
+黛婭 — 第 9 代, 弓兵, SSR, 戰鬥型
+  狩獵巨熊・集結隊長 ❌; PvP・集結隊長 ⚠️; 駐防隊長 ✅; 單隊出征 ✅; 競技場／討伐 ✅
+  攻擊力 +25%（固定），另有機率降低敵人的傷害和攻擊力。 守城派零件：弓兵駐防帶頭，競技場也不錯。狩獵巨熊不用她，露娜比較強。 依技能和測試者的搶先資料整理，我們還沒實測。
 
 ### GUIDE #kvk — KvK 準備與戰鬥指南
 🗓️ KvK 時間軸
@@ -1574,7 +1596,7 @@ R4 和各軍團負責人會確保強的玩家被任命為指揮官，讓他們�
 艾德溫：交易: 交易 → 50 大師手稿 (best); 不用了，謝謝 → 30 大師手稿
 倖存者：孤兒院需要麵包和藥品: 捐贈物資 → 50 大師手稿 (best); 離開 → 30 大師手稿
 戈登 / Aena：開始烹飪: 完美 → 50 大師手稿 (best); 勝利 → 40 大師手稿; 失敗 → 30 大師手稿
-維拉 / 潘 / Guinevere / Wilson：開始烹飪: 完美 → 5 Silver Goblet (best); 勝利 → 3 Silver Goblet; 失敗 → 1 Silver Goblet
+維拉 / 潘 / 桂妮 / 威爾森：開始烹飪: 完美 → 5 Silver Goblet (best); 勝利 → 3 Silver Goblet; 失敗 → 1 Silver Goblet
 奎恩：特製鎖: 強行打開 → 150 大師手稿; 拆除機關 → 200 大師手稿 (best)
 受傷的獅子: 餵食 → 50 大師手稿 (best); 離開 → 30 大師手稿
 維京掠奪者: 趕走強盜 → 50 大師手稿 (best); 繞道而行 → 30 大師手稿
@@ -1582,7 +1604,7 @@ R4 和各軍團負責人會確保強的玩家被任命為指揮官，讓他們�
 運輸隊長: 全額付款 → 100 大師手稿 (best); 討價還價 → 70 大師手稿
 小佩拉：有什麼好玩的事嗎？: 幫我占卜今天的運勢 → 30 大師手稿; 聽說過競技場錦標賽嗎？ → 30 大師手稿; 來幫個忙，我們有活要幹。 → 50 大師手稿 (best)
 倖存者：幫我一把: 幫忙 → 50 大師手稿 (best); 繼續前進 → 30 大師手稿
-潘 / 羅曼 / Guinevere：釣魚: 收竿深度，10條魚 → 150 大師手稿 (best); 收竿深度，5條魚 → 100 大師手稿; 收竿深度，1條魚 → 70 大師手稿
+潘 / 羅曼 / 桂妮：釣魚: 收竿深度，10條魚 → 150 大師手稿 (best); 收竿深度，5條魚 → 100 大師手稿; 收竿深度，1條魚 → 70 大師手稿
 馬林：釣魚: 任意深度，10條魚 → 100 大師手稿 (best); 任意深度，5條魚 → 70 大師手稿; 任意深度，1條魚 → 50 大師手稿
 維京英雄: 來啊，跟我打！ → 100 大師手稿 (best); 直接開打 → 70 大師手稿
 倖存者：這東西一直跟著我: 挺身而出 → 50 大師手稿 (best); 製造混亂 → 40 大師手稿; 離開 → 30 大師手稿
@@ -1598,27 +1620,27 @@ Long Fei: 是時候讓你清醒一下了。 → Long Fei獲勝，30 大師手稿
 前方有切薩雷營地: 正面迎戰。 → 100 大師手稿 (best); 另尋他法。 → 70 大師手稿
 騎兵: 分享你的口糧 → 50 大師手稿 (best); 提起另一支部隊。 → 30 大師手稿
 小佩拉: 購買 → 50 大師手稿 (best); 拒絕。 → 30 大師手稿 ?
-Cassia: 所以，你要回黃石戰場了…… → 1 大師徽記 (Cassia); 也許這次會不一樣。 → 1 大師徽記 (Cassia)
-Cassia (2): 發動正面攻擊 → 1 大師徽記 (Cassia); 尋求援軍。 → 1 大師徽記 (Cassia)
+卡斯蒂利亞: 所以，你要回黃石戰場了…… → 1 大師徽記 (卡斯蒂利亞); 也許這次會不一樣。 → 1 大師徽記 (卡斯蒂利亞)
+卡斯蒂利亞 (2): 發動正面攻擊 → 1 大師徽記 (卡斯蒂利亞); 尋求援軍。 → 1 大師徽記 (卡斯蒂利亞)
 維京掠奪者：施加壓力: 施加壓力。 → 30 大師手稿; 自己去查清楚。 → 50 大師手稿 (best)
 維拉：交易資源: 交易資源。 → 5 大師徽記 (維拉) (best); 不交易。 → 3 大師徽記 (維拉)
-Cassia：整理戰利品: 整理戰利品 → 5 大師徽記 (Cassia) (best); 跳過 → 3 大師徽記 (Cassia)
-Cassia：交易: 交易 → 5 大師徽記 (Cassia) (best); 不用了，謝謝 → 3 大師徽記 (Cassia)
+卡斯蒂利亞：整理戰利品: 整理戰利品 → 5 大師徽記 (卡斯蒂利亞) (best); 跳過 → 3 大師徽記 (卡斯蒂利亞)
+卡斯蒂利亞：交易: 交易 → 5 大師徽記 (卡斯蒂利亞) (best); 不用了，謝謝 → 3 大師徽記 (卡斯蒂利亞)
 軍官: 表明自己是遊俠奎恩 → 50 大師手稿 (best); 另找路繞過去 → 30 大師手稿
 切薩雷士兵: 進一步調查 → 30 大師手稿; 繼續上路 → 50 大師手稿 (best)
 可疑的商隊: 調查商人 → 30 大師手稿; 別管他們 → 50 大師手稿 (best)
-Wilson：初次相遇: 相信Wilson → 50 大師手稿 (best); 保持懷疑 → 30 大師手稿
-一群維京掠奪者: 別管了，專注於Guinevere → 50 大師手稿 (best); 去幫忙，不能袖手旁觀 → 30 大師手稿
+威爾森：初次相遇: 相信威爾森 → 50 大師手稿 (best); 保持懷疑 → 30 大師手稿
+一群維京掠奪者: 別管了，專注於桂妮 → 50 大師手稿 (best); 去幫忙，不能袖手旁觀 → 30 大師手稿
 傭兵：聖劍: 僱用傭兵 → 30 大師手稿; 回去邀請狄安娜 → 30 大師手稿; 我們不需要其他人 → 50 大師手稿 (best)
-Grid & Wilson: 相信她 → 50 大師手稿 (best); 懷疑她 → 30 大師手稿
+Grid & 威爾森: 相信她 → 50 大師手稿 (best); 懷疑她 → 30 大師手稿
 災民: 幫一把 → 30 大師手稿; 置身事外 → 50 大師手稿 (best)
 佐伊: 協助調查 → 30 大師手稿; 專注於聖劍爭奪 → 50 大師手稿 (best)
 寶箱洗牌: 開始：[精英] – [白銀] – [白銀] → 結果：[精英] – [白銀] – [白銀]; 開始：[白銀] – [精英] – [白銀] → 結果：[白銀] – [精英] – [白銀]; 開始：[白銀] – [精英] – [白銀] → 結果：[白銀] – [白銀] – [精英]; 開始：[白銀] – [白銀] – [精英] → 結果：[精英] – [白銀] – [白銀]
-Wilson：一個問題: 質問Grid → 30 大師手稿; 自己思考 → 50 大師手稿 (best)
-Guinevere：幫忙: 幫忙整理 → 5 大師徽記 (Guinevere) (best); 跳過 → 3 大師徽記 (Guinevere)
-Guinevere：交易資源: 交易資源 → 150 大師手稿 (best); 不用了，謝謝 → 100 大師手稿
-Wilson：交易資源: 交易資源 → 5 大師徽記 (Wilson) (best); 不用了，謝謝 → 3 大師徽記 (Wilson)
-Wilson：整理戰利品: 幫忙整理戰利品。 → 150 大師手稿 (best); 跳過 → 100 大師手稿
+威爾森：一個問題: 質問Grid → 30 大師手稿; 自己思考 → 50 大師手稿 (best)
+桂妮：幫忙: 幫忙整理 → 5 大師徽記 (桂妮) (best); 跳過 → 3 大師徽記 (桂妮)
+桂妮：交易資源: 交易資源 → 150 大師手稿 (best); 不用了，謝謝 → 100 大師手稿
+威爾森：交易資源: 交易資源 → 5 大師徽記 (威爾森) (best); 不用了，謝謝 → 3 大師徽記 (威爾森)
+威爾森：整理戰利品: 幫忙整理戰利品。 → 150 大師手稿 (best); 跳過 → 100 大師手稿
 Aena：購買食物: 向艾德溫購買食物 → 30 大師手稿 + 1 大師徽記 (Aena); 分享你的食物 → 50 大師手稿 + 1 大師徽記 (Aena) (best)
 Aena：試試看: 試試看 → 30 大師手稿 + 1 大師徽記 (Aena); 我還有事要忙。 → 50 大師手稿 + 1 大師徽記 (Aena) (best)
 Isnor：試試看: 試試看 → 30 大師手稿 + 1 大師徽記 (Isnor); 還是算了 → 50 大師手稿 + 1 大師徽記 (Isnor) (best)
@@ -1690,7 +1712,8 @@ iPhone / iPad: notifications only work from the app added to the Home Screen (Sa
 🔔 Reminders at the top of the site list the pushes received in the last 24 hours.
 If notifications don't come: open "🔧 Notifications not coming?" under the notifications line in the ⏰ panel. Common causes: blocked for this site/app (allow it in phone Settings → Notifications → NXS, or on a computer in the browser's site settings / on a Mac in System Settings → Notifications → the NXS app); the permission reset after a system or browser update or reinstall; Focus / Do Not Disturb / Low Power Mode; Android battery saving. Last resort: remove the app, add it again and tap Allow.
 🧮 Rally calculator (bear-calculator.html, rebuilt 2026-12-10 from a member's spreadsheet): one page with two tabs — 🐻 Bear Hunt and 🪓 Viking Vengeance (…#bear / …#viking open one directly). You type your troops (infantry, cavalry, archers by tier), your squad size without heroes (what one hero adds is filled in: 13,470 for a level 80 hero — changeable in ⚙️ Fine tuning for lower heroes), pick the Deployment Capacity Boost item you use (none / +10% / +20%) and tick the Marshal position (+3,750 to every squad) if you hold it, pick the level of Valora's Savage Advantage (own squad in Bear Hunt +3,000 / Lv; her rally-size skill is not asked because it does not change the split), and say whether you open a rally and how many more squads you send (− / ＋). It shows one card per squad: the big % of each troop type (what you set in the game) with the troop count under it (− / ＋ sets that squad's hero count), bars with how much of your troops that uses (red = more than you have), ⚙️ Fine tuning (infantry at least, cavalry at least; the most troops in one squad — a button fills in the alliance limit. The shares are of the full squad size, so with a limit set the % on the cards is smaller, e.g. 3% becomes 2%) and 📋 Copy (one line per squad, each troop type as % and count); 🔗 next to the two tabs copies the link to the tab that is open. Bear Hunt — if you open a rally yourself you pick how your own rally is filled: "Same as the others" (it is one more squad in the equal split, and the limit on troops per squad caps it too), "My own ratio" (you type infantry : cavalry : archers — there is no default, people look up the ratio they want themselves; your rally is filled first at that ratio and its full size — your own rally has no join limit — and what is left is shared over the rallies you join by the same rule), or "1 infantry only" (you open the rally with 1 infantry and all your troops go to the rallies you join). Bear Hunt: archers are shared evenly over all squads, infantry stays at a small share (default 3%), cavalry fills the rest. Viking Vengeance: no archers; infantry (at most 60% by default) and cavalry shared evenly; the Alliance HQ squad has its own limit and is not counted in the bars: only waves 10 and 20 attack the HQ, the rest of the time the squads are in other members' cities. Shares are rounded up to whole percent on purpose (the game only takes whole percents), so a total can come out slightly above what you own — the last squad is then a little short. Saved on the device only. It is in all 12 languages of the site (the box at its top switches); linked at the top of the Bear Hunt and Viking Vengeance guides (🧮 Rally calculator), in the ⏰ reminders list next to both events and in the 📅 This week rows. The old calculator (sliders, auto split, generation presets) is gone.
-🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists eight reports (not official), most of them worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies, 🦸 Heroes, 🧬 Heroes across generations (since 2026-12-29, from tests and guide videos: Gen 1–9 — a decision tree for who to build, who holds each seat in each generation, how long each hero is used, who goes with whom and who comes back, heroes often compared, how many stars, Widgets, a card per hero, skills that work differently from their text; Gen 9 untested), 🎓 Masters. Each opens as a page of the site, like a guide, in the language the site is in.
+🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists five reports (not official), worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies. Each opens as a page of the site, like a guide, in the language the site is in. Heroes and Masters moved to 🌱 Growth Guides on 2026-12-30.
+🦸 Heroes page (🌱 Growth Guides → 🦸 Heroes, one page with tabs): 🃏 Hero Cards (Gen 1–9, one card per hero: what it is good for, Widget, where the shards come from, how far to raise, in which generations it is used), 🧬 Compare generations (decision tree, who holds each seat in each generation, how long each hero is used, who goes with whom, heroes often compared, stars, Widgets, skills that work differently from their text; below it a head-to-head comparison of Gen 1–4 with a tool to compare two heroes), 🤝 Joiners (garrison joiners, who is useful as a joiner), 🎯 F2P path. 🎓 Masters page (same menu, two tabs): 📘 Guide (unlocking, order, how far to raise which skill first) and 🔬 Values & costs (our report).
 Top-right buttons (installed app): 🔗 copy the link of this page (briefly shows ✓ when copied), ↻ refresh to the newest version, ☾ / ☀ dark / light mode. 🐦 brings Little Sparrow back if it was turned off.
 🗺️ When an announcement carries a ⚔️ Swordland battle table and the Swordland map picture, the map is drawn with a box at each building of the FIRST phase that has people of its own (normally ① Royal Stables, ② Bell Tower and ③ the two Sanctums — "near home" is the left one by our blue Safe Zone, "near enemy" the right one) listing its Attacker / Defenders / Joiners; the four Abbeys can also be given one by one — table target "4-1" … "4-4" puts a box at the Abbey marked 4.1 … 4.4 on the map (a plain "4" stays one shared Abbey box); rows that only say "Same as above" (④ Abbeys), the later phases (⑤ ⑥ ⑦) and "Stay behind" are not on the map — they are read in the table; it is in the reader's language, the name picked in 🙋 is highlighted in orange, and tapping the map zooms it. Movement arrows are not drawn. 📢 Each announcement has "🔗 Copy link" next to its date: the link (…/#a/…) opens the site straight on that announcement, scrolled to it, in the reader's own language, and it stays on it (no auto-switch) until the reader picks another; if that announcement was deleted or has expired, the link just opens the home page. 📢 Announcements switch to the next one by themselves after a few seconds; ⏸ Stay here (next to the date) stops that on this device, ▶ Auto-switch turns it back on (swipe and tabs still work). A battle table inside an announcement shows in the reader's language (all 12 — buildings, phases, tasks and reminders; player names stay as written); the picture with it stays in English. "🙋 Who are you?" above the table: pick your name and only the buildings (Tri-Alliance: your team) you are in stay, plus any card whose note mentions your name (e.g. the 🔥 Tanks text "ELR and Sparrow are scouting…" stays for ELR and Sparrow — 2026-12-13); a Swordland building with no name assigned to it, and a Tri-Alliance team with no names at all, also stay for everyone (they concern the whole alliance); a Swordland building marked "All" stays for everyone, and one that only says "Same as above" stays for the people named in the building above it; "Show everyone" (or the 👀 Show everyone button next to the menu) shows all again.
 🔒 Link-only announcements: they open only with their link (members) — officers logged in to the officer page see them on the board anyway. Once opened, one stays on that device (browser or app) on every visit until the officers delete it or it expires.

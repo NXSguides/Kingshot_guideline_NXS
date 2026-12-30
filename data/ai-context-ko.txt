@@ -41,7 +41,7 @@
 아껴둔 원정 보급는 나중에 잊혀버린 땅에서 등장하는 판과 로만에게 몰아주셔야 합니다.
 호감도 1,000에 도달하면 거장이 도시에 입주합니다.
 🎯 무소과금 육성 순서
-추천 순서: 판 ➔ 베라 ➔ 로만
+추천 순서: 판 ➔ 베라 ➔ 윌슨 ➔ 로만
 1. 판 — 무소과금의 구세주 (1순위 최우선)
 60레벨까지 빠르게 찍어주세요.
 패시브: 자원 채집할 때 예비 보물상자 드롭 (채집 120분마다 5개, 하루 최대 30개 — 순금, 다이아, 가속템).
@@ -52,16 +52,29 @@
 30레벨까지만 육성 (깊지 않은 교제 3 / 의기투합 1).
 2스킬 경험 전승 & 3스킬 무기 마스터리: 자이언트 베어 사냥마다 100 강화 경험치 부품 +5개, 제작 망치 +5개를 추가로 지급.
 🔗 자세히: https://kingshotoptimizer.com/masters/valora/
-3. 로만 — 경기장/아레나 패시브
+3. 윌슨 — 연맹 이벤트 보상
+전투 스킬은 없어요: 이미 하는 이벤트의 보상을 늘려 주고, 무역 법령은 연맹 상점 가격을 낮춰요 (5% → 15%).
+대부분의 스킬은 6레벨에 추가 보상 단계 2개째, 10레벨에 3개째가 열려요.
+4. 로만 — 경기장/아레나 패시브
 단순 해금, 추가 투자 X (호감도 1,000). 경기장 전투 후 50% 확률로 경기 스타 보물상자(영웅 파편, 제작 망치)가 나오는 패시브가 활성화됩니다 (최고 레벨에서는 100% 확률로 3개). 극초반부터 거장 배지를 투자할 필요는 없습니다.
 🔗 자세히: https://kingshotoptimizer.com/masters/roman/
+무소과금: 스킬은 먼저 어디까지?
+거장 | 스킬 | 먼저 여기까지
+판 | 사냥용 매 정찰 · 특별한 경로 | Lv. 4
+베라 | 무기 마스터리 · 경험 전승 | Lv. 3
+윌슨 | 거장 동원 · 챔피언십 선전 | Lv. 6
+윌슨 | 바이킹 현상금 | Lv. 3–4
+로만 | 승리 만끽 · 명예를 향해 | Lv. 3
+기네 | 효율적인 일 처리 | Lv. 7
+공략 영상과 사이트 정리. 그다음은 가장 저렴한 판과 베라부터 끝내세요. 카스티야는 훨씬 비싸서 집결이나 방어를 이끄는 분께 맞아요.
 🐳 핵과금 / 집결장 육성 순서
-추천 순서: 베라 ➔ 로만 ➔ 판
+추천 순서: 베라 ➔ 카스티야 ➔ 로만 ➔ 판
 베라: 1스킬 사냥의 춤과 4스킬 수적 우위을 맥스로 찍어주세요. 곰 딜 랭킹 올리기 필수입니다.
 사냥의 춤 (1스킬): 분노한 곰 집결을 발동하면 집결 전체의 부대 수용량이 레벨당 +30,000 (Lv.10: +300,000) — 더 많은 연맹원의 부대가 들어갈 수 있습니다.
 수적 우위 (4스킬): 자이언트 베어 사냥 참여 시 자신의 출정 부대 수용량 레벨당 +3,000 (Lv.10: +30,000).
+카스티야: 내가 이끄는 모든 전투에 통하는 능력치를 주는 유일한 거장. 돌격대와 소집령을 먼저 5–10레벨까지; 그 이상은 매우 비싸요.
 로만: 경기장 전투 스탯, 상점 할인, 코인 수급을 위해 빠르게 올려줍니다 — 두려움 없는 용사·만인의 주목(경기장 전투 공격력·HP +20%), 승리 만끽(일일/주간 경기장 코인 보상 +50%), 명예를 향해(경기장 상점에 50% 할인 상품 3개 추가).
-판: 순금 패시브 수급용으로 육성해주시면 됩니다.
+판: 순금 패시브 수급용.
 ℹ️ 스킬 1 사냥의 춤은 자신이 발동한 집결 전체의 수용량을 올립니다. 스킬 4 수적 우위은 자신의 부대만 늘리며, 집결 전체 수용량은 집결을 발동한 사람에 따라 정해집니다.
 💬 황야 모험 문답 보상
 아래 내용은 위 사이트를 바탕으로 정리했습니다. 이벤트가 나오면 색상과 내용으로 찾아보세요. 색상이나 인물/키워드를 누른 뒤 이벤트를 누르면 가장 좋은 선택지(✅)를 볼 수 있습니다.
@@ -267,6 +280,7 @@ Truegold Dust 이전: 시련 결정을 모으세요
 🐻 자이언트 베어 사냥 — 직접 여는 집결에서는 야만적인 돌진, 분노 폭발 효과 있음. 다른 집결에 합류할 때는 병력 90,000 유지
 👑 집결: 집결 발동자의 ⚔️ 펫 스킬만 적용됨. 단, 분노 폭발은 합류할 때도 병력을 더 보낼 수 있음
 🛡️ 수비: 수비 인원 중 가장 강한 한 명의 펫만 적용 (영상에서 전한 고객센터 답변, 저희는 아직 테스트 안 함)
+🔱 삼대 연맹전: 내 능력치를 올리거나 적을 낮추는 스킬은 적용; 추가 병력, 행군 속도, 집결 수용량은 적용 안 됨 (공략 영상)
 📈 펫별로 어디까지 키울까
 공략 영상을 정리한 내용이며, 과금이 적은 분께 맞습니다. 아래 두 그림은 스킬 Lv.4 이후의 우선순위입니다.
 모든 펫을 천천히 Lv.40까지 (스킬 Lv.4). 여기까지는 승급 훈장이 필요 없음
@@ -676,37 +690,36 @@ n
 4세대
 ⭐ 로사 — 필수 육성 (영웅 룰렛)
 자이언트 베어 사냥 딜량을 대폭 올려주는 딜러입니다.
-알카르 또는 마고: 선택 사항입니다. 둘 다 경기장(아레나) 및 원정에서 성능이 좋습니다.
+알카 또는 마르고: 선택 사항입니다. 둘 다 경기장(아레나) 및 원정에서 성능이 좋습니다.
 5세대
-⭐ 롱페이 — 필수 육성 (영웅 룰렛)
+⭐ 용비 — 필수 육성 (영웅 룰렛)
 신비한 시련, 삼대 연맹전, 성검 쟁탈 등 다부대 이벤트에서 대활약합니다.
-트루드 또는 비비안: 아레나(경기장)/PvP 전용입니다.
-리틀 페라 육성에 실패했을 경우 트루드를 고려해보세요.
+스루드 또는 비비안: 아레나(경기장)/PvP 전용입니다.
+리틀 페라 육성에 실패했을 경우 스루드를 고려해보세요.
 6세대
 ⭐ 소피아 — 필수 육성 (영웅 룰렛)
 주로 다부대 콘텐츠에서 유용합니다.
 🔥 양 — 육성 우선순위 가장 높음
 자이언트 베어 사냥 필수 유틸 영웅. 레전드 영웅 조각을 투자할 가치가 충분합니다.
-트라이튼: 롱페이를 이미 키웠다면 스킵.
+트리톤: 용비를 이미 키웠다면 스킵.
 7세대
-🔥 위 & 우 — 필수 육성 (영웅 룰렛)
+🔥 웨이&론 — 필수 육성 (영웅 룰렛)
 무소과금 기준 종결급 가성비 영웅.
-🔥 아바 — 육성 우선순위 가장 높음
+🔥 아이바 — 육성 우선순위 가장 높음
 자이언트 베어 사냥 핵심 딜러. 리틀 페라의 상위 호환.
 찰스: 스킵.
 📌 무소과금 추천 룰렛 테크 트리
-조이 ➜ 리틀 페라 ➜ 로사 ➜ 롱페이 ➜ 소피아 ➜ 위 & 우
+조이 ➜ 리틀 페라 ➜ 로사 ➜ 용비 ➜ 소피아 ➜ 웨이&론 ➜ 디에고 ➜ 바야르
 💎 레전드 영웅 조각 투자 우선순위
-리틀 페라 ➜ 양 ➜ 아바
+리틀 페라 ➜ 양 ➜ 아이바
 💡 핵심 요약
 룰렛으로 얻는 영웅들이 무소과금에게 가장 안전하고 확실한 투자처입니다. 자원을 최대한 아끼고, 영웅 조각을 이것저것 어중간하게 분산 투자하지 마세요. 모든 영웅을 다 육성해야 한다는 부담감을 가질 필요는 없습니다.
 요약
 🆓 무소과금 유저: 룰렛 영웅인 조이(보병 탱커), 제이벨(기병), 리틀 페라(딜 기병) 위주로 집중 육성하세요.
 💰 핵과금/과금러 유저: 종결 스펙을 맞추어 최고 효율을 내기 위해 아마데우스(VIP 7 이상)와 힐데를 최우선으로 육성하세요.
 
-### GUIDE #hero-cards — 영웅 카드 (1–8세대)
+### GUIDE #hero-cards — 영웅 카드 (1–9세대)
 영웅마다 카드 한 장: 무엇에 좋은지 알려줍니다. 필터로 예를 들어 자이언트 베어 사냥에 좋은 집결원을 찾을 수 있어요. 3세대까지의 평가는 주로 게임 내 "Heroes Guide" 채팅에서, 4세대부터는 스킬, 부속품 종류, 테스터 순위를 따릅니다.
-[parent] f2p-heroes
 올리브 — 1세대, 궁병, R, 성장형
   자이언트 베어 사냥 집결 대장 ❌; 자이언트 베어 사냥 집결원 ❌; PvP 집결 대장 ❌; 방어 대장 ❌; PvP 집결원 ❌; 단독 행군 ❌; 경기장 / 토벌 ✅
   성장형 영웅: 빵 생산과 채집을 올려 줍니다. 광역 공격이 토벌에 도움이 되지만, 새 왕국의 첫 주에만 해당됩니다. 전투에서는 금방 밀리지만 경제 보너스는 계속 유효합니다.
@@ -760,7 +773,7 @@ n
   모두가 사랑하는 초반 기병이자, 1세대 유일의 진짜 무과금 신화 영웅. 무과금과 과금러 모두에게 최고의 초반 기병. 방어 수비대에서 탁월하고, 1세대에서는 공격도 이끕니다. 초반 토벌·경기장에서 뛰어난 광역 피해.
   "그녀가 사기였던 게 아니다. 그냥 전장에 제일 먼저 왔을 뿐."
 살로 — 1세대, 궁병, SSR, 성장형
-  자이언트 베어 사냥 집결 대장 ★★★★ (4-5); 자이언트 베어 사냥 집결원 ❌; PvP 집결 대장 ❌; 방어 대장 ✅; PvP 집결원 ✅; 단독 행군 ✅; 경기장 / 토벌 ★★★ (3/5)
+  자이언트 베어 사냥 집결 대장 ★★★★ (4-5); 자이언트 베어 사냥 집결원 ❌; PvP 집결 대장 ⚠️; 방어 대장 ✅; PvP 집결원 ✅; 단독 행군 ✅; 경기장 / 토벌 ★★★ (3/5)
   비교적 무과금 친화적인 성장형 영웅: 건설 시간과 비용을 줄입니다. 원정 최고의 초반 궁병이지만, 무과금은 보석으로 완성할 시간이 부족합니다. 좋은 혼합 스킬 집결원. 1세대 토벌·경기장 최상위; 2세대에서 밀리지만 60/40 메타가 가능해지는 4–6세대에 다시 쓰입니다.
   "온갖 악조건에도, 그는 어찌된 일인지 모든 공사를 기한 내에 예산보다 싸게 끝냈다."
 아마데우스 — 1세대, 보병, SSR, 전투형
@@ -779,7 +792,7 @@ n
   자이언트 베어 사냥 집결 대장 ❌; 자이언트 베어 사냥 집결원 ⚠️; PvP 집결 대장 ⚠️; 방어 대장 ✅; PvP 집결원 ✅; 단독 행군 ✅; 경기장 / 토벌 ✅
   방어형 기병: 방어 대장으로 제이벨보다 살짝 낫지만 (방어형 부속품), 키우기가 훨씬 어렵습니다. PvP 단독 행군에 쓸 만한 원정 스킬 (모두 실효치 25%). 무난한 자이언트 베어 사냥 집결원 — 다만 더 좋은 영웅의 자리를 뺏게 하진 마세요. 3세대에서 방어 능력치로 바뀌기 전까지 최고의 경기장 영웅.
 마린 — 2세대, 궁병, SSR, 전투형
-  자이언트 베어 사냥 집결 대장 ✅; PvP 집결 대장 ✅; 방어 대장 ❌; 단독 행군 ✅; 경기장 / 토벌 ✅
+  자이언트 베어 사냥 집결 대장 ✅; PvP 집결 대장 ✅; 방어 대장 ⚠️; 단독 행군 ✅; 경기장 / 토벌 ✅
   최초의 진정한 공격형 집결 궁병. 그로 바꾸면 자이언트 베어 사냥 점수가 눈에 띄게 오릅니다. 경기장·토벌에서 뛰어난 광역 딜러이자 군중 제어 담당.
   "들고 다니는 럼주의 양을 생각하면, 말린의 조준은 놀라울 만큼 정확했다."
 리틀 페라 — 3세대, 기병, SSR, 전투형
@@ -819,7 +832,7 @@ n
   자이언트 베어 사냥 집결 대장 ✅; 자이언트 베어 사냥 집결원 ⚠️; PvP 집결 대장 ✅; 방어 대장 ⚠️; PvP 집결원 ⚠️; 단독 행군 ✅; 경기장 / 토벌 ✅
   원정 스킬 3개 모두 딜. 집결원 스킬: 4턴마다 집결 전체가 한 번 더 공격. 공격형 부속품: 자이언트 베어 사냥와 PvP 궁병 집결 대장.
 찰스 — 7세대, 보병, SSR, 전투형
-  자이언트 베어 사냥 집결 대장 ❌; 자이언트 베어 사냥 집결원 ❌; PvP 집결 대장 ❌; 방어 대장 ✅; PvP 집결원 ✅; 단독 행군 ✅; 경기장 / 토벌 ✅
+  자이언트 베어 사냥 집결 대장 ❌; 자이언트 베어 사냥 집결원 ❌; PvP 집결 대장 ⚠️; 방어 대장 ✅; PvP 집결원 ✅; 단독 행군 ✅; 경기장 / 토벌 ✅
   원정 스킬 3개 모두 방어, 7세대까지 보병 보너스 최고. 방어형 부속품: 같은 세대 최고의 보병 방어 대장. 집결원 스킬은 PvP에서만 유용.
 아이바 — 7세대, 기병, SSR, 전투형
   자이언트 베어 사냥 집결 대장 ✅; 자이언트 베어 사냥 집결원 ✅; PvP 집결 대장 ✅; 방어 대장 ⚠️; PvP 집결원 ✅; 단독 행군 ✅; 경기장 / 토벌 ✅
@@ -836,6 +849,15 @@ n
 루나 — 8세대, 궁병, SSR, 전투형
   자이언트 베어 사냥 집결 대장 ✅; 자이언트 베어 사냥 집결원 ✅; PvP 집결 대장 ✅; 방어 대장 ⚠️; PvP 집결원 ✅; 단독 행군 ✅; 경기장 / 토벌 ✅
   집결원 스킬: 집결 전체 공격력 +25%. 궁병이 매 공격 +50% 피해, 항상 적용. 공격형 부속품: 자이언트 베어 사냥 궁병 대장 1순위.
+로트 — 9세대, 보병, SSR, 전투형
+  자이언트 베어 사냥 집결 대장 ⚠️; 자이언트 베어 사냥 집결원 ❌; PvP 집결 대장 ✅; 방어 대장 ✅; PvP 집결원 ✅; 단독 행군 ✅; 경기장 / 토벌 ✅
+  전체 받는 피해 −25%. 보병이 공격하면 공격력 +15%, 적이 받는 피해 +15%. 파괴력 +25%. 방어형 부속품: 보병 방어 대장. 집결원으로는 PvP에서만 유용하고 자이언트 베어 사냥에는 쓸모없어요. 스킬과 테스터의 미리보기 기준이며, 아직 직접 시험하지 않았어요.
+바야르 — 9세대, 기병, SSR, 전투형
+  자이언트 베어 사냥 집결 대장 ⚠️; 자이언트 베어 사냥 집결원 ❌; PvP 집결 대장 ✅; 방어 대장 ⚠️; PvP 집결원 ✅; 단독 행군 ✅; 경기장 / 토벌 ⚠️
+  적 파괴력 −25%. 2턴마다 1턴 동안 전체 피해 +60%. 적 보병이 받는 피해 +30%. 공격형 부속품: PvP 집결 기병 대장. 자이언트 베어 사냥에서는 여전히 아이바가 앞서요. 집결원으로는 PvP에서만 유용해요. 스킬과 테스터의 미리보기 기준이며, 아직 직접 시험하지 않았어요.
+대야 — 9세대, 궁병, SSR, 전투형
+  자이언트 베어 사냥 집결 대장 ❌; PvP 집결 대장 ⚠️; 방어 대장 ✅; 단독 행군 ✅; 경기장 / 토벌 ✅
+  공격력 +25% (항상), 확률로 적의 피해와 공격력을 낮춰요. 방어형 부속품: 궁병 방어 대장이고 경기장에서도 좋아요. 자이언트 베어 사냥용은 아니에요: 루나가 앞서요. 스킬과 테스터의 미리보기 기준이며, 아직 직접 시험하지 않았어요.
 
 ### GUIDE #kvk — KvK 준비 및 전투 가이드
 🗓️ KvK 일정
@@ -1604,7 +1626,7 @@ R4와 각 군단 책임자는 강한 플레이어가 지휘관으로 임명되�
 에드윈: 거래: 거래 → 50 거장의 원고 (best); 괜찮아 → 30 거장의 원고
 생존자: 고아원에 빵과 약이 필요해요: 물자 기부 → 50 거장의 원고 (best); 떠나기 → 30 거장의 원고
 고든 / Aena: 요리 시작: 완벽 → 50 거장의 원고 (best); 승리 → 40 거장의 원고; 실패 → 30 거장의 원고
-베라 / 판 / Guinevere / Wilson: 요리 시작: 완벽 → 5 Silver Goblet (best); 승리 → 3 Silver Goblet; 실패 → 1 Silver Goblet
+베라 / 판 / 기네 / 윌슨: 요리 시작: 완벽 → 5 Silver Goblet (best); 승리 → 3 Silver Goblet; 실패 → 1 Silver Goblet
 퀸: 특수 자물쇠: 부수고 열기 → 150 거장의 원고; 해제하기 → 200 거장의 원고 (best)
 다친 사자: 먹이 주기 → 50 거장의 원고 (best); 떠나기 → 30 거장의 원고
 바이킹 약탈자: 도적 쫓아내기 → 50 거장의 원고 (best); 돌아가기 → 30 거장의 원고
@@ -1612,7 +1634,7 @@ R4와 각 군단 책임자는 강한 플레이어가 지휘관으로 임명되�
 운송대 대장: 제값 내기 → 100 거장의 원고 (best); 흥정하기 → 70 거장의 원고
 리틀 페라: 뭔가 재밌는 일 있어?: 오늘의 운세 봐줘 → 30 거장의 원고; 아레나 챔피언십 들어봤어? → 30 거장의 원고; 와서 좀 도와줘. 할 일이 있어. → 50 거장의 원고 (best)
 생존자: 좀 도와주세요: 도와주기 → 50 거장의 원고 (best); 계속 가기 → 30 거장의 원고
-판 / 로만 / Guinevere: 낚시: 끌어올리기 수심, 물고기 10마리 → 150 거장의 원고 (best); 끌어올리기 수심, 물고기 5마리 → 100 거장의 원고; 끌어올리기 수심, 물고기 1마리 → 70 거장의 원고
+판 / 로만 / 기네: 낚시: 끌어올리기 수심, 물고기 10마리 → 150 거장의 원고 (best); 끌어올리기 수심, 물고기 5마리 → 100 거장의 원고; 끌어올리기 수심, 물고기 1마리 → 70 거장의 원고
 마린: 낚시: 아무 수심, 물고기 10마리 → 100 거장의 원고 (best); 아무 수심, 물고기 5마리 → 70 거장의 원고; 아무 수심, 물고기 1마리 → 50 거장의 원고
 바이킹 영웅: 덤벼, 붙어보자! → 100 거장의 원고 (best); 곧장 덤비기 → 70 거장의 원고
 생존자: 이게 계속 날 따라와요: 끼어들기 → 50 거장의 원고 (best); 주의 돌리기 → 40 거장의 원고; 떠나기 → 30 거장의 원고
@@ -1628,27 +1650,27 @@ Long Fei: 정신 좀 차리게 해주지. → Long Fei 승리, 30 거장의 원�
 전방에 체사레 진영: 정면으로 맞서기. → 100 거장의 원고 (best); 다른 방법 찾기. → 70 거장의 원고
 기병: 식량 나누기 → 50 거장의 원고 (best); 다른 부대 이야기 꺼내기. → 30 거장의 원고
 리틀 페라: 구매 → 50 거장의 원고 (best); 거절. → 30 거장의 원고 ?
-Cassia: 그래서, 옐로스톤 전장으로 돌아가는 거군... → 1 거장 배지 (Cassia); 이번엔 다를지도 몰라. → 1 거장 배지 (Cassia)
-Cassia (2): 정면 공격 개시 → 1 거장 배지 (Cassia); 지원군 요청하기. → 1 거장 배지 (Cassia)
+카스티야: 그래서, 옐로스톤 전장으로 돌아가는 거군... → 1 거장 배지 (카스티야); 이번엔 다를지도 몰라. → 1 거장 배지 (카스티야)
+카스티야 (2): 정면 공격 개시 → 1 거장 배지 (카스티야); 지원군 요청하기. → 1 거장 배지 (카스티야)
 바이킹 약탈자: 압박하기: 압박하기. → 30 거장의 원고; 직접 알아내. → 50 거장의 원고 (best)
 베라: 자원 거래: 자원 거래. → 5 거장 배지 (베라) (best); 거래 안 함. → 3 거장 배지 (베라)
-Cassia: 전리품 정리: 전리품 정리 → 5 거장 배지 (Cassia) (best); 넘기기 → 3 거장 배지 (Cassia)
-Cassia: 거래: 거래 → 5 거장 배지 (Cassia) (best); 괜찮아 → 3 거장 배지 (Cassia)
+카스티야: 전리품 정리: 전리품 정리 → 5 거장 배지 (카스티야) (best); 넘기기 → 3 거장 배지 (카스티야)
+카스티야: 거래: 거래 → 5 거장 배지 (카스티야) (best); 괜찮아 → 3 거장 배지 (카스티야)
 장교: 레인저 퀸(이)라고 신분 밝히기 → 50 거장의 원고 (best); 다른 길로 돌아가기 → 30 거장의 원고
 체사레 병사: 더 조사하기 → 30 거장의 원고; 이동하기 → 50 거장의 원고 (best)
 수상한 상단: 상인 조사하기 → 30 거장의 원고; 내버려두기 → 50 거장의 원고 (best)
-Wilson: 첫 만남: Wilson 믿기 → 50 거장의 원고 (best); 의심 유지하기 → 30 거장의 원고
-바이킹 약탈자 무리: 무시하고 Guinevere에게 집중 → 50 거장의 원고 (best); 돕자. 보고만 있을 순 없어 → 30 거장의 원고
+윌슨: 첫 만남: 윌슨 믿기 → 50 거장의 원고 (best); 의심 유지하기 → 30 거장의 원고
+바이킹 약탈자 무리: 무시하고 기네에게 집중 → 50 거장의 원고 (best); 돕자. 보고만 있을 순 없어 → 30 거장의 원고
 용병: 성검: 용병 고용 → 30 거장의 원고; 돌아가서 다이애나 초대하기 → 30 거장의 원고; 다른 사람은 필요 없어 → 50 거장의 원고 (best)
-Grid & Wilson: 그녀를 믿기 → 50 거장의 원고 (best); 그녀를 의심하기 → 30 거장의 원고
+Grid & 윌슨: 그녀를 믿기 → 50 거장의 원고 (best); 그녀를 의심하기 → 30 거장의 원고
 재난 피해자: 도와주기 → 30 거장의 원고; 관여하지 않기 → 50 거장의 원고 (best)
 조이: 조사 돕기 → 30 거장의 원고; 성검 쟁탈에 집중 → 50 거장의 원고 (best)
 상자 섞기: 시작: [엘리트] – [실버] – [실버] → 결과: [엘리트] – [실버] – [실버]; 시작: [실버] – [엘리트] – [실버] → 결과: [실버] – [엘리트] – [실버]; 시작: [실버] – [엘리트] – [실버] → 결과: [실버] – [실버] – [엘리트]; 시작: [실버] – [실버] – [엘리트] → 결과: [엘리트] – [실버] – [실버]
-Wilson: 질문: Grid 추궁하기 → 30 거장의 원고; 스스로 생각하기 → 50 거장의 원고 (best)
-Guinevere: 도움: 정리 돕기 → 5 거장 배지 (Guinevere) (best); 넘기기 → 3 거장 배지 (Guinevere)
-Guinevere: 자원 거래: 자원 거래 → 150 거장의 원고 (best); 괜찮아 → 100 거장의 원고
-Wilson: 자원 거래: 자원 거래 → 5 거장 배지 (Wilson) (best); 괜찮아 → 3 거장 배지 (Wilson)
-Wilson: 전리품 정리: 전리품 정리 돕기. → 150 거장의 원고 (best); 넘기기 → 100 거장의 원고
+윌슨: 질문: Grid 추궁하기 → 30 거장의 원고; 스스로 생각하기 → 50 거장의 원고 (best)
+기네: 도움: 정리 돕기 → 5 거장 배지 (기네) (best); 넘기기 → 3 거장 배지 (기네)
+기네: 자원 거래: 자원 거래 → 150 거장의 원고 (best); 괜찮아 → 100 거장의 원고
+윌슨: 자원 거래: 자원 거래 → 5 거장 배지 (윌슨) (best); 괜찮아 → 3 거장 배지 (윌슨)
+윌슨: 전리품 정리: 전리품 정리 돕기. → 150 거장의 원고 (best); 넘기기 → 100 거장의 원고
 Aena: 음식 구매: 에드윈에게서 음식 사기 → 30 거장의 원고 + 1 거장 배지 (Aena); 음식 나누기 → 50 거장의 원고 + 1 거장 배지 (Aena) (best)
 Aena: 한번 해보기: 한번 해보기 → 30 거장의 원고 + 1 거장 배지 (Aena); 할 일이 있어서. → 50 거장의 원고 + 1 거장 배지 (Aena) (best)
 Isnor: 한번 해보기: 한번 해보기 → 30 거장의 원고 + 1 거장 배지 (Isnor); 사양할게 → 50 거장의 원고 + 1 거장 배지 (Isnor) (best)
@@ -1720,7 +1742,8 @@ iPhone / iPad: notifications only work from the app added to the Home Screen (Sa
 🔔 Reminders at the top of the site list the pushes received in the last 24 hours.
 If notifications don't come: open "🔧 Notifications not coming?" under the notifications line in the ⏰ panel. Common causes: blocked for this site/app (allow it in phone Settings → Notifications → NXS, or on a computer in the browser's site settings / on a Mac in System Settings → Notifications → the NXS app); the permission reset after a system or browser update or reinstall; Focus / Do Not Disturb / Low Power Mode; Android battery saving. Last resort: remove the app, add it again and tap Allow.
 🧮 Rally calculator (bear-calculator.html, rebuilt 2026-12-10 from a member's spreadsheet): one page with two tabs — 🐻 Bear Hunt and 🪓 Viking Vengeance (…#bear / …#viking open one directly). You type your troops (infantry, cavalry, archers by tier), your squad size without heroes (what one hero adds is filled in: 13,470 for a level 80 hero — changeable in ⚙️ Fine tuning for lower heroes), pick the Deployment Capacity Boost item you use (none / +10% / +20%) and tick the Marshal position (+3,750 to every squad) if you hold it, pick the level of Valora's Savage Advantage (own squad in Bear Hunt +3,000 / Lv; her rally-size skill is not asked because it does not change the split), and say whether you open a rally and how many more squads you send (− / ＋). It shows one card per squad: the big % of each troop type (what you set in the game) with the troop count under it (− / ＋ sets that squad's hero count), bars with how much of your troops that uses (red = more than you have), ⚙️ Fine tuning (infantry at least, cavalry at least; the most troops in one squad — a button fills in the alliance limit. The shares are of the full squad size, so with a limit set the % on the cards is smaller, e.g. 3% becomes 2%) and 📋 Copy (one line per squad, each troop type as % and count); 🔗 next to the two tabs copies the link to the tab that is open. Bear Hunt — if you open a rally yourself you pick how your own rally is filled: "Same as the others" (it is one more squad in the equal split, and the limit on troops per squad caps it too), "My own ratio" (you type infantry : cavalry : archers — there is no default, people look up the ratio they want themselves; your rally is filled first at that ratio and its full size — your own rally has no join limit — and what is left is shared over the rallies you join by the same rule), or "1 infantry only" (you open the rally with 1 infantry and all your troops go to the rallies you join). Bear Hunt: archers are shared evenly over all squads, infantry stays at a small share (default 3%), cavalry fills the rest. Viking Vengeance: no archers; infantry (at most 60% by default) and cavalry shared evenly; the Alliance HQ squad has its own limit and is not counted in the bars: only waves 10 and 20 attack the HQ, the rest of the time the squads are in other members' cities. Shares are rounded up to whole percent on purpose (the game only takes whole percents), so a total can come out slightly above what you own — the last squad is then a little short. Saved on the device only. It is in all 12 languages of the site (the box at its top switches); linked at the top of the Bear Hunt and Viking Vengeance guides (🧮 Rally calculator), in the ⏰ reminders list next to both events and in the 📅 This week rows. The old calculator (sliders, auto split, generation presets) is gone.
-🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists eight reports (not official), most of them worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies, 🦸 Heroes, 🧬 Heroes across generations (since 2026-12-29, from tests and guide videos: Gen 1–9 — a decision tree for who to build, who holds each seat in each generation, how long each hero is used, who goes with whom and who comes back, heroes often compared, how many stars, Widgets, a card per hero, skills that work differently from their text; Gen 9 untested), 🎓 Masters. Each opens as a page of the site, like a guide, in the language the site is in.
+🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists five reports (not official), worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies. Each opens as a page of the site, like a guide, in the language the site is in. Heroes and Masters moved to 🌱 Growth Guides on 2026-12-30.
+🦸 Heroes page (🌱 Growth Guides → 🦸 Heroes, one page with tabs): 🃏 Hero Cards (Gen 1–9, one card per hero: what it is good for, Widget, where the shards come from, how far to raise, in which generations it is used), 🧬 Compare generations (decision tree, who holds each seat in each generation, how long each hero is used, who goes with whom, heroes often compared, stars, Widgets, skills that work differently from their text; below it a head-to-head comparison of Gen 1–4 with a tool to compare two heroes), 🤝 Joiners (garrison joiners, who is useful as a joiner), 🎯 F2P path. 🎓 Masters page (same menu, two tabs): 📘 Guide (unlocking, order, how far to raise which skill first) and 🔬 Values & costs (our report).
 Top-right buttons (installed app): 🔗 copy the link of this page (briefly shows ✓ when copied), ↻ refresh to the newest version, ☾ / ☀ dark / light mode. 🐦 brings Little Sparrow back if it was turned off.
 🗺️ When an announcement carries a ⚔️ Swordland battle table and the Swordland map picture, the map is drawn with a box at each building of the FIRST phase that has people of its own (normally ① Royal Stables, ② Bell Tower and ③ the two Sanctums — "near home" is the left one by our blue Safe Zone, "near enemy" the right one) listing its Attacker / Defenders / Joiners; the four Abbeys can also be given one by one — table target "4-1" … "4-4" puts a box at the Abbey marked 4.1 … 4.4 on the map (a plain "4" stays one shared Abbey box); rows that only say "Same as above" (④ Abbeys), the later phases (⑤ ⑥ ⑦) and "Stay behind" are not on the map — they are read in the table; it is in the reader's language, the name picked in 🙋 is highlighted in orange, and tapping the map zooms it. Movement arrows are not drawn. 📢 Each announcement has "🔗 Copy link" next to its date: the link (…/#a/…) opens the site straight on that announcement, scrolled to it, in the reader's own language, and it stays on it (no auto-switch) until the reader picks another; if that announcement was deleted or has expired, the link just opens the home page. 📢 Announcements switch to the next one by themselves after a few seconds; ⏸ Stay here (next to the date) stops that on this device, ▶ Auto-switch turns it back on (swipe and tabs still work). A battle table inside an announcement shows in the reader's language (all 12 — buildings, phases, tasks and reminders; player names stay as written); the picture with it stays in English. "🙋 Who are you?" above the table: pick your name and only the buildings (Tri-Alliance: your team) you are in stay, plus any card whose note mentions your name (e.g. the 🔥 Tanks text "ELR and Sparrow are scouting…" stays for ELR and Sparrow — 2026-12-13); a Swordland building with no name assigned to it, and a Tri-Alliance team with no names at all, also stay for everyone (they concern the whole alliance); a Swordland building marked "All" stays for everyone, and one that only says "Same as above" stays for the people named in the building above it; "Show everyone" (or the 👀 Show everyone button next to the menu) shows all again.
 🔒 Link-only announcements: they open only with their link (members) — officers logged in to the officer page see them on the board anyway. Once opened, one stays on that device (browser or app) on every visit until the officers delete it or it expires.

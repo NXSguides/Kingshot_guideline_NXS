@@ -61,6 +61,7 @@ ${PUBLIC.map(([id]) => sec(id)).join("\n")}
       for (const l in add) tb[l] = deep(tb.en, add[l]); } };
   const q = new URLSearchParams(location.search);
   if (q.get("embed")) document.documentElement.classList.add("embed");
+  window.RESEARCH_PART = q.get("part") || "";   // 🦸 only: which half of the report (cmp / join)
   const rep = PUBLIC.find((p) => p[0] === q.get("r")) || PUBLIC[0];
   let lang = q.get("lang") || ""; if (!LANGS[lang]) { try { lang = localStorage.getItem("ks-lang") || ""; } catch (e) {} } if (!LANGS[lang]) lang = "en";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

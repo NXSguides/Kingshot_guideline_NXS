@@ -39,7 +39,7 @@ P2W: อมาดีอุส หรือ เฮลก้า / จาเบล 
 เก็บเสบียงการผจญภัยไว้ใช้กับแพนและโรมันในดินแดนสาบสูญเมื่อค้นพบแล้ว
 เมื่อค่าความสัมพันธ์ถึง 1,000 มาสเตอร์จะตั้งถิ่นฐานในเมือง
 ลำดับสำหรับสายฟรีและสายเติมน้อย
-แพน ➔ วาโลร่า ➔ โรมัน
+แพน ➔ วาโลร่า ➔ วิลสัน ➔ โรมัน
 1. แพน — มาสเตอร์สายเศรษฐกิจ (สำคัญที่สุด)
 อัปแพนถึง เลเวล 60
 ความสามารถ: ได้หีบกองหนุน 5 ทุกการเก็บรวบรวม 120 นาที (สูงสุดวันละ 30) — ทรูโกลด์ เพชร และเร่งสปีดฟรี
@@ -51,16 +51,29 @@ P2W: อมาดีอุส หรือ เฮลก้า / จาเบล 
 ทักษะ 2 ผู้นำตัวอย่าง: XP การพัฒนา x100 เพิ่ม 5 ต่อล่าหมี
 ทักษะ 3 ความหลงไหลในอาวุธ: ค้อนตีเหล็กเพิ่ม 5 ต่อล่าหมี
 🔗 รายละเอียด: https://kingshotoptimizer.com/masters/valora/
-3. โรมัน — พาสซีฟอารีน่า
+3. วิลสัน — รางวัลกิจกรรมพันธมิตร
+ไม่มีทักษะต่อสู้ แต่เพิ่มรางวัลจากกิจกรรมที่คุณเล่นอยู่แล้ว และกฎหมายการค้าลดราคาในร้านค้า (5% → 15%)
+ทักษะส่วนใหญ่ให้ขั้นรางวัลเพิ่มขั้นที่ 2 ที่ Lv. 6 และขั้นที่ 3 ที่ Lv. 10
+4. โรมัน — พาสซีฟอารีน่า
 แค่ปลดล็อก (ค่าความสัมพันธ์ 1,000): พรสวรรค์ของเขามีโอกาส 50% ได้หีบดาวเด่นแห่งอารีน่าเพิ่มหลังแข่งอารีน่าทุกครั้งอยู่แล้ว (ชิ้นส่วนฮีโร่ และค้อนตีเหล็ก) ต้องอัปถึงเลเวลสูงสุดจึงจะได้ 3 หีบ 100% ช่วงแรกไม่ต้องลงตรามาสเตอร์เยอะ
 🔗 รายละเอียด: https://kingshotoptimizer.com/masters/roman/
+อัปถึงไหนก่อน (สายฟรีและสายเติมน้อย)
+มาสเตอร์ | ทักษะ | เป้าหมายแรก
+แพน | ผู้ฝึกเหยี่ยว · วิธีการและหนทาง | Lv. 4
+วาโลร่า | ความหลงไหลในอาวุธ · ผู้นำตัวอย่าง | Lv. 3
+วิลสัน | ปรมาจารย์การระดมพล · การประชาสัมพันธ์ช่วงชิงอำนาจ | Lv. 6
+วิลสัน | ค่าหัวไวกิ้ง | Lv. 3–4
+โรมัน | ดื่มด่ำกับชัยชนะ · ขวัญใจมหาชน | Lv. 3
+กวินนี่ | ลงแรงครึ่งเดียวได้ผลสองเท่า | Lv. 7
+จากวิดีโอและเว็บไกด์ หลังจากนั้นอัปแพนและวาโลร่าให้จบ เพราะถูกที่สุด ส่วนคาสเซียแพงกว่ามาก เหมาะกับคนที่นำระดมพลหรือป้องกัน
 ลำดับสำหรับสายเติมหนักและผู้นำทีมระดมพล
-วาโลร่า ➔ โรมัน ➔ แพน
+วาโลร่า ➔ คาสเซีย ➔ โรมัน ➔ แพน
 วาโลร่า: อัป ความได้เปรียบอันดุร้าย และ ระบำแห่งการล่า ให้เต็ม เพื่อคะแนนอันดับสูง
 ระบำแห่งการล่า (ทักษะ 1): เมื่อเปิดระดมพลหมีคลั่ง ความจุของทั้งระดมพล +30,000 ต่อเลเวล (Lv.10: +300,000) ทำให้ทหารของสมาชิกเข้าร่วมได้มากขึ้น
 ความได้เปรียบอันดุร้าย (ทักษะ 4): ความจุทีมของตัวเองเมื่อเข้าร่วมล่าหมี +3,000 ต่อเลเวล (Lv.10: +30,000)
+คาสเซีย: คนเดียวที่ทักษะใช้ได้ในทุกการรบที่คุณนำ อัปหน่วยจู่โจมและคำสั่งเรียกระดมกำลังถึง Lv. 5–10 ก่อน หลังจากนั้นแพงมาก
 โรมัน: ผู้ฝึกสอนแห่งแชมป์ และ ปรารถนาหนึ่งเดียว (พลังโจมตีและพลังชีวิตในการต่อสู้อารีน่า +20%), ดื่มด่ำกับชัยชนะ (รางวัลเหรียญอารีน่ารายวัน/รายสัปดาห์ +50%), ขวัญใจมหาชน (สินค้าเพิ่ม 3 ชิ้นในอารีน่า ลด 50%)
-แพน: อัปเป็นอันดับสองเพื่อทรูโกลด์แบบพาสซีฟ
+แพน: เพื่อทรูโกลด์แบบพาสซีฟ
 ℹ️ ทักษะ 1 ระบำแห่งการล่า เพิ่มความจุของทั้งระดมพลที่คุณเปิด ส่วนทักษะ 4 ความได้เปรียบอันดุร้าย เพิ่มแค่ทีมของตัวเอง ความจุรวมของระดมพลยังขึ้นกับคนที่เปิดระดมพล
 💬 การเดินทางอาณาจักร: รางวัลถาม-ตอบ
 รายการด้านล่างรวบรวมจากเว็บไซต์ด้านบน เมื่อเจอเหตุการณ์ ให้ดูจากสีและเนื้อหา: เลือกสีหรือตัวละคร / คำสำคัญ แล้วแตะที่เหตุการณ์เพื่อดูตัวเลือกที่ดีที่สุด (✅)
@@ -265,6 +278,7 @@ XP VIPลดราคา
 🐻 ล่าหมี — พุ่งทะลวงคลั่งและคำรามไม่หวาดหวั่นใช้ได้ในทีมระดมพลที่คุณเริ่มเอง เมื่อเข้าร่วมของคนอื่น ให้ส่งทหาร 90,000 เท่าเดิม
 👑 ทีมระดมพล: นับเฉพาะ⚔️ ทักษะสัตว์เลี้ยงของผู้เริ่มระดมพลเท่านั้น ยกเว้นคำรามไม่หวาดหวั่น: ตอนเข้าร่วมก็ส่งทหารได้มากขึ้น
 🛡️ คุ้มกัน: นับเฉพาะสัตว์เลี้ยงของผู้ป้องกันที่แข็งแกร่งที่สุด (คำตอบจากฝ่ายสนับสนุน Kingshot ที่วิดีโอเล่าต่อ เรายังไม่ได้ทดสอบ)
+🔱 สงครามสามพันธมิตร: สกิลที่เพิ่มค่าของเราหรือลดค่าของศัตรูใช้ได้ ส่วนทหารเพิ่ม ความเร็วเดินทัพ และความจุระดมพลใช้ไม่ได้ (จากวิดีโอ)
 📈 ควรอัปถึงเลเวลไหน
 รวบรวมจากวิดีโอไกด์ เหมาะกับคนที่เติมน้อย สองรูปด้านล่างคือลำดับหลังทักษะ Lv.4
 สัตว์เลี้ยงทุกตัว ค่อย ๆ อัปถึง Lv.40 (ทักษะ Lv.4) ถึงตรงนี้ยังไม่ต้องใช้เหรียญเลื่อนขั้น
@@ -663,7 +677,7 @@ n
 ฮีโร่ล่าหมีที่ยอดเยี่ยม; แทนที่ เพตรา
 ชาร์ลส: โดยทั่วไปข้ามได้อย่างสบายใจ
 เส้นทางรูเล็ต F2P แบบง่าย
-โซอี้ ➜ เพตรา ➜ โรซา ➜ หลงเฟย ➜ โซเฟีย ➜ วีและวู
+โซอี้ ➜ เพตรา ➜ โรซา ➜ หลงเฟย ➜ โซเฟีย ➜ วีและวู ➜ ดิเอโก ➜ บายาร์
 ลำดับความสำคัญเศษชิ้นส่วนในตำนาน
 เพตรา ➜ หยาง ➜ เอวา
 หลักการทั่วไป
@@ -672,9 +686,8 @@ n
 ผู้เล่นสาย F2P: เน้นไปที่ โซอี้ (แทงค์ทหารราบ), จาเบล (ทหารม้า) และ เพตรา (ทหารม้าสายโจมตี) จากรูเล็ตฮีโร่
 ผู้เล่นสายจ่าย: จัดลำดับความสำคัญให้ อมาดีอุส (VIP 7 ขึ้นไป) และ ฮิลเดอร์ เพื่อผลลัพธ์สูงสุด
 
-### GUIDE #hero-cards — การ์ดฮีโร่ (Gen 1–8)
+### GUIDE #hero-cards — การ์ดฮีโร่ (Gen 1–9)
 การ์ดหนึ่งใบต่อฮีโร่: ใครเหมาะกับอะไร ใช้ตัวกรองหา เช่น ผู้เข้าร่วมที่ดีที่สุดสำหรับ ล่าหมี ถึง Gen 3 คะแนนส่วนใหญ่มาจากแชต "Heroes Guide" ในเกม ตั้งแต่ Gen 4 ดูจากสกิล ประเภทอุปกรณ์เสริม และรายการของผู้ทดสอบ
-[parent] f2p-heroes
 โอลีฟ — Gen 1, พลธนู, R, สายพัฒนา
   หัวหน้าทีมระดมพล ล่าหมี ❌; ผู้เข้าร่วม ล่าหมี ❌; หัวหน้าทีมระดมพล PvP ❌; หัวหน้าป้องกัน ❌; ผู้เข้าร่วม PvP ❌; เดินทัพเดี่ยว ❌; อารีน่า / การพิชิต ✅
   ฮีโร่สายพัฒนา: เพิ่มการผลิตและการเก็บ ขนมปัง ดาเมจวงกว้างช่วยในการพิชิตได้ — แต่แค่สัปดาห์แรกของอาณาจักรใหม่ ตกยุคเร็วในการต่อสู้ แต่โบนัสเศรษฐกิจอยู่ยาว
@@ -728,7 +741,7 @@ n
   ทหารม้าช่วงแรกที่ทุกคนรัก และฮีโร่ระดับตำนาน F2P ตัวจริงตัวเดียวใน Gen 1 ทหารม้าช่วงแรกที่ดีที่สุด ทั้งสาย F2P และสายเติม เก่งมากในการป้องกันฐาน และนำบุกได้ใน Gen 1 ด้วย ดาเมจวงกว้างแรงในการพิชิตและอารีน่าช่วงแรก
   "เธอไม่ได้โกง แค่ลงสนามก่อนใครเท่านั้นเอง"
 ซอล — Gen 1, พลธนู, SSR, สายพัฒนา
-  หัวหน้าทีมระดมพล ล่าหมี ★★★★ (4-5); ผู้เข้าร่วม ล่าหมี ❌; หัวหน้าทีมระดมพล PvP ❌; หัวหน้าป้องกัน ✅; ผู้เข้าร่วม PvP ✅; เดินทัพเดี่ยว ✅; อารีน่า / การพิชิต ★★★ (3/5)
+  หัวหน้าทีมระดมพล ล่าหมี ★★★★ (4-5); ผู้เข้าร่วม ล่าหมี ❌; หัวหน้าทีมระดมพล PvP ⚠️; หัวหน้าป้องกัน ✅; ผู้เข้าร่วม PvP ✅; เดินทัพเดี่ยว ✅; อารีน่า / การพิชิต ★★★ (3/5)
   ฮีโร่สายพัฒนาที่ค่อนข้างเป็นมิตรกับ F2P: ลดเวลาและค่าใช้จ่าย การสร้าง ธนูเริ่มต้นที่ดีที่สุดสำหรับการออกเดินทาง แต่ F2P ไม่มีเวลาปั้นเต็มด้วยเพชร ผู้เข้าร่วมสกิลผสมที่ดี ท็อปเทียร์ในการพิชิตและอารีน่า Gen 1; ถูกแซงใน Gen 2 แล้วกลับมาใช้ใน Gen 4–6 เมื่อเมตา 60/40 เริ่มใช้ได้
   "ทั้งที่ไม่น่าเป็นไปได้ เขากลับส่งทุกโปรเจกต์ตรงเวลาและไม่เกินงบ"
 อมาดีอุส — Gen 1, ทหารราบ, SSR, สายต่อสู้
@@ -747,7 +760,7 @@ n
   หัวหน้าทีมระดมพล ล่าหมี ❌; ผู้เข้าร่วม ล่าหมี ⚠️; หัวหน้าทีมระดมพล PvP ⚠️; หัวหน้าป้องกัน ✅; ผู้เข้าร่วม PvP ✅; เดินทัพเดี่ยว ✅; อารีน่า / การพิชิต ✅
   ทหารม้าสายป้องกัน: ดีกว่า จาเบล นิดหน่อยในบทหัวหน้าป้องกัน (อุปกรณ์เสริม สายป้องกัน) แต่ปั้นยากกว่ามาก สกิลการออกเดินทางแน่นสำหรับเดินทัพเดี่ยว PvP (ค่าจริง 25% ทุกสกิล) ผู้เข้าร่วม ล่าหมี พอใช้ได้ — แค่อย่าให้เธอแย่งที่ฮีโร่ที่ดีกว่า ฮีโร่อารีน่าสุดยอด จนกระทั่งเปลี่ยนเป็นค่าสถานะป้องกันใน Gen 3
 มาร์ลิน — Gen 2, พลธนู, SSR, สายต่อสู้
-  หัวหน้าทีมระดมพล ล่าหมี ✅; หัวหน้าทีมระดมพล PvP ✅; หัวหน้าป้องกัน ❌; เดินทัพเดี่ยว ✅; อารีน่า / การพิชิต ✅
+  หัวหน้าทีมระดมพล ล่าหมี ✅; หัวหน้าทีมระดมพล PvP ✅; หัวหน้าป้องกัน ⚠️; เดินทัพเดี่ยว ✅; อารีน่า / การพิชิต ✅
   ธนูนำระดมพลบุกตัวจริงตัวแรก เปลี่ยนมาใช้เขาแล้วคะแนน ล่าหมี จะขึ้นชัดเจน ตัวทำดาเมจวงกว้างและคุมฝูงชนชั้นยอดในอารีน่าและการพิชิต
   "มาร์ลินเล็งแม่นเกินคาด ถ้าดูจากปริมาณเหล้ารัมที่เขาพกมา"
 เพตรา — Gen 3, ทหารม้า, SSR, สายต่อสู้
@@ -787,7 +800,7 @@ n
   หัวหน้าทีมระดมพล ล่าหมี ✅; ผู้เข้าร่วม ล่าหมี ⚠️; หัวหน้าทีมระดมพล PvP ✅; หัวหน้าป้องกัน ⚠️; ผู้เข้าร่วม PvP ⚠️; เดินทัพเดี่ยว ✅; อารีน่า / การพิชิต ✅
   สกิลสำรวจทั้งสามเน้นดาเมจ สกิลผู้เข้าร่วม: ทั้งทีมได้ตีเพิ่มหนึ่งครั้งทุก 4 เทิร์น อุปกรณ์เสริมสายโจมตี: หัวหน้าระดมพลพลธนูสำหรับ ล่าหมี และ PvP
 ชาร์ลส — Gen 7, ทหารราบ, SSR, สายต่อสู้
-  หัวหน้าทีมระดมพล ล่าหมี ❌; ผู้เข้าร่วม ล่าหมี ❌; หัวหน้าทีมระดมพล PvP ❌; หัวหน้าป้องกัน ✅; ผู้เข้าร่วม PvP ✅; เดินทัพเดี่ยว ✅; อารีน่า / การพิชิต ✅
+  หัวหน้าทีมระดมพล ล่าหมี ❌; ผู้เข้าร่วม ล่าหมี ❌; หัวหน้าทีมระดมพล PvP ⚠️; หัวหน้าป้องกัน ✅; ผู้เข้าร่วม PvP ✅; เดินทัพเดี่ยว ✅; อารีน่า / การพิชิต ✅
   สกิลสำรวจทั้งสามเป็นสายป้องกัน โบนัสทหารราบสูงสุดจนถึง Gen 7 อุปกรณ์เสริมสายป้องกัน: หัวหน้าป้องกันทหารราบที่ดีที่สุดในรุ่น สกิลผู้เข้าร่วมใช้ได้แค่ใน PvP
 เอวา — Gen 7, ทหารม้า, SSR, สายต่อสู้
   หัวหน้าทีมระดมพล ล่าหมี ✅; ผู้เข้าร่วม ล่าหมี ✅; หัวหน้าทีมระดมพล PvP ✅; หัวหน้าป้องกัน ⚠️; ผู้เข้าร่วม PvP ✅; เดินทัพเดี่ยว ✅; อารีน่า / การพิชิต ✅
@@ -804,6 +817,15 @@ n
 ลูน่า — Gen 8, พลธนู, SSR, สายต่อสู้
   หัวหน้าทีมระดมพล ล่าหมี ✅; ผู้เข้าร่วม ล่าหมี ✅; หัวหน้าทีมระดมพล PvP ✅; หัวหน้าป้องกัน ⚠️; ผู้เข้าร่วม PvP ✅; เดินทัพเดี่ยว ✅; อารีน่า / การพิชิต ✅
   สกิลผู้เข้าร่วม: ทั้งทีมได้พลังโจมตี +25% พลธนูของเธอทำดาเมจ +50% ทุกครั้งที่ตี ตลอด อุปกรณ์เสริมสายโจมตี: หัวหน้าพลธนูอันดับหนึ่งสำหรับ ล่าหมี
+ลอตเต้ — Gen 9, ทหารราบ, SSR, สายต่อสู้
+  หัวหน้าทีมระดมพล ล่าหมี ⚠️; ผู้เข้าร่วม ล่าหมี ❌; หัวหน้าทีมระดมพล PvP ✅; หัวหน้าป้องกัน ✅; ผู้เข้าร่วม PvP ✅; เดินทัพเดี่ยว ✅; อารีน่า / การพิชิต ✅
+  ทั้งกองทัพรับดาเมจ −25% เมื่อทหารราบโจมตี พลังโจมตี +15% และศัตรูรับดาเมจ +15% ความแรงพลัง +25% อุปกรณ์เสริมสายป้องกัน: หัวหน้าป้องกันฝั่งทหารราบ เป็นผู้เข้าร่วมช่วยได้เฉพาะ PvP ไม่ใช่ ล่าหมี จากสกิลและข้อมูลล่วงหน้าของผู้ทดสอบ เรายังไม่ได้ทดสอบเอง
+บายาร์ — Gen 9, ทหารม้า, SSR, สายต่อสู้
+  หัวหน้าทีมระดมพล ล่าหมี ⚠️; ผู้เข้าร่วม ล่าหมี ❌; หัวหน้าทีมระดมพล PvP ✅; หัวหน้าป้องกัน ⚠️; ผู้เข้าร่วม PvP ✅; เดินทัพเดี่ยว ✅; อารีน่า / การพิชิต ⚠️
+  ความแรงพลังศัตรู −25% ทุก 2 เทิร์นทั้งกองทัพทำดาเมจ +60% นาน 1 เทิร์น ทหารราบศัตรูรับดาเมจ +30% อุปกรณ์เสริมสายโจมตี: หัวหน้าทหารม้าในระดมพล PvP ส่วน ล่าหมี เอวา ยังเก่งกว่า เป็นผู้เข้าร่วมช่วยได้เฉพาะ PvP จากสกิลและข้อมูลล่วงหน้าของผู้ทดสอบ เรายังไม่ได้ทดสอบเอง
+เธีย — Gen 9, พลธนู, SSR, สายต่อสู้
+  หัวหน้าทีมระดมพล ล่าหมี ❌; หัวหน้าทีมระดมพล PvP ⚠️; หัวหน้าป้องกัน ✅; เดินทัพเดี่ยว ✅; อารีน่า / การพิชิต ✅
+  พลังโจมตี +25% (ตลอด) และมีโอกาสลดดาเมจกับพลังโจมตีของศัตรู อุปกรณ์เสริมสายป้องกัน: หัวหน้าป้องกันฝั่งธนู และดีในอารีน่า ไม่เหมาะกับ ล่าหมี: ลูน่า ยังเก่งกว่า จากสกิลและข้อมูลล่วงหน้าของผู้ทดสอบ เรายังไม่ได้ทดสอบเอง
 
 ### GUIDE #kvk — คู่มือเตรียมตัวและการต่อสู้ KvK
 🗓️ ไทม์ไลน์ KvK
@@ -1574,7 +1596,7 @@ R4 และผู้ดูแลกองทัพจะดูให้ผู�
 เอ็ดวิน: แลกเปลี่ยน: แลกเปลี่ยน → 50 ตำรามาสเตอร์ (best); ไม่ล่ะ ขอบคุณ → 30 ตำรามาสเตอร์
 ผู้รอดชีวิต: สถานเด็กกำพร้าต้องการขนมปังและยา: บริจาคเสบียง → 50 ตำรามาสเตอร์ (best); จากไป → 30 ตำรามาสเตอร์
 กอร์ดอน / Aena: เริ่มทำอาหาร: สมบูรณ์แบบ → 50 ตำรามาสเตอร์ (best); ชัยชนะ → 40 ตำรามาสเตอร์; ล้มเหลว → 30 ตำรามาสเตอร์
-วาโลร่า / แพน / Guinevere / Wilson: เริ่มทำอาหาร: สมบูรณ์แบบ → 5 Silver Goblet (best); ชัยชนะ → 3 Silver Goblet; ล้มเหลว → 1 Silver Goblet
+วาโลร่า / แพน / กวินนี่ / วิลสัน: เริ่มทำอาหาร: สมบูรณ์แบบ → 5 Silver Goblet (best); ชัยชนะ → 3 Silver Goblet; ล้มเหลว → 1 Silver Goblet
 ควินน์: กุญแจพิเศษ: งัดเปิด → 150 ตำรามาสเตอร์; ปลดกลไก → 200 ตำรามาสเตอร์ (best)
 สิงโตบาดเจ็บ: ให้อาหาร → 50 ตำรามาสเตอร์ (best); จากไป → 30 ตำรามาสเตอร์
 ไวกิ้ง: ไล่โจรไป → 50 ตำรามาสเตอร์ (best); อ้อมไป → 30 ตำรามาสเตอร์
@@ -1582,7 +1604,7 @@ R4 และผู้ดูแลกองทัพจะดูให้ผู�
 หัวหน้าขบวนขนส่ง: จ่ายเต็มราคา → 100 ตำรามาสเตอร์ (best); ต่อราคา → 70 ตำรามาสเตอร์
 เพตรา: มีเรื่องสนุกอะไรเหรอ?: ดูดวงวันนี้ให้หน่อย → 30 ตำรามาสเตอร์; เคยได้ยินเรื่องอารีน่าแชมเปี้ยนชิปไหม? → 30 ตำรามาสเตอร์; มาช่วยหน่อย เรามีงานต้องทำ → 50 ตำรามาสเตอร์ (best)
 ผู้รอดชีวิต: ช่วยฉันหน่อย: ช่วยเหลือ → 50 ตำรามาสเตอร์ (best); ไปต่อ → 30 ตำรามาสเตอร์
-แพน / โรมัน / Guinevere: ตกปลา: ความลึกที่ดึงขึ้น, ปลา 10 ตัว → 150 ตำรามาสเตอร์ (best); ความลึกที่ดึงขึ้น, ปลา 5 ตัว → 100 ตำรามาสเตอร์; ความลึกที่ดึงขึ้น, ปลา 1 ตัว → 70 ตำรามาสเตอร์
+แพน / โรมัน / กวินนี่: ตกปลา: ความลึกที่ดึงขึ้น, ปลา 10 ตัว → 150 ตำรามาสเตอร์ (best); ความลึกที่ดึงขึ้น, ปลา 5 ตัว → 100 ตำรามาสเตอร์; ความลึกที่ดึงขึ้น, ปลา 1 ตัว → 70 ตำรามาสเตอร์
 มาร์ลิน: ตกปลา: ความลึกใดก็ได้, ปลา 10 ตัว → 100 ตำรามาสเตอร์ (best); ความลึกใดก็ได้, ปลา 5 ตัว → 70 ตำรามาสเตอร์; ความลึกใดก็ได้, ปลา 1 ตัว → 50 ตำรามาสเตอร์
 ฮีโร่ไวกิ้ง: มาสิ สู้กับฉัน! → 100 ตำรามาสเตอร์ (best); บุกเข้าไปเลย → 70 ตำรามาสเตอร์
 ผู้รอดชีวิต: ตัวนี้ตามฉันมาตลอดเลย: เข้าไปขวาง → 50 ตำรามาสเตอร์ (best); สร้างสิ่งล่อความสนใจ → 40 ตำรามาสเตอร์; จากไป → 30 ตำรามาสเตอร์
@@ -1598,27 +1620,27 @@ Long Fei: ถึงเวลาทำให้แกได้สติแล้�
 ค่าย ซีซาเรส อยู่ข้างหน้า: เผชิญหน้าตรงๆ → 100 ตำรามาสเตอร์ (best); หาทางอื่น → 70 ตำรามาสเตอร์
 ทหารม้า: แบ่งเสบียงของคุณ → 50 ตำรามาสเตอร์ (best); พูดถึงอีกหน่วยหนึ่ง → 30 ตำรามาสเตอร์
 เพตรา: ซื้อ → 50 ตำรามาสเตอร์ (best); ปฏิเสธ → 30 ตำรามาสเตอร์ ?
-Cassia: งั้นคุณจะกลับไปที่สมรภูมิเยลโลว์สโตนสินะ... → 1 ตรามาสเตอร์ (Cassia); บางทีครั้งนี้อาจจะต่างออกไป → 1 ตรามาสเตอร์ (Cassia)
-Cassia (2): บุกโจมตีตรงๆ → 1 ตรามาสเตอร์ (Cassia); ขอกำลังเสริม → 1 ตรามาสเตอร์ (Cassia)
+คาสเซีย: งั้นคุณจะกลับไปที่สมรภูมิเยลโลว์สโตนสินะ... → 1 ตรามาสเตอร์ (คาสเซีย); บางทีครั้งนี้อาจจะต่างออกไป → 1 ตรามาสเตอร์ (คาสเซีย)
+คาสเซีย (2): บุกโจมตีตรงๆ → 1 ตรามาสเตอร์ (คาสเซีย); ขอกำลังเสริม → 1 ตรามาสเตอร์ (คาสเซีย)
 ไวกิ้ง: กดดัน: กดดันหน่อย → 30 ตำรามาสเตอร์; ไปหาคำตอบเอาเอง → 50 ตำรามาสเตอร์ (best)
 วาโลร่า: แลกทรัพยากร: แลกทรัพยากร → 5 ตรามาสเตอร์ (วาโลร่า) (best); ไม่แลก → 3 ตรามาสเตอร์ (วาโลร่า)
-Cassia: คัดแยกของที่ได้: คัดแยกของที่ได้ → 5 ตรามาสเตอร์ (Cassia) (best); ผ่าน → 3 ตรามาสเตอร์ (Cassia)
-Cassia: แลกเปลี่ยน: แลกเปลี่ยน → 5 ตรามาสเตอร์ (Cassia) (best); ไม่ล่ะ ขอบคุณ → 3 ตรามาสเตอร์ (Cassia)
+คาสเซีย: คัดแยกของที่ได้: คัดแยกของที่ได้ → 5 ตรามาสเตอร์ (คาสเซีย) (best); ผ่าน → 3 ตรามาสเตอร์ (คาสเซีย)
+คาสเซีย: แลกเปลี่ยน: แลกเปลี่ยน → 5 ตรามาสเตอร์ (คาสเซีย) (best); ไม่ล่ะ ขอบคุณ → 3 ตรามาสเตอร์ (คาสเซีย)
 นายทหาร: แนะนำตัวว่าเป็นเรนเจอร์ ควินน์ → 50 ตำรามาสเตอร์ (best); หาทางอ้อมไปทางอื่น → 30 ตำรามาสเตอร์
 ทหาร ซีซาเรส: สืบสวนต่อ → 30 ตำรามาสเตอร์; ไปต่อเลย → 50 ตำรามาสเตอร์ (best)
 ขบวนสินค้าน่าสงสัย: ตรวจสอบพวกพ่อค้า → 30 ตำรามาสเตอร์; ปล่อยพวกเขาไป → 50 ตำรามาสเตอร์ (best)
-Wilson: การพบกันครั้งแรก: เชื่อใจ Wilson → 50 ตำรามาสเตอร์ (best); ยังคงสงสัย → 30 ตำรามาสเตอร์
-กลุ่ม ไวกิ้ง: ช่างมัน มุ่งไปที่ Guinevere → 50 ตำรามาสเตอร์ (best); ไปช่วย จะยืนดูเฉยๆ ไม่ได้ → 30 ตำรามาสเตอร์
+วิลสัน: การพบกันครั้งแรก: เชื่อใจ วิลสัน → 50 ตำรามาสเตอร์ (best); ยังคงสงสัย → 30 ตำรามาสเตอร์
+กลุ่ม ไวกิ้ง: ช่างมัน มุ่งไปที่ กวินนี่ → 50 ตำรามาสเตอร์ (best); ไปช่วย จะยืนดูเฉยๆ ไม่ได้ → 30 ตำรามาสเตอร์
 ทหารรับจ้าง: ดาบศักดิ์สิทธิ์: จ้างทหารรับจ้าง → 30 ตำรามาสเตอร์; กลับไปเชิญ ไดอาน่า → 30 ตำรามาสเตอร์; เราไม่ต้องการใครอีกแล้ว → 50 ตำรามาสเตอร์ (best)
-Grid & Wilson: เชื่อเธอ → 50 ตำรามาสเตอร์ (best); สงสัยเธอ → 30 ตำรามาสเตอร์
+Grid & วิลสัน: เชื่อเธอ → 50 ตำรามาสเตอร์ (best); สงสัยเธอ → 30 ตำรามาสเตอร์
 ผู้ประสบภัย: ยื่นมือช่วย → 30 ตำรามาสเตอร์; ไม่ยุ่งเกี่ยว → 50 ตำรามาสเตอร์ (best)
 โซอี้: ช่วยสืบสวน → 30 ตำรามาสเตอร์; มุ่งไปที่ ศึกดวลดินแดนดาบ → 50 ตำรามาสเตอร์ (best)
 สลับหีบ: เริ่ม: [ระดับสูง] – [เงิน] – [เงิน] → ผลลัพธ์: [ระดับสูง] – [เงิน] – [เงิน]; เริ่ม: [เงิน] – [ระดับสูง] – [เงิน] → ผลลัพธ์: [เงิน] – [ระดับสูง] – [เงิน]; เริ่ม: [เงิน] – [ระดับสูง] – [เงิน] → ผลลัพธ์: [เงิน] – [เงิน] – [ระดับสูง]; เริ่ม: [เงิน] – [เงิน] – [ระดับสูง] → ผลลัพธ์: [ระดับสูง] – [เงิน] – [เงิน]
-Wilson: คำถาม: ซักถาม Grid → 30 ตำรามาสเตอร์; คิดด้วยตัวเอง → 50 ตำรามาสเตอร์ (best)
-Guinevere: ช่วยเหลือ: ช่วยเก็บกวาด → 5 ตรามาสเตอร์ (Guinevere) (best); ผ่าน → 3 ตรามาสเตอร์ (Guinevere)
-Guinevere: แลกทรัพยากร: แลกทรัพยากร → 150 ตำรามาสเตอร์ (best); ไม่ล่ะ ขอบคุณ → 100 ตำรามาสเตอร์
-Wilson: แลกทรัพยากร: แลกทรัพยากร → 5 ตรามาสเตอร์ (Wilson) (best); ไม่ล่ะ ขอบคุณ → 3 ตรามาสเตอร์ (Wilson)
-Wilson: คัดแยกของที่ได้: ช่วยคัดแยกของที่ได้ → 150 ตำรามาสเตอร์ (best); ผ่าน → 100 ตำรามาสเตอร์
+วิลสัน: คำถาม: ซักถาม Grid → 30 ตำรามาสเตอร์; คิดด้วยตัวเอง → 50 ตำรามาสเตอร์ (best)
+กวินนี่: ช่วยเหลือ: ช่วยเก็บกวาด → 5 ตรามาสเตอร์ (กวินนี่) (best); ผ่าน → 3 ตรามาสเตอร์ (กวินนี่)
+กวินนี่: แลกทรัพยากร: แลกทรัพยากร → 150 ตำรามาสเตอร์ (best); ไม่ล่ะ ขอบคุณ → 100 ตำรามาสเตอร์
+วิลสัน: แลกทรัพยากร: แลกทรัพยากร → 5 ตรามาสเตอร์ (วิลสัน) (best); ไม่ล่ะ ขอบคุณ → 3 ตรามาสเตอร์ (วิลสัน)
+วิลสัน: คัดแยกของที่ได้: ช่วยคัดแยกของที่ได้ → 150 ตำรามาสเตอร์ (best); ผ่าน → 100 ตำรามาสเตอร์
 Aena: ซื้ออาหาร: ซื้ออาหารจาก เอ็ดวิน → 30 ตำรามาสเตอร์ + 1 ตรามาสเตอร์ (Aena); แบ่งอาหารของคุณ → 50 ตำรามาสเตอร์ + 1 ตรามาสเตอร์ (Aena) (best)
 Aena: ลองดู: ลองดู → 30 ตำรามาสเตอร์ + 1 ตรามาสเตอร์ (Aena); ฉันมีธุระต้องทำ → 50 ตำรามาสเตอร์ + 1 ตรามาสเตอร์ (Aena) (best)
 Isnor: ลองดู: ลองดู → 30 ตำรามาสเตอร์ + 1 ตรามาสเตอร์ (Isnor); ไม่ดีกว่า → 50 ตำรามาสเตอร์ + 1 ตรามาสเตอร์ (Isnor) (best)
@@ -1690,7 +1712,8 @@ iPhone / iPad: notifications only work from the app added to the Home Screen (Sa
 🔔 Reminders at the top of the site list the pushes received in the last 24 hours.
 If notifications don't come: open "🔧 Notifications not coming?" under the notifications line in the ⏰ panel. Common causes: blocked for this site/app (allow it in phone Settings → Notifications → NXS, or on a computer in the browser's site settings / on a Mac in System Settings → Notifications → the NXS app); the permission reset after a system or browser update or reinstall; Focus / Do Not Disturb / Low Power Mode; Android battery saving. Last resort: remove the app, add it again and tap Allow.
 🧮 Rally calculator (bear-calculator.html, rebuilt 2026-12-10 from a member's spreadsheet): one page with two tabs — 🐻 Bear Hunt and 🪓 Viking Vengeance (…#bear / …#viking open one directly). You type your troops (infantry, cavalry, archers by tier), your squad size without heroes (what one hero adds is filled in: 13,470 for a level 80 hero — changeable in ⚙️ Fine tuning for lower heroes), pick the Deployment Capacity Boost item you use (none / +10% / +20%) and tick the Marshal position (+3,750 to every squad) if you hold it, pick the level of Valora's Savage Advantage (own squad in Bear Hunt +3,000 / Lv; her rally-size skill is not asked because it does not change the split), and say whether you open a rally and how many more squads you send (− / ＋). It shows one card per squad: the big % of each troop type (what you set in the game) with the troop count under it (− / ＋ sets that squad's hero count), bars with how much of your troops that uses (red = more than you have), ⚙️ Fine tuning (infantry at least, cavalry at least; the most troops in one squad — a button fills in the alliance limit. The shares are of the full squad size, so with a limit set the % on the cards is smaller, e.g. 3% becomes 2%) and 📋 Copy (one line per squad, each troop type as % and count); 🔗 next to the two tabs copies the link to the tab that is open. Bear Hunt — if you open a rally yourself you pick how your own rally is filled: "Same as the others" (it is one more squad in the equal split, and the limit on troops per squad caps it too), "My own ratio" (you type infantry : cavalry : archers — there is no default, people look up the ratio they want themselves; your rally is filled first at that ratio and its full size — your own rally has no join limit — and what is left is shared over the rallies you join by the same rule), or "1 infantry only" (you open the rally with 1 infantry and all your troops go to the rallies you join). Bear Hunt: archers are shared evenly over all squads, infantry stays at a small share (default 3%), cavalry fills the rest. Viking Vengeance: no archers; infantry (at most 60% by default) and cavalry shared evenly; the Alliance HQ squad has its own limit and is not counted in the bars: only waves 10 and 20 attack the HQ, the rest of the time the squads are in other members' cities. Shares are rounded up to whole percent on purpose (the game only takes whole percents), so a total can come out slightly above what you own — the last squad is then a little short. Saved on the device only. It is in all 12 languages of the site (the box at its top switches); linked at the top of the Bear Hunt and Viking Vengeance guides (🧮 Rally calculator), in the ⏰ reminders list next to both events and in the 📅 This week rows. The old calculator (sliders, auto split, generation presets) is gone.
-🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists eight reports (not official), most of them worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies, 🦸 Heroes, 🧬 Heroes across generations (since 2026-12-29, from tests and guide videos: Gen 1–9 — a decision tree for who to build, who holds each seat in each generation, how long each hero is used, who goes with whom and who comes back, heroes often compared, how many stars, Widgets, a card per hero, skills that work differently from their text; Gen 9 untested), 🎓 Masters. Each opens as a page of the site, like a guide, in the language the site is in.
+🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists five reports (not official), worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies. Each opens as a page of the site, like a guide, in the language the site is in. Heroes and Masters moved to 🌱 Growth Guides on 2026-12-30.
+🦸 Heroes page (🌱 Growth Guides → 🦸 Heroes, one page with tabs): 🃏 Hero Cards (Gen 1–9, one card per hero: what it is good for, Widget, where the shards come from, how far to raise, in which generations it is used), 🧬 Compare generations (decision tree, who holds each seat in each generation, how long each hero is used, who goes with whom, heroes often compared, stars, Widgets, skills that work differently from their text; below it a head-to-head comparison of Gen 1–4 with a tool to compare two heroes), 🤝 Joiners (garrison joiners, who is useful as a joiner), 🎯 F2P path. 🎓 Masters page (same menu, two tabs): 📘 Guide (unlocking, order, how far to raise which skill first) and 🔬 Values & costs (our report).
 Top-right buttons (installed app): 🔗 copy the link of this page (briefly shows ✓ when copied), ↻ refresh to the newest version, ☾ / ☀ dark / light mode. 🐦 brings Little Sparrow back if it was turned off.
 🗺️ When an announcement carries a ⚔️ Swordland battle table and the Swordland map picture, the map is drawn with a box at each building of the FIRST phase that has people of its own (normally ① Royal Stables, ② Bell Tower and ③ the two Sanctums — "near home" is the left one by our blue Safe Zone, "near enemy" the right one) listing its Attacker / Defenders / Joiners; the four Abbeys can also be given one by one — table target "4-1" … "4-4" puts a box at the Abbey marked 4.1 … 4.4 on the map (a plain "4" stays one shared Abbey box); rows that only say "Same as above" (④ Abbeys), the later phases (⑤ ⑥ ⑦) and "Stay behind" are not on the map — they are read in the table; it is in the reader's language, the name picked in 🙋 is highlighted in orange, and tapping the map zooms it. Movement arrows are not drawn. 📢 Each announcement has "🔗 Copy link" next to its date: the link (…/#a/…) opens the site straight on that announcement, scrolled to it, in the reader's own language, and it stays on it (no auto-switch) until the reader picks another; if that announcement was deleted or has expired, the link just opens the home page. 📢 Announcements switch to the next one by themselves after a few seconds; ⏸ Stay here (next to the date) stops that on this device, ▶ Auto-switch turns it back on (swipe and tabs still work). A battle table inside an announcement shows in the reader's language (all 12 — buildings, phases, tasks and reminders; player names stay as written); the picture with it stays in English. "🙋 Who are you?" above the table: pick your name and only the buildings (Tri-Alliance: your team) you are in stay, plus any card whose note mentions your name (e.g. the 🔥 Tanks text "ELR and Sparrow are scouting…" stays for ELR and Sparrow — 2026-12-13); a Swordland building with no name assigned to it, and a Tri-Alliance team with no names at all, also stay for everyone (they concern the whole alliance); a Swordland building marked "All" stays for everyone, and one that only says "Same as above" stays for the people named in the building above it; "Show everyone" (or the 👀 Show everyone button next to the menu) shows all again.
 🔒 Link-only announcements: they open only with their link (members) — officers logged in to the officer page see them on the board anyway. Once opened, one stays on that device (browser or app) on every visit until the officers delete it or it expires.

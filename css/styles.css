@@ -1144,3 +1144,13 @@ table.rt.cmp { font-size: 13px; } table.rt.cmp th, table.rt.cmp td { padding: 7p
 table.rt.ad { font-size: 14px; } table.rt.ad td { line-height: 1.5; vertical-align: top; } table.rt.ad tbody th { vertical-align: top; }
 .rt-fig { display: block; } .rt-fig img { display: block; width: 100%; max-width: 300px; height: auto; border-radius: 6px; }
 @media (max-width: 520px) { table.rt.ad { font-size: 13px; } table.rt.ad th, table.rt.ad td { padding: 6px 6px; } }
+/* 🦸 / 🎓 one page with tabs */
+.page-tabs{margin:0 0 16px;border-bottom:1px solid var(--rule);}
+.page-tabs-t{font-weight:700;font-size:1.05em;margin-bottom:8px;opacity:.85;}
+.page-tabs-r{display:flex;flex-wrap:wrap;gap:4px 6px;}
+.page-tab{border:0;border-bottom:3px solid transparent;background:none;color:var(--text);font:inherit;padding:8px 10px;cursor:pointer;opacity:.75;}
+.page-tab.on{border-bottom-color:var(--accent);font-weight:700;opacity:1;}
+.page-tab:hover{opacity:1;}
+.hc-extra{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--rule);font-size:.9em;}
+.hc-extra dt{opacity:.65;white-space:nowrap;}.hc-extra dd{margin:0;}
+.research-frame + .research-frame{margin-top:30px;}

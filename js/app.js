@@ -513,6 +513,13 @@ function hcVal(v) {
   return /^★/.test(v || "") ? `<span class="hc-stars">${escapeHtml(v)}</span>` : "—";
 }
 const hcGood = (v) => v === "y" || /^★/.test(v || "");
+/* Widget, where the shards come from, how far to raise, how long the hero is used: from the 🧬 report (data/hero-extra.js, made by scripts/build-hero-extra.js) */
+function hcExtra(id) {
+  const X = window.HERO_EXTRA;
+  if (!X) { if (!hcExtra.asked) { hcExtra.asked = 1; const sc = document.createElement("script"); sc.src = "data/hero-extra.js"; sc.onload = () => { const r = document.getElementById("hcRoot"); if (r) r.innerHTML = heroCardsHtml(); }; document.body.appendChild(sc); } return ""; }
+  const rows = ((X.cards[currentLang] || X.cards.en)[id] || []).map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd dir="auto">${escapeHtml(v)}</dd>`).join("");
+  return rows ? `<dl class="hc-extra">${rows}</dl>` : "";
+}
 function heroCardsHtml() {
   const U = HERO_CARD_UI, f = hcFilter;
   const gens = [...new Set(HERO_CARDS.map((h) => h.gen))];
@@ -536,7 +543,7 @@ function heroCardsHtml() {
         <div class="hc-head"><div class="hc-name">${escapeHtml(term(h.id))}</div>
           <div class="hc-tags"><span class="hc-tag r-${h.rarity}">${h.rarity}</span><span class="hc-tag">${escapeHtml(t(U.gen).replace("{n}", h.gen))}</span>
           <span class="hc-tag">${HC_TROOP_ICON[h.troop]} ${escapeHtml(term(h.troop))}</span><span class="hc-tag">${h.kind === "growth" ? "🔨" : "⚔️"} ${escapeHtml(t(U[h.kind]))}</span></div></div></div>
-      <div class="hc-body">${roles}${ul(tx.sum || [])}${tx.quip ? `<p class="hc-quip">“${rich(tx.quip)}”</p>` : ""}</div>
+      <div class="hc-body">${roles}${ul(tx.sum || [])}${hcExtra(h.id)}${tx.quip ? `<p class="hc-quip">“${rich(tx.quip)}”</p>` : ""}</div>
     </div>`;
   };
   return bar + (list.length ? `<div class="hc-grid">${list.map(card).join("")}</div>` : `<p class="legend">${escapeHtml(t(U.none))}</p>`);
@@ -975,7 +982,7 @@ const TOP_GUIDES = ["new-here", "nap-rules", "my-spot"];   // guides with their 
 const GUIDE_GROUPS = {
   events: { emoji: "🏆", name: { en:"Event Guides", zh:"活動指南", ko:"이벤트 가이드", de:"Event-Guides", fr:"Guides d'événements", pt:"Guias de eventos", tr:"Etkinlik Rehberleri", id:"Panduan Event", ru:"Гайды по событиям", th:"คู่มือกิจกรรม", ar:"أدلة الفعاليات", es:"Guías de eventos" } },
   growth: { emoji: "🌱", name: { en:"Growth Guides", zh:"養成指南", ko:"육성 가이드", de:"Aufbau-Guides", fr:"Guides de progression", pt:"Guias de evolução", tr:"Gelişim Rehberleri", id:"Panduan Pengembangan", ru:"Гайды по развитию", th:"คู่มือพัฒนา", ar:"أدلة التطوير", es:"Guías de progreso" },
-    guides: ["account-direction", "formations-rally-tips", "f2p-heroes", "hero-cards", "master-academy", "pet", "general-tips"] },
+    guides: ["account-direction", "formations-rally-tips", "hero-cards", "f2p-heroes", "master-academy", "pet", "general-tips"] },
 };
 /* 🔬 Research reports (Sherry 2026-11-21): a third group in the top row, same level as 🔰 New here?. Its chips are links to the
    public research pages (research.html?r=… and research-viking.html), which open in the language the site is in. */
@@ -986,21 +993,42 @@ const RESEARCH_PAGES = [
   { r: "bh", emoji: "🐻", name: {"en": "Bear Hunt report", "zh": "狩獵巨熊研究", "ko": "자이언트 베어 사냥 연구", "de": "Bärenjagd-Bericht", "fr": "Rapport Chasse à l'Ours", "pt": "Estudo da Caça ao Urso", "es": "Informe de la Cacería del Oso", "tr": "Ayı Avı raporu", "id": "Laporan Bear Hunt", "ru": "Отчёт об Охоте на медведя", "th": "รายงานล่าหมี", "ar": "دراسة صيد الدببة"} },
   { r: "ls", emoji: "🩹", name: {"en": "Battle losses", "zh": "戰鬥與損兵", "ko": "전투와 손실", "de": "Kampfverluste", "fr": "Pertes au combat", "pt": "Perdas em batalha", "es": "Bajas en batalla", "tr": "Savaş kayıpları", "id": "Kerugian pertempuran", "ru": "Боевые потери", "th": "ความสูญเสียในการต่อสู้", "ar": "خسائر المعارك"} },
   { r: "tb", emoji: "🦣", name: {"en": "Terror rallies", "zh": "巨獸集結", "ko": "괴수 집결", "de": "Terror-Rallys", "fr": "Ralliements de Terreur", "pt": "Rallies de Terror", "es": "Ataques Conjuntos de Terror", "tr": "Dehşet seferberlikleri", "id": "Reli Terror", "ru": "Рейды на Ужас", "th": "ทีมระดมพลอสูรร้าย", "ar": "حشود الوحوش العملاقة"} },
-  { r: "hr", emoji: "🦸", name: {"en": "Heroes", "zh": "英雄", "ko": "영웅", "de": "Helden", "fr": "Héros", "pt": "Heróis", "es": "Héroes", "tr": "Kahramanlar", "id": "Pahlawan", "ru": "Герои", "th": "ฮีโร่", "ar": "الأبطال"} },
-  { r: "hx", emoji: "🧬", name: {"en": "Heroes across generations", "zh": "英雄跨代比較", "ko": "세대별 영웅 비교", "de": "Helden über die Generationen", "fr": "Héros à travers les générations", "pt": "Heróis entre gerações", "es": "Héroes a través de las generaciones", "tr": "Nesiller boyunca kahramanlar", "id": "Hero lintas generasi", "ru": "Герои по поколениям", "th": "ฮีโร่ข้ามรุ่น", "ar": "الأبطال عبر الأجيال"} },   // public since 2026-12-29 (Sherry)
-  { r: "ma", emoji: "🎓", name: {"en": "Masters", "zh": "大師", "ko": "거장", "de": "Meister", "fr": "Experts", "pt": "Mestres", "es": "Maestros", "tr": "Ustalar", "id": "Master", "ru": "Мастера", "th": "มาสเตอร์", "ar": "المتخصصون"} },
+  { r: "hr", group: "growth", tab: true, emoji: "🦸", name: {"en": "Heroes", "zh": "英雄", "ko": "영웅", "de": "Helden", "fr": "Héros", "pt": "Heróis", "es": "Héroes", "tr": "Kahramanlar", "id": "Pahlawan", "ru": "Герои", "th": "ฮีโร่", "ar": "الأبطال"} },
+  { r: "hx", group: "growth", tab: true, emoji: "🧬", name: {"en": "Heroes across generations", "zh": "英雄跨代比較", "ko": "세대별 영웅 비교", "de": "Helden über die Generationen", "fr": "Héros à travers les générations", "pt": "Heróis entre gerações", "es": "Héroes a través de las generaciones", "tr": "Nesiller boyunca kahramanlar", "id": "Hero lintas generasi", "ru": "Герои по поколениям", "th": "ฮีโร่ข้ามรุ่น", "ar": "الأبطال عبر الأجيال"} },   // public since 2026-12-29 (Sherry)
+  { r: "ma", group: "growth", tab: true, emoji: "🎓", name: {"en": "Masters", "zh": "大師", "ko": "거장", "de": "Meister", "fr": "Experts", "pt": "Mestres", "es": "Maestros", "tr": "Ustalar", "id": "Master", "ru": "Мастера", "th": "มาสเตอร์", "ar": "المتخصصون"} },
   /* 🧭 shown under 🌱 Growth Guides, not under 🔬 (Sherry 2026-12-27: "放在養成指南那邊"). hold: the page opens by its address (#/zh/research-growth) but has no chip yet — waiting for her 上線 */
   { r: "growth", emoji: "🧭", group: "growth", hold: true, name: {"en": "Account direction", "zh": "帳號發展方向", "ko": "계정 육성 방향", "de": "Ausrichtung des Accounts", "fr": "Orientation du compte", "pt": "Direção da conta", "es": "Dirección de la cuenta", "tr": "Hesap yönü", "id": "Arah akun", "ru": "Направление развития", "th": "ทิศทางการพัฒนาบัญชี", "ar": "اتجاه تطوير الحساب"} },
 ];
+/* One page, several tabs (Sherry 2026-12-30: heroes, heroes across generations and masters belong under 🌱 Growth Guides, as sub-tabs of one page).
+   The menu shows only the page; every tab keeps its own address (#/zh/research-hx …), so old links still work. */
+const PAGE_TABS = {
+  "hero-cards": { emoji: "🦸", name: RESEARCH_PAGES.find((p) => p.r === "hr").name, tabs: [
+    ["hero-cards", "🃏", {"en": "Hero Cards", "zh": "英雄卡", "ko": "영웅 카드", "de": "Heldenkarten", "fr": "Fiches des héros", "pt": "Cartas de Heróis", "es": "Fichas de héroes", "tr": "Kahraman Kartları", "id": "Kartu Hero", "ru": "Карточки героев", "th": "การ์ดฮีโร่", "ar": "بطاقات الأبطال"}],
+    ["research-hx", "🧬", {"en": "Compare generations", "zh": "跨代比較", "ko": "세대별 비교", "de": "Generationen im Vergleich", "fr": "Comparer les générations", "pt": "Comparar gerações", "es": "Comparar generaciones", "tr": "Nesil karşılaştırması", "id": "Bandingkan generasi", "ru": "Сравнение поколений", "th": "เทียบข้ามรุ่น", "ar": "مقارنة الأجيال"}],
+    ["research-hr", "🤝", {"en": "Joiners", "zh": "加入者", "ko": "집결원", "de": "Teilnehmer", "fr": "Participants", "pt": "Participantes", "es": "Participantes", "tr": "Katılımcılar", "id": "Peserta", "ru": "Участники", "th": "ผู้เข้าร่วม", "ar": "المنضمون"}],
+    ["f2p-heroes", "🎯", {"en": "F2P path", "zh": "無課路線", "ko": "무과금 루트", "de": "F2P-Weg", "fr": "Parcours F2P", "pt": "Rota F2P", "es": "Ruta F2P", "tr": "F2P yolu", "id": "Jalur F2P", "ru": "Путь F2P", "th": "เส้นทาง F2P", "ar": "مسار اللاعب المجاني"}]] },
+  "master-academy": { emoji: "🎓", name: RESEARCH_PAGES.find((p) => p.r === "ma").name, tabs: [
+    ["master-academy", "📘", {"en": "Guide", "zh": "攻略", "ko": "가이드", "de": "Guide", "fr": "Guide", "pt": "Guia", "es": "Guía", "tr": "Rehber", "id": "Panduan", "ru": "Гайд", "th": "คู่มือ", "ar": "الدليل"}],
+    ["research-ma", "🔬", {"en": "Values & costs", "zh": "效果和花費", "ko": "효과와 비용", "de": "Werte & Kosten", "fr": "Effets et coûts", "pt": "Efeitos e custos", "es": "Efectos y costes", "tr": "Etki ve maliyet", "id": "Efek & biaya", "ru": "Эффект и цена", "th": "ผลและค่าใช้จ่าย", "ar": "التأثير والتكلفة"}]] },
+};
+const pageOf = (key) => Object.keys(PAGE_TABS).find((k) => PAGE_TABS[k].tabs.some((x) => x[0] === key)) || null;
+const pageTabsHtml = (key) => { const pg = pageOf(key); if (!pg) return ""; const P = PAGE_TABS[pg];
+  return `<div class="page-tabs"><div class="page-tabs-t"><span class="emoji">${P.emoji}</span> <span dir="auto">${escapeHtml(t(P.name))}</span></div><div class="page-tabs-r" role="tablist">${P.tabs.map(([id, e, n]) => `<button type="button" role="tab" aria-selected="${id === key}" class="page-tab${id === key ? " on" : ""}" onclick="switchGuide('${id}')">${e} <span dir="auto">${escapeHtml(t(n))}</span></button>`).join("")}</div></div>`; };
 const RESEARCH_MENU = RESEARCH_PAGES.filter((p) => !p.group && !p.hold);   // the chips under 🔬
-const researchHref = (r) => (r === "vv" ? "research-viking.html?lang=" : `research.html?r=${r}&lang=`) + currentLang;
+const researchHref = (r, part) => (r === "vv" ? "research-viking.html?lang=" : `research.html?r=${r}${part ? "&part=" + part : ""}&lang=`) + currentLang;
+/* what a report page shows: 🧬 = the generations report, then the head-to-head numbers of the 🦸 report; the 🤝 tab = the joiner parts of the 🦸 report */
+const RESEARCH_PARTS = { hx: [["hx"], ["hr", "cmp"]], hr: [["hr", "join"]] };
 /* Each report is a page of the site like any guide (#/zh/research-rg): same top row, language row, Little Sparrow and AI.
    The report itself is drawn by its own file inside a frame (its styles are the officer page's and must not leak into the site);
    the frame grows to the report's height and follows the site's light / dark setting. */
 RESEARCH_PAGES.forEach((p) => { GUIDES["research-" + p.r] = { emoji: p.emoji, name: p.name, hidden: true, research: p.r, sections: {} }; });
 function renderResearch(doc, guide) {
-  doc.innerHTML = `<div class="doc-title"><span class="emoji">${guide.emoji}</span><span>${escapeHtml(t(guide.name))}</span></div><iframe class="research-frame" title="${escapeHtml(t(guide.name))}" src="${researchHref(guide.research)}&embed=1" scrolling="no" style="display:block;width:100%;border:0;height:60vh;background:transparent"></iframe>`;
-  const f = doc.querySelector("iframe");
+  const name = escapeHtml(t(guide.name)), pg = pageOf("research-" + guide.research);
+  doc.innerHTML = pageTabsHtml("research-" + guide.research) + (pg ? "" : `<div class="doc-title"><span class="emoji">${guide.emoji}</span><span>${name}</span></div>`)
+    + (RESEARCH_PARTS[guide.research] || [[guide.research]]).map(([r, part]) => `<iframe class="research-frame" title="${name}" src="${researchHref(r, part)}&embed=1" scrolling="no" style="display:block;width:100%;border:0;height:60vh;background:transparent"></iframe>`).join("");
+  doc.querySelectorAll("iframe").forEach(fitFrame);
+}
+function fitFrame(f) {
   /* the frame is exactly as tall as the report: measured on the report's own wrapper (never on the frame's document, whose
      height follows the frame), again every time the report changes size — a folded part, a calculator, the language */
   const fit = () => { try { const d = f.contentDocument; if (!d || !d.documentElement) return;
@@ -1022,8 +1050,8 @@ function guideGroupOf(key) {
 const IRREG_TXT = { en:"Irregular", zh:"不定期", ko:"비정기", de:"Unregelmäßig", fr:"Ponctuel", pt:"Irregular", tr:"Düzensiz", id:"Tidak rutin", ru:"Нерегулярно", th:"ไม่ประจำ", ar:"غير منتظم", es:"Irregular" };
 const isIrregular = (key) => !!(EVENT_SCHEDULES[key] && EVENT_SCHEDULES[key].periodDays >= 1000);
 function guideChipHtml(key) {
-  const g = GUIDES[key];
-  return `<button type="button" class="guide-chip${key === currentGuide ? " active" : ""}" onclick="pickGuideChip('${key}')">
+  const g = PAGE_TABS[key] || GUIDES[key];
+  return `<button type="button" class="guide-chip${key === (pageOf(currentGuide) || currentGuide) ? " active" : ""}" onclick="pickGuideChip('${key}')">
     <span class="emoji">${g.emoji}</span><span dir="auto">${escapeHtml(t(g.name) || key)}</span>${isIrregular(key) ? `<span class="irreg">${escapeHtml(t(IRREG_TXT))}</span>` : ""}</button>`;
 }
 
@@ -1031,8 +1059,8 @@ function renderGuideRow() {
   const row = document.getElementById("guideRow");
   const keys = guideKeys();
   const members = { events: [], growth: [] };
-  keys.forEach((k) => { const grp = guideGroupOf(k); if (grp) members[grp].push(k); });
-  RESEARCH_PAGES.forEach((p) => { if (p.group && !p.hold && members[p.group]) members[p.group].push("research-" + p.r); });   // a report that lives in a guide group
+  keys.forEach((k) => { const grp = guideGroupOf(k); if (grp && (!pageOf(k) || pageOf(k) === k)) members[grp].push(k); });   // a page with tabs is one entry
+  RESEARCH_PAGES.forEach((p) => { if (p.group && !p.hold && members[p.group] && !p.tab) members[p.group].push("research-" + p.r); });   // a report that lives in a guide group
   members.events = [...members.events.filter((k) => !isIrregular(k)), ...members.events.filter(isIrregular)];   // the irregular (不定期) events go last (Sherry 2026-12-26)
 
   let html = `<div class="guide-groups">`;
@@ -1044,9 +1072,9 @@ function renderGuideRow() {
     if (!members[id].length) continue;
     const grp = GUIDE_GROUPS[id];
     const isOpen = openGuideGroup === id;
-    const here = members[id].includes((GUIDES[currentGuide] && GUIDES[currentGuide].parent) || currentGuide);
+    const here = members[id].includes(pageOf(currentGuide) || (GUIDES[currentGuide] && GUIDES[currentGuide].parent) || currentGuide), hp = PAGE_TABS[pageOf(currentGuide)] || GUIDES[currentGuide];
     const cur = here && !isOpen
-      ? `<span class="gg-cur"> · ${GUIDES[currentGuide].emoji} <span dir="auto">${escapeHtml(t(GUIDES[currentGuide].name))}</span></span>` : "";
+      ? `<span class="gg-cur"> · ${hp.emoji} <span dir="auto">${escapeHtml(t(hp.name))}</span></span>` : "";
     html += `<button type="button" class="guide-chip guide-group-btn${here ? " active" : ""}${isOpen ? " open" : ""}" onclick="toggleGuideGroup('${id}')" aria-expanded="${isOpen}">
       <span class="emoji">${grp.emoji}</span><span dir="auto">${escapeHtml(t(grp.name))}</span>
       <span class="gg-n">(${members[id].length})</span>${cur}<span class="gg-arrow">${isOpen ? "▴" : "▾"}</span></button>`;
@@ -1766,7 +1794,7 @@ function renderDoc() {
     ${back ? `<span class="arrow" style="margin:0">‹</span>` : ""}<span class="emoji">${g.emoji}</span><span dir="auto">${escapeHtml(t(g.name))}</span>${back ? "" : `<span class="arrow">›</span>`}</button>`; };
   const kids = Object.keys(GUIDES).filter((k) => GUIDES[k].parent === currentGuide);
   const back = guide.parent && GUIDES[guide.parent] ? btn(guide.parent, true) : "";
-  doc.innerHTML = (currentGuide === HOME_GUIDE ? todayCardHtml() : "") + back + `<div class="doc-title"><span class="emoji">${currentGuide === HOME_GUIDE ? "📢" : guide.emoji}</span><span>${escapeHtml(s.title)}</span></div>` + (CALC_TAB[currentGuide] ? `<a class="kvk-plan-link" id="calcLink" href="bear-calculator.html?lang=${currentLang}#${CALC_TAB[currentGuide]}" dir="auto">${escapeHtml(t(CALC_LINK))}</a>` : "") + kids.map((k) => btn(k)).join("") + keyPointsHtml() + (currentGuide === "formations-rally-tips" ? ratioCardHtml() : "");
+  doc.innerHTML = (currentGuide === HOME_GUIDE ? todayCardHtml() : "") + pageTabsHtml(currentGuide) + back + `<div class="doc-title"><span class="emoji">${currentGuide === HOME_GUIDE ? "📢" : guide.emoji}</span><span>${escapeHtml(s.title)}</span></div>` + (CALC_TAB[currentGuide] ? `<a class="kvk-plan-link" id="calcLink" href="bear-calculator.html?lang=${currentLang}#${CALC_TAB[currentGuide]}" dir="auto">${escapeHtml(t(CALC_LINK))}</a>` : "") + kids.map((k) => btn(k)).join("") + keyPointsHtml() + (currentGuide === "formations-rally-tips" ? ratioCardHtml() : "");
   // General Tips: the daily checklist sits on top as a card you can tick (cleared at 00:00 UTC)
   const daily = currentGuide === DAILY_GUIDE ? dailySection(s) : null;
   if (daily) doc.insertAdjacentHTML("beforeend", dailyCardHtml(daily));

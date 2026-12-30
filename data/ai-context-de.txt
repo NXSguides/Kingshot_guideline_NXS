@@ -39,7 +39,7 @@ Verwende KEINEN Abenteuervorrat für Valora — die kostenlosen Reisevorräte sc
 SPARE deinen Abenteuervorrat für Pan und Roman in den Verlorene Lande, sobald sie entdeckt sind.
 Ab 1.000 Affinität lässt sich ein Meister in deiner Stadt nieder.
 PRIORITÄT FÜR F2P & WENIGZAHLER
-Pan ➔ Valora ➔ Roman
+Pan ➔ Valora ➔ Wilson ➔ Roman
 1. Pan — der Wirtschafts-Meister (höchste Priorität)
 Bring Pan auf Lv. 60.
 Talent: 5 Reserve-Truhen pro 120 Minuten Sammeln (max. 30 pro Tag) — gratis Echtgold, Edelsteine und Beschleunigungen.
@@ -51,16 +51,29 @@ Bring sie auf Lv. 30 (Bekannter 3 / Zwanglos 1).
 Fertigkeit 2 Vorbildlicher Anführer: +5 × 100 Verbesserungs-XP pro Bärenjagd.
 Fertigkeit 3 Waffenbesessenheit: +5 Schmiedehammer pro Bärenjagd.
 🔗 Details: https://kingshotoptimizer.com/masters/valora/
-3. Roman — Arena-Passiv
+3. Wilson — Belohnungen aus Allianz-Events
+Keine Kampffertigkeiten: Er macht Events, die du ohnehin spielst, lohnender, und Handelsdekret senkt die Preise im Laden (5% → 15%).
+Die meisten Fertigkeiten geben ab Lv. 6 eine 2. und ab Lv. 10 eine 3. zusätzliche Belohnungsstufe.
+4. Roman — Arena-Passiv
 Nur freischalten (1.000 Affinität): Sein Talent gibt schon mit 50 % Chance zusätzliche Arenastern-Truhen nach jedem Arenakampf (Helden-Fragmente & Schmiedehammer); erst auf Maximalstufe sind es 3 Stück mit 100 % Chance. Früh ist keine große Meister-Embleme-Investition nötig.
 🔗 Details: https://kingshotoptimizer.com/masters/roman/
+WIE WEIT ZUERST (F2P & WENIGZAHLER)
+Meister | Fertigkeit | Erstes Ziel
+Pan | Falkner · Mittel und Wege | Lv. 4
+Valora | Waffenbesessenheit · Vorbildlicher Anführer | Lv. 3
+Wilson | Mobilisierungsmeister · Meisterschaftswerbung | Lv. 6
+Wilson | Wikinger-Kopfgeld | Lv. 3–4
+Roman | Alles oder nichts · Held der Massen | Lv. 3
+Guinevere | Maximale Effizienz | Lv. 7
+Aus Guide-Videos und -Seiten. Danach Pan und Valora fertig machen: sie sind am günstigsten. Cassia ist mit Abstand am teuersten; sie lohnt sich für Anführer von Rallys oder Garnisonen.
 PRIORITÄT FÜR WALE & RALLY-ANFÜHRER
-Valora ➔ Roman ➔ Pan
+Valora ➔ Cassia ➔ Roman ➔ Pan
 Valora: Vorteil des Wilden und Tanz der Jagd maximieren — für hohe Ranglistenpunkte.
 Tanz der Jagd (Fertigkeit 1): Wenn du den Rally gegen den Wütender Bär startest, steigt die Kapazität des gesamten Rallys um +30.000 pro Stufe (Stufe 10: +300.000) — mehr Truppen deiner Mitglieder passen hinein.
 Vorteil des Wilden (Fertigkeit 4): Kapazität deiner eigenen Schwadron bei Teilnahme an der Bärenjagd +3.000 pro Stufe (Stufe 10: +30.000).
+Cassia: die Einzige mit Kampffertigkeiten für jede Schlacht, die du anführst. Kommando und Ruf zu den Waffen zuerst auf Lv. 5–10; danach wird es sehr teuer.
 Roman: Lehrer der Champions & Ein Verlangen (+20 % Angriff & Gesundheit in Arenaschlachten), Alles oder nichts (+50 % tägliche/wöchentliche Arenatoken-Belohnungen), Held der Massen (3 zusätzliche Gegenstände in der Arena mit 50 % Rabatt).
-Pan: als Zweites leveln für passives Echtgold.
+Pan: für passives Echtgold.
 ℹ️ Fertigkeit 1 Tanz der Jagd erhöht die Kapazität des gesamten Rallys, den du startest. Fertigkeit 4 Vorteil des Wilden erhöht nur deine eigene Schwadron — wie viel der Rally insgesamt fasst, hängt vom Rally-Leiter ab.
 💬 Reichsreise: Q&A-Belohnungen
 Die folgende Liste basiert auf der Seite oben. Wenn ein Ereignis auftaucht, such es anhand von Farbe und Inhalt: Farbe oder Figur / Stichwort wählen, dann auf das Ereignis tippen, um die beste Option (✅) zu sehen.
@@ -265,6 +278,7 @@ In den anderen fünf Zonen stellen die Prüferkunder Lv.10-Soldaten bereit – v
 🐻 Bärenjagd — Wilder Ansturm und Furchtloses Gebrüll wirken in der Rally, die du selbst startest. Wenn du anderen beitrittst, bleib bei 90,000 Truppen
 👑 Rally: Nur die ⚔️ Begleittierfertigkeit des Rally-Anführers zählt. Ausnahme Furchtloses Gebrüll: Damit schickst du auch beim Beitreten mehr Truppen
 🛡️ Garnison: Nur die Begleittiere des stärksten Verteidigers zählen (Antwort des Kingshot-Supports laut einem Video – von uns nicht getestet)
+🔱 Drei-Allianz-Wettkampf: Skills, die deine Werte erhöhen oder die des Gegners senken, wirken; mehr Truppen, Marschtempo und Rally-Kapazität nicht (aus einem Guide-Video)
 📈 Wie weit jedes Begleittier
 Aus Guide-Videos, für Spieler, die wenig ausgeben. Die zwei Bilder zeigen die Reihenfolge nach Fertigkeit Lv. 4.
 Alle Begleittiere nach und nach auf Lv. 40 (Fertigkeit Lv. 4). Bis dahin brauchst du keine Beförderungsmedaillen
@@ -663,7 +677,7 @@ Ava — HOHE PRIORITÄT
 Exzellenter Bärenjagd-Held; ersetzt Petra.
 Charles: In der Regel bedenkenlos überspringen.
 EINFACHER F2P-ROULETTE-PFAD
-Zoe ➜ Petra ➜ Rosa ➜ Long Fei ➜ Sophia ➜ Wee & Woo
+Zoe ➜ Petra ➜ Rosa ➜ Long Fei ➜ Sophia ➜ Wee & Woo ➜ Diego ➜ Bayar
 PRIORITÄTEN FÜR MYTHISCHE SPLITTER
 Petra ➜ Yang ➜ Ava
 FAUSTREGEL
@@ -672,9 +686,8 @@ ZUSAMMENFASSUNG
 F2P-Spieler: Konzentriere dich im Helden-Roulette auf Zoe (Infanterie-Tank), Jabel (Kavallerie) und Petra (offensive Kavallerie)
 P2W-Spieler: Priorisiere Amadeus (VIP 7+) und Hilde für maximale Wirkung
 
-### GUIDE #hero-cards — Heldenkarten (Gen 1–8)
+### GUIDE #hero-cards — Heldenkarten (Gen 1–9)
 Eine Karte pro Held: wofür er gut ist. Mit den Filtern findest du z. B. die besten Teilnehmer für Bärenjagd. Bis Gen 3 stammen die Bewertungen vor allem aus dem Spiel-Chat „Heroes Guide“; ab Gen 4 richten sie sich nach Skills, Art des Element und den Listen von Testern.
-[parent] f2p-heroes
 Olive — Gen 1, Bogenschütze, R, Wachstum
   Bärenjagd: Rally-Kapitän ❌; Bärenjagd: Teilnehmer ❌; PvP: Rally-Kapitän ❌; Garnisonsführer ❌; PvP: Teilnehmer ❌; Einzelmarsch ❌; Arena / Eroberung ✅
   Wachstumsheld: steigert Produktion und Sammeln von Brot. Ihr Flächenschaden hilft bei der Eroberung – aber nur in der ersten Woche eines neuen Königreichs. Im Kampf schnell überholt; der Wirtschaftsbonus bleibt.
@@ -728,7 +741,7 @@ Jabel — Gen 1, Kavallerie, SSR, Kampf
   Die beliebteste frühe Kavallerie und die einzige echte mythische F2P-Heldin in Gen 1. Beste frühe Kavallerie für F2P und Zahler gleichermaßen. Glänzt in defensiven Garnisonen und führt in Gen 1 auch den Angriff an. Starker Flächenschaden in früher Eroberung und Arena.
   "Sie war nicht übermächtig. Sie war nur als Erste auf dem Schlachtfeld."
 Saul — Gen 1, Bogenschütze, SSR, Wachstum
-  Bärenjagd: Rally-Kapitän ★★★★ (4-5); Bärenjagd: Teilnehmer ❌; PvP: Rally-Kapitän ❌; Garnisonsführer ✅; PvP: Teilnehmer ✅; Einzelmarsch ✅; Arena / Eroberung ★★★ (3/5)
+  Bärenjagd: Rally-Kapitän ★★★★ (4-5); Bärenjagd: Teilnehmer ❌; PvP: Rally-Kapitän ⚠️; Garnisonsführer ✅; PvP: Teilnehmer ✅; Einzelmarsch ✅; Arena / Eroberung ★★★ (3/5)
   Recht F2P-freundlicher Wachstumsheld: senkt Zeit und Kosten für Bau. Bester Start-Bogenschütze für die Expedition, aber F2P fehlt die Zeit, ihn mit Edelsteinen voll auszubauen. Guter Teilnehmer mit gemischten Fähigkeiten. Top in Eroberung und Arena in Gen 1; in Gen 2 knapp verdrängt, ab Gen 4–6 wieder im Einsatz, wenn die 60/40-Meta aufgeht.
   "Allen Widrigkeiten zum Trotz lieferte er jedes Projekt pünktlich und unter Budget."
 Amadeus — Gen 1, Infanterie, SSR, Kampf
@@ -747,7 +760,7 @@ Hilde — Gen 2, Kavallerie, SSR, Kampf
   Bärenjagd: Rally-Kapitän ❌; Bärenjagd: Teilnehmer ⚠️; PvP: Rally-Kapitän ⚠️; Garnisonsführer ✅; PvP: Teilnehmer ✅; Einzelmarsch ✅; Arena / Eroberung ✅
   Defensive Kavallerie: als Garnisonsführerin etwas besser als Jabel (defensiver Element-Typ), aber viel schwerer auszubauen. Solide Expeditionsfähigkeiten für PvP-Einzelmärsche (alle mit 25% effektivem Wert). Okay als Teilnehmerin bei Bärenjagd – sie sollte nur keinem besseren Helden den Platz wegnehmen. Hervorragende Arena-Heldin, bis Gen 3 auf defensive Werte umstellt.
 Marlin — Gen 2, Bogenschütze, SSR, Kampf
-  Bärenjagd: Rally-Kapitän ✅; PvP: Rally-Kapitän ✅; Garnisonsführer ❌; Einzelmarsch ✅; Arena / Eroberung ✅
+  Bärenjagd: Rally-Kapitän ✅; PvP: Rally-Kapitän ✅; Garnisonsführer ⚠️; Einzelmarsch ✅; Arena / Eroberung ✅
   Der erste echte offensive Rally-Bogenschütze. Mit ihm steigt deine Punktzahl bei Bärenjagd spürbar. Starker Flächenschaden und Massenkontrolle in Arena und Eroberung.
   "Für die Menge Rum, die er dabeihatte, zielte Marlin erstaunlich gut."
 Petra — Gen 3, Kavallerie, SSR, Kampf
@@ -787,7 +800,7 @@ Yang — Gen 6, Bogenschütze, SSR, Kampf
   Bärenjagd: Rally-Kapitän ✅; Bärenjagd: Teilnehmer ⚠️; PvP: Rally-Kapitän ✅; Garnisonsführer ⚠️; PvP: Teilnehmer ⚠️; Einzelmarsch ✅; Arena / Eroberung ✅
   Alle drei Expeditionsskills machen Schaden. Teilnehmer-Skill: alle 4 Runden ein Extra-Treffer für die ganze Rally. Offensives Element: Schützen-Rally-Kapitänin für Bärenjagd und PvP.
 Charles — Gen 7, Infanterie, SSR, Kampf
-  Bärenjagd: Rally-Kapitän ❌; Bärenjagd: Teilnehmer ❌; PvP: Rally-Kapitän ❌; Garnisonsführer ✅; PvP: Teilnehmer ✅; Einzelmarsch ✅; Arena / Eroberung ✅
+  Bärenjagd: Rally-Kapitän ❌; Bärenjagd: Teilnehmer ❌; PvP: Rally-Kapitän ⚠️; Garnisonsführer ✅; PvP: Teilnehmer ✅; Einzelmarsch ✅; Arena / Eroberung ✅
   Alle drei Expeditionsskills sind defensiv, dazu der höchste Infanterie-Bonus bis Gen 7. Defensives Element: bester Infanterie-Garnisonsführer seiner Generation. Sein Teilnehmer-Skill hilft nur im PvP.
 Ava — Gen 7, Kavallerie, SSR, Kampf
   Bärenjagd: Rally-Kapitän ✅; Bärenjagd: Teilnehmer ✅; PvP: Rally-Kapitän ✅; Garnisonsführer ⚠️; PvP: Teilnehmer ✅; Einzelmarsch ✅; Arena / Eroberung ✅
@@ -804,6 +817,15 @@ Liz — Gen 8, Kavallerie, SSR, Kampf
 Luna — Gen 8, Bogenschütze, SSR, Kampf
   Bärenjagd: Rally-Kapitän ✅; Bärenjagd: Teilnehmer ✅; PvP: Rally-Kapitän ✅; Garnisonsführer ⚠️; PvP: Teilnehmer ✅; Einzelmarsch ✅; Arena / Eroberung ✅
   Teilnehmer-Skill: die ganze Rally bekommt +25% Angriff. Ihre Schützen machen bei jedem Treffer +50%, immer aktiv. Offensives Element: die beste Schützen-Anführerin bei Bärenjagd.
+Lotte — Gen 9, Infanterie, SSR, Kampf
+  Bärenjagd: Rally-Kapitän ⚠️; Bärenjagd: Teilnehmer ❌; PvP: Rally-Kapitän ✅; Garnisonsführer ✅; PvP: Teilnehmer ✅; Einzelmarsch ✅; Arena / Eroberung ✅
+  Die ganze Armee nimmt −25% Schaden. Angriffe der Infanterie geben Angriff +15%, Gegner nehmen +15% Schaden. Tödlichkeit +25%. Defensives Element: Garnisonsführer für Infanterie. Als Teilnehmer hilft er nur im PvP, nicht bei Bärenjagd. Nach den Skills und Vorschauen von Testern; von uns noch nicht getestet.
+Bayar — Gen 9, Kavallerie, SSR, Kampf
+  Bärenjagd: Rally-Kapitän ⚠️; Bärenjagd: Teilnehmer ❌; PvP: Rally-Kapitän ✅; Garnisonsführer ⚠️; PvP: Teilnehmer ✅; Einzelmarsch ✅; Arena / Eroberung ⚠️
+  Gegnerische Tödlichkeit −25%. Alle 2 Runden macht die ganze Armee 1 Runde lang +60% Schaden. Gegnerische Infanterie nimmt +30% Schaden. Offensives Element: Kavallerie-Anführer für PvP-Rallys. Bei Bärenjagd bleibt Ava vorn. Als Teilnehmer hilft er nur im PvP. Nach den Skills und Vorschauen von Testern; von uns noch nicht getestet.
+Theia — Gen 9, Bogenschütze, SSR, Kampf
+  Bärenjagd: Rally-Kapitän ❌; PvP: Rally-Kapitän ⚠️; Garnisonsführer ✅; Einzelmarsch ✅; Arena / Eroberung ✅
+  Angriff +25% (immer aktiv), dazu Chancen, Schaden und Angriff des Gegners zu senken. Defensives Element: Garnisonsführerin für Bogenschützen, auch in der Arena gut. Nicht für Bärenjagd: Luna bleibt vorn. Nach den Skills und Vorschauen von Testern; von uns noch nicht getestet.
 
 ### GUIDE #kvk — KvK-Vorbereitungs- & Kampfguide
 🗓️ KvK-Zeitplan
@@ -1691,7 +1713,8 @@ iPhone / iPad: notifications only work from the app added to the Home Screen (Sa
 🔔 Reminders at the top of the site list the pushes received in the last 24 hours.
 If notifications don't come: open "🔧 Notifications not coming?" under the notifications line in the ⏰ panel. Common causes: blocked for this site/app (allow it in phone Settings → Notifications → NXS, or on a computer in the browser's site settings / on a Mac in System Settings → Notifications → the NXS app); the permission reset after a system or browser update or reinstall; Focus / Do Not Disturb / Low Power Mode; Android battery saving. Last resort: remove the app, add it again and tap Allow.
 🧮 Rally calculator (bear-calculator.html, rebuilt 2026-12-10 from a member's spreadsheet): one page with two tabs — 🐻 Bear Hunt and 🪓 Viking Vengeance (…#bear / …#viking open one directly). You type your troops (infantry, cavalry, archers by tier), your squad size without heroes (what one hero adds is filled in: 13,470 for a level 80 hero — changeable in ⚙️ Fine tuning for lower heroes), pick the Deployment Capacity Boost item you use (none / +10% / +20%) and tick the Marshal position (+3,750 to every squad) if you hold it, pick the level of Valora's Savage Advantage (own squad in Bear Hunt +3,000 / Lv; her rally-size skill is not asked because it does not change the split), and say whether you open a rally and how many more squads you send (− / ＋). It shows one card per squad: the big % of each troop type (what you set in the game) with the troop count under it (− / ＋ sets that squad's hero count), bars with how much of your troops that uses (red = more than you have), ⚙️ Fine tuning (infantry at least, cavalry at least; the most troops in one squad — a button fills in the alliance limit. The shares are of the full squad size, so with a limit set the % on the cards is smaller, e.g. 3% becomes 2%) and 📋 Copy (one line per squad, each troop type as % and count); 🔗 next to the two tabs copies the link to the tab that is open. Bear Hunt — if you open a rally yourself you pick how your own rally is filled: "Same as the others" (it is one more squad in the equal split, and the limit on troops per squad caps it too), "My own ratio" (you type infantry : cavalry : archers — there is no default, people look up the ratio they want themselves; your rally is filled first at that ratio and its full size — your own rally has no join limit — and what is left is shared over the rallies you join by the same rule), or "1 infantry only" (you open the rally with 1 infantry and all your troops go to the rallies you join). Bear Hunt: archers are shared evenly over all squads, infantry stays at a small share (default 3%), cavalry fills the rest. Viking Vengeance: no archers; infantry (at most 60% by default) and cavalry shared evenly; the Alliance HQ squad has its own limit and is not counted in the bars: only waves 10 and 20 attack the HQ, the rest of the time the squads are in other members' cities. Shares are rounded up to whole percent on purpose (the game only takes whole percents), so a total can come out slightly above what you own — the last squad is then a little short. Saved on the device only. It is in all 12 languages of the site (the box at its top switches); linked at the top of the Bear Hunt and Viking Vengeance guides (🧮 Rally calculator), in the ⏰ reminders list next to both events and in the 📅 This week rows. The old calculator (sliders, auto split, generation presets) is gone.
-🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists eight reports (not official), most of them worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies, 🦸 Heroes, 🧬 Heroes across generations (since 2026-12-29, from tests and guide videos: Gen 1–9 — a decision tree for who to build, who holds each seat in each generation, how long each hero is used, who goes with whom and who comes back, heroes often compared, how many stars, Widgets, a card per hero, skills that work differently from their text; Gen 9 untested), 🎓 Masters. Each opens as a page of the site, like a guide, in the language the site is in.
+🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists five reports (not official), worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies. Each opens as a page of the site, like a guide, in the language the site is in. Heroes and Masters moved to 🌱 Growth Guides on 2026-12-30.
+🦸 Heroes page (🌱 Growth Guides → 🦸 Heroes, one page with tabs): 🃏 Hero Cards (Gen 1–9, one card per hero: what it is good for, Widget, where the shards come from, how far to raise, in which generations it is used), 🧬 Compare generations (decision tree, who holds each seat in each generation, how long each hero is used, who goes with whom, heroes often compared, stars, Widgets, skills that work differently from their text; below it a head-to-head comparison of Gen 1–4 with a tool to compare two heroes), 🤝 Joiners (garrison joiners, who is useful as a joiner), 🎯 F2P path. 🎓 Masters page (same menu, two tabs): 📘 Guide (unlocking, order, how far to raise which skill first) and 🔬 Values & costs (our report).
 Top-right buttons (installed app): 🔗 copy the link of this page (briefly shows ✓ when copied), ↻ refresh to the newest version, ☾ / ☀ dark / light mode. 🐦 brings Little Sparrow back if it was turned off.
 🗺️ When an announcement carries a ⚔️ Swordland battle table and the Swordland map picture, the map is drawn with a box at each building of the FIRST phase that has people of its own (normally ① Royal Stables, ② Bell Tower and ③ the two Sanctums — "near home" is the left one by our blue Safe Zone, "near enemy" the right one) listing its Attacker / Defenders / Joiners; the four Abbeys can also be given one by one — table target "4-1" … "4-4" puts a box at the Abbey marked 4.1 … 4.4 on the map (a plain "4" stays one shared Abbey box); rows that only say "Same as above" (④ Abbeys), the later phases (⑤ ⑥ ⑦) and "Stay behind" are not on the map — they are read in the table; it is in the reader's language, the name picked in 🙋 is highlighted in orange, and tapping the map zooms it. Movement arrows are not drawn. 📢 Each announcement has "🔗 Copy link" next to its date: the link (…/#a/…) opens the site straight on that announcement, scrolled to it, in the reader's own language, and it stays on it (no auto-switch) until the reader picks another; if that announcement was deleted or has expired, the link just opens the home page. 📢 Announcements switch to the next one by themselves after a few seconds; ⏸ Stay here (next to the date) stops that on this device, ▶ Auto-switch turns it back on (swipe and tabs still work). A battle table inside an announcement shows in the reader's language (all 12 — buildings, phases, tasks and reminders; player names stay as written); the picture with it stays in English. "🙋 Who are you?" above the table: pick your name and only the buildings (Tri-Alliance: your team) you are in stay, plus any card whose note mentions your name (e.g. the 🔥 Tanks text "ELR and Sparrow are scouting…" stays for ELR and Sparrow — 2026-12-13); a Swordland building with no name assigned to it, and a Tri-Alliance team with no names at all, also stay for everyone (they concern the whole alliance); a Swordland building marked "All" stays for everyone, and one that only says "Same as above" stays for the people named in the building above it; "Show everyone" (or the 👀 Show everyone button next to the menu) shows all again.
 🔒 Link-only announcements: they open only with their link (members) — officers logged in to the officer page see them on the board anyway. Once opened, one stays on that device (browser or app) on every visit until the officers delete it or it expires.
