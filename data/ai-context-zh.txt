@@ -1572,23 +1572,38 @@ R4 和各軍團負責人會確保強的玩家被任命為指揮官，讓他們�
 領主裝備 | 騎兵 0★ / 0★ · 步兵 T1 0★ / T1 0★ · 弓兵 T1 0★ / 0★ | 騎兵 紫色 T1 0★ / T1 0★ · 步兵 0★ / 0★ · 弓兵 T2 0★ / T2 0★
 領主寶石 | 騎兵 Lv 3, 步兵 Lv 4, 弓兵 Lv 5 | 步兵 Lv 5, 弓兵 Lv 7, 不帶騎兵
 
-### GUIDE #battle-tips — 戰鬥小技巧
-這些來自玩家的影片，▶ 會從重點的地方開始播。上戰場前先練習一下。
-👥 所有人
-- 把最好的裝備換到要用的英雄身上: 同兵種的兩位英雄都先脫下裝備，把最好的給要用的那位，剩下的再給另一位。
-- 進攻英雄換成防守英雄: 先派出防守部隊，等它剩約 3–5 秒抵達時，再召回進攻部隊。不要先召回。
-- 兩團集結之間補兵: 在第一團打完後 1–2 秒抵達。例：對方行軍 27 秒、你 37 秒 → 對方倒數剩 8–9 秒時派出。
-- 補兵晚了一點？用行軍加速: 行軍加速會減少剩餘時間的 25% 或 50%。剩 8 秒時用，分別省 2 秒或 4 秒，所以要挑時間點用。
+### GUIDE #battle-tips — 駐防
+來自玩家的影片。想看影片就直接點，不想看就往下看圖片和步驟。上戰場前先練習一下。
+▶ 影片
+📷 圖文步驟
+- 進攻英雄換成防守英雄: 先派出防守部隊，等它剩約 3–5 秒抵達時，再召回進攻部隊。不要先召回。 (1) 打開駐防，再派一支新部隊：選好防守英雄和兵種比例後出征。 (2) 看左邊的行軍列表。剩 5–3 秒時，點舊部隊（駐防中）旁邊的返回箭頭並確認。 (3) 再打開駐防看一次，新的英雄已經在裡面。
+- 兩團集結之間補兵: 在第一團打完後 1–2 秒抵達。例：對方行軍 27 秒、你 37 秒 → 對方倒數剩 8–9 秒時派出。 (1) 看對方第一團行軍要幾秒（圖中是 27 秒）。 (2) 自己的行軍時間寫在出征按鈕上面（圖中是 37 秒）。 (3) 37 − 27 = 10，再減 1–2 秒：對方倒數剩 8–9 秒時派出，就會緊接在打完之後抵達。
+- 補兵晚了一點？用行軍加速: 行軍加速會減少剩餘時間的 25% 或 50%。剩 8 秒時用，分別省 2 秒或 4 秒，所以要挑時間點用。 (1) 點自己行軍旁邊的 »。 (2) 上面那個減少剩餘時間的 25%，下面那個減少 50%。等到需要的那一秒再點使用。
 - 王城滿了？在砲台開火後馬上抵達: 砲台會讓裡面的兵受傷回家，空出位置。你的行軍要 51 秒，就在砲台倒數剛低於 51 秒時派出。
-- 分批治療: 每次只選聯盟互助能一次秒完的兵數，按互助，再重複。不用花治療加速。
-- 看集結或駐防的兵種比例: 點集結或建築裡的頭像圖示，就會顯示裡面的步兵、騎兵、弓兵比例。
-- 跨王國戰鬥後回到原本的位置: 從之前打野的戰報找到原本的座標。位置還空著的話，返回原王國就會回到那裡。記得開盾。
-⭐ 集結隊長、駐防隊長、R4／R5
-- 多團集結同一秒打到: 開始時間＝打到的時間 − 集結時間 − 自己的行軍時間。畫面上的小時鐘按鈕會顯示 UTC 秒數。全部出發後，剩餘時間應該一樣。
+- 決定哪四個加入者技能生效（R4／R5）: 被撤下的隊長會掉到名單最下面。反覆指定、撤下，直到你要的四個人排在隊長正下方。 (1) 隊長下面的四個人，就是技能會生效的加入者。 (2) 點玩家旁邊的 ⋯ → 任命為隊長。接著再任命別人，原本的隊長就會掉到最下面。重複到順序正確為止。
+
+### GUIDE #tips-rally — 集結
+來自玩家的影片。想看影片就直接點，不想看就往下看圖片和步驟。上戰場前先練習一下。
+▶ 影片
+📷 圖文步驟
+- 多團集結同一秒打到: 開始時間＝打到的時間 − 集結時間 − 自己的行軍時間。畫面上的小時鐘按鈕會顯示 UTC 秒數。全部出發後，剩餘時間應該一樣。 (1) 大家選一樣的集結時間，通常是 5 分鐘。 (2) 每位隊長看自己的行軍時間，寫在出征按鈕上面。 (3) 點小時鐘圖示，會顯示到秒的 UTC 時間。到自己的那一秒就按出征。 (4) 看戰爭列表。全部出發後，剩餘時間應該一樣。
 - 用第二個聯盟反集結: 對方開集結時，另一個聯盟晚約 2 秒跟著開，就會緊接在對方之後打到，讓他們來不及補兵。
-- 一套裝備給兩支部隊用: 先派出部隊，趁行軍時把裝備換過去，再趕在對方集結打到前換回來。這段時間競技場防守會變弱。
-- 這座城有沒有人增援？: 對它開集結後馬上取消，集結畫面會顯示裡面有誰。
-- 決定哪四個加入者技能生效（R4／R5）: 被撤下的隊長會掉到名單最下面。反覆指定、撤下，直到你要的四個人排在隊長正下方。
+- 這座城有沒有人增援？: 對它開集結後馬上取消，集結畫面會顯示裡面有誰。 (1) 對那座城開 5 分鐘集結。 (2) 看卡片下面那一排：只有城主一個人（1）就是沒有增援。看完就取消集結。
+- 看集結或駐防的兵種比例: 點集結或建築裡的頭像圖示，就會顯示裡面的步兵、騎兵、弓兵比例。 (1) 點部隊數量旁邊的圖示，就會打開步兵、騎兵、弓兵的比例。
+
+### GUIDE #tips-gear — 英雄裝備
+來自玩家的影片。想看影片就直接點，不想看就往下看圖片和步驟。上戰場前先練習一下。
+▶ 影片
+📷 圖文步驟
+- 把最好的裝備換到要用的英雄身上: 同兵種的兩位英雄都先脫下裝備，把最好的給要用的那位，剩下的再給另一位。 (1) 裝備最好的那位英雄：裝備 → 全部脫下。 (2) 要用的那位英雄：先全部脫下，再點快速裝備，就會穿上最好的。 (3) 回到第一位英雄，再點快速裝備，穿上剩下的。
+- 一套裝備給兩支部隊用: 先派出部隊，趁行軍時把裝備換過去，再趕在對方集結打到前換回來。這段時間競技場防守會變弱。 (1) 先派出部隊。圖中行軍要 33 秒。 (2) 趁行軍時到英雄頁換裝備：全部脫下，再快速裝備。 (3) 戰報上裝備在對的英雄身上。接著趕在對方集結打到前換回來。
+
+### GUIDE #tips-heal — 治療和其他
+來自玩家的影片。想看影片就直接點，不想看就往下看圖片和步驟。上戰場前先練習一下。
+▶ 影片
+📷 圖文步驟
+- 分批治療: 每次只選聯盟互助能一次秒完的兵數，按互助，再重複。不用花治療加速。 (1) 拉動滑桿，讓治療時間落在聯盟互助能一次完成的範圍，可以從 30 分鐘左右開始試。 (2) 點治療，再點互助。一次就好，下次可以多選一點；沒好，就少選一點。
+- 跨王國戰鬥後回到原本的位置: 從之前打野的戰報找到原本的座標。位置還空著的話，返回原王國就會回到那裡。記得開盾。
 
 ### JOURNEY CHOICES (shown inside the general guides)
 猜拳挑戰: 贏 → 第1次：2,000 鑽石；第2次：60 大師手稿 (best); 平手 → 第2次：40 大師手稿; 輸 → 第1次：800 鑽石；第2次：20 大師手稿
@@ -1729,7 +1744,7 @@ iPhone / iPad: notifications only work from the app added to the Home Screen (Sa
 If notifications don't come: open "🔧 Notifications not coming?" under the notifications line in the ⏰ panel. Common causes: blocked for this site/app (allow it in phone Settings → Notifications → NXS, or on a computer in the browser's site settings / on a Mac in System Settings → Notifications → the NXS app); the permission reset after a system or browser update or reinstall; Focus / Do Not Disturb / Low Power Mode; Android battery saving. Last resort: remove the app, add it again and tap Allow.
 🧮 Rally calculator (bear-calculator.html, rebuilt 2026-12-10 from a member's spreadsheet): one page with two tabs — 🐻 Bear Hunt and 🪓 Viking Vengeance (…#bear / …#viking open one directly). You type your troops (infantry, cavalry, archers by tier), your squad size without heroes (what one hero adds is filled in: 13,470 for a level 80 hero — changeable in ⚙️ Fine tuning for lower heroes), pick the Deployment Capacity Boost item you use (none / +10% / +20%) and tick the Marshal position (+3,750 to every squad) if you hold it, pick the level of Valora's Savage Advantage (own squad in Bear Hunt +3,000 / Lv; her rally-size skill is not asked because it does not change the split), and say whether you open a rally and how many more squads you send (− / ＋). It shows one card per squad: the big % of each troop type (what you set in the game) with the troop count under it (− / ＋ sets that squad's hero count), bars with how much of your troops that uses (red = more than you have), ⚙️ Fine tuning (infantry at least, cavalry at least; the most troops in one squad — a button fills in the alliance limit. The shares are of the full squad size, so with a limit set the % on the cards is smaller, e.g. 3% becomes 2%) and 📋 Copy (one line per squad, each troop type as % and count); 🔗 next to the two tabs copies the link to the tab that is open. Bear Hunt — if you open a rally yourself you pick how your own rally is filled: "Same as the others" (it is one more squad in the equal split, and the limit on troops per squad caps it too), "My own ratio" (you type infantry : cavalry : archers — there is no default, people look up the ratio they want themselves; your rally is filled first at that ratio and its full size — your own rally has no join limit — and what is left is shared over the rallies you join by the same rule), or "1 infantry only" (you open the rally with 1 infantry and all your troops go to the rallies you join). Bear Hunt: archers are shared evenly over all squads, infantry stays at a small share (default 3%), cavalry fills the rest. Viking Vengeance: no archers; infantry (at most 60% by default) and cavalry shared evenly; the Alliance HQ squad has its own limit and is not counted in the bars: only waves 10 and 20 attack the HQ, the rest of the time the squads are in other members' cities. Shares are rounded up to whole percent on purpose (the game only takes whole percents), so a total can come out slightly above what you own — the last squad is then a little short. Saved on the device only. It is in all 12 languages of the site (the box at its top switches); linked at the top of the Bear Hunt and Viking Vengeance guides (🧮 Rally calculator), in the ⏰ reminders list next to both events and in the 📅 This week rows. The old calculator (sliders, auto split, generation presets) is gone.
 🔬 Research Reports: a button in the top row next to 🔰 New here?. It lists five reports (not official), worked out from NXS's own battle reports: 🪓 Viking report, ⚔️ Rally & Garrison, 🐻 Bear Hunt report, 🩹 Battle losses, 🦣 Terror rallies. Each opens as a page of the site, like a guide, in the language the site is in. Heroes and Masters moved to 🌱 Growth Guides on 2026-12-30.
-🎬 Battle Tips (its own button in the top row, next to 🌱 Growth Guides; guide #battle-tips): short combat tips for everyone and for rally / garrison leaders and R4 / R5 — moving hero gear, switching attack heroes to defense heroes, refilling a garrison, healing in batches, same-second rallies, counter-rallies and more. Each tip has a ▶ button that opens a video in a small window at the right moment (length, spoken language and channel are on the button; YouTube may show an advert first). When someone asks how one of these is done, give the short text and send them to this page.
+🎬 Battle Tips (a group in the top row, same level as 🌱 Growth Guides; tap it to open four pages: 🛡️ Garrison #battle-tips — switch attack heroes to defense heroes, refill between two rallies, speed up a late refill, castle full, choose which four joiner skills count; ⚔️ Rallies #tips-rally — same-second rallies, counter-rally, is a city reinforced, see the troop ratio; 🧰 Hero Gear #tips-gear — move the best gear, one gear set for two squads; 🩹 Healing & more #tips-heal — heal in batches, back to your old spot). On each page the ▶ videos come first (English, open in a small window at the right moment; YouTube may show an advert first), below them the same tips step by step with pictures. When someone asks how one of these is done, give the short steps and send them to that page.
 🦸 Heroes page (🌱 Growth Guides → 🦸 Heroes, one page with tabs): 🃏 Hero Cards (Gen 1–9, one card per hero: what it is good for, Widget, where the shards come from, how far to raise, in which generations it is used), 🧬 Compare generations (decision tree, who holds each seat in each generation, how long each hero is used, who goes with whom, heroes often compared, stars, Widgets, skills that work differently from their text; below it a head-to-head comparison of Gen 1–4 with a tool to compare two heroes), 🤝 Joiners (garrison joiners, who is useful as a joiner), 🎯 F2P path. 🎓 Masters page (same menu, two tabs): 📘 Guide (unlocking, order, how far to raise which skill first) and 🔬 Values & costs (our report).
 Top-right buttons (installed app): 🔗 copy the link of this page (briefly shows ✓ when copied), ↻ refresh to the newest version, ☾ / ☀ dark / light mode. 🐦 brings Little Sparrow back if it was turned off.
 🗺️ When an announcement carries a ⚔️ Swordland battle table and the Swordland map picture, the map is drawn with a box at each building of the FIRST phase that has people of its own (normally ① Royal Stables, ② Bell Tower and ③ the two Sanctums — "near home" is the left one by our blue Safe Zone, "near enemy" the right one) listing its Attacker / Defenders / Joiners; the four Abbeys can also be given one by one — table target "4-1" … "4-4" puts a box at the Abbey marked 4.1 … 4.4 on the map (a plain "4" stays one shared Abbey box); rows that only say "Same as above" (④ Abbeys), the later phases (⑤ ⑥ ⑦) and "Stay behind" are not on the map — they are read in the table; it is in the reader's language, the name picked in 🙋 is highlighted in orange, and tapping the map zooms it. Movement arrows are not drawn. 📢 Each announcement has "🔗 Copy link" next to its date: the link (…/#a/…) opens the site straight on that announcement, scrolled to it, in the reader's own language, and it stays on it (no auto-switch) until the reader picks another; if that announcement was deleted or has expired, the link just opens the home page. 📢 Announcements switch to the next one by themselves after a few seconds; ⏸ Stay here (next to the date) stops that on this device, ▶ Auto-switch turns it back on (swipe and tabs still work). A battle table inside an announcement shows in the reader's language (all 12 — buildings, phases, tasks and reminders; player names stay as written); the picture with it stays in English. "🙋 Who are you?" above the table: pick your name and only the buildings (Tri-Alliance: your team) you are in stay, plus any card whose note mentions your name (e.g. the 🔥 Tanks text "ELR and Sparrow are scouting…" stays for ELR and Sparrow — 2026-12-13); a Swordland building with no name assigned to it, and a Tri-Alliance team with no names at all, also stay for everyone (they concern the whole alliance); a Swordland building marked "All" stays for everyone, and one that only says "Same as above" stays for the people named in the building above it; "Show everyone" (or the 👀 Show everyone button next to the menu) shows all again.

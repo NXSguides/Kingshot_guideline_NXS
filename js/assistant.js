@@ -183,7 +183,7 @@
     if (typeof GUIDE_GROUPS === "undefined" || typeof guideGroupOf !== "function") return links(ids);
     const home = ids.filter((k) => !guideGroupOf(k)), out = [];
     if (home.length) out.push(links(home));
-    for (const g of ["events", "growth"]) {
+    for (const g of ["tips", "events", "growth"]) {
       const L = ids.filter((k) => guideGroupOf(k) === g); if (!L.length || !GUIDE_GROUPS[g]) continue;
       out.push(`<div class="ai-grp">${GUIDE_GROUPS[g].emoji} ${esc(pickName(GUIDE_GROUPS[g].name))}</div>${links(L)}`);
     }

@@ -611,8 +611,11 @@ const BLOCKS = {
   fold: (b, g) => `<details class="fold"${b.id ? ` id="sec-${escapeHtml(b.id)}"` : ""}><summary>${rich(b.title)}</summary><div class="fold-body">${(b.blocks || []).map((x) => (BLOCKS[x.type] || (() => ""))(x, g)).join("")}</div></details>`,
   img: (b) => `<img class="fig" src="${escapeHtml(b.src)}" alt="${escapeHtml(b.alt || "")}" loading="lazy">`,
   /* 🎬 tip cards: each ▶ opens the clip in a small window, from its start second to its end second */
-  clips: (b) => `<div class="clip-grid">${(b.items || []).map((c) => `<div class="clip-card"><b class="clip-t"><span class="emoji">${c.e}</span> <span dir="auto">${rich(c.t)}</span></b><p dir="auto">${rich(c.p)}</p>
+  clips: (b) => `<div class="clip-grid">${(b.items || []).map((c) => `<div class="clip-card"><b class="clip-t"><span class="emoji">${c.e}</span> <span dir="auto">${rich(c.t)}</span></b>${c.p ? `<p dir="auto">${rich(c.p)}</p>` : ""}
     <div class="clip-v">${(c.v || []).map((v) => { const n = v.len || v.e - v.s; return `<button type="button" class="clip-btn" onclick="openClip(this)" data-yt="${v.yt || ""}" data-src="${v.src || ""}" data-s="${v.s || 0}" data-e="${v.e || 0}" data-t="${escapeHtml(c.t)}">▶ <span dir="ltr">${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}</span><small dir="auto">${v.al ? "🔊 " + escapeHtml(v.al) + " · " : ""}${escapeHtml(v.by)}</small></button>`; }).join("")}</div></div>`).join("")}</div>`,
+  /* 📷 the same tips in pictures: title, short text, then numbered steps */
+  tipsteps: (b) => (b.items || []).map((c) => `<div class="tip-s"><h4 class="tip-t"><span class="emoji">${c.e}</span> <span dir="auto">${rich(c.t)}</span></h4><p dir="auto">${rich(c.p)}</p>${(c.s || []).length ? `
+    <ol class="tip-grid">${c.s.map((x, i) => `<li><img src="${x.img}" alt="" loading="lazy"><span dir="auto"><b>${i + 1}</b> ${rich(x.p)}</span></li>`).join("")}</ol><small class="tip-by" dir="ltr">📷 ${escapeHtml(c.by)} · YouTube</small>` : ""}</div>`).join(""),
   video: (b) => {
     const cap = b.caption ? `<p class="legend">${rich(b.caption)}</p>` : "";
     const yt = b.url ? youtubeId(b.url) : null;
@@ -995,8 +998,9 @@ function renderPicker() {
 /* ---- 上方指南按鈕：「🏠 首頁」＋兩個可展開的分類 ------------------- */
 /* Guides listed in GUIDE_GROUPS.growth go under 養成; everything else (except the home guide) goes under 活動. */
 const HOME_GUIDE = "recent-events";
-const TOP_GUIDES = ["new-here", "nap-rules", "my-spot", "battle-tips"];   // guides with their own button next to 📢 Home (not inside a group)
+const TOP_GUIDES = ["new-here", "nap-rules", "my-spot"];   // guides with their own button next to 📢 Home (not inside a group)
 const GUIDE_GROUPS = {
+  tips: { emoji: "🎬", name: {"en":"Battle Tips","zh":"戰鬥小技巧","ko":"전투 팁","de":"Kampftipps","fr":"Astuces de combat","pt":"Dicas de Batalha","es":"Trucos de batalla","tr":"Savaş İpuçları","id":"Tips Bertempur","ru":"Боевые советы","th":"เคล็ดลับการต่อสู้","ar":"نصائح المعارك"}, guides: ["battle-tips", "tips-rally", "tips-gear", "tips-heal"] },
   events: { emoji: "🏆", name: { en:"Event Guides", zh:"活動指南", ko:"이벤트 가이드", de:"Event-Guides", fr:"Guides d'événements", pt:"Guias de eventos", tr:"Etkinlik Rehberleri", id:"Panduan Event", ru:"Гайды по событиям", th:"คู่มือกิจกรรม", ar:"أدلة الفعاليات", es:"Guías de eventos" } },
   growth: { emoji: "🌱", name: { en:"Growth Guides", zh:"養成指南", ko:"육성 가이드", de:"Aufbau-Guides", fr:"Guides de progression", pt:"Guias de evolução", tr:"Gelişim Rehberleri", id:"Panduan Pengembangan", ru:"Гайды по развитию", th:"คู่มือพัฒนา", ar:"أدلة التطوير", es:"Guías de progreso" },
     guides: ["account-direction", "formations-rally-tips", "hero-cards", "f2p-heroes", "master-academy", "pet", "general-tips"] },
@@ -1060,7 +1064,7 @@ let openGuideGroup = null;
 
 function guideGroupOf(key) {
   if (key === HOME_GUIDE || TOP_GUIDES.includes(key)) return null;
-  return GUIDE_GROUPS.growth.guides.includes(key) ? "growth" : "events";
+  return ["tips", "growth"].find((g) => GUIDE_GROUPS[g].guides.includes(key)) || "events";
 }
 
 /* one-off events (no fixed cycle) get a small "irregular" tag next to their name (Sherry 2026-11-11) */
@@ -1075,7 +1079,7 @@ function guideChipHtml(key) {
 function renderGuideRow() {
   const row = document.getElementById("guideRow");
   const keys = guideKeys();
-  const members = { events: [], growth: [] };
+  const members = { tips: [], events: [], growth: [] };
   keys.forEach((k) => { const grp = guideGroupOf(k); if (grp && (!pageOf(k) || pageOf(k) === k)) members[grp].push(k); });   // a page with tabs is one entry
   RESEARCH_PAGES.forEach((p) => { if (p.group && !p.hold && members[p.group] && !p.tab) members[p.group].push("research-" + p.r); });   // a report that lives in a guide group
   members.events = [...members.events.filter((k) => !isIrregular(k)), ...members.events.filter(isIrregular)];   // the irregular (不定期) events go last (Sherry 2026-12-26)
@@ -1085,7 +1089,7 @@ function renderGuideRow() {
     + guideChipHtml(HOME_GUIDE).replace('class="guide-chip', 'class="guide-chip guide-home')
     + `<button type="button" class="guide-chip nav-arrow" aria-label="Forward" onclick="history.forward()"${navCur < navTop ? "" : " disabled"}>›</button></span>`;
   TOP_GUIDES.forEach((k) => { if (keys.includes(k)) html += guideChipHtml(k); });
-  for (const id of ["events", "growth"]) {
+  for (const id of ["tips", "events", "growth"]) {
     if (!members[id].length) continue;
     const grp = GUIDE_GROUPS[id];
     const isOpen = openGuideGroup === id;
@@ -1141,7 +1145,7 @@ window.toggleGuideGroup = toggleGuideGroup;
 window.pickGuideChip = pickGuideChip;
 
 /* Order of the guide buttons at the top. Guides not listed here are added at the end. */
-const GUIDE_ORDER = ["recent-events", "new-here", "nap-rules", "account-direction", "formations-rally-tips", "battle-tips", "f2p-heroes", "hero-cards", "hero-roulette", "master-academy", "general-tips", "mystic-trial", "pet", "bear-hunt", "swordland-showdown", "kvk"];
+const GUIDE_ORDER = ["recent-events", "new-here", "nap-rules", "account-direction", "formations-rally-tips", "battle-tips", "tips-rally", "tips-gear", "tips-heal", "f2p-heroes", "hero-cards", "hero-roulette", "master-academy", "general-tips", "mystic-trial", "pet", "bear-hunt", "swordland-showdown", "kvk"];
 
 function guideKeys() {
   const all = Object.keys(GUIDES).filter((k) => !GUIDES[k].hidden && !GUIDES[k].calOnly);   // calOnly: on the calendar, not a guide in the menu (Hall of Heroes — Sherry 2026-12-26: "只有說要在行事曆裡面而已")
