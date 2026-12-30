@@ -13,35 +13,40 @@
 const $ = (id) => document.getElementById(id), esc = OFFICER.util.esc;
 let lang = OFFICER.lang || "en";
 const T = {
-  en: { t: "Rally timing", d2: "Double rally", d3: "Triple rally", c1: "Counter-rally", c2: "Counter double rally",
+  en: { mt: "Minute timer", mtOpen: "🔁 Minute timer", every: "Every (s)", hold: "Hold (s)", start: "Start", stop: "Stop / reset", next: "next in", holding: "hold", opa: "See-through", pop: "Keep on top of other windows (computer)", snd: "Sound", drag: "Drag to move",
+    t: "Rally timing", d2: "Double rally", d3: "Triple rally", c1: "Counter-rally", c2: "Counter double rally",
     rally: "Rally time (min)", who: "Rally captain", march: "March (s)", after: "Lands after (s)", aHintD: "Lands after: 0 = lands first. Type 1 for a rally that should land 1 second later.",
     aHintC: "Lands after: how many seconds after their rally ours should land.", eM: "Their march (s)",
     first: "starts the rally first", when: "starts when {a}'s rally countdown shows", same: "starts together with {a}", theirs: "starts when their rally countdown shows",
     cant: "Cannot be done: started together with theirs it lands {n} s after them.", land0: "All land in the same second.", landN: "{a} lands {n} s later.",
     need: "Fill in every march time.", needE: "Fill in their march time and ours.", note: "Same rally time for everyone. The countdown is the one shown on the rally in the game.",
     copy: "Copy for the game chat", copied: "Copied", keep: "Names and times stay on this device.", close: "Close", tip: "Rally timing" },
-  zh: { t: "集結時間計算", d2: "雙集結", d3: "三集結", c1: "反集結", c2: "反雙集結",
+  zh: { mt: "每分鐘計時器", mtOpen: "🔁 每分鐘計時器", every: "每幾秒", hold: "停留（秒）", start: "開始", stop: "停止／歸零", next: "下一次", holding: "停留", opa: "透明度", pop: "固定在其他視窗上面（電腦）", snd: "聲音", drag: "拖曳移動",
+    t: "集結時間計算", d2: "雙集結", d3: "三集結", c1: "反集結", c2: "反雙集結",
     rally: "集結時間（分鐘）", who: "隊長", march: "行軍（秒）", after: "晚幾秒打到", aHintD: "晚幾秒打到：0 = 最先打到。要晚 1 秒打到的那一團填 1。",
     aHintC: "晚幾秒打到：我們要比對方的集結晚幾秒打到。", eM: "對方行軍（秒）",
     first: "先開集結", when: "在 {a} 的集結倒數到這個時間時開集結", same: "跟 {a} 同時開集結", theirs: "在對方的集結倒數到這個時間時開集結",
     cant: "做不到：就算跟對方同時開，也會比對方晚 {n} 秒打到。", land0: "全部同一秒打到。", landN: "{a} 晚 {n} 秒打到。",
     need: "請把每個人的行軍時間都填上。", needE: "請填對方和我們的行軍時間。", note: "大家的集結時間要一樣。倒數就是遊戲裡集結上顯示的那個倒數。",
     copy: "複製給遊戲聊天", copied: "已複製", keep: "名字和時間只留在這台裝置上。", close: "關閉", tip: "集結時間計算" },
-  pt: { t: "Tempo dos rallies", d2: "Rally duplo", d3: "Rally triplo", c1: "Contra-rally", c2: "Contra-rally duplo",
+  pt: { mt: "Timer de minuto", mtOpen: "🔁 Timer de minuto", every: "A cada (s)", hold: "Segurar (s)", start: "Iniciar", stop: "Parar / zerar", next: "próximo em", holding: "segurar", opa: "Transparência", pop: "Manter por cima das outras janelas (computador)", snd: "Som", drag: "Arraste para mover",
+    t: "Tempo dos rallies", d2: "Rally duplo", d3: "Rally triplo", c1: "Contra-rally", c2: "Contra-rally duplo",
     rally: "Tempo de rally (min)", who: "Capitão do Rally", march: "Marcha (s)", after: "Chega depois (s)", aHintD: "Chega depois: 0 = chega primeiro. Digite 1 no rally que deve chegar 1 segundo depois.",
     aHintC: "Chega depois: quantos segundos depois do rally deles o nosso deve chegar.", eM: "Marcha deles (s)",
     first: "abre o rally primeiro", when: "abre quando a contagem do rally de {a} mostrar", same: "abre junto com {a}", theirs: "abre quando a contagem do rally deles mostrar",
     cant: "Não dá: mesmo abrindo junto com o deles, chega {n} s depois.", land0: "Todos chegam no mesmo segundo.", landN: "{a} chega {n} s depois.",
     need: "Preencha todos os tempos de marcha.", needE: "Preencha a marcha deles e a nossa.", note: "O mesmo tempo de rally para todos. A contagem é a que aparece no rally dentro do jogo.",
     copy: "Copiar para o chat do jogo", copied: "Copiado", keep: "Nomes e tempos ficam só neste aparelho.", close: "Fechar", tip: "Tempo dos rallies" },
-  ar: { t: "توقيت الحشود", d2: "حشد مزدوج", d3: "حشد ثلاثي", c1: "حشد مضاد", c2: "حشد مضاد مزدوج",
+  ar: { mt: "مؤقّت الدقيقة", mtOpen: "🔁 مؤقّت الدقيقة", every: "كل (ث)", hold: "انتظار (ث)", start: "ابدأ", stop: "إيقاف / تصفير", next: "التالي بعد", holding: "انتظار", opa: "الشفافية", pop: "إبقاؤه فوق النوافذ الأخرى (الكمبيوتر)", snd: "الصوت", drag: "اسحب للتحريك",
+    t: "توقيت الحشود", d2: "حشد مزدوج", d3: "حشد ثلاثي", c1: "حشد مضاد", c2: "حشد مضاد مزدوج",
     rally: "مدة الحشد (دقيقة)", who: "قائد الحشد", march: "الزحف (ث)", after: "يصل بعد (ث)", aHintD: "يصل بعد: 0 = يصل أولًا. اكتب 1 للحشد الذي يجب أن يصل بعد ثانية واحدة.",
     aHintC: "يصل بعد: بكم ثانية يجب أن يصل حشدنا بعد حشدهم.", eM: "زحفهم (ث)",
     first: "يبدأ الحشد أولًا", when: "يبدأ عندما يُظهر عدّاد حشد {a}", same: "يبدأ مع {a} في اللحظة نفسها", theirs: "يبدأ عندما يُظهر عدّاد حشدهم",
     cant: "غير ممكن: حتى لو بدأ مع حشدهم سيصل بعدهم بـ {n} ث.", land0: "الجميع يصل في الثانية نفسها.", landN: "{a} يصل بعد {n} ث.",
     need: "أدخل كل أوقات الزحف.", needE: "أدخل زحفهم وزحفنا.", note: "مدة الحشد نفسها للجميع. العدّاد هو الظاهر على الحشد داخل اللعبة.",
     copy: "نسخ لدردشة اللعبة", copied: "تم النسخ", keep: "الأسماء والأوقات تبقى على هذا الجهاز فقط.", close: "إغلاق", tip: "توقيت الحشود" },
-  ko: { t: "집결 시간 계산", d2: "2중 집결", d3: "3중 집결", c1: "반격 집결", c2: "2중 반격 집결",
+  ko: { mt: "1분 타이머", mtOpen: "🔁 1분 타이머", every: "주기 (초)", hold: "대기 (초)", start: "시작", stop: "정지 / 초기화", next: "다음까지", holding: "대기", opa: "투명도", pop: "다른 창 위에 고정 (컴퓨터)", snd: "소리", drag: "끌어서 이동",
+    t: "집결 시간 계산", d2: "2중 집결", d3: "3중 집결", c1: "반격 집결", c2: "2중 반격 집결",
     rally: "집결 시간 (분)", who: "대장", march: "행군 (초)", after: "늦게 도착 (초)", aHintD: "늦게 도착: 0 = 가장 먼저 도착. 1초 늦게 도착할 집결에는 1을 입력하세요.",
     aHintC: "늦게 도착: 상대 집결보다 몇 초 뒤에 도착할지.", eM: "상대 행군 (초)",
     first: "먼저 집결을 엽니다", when: "{a}의 집결 카운트다운이 이 시간일 때 엽니다", same: "{a}와 동시에 엽니다", theirs: "상대 집결 카운트다운이 이 시간일 때 엽니다",
@@ -105,6 +110,7 @@ function build() {
     save(); out(); });
   dlg.addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (!b) return; const a = b.dataset.a;
     if (a === "close") return dlg.close();
+    if (a === "mt") { dlg.close(); return MT.open(); }
     if (a === "mode") { S.mode = b.dataset.v; save(); return draw(); }
     if (a === "copy") { const p = plan(); if (p.err) return; const txt = copyText(p), ok = () => { b.textContent = "✅ " + t("copied"); setTimeout(() => { b.textContent = "📋 " + t("copy"); }, 1500); };
       (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(ok, () => { const ta = document.createElement("textarea"); ta.value = txt; dlg.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch (er) {} ta.remove(); }); }
@@ -112,7 +118,7 @@ function build() {
 }
 function draw() {
   const c = counter(), inp = (k, v, ph, i, mode) => `<input data-k="${k}"${i != null ? ` data-i="${i}"` : ""} value="${esc(v ?? "")}" placeholder="${esc(ph || "")}" inputmode="${mode || "text"}" autocomplete="off" dir="auto">`;
-  dlg.innerHTML = `<style>${CSS}</style><div class="rt-h"><h2>⏱️ ${esc(t("t"))}</h2><button type="button" class="btn" data-a="close" aria-label="${esc(t("close"))}">✕</button></div>
+  dlg.innerHTML = `<style>${CSS}</style><div class="rt-h"><h2>⏱️ ${esc(t("t"))}</h2><span style="display:flex;gap:6px"><button type="button" class="btn small" data-a="mt">${esc(t("mtOpen"))}</button><button type="button" class="btn" data-a="close" aria-label="${esc(t("close"))}">✕</button></span></div>
     <div class="rt-modes">${Object.keys(MODES).map((m) => `<button type="button" class="btn${S.mode === m ? " on" : ""}" data-a="mode" data-v="${m}">${esc(t(m))}</button>`).join("")}</div>
     <div class="rt-f"><label>${esc(t("rally"))}${inp("rally", S.rally, "5", null, "numeric")}</label>${c ? `<label>${esc(t("eM"))}${inp("eM", S.eM, "40", null, "numeric")}</label>` : ""}</div>
     <div class="rt-grid"><span class="rt-lbl">${esc(t("who"))}</span><span class="rt-lbl">${esc(t("march"))}</span><span class="rt-lbl">${esc(t("after"))}</span>${rows().map((r, i) => inp("n", r.n, String.fromCharCode(65 + i), i) + inp("m", r.m, "42", i, "numeric") + inp("d", r.d, c ? "2" : "0", i, "numeric")).join("")}</div>
@@ -132,9 +138,72 @@ function out() {
     + (counter() ? "" : `<div class="rt-sum" dir="auto">${p.list.some((r) => r.d > 0) ? p.list.filter((r) => r.d > 0).map((r) => esc(t("landN", { a: r.n, n: r.d }))).join(" ") : esc(t("land0"))}</div>`);
 }
 function open() { build(); draw(); if (!dlg.open) dlg.showModal(); }
+
+/* ===== 🔁 Minute timer (asked for on 2026-12-31 for Eternity's Reach, where one skill can be used again every 60 seconds: "a 1 minute recurring
+   timer with a field for how many seconds we want to hold until next sequence, 1 button for start and stop/reset, a separate thing we can detach
+   and move around the screen, a way to control opacity"). A small panel that floats over the officer page: drag it by its top bar, make it
+   see-through with the slider, one button starts and stops (stopping resets). A round = "every" seconds counting down, then "hold" seconds, then
+   the next round by itself. A short beep and a flash at each change. On a computer (Chrome / Edge) ⧉ puts it in its own little window that stays
+   on top of other windows; a web page cannot float over the game on a phone, and it cannot press anything in the game. Settings stay on the device. ===== */
+const MT = (() => {
+  const K = "nxs-mt-v1"; let M = { every: 60, hold: 0, opa: 100, snd: 1, x: null, y: null }, el = null, t0 = 0, iv = 0, last = "", pip = null, ac = null;
+  try { Object.assign(M, JSON.parse(localStorage.getItem(K) || "{}")); } catch (e) {}
+  const keep = () => { try { localStorage.setItem(K, JSON.stringify(M)); } catch (e) {} };
+  const CSSM = `#mtBox{position:fixed;z-index:2147483000;width:216px;box-sizing:border-box;padding:0 10px 10px;border:1px solid var(--line,rgba(127,127,127,.45));border-radius:12px;background:var(--panel,#fff);color:var(--ink,inherit);box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:13px;touch-action:none}
+#mtBox.pip{position:static;width:auto;border:0;border-radius:0;box-shadow:none;opacity:1!important;min-height:100vh}
+#mtBox .mt-bar{display:flex;align-items:center;gap:6px;height:34px;cursor:move;user-select:none;-webkit-user-select:none;font-weight:700}#mtBox .mt-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mtBox .mt-bar button{border:0;background:transparent;color:inherit;font:inherit;font-size:16px;width:28px;height:28px;cursor:pointer;border-radius:6px}#mtBox .mt-bar button:hover{background:rgba(127,127,127,.2)}
+#mtBox .mt-t{font-size:54px;font-weight:800;line-height:1;text-align:center;font-variant-numeric:tabular-nums;padding:4px 0 0}#mtBox .mt-p{text-align:center;font-size:12.5px;opacity:.8;min-height:17px;margin-bottom:6px}
+#mtBox.hold .mt-t{color:#2f8a4e}#mtBox.flash{background:rgba(232,196,76,.55)}
+#mtBox .mt-go{width:100%;height:42px;border-radius:10px;border:1px solid var(--accent,#b3541e);background:var(--accent,#b3541e);color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer}#mtBox .mt-go.on{background:transparent;color:inherit}
+#mtBox .mt-f{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;margin-top:8px}#mtBox label{display:flex;flex-direction:column;gap:2px;font-size:11.5px;opacity:.9}
+#mtBox input[type=text]{font:inherit;font-size:16px;height:34px;padding:0 6px;border:1px solid var(--line,rgba(127,127,127,.45));border-radius:8px;background:transparent;color:inherit;width:100%;box-sizing:border-box;min-width:0}
+#mtBox .mt-o{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px}#mtBox .mt-o input{flex:1;min-width:0}`;
+  const num = (v, d, lo, hi) => { const n = Math.round(+v); return isNaN(n) ? d : Math.max(lo, Math.min(hi, n)); };
+  function beep(hi) { if (!M.snd) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = hi ? 1175 : 784; g.gain.value = 0.15; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.18); } catch (e) {} if (navigator.vibrate) try { navigator.vibrate(hi ? [120, 60, 120] : 120); } catch (e) {} }
+  function show() {
+    if (!el) return; const q = (c) => el.querySelector(c), ev = num(M.every, 60, 5, 3600), ho = num(M.hold, 0, 0, 3600);
+    q(".mt-go").textContent = t0 ? t("stop") : t("start"); q(".mt-go").classList.toggle("on", !!t0);
+    if (!t0) { q(".mt-t").textContent = ev; q(".mt-p").textContent = ho ? `+ ${t("holding")} ${ho}` : ""; el.classList.remove("hold"); last = ""; return; }
+    const x = ((Date.now() - t0) / 1000) % (ev + ho), inHold = x >= ev, left = Math.ceil(inHold ? ev + ho - x : ev - x), n = Math.floor((Date.now() - t0) / 1000 / (ev + ho)) + 1, ph = (inHold ? "h" : "c") + n;
+    q(".mt-t").textContent = left; q(".mt-p").textContent = `${inHold ? t("holding") : t("next")} · #${n}`; el.classList.toggle("hold", inHold);
+    if (last && ph !== last) { beep(inHold || !ho); el.classList.add("flash"); setTimeout(() => el && el.classList.remove("flash"), 450); }   // the round is over (→ hold, or → next round when there is no hold): high beep; hold over: low beep
+    last = ph;
+  }
+  function place() { if (!el || pip) return; const w = el.offsetWidth || 216, h = el.offsetHeight || 230; M.x = Math.max(4, Math.min(innerWidth - w - 4, M.x == null ? innerWidth - w - 14 : M.x)); M.y = Math.max(4, Math.min(innerHeight - h - 4, M.y == null ? 76 : M.y)); el.style.left = M.x + "px"; el.style.top = M.y + "px"; el.style.opacity = Math.max(0.2, num(M.opa, 100, 20, 100) / 100); }
+  function make() {
+    el = document.createElement("div"); el.id = "mtBox"; const canPip = "documentPictureInPicture" in window;
+    el.innerHTML = `<style>${CSSM}</style><div class="mt-bar" title="${esc(t("drag"))}"><span>🔁 ${esc(t("mt"))}</span>${canPip ? `<button type="button" data-m="pip" title="${esc(t("pop"))}" aria-label="${esc(t("pop"))}">⧉</button>` : ""}<button type="button" data-m="snd" title="${esc(t("snd"))}" aria-label="${esc(t("snd"))}">${M.snd ? "🔔" : "🔕"}</button><button type="button" data-m="x" aria-label="${esc(t("close"))}">✕</button></div>
+      <div class="mt-t" dir="ltr"></div><div class="mt-p" dir="auto"></div><button type="button" class="mt-go" data-m="go"></button>
+      <div class="mt-f"><label>${esc(t("every"))}<input type="text" inputmode="numeric" data-mk="every" value="${esc(M.every)}"></label><label>${esc(t("hold"))}<input type="text" inputmode="numeric" data-mk="hold" value="${esc(M.hold)}"></label>
+      <label class="mt-o">${esc(t("opa"))}<input type="range" min="20" max="100" step="5" data-mk="opa" value="${esc(M.opa)}"></label></div>`;
+    el.addEventListener("click", (e) => { const b = e.target.closest("[data-m]"); if (!b) return; const m = b.dataset.m;
+      if (m === "go") { if (t0) { t0 = 0; } else { t0 = Date.now(); last = ""; beep(false); } return show(); }
+      if (m === "snd") { M.snd = M.snd ? 0 : 1; b.textContent = M.snd ? "🔔" : "🔕"; return keep(); }
+      if (m === "x") return close();
+      if (m === "pip") return pop(); });
+    el.addEventListener("input", (e) => { const k = e.target.dataset.mk; if (!k) return; M[k] = e.target.value; keep(); if (k === "opa") place(); else if (!t0) show(); });
+    const bar = el.querySelector(".mt-bar"); let d = null;
+    bar.addEventListener("pointerdown", (e) => { if (pip || e.target.closest("button")) return; d = { x: e.clientX - M.x, y: e.clientY - M.y }; bar.setPointerCapture(e.pointerId); });
+    bar.addEventListener("pointermove", (e) => { if (!d) return; M.x = e.clientX - d.x; M.y = e.clientY - d.y; place(); });
+    const up = () => { if (d) { d = null; keep(); } }; bar.addEventListener("pointerup", up); bar.addEventListener("pointercancel", up);
+  }
+  async function pop() {   // its own small window that stays above other windows (Chrome / Edge on a computer)
+    if (pip) { pip.close(); return; }
+    try { pip = await window.documentPictureInPicture.requestWindow({ width: 236, height: 250 }); } catch (e) { pip = null; return; }
+    pip.document.documentElement.setAttribute("style", document.documentElement.getAttribute("style") || ""); pip.document.documentElement.className = document.documentElement.className;
+    [...document.querySelectorAll("style")].slice(0, 3).forEach((st) => { if (!st.closest("#mtBox")) pip.document.head.appendChild(st.cloneNode(true)); });
+    pip.document.body.style.margin = "0"; el.classList.add("pip"); el.style.left = el.style.top = ""; pip.document.body.appendChild(el);
+    pip.addEventListener("pagehide", () => { pip = null; if (!el) return; el.classList.remove("pip"); document.body.appendChild(el); place(); });
+  }
+  function close() { clearInterval(iv); iv = 0; t0 = 0; if (pip) { const p = pip; pip = null; try { p.close(); } catch (e) {} } if (el) el.remove(); el = null; }
+  function openM() { if (el) return; make(); document.body.appendChild(el); place(); show(); iv = setInterval(show, 200); }
+  window.addEventListener("resize", place);
+  return { open: openM, close, redraw() { if (!el) return; const run = t0, p = pip; if (p) return; el.remove(); el = null; clearInterval(iv); make(); document.body.appendChild(el); t0 = run; place(); show(); iv = setInterval(show, 200); } };
+})();
 function mount() {
   const b = $("rtBtn"); if (!b || b.dataset.on) return; b.dataset.on = "1"; b.title = t("tip"); b.setAttribute("aria-label", t("tip")); b.addEventListener("click", open);
 }
-window.RALLYTIME = { open, setLang(l) { lang = l; const b = $("rtBtn"); if (b) { b.title = t("tip"); b.setAttribute("aria-label", t("tip")); } if (dlg && dlg.open) draw(); }, _plan: plan, _S: S };
+window.RALLYTIME = { open, setLang(l) { lang = l; const b = $("rtBtn"); if (b) { b.title = t("tip"); b.setAttribute("aria-label", t("tip")); } if (dlg && dlg.open) draw(); MT.redraw(); }, timer: MT.open, _plan: plan, _S: S };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
 })();
