@@ -266,12 +266,14 @@ In den anderen fünf Zonen stellen die Prüferkunder Lv.10-Soldaten bereit – v
 👑 Rally: Nur die ⚔️ Begleittierfertigkeit des Rally-Anführers zählt. Ausnahme Furchtloses Gebrüll: Damit schickst du auch beim Beitreten mehr Truppen
 🛡️ Garnison: Nur die Begleittiere des stärksten Verteidigers zählen (Antwort des Kingshot-Supports laut einem Video – von uns nicht getestet)
 📈 Wie weit jedes Begleittier
-Aus Guide-Videos, für Spieler, die wenig ausgeben. Das Bild unten zeigt die Reihenfolge ab Fertigkeit Lv. 4.
+Aus Guide-Videos, für Spieler, die wenig ausgeben. Die zwei Bilder zeigen die Reihenfolge nach Fertigkeit Lv. 4.
 Alle Begleittiere nach und nach auf Lv. 40 (Fertigkeit Lv. 4). Bis dahin brauchst du keine Beförderungsmedaillen
 Löwe: bekommt die Medaillen zuerst. Auf Lv. 80 ist die Fertigkeit jeden Tag bereit
 Riesennashorn: zuerst Lv. 30, für Mächtiger Bison. Höher, wenn du Rallys startest
 Mächtiger Bison: Lv. 50 (+7.500 Truppen), auch gut, wenn du nur beitrittst
 Elch, Grizzlybär: über Lv. 40 nur, wenn du Rallys startest
+Keine oder geringe Ausgaben
+Mittlere bis hohe Ausgaben
 🔄 Veredeln
 Das Spiel vergleicht nur die Summe. Sieh dir jeden Wert selbst an, zuerst Infanterie-Gesundheit und Bogenschütze-Tödlichkeit
 Ein Wert, der die nächste Farbe erreicht, fällt nicht mehr darunter

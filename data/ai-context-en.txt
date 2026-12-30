@@ -266,12 +266,14 @@ In the other five zones the Trial Explorers supply Lv.10 soldiers, so just raise
 👑 Rally: only the rally leader's ⚔️ Pet Skills count. Fearless Roar is different: it also lets you send more troops when you join
 🛡️ Garrison: only the pets of the strongest defender count (Kingshot support's answer, reported in a video — not tested by us)
 📈 How far to raise each pet
-From guide videos, for players who spend little. The picture below shows the order once the skill is above Lv. 4.
+From guide videos, for players who spend little. The two pictures show the order once the skill is above Lv. 4.
 All pets, step by step: Lv. 40 (skill Lv. 4). Up to there you need no promotion medals
 Lion: gets the medals first. At Lv. 80 its skill is ready every day
 Giant Rhino: Lv. 30 first, for Mighty Bison. Higher if you lead rallies
 Mighty Bison: Lv. 50 (+7,500 troops), also good if you only join
 Moose, Grizzly Bear: above Lv. 40 only if you lead rallies
+Free or low spend
+Mid to high spend
 🔄 Refining
 The game only compares the total. Look at each stat yourself, first Infantry Health and Archer Lethality
 A stat that reaches the next colour can't fall back below it

@@ -266,12 +266,14 @@ En las otras cinco zonas, los Exploradores de la Prueba proporcionan Soldados Nv
 👑 Ataque Conjunto: solo cuenta la ⚔️ Habilidad de mascota de quien inicia el ataque. Excepción, Rugido intrépido: también envías más tropas cuando te unes
 🛡️ Guarnición: solo cuentan las mascotas del defensor más fuerte (respuesta del soporte de Kingshot citada en un vídeo, no probada por nosotros)
 📈 Hasta dónde subir cada mascota
-De vídeos de guía, para quien gasta poco. La imagen de abajo muestra el orden después de la habilidad Nv. 4.
+De vídeos de guía, para quien gasta poco. Las dos imágenes muestran el orden después de la habilidad Nv. 4.
 Todas las mascotas, poco a poco: Nv. 40 (habilidad Nv. 4). Hasta ahí no hacen falta medallas de promoción
 León: las medallas, primero para él. A Nv. 80 su habilidad está lista cada día
 Rinoceronte gigante: primero Nv. 30, para Bisonte imponente. Más alto si inicias ataques conjuntos
 Bisonte imponente: Nv. 50 (+7.500 tropas), útil también si solo te unes
 Alce, Oso pardo: por encima de Nv. 40 solo si inicias ataques conjuntos
+Sin gasto o gasto bajo
+Gasto medio a alto
 🔄 Refinar
 El juego solo compara el total. Mira cada atributo tú mismo, primero Salud (Infantería) y Letalidad (Arquero)
 Un atributo que llega al siguiente color ya no baja de él

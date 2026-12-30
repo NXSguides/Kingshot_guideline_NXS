@@ -266,12 +266,14 @@ Nas outras cinco zonas, os Exploradores de Prova fornecem soldados de nível 10:
 👑 Rally: só conta a ⚔️ Habilidade de Animal de quem inicia o rally. Exceção, Rugido Destemido: você também envia mais tropas quando entra no rally dos outros
 🛡️ Guarnição: só contam os pets do defensor mais forte (resposta do suporte do Kingshot citada em um vídeo, não testada por nós)
 📈 Até onde evoluir cada pet
-De vídeos de guia, para quem gasta pouco. A imagem abaixo mostra a ordem depois da habilidade Nv. 4.
+De vídeos de guia, para quem gasta pouco. As duas imagens mostram a ordem depois da habilidade Nv. 4.
 Todos os pets, aos poucos: Nv. 40 (habilidade Nv. 4). Até aí não precisa de medalhas de promoção
 Leão: recebe as medalhas primeiro. No Nv. 80 a habilidade fica pronta todo dia
 Rinoceronte Gigante: primeiro Nv. 30, para Poderoso Bisão. Mais alto se você lidera rallies
 Poderoso Bisão: Nv. 50 (+7.500 tropas), bom também para quem só entra
 Alce, Urso Pardo: acima do Nv. 40 só se você lidera rallies
+Sem gastos ou gasto baixo
+Gasto médio a alto
 🔄 Refinar
 O jogo só compara o total. Veja cada atributo você mesmo, primeiro Vida (Infantaria) e Letalidade (Arquearia)
 Um atributo que chega à próxima cor não volta para a cor de baixo

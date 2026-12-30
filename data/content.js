@@ -2910,7 +2910,7 @@ const GUIDES = {
           "🛡️ Garrison: only the pets of the strongest defender count (Kingshot support's answer, reported in a video — not tested by us)"
         ] },
         { type: "h", text: "📈 How far to raise each pet" },
-        { type: "p", text: "From guide videos, for players who spend little. The picture below shows the order once the skill is above Lv. 4." },
+        { type: "p", text: "From guide videos, for players who spend little. The two pictures show the order once the skill is above Lv. 4." },
         { type: "list", items: [
           "All pets, step by step: Lv. 40 (skill Lv. 4). Up to there you need no promotion medals",
           "**{lion}**: gets the medals first. At Lv. 80 its skill is ready every day",
@@ -2918,7 +2918,10 @@ const GUIDES = {
           "**{mightyBison}**: Lv. 50 (+7,500 troops), also good if you only join",
           "**{moose}**, **{grizzlyBear}**: above Lv. 40 only if you lead rallies"
         ] },
+        { type: "sub", text: "Free or low spend" },
         { type: "img", src: "figures/pets.jpeg", alt: "Pets" },
+        { type: "sub", text: "Mid to high spend" },
+        { type: "img", src: "figures/pets-spender.jpeg", alt: "Pets" },
         { type: "h", text: "🔄 Refining" },
         { type: "list", items: [
           "The game only compares the total. Look at each stat yourself, first {infantry} {health} and {archer} {lethality}",
@@ -2955,7 +2958,7 @@ const GUIDES = {
           "🛡️ 駐防：只算守軍裡最強那一位的寵物（影片轉述的客服回覆，我們還沒測過）"
         ] },
         { type: "h", text: "📈 每隻寵物升到哪裡" },
-        { type: "p", text: "整理自攻略影片，適合少課金的玩家。下面的圖是技能 4 級以後的優先順序。" },
+        { type: "p", text: "整理自攻略影片，適合少課金的玩家。下面兩張圖是技能 4 級以後的優先順序。" },
         { type: "list", items: [
           "所有寵物慢慢升到 40 級（技能 4 級），到這裡都不用晉升勳章",
           "**{lion}**：勳章優先給牠。80 級時技能每天都能用",
@@ -2963,7 +2966,10 @@ const GUIDES = {
           "**{mightyBison}**：50 級（多帶 7,500 兵），只加入集結的人也用得到",
           "**{moose}**、**{grizzlyBear}**：會開集結的人才需要超過 40 級"
         ] },
+        { type: "sub", text: "無課、小課" },
         { type: "img", src: "figures/pets.jpeg", alt: "Pets" },
+        { type: "sub", text: "中課、重課" },
+        { type: "img", src: "figures/pets-spender.jpeg", alt: "Pets" },
         { type: "h", text: "🔄 洗煉" },
         { type: "list", items: [
           "遊戲只比較總分，每一項要自己看，先看{infantry}{health}和{archer}{lethality}",
@@ -3000,7 +3006,7 @@ const GUIDES = {
           "🛡️ 수비: 수비 인원 중 가장 강한 한 명의 펫만 적용 (영상에서 전한 고객센터 답변, 저희는 아직 테스트 안 함)"
         ] },
         { type: "h", text: "📈 펫별로 어디까지 키울까" },
-        { type: "p", text: "공략 영상을 정리한 내용이며, 과금이 적은 분께 맞습니다. 아래 그림은 스킬 Lv.4 이후의 우선순위입니다." },
+        { type: "p", text: "공략 영상을 정리한 내용이며, 과금이 적은 분께 맞습니다. 아래 두 그림은 스킬 Lv.4 이후의 우선순위입니다." },
         { type: "list", items: [
           "모든 펫을 천천히 Lv.40까지 (스킬 Lv.4). 여기까지는 승급 훈장이 필요 없음",
           "**{lion}**: 훈장을 가장 먼저 사용. Lv.80이면 스킬을 매일 쓸 수 있음",
@@ -3008,7 +3014,10 @@ const GUIDES = {
           "**{mightyBison}**: Lv.50 (병력 +7,500), 합류만 하는 분께도 유용",
           "**{moose}**, **{grizzlyBear}**: Lv.40 이상은 집결을 여는 분만"
         ] },
+        { type: "sub", text: "무과금·소과금" },
         { type: "img", src: "figures/pets.jpeg", alt: "Pets" },
+        { type: "sub", text: "중과금·고과금" },
+        { type: "img", src: "figures/pets-spender.jpeg", alt: "Pets" },
         { type: "h", text: "🔄 단련" },
         { type: "list", items: [
           "게임은 합계만 비교합니다. 항목별로 직접 확인하고, {infantry} {health}와 {archer} {lethality}을 먼저 보세요",
@@ -3045,7 +3054,7 @@ const GUIDES = {
           "🛡️ Garnison: Nur die Begleittiere des stärksten Verteidigers zählen (Antwort des Kingshot-Supports laut einem Video – von uns nicht getestet)"
         ] },
         { type: "h", text: "📈 Wie weit jedes Begleittier" },
-        { type: "p", text: "Aus Guide-Videos, für Spieler, die wenig ausgeben. Das Bild unten zeigt die Reihenfolge ab Fertigkeit Lv. 4." },
+        { type: "p", text: "Aus Guide-Videos, für Spieler, die wenig ausgeben. Die zwei Bilder zeigen die Reihenfolge nach Fertigkeit Lv. 4." },
         { type: "list", items: [
           "Alle Begleittiere nach und nach auf Lv. 40 (Fertigkeit Lv. 4). Bis dahin brauchst du keine Beförderungsmedaillen",
           "**{lion}**: bekommt die Medaillen zuerst. Auf Lv. 80 ist die Fertigkeit jeden Tag bereit",
@@ -3053,7 +3062,10 @@ const GUIDES = {
           "**{mightyBison}**: Lv. 50 (+7.500 Truppen), auch gut, wenn du nur beitrittst",
           "**{moose}**, **{grizzlyBear}**: über Lv. 40 nur, wenn du Rallys startest"
         ] },
+        { type: "sub", text: "Keine oder geringe Ausgaben" },
         { type: "img", src: "figures/pets.jpeg", alt: "Pets" },
+        { type: "sub", text: "Mittlere bis hohe Ausgaben" },
+        { type: "img", src: "figures/pets-spender.jpeg", alt: "Pets" },
         { type: "h", text: "🔄 Veredeln" },
         { type: "list", items: [
           "Das Spiel vergleicht nur die Summe. Sieh dir jeden Wert selbst an, zuerst {infantry}-{health} und {archer}-{lethality}",
@@ -3090,7 +3102,7 @@ const GUIDES = {
           "🛡️ Garnison : seuls les animaux du défenseur le plus fort comptent (réponse du support Kingshot citée dans une vidéo, pas testée par nous)"
         ] },
         { type: "h", text: "📈 Jusqu'où monter chaque animal" },
-        { type: "p", text: "D'après des vidéos de guide, pour les joueurs qui dépensent peu. L'image ci-dessous montre l'ordre après la compétence Niv. 4." },
+        { type: "p", text: "D'après des vidéos de guide, pour les joueurs qui dépensent peu. Les deux images montrent l'ordre après la compétence Niv. 4." },
         { type: "list", items: [
           "Tous les animaux, petit à petit : Niv. 40 (compétence Niv. 4). Jusque-là, aucune médaille de promotion n'est nécessaire",
           "**{lion}** : les médailles d'abord pour lui. Au Niv. 80, sa compétence est prête chaque jour",
@@ -3098,7 +3110,10 @@ const GUIDES = {
           "**{mightyBison}** : Niv. 50 (+7 500 troupes), utile aussi si tu ne fais que rejoindre",
           "**{moose}**, **{grizzlyBear}** : au-delà du Niv. 40 seulement si tu lances des ralliements"
         ] },
+        { type: "sub", text: "Sans dépense ou petites dépenses" },
         { type: "img", src: "figures/pets.jpeg", alt: "Pets" },
+        { type: "sub", text: "Dépenses moyennes à élevées" },
+        { type: "img", src: "figures/pets-spender.jpeg", alt: "Pets" },
         { type: "h", text: "🔄 Affiner" },
         { type: "list", items: [
           "Le jeu compare seulement le total. Regarde chaque stat toi-même, d'abord {health} ({infantry}) et {lethality} ({archer})",
@@ -3135,7 +3150,7 @@ const GUIDES = {
           "🛡️ Guarnição: só contam os pets do defensor mais forte (resposta do suporte do Kingshot citada em um vídeo, não testada por nós)"
         ] },
         { type: "h", text: "📈 Até onde evoluir cada pet" },
-        { type: "p", text: "De vídeos de guia, para quem gasta pouco. A imagem abaixo mostra a ordem depois da habilidade Nv. 4." },
+        { type: "p", text: "De vídeos de guia, para quem gasta pouco. As duas imagens mostram a ordem depois da habilidade Nv. 4." },
         { type: "list", items: [
           "Todos os pets, aos poucos: Nv. 40 (habilidade Nv. 4). Até aí não precisa de medalhas de promoção",
           "**{lion}**: recebe as medalhas primeiro. No Nv. 80 a habilidade fica pronta todo dia",
@@ -3143,7 +3158,10 @@ const GUIDES = {
           "**{mightyBison}**: Nv. 50 (+7.500 tropas), bom também para quem só entra",
           "**{moose}**, **{grizzlyBear}**: acima do Nv. 40 só se você lidera rallies"
         ] },
+        { type: "sub", text: "Sem gastos ou gasto baixo" },
         { type: "img", src: "figures/pets.jpeg", alt: "Pets" },
+        { type: "sub", text: "Gasto médio a alto" },
+        { type: "img", src: "figures/pets-spender.jpeg", alt: "Pets" },
         { type: "h", text: "🔄 Refinar" },
         { type: "list", items: [
           "O jogo só compara o total. Veja cada atributo você mesmo, primeiro {health} ({infantry}) e {lethality} ({archer})",
@@ -3180,7 +3198,7 @@ const GUIDES = {
           "🛡️ Garnizon: Yalnızca en güçlü savunucunun petleri geçerlidir (bir videoda aktarılan Kingshot destek yanıtı, biz test etmedik)"
         ] },
         { type: "h", text: "📈 Her pet nereye kadar" },
-        { type: "p", text: "Rehber videolarından, az harcayan oyuncular için. Aşağıdaki resim, yetenek Sv. 4'ten sonraki sırayı gösterir." },
+        { type: "p", text: "Rehber videolarından, az harcayan oyuncular için. Aşağıdaki iki resim, yetenek Sv. 4'ten sonraki sırayı gösterir." },
         { type: "list", items: [
           "Tüm petler yavaş yavaş Sv. 40 (yetenek Sv. 4). Oraya kadar terfi madalyası gerekmez",
           "**{lion}**: madalyalar önce ona. Sv. 80'de yeteneği her gün hazır olur",
@@ -3188,7 +3206,10 @@ const GUIDES = {
           "**{mightyBison}**: Sv. 50 (+7.500 birlik), yalnızca katılanlar için de iyi",
           "**{moose}**, **{grizzlyBear}**: Sv. 40 üstü yalnızca seferberlik başlatıyorsan"
         ] },
+        { type: "sub", text: "Harcama yok veya az" },
         { type: "img", src: "figures/pets.jpeg", alt: "Pets" },
+        { type: "sub", text: "Orta ve yüksek harcama" },
+        { type: "img", src: "figures/pets-spender.jpeg", alt: "Pets" },
         { type: "h", text: "🔄 Geliştirme" },
         { type: "list", items: [
           "Oyun yalnızca toplamı karşılaştırır. Her değere kendin bak; önce {health} ({infantry}) ve {lethality} ({archer})",
@@ -3225,7 +3246,7 @@ const GUIDES = {
           "🛡️ Garnisun: hanya peliharaan milik pemain bertahan terkuat yang dihitung (jawaban support Kingshot yang dikutip sebuah video, belum kami uji)"
         ] },
         { type: "h", text: "📈 Sampai level berapa" },
-        { type: "p", text: "Dari video panduan, untuk pemain yang sedikit belanja. Gambar di bawah menunjukkan urutan setelah skill Lv. 4." },
+        { type: "p", text: "Dari video panduan, untuk pemain yang sedikit belanja. Dua gambar di bawah menunjukkan urutan setelah skill Lv. 4." },
         { type: "list", items: [
           "Semua peliharaan, pelan-pelan: Lv. 40 (skill Lv. 4). Sampai di situ tidak perlu medali promosi",
           "**{lion}**: medali untuknya dulu. Di Lv. 80 skill-nya siap setiap hari",
@@ -3233,7 +3254,10 @@ const GUIDES = {
           "**{mightyBison}**: Lv. 50 (+7.500 pasukan), juga berguna kalau kamu hanya bergabung",
           "**{moose}**, **{grizzlyBear}**: di atas Lv. 40 hanya kalau kamu memimpin reli"
         ] },
+        { type: "sub", text: "Gratis atau sedikit belanja" },
         { type: "img", src: "figures/pets.jpeg", alt: "Pets" },
+        { type: "sub", text: "Belanja sedang sampai banyak" },
+        { type: "img", src: "figures/pets-spender.jpeg", alt: "Pets" },
         { type: "h", text: "🔄 Sempurnakan" },
         { type: "list", items: [
           "Game hanya membandingkan total. Periksa sendiri tiap stat, utamakan {health} {infantry} dan {lethality} {archer}",
@@ -3270,7 +3294,7 @@ const GUIDES = {
           "🛡️ Гарнизон: учитываются только питомцы сильнейшего защитника (ответ поддержки Kingshot из видео, мы не проверяли)"
         ] },
         { type: "h", text: "📈 До какого уровня растить" },
-        { type: "p", text: "По видеогайдам, для тех, кто мало тратит. На картинке ниже — порядок после 4 уровня навыка." },
+        { type: "p", text: "По видеогайдам, для тех, кто мало тратит. На двух картинках ниже — порядок после 4 уровня навыка." },
         { type: "list", items: [
           "Всех питомцев постепенно до 40 ур. (навык 4 ур.). До этого медали повышения не нужны",
           "**{lion}**: медали в первую очередь ему. На 80 ур. навык готов каждый день",
@@ -3278,7 +3302,10 @@ const GUIDES = {
           "**{mightyBison}**: 50 ур. (+7500 войск), полезен и тем, кто только вступает",
           "**{moose}**, **{grizzlyBear}**: выше 40 ур. — только если вы начинаете рейды"
         ] },
+        { type: "sub", text: "Без трат или мало трат" },
         { type: "img", src: "figures/pets.jpeg", alt: "Pets" },
+        { type: "sub", text: "Средние и большие траты" },
+        { type: "img", src: "figures/pets-spender.jpeg", alt: "Pets" },
         { type: "h", text: "🔄 Совершенствование" },
         { type: "list", items: [
           "Игра сравнивает только сумму. Смотрите каждый показатель сами, прежде всего {health} ({infantry}) и {lethality} ({archer})",
@@ -3315,7 +3342,7 @@ const GUIDES = {
           "🛡️ คุ้มกัน: นับเฉพาะสัตว์เลี้ยงของผู้ป้องกันที่แข็งแกร่งที่สุด (คำตอบจากฝ่ายสนับสนุน Kingshot ที่วิดีโอเล่าต่อ เรายังไม่ได้ทดสอบ)"
         ] },
         { type: "h", text: "📈 ควรอัปถึงเลเวลไหน" },
-        { type: "p", text: "รวบรวมจากวิดีโอไกด์ เหมาะกับคนที่เติมน้อย รูปด้านล่างคือลำดับหลังทักษะ Lv.4" },
+        { type: "p", text: "รวบรวมจากวิดีโอไกด์ เหมาะกับคนที่เติมน้อย สองรูปด้านล่างคือลำดับหลังทักษะ Lv.4" },
         { type: "list", items: [
           "สัตว์เลี้ยงทุกตัว ค่อย ๆ อัปถึง Lv.40 (ทักษะ Lv.4) ถึงตรงนี้ยังไม่ต้องใช้เหรียญเลื่อนขั้น",
           "**{lion}**: ให้เหรียญก่อนตัวอื่น ที่ Lv.80 ใช้ทักษะได้ทุกวัน",
@@ -3323,7 +3350,10 @@ const GUIDES = {
           "**{mightyBison}**: Lv.50 (ทหาร +7,500) คนที่เข้าร่วมอย่างเดียวก็ใช้ได้",
           "**{moose}**, **{grizzlyBear}**: เกิน Lv.40 เฉพาะคนที่เปิดทีมระดมพล"
         ] },
+        { type: "sub", text: "ไม่เติมหรือเติมน้อย" },
         { type: "img", src: "figures/pets.jpeg", alt: "Pets" },
+        { type: "sub", text: "เติมปานกลางถึงมาก" },
+        { type: "img", src: "figures/pets-spender.jpeg", alt: "Pets" },
         { type: "h", text: "🔄 ปรับแต่ง" },
         { type: "list", items: [
           "เกมเทียบแค่ผลรวม ให้ดูค่าแต่ละอย่างเอง เริ่มจาก{health}ของ{infantry}และ{lethality}ของ{archer}",
@@ -3360,7 +3390,7 @@ const GUIDES = {
           "🛡️ الحامية: تُحتسب حيوانات أقوى مدافع فقط (رد دعم Kingshot كما نقله فيديو، ولم نختبره نحن)"
         ] },
         { type: "h", text: "📈 إلى أي مستوى ترفع كل حيوان" },
-        { type: "p", text: "من فيديوهات الشرح، لمن ينفق القليل. الصورة أدناه تبيّن الترتيب بعد مستوى المهارة 4." },
+        { type: "p", text: "من فيديوهات الشرح، لمن ينفق القليل. الصورتان أدناه تبيّنان الترتيب بعد مستوى المهارة 4." },
         { type: "list", items: [
           "كل الحيوانات تدريجيًا إلى المستوى 40 (المهارة 4). حتى هنا لا تحتاج ميداليات ترقية",
           "**{lion}**: الميداليات له أولًا. في المستوى 80 تصبح مهارته جاهزة كل يوم",
@@ -3368,7 +3398,10 @@ const GUIDES = {
           "**{mightyBison}**: المستوى 50 (‎+7,500‎ من القوات)، ومفيد أيضًا لمن ينضم فقط",
           "**{moose}**، **{grizzlyBear}**: فوق المستوى 40 فقط إن كنت تقود الحشود"
         ] },
+        { type: "sub", text: "بلا إنفاق أو إنفاق قليل" },
         { type: "img", src: "figures/pets.jpeg", alt: "Pets" },
+        { type: "sub", text: "إنفاق متوسط إلى مرتفع" },
+        { type: "img", src: "figures/pets-spender.jpeg", alt: "Pets" },
         { type: "h", text: "🔄 تحسين" },
         { type: "list", items: [
           "اللعبة تقارن المجموع فقط. راجع كل سمة بنفسك، وأولًا {health} {infantry} و{lethality} {archer}",
@@ -3405,7 +3438,7 @@ const GUIDES = {
           "🛡️ Guarnición: solo cuentan las mascotas del defensor más fuerte (respuesta del soporte de Kingshot citada en un vídeo, no probada por nosotros)"
         ] },
         { type: "h", text: "📈 Hasta dónde subir cada mascota" },
-        { type: "p", text: "De vídeos de guía, para quien gasta poco. La imagen de abajo muestra el orden después de la habilidad Nv. 4." },
+        { type: "p", text: "De vídeos de guía, para quien gasta poco. Las dos imágenes muestran el orden después de la habilidad Nv. 4." },
         { type: "list", items: [
           "Todas las mascotas, poco a poco: Nv. 40 (habilidad Nv. 4). Hasta ahí no hacen falta medallas de promoción",
           "**{lion}**: las medallas, primero para él. A Nv. 80 su habilidad está lista cada día",
@@ -3413,7 +3446,10 @@ const GUIDES = {
           "**{mightyBison}**: Nv. 50 (+7.500 tropas), útil también si solo te unes",
           "**{moose}**, **{grizzlyBear}**: por encima de Nv. 40 solo si inicias ataques conjuntos"
         ] },
+        { type: "sub", text: "Sin gasto o gasto bajo" },
         { type: "img", src: "figures/pets.jpeg", alt: "Pets" },
+        { type: "sub", text: "Gasto medio a alto" },
+        { type: "img", src: "figures/pets-spender.jpeg", alt: "Pets" },
         { type: "h", text: "🔄 Refinar" },
         { type: "list", items: [
           "El juego solo compara el total. Mira cada atributo tú mismo, primero {health} ({infantry}) y {lethality} ({archer})",

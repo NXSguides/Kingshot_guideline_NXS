@@ -266,12 +266,14 @@ Dans les cinq autres zones, les Explorateurs de l'Épreuve fournissent des solda
 👑 Ralliement : seule la ⚔️ Compétence de l'Animal du lanceur du ralliement compte. Exception, Rugissement Intrépide : tu envoies aussi plus de troupes quand tu rejoins
 🛡️ Garnison : seuls les animaux du défenseur le plus fort comptent (réponse du support Kingshot citée dans une vidéo, pas testée par nous)
 📈 Jusqu'où monter chaque animal
-D'après des vidéos de guide, pour les joueurs qui dépensent peu. L'image ci-dessous montre l'ordre après la compétence Niv. 4.
+D'après des vidéos de guide, pour les joueurs qui dépensent peu. Les deux images montrent l'ordre après la compétence Niv. 4.
 Tous les animaux, petit à petit : Niv. 40 (compétence Niv. 4). Jusque-là, aucune médaille de promotion n'est nécessaire
 Lion : les médailles d'abord pour lui. Au Niv. 80, sa compétence est prête chaque jour
 Rhinocéros Géant : d'abord Niv. 30, pour Puissant Bison. Plus haut si tu lances des ralliements
 Puissant Bison : Niv. 50 (+7 500 troupes), utile aussi si tu ne fais que rejoindre
 Élan, Grizzly : au-delà du Niv. 40 seulement si tu lances des ralliements
+Sans dépense ou petites dépenses
+Dépenses moyennes à élevées
 🔄 Affiner
 Le jeu compare seulement le total. Regarde chaque stat toi-même, d'abord Santé (Infanterie) et Létalité (Archer)
 Une stat qui atteint la couleur suivante ne redescend plus en dessous

@@ -266,12 +266,14 @@ Diğer beş bölgede İmtihan Kaşifleri Seviye 10 asker sağlar; sadece bölgen
 👑 Seferberlik: Yalnızca seferberliği başlatanın ⚔️ Pet Yeteneği geçerlidir. Korkusuz Kükreme farklıdır: katılırken de daha fazla birlik gönderirsin
 🛡️ Garnizon: Yalnızca en güçlü savunucunun petleri geçerlidir (bir videoda aktarılan Kingshot destek yanıtı, biz test etmedik)
 📈 Her pet nereye kadar
-Rehber videolarından, az harcayan oyuncular için. Aşağıdaki resim, yetenek Sv. 4'ten sonraki sırayı gösterir.
+Rehber videolarından, az harcayan oyuncular için. Aşağıdaki iki resim, yetenek Sv. 4'ten sonraki sırayı gösterir.
 Tüm petler yavaş yavaş Sv. 40 (yetenek Sv. 4). Oraya kadar terfi madalyası gerekmez
 Aslan: madalyalar önce ona. Sv. 80'de yeteneği her gün hazır olur
 Dev Gergedan: Kudretli Bizon için önce Sv. 30. Seferberlik başlatıyorsan daha yukarı
 Kudretli Bizon: Sv. 50 (+7.500 birlik), yalnızca katılanlar için de iyi
 Geyik, Boz Ayı: Sv. 40 üstü yalnızca seferberlik başlatıyorsan
+Harcama yok veya az
+Orta ve yüksek harcama
 🔄 Geliştirme
 Oyun yalnızca toplamı karşılaştırır. Her değere kendin bak; önce Sağlık (Piyade) ve Öldürücülük (Okçu)
 Bir sonraki renge ulaşan değer artık o rengin altına düşmez
