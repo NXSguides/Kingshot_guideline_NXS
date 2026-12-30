@@ -256,10 +256,27 @@ Di lima zona lainnya, Penjelajah Ujian menyediakan prajurit Lv.10 — cukup ting
 ⚔️ Skill Hewan Peliharaan (pertempuran)
 🔹 Moose – Horror Stare: Health skuad musuh ↓ selama 2 jam
 🔹 Grizzly Bear – The Howler: Kecepatan March ↑ + Lethality skuad musuh ↓ selama 2 jam
+🔹 Giant Rhino – Wild Charge: Attack semua skuad ↑ selama 2 jam (skill Lv. 1 +2,5% · Lv. 5 +5% · Lv. 10 +10%)
+🔹 Mighty Bison – Fearless Roar: lebih banyak pasukan di setiap march-mu selama 2 jam (+1.500 per level skill, Lv. 10 +15.000)
+🔓 Giant Rhino Lv. 30 membuka penangkapan Mighty Bison.
 📍 Di mana ⚔️ Skill Hewan Peliharaan berlaku?
 ✅ binatang buas, Rebel, Reli Terror & Netherfiend — berlaku
 ❌ Bear Hunt — efek pelemahan musuh tidak berlaku (beruang tidak punya bar HP)
-👑 Reli: hanya ⚔️ Skill Hewan Peliharaan milik pemimpin reli yang dihitung
+🐻 Bear Hunt — Wild Charge dan Fearless Roar berlaku di reli yang kamu mulai sendiri. Saat bergabung ke reli lain, tetap 90,000 pasukan
+👑 Reli: hanya ⚔️ Skill Hewan Peliharaan milik pemimpin reli yang dihitung. Fearless Roar berbeda: kamu juga bisa mengirim lebih banyak pasukan saat bergabung
+🛡️ Garnisun: hanya peliharaan milik pemain bertahan terkuat yang dihitung (jawaban support Kingshot yang dikutip sebuah video, belum kami uji)
+📈 Sampai level berapa
+Dari video panduan, untuk pemain yang sedikit belanja. Gambar di bawah menunjukkan urutan setelah skill Lv. 4.
+Semua peliharaan, pelan-pelan: Lv. 40 (skill Lv. 4). Sampai di situ tidak perlu medali promosi
+Lion: medali untuknya dulu. Di Lv. 80 skill-nya siap setiap hari
+Giant Rhino: Lv. 30 dulu, untuk Mighty Bison. Lebih tinggi kalau kamu memimpin reli
+Mighty Bison: Lv. 50 (+7.500 pasukan), juga berguna kalau kamu hanya bergabung
+Moose, Grizzly Bear: di atas Lv. 40 hanya kalau kamu memimpin reli
+🔄 Sempurnakan
+Game hanya membandingkan total. Periksa sendiri tiap stat, utamakan Health Infanteri dan Lethality Pemanah
+Stat yang sudah mencapai warna berikutnya tidak akan turun lagi dari warna itu
+Tanda Penjinakan Common untuk abu-abu, hijau, dan biru; Tanda Penjinakan Advanced untuk warna di atasnya
+Simpan tanda dan bahan peningkatan untuk event yang memberi poin (mis. persiapan KvK hari ke-3). Pakai skill Cheetah, Lynx, dan Lion begitu siap
 Panduan lengkap: https://kingshotmastery.com/guides/kingshot-pet-guide
 ℹ️ Kontennya terlalu panjang untuk diterjemahkan, silakan buka tautannya dan baca di sana.
 

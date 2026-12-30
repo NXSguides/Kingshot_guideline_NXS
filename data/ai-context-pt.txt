@@ -256,10 +256,27 @@ Nas outras cinco zonas, os Exploradores de Prova fornecem soldados de nível 10:
 ⚔️ Habilidade de Animal (batalha)
 🔹 Alce – Olhar de Terror: Vida do esquadrão inimigo ↓ por 2h
 🔹 Urso Pardo – O Uivador: Velocidade de Marcha ↑ + Letalidade do esquadrão inimigo ↓ por 2h
+🔹 Rinoceronte Gigante – Disparada Selvagem: Ataque de todos os esquadrões ↑ por 2h (habilidade Nv. 1 +2,5% · Nv. 5 +5% · Nv. 10 +10%)
+🔹 Poderoso Bisão – Rugido Destemido: mais tropas em cada marcha sua por 2h (+1.500 por nível da habilidade, Nv. 10 +15.000)
+🔓 Com Rinoceronte Gigante no Nv. 30 você pode capturar Poderoso Bisão.
 📍 Onde a ⚔️ Habilidade de Animal funciona?
 ✅ Feras, Rebeldes, Rally de Terror & Lobo Medonho — funciona
 ❌ Caça ao Urso — as reduções no inimigo não funcionam (o urso não tem barra de vida)
-👑 Rally: só conta a ⚔️ Habilidade de Animal de quem inicia o rally
+🐻 Caça ao Urso — Disparada Selvagem e Rugido Destemido funcionam no Rally que você inicia. Ao entrar no dos outros, mantenha 90,000 tropas
+👑 Rally: só conta a ⚔️ Habilidade de Animal de quem inicia o rally. Exceção, Rugido Destemido: você também envia mais tropas quando entra no rally dos outros
+🛡️ Guarnição: só contam os pets do defensor mais forte (resposta do suporte do Kingshot citada em um vídeo, não testada por nós)
+📈 Até onde evoluir cada pet
+De vídeos de guia, para quem gasta pouco. A imagem abaixo mostra a ordem depois da habilidade Nv. 4.
+Todos os pets, aos poucos: Nv. 40 (habilidade Nv. 4). Até aí não precisa de medalhas de promoção
+Leão: recebe as medalhas primeiro. No Nv. 80 a habilidade fica pronta todo dia
+Rinoceronte Gigante: primeiro Nv. 30, para Poderoso Bisão. Mais alto se você lidera rallies
+Poderoso Bisão: Nv. 50 (+7.500 tropas), bom também para quem só entra
+Alce, Urso Pardo: acima do Nv. 40 só se você lidera rallies
+🔄 Refinar
+O jogo só compara o total. Veja cada atributo você mesmo, primeiro Vida (Infantaria) e Letalidade (Arquearia)
+Um atributo que chega à próxima cor não volta para a cor de baixo
+Cinza, verde e azul: Marca de Domesticação Comum. Cores acima: Marca de Domesticação Avançada
+Guarde as marcas e os itens de avanço para eventos que dão pontos por eles (ex.: preparação do KvK, dia 3). Use as habilidades de Chita, Lince e Leão assim que estiverem prontas
 Guia completo: https://kingshotmastery.com/guides/kingshot-pet-guide
 ℹ️ O conteúdo é longo demais para traduzir, então abra o link e confira por lá.
 
