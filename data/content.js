@@ -4706,7 +4706,7 @@ const GUIDES = {
           {"type":"p","text":"R4 每場依報名的人和戰力分配角色：**攻擊手、防守者、加入者**，另外有偵察兼協調。誰負責什麼，以當場公告為準。"},
 
           {"type":"sub","text":"三種角色對照"},
-          {"type":"rtable","cls":"cmp","head":["","攻擊手","防守者","加入者"],"rows":[["自己的部隊","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","不需要最強"],["加入集結用","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {howard} / {gordon} / {saul}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {howard} / {gordon} / {saul}"],["增益","備好 20%，需要再開","開戰前開 10%（約 14,400 {gems}）","出征部隊數量 10%（2,000 {gems}）"],["寵物技能","全開","全開","開啟"]]},
+          {"type":"rtable","cls":"cmp","head":["","攻擊手","防守者","加入者"],"rows":[["自己的部隊","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","不需要最強"],["加入集結用","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {saul} / {gordon}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {saul} / {gordon}"],["增益","備好 20%，需要再開","開戰前開 10%（約 14,400 {gems}）","出征部隊數量 10%（2,000 {gems}）"],["寵物技能","全開","全開","開啟"]]},
           {"type":"list","items":["⚔️ = 攻擊部隊 · 🛡️ = 防守部隊","自己的部隊：最強英雄、最強裝備、3 名英雄。","寫出名字的英雄排第一，再加任意 2 名英雄。 另外 2 名英雄誰都可以，只是為了提高出征部隊數量"]},
 
           {"type":"fold","id":"role-1","title":"⚔️ 1）攻擊手（大多同時是坦克）","blocks":[{"type":"p","text":"**主要任務**"},{"type":"list","items":["拿下敵方建築，交給防守者，再前往下一棟","4 名坦克：被叫到某棟建築時，聚在建築周圍並加入彼此的集結；需要時雙集結","坦克隊長先偵察再決定：單獨攻擊、集結或雙集結","拿下後立刻撿{arsenal}，等下一個目標"]},{"type":"p","text":"**注意**"},{"type":"list","items":["遷城到離建築稍遠的位置，和其他坦克分散在建築周圍","集結快要打到時，提醒大家準備撿{arsenal}","沒有指令就不要動。沒有下一個目標：留在原地增援","坦克不進駐防，除非有指令，或是到了最後"]}]},
@@ -4790,7 +4790,7 @@ const GUIDES = {
           {"type":"p","text":"For each battle, R4 assign roles based on who signed up and their power: **Attackers, Defenders and Joiners**, plus a Scout & Coordinator. Who does what is in that battle's announcement."},
 
           {"type":"sub","text":"The three roles side by side"},
-          {"type":"rtable","cls":"cmp","head":["","Attackers","Defenders","Joiners"],"rows":[["Your own marches","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","Best not needed"],["For joining rallies","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {howard} / {gordon} / {saul}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {howard} / {gordon} / {saul}"],["Buffs","20% ready, on if needed","10% before the battle (≈14,400 {gems})","10% Deployment Capacity (2,000 {gems})"],["Pet skills","All on","All on","On"]]},
+          {"type":"rtable","cls":"cmp","head":["","Attackers","Defenders","Joiners"],"rows":[["Your own marches","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","Best not needed"],["For joining rallies","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {saul} / {gordon}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {saul} / {gordon}"],["Buffs","20% ready, on if needed","10% before the battle (≈14,400 {gems})","10% Deployment Capacity (2,000 {gems})"],["Pet skills","All on","All on","On"]]},
           {"type":"list","items":["⚔️ = attack march · 🛡️ = defense march","Your own marches: best heroes, best gear, 3 heroes.","The hero named goes first, + any 2 heroes. The other 2 heroes can be anyone: they are only there to raise the march capacity"]},
 
           {"type":"fold","id":"role-1","title":"⚔️ 1) ATTACKERS (most are also Tanks)","blocks":[{"type":"p","text":"**Main job**"},{"type":"list","items":["Take enemy buildings, hand them to the Defenders, move to the next one","4 Tanks: when called to a building, gather around it and join each other's rallies; double rally if needed","The Tank leader scouts first, then decides: single attack, rally or double rally","After taking it, collect the {arsenal} right away and wait for the next target"]},{"type":"p","text":"**Watch out**"},{"type":"list","items":["Teleport a little away from the building and spread around it with the other Tanks","When the rally is about to hit, tell everyone to get ready to collect the {arsenal}","No orders, no moving. No next target: stay and reinforce","Tanks do not garrison unless told to, or at the very end"]}]},
@@ -4894,7 +4894,7 @@ const GUIDES = {
           {"type":"p","text":"R4가 전투마다 신청자와 전투력을 보고 역할을 배정합니다: **공격조, 수비조, 지원팀**, 그리고 정찰·조율. 누가 무엇을 맡는지는 그 전투의 공지에 있습니다."},
 
           {"type":"sub","text":"세 역할 비교"},
-          {"type":"rtable","cls":"cmp","head":["","공격조","수비조","지원팀"],"rows":[["내 부대","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","최고가 아니어도 됨"],["집결 참여용","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {howard} / {gordon} / {saul}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {howard} / {gordon} / {saul}"],["버프","20% 준비, 필요하면 켜기","전투 전 10% (약 14,400 {gems})","출정 수용량 10% (2,000 {gems})"],["펫 스킬","전부 켜기","전부 켜기","켜기"]]},
+          {"type":"rtable","cls":"cmp","head":["","공격조","수비조","지원팀"],"rows":[["내 부대","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","최고가 아니어도 됨"],["집결 참여용","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {saul} / {gordon}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {saul} / {gordon}"],["버프","20% 준비, 필요하면 켜기","전투 전 10% (약 14,400 {gems})","출정 수용량 10% (2,000 {gems})"],["펫 스킬","전부 켜기","전부 켜기","켜기"]]},
           {"type":"list","items":["⚔️ = 공격 부대 · 🛡️ = 수비 부대","내 부대: 최고 영웅, 최고 장비, 영웅 3명.","이름이 적힌 영웅을 첫 번째로, 아무 영웅 2명을 더합니다. 나머지 영웅 2명은 누구든 괜찮습니다. 출정 수용량을 늘리기 위한 것뿐입니다"]},
 
           {"type":"fold","id":"role-1","title":"⚔️ 1) 공격조 (대부분 탱크 겸임)","blocks":[{"type":"p","text":"**주요 임무**"},{"type":"list","items":["적 건물을 점령해 수비조에게 넘기고 다음 건물로 이동하세요","탱크 4명: 호출받은 건물 주변에 모여 서로의 집결에 참여하세요. 필요하면 이중 집결","탱크 리더가 먼저 정찰한 뒤 결정합니다: 단독 공격, 집결 또는 이중 집결","점령 후 바로 {arsenal}를 줍고 다음 목표를 기다리세요"]},{"type":"p","text":"**주의**"},{"type":"list","items":["건물에서 조금 떨어진 곳으로 텔레포트해 다른 탱크들과 건물 주변에 흩어지세요","집결이 곧 도착하면 모두에게 {arsenal}를 주울 준비를 하라고 알리세요","지시가 없으면 움직이지 마세요. 다음 목표가 없으면 그 자리에서 지원 수비하세요","탱크는 지시가 있거나 맨 마지막이 아니면 수비에 들어가지 않습니다"]}]},
@@ -4993,7 +4993,7 @@ const GUIDES = {
           {"type":"p","text":"R4 verteilt die Rollen für jede Schlacht nach den Anmeldungen und der Macht: **Angreifer, Verteidiger und Mitläufer**, dazu ein Späher & Koordinator. Wer was macht, steht in der Ankündigung dieser Schlacht."},
 
           {"type":"sub","text":"Die drei Rollen im Vergleich"},
-          {"type":"rtable","cls":"cmp","head":["","Angreifer","Verteidiger","Mitläufer"],"rows":[["Eigene Märsche","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","Beste nicht nötig"],["Zum Beitreten","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {howard} / {gordon} / {saul}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {howard} / {gordon} / {saul}"],["Buffs","20 % bereit, bei Bedarf an","10 % vor der Schlacht (≈14.400 {gems})","10 % Einsatzkapazität (2.000 {gems})"],["Begleittierfähigkeiten","Alle an","Alle an","An"]]},
+          {"type":"rtable","cls":"cmp","head":["","Angreifer","Verteidiger","Mitläufer"],"rows":[["Eigene Märsche","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","Beste nicht nötig"],["Zum Beitreten","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {saul} / {gordon}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {saul} / {gordon}"],["Buffs","20 % bereit, bei Bedarf an","10 % vor der Schlacht (≈14.400 {gems})","10 % Einsatzkapazität (2.000 {gems})"],["Begleittierfähigkeiten","Alle an","Alle an","An"]]},
           {"type":"list","items":["⚔️ = Angriffsmarsch · 🛡️ = Verteidigungsmarsch","Eigene Märsche: beste Helden, beste Ausrüstung, 3 Helden.","Der genannte Held steht an erster Stelle, dazu 2 beliebige Helden. Die anderen 2 Helden sind egal: sie erhöhen nur die Marschkapazität"]},
 
           {"type":"fold","id":"role-1","title":"⚔️ 1) ANGREIFER (die meisten sind auch Tanks)","blocks":[{"type":"p","text":"**Hauptaufgabe**"},{"type":"list","items":["Feindliche Gebäude nehmen, an die Verteidiger übergeben, weiter zum nächsten","4 Tanks: wenn ihr zu einem Gebäude gerufen werdet, sammelt euch darum und tretet den Rallys der anderen bei; bei Bedarf Doppel-Rally","Der Tank-Leader späht zuerst und entscheidet dann: Einzelangriff, Rally oder Doppel-Rally","Nach der Eroberung sofort die {arsenal} einsammeln und auf das nächste Ziel warten"]},{"type":"p","text":"**Achtung**"},{"type":"list","items":["Etwas abseits des Gebäudes teleportieren und sich mit den anderen Tanks darum verteilen","Kurz bevor die Rally trifft: allen sagen, dass sie sich zum Einsammeln der {arsenal} bereit machen","Ohne Befehl nicht bewegen. Kein nächstes Ziel: bleiben und verstärken","Tanks gehen nicht in die Garnison, außer auf Befehl oder ganz am Ende"]}]},
@@ -5076,7 +5076,7 @@ const GUIDES = {
           {"type":"p","text":"À chaque bataille, les R4 attribuent les rôles selon les inscrits et leur puissance : **Attaquants, Défenseurs et Renforts**, plus un Éclaireur et coordinateur. Qui fait quoi est indiqué dans l'annonce de cette bataille."},
 
           {"type":"sub","text":"Les trois rôles côte à côte"},
-          {"type":"rtable","cls":"cmp","head":["","Attaquants","Défenseurs","Renforts"],"rows":[["Vos marches","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","Pas besoin des meilleurs"],["Pour rejoindre","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {howard} / {gordon} / {saul}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {howard} / {gordon} / {saul}"],["Bonus","20 % prêts, à activer si besoin","10 % avant la bataille (≈14 400 {gems})","10 % de Capacité de Déploiement (2 000 {gems})"],["Compétences animalières","Toutes activées","Toutes activées","Activées"]]},
+          {"type":"rtable","cls":"cmp","head":["","Attaquants","Défenseurs","Renforts"],"rows":[["Vos marches","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","Pas besoin des meilleurs"],["Pour rejoindre","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {saul} / {gordon}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {saul} / {gordon}"],["Bonus","20 % prêts, à activer si besoin","10 % avant la bataille (≈14 400 {gems})","10 % de Capacité de Déploiement (2 000 {gems})"],["Compétences animalières","Toutes activées","Toutes activées","Activées"]]},
           {"type":"list","items":["⚔️ = marche d'attaque · 🛡️ = marche de défense","Vos marches : meilleurs héros, meilleur équipement, 3 héros.","Le héros nommé est en premier, + 2 héros au choix. Les 2 autres héros peuvent être n'importe lesquels : ils servent seulement à augmenter la capacité de marche"]},
 
           {"type":"fold","id":"role-1","title":"⚔️ 1) ATTAQUANTS (la plupart sont aussi Tanks)","blocks":[{"type":"p","text":"**Tâche principale**"},{"type":"list","items":["Prendre les bâtiments ennemis, les passer aux Défenseurs, aller au suivant","4 Tanks : quand on vous appelle sur un bâtiment, regroupez-vous autour et rejoignez les ralliements des autres ; double ralliement si besoin","Le chef des Tanks repère d'abord, puis décide : attaque seule, ralliement ou double ralliement","Après la prise, ramasser tout de suite les {arsenal} et attendre la cible suivante"]},{"type":"p","text":"**Attention**"},{"type":"list","items":["Se téléporter un peu à l'écart du bâtiment et se répartir autour avec les autres Tanks","Quand le ralliement va frapper, prévenir tout le monde de se préparer à ramasser les {arsenal}","Pas d'ordre, pas de mouvement. Pas de cible suivante : rester et renforcer","Les Tanks ne vont pas en garnison, sauf sur ordre ou tout à la fin"]}]},
@@ -5159,7 +5159,7 @@ const GUIDES = {
           {"type":"p","text":"En cada batalla, los R4 asignan los roles según quién se inscribió y su poder: **Atacantes, Defensores y Participantes**, más un Explorador y coordinador. Quién hace qué está en el anuncio de esa batalla."},
 
           {"type":"sub","text":"Los tres roles lado a lado"},
-          {"type":"rtable","cls":"cmp","head":["","Atacantes","Defensores","Participantes"],"rows":[["Tus marchas","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","No hacen falta los mejores"],["Para unirte","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {howard} / {gordon} / {saul}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {howard} / {gordon} / {saul}"],["Potenciadores","20 % listos, activar si hace falta","10 % antes de la batalla (≈14.400 {gems})","10 % de Capacidad de Despliegue (2.000 {gems})"],["Habilidades de las Mascotas","Todas activadas","Todas activadas","Activadas"]]},
+          {"type":"rtable","cls":"cmp","head":["","Atacantes","Defensores","Participantes"],"rows":[["Tus marchas","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","No hacen falta los mejores"],["Para unirte","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {saul} / {gordon}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {saul} / {gordon}"],["Potenciadores","20 % listos, activar si hace falta","10 % antes de la batalla (≈14.400 {gems})","10 % de Capacidad de Despliegue (2.000 {gems})"],["Habilidades de las Mascotas","Todas activadas","Todas activadas","Activadas"]]},
           {"type":"list","items":["⚔️ = marcha de ataque · 🛡️ = marcha de defensa","Tus marchas: mejores héroes, mejor equipo, 3 héroes.","El héroe nombrado va primero, + 2 héroes cualesquiera. Los otros 2 héroes pueden ser cualquiera: solo están para aumentar la capacidad de la marcha"]},
 
           {"type":"fold","id":"role-1","title":"⚔️ 1) ATACANTES (la mayoría también son Tanques)","blocks":[{"type":"p","text":"**Tarea principal**"},{"type":"list","items":["Toma edificios enemigos, entrégalos a los Defensores y pasa al siguiente","4 Tanques: cuando os llamen a un edificio, reuníos alrededor y uníos a los ataques conjuntos de los demás; ataque conjunto doble si hace falta","El líder de los Tanques explora primero y luego decide: ataque individual, ataque conjunto o ataque conjunto doble","Después de tomarlo, recoge los {arsenal} enseguida y espera el siguiente objetivo"]},{"type":"p","text":"**Cuidado**"},{"type":"list","items":["Teletranspórtate un poco lejos del edificio y repártete alrededor con los demás Tanques","Cuando el ataque conjunto esté a punto de golpear, avisa a todos de que se preparen para recoger los {arsenal}","Sin órdenes, no te muevas. Sin siguiente objetivo: quédate y refuerza","Los Tanques no entran en guarnición salvo que se lo pidan, o al final del todo"]}]},
@@ -5242,7 +5242,7 @@ const GUIDES = {
           {"type":"p","text":"R4'ler her savaşta kayıt olanlara ve güçlerine göre rolleri belirler: **Saldırganlar, Savunmacılar ve Katılımcılar**, ayrıca bir Keşif ve Koordinatör. Kimin ne yapacağı o savaşın duyurusunda yazar."},
 
           {"type":"sub","text":"Üç rol yan yana"},
-          {"type":"rtable","cls":"cmp","head":["","Saldırganlar","Savunmacılar","Katılımcılar"],"rows":[["Kendi seferlerin","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","En iyiler gerekmez"],["Katılmak için","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {howard} / {gordon} / {saul}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {howard} / {gordon} / {saul}"],["Takviyeler","%20 hazır, gerekirse aç","Savaştan önce %10 (≈14.400 {gems})","%10 Konuşlandırma Kapasitesi (2.000 {gems})"],["Pet Yetenekleri","Hepsi açık","Hepsi açık","Açık"]]},
+          {"type":"rtable","cls":"cmp","head":["","Saldırganlar","Savunmacılar","Katılımcılar"],"rows":[["Kendi seferlerin","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","En iyiler gerekmez"],["Katılmak için","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {saul} / {gordon}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {saul} / {gordon}"],["Takviyeler","%20 hazır, gerekirse aç","Savaştan önce %10 (≈14.400 {gems})","%10 Konuşlandırma Kapasitesi (2.000 {gems})"],["Pet Yetenekleri","Hepsi açık","Hepsi açık","Açık"]]},
           {"type":"list","items":["⚔️ = saldırı seferi · 🛡️ = savunma seferi","Kendi seferlerin: en iyi kahramanlar, en iyi donanım, 3 kahraman.","Adı yazan kahraman ilk sırada, + herhangi 2 kahraman. Diğer 2 kahraman kim olursa olsun: sadece sefer kapasitesini artırmak için oradalar"]},
 
           {"type":"fold","id":"role-1","title":"⚔️ 1) SALDIRGANLAR (çoğu aynı zamanda Tank)","blocks":[{"type":"p","text":"**Ana görev**"},{"type":"list","items":["Düşman binalarını al, Savunmacılara devret, sıradakine geç","4 Tank: bir binaya çağrıldığınızda etrafında toplanın ve birbirinizin seferberliklerine katılın; gerekirse çift seferberlik","Tank lideri önce keşif yapar, sonra karar verir: tek saldırı, seferberlik veya çift seferberlik","Aldıktan sonra {arsenal} hemen topla ve sıradaki hedefi bekle"]},{"type":"p","text":"**Dikkat**"},{"type":"list","items":["Binadan biraz uzağa ışınlan ve diğer Tanklarla binanın etrafına dağıl","Seferberlik vurmak üzereyken herkese {arsenal} toplamaya hazır olmasını söyle","Emir yoksa hareket etme. Sıradaki hedef yoksa: kal ve takviye yap","Tanklar, söylenmedikçe veya en sonda olmadıkça garnizona girmez"]}]},
@@ -5326,7 +5326,7 @@ const GUIDES = {
           {"type":"p","text":"Untuk setiap pertempuran, R4 membagi peran berdasarkan siapa yang mendaftar dan kekuatannya: **Penyerang, Bertahan dan Pengikut reli**, ditambah Pengintai & Koordinator. Siapa mengerjakan apa ada di pengumuman pertempuran itu."},
 
           {"type":"sub","text":"Tiga peran berdampingan"},
-          {"type":"rtable","cls":"cmp","head":["","Penyerang","Bertahan","Pengikut reli"],"rows":[["Pasukan sendiri","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","Tidak perlu yang terbaik"],["Untuk ikut reli","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {howard} / {gordon} / {saul}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {howard} / {gordon} / {saul}"],["Buff","20% siap, aktifkan bila perlu","10% sebelum pertempuran (≈14.400 {gems})","Kapasitas Penerapan 10% (2.000 {gems})"],["Skill Peliharaan","Semua aktif","Semua aktif","Aktif"]]},
+          {"type":"rtable","cls":"cmp","head":["","Penyerang","Bertahan","Pengikut reli"],"rows":[["Pasukan sendiri","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","Tidak perlu yang terbaik"],["Untuk ikut reli","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {saul} / {gordon}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {saul} / {gordon}"],["Buff","20% siap, aktifkan bila perlu","10% sebelum pertempuran (≈14.400 {gems})","Kapasitas Penerapan 10% (2.000 {gems})"],["Skill Peliharaan","Semua aktif","Semua aktif","Aktif"]]},
           {"type":"list","items":["⚔️ = pasukan serang · 🛡️ = pasukan bertahan","Pasukan sendiri: hero terbaik, gear terbaik, 3 hero.","Hero yang disebut di urutan pertama, + 2 hero bebas. 2 hero lainnya boleh siapa saja: mereka hanya untuk menambah kapasitas pasukan"]},
 
           {"type":"fold","id":"role-1","title":"⚔️ 1) PENYERANG (kebanyakan juga Tank)","blocks":[{"type":"p","text":"**Tugas utama**"},{"type":"list","items":["Rebut bangunan musuh, serahkan ke tim Bertahan, lanjut ke berikutnya","4 Tank: saat dipanggil ke sebuah bangunan, berkumpul di sekitarnya dan ikut reli satu sama lain; reli ganda bila perlu","Pemimpin Tank mengintai dulu, lalu memutuskan: serangan tunggal, reli, atau reli ganda","Setelah merebut, langsung ambil {arsenal} dan tunggu target berikutnya"]},{"type":"p","text":"**Perhatikan**"},{"type":"list","items":["Teleport agak jauh dari bangunan dan menyebar di sekitarnya bersama Tank lain","Saat reli hampir mengenai, beri tahu semua orang untuk bersiap mengambil {arsenal}","Tanpa perintah, jangan bergerak. Tidak ada target berikutnya: tetap di tempat dan perkuat","Tank tidak masuk garnisun kecuali diperintah, atau di bagian paling akhir"]}]},
@@ -5410,7 +5410,7 @@ const GUIDES = {
           {"type":"p","text":"На каждую битву R4 распределяют роли по тем, кто записался, и по силе: **Атакующие, Защитники и Участники рейдов**, а также Разведчик и координатор. Кто что делает, указано в объявлении этой битвы."},
 
           {"type":"sub","text":"Три роли рядом"},
-          {"type":"rtable","cls":"cmp","head":["","Атакующие","Защитники","Участники рейдов"],"rows":[["Свои отряды","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","Лучшие не нужны"],["Для рейдов","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {howard} / {gordon} / {saul}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {howard} / {gordon} / {saul}"],["Усиления","20% наготове, включить при необходимости","10% перед битвой (≈14 400 {gems})","10% Вместимости отправления (2 000 {gems})"],["Навыки питомцев","Все включить","Все включить","Включить"]]},
+          {"type":"rtable","cls":"cmp","head":["","Атакующие","Защитники","Участники рейдов"],"rows":[["Свои отряды","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","Лучшие не нужны"],["Для рейдов","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {saul} / {gordon}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {saul} / {gordon}"],["Усиления","20% наготове, включить при необходимости","10% перед битвой (≈14 400 {gems})","10% Вместимости отправления (2 000 {gems})"],["Навыки питомцев","Все включить","Все включить","Включить"]]},
           {"type":"list","items":["⚔️ = атакующий отряд · 🛡️ = защитный отряд","Свои отряды: лучшие герои, лучшее снаряжение, 3 героя.","Названный герой стоит первым, + 2 любых героя. Остальные 2 героя могут быть любыми: они нужны только чтобы увеличить вместимость отряда"]},
 
           {"type":"fold","id":"role-1","title":"⚔️ 1) АТАКУЮЩИЕ (большинство также Танки)","blocks":[{"type":"p","text":"**Главная задача**"},{"type":"list","items":["Берите вражеские здания, передавайте их Защитникам, идите к следующему","4 Танка: когда вас зовут к зданию, соберитесь вокруг него и вступайте в рейды друг друга; при необходимости двойной рейд","Лидер Танков сначала разведывает, затем решает: одиночная атака, рейд или двойной рейд","После захвата сразу соберите {arsenal} и ждите следующую цель"]},{"type":"p","text":"**Внимание**"},{"type":"list","items":["Телепортируйтесь немного в стороне от здания и рассредоточьтесь вокруг него с другими Танками","Когда рейд вот-вот ударит, скажите всем приготовиться собирать {arsenal}","Нет приказа — не двигаться. Нет следующей цели: оставайтесь и усиливайте","Танки не входят в гарнизон, если не сказано, или только в самом конце"]}]},
@@ -5494,7 +5494,7 @@ const GUIDES = {
           {"type":"p","text":"ในแต่ละการต่อสู้ R4 จะจัดบทบาทตามผู้ที่ลงชื่อและพลัง: **ผู้โจมตี ผู้ป้องกัน และผู้ร่วมระดมพล** รวมถึงผู้สอดแนมและผู้ประสานงาน ใครทำอะไรดูได้ในประกาศของการต่อสู้ครั้งนั้น"},
 
           {"type":"sub","text":"เปรียบเทียบสามบทบาท"},
-          {"type":"rtable","cls":"cmp","head":["","ผู้โจมตี","ผู้ป้องกัน","ผู้ร่วมระดมพล"],"rows":[["ทัพของตัวเอง","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","ไม่ต้องใช้ตัวที่ดีที่สุด"],["สำหรับเข้าร่วมระดมพล","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {howard} / {gordon} / {saul}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {howard} / {gordon} / {saul}"],["บัฟ","เตรียม 20% ไว้ เปิดถ้าจำเป็น","10% ก่อนการต่อสู้ (≈14,400 {gems})","ความจุการส่งออก 10% (2,000 {gems})"],["ทักษะของสัตว์เลี้ยง","เปิดทั้งหมด","เปิดทั้งหมด","เปิด"]]},
+          {"type":"rtable","cls":"cmp","head":["","ผู้โจมตี","ผู้ป้องกัน","ผู้ร่วมระดมพล"],"rows":[["ทัพของตัวเอง","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","ไม่ต้องใช้ตัวที่ดีที่สุด"],["สำหรับเข้าร่วมระดมพล","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {saul} / {gordon}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {saul} / {gordon}"],["บัฟ","เตรียม 20% ไว้ เปิดถ้าจำเป็น","10% ก่อนการต่อสู้ (≈14,400 {gems})","ความจุการส่งออก 10% (2,000 {gems})"],["ทักษะของสัตว์เลี้ยง","เปิดทั้งหมด","เปิดทั้งหมด","เปิด"]]},
           {"type":"list","items":["⚔️ = ทัพโจมตี · 🛡️ = ทัพป้องกัน","ทัพของตัวเอง: ฮีโร่ที่ดีที่สุด อุปกรณ์ที่ดีที่สุด ฮีโร่ 3 ตัว","ฮีโร่ที่ระบุชื่ออยู่ตำแหน่งแรก + ฮีโร่ใดก็ได้ 2 ตัว ฮีโร่อีก 2 ตัวจะเป็นใครก็ได้ มีไว้เพื่อเพิ่มความจุของทัพเท่านั้น"]},
 
           {"type":"fold","id":"role-1","title":"⚔️ 1) ผู้โจมตี (ส่วนใหญ่เป็นแทงค์ด้วย)","blocks":[{"type":"p","text":"**หน้าที่หลัก**"},{"type":"list","items":["ยึดสิ่งปลูกสร้างของศัตรู ส่งต่อให้ผู้ป้องกัน แล้วไปยังจุดต่อไป","แทงค์ 4 คน: เมื่อถูกเรียกไปที่สิ่งปลูกสร้างใด ให้รวมตัวรอบ ๆ และเข้าร่วมทีมระดมพลของกันและกัน ระดมพลซ้อนสองทีมถ้าจำเป็น","หัวหน้าแทงค์สอดแนมก่อน แล้วจึงตัดสินใจ: โจมตีเดี่ยว ระดมพล หรือระดมพลซ้อนสองทีม","หลังยึดได้ ให้เก็บ{arsenal}ทันทีและรอเป้าหมายถัดไป"]},{"type":"p","text":"**ข้อควรระวัง**"},{"type":"list","items":["เทเลพอร์ตไปห่างจากสิ่งปลูกสร้างเล็กน้อย และกระจายรอบ ๆ กับแทงค์คนอื่น","เมื่อทีมระดมพลใกล้จะถึง ให้บอกทุกคนเตรียมเก็บ{arsenal}","ไม่มีคำสั่งอย่าเคลื่อนที่ ไม่มีเป้าหมายถัดไป: อยู่ที่เดิมและส่งกำลังเสริม","แทงค์ไม่เข้าคุ้มกัน เว้นแต่ได้รับคำสั่ง หรือในช่วงท้ายสุด"]}]},
@@ -5578,7 +5578,7 @@ const GUIDES = {
           {"type":"p","text":"في كل معركة يوزّع R4 الأدوار حسب من سجّل وقوتهم: **المهاجمون والمدافعون والمنضمّون**، مع الاستطلاع والتنسيق. من يفعل ماذا مذكور في إعلان تلك المعركة."},
 
           {"type":"sub","text":"مقارنة الأدوار الثلاثة"},
-          {"type":"rtable","cls":"cmp","head":["","المهاجمون","المدافعون","المنضمّون"],"rows":[["زحوفك","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","لا حاجة للأفضل"],["للانضمام إلى الحشود","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {howard} / {gordon} / {saul}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {howard} / {gordon} / {saul}"],["التعزيزات","20% جاهزة، شغّلها عند الحاجة","10% قبل المعركة (≈14,400 {gems})","10% من قدرة النشر (2,000 {gems})"],["مهارات الحيوان الأليف","شغّلها كلها","شغّلها كلها","شغّلها"]]},
+          {"type":"rtable","cls":"cmp","head":["","المهاجمون","المدافعون","المنضمّون"],"rows":[["زحوفك","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","لا حاجة للأفضل"],["للانضمام إلى الحشود","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {saul} / {gordon}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {saul} / {gordon}"],["التعزيزات","20% جاهزة، شغّلها عند الحاجة","10% قبل المعركة (≈14,400 {gems})","10% من قدرة النشر (2,000 {gems})"],["مهارات الحيوان الأليف","شغّلها كلها","شغّلها كلها","شغّلها"]]},
           {"type":"list","items":["⚔️ = زحف هجومي · 🛡️ = زحف دفاعي","زحوفك: أفضل الأبطال، أفضل عتاد، 3 أبطال.","البطل المذكور يكون أولًا، + أي بطلين. البطلان الآخران يمكن أن يكونا أي بطلين: وجودهما فقط لزيادة سعة الزحف"]},
 
           {"type":"fold","id":"role-1","title":"⚔️ 1) المهاجمون (معظمهم دبابات أيضًا)","blocks":[{"type":"p","text":"**المهمة الأساسية**"},{"type":"list","items":["خذ مباني العدو، سلّمها للمدافعين، ثم انتقل إلى التالي","4 دبابات: عند استدعائكم إلى مبنى، تجمّعوا حوله وانضموا إلى حشود بعضكم؛ حشد مزدوج إذا لزم","قائد الدبابات يستطلع أولًا ثم يقرر: هجوم منفرد أو حشد أو حشد مزدوج","بعد أخذه، اجمع {arsenal} فورًا وانتظر الهدف التالي"]},{"type":"p","text":"**انتبه**"},{"type":"list","items":["انتقل إلى مكان بعيد قليلًا عن المبنى وتوزّع حوله مع الدبابات الأخرى","عندما يوشك الحشد على الضرب، أخبر الجميع بالاستعداد لجمع {arsenal}","لا أوامر، لا حركة. لا هدف تاليًا: ابقَ وعزّز","الدبابات لا تدخل الحامية إلا إذا طُلب منها، أو في النهاية تمامًا"]}]},
@@ -5662,7 +5662,7 @@ const GUIDES = {
           {"type":"p","text":"A cada batalha, os R4 definem as funções conforme quem se inscreveu e o poder: **Atacantes, Defensores e Participantes**, mais um Batedor e Coordenador. Quem faz o quê está no anúncio daquela batalha."},
 
           {"type":"sub","text":"As três funções lado a lado"},
-          {"type":"rtable","cls":"cmp","head":["","Atacantes","Defensores","Participantes"],"rows":[["Suas marchas","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","Não precisa dos melhores"],["Para entrar em rallies","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {howard} / {gordon} / {saul}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {howard} / {gordon} / {saul}"],["Bônus","20% prontos, ligar se preciso","10% antes da batalha (≈14.400 {gems})","10% de Capacidade de Envio (2.000 {gems})"],["Habilidades dos mascotes","Todas ligadas","Todas ligadas","Ligadas"]]},
+          {"type":"rtable","cls":"cmp","head":["","Atacantes","Defensores","Participantes"],"rows":[["Suas marchas","⚔️ 50:20:30 · 🛡️ 60:20:20","🛡️ 60:20:20","Não precisa dos melhores"],["Para entrar em rallies","⚔️ ×2 · {amane} / {chenko}","⚔️ ×1 · {chenko} · 🛡️ ×2+ · {saul} / {gordon}","⚔️ ×2 · {amane} / {chenko} · 🛡️ ×3 · {saul} / {gordon}"],["Bônus","20% prontos, ligar se preciso","10% antes da batalha (≈14.400 {gems})","10% de Capacidade de Envio (2.000 {gems})"],["Habilidades dos mascotes","Todas ligadas","Todas ligadas","Ligadas"]]},
           {"type":"list","items":["⚔️ = marcha de ataque · 🛡️ = marcha de defesa","Suas marchas: melhores heróis, melhor equipamento, 3 heróis.","O herói citado vai em primeiro, + 2 heróis quaisquer. Os outros 2 heróis podem ser quaisquer: estão ali só para aumentar a capacidade da marcha"]},
 
           {"type":"fold","id":"role-1","title":"⚔️ 1) ATACANTES (a maioria também é Tanque)","blocks":[{"type":"p","text":"**Tarefa principal**"},{"type":"list","items":["Tome construções inimigas, entregue aos Defensores e vá para a próxima","4 Tanques: quando chamados a uma construção, juntem-se ao redor dela e entrem nos rallies uns dos outros; rally duplo se preciso","O líder dos Tanques faz o reconhecimento primeiro e decide: ataque solo, rally ou rally duplo","Depois de tomar, colete os {arsenal} na hora e espere o próximo alvo"]},{"type":"p","text":"**Atenção**"},{"type":"list","items":["Teletransporte um pouco longe da construção e espalhe-se ao redor dela com os outros Tanques","Quando o rally estiver para bater, avise todos para se prepararem para coletar os {arsenal}","Sem ordem, não se mova. Sem próximo alvo: fique e reforce","Tanques não guarnecem, a não ser que mandem, ou bem no final"]}]},
@@ -5714,7 +5714,7 @@ const GUIDES = {
             "3) Bear Hunt: {yeonwoo} — **10 : 10 : 80** (or closest possible)",
             "4) Bear Hunt: {amadeus} — **10 : 10 : 80** (or closest possible)",
             "5) Attack (General PvP): {amadeus} (if built) or {chenko} — **50 : 20 : 30**",
-            "6) Defense: {howard} / {gordon} — **60 : 20 : 20** is our balanced default. Adjust when leadership calls for a specific formation."
+            "6) Defense: {saul} / {gordon} — **60 : 20 : 20** is our balanced default. Adjust when leadership calls for a specific formation."
           ]},
           { type: "p", text: "**Rally Leaders:** Use your strongest complete offensive hero lineup." },
           { type: "p", text: "**Rally Joiners:** Please follow any troop limits posted by leadership." },
@@ -5736,7 +5736,7 @@ const GUIDES = {
           { type: "sub", text: "🛡️ 2. SWITCH TO DEFENSE" },
           { type: "p", text: "Once the building is captured:" },
           { type: "list", items: [
-            "**1.** Immediately send another march using your DEFENSE preset. **Example:** {gordon} / {howard} **60 : 20 : 20**",
+            "**1.** Immediately send another march using your DEFENSE preset. **Example:** {saul} / {gordon} **60 : 20 : 20**",
             "**2.** Watch your defense march travel toward the captured building.",
             "**3.** When approximately 5 seconds of march time remain — or as instructed by leadership — recall your original ATTACK march.",
             "**4.** Your DEFENSE march arrives and replaces your offensive march in the garrison."
@@ -5781,7 +5781,7 @@ const GUIDES = {
             "3) {bearHunt}：{yeonwoo} — **10 : 10 : 80**（或盡量接近）",
             "4) {bearHunt}：{amadeus} — **10 : 10 : 80**（或盡量接近）",
             "5) 進攻（一般 PvP）：{amadeus}（若已養成）或 {chenko} — **50 : 20 : 30**",
-            "6) 防守：{howard} / {gordon} — **60 : 20 : 20** 是我們的平衡預設。幹部要求特定編組時再調整。"
+            "6) 防守：{saul} / {gordon} — **60 : 20 : 20** 是我們的平衡預設。幹部要求特定編組時再調整。"
           ]},
           { type: "p", text: "**集結隊長：** 使用你最強、最完整的進攻英雄陣容。" },
           { type: "p", text: "**集結加入者：** 請遵守幹部公告的兵力上限。" },
@@ -5801,7 +5801,7 @@ const GUIDES = {
           { type: "sub", text: "🛡️ 2. 切換為防守" },
           { type: "p", text: "建築佔領後：" },
           { type: "list", items: [
-            "**1.** 立刻使用你的「防守」預設再派出一支部隊。**範例：** {gordon} / {howard} **60 : 20 : 20**",
+            "**1.** 立刻使用你的「防守」預設再派出一支部隊。**範例：** {saul} / {gordon} **60 : 20 : 20**",
             "**2.** 看著你的防守部隊朝已佔領的建築前進。",
             "**3.** 當行軍時間剩下約 5 秒——或依幹部指示——召回你原本的「進攻」部隊。",
             "**4.** 你的防守部隊抵達，取代進攻部隊留在駐防中。"
@@ -5834,7 +5834,7 @@ const GUIDES = {
         {"type":"p","text":"게임 진행도에 따라 최대 8개의 부대 편성 슬롯을 해금할 수 있습니다. 권장하는 부대 편성은 다음과 같습니다:"},
         {"type":"callout","text":"⚠️ **왼쪽 영웅 위치 중요** — 모든 병종 비율은 **{infantry} : {cavalry} : {archer}** 순서입니다. 각 영웅을 맨 왼쪽(첫 번째 자리)에 배치하여 별도의 부대 편성으로 저장하세요."},
         {"type":"callout","text":"💡 집결 참여 시 맨 왼쪽 영웅의 원정 기술이 집결에 적용되기 때문에 위치가 매우 중요합니다."},
-        {"type":"list","items":["1) 🐻 {bearHunt}: {chenko} — **10 : 10 : 80**","2) 🐻 {bearHunt}: {amane} — **10 : 10 : 80** (혹은 가능한 비슷하게)","3) 🐻 {bearHunt}: {yeonwoo} — **10 : 10 : 80** (혹은 가능한 비슷하게)","4) 🐻 {bearHunt}: {amadeus} — **10 : 10 : 80** (혹은 가능한 비슷하게)","5) 🔪 공격용(일반 PvP): {amadeus}(육성된 경우) 또는 {chenko} — **50 : 20 : 30**","6) 🛡️ 방어용: {howard} 또는 {gordon} — **60 : 20 : 20** (R5/R4가 특정 진형을 지시할 경우 지시에 따라 조절)"]},
+        {"type":"list","items":["1) 🐻 {bearHunt}: {chenko} — **10 : 10 : 80**","2) 🐻 {bearHunt}: {amane} — **10 : 10 : 80** (혹은 가능한 비슷하게)","3) 🐻 {bearHunt}: {yeonwoo} — **10 : 10 : 80** (혹은 가능한 비슷하게)","4) 🐻 {bearHunt}: {amadeus} — **10 : 10 : 80** (혹은 가능한 비슷하게)","5) 🔪 공격용(일반 PvP): {amadeus}(육성된 경우) 또는 {chenko} — **50 : 20 : 30**","6) 🛡️ 방어용: {saul} 또는 {gordon} — **60 : 20 : 20** (R5/R4가 특정 진형을 지시할 경우 지시에 따라 조절)"]},
         {"type":"p","text":"**집결장:** 보유한 영웅 중 가장 강력한 공격형 영웅 라인업을 사용하세요."},
         {"type":"p","text":"**집결 참여자:** 간부진이 공지한 병력 제한 수를 반드시 준수하세요."},
         {"type":"list","items":["7) 🛡️ 바이킹 본부: {howard} 또는 {gordon} — **60 : 40** (병력 제한 수 약 {=rally}명 준수)","8) 🐺 PvE - 야수 / 사냥: {diana} + {fahd} — **50 : 20 : 30**"]},
@@ -5849,7 +5849,7 @@ const GUIDES = {
         {"type":"p","text":"**예시:** {amadeus} 혹은 {chenko} **50 : 20 : 30**"},
         {"type":"sub","text":"🛡️ 2. 방어 모드 전환"},
         {"type":"p","text":"건물을 점령/탈환 즉시:"},
-        {"type":"list","items":["**1.** 미리 편성해둔 **방어용 부대**를 점령한 건물로 보냅니다. **예시:** {gordon} 또는 {howard} **60 : 20 : 20**","**2.** 점령한 건물을 향해 이동 중인 방어 부대의 행군 시간을 체크합니다.","**3.** 행군 도착 시간이 **5초가 남았을 때** — 혹은 R5/R4가 따로 지시가 있을 때 — 주둔해 있던 공격 부대를 회군시킵니다.","**4.** 공격 부대가 빠져나감과 동시에 방어 부대가 도착하여 주둔군 자리를 대체합니다."]},
+        {"type":"list","items":["**1.** 미리 편성해둔 **방어용 부대**를 점령한 건물로 보냅니다. **예시:** {saul} 또는 {gordon} **60 : 20 : 20**","**2.** 점령한 건물을 향해 이동 중인 방어 부대의 행군 시간을 체크합니다.","**3.** 행군 도착 시간이 **5초가 남았을 때** — 혹은 R5/R4가 따로 지시가 있을 때 — 주둔해 있던 공격 부대를 회군시킵니다.","**4.** 공격 부대가 빠져나감과 동시에 방어 부대가 도착하여 주둔군 자리를 대체합니다."]},
         {"type":"callout","text":"⚠️ **주의: 공격 부대를 너무 일찍 회군시키지 마세요.**"},
         {"type":"p","text":"**⚔️ 교체 요약: 건물 점령 → 🛡️ 방어 부대 출발 → ⏱️ 남은 시간 약 5초 전 → ↩️ 공격 부대 회군 → 🛡️ 방어 부대 도착 및 주둔**"},
         {"type":"p","text":"이 방식을 통해 건물의 방어력을 약화시키지 않고 공격 세팅에서 방어 주둔 세팅으로 안전하게 전환할 수 있습니다."},
@@ -5883,7 +5883,7 @@ const GUIDES = {
             "3) {bearHunt}: {yeonwoo} — **10 : 10 : 80** (oder so nah wie möglich)",
             "4) {bearHunt}: {amadeus} — **10 : 10 : 80** (oder so nah wie möglich)",
             "5) Angriff (allgemeines PvP): {amadeus} (falls ausgebaut) oder {chenko} — **50 : 20 : 30**",
-            "6) Verteidigung: {howard} / {gordon} — **60 : 20 : 20** ist unser ausgewogener Standard. Passe es an, wenn die Führung eine bestimmte Formation verlangt."
+            "6) Verteidigung: {saul} / {gordon} — **60 : 20 : 20** ist unser ausgewogener Standard. Passe es an, wenn die Führung eine bestimmte Formation verlangt."
           ]},
           { type: "p", text: "**Rally-Anführer:** Nutze deine stärkste, vollständige Angriffs-Heldenaufstellung." },
           { type: "p", text: "**Rally-Joiner:** Bitte halte dich an die von der Führung angegebenen Truppenlimits." },
@@ -5903,7 +5903,7 @@ const GUIDES = {
           { type: "sub", text: "🛡️ 2. ZUR VERTEIDIGUNG WECHSELN" },
           { type: "p", text: "Sobald das Gebäude erobert ist:" },
           { type: "list", items: [
-            "**1.** Sende sofort einen weiteren Marsch mit deinem VERTEIDIGUNGS-Preset. **Beispiel:** {gordon} / {howard} **60 : 20 : 20**",
+            "**1.** Sende sofort einen weiteren Marsch mit deinem VERTEIDIGUNGS-Preset. **Beispiel:** {saul} / {gordon} **60 : 20 : 20**",
             "**2.** Beobachte, wie dein Verteidigungsmarsch zum eroberten Gebäude unterwegs ist.",
             "**3.** Wenn noch etwa 5 Sekunden Marschzeit übrig sind — oder nach Anweisung der Führung — rufe deinen ursprünglichen ANGRIFFS-Marsch zurück.",
             "**4.** Dein VERTEIDIGUNGS-Marsch kommt an und ersetzt deinen Angriffsmarsch in der Garnison."
@@ -5947,7 +5947,7 @@ const GUIDES = {
             "3) {bearHunt} : {yeonwoo} — **10 : 10 : 80** (ou au plus proche)",
             "4) {bearHunt} : {amadeus} — **10 : 10 : 80** (ou au plus proche)",
             "5) Attaque (PvP général) : {amadeus} (si monté) ou {chenko} — **50 : 20 : 30**",
-            "6) Défense : {howard} / {gordon} — **60 : 20 : 20** est notre configuration équilibrée par défaut. Ajustez-la quand la direction demande une formation précise."
+            "6) Défense : {saul} / {gordon} — **60 : 20 : 20** est notre configuration équilibrée par défaut. Ajustez-la quand la direction demande une formation précise."
           ] },
           { type: "p", text: "**Leaders de ralliement :** utilisez votre meilleure composition de héros offensifs, au complet." },
           { type: "p", text: "**Participants au ralliement :** merci de respecter les limites de troupes publiées par la direction." },
@@ -5966,7 +5966,7 @@ const GUIDES = {
           { type: "sub", text: "🛡️ 2. PASSER EN DÉFENSE" },
           { type: "p", text: "Une fois le bâtiment capturé :" },
           { type: "list", items: [
-            "**1.** Envoyez immédiatement une autre marche avec votre preset de DÉFENSE. **Exemple :** {gordon} / {howard} **60 : 20 : 20**",
+            "**1.** Envoyez immédiatement une autre marche avec votre preset de DÉFENSE. **Exemple :** {saul} / {gordon} **60 : 20 : 20**",
             "**2.** Regardez votre marche de défense se diriger vers le bâtiment capturé.",
             "**3.** Quand il reste environ 5 secondes de temps de marche — ou sur instruction de la direction — rappelez votre marche d'ATTAQUE d'origine.",
             "**4.** Votre marche de DÉFENSE arrive et remplace votre marche offensive dans la garnison."
@@ -6011,7 +6011,7 @@ const GUIDES = {
             "3) {bearHunt}: {yeonwoo} — **10 : 10 : 80** (ou o mais próximo possível)",
             "4) {bearHunt}: {amadeus} — **10 : 10 : 80** (ou o mais próximo possível)",
             "5) Ataque (PvP geral): {amadeus} (se desenvolvido) ou {chenko} — **50 : 20 : 30**",
-            "6) Defesa: {howard} / {gordon} — **60 : 20 : 20** é o nosso padrão equilibrado. Ajuste quando a liderança pedir uma formação específica."
+            "6) Defesa: {saul} / {gordon} — **60 : 20 : 20** é o nosso padrão equilibrado. Ajuste quando a liderança pedir uma formação específica."
           ] },
           { type: "p", text: "**Líderes de Rally:** use sua melhor formação ofensiva de heróis, completa." },
           { type: "p", text: "**Participantes de Rally:** siga os limites de tropas publicados pela liderança." },
@@ -6030,7 +6030,7 @@ const GUIDES = {
           { type: "sub", text: "🛡️ 2. TROCAR PARA DEFESA" },
           { type: "p", text: "Assim que a construção for capturada:" },
           { type: "list", items: [
-            "**1.** Envie imediatamente outra marcha usando seu preset de DEFESA. **Exemplo:** {gordon} / {howard} **60 : 20 : 20**",
+            "**1.** Envie imediatamente outra marcha usando seu preset de DEFESA. **Exemplo:** {saul} / {gordon} **60 : 20 : 20**",
             "**2.** Observe sua marcha de defesa se deslocar até a construção capturada.",
             "**3.** Quando faltarem cerca de 5 segundos de marcha — ou conforme a liderança instruir — use **Revogar** na sua marcha de ATAQUE original.",
             "**4.** Sua marcha de DEFESA chega e substitui sua marcha ofensiva na guarnição."
@@ -6073,7 +6073,7 @@ const GUIDES = {
             "3) {bearHunt}: {yeonwoo} — **10 : 10 : 80** (o lo más cercano posible)",
             "4) {bearHunt}: {amadeus} — **10 : 10 : 80** (o lo más cercano posible)",
             "5) Ataque (PvP general): {amadeus} (si está desarrollado) o {chenko} — **50 : 20 : 30**",
-            "6) Defensa: {howard} / {gordon} — **60 : 20 : 20** es nuestra configuración equilibrada por defecto. Ajusta cuando el liderazgo solicite una formación específica."
+            "6) Defensa: {saul} / {gordon} — **60 : 20 : 20** es nuestra configuración equilibrada por defecto. Ajusta cuando el liderazgo solicite una formación específica."
           ]},
           { type: "p", text: "**Líderes de {rally}:** Usa tu alineación ofensiva de héroes más fuerte y completa." },
           { type: "p", text: "**Participantes de {rally}:** Sigue los límites de tropas indicados por el liderazgo." },
@@ -6095,7 +6095,7 @@ const GUIDES = {
           { type: "sub", text: "🛡️ 2. CAMBIA A DEFENSA" },
           { type: "p", text: "Una vez capturado el edificio:" },
           { type: "list", items: [
-            "**1.** Envía inmediatamente otra marcha usando tu formación de DEFENSA. **Ejemplo:** {gordon} / {howard} **60 : 20 : 20**",
+            "**1.** Envía inmediatamente otra marcha usando tu formación de DEFENSA. **Ejemplo:** {saul} / {gordon} **60 : 20 : 20**",
             "**2.** Observa cómo tu marcha de defensa se dirige hacia el edificio capturado.",
             "**3.** Cuando falten aproximadamente 5 segundos de marcha — o según las instrucciones del liderazgo — retira tu marcha de ATAQUE original.",
             "**4.** Tu marcha de DEFENSA llega y reemplaza a tu marcha ofensiva en la guarnición."
@@ -6140,7 +6140,7 @@ const GUIDES = {
             "3) {bearHunt}: {yeonwoo} — **10 : 10 : 80** (veya olabildiğince yakın)",
             "4) {bearHunt}: {amadeus} — **10 : 10 : 80** (veya olabildiğince yakın)",
             "5) Saldırı (genel PvP): {amadeus} (geliştirildiyse) veya {chenko} — **50 : 20 : 30**",
-            "6) Savunma: {howard} / {gordon} — **60 : 20 : 20** dengeli varsayılanımızdır. Yönetim belirli bir dizilişi istediğinde ayarlayın."
+            "6) Savunma: {saul} / {gordon} — **60 : 20 : 20** dengeli varsayılanımızdır. Yönetim belirli bir dizilişi istediğinde ayarlayın."
           ] },
           { type: "p", text: "**Seferberlik Liderleri:** En güçlü, eksiksiz saldırı kahraman kadronuzu kullanın." },
           { type: "p", text: "**Seferberliğe Katılanlar:** Lütfen yönetimin duyurduğu birlik sınırlarına uyun." },
@@ -6159,7 +6159,7 @@ const GUIDES = {
           { type: "sub", text: "🛡️ 2. SAVUNMAYA GEÇİŞ" },
           { type: "p", text: "Bina ele geçirildikten sonra:" },
           { type: "list", items: [
-            "**1.** SAVUNMA presetinizle hemen bir intikal daha gönderin. **Örnek:** {gordon} / {howard} **60 : 20 : 20**",
+            "**1.** SAVUNMA presetinizle hemen bir intikal daha gönderin. **Örnek:** {saul} / {gordon} **60 : 20 : 20**",
             "**2.** Savunma intikalinizin ele geçirilen binaya doğru ilerleyişini izleyin.",
             "**3.** Yaklaşık 5 saniyelik intikal süresi kaldığında — veya yönetimin talimatıyla — ilk SALDIRI intikalinizi geri çağırın.",
             "**4.** SAVUNMA intikaliniz varır ve garnizonda saldırı intikalinizin yerini alır."
@@ -6204,7 +6204,7 @@ const GUIDES = {
             "3) {bearHunt}: {yeonwoo} — **10 : 10 : 80** (atau sedekat mungkin)",
             "4) {bearHunt}: {amadeus} — **10 : 10 : 80** (atau sedekat mungkin)",
             "5) Serangan (PvP umum): {amadeus} (jika sudah dikembangkan) atau {chenko} — **50 : 20 : 30**",
-            "6) Pertahanan: {howard} / {gordon} — **60 : 20 : 20** adalah standar seimbang kita. Sesuaikan bila pimpinan meminta formasi tertentu."
+            "6) Pertahanan: {saul} / {gordon} — **60 : 20 : 20** adalah standar seimbang kita. Sesuaikan bila pimpinan meminta formasi tertentu."
           ] },
           { type: "p", text: "**Pemimpin Reli:** Gunakan susunan hero ofensif terkuat dan lengkapmu." },
           { type: "p", text: "**Peserta Reli:** Ikuti batas pasukan yang diumumkan pimpinan." },
@@ -6223,7 +6223,7 @@ const GUIDES = {
           { type: "sub", text: "🛡️ 2. BERALIH KE PERTAHANAN" },
           { type: "p", text: "Setelah bangunan berhasil direbut:" },
           { type: "list", items: [
-            "**1.** Segera kirim satu barisan lagi menggunakan preset PERTAHANAN-mu. **Contoh:** {gordon} / {howard} **60 : 20 : 20**",
+            "**1.** Segera kirim satu barisan lagi menggunakan preset PERTAHANAN-mu. **Contoh:** {saul} / {gordon} **60 : 20 : 20**",
             "**2.** Perhatikan barisan pertahananmu bergerak menuju bangunan yang direbut.",
             "**3.** Saat waktu barisan tersisa sekitar 5 detik — atau sesuai instruksi pimpinan — Panggil Kembali barisan SERANGAN awalmu.",
             "**4.** Barisan PERTAHANAN-mu tiba dan menggantikan barisan ofensifmu di garnisun."
@@ -6268,7 +6268,7 @@ const GUIDES = {
             "3) {bearHunt}: {yeonwoo} — **10 : 10 : 80** (или максимально близко)",
             "4) {bearHunt}: {amadeus} — **10 : 10 : 80** (или максимально близко)",
             "5) Атака (общий PvP): {amadeus} (если прокачан) или {chenko} — **50 : 20 : 30**",
-            "6) Защита: {howard} / {gordon} — **60 : 20 : 20** — наш сбалансированный вариант по умолчанию. Меняйте, если руководство просит определённый состав."
+            "6) Защита: {saul} / {gordon} — **60 : 20 : 20** — наш сбалансированный вариант по умолчанию. Меняйте, если руководство просит определённый состав."
           ] },
           { type: "p", text: "**Лидеры рейда:** используйте свою сильнейшую полную атакующую связку героев." },
           { type: "p", text: "**Участники рейда:** соблюдайте лимиты войск, объявленные руководством." },
@@ -6287,7 +6287,7 @@ const GUIDES = {
           { type: "sub", text: "🛡️ 2. ПЕРЕКЛЮЧЕНИЕ НА ЗАЩИТУ" },
           { type: "p", text: "Когда здание захвачено:" },
           { type: "list", items: [
-            "**1.** Сразу отправьте ещё один марш с пресетом ЗАЩИТЫ. **Пример:** {gordon} / {howard} **60 : 20 : 20**",
+            "**1.** Сразу отправьте ещё один марш с пресетом ЗАЩИТЫ. **Пример:** {saul} / {gordon} **60 : 20 : 20**",
             "**2.** Следите, как ваш марш защиты движется к захваченному зданию.",
             "**3.** Когда останется примерно 5 секунд времени марша — или по указанию руководства — отзовите свой исходный марш АТАКИ.",
             "**4.** Ваш марш ЗАЩИТЫ прибывает и заменяет наступательный марш в гарнизоне."
@@ -6332,7 +6332,7 @@ const GUIDES = {
             "3) {bearHunt}: {yeonwoo} — **10 : 10 : 80** (หรือใกล้เคียงที่สุด)",
             "4) {bearHunt}: {amadeus} — **10 : 10 : 80** (หรือใกล้เคียงที่สุด)",
             "5) โจมตี (PvP ทั่วไป): {amadeus} (หากพัฒนาแล้ว) หรือ {chenko} — **50 : 20 : 30**",
-            "6) ป้องกัน: {howard} / {gordon} — **60 : 20 : 20** คือค่าเริ่มต้นที่สมดุลของเรา ปรับเปลี่ยนเมื่อผู้นำต้องการรูปแบบเฉพาะ"
+            "6) ป้องกัน: {saul} / {gordon} — **60 : 20 : 20** คือค่าเริ่มต้นที่สมดุลของเรา ปรับเปลี่ยนเมื่อผู้นำต้องการรูปแบบเฉพาะ"
           ] },
           { type: "p", text: "**ผู้นำทีมระดมพล:** ใช้ทีมฮีโร่โจมตีที่แข็งแกร่งและครบชุดที่สุดของคุณ" },
           { type: "p", text: "**ผู้เข้าร่วมทีมระดมพล:** โปรดปฏิบัติตามขีดจำกัดทหารที่ผู้นำประกาศ" },
@@ -6351,7 +6351,7 @@ const GUIDES = {
           { type: "sub", text: "🛡️ 2. สลับเป็นป้องกัน" },
           { type: "p", text: "เมื่อยึดสิ่งปลูกสร้างได้แล้ว:" },
           { type: "list", items: [
-            "**1.** ส่งการเดินทัพอีกชุดทันทีด้วยพรีเซ็ตป้องกันของคุณ **ตัวอย่าง:** {gordon} / {howard} **60 : 20 : 20**",
+            "**1.** ส่งการเดินทัพอีกชุดทันทีด้วยพรีเซ็ตป้องกันของคุณ **ตัวอย่าง:** {saul} / {gordon} **60 : 20 : 20**",
             "**2.** ดูการเดินทัพป้องกันของคุณเคลื่อนไปยังสิ่งปลูกสร้างที่ยึดได้",
             "**3.** เมื่อเหลือเวลาเดินทัพประมาณ 5 วินาที — หรือตามคำสั่งของผู้นำ — ให้เรียกกลับการเดินทัพโจมตีชุดเดิมของคุณ",
             "**4.** การเดินทัพป้องกันของคุณมาถึงและเข้าประจำการคุ้มกันแทนการเดินทัพโจมตี"
@@ -6396,7 +6396,7 @@ const GUIDES = {
             "3) {bearHunt}: {yeonwoo} — **10 : 10 : 80** (أو أقرب ما يمكن)",
             "4) {bearHunt}: {amadeus} — **10 : 10 : 80** (أو أقرب ما يمكن)",
             "5) الهجوم (PvP عام): {amadeus} (إن تم تطويره) أو {chenko} — **50 : 20 : 30**",
-            "6) الدفاع: {howard} / {gordon} — **60 : 20 : 20** هو إعدادنا الافتراضي المتوازن. عدّله عندما تطلب القيادة تشكيلًا محددًا."
+            "6) الدفاع: {saul} / {gordon} — **60 : 20 : 20** هو إعدادنا الافتراضي المتوازن. عدّله عندما تطلب القيادة تشكيلًا محددًا."
           ] },
           { type: "p", text: "**قادة الحشد:** استخدم أقوى تشكيلة أبطال هجومية كاملة لديك." },
           { type: "p", text: "**المنضمون إلى الحشد:** يُرجى الالتزام بحدود القوات التي تعلنها القيادة." },
@@ -6415,7 +6415,7 @@ const GUIDES = {
           { type: "sub", text: "🛡️ 2. التبديل إلى الدفاع" },
           { type: "p", text: "بعد السيطرة على المبنى:" },
           { type: "list", items: [
-            "**1.** أرسل فورًا طابورًا آخر باستخدام إعداد الدفاع المسبق. **مثال:** {gordon} / {howard} **60 : 20 : 20**",
+            "**1.** أرسل فورًا طابورًا آخر باستخدام إعداد الدفاع المسبق. **مثال:** {saul} / {gordon} **60 : 20 : 20**",
             "**2.** راقب طابور الدفاع وهو يتجه نحو المبنى الذي تمت السيطرة عليه.",
             "**3.** عندما يتبقى نحو 5 ثوانٍ من وقت الطابور — أو حسب تعليمات القيادة — قم بـ**استدعاء** طابور الهجوم الأصلي.",
             "**4.** يصل طابور الدفاع ويحل محل طابور الهجوم في الحامية."
@@ -7805,7 +7805,7 @@ const GUIDES = {
       {"type": "callout", "text": "**請在 10:00 UTC 前 1 小時上線。**"},
       {"type": "sub", "text": "📋 開戰前"},
       {"type": "p", "text": "事先存好進攻和防守編隊："},
-      {"type": "list", "items": ["⚔️ **進攻：**50:20:30 （跟巨熊加入者一樣的配置）", "🛡️ **防守：**60:20:20，帶 **{howard}** 或 **{gordon}**"]},
+      {"type": "list", "items": ["⚔️ **進攻：**50:20:30 （跟巨熊加入者一樣的配置）", "🛡️ **防守：**60:20:20，帶 **{saul}** 或 **{gordon}**"]},
       {"type": "p", "text": "**集結隊長和加入者：**開啟**出征容量**增益。"},
       {"type": "p", "text": "🔊 所有**集結隊長**都要進 Discord 語音頻道。"},
       {"type": "sub", "text": "👑 給集結隊長"},
@@ -7815,8 +7815,8 @@ const GUIDES = {
       {"type": "p", "text": "一佔領就立刻派出**防守英雄和部隊**。等他們的抵達倒數剩 **5–6 秒**時，召回進攻英雄，讓防守英雄剛好趕上駐防。"},
       {"type": "sub", "text": "🏰 駐防隊長輪替"},
       {"type": "p", "text": "把加入者輪流設為**駐防隊長**，直到第 **2–5** 格是："},
-      {"type": "list", "items": ["2 × {howard}", "2 × {gordon}"]},
-      {"type": "p", "text": "這樣能拿到 **+50% 防禦、+50% 生命**。都放好之後，再把自己設回**第 1 格的駐防隊長**。"},
+      {"type": "list", "items": ["2 × {saul}", "2 × {gordon}"]},
+      {"type": "p", "text": "這樣能拿到 **+20% 防禦、+80% 生命**。都放好之後，再把自己設回**第 1 格的駐防隊長**。"},
       {"type": "callout", "text": "⚠️ **你要對自己的駐防負責。**所有加入者都要維持正確的兵種比例。必要時把人踢出，讓正確的**部隊和英雄**進來。"},
       { type: "h", text: "🩺 第三階段：戰地急救階段（部隊救援）" },
       { type: "p", text: "基礎救援率：來不及送進傷兵營、陣亡部隊的 30%。" },
@@ -7911,7 +7911,7 @@ const GUIDES = {
       {"type": "callout", "text": "**Be online 1 hour before 10:00 UTC.**"},
       {"type": "sub", "text": "📋 BEFORE THE BATTLE"},
       {"type": "p", "text": "Save your attack and defense formations in advance:"},
-      {"type": "list", "items": ["⚔️ **Attack:** 50:20:30 (bear joiner setup)", "🛡️ **Defense:** 60:20:20 with **{howard}** or **{gordon}**"]},
+      {"type": "list", "items": ["⚔️ **Attack:** 50:20:30 (bear joiner setup)", "🛡️ **Defense:** 60:20:20 with **{saul}** or **{gordon}**"]},
       {"type": "p", "text": "**Rally Leaders & Joiners:** activate your **Deployment Capacity** buff."},
       {"type": "p", "text": "🔊 All **Rally Leads** need to be on Discord voice chat."},
       {"type": "sub", "text": "👑 FOR RALLY LEADERS"},
@@ -7921,8 +7921,8 @@ const GUIDES = {
       {"type": "p", "text": "Once we take control, immediately dispatch your **defense heroes with troops**. When their arrival timer reaches **5–6 seconds**, recall your attack heroes so your defense heroes arrive just in time to garrison."},
       {"type": "sub", "text": "🏰 Garrison Captain rotation"},
       {"type": "p", "text": "Assign joiners as **Garrison Captain**, rotating until spots **2–5** have:"},
-      {"type": "list", "items": ["2 × {howard}", "2 × {gordon}"]},
-      {"type": "p", "text": "This gives us **+50% Defense and +50% Health**. Once they're in place, put yourself back as **Garrison Captain in spot #1**."},
+      {"type": "list", "items": ["2 × {saul}", "2 × {gordon}"]},
+      {"type": "p", "text": "This gives us **+20% Defense and +80% Health**. Once they're in place, put yourself back as **Garrison Captain in spot #1**."},
       {"type": "callout", "text": "⚠️ **You are responsible for your garrison.** Keep the correct troop ratio for all joiners. Kick players when needed so the correct **troops and heroes** can get in."},
       { type: "h", text: "🩺 PHASE 3: FIELD TRIAGE (TROOP RECOVERY)" },
       { type: "p", text: "Base Rescue Rate: 30% of lost troops that bypassed the Infirmary." },
@@ -7991,7 +7991,7 @@ const GUIDES = {
         {"type": "callout", "text": "**10:00 UTC 1시간 전에 접속하세요.**"},
         {"type": "sub", "text": "📋 전투 전"},
         {"type": "p", "text": "공격·방어 편성을 미리 저장하세요:"},
-        {"type": "list", "items": ["⚔️ **공격:** 50:20:30 (곰 참여 편성과 동일)", "🛡️ **방어:** 60:20:20, **{howard}** 또는 **{gordon}**"]},
+        {"type": "list", "items": ["⚔️ **공격:** 50:20:30 (곰 참여 편성과 동일)", "🛡️ **방어:** 60:20:20, **{saul}** 또는 **{gordon}**"]},
         {"type": "p", "text": "**집결 리더와 참여자:** **출정 수용량** 버프를 켜세요."},
         {"type": "p", "text": "🔊 모든 **집결 리더**는 디스코드 음성 채널에 들어오세요."},
         {"type": "sub", "text": "👑 집결 리더용"},
@@ -8001,8 +8001,8 @@ const GUIDES = {
         {"type": "p", "text": "점령하면 바로 **방어 영웅과 병력**을 보내세요. 도착 타이머가 **5–6초** 남았을 때 공격 영웅을 소환하면 방어 영웅이 딱 맞춰 수비에 들어갑니다."},
         {"type": "sub", "text": "🏰 수비 대장 교대"},
         {"type": "p", "text": "참여자를 **수비 대장**으로 돌려 가며 지정해 **2–5번** 자리를 다음으로 채우세요:"},
-        {"type": "list", "items": ["2 × {howard}", "2 × {gordon}"]},
-        {"type": "p", "text": "이렇게 하면 **방어 +50%, 생명력 +50%**. 다 채운 뒤 자신을 다시 **1번 수비 대장**으로 지정하세요."},
+        {"type": "list", "items": ["2 × {saul}", "2 × {gordon}"]},
+        {"type": "p", "text": "이렇게 하면 **방어 +20%, 생명력 +80%**. 다 채운 뒤 자신을 다시 **1번 수비 대장**으로 지정하세요."},
         {"type": "callout", "text": "⚠️ **수비는 본인 책임입니다.** 모든 참여자의 병종 비율을 맞추고, 필요하면 내보내서 맞는 **병력과 영웅**이 들어오게 하세요."},
         {"type":"h","text":"🩺 3단계: 전쟁터 구급 단계 (병력 복구)"},
         {"type":"p","text":"**기본 구조율:** 병원에 들어가지 못하고 전사한 병력의 30%."},
@@ -8097,7 +8097,7 @@ const GUIDES = {
       {"type": "callout", "text": "**Sei 1 Stunde vor 10:00 UTC online.**"},
       {"type": "sub", "text": "📋 VOR DER SCHLACHT"},
       {"type": "p", "text": "Speichere vorher deine Angriffs- und Verteidigungsformation:"},
-      {"type": "list", "items": ["⚔️ **Angriff:** 50:20:30 (wie beim Bären-Beitritt)", "🛡️ **Verteidigung:** 60:20:20 mit **{howard}** oder **{gordon}**"]},
+      {"type": "list", "items": ["⚔️ **Angriff:** 50:20:30 (wie beim Bären-Beitritt)", "🛡️ **Verteidigung:** 60:20:20 mit **{saul}** oder **{gordon}**"]},
       {"type": "p", "text": "**Rally-Leiter & Teilnehmer:** aktiviert den Buff **Einsatzkapazität**."},
       {"type": "p", "text": "🔊 Alle **Rally-Leiter** müssen im Discord-Sprachkanal sein."},
       {"type": "sub", "text": "👑 FÜR RALLY-LEITER"},
@@ -8107,8 +8107,8 @@ const GUIDES = {
       {"type": "p", "text": "Sobald wir übernehmen, sofort die **Verteidigungshelden mit Truppen** schicken. Wenn ihr Ankunftstimer bei **5–6 Sekunden** steht, die Angriffshelden zurückrufen, damit die Verteidiger genau rechtzeitig besetzen."},
       {"type": "sub", "text": "🏰 Garnisonskapitän-Rotation"},
       {"type": "p", "text": "Teilnehmer reihum als **Garnisonskapitän** setzen, bis die Plätze **2–5** so belegt sind:"},
-      {"type": "list", "items": ["2 × {howard}", "2 × {gordon}"]},
-      {"type": "p", "text": "Das gibt **+50 % Verteidigung und +50 % Leben**. Danach dich selbst wieder als **Garnisonskapitän auf Platz 1** setzen."},
+      {"type": "list", "items": ["2 × {saul}", "2 × {gordon}"]},
+      {"type": "p", "text": "Das gibt **+20 % Verteidigung und +80 % Leben**. Danach dich selbst wieder als **Garnisonskapitän auf Platz 1** setzen."},
       {"type": "callout", "text": "⚠️ **Du bist für deine Garnison verantwortlich.** Halte bei allen Teilnehmern das richtige Truppenverhältnis. Wirf Spieler raus, wenn nötig, damit die richtigen **Truppen und Helden** reinkommen."},
       { type: "h", text: "🩺 PHASE 3: FELDVERSORGUNG (TRUPPENRETTUNG)" },
       { type: "p", text: "Basis-Rettungsrate: 30 % der verlorenen Truppen, die das Lazarett nicht erreicht haben." },
@@ -8203,7 +8203,7 @@ const GUIDES = {
       {"type": "callout", "text": "**Sois en ligne 1 heure avant 10:00 UTC.**"},
       {"type": "sub", "text": "📋 AVANT LA BATAILLE"},
       {"type": "p", "text": "Enregistre tes formations d'attaque et de défense à l'avance :"},
-      {"type": "list", "items": ["⚔️ **Attaque :** 50:20:30 (comme pour rejoindre l'Ours)", "🛡️ **Défense :** 60:20:20 avec **{howard}** ou **{gordon}**"]},
+      {"type": "list", "items": ["⚔️ **Attaque :** 50:20:30 (comme pour rejoindre l'Ours)", "🛡️ **Défense :** 60:20:20 avec **{saul}** ou **{gordon}**"]},
       {"type": "p", "text": "**Chefs de ralliement & participants :** activez le bonus de **capacité de déploiement**."},
       {"type": "p", "text": "🔊 Tous les **chefs de ralliement** doivent être sur le vocal Discord."},
       {"type": "sub", "text": "👑 POUR LES CHEFS DE RALLIEMENT"},
@@ -8213,8 +8213,8 @@ const GUIDES = {
       {"type": "p", "text": "Dès qu'on prend le contrôle, envoie tout de suite tes **héros de défense avec des troupes**. Quand leur minuteur d'arrivée affiche **5–6 secondes**, rappelle tes héros d'attaque pour que la défense arrive pile à temps en garnison."},
       {"type": "sub", "text": "🏰 Rotation du capitaine de garnison"},
       {"type": "p", "text": "Nomme des participants **capitaine de garnison** à tour de rôle jusqu'à avoir aux places **2–5** :"},
-      {"type": "list", "items": ["2 × {howard}", "2 × {gordon}"]},
-      {"type": "p", "text": "Cela donne **+50 % de défense et +50 % de PV**. Ensuite, remets-toi **capitaine de garnison en place n°1**."},
+      {"type": "list", "items": ["2 × {saul}", "2 × {gordon}"]},
+      {"type": "p", "text": "Cela donne **+20 % de défense et +80 % de PV**. Ensuite, remets-toi **capitaine de garnison en place n°1**."},
       {"type": "callout", "text": "⚠️ **Tu es responsable de ta garnison.** Garde le bon ratio de troupes pour tous les participants. Expulse des joueurs si besoin pour laisser entrer les bonnes **troupes et héros**."},
       { type: "h", text: "🩺 PHASE 3 : TRIAGE SUR LE TERRAIN (RÉCUPÉRATION DES TROUPES)" },
       { type: "p", text: "Taux de Secours de Base : 30 % des troupes perdues n'ayant pas atteint l'infirmerie." },
@@ -8309,7 +8309,7 @@ const GUIDES = {
       {"type": "callout", "text": "**Fique online 1 hora antes das 10:00 UTC.**"},
       {"type": "sub", "text": "📋 ANTES DA BATALHA"},
       {"type": "p", "text": "Salve suas formações de ataque e defesa com antecedência:"},
-      {"type": "list", "items": ["⚔️ **Ataque:** 50:20:30 (igual ao de participante do Urso)", "🛡️ **Defesa:** 60:20:20 com **{howard}** ou **{gordon}**"]},
+      {"type": "list", "items": ["⚔️ **Ataque:** 50:20:30 (igual ao de participante do Urso)", "🛡️ **Defesa:** 60:20:20 com **{saul}** ou **{gordon}**"]},
       {"type": "p", "text": "**Líderes de rally e participantes:** ativem o bônus de **capacidade de envio**."},
       {"type": "p", "text": "🔊 Todos os **líderes de rally** precisam estar no chat de voz do Discord."},
       {"type": "sub", "text": "👑 PARA LÍDERES DE RALLY"},
@@ -8319,8 +8319,8 @@ const GUIDES = {
       {"type": "p", "text": "Assim que tomarmos o controle, envie na hora seus **heróis de defesa com tropas**. Quando o tempo de chegada estiver em **5–6 segundos**, chame de volta os heróis de ataque para a defesa chegar bem a tempo de guarnecer."},
       {"type": "sub", "text": "🏰 Rodízio do capitão da guarnição"},
       {"type": "p", "text": "Coloque participantes como **capitão da guarnição**, em rodízio, até as vagas **2–5** terem:"},
-      {"type": "list", "items": ["2 × {howard}", "2 × {gordon}"]},
-      {"type": "p", "text": "Isso dá **+50% de defesa e +50% de vida**. Depois, volte você como **capitão da guarnição na vaga 1**."},
+      {"type": "list", "items": ["2 × {saul}", "2 × {gordon}"]},
+      {"type": "p", "text": "Isso dá **+20% de defesa e +80% de vida**. Depois, volte você como **capitão da guarnição na vaga 1**."},
       {"type": "callout", "text": "⚠️ **Você é responsável pela sua guarnição.** Mantenha a proporção certa de tropas de todos os participantes. Expulse jogadores quando preciso para entrarem as **tropas e heróis** certos."},
       { type: "h", text: "🩺 FASE 3: TRIAGEM DE CAMPO (RECUPERAÇÃO DE TROPAS)" },
       { type: "p", text: "Taxa de Resgate Base: 30% das tropas perdidas que não chegaram à Enfermaria." },
@@ -8415,7 +8415,7 @@ const GUIDES = {
       {"type": "callout", "text": "**Conéctate 1 hora antes de las 10:00 UTC.**"},
       {"type": "sub", "text": "📋 ANTES DE LA BATALLA"},
       {"type": "p", "text": "Guarda tus formaciones de ataque y defensa con antelación:"},
-      {"type": "list", "items": ["⚔️ **Ataque:** 50:20:30 (como para unirte al Oso)", "🛡️ **Defensa:** 60:20:20 con **{howard}** o **{gordon}**"]},
+      {"type": "list", "items": ["⚔️ **Ataque:** 50:20:30 (como para unirte al Oso)", "🛡️ **Defensa:** 60:20:20 con **{saul}** o **{gordon}**"]},
       {"type": "p", "text": "**Líderes de rally y participantes:** activad el potenciador de **capacidad de despliegue**."},
       {"type": "p", "text": "🔊 Todos los **líderes de rally** deben estar en el chat de voz de Discord."},
       {"type": "sub", "text": "👑 PARA LÍDERES DE RALLY"},
@@ -8425,8 +8425,8 @@ const GUIDES = {
       {"type": "p", "text": "En cuanto tomemos el control, envía enseguida tus **héroes de defensa con tropas**. Cuando su llegada marque **5–6 segundos**, retira tus héroes de ataque para que la defensa llegue justo a tiempo a guarnecer."},
       {"type": "sub", "text": "🏰 Rotación del capitán de guarnición"},
       {"type": "p", "text": "Pon a participantes como **capitán de guarnición**, rotando, hasta que los puestos **2–5** tengan:"},
-      {"type": "list", "items": ["2 × {howard}", "2 × {gordon}"]},
-      {"type": "p", "text": "Esto da **+50 % de defensa y +50 % de salud**. Después, vuelve a ponerte como **capitán de guarnición en el puesto 1**."},
+      {"type": "list", "items": ["2 × {saul}", "2 × {gordon}"]},
+      {"type": "p", "text": "Esto da **+20 % de defensa y +80 % de salud**. Después, vuelve a ponerte como **capitán de guarnición en el puesto 1**."},
       {"type": "callout", "text": "⚠️ **Eres responsable de tu guarnición.** Mantén la proporción correcta de tropas de todos. Expulsa jugadores si hace falta para que entren las **tropas y héroes** correctos."},
       { type: "h", text: "🩺 FASE 3: TRIAJE DE CAMPO (RECUPERACIÓN DE TROPAS)" },
       { type: "p", text: "Tasa de Rescate Base: 30% de las tropas perdidas que no llegaron a la Enfermería." },
@@ -8521,7 +8521,7 @@ const GUIDES = {
       {"type": "callout", "text": "**10:00 UTC'den 1 saat önce çevrimiçi ol.**"},
       {"type": "sub", "text": "📋 SAVAŞTAN ÖNCE"},
       {"type": "p", "text": "Saldırı ve savunma dizilişlerini önceden kaydet:"},
-      {"type": "list", "items": ["⚔️ **Saldırı:** 50:20:30 (Ayı katılımcı düzeni)", "🛡️ **Savunma:** 60:20:20, **{howard}** veya **{gordon}** ile"]},
+      {"type": "list", "items": ["⚔️ **Saldırı:** 50:20:30 (Ayı katılımcı düzeni)", "🛡️ **Savunma:** 60:20:20, **{saul}** veya **{gordon}** ile"]},
       {"type": "p", "text": "**Seferberlik liderleri ve katılımcılar:** **konuşlanma kapasitesi** takviyesini aç."},
       {"type": "p", "text": "🔊 Tüm **seferberlik liderleri** Discord sesli sohbette olmalı."},
       {"type": "sub", "text": "👑 SEFERBERLİK LİDERLERİ İÇİN"},
@@ -8531,8 +8531,8 @@ const GUIDES = {
       {"type": "p", "text": "Kontrolü alır almaz **savunma kahramanlarını askerleriyle** gönder. Varış sayacı **5–6 saniyeye** gelince saldırı kahramanlarını geri çağır; savunma tam zamanında garnizona girer."},
       {"type": "sub", "text": "🏰 Garnizon önderi rotasyonu"},
       {"type": "p", "text": "Katılımcıları sırayla **garnizon önderi** yap; **2–5.** sıralarda şunlar olana kadar:"},
-      {"type": "list", "items": ["2 × {howard}", "2 × {gordon}"]},
-      {"type": "p", "text": "Bu **+%50 savunma ve +%50 can** verir. Sonra kendini tekrar **1. sırada garnizon önderi** yap."},
+      {"type": "list", "items": ["2 × {saul}", "2 × {gordon}"]},
+      {"type": "p", "text": "Bu **+%20 savunma ve +%80 can** verir. Sonra kendini tekrar **1. sırada garnizon önderi** yap."},
       {"type": "callout", "text": "⚠️ **Garnizonundan sen sorumlusun.** Tüm katılımcılarda doğru asker oranını koru. Gerekirse oyuncuları çıkar ki doğru **asker ve kahramanlar** girebilsin."},
       { type: "h", text: "🩺 3. AŞAMA: SAHA TRİYAJI (ASKER KURTARMA)" },
       { type: "p", text: "Temel Kurtarma Oranı: Revire ulaşamayan kayıp askerlerin %30'u." },
@@ -8627,7 +8627,7 @@ const GUIDES = {
       {"type": "callout", "text": "**Online 1 jam sebelum 10:00 UTC.**"},
       {"type": "sub", "text": "📋 SEBELUM PERTEMPURAN"},
       {"type": "p", "text": "Simpan formasi serang dan bertahan lebih dulu:"},
-      {"type": "list", "items": ["⚔️ **Serang:** 50:20:30 (sama seperti join Beruang)", "🛡️ **Bertahan:** 60:20:20 dengan **{howard}** atau **{gordon}**"]},
+      {"type": "list", "items": ["⚔️ **Serang:** 50:20:30 (sama seperti join Beruang)", "🛡️ **Bertahan:** 60:20:20 dengan **{saul}** atau **{gordon}**"]},
       {"type": "p", "text": "**Pemimpin reli & peserta:** aktifkan buff **kapasitas pengerahan**."},
       {"type": "p", "text": "🔊 Semua **pemimpin reli** harus ada di voice chat Discord."},
       {"type": "sub", "text": "👑 UNTUK PEMIMPIN RELI"},
@@ -8637,8 +8637,8 @@ const GUIDES = {
       {"type": "p", "text": "Begitu kita menguasai, langsung kirim **hero bertahan beserta pasukan**. Saat timer kedatangan tinggal **5–6 detik**, tarik kembali hero serang supaya hero bertahan tiba tepat waktu untuk berjaga."},
       {"type": "sub", "text": "🏰 Rotasi kapten garnisun"},
       {"type": "p", "text": "Jadikan peserta **kapten garnisun** bergantian sampai slot **2–5** berisi:"},
-      {"type": "list", "items": ["2 × {howard}", "2 × {gordon}"]},
-      {"type": "p", "text": "Ini memberi **+50% pertahanan dan +50% HP**. Setelah itu, jadikan dirimu lagi **kapten garnisun di slot 1**."},
+      {"type": "list", "items": ["2 × {saul}", "2 × {gordon}"]},
+      {"type": "p", "text": "Ini memberi **+20% pertahanan dan +80% HP**. Setelah itu, jadikan dirimu lagi **kapten garnisun di slot 1**."},
       {"type": "callout", "text": "⚠️ **Garnisunmu tanggung jawabmu.** Jaga rasio pasukan semua peserta tetap benar. Keluarkan pemain bila perlu agar **pasukan dan hero** yang tepat bisa masuk."},
       { type: "h", text: "🩺 FASE 3: TRIASE LAPANGAN (PEMULIHAN PASUKAN)" },
       { type: "p", text: "Tingkat Penyelamatan Dasar: 30% dari pasukan yang hilang dan tidak sempat masuk Infirmary." },
@@ -8733,7 +8733,7 @@ const GUIDES = {
       {"type": "callout", "text": "**Будьте онлайн за 1 час до 10:00 UTC.**"},
       {"type": "sub", "text": "📋 ПЕРЕД БИТВОЙ"},
       {"type": "p", "text": "Заранее сохраните отряды для атаки и обороны:"},
-      {"type": "list", "items": ["⚔️ **Атака:** 50:20:30 (как для присоединения к Медведю)", "🛡️ **Оборона:** 60:20:20 с **{howard}** или **{gordon}**"]},
+      {"type": "list", "items": ["⚔️ **Атака:** 50:20:30 (как для присоединения к Медведю)", "🛡️ **Оборона:** 60:20:20 с **{saul}** или **{gordon}**"]},
       {"type": "p", "text": "**Лидеры и участники сборов:** включите бонус **вместимости отправления**."},
       {"type": "p", "text": "🔊 Все **лидеры сборов** должны быть в голосовом канале Discord."},
       {"type": "sub", "text": "👑 ДЛЯ ЛИДЕРОВ СБОРОВ"},
@@ -8743,8 +8743,8 @@ const GUIDES = {
       {"type": "p", "text": "Как только мы захватили, сразу отправляйте **героев обороны с войсками**. Когда до их прибытия останется **5–6 секунд**, отзовите героев атаки — оборона как раз успеет встать в гарнизон."},
       {"type": "sub", "text": "🏰 Ротация капитана гарнизона"},
       {"type": "p", "text": "Назначайте участников **капитаном гарнизона** по очереди, пока в слотах **2–5** не будут:"},
-      {"type": "list", "items": ["2 × {howard}", "2 × {gordon}"]},
-      {"type": "p", "text": "Это даёт **+50% к защите и +50% к здоровью**. Потом снова назначьте себя **капитаном гарнизона в слот 1**."},
+      {"type": "list", "items": ["2 × {saul}", "2 × {gordon}"]},
+      {"type": "p", "text": "Это даёт **+20% к защите и +80% к здоровью**. Потом снова назначьте себя **капитаном гарнизона в слот 1**."},
       {"type": "callout", "text": "⚠️ **Вы отвечаете за свой гарнизон.** Следите за правильным соотношением войск у всех участников. Выгоняйте игроков при необходимости, чтобы зашли нужные **войска и герои**."},
       { type: "h", text: "🩺 ФАЗА 3: ПОЛЕВАЯ СОРТИРОВКА (ВОССТАНОВЛЕНИЕ ВОЙСК)" },
       { type: "p", text: "Базовая скорость спасения: 30% потерянных войск, не попавших в лазарет." },
@@ -8839,7 +8839,7 @@ const GUIDES = {
       {"type": "callout", "text": "**ออนไลน์ก่อน 10:00 UTC 1 ชั่วโมง**"},
       {"type": "sub", "text": "📋 ก่อนการต่อสู้"},
       {"type": "p", "text": "บันทึกทีมโจมตีและทีมป้องกันไว้ล่วงหน้า:"},
-      {"type": "list", "items": ["⚔️ **โจมตี:** 50:20:30 (แบบเดียวกับเข้าร่วมหมี)", "🛡️ **ป้องกัน:** 60:20:20 ใช้ **{howard}** หรือ **{gordon}**"]},
+      {"type": "list", "items": ["⚔️ **โจมตี:** 50:20:30 (แบบเดียวกับเข้าร่วมหมี)", "🛡️ **ป้องกัน:** 60:20:20 ใช้ **{saul}** หรือ **{gordon}**"]},
       {"type": "p", "text": "**หัวหน้าระดมพลและผู้เข้าร่วม:** เปิดบัฟ **ความจุการส่งออกทหาร**"},
       {"type": "p", "text": "🔊 **หัวหน้าระดมพล**ทุกคนต้องอยู่ในห้องเสียง Discord"},
       {"type": "sub", "text": "👑 สำหรับหัวหน้าระดมพล"},
@@ -8849,8 +8849,8 @@ const GUIDES = {
       {"type": "p", "text": "ยึดได้แล้วให้ส่ง**ฮีโร่ป้องกันพร้อมทหาร**ทันที เมื่อเวลาถึงเหลือ **5–6 วินาที** ให้เรียกฮีโร่โจมตีกลับ ฮีโร่ป้องกันจะเข้าประจำการได้พอดี"},
       {"type": "sub", "text": "🏰 หมุนเวียนกัปตันป้อม"},
       {"type": "p", "text": "ตั้งผู้เข้าร่วมเป็น**กัปตันป้อม**สลับกันไป จนช่อง **2–5** เป็น:"},
-      {"type": "list", "items": ["2 × {howard}", "2 × {gordon}"]},
-      {"type": "p", "text": "จะได้ **ป้องกัน +50% และพลังชีวิต +50%** เสร็จแล้วตั้งตัวเองกลับเป็น**กัปตันป้อมช่องที่ 1**"},
+      {"type": "list", "items": ["2 × {saul}", "2 × {gordon}"]},
+      {"type": "p", "text": "จะได้ **ป้องกัน +20% และพลังชีวิต +80%** เสร็จแล้วตั้งตัวเองกลับเป็น**กัปตันป้อมช่องที่ 1**"},
       {"type": "callout", "text": "⚠️ **ป้อมของคุณ คุณต้องรับผิดชอบ** รักษาสัดส่วนทหารของผู้เข้าร่วมทุกคนให้ถูก เตะผู้เล่นออกเมื่อจำเป็น เพื่อให้**ทหารและฮีโร่**ที่ถูกต้องเข้ามาได้"},
       { type: "h", text: "🩺 เฟส 3: การคัดแยกในสนามรบ (การฟื้นฟูทหาร)" },
       { type: "p", text: "อัตราการช่วยเหลือพื้นฐาน: 30% ของทหารที่สูญเสียซึ่งไปไม่ถึงโรงพยาบาล" },
@@ -8945,7 +8945,7 @@ const GUIDES = {
       {"type": "callout", "text": "**كن متصلاً قبل الساعة 10:00 UTC بساعة.**"},
       {"type": "sub", "text": "📋 قبل المعركة"},
       {"type": "p", "text": "احفظ تشكيلات الهجوم والدفاع مسبقاً:"},
-      {"type": "list", "items": ["⚔️ **الهجوم:** 50:20:30 (مثل الانضمام لحشد الدب)", "🛡️ **الدفاع:** 60:20:20 مع **{howard}** أو **{gordon}**"]},
+      {"type": "list", "items": ["⚔️ **الهجوم:** 50:20:30 (مثل الانضمام لحشد الدب)", "🛡️ **الدفاع:** 60:20:20 مع **{saul}** أو **{gordon}**"]},
       {"type": "p", "text": "**قادة الحشد والمنضمون:** فعّلوا تعزيز **سعة الانتشار**."},
       {"type": "p", "text": "🔊 يجب أن يكون جميع **قادة الحشد** في المحادثة الصوتية على Discord."},
       {"type": "sub", "text": "👑 لقادة الحشد"},
@@ -8955,8 +8955,8 @@ const GUIDES = {
       {"type": "p", "text": "بمجرد السيطرة، أرسل فوراً **أبطال الدفاع مع القوات**. عندما يصل مؤقت وصولهم إلى **5–6 ثوانٍ**، استدعِ أبطال الهجوم ليصل الدفاع في الوقت المناسب تماماً."},
       {"type": "sub", "text": "🏰 تدوير قائد الحامية"},
       {"type": "p", "text": "عيّن المنضمين **قائداً للحامية** بالتناوب حتى تصبح الخانات **2–5**:"},
-      {"type": "list", "items": ["2 × {howard}", "2 × {gordon}"]},
-      {"type": "p", "text": "هذا يعطي **+50% دفاع و+50% صحة**. بعدها أعد نفسك **قائداً للحامية في الخانة 1**."},
+      {"type": "list", "items": ["2 × {saul}", "2 × {gordon}"]},
+      {"type": "p", "text": "هذا يعطي **+20% دفاع و+80% صحة**. بعدها أعد نفسك **قائداً للحامية في الخانة 1**."},
       {"type": "callout", "text": "⚠️ **أنت مسؤول عن حاميتك.** حافظ على نسبة القوات الصحيحة لكل المنضمين، واطرد اللاعبين عند الحاجة ليدخل **الجنود والأبطال** المناسبون."},
       { type: "h", text: "🩺 المرحلة 3: الفرز الميداني (استعادة الجنود)" },
       { type: "p", text: "معدل الإنقاذ الأساسي: 30% من الجنود المفقودين الذين لم يصلوا إلى المستشفى." },

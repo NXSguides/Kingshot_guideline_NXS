@@ -454,7 +454,7 @@ A cada batalha, os R4 definem as funções conforme quem se inscreveu e o poder:
 As três funções lado a lado
  | Atacantes | Defensores | Participantes
 Suas marchas | ⚔️ 50:20:30 · 🛡️ 60:20:20 | 🛡️ 60:20:20 | Não precisa dos melhores
-Para entrar em rallies | ⚔️ ×2 · Amane / Chenko | ⚔️ ×1 · Chenko · 🛡️ ×2+ · Howard / Gordon / Saul | ⚔️ ×2 · Amane / Chenko · 🛡️ ×3 · Howard / Gordon / Saul
+Para entrar em rallies | ⚔️ ×2 · Amane / Chenko | ⚔️ ×1 · Chenko · 🛡️ ×2+ · Saul / Gordon | ⚔️ ×2 · Amane / Chenko · 🛡️ ×3 · Saul / Gordon
 Bônus | 20% prontos, ligar se preciso | 10% antes da batalha (≈14.400 Gemas) | 10% de Capacidade de Envio (2.000 Gemas)
 Habilidades dos mascotes | Todas ligadas | Todas ligadas | Ligadas
 ⚔️ = marcha de ataque · 🛡️ = marcha de defesa
@@ -566,7 +566,7 @@ Todas as proporções de tropas seguem Infantaria : Cavalaria : Arquearia. Salve
 3) Caça ao Urso: Yeonwoo — 10 : 10 : 80 (ou o mais próximo possível)
 4) Caça ao Urso: Amadeus — 10 : 10 : 80 (ou o mais próximo possível)
 5) Ataque (PvP geral): Amadeus (se desenvolvido) ou Chenko — 50 : 20 : 30
-6) Defesa: Howard / Gordon — 60 : 20 : 20 é o nosso padrão equilibrado. Ajuste quando a liderança pedir uma formação específica.
+6) Defesa: Saul / Gordon — 60 : 20 : 20 é o nosso padrão equilibrado. Ajuste quando a liderança pedir uma formação específica.
 Líderes de Rally: use sua melhor formação ofensiva de heróis, completa.
 Participantes de Rally: siga os limites de tropas publicados pela liderança.
 7) QG Viking (Viking HQ): Howard / Gordon — 60 : 40 Siga o limite de tropas (~76,000)
@@ -581,7 +581,7 @@ Entre no rally inicial usando seu preset de ATAQUE.
 Exemplo: Amadeus / Chenko 50 : 20 : 30
 🛡️ 2. TROCAR PARA DEFESA
 Assim que a construção for capturada:
-1. Envie imediatamente outra marcha usando seu preset de DEFESA. Exemplo: Gordon / Howard 60 : 20 : 20
+1. Envie imediatamente outra marcha usando seu preset de DEFESA. Exemplo: Saul / Gordon 60 : 20 : 20
 2. Observe sua marcha de defesa se deslocar até a construção capturada.
 3. Quando faltarem cerca de 5 segundos de marcha — ou conforme a liderança instruir — use Revogar na sua marcha de ATAQUE original.
 4. Sua marcha de DEFESA chega e substitui sua marcha ofensiva na guarnição.
@@ -991,7 +991,7 @@ Fique online 1 hora antes das 10:00 UTC.
 📋 ANTES DA BATALHA
 Salve suas formações de ataque e defesa com antecedência:
 ⚔️ Ataque: 50:20:30 (igual ao de participante do Urso)
-🛡️ Defesa: 60:20:20 com Howard ou Gordon
+🛡️ Defesa: 60:20:20 com Saul ou Gordon
 Líderes de rally e participantes: ativem o bônus de capacidade de envio.
 🔊 Todos os líderes de rally precisam estar no chat de voz do Discord.
 👑 PARA LÍDERES DE RALLY
@@ -1002,9 +1002,9 @@ Use seus heróis mais fortes:
 Assim que tomarmos o controle, envie na hora seus heróis de defesa com tropas. Quando o tempo de chegada estiver em 5–6 segundos, chame de volta os heróis de ataque para a defesa chegar bem a tempo de guarnecer.
 🏰 Rodízio do capitão da guarnição
 Coloque participantes como capitão da guarnição, em rodízio, até as vagas 2–5 terem:
-2 × Howard
+2 × Saul
 2 × Gordon
-Isso dá +50% de defesa e +50% de vida. Depois, volte você como capitão da guarnição na vaga 1.
+Isso dá +20% de defesa e +80% de vida. Depois, volte você como capitão da guarnição na vaga 1.
 ⚠️ Você é responsável pela sua guarnição. Mantenha a proporção certa de tropas de todos os participantes. Expulse jogadores quando preciso para entrarem as tropas e heróis certos.
 🩺 FASE 3: TRIAGEM DE CAMPO (RECUPERAÇÃO DE TROPAS)
 Taxa de Resgate Base: 30% das tropas perdidas que não chegaram à Enfermaria.

@@ -454,7 +454,7 @@ En cada batalla, los R4 asignan los roles según quién se inscribió y su poder
 Los tres roles lado a lado
  | Atacantes | Defensores | Participantes
 Tus marchas | ⚔️ 50:20:30 · 🛡️ 60:20:20 | 🛡️ 60:20:20 | No hacen falta los mejores
-Para unirte | ⚔️ ×2 · Amane / Chenko | ⚔️ ×1 · Chenko · 🛡️ ×2+ · Howard / Gordon / Saul | ⚔️ ×2 · Amane / Chenko · 🛡️ ×3 · Howard / Gordon / Saul
+Para unirte | ⚔️ ×2 · Amane / Chenko | ⚔️ ×1 · Chenko · 🛡️ ×2+ · Saul / Gordon | ⚔️ ×2 · Amane / Chenko · 🛡️ ×3 · Saul / Gordon
 Potenciadores | 20 % listos, activar si hace falta | 10 % antes de la batalla (≈14.400 Gemas) | 10 % de Capacidad de Despliegue (2.000 Gemas)
 Habilidades de las Mascotas | Todas activadas | Todas activadas | Activadas
 ⚔️ = marcha de ataque · 🛡️ = marcha de defensa
@@ -566,7 +566,7 @@ Todas las proporciones de tropas son Infantería : Caballería : Arquero. Guarda
 3) Cacería del Oso: Yeonwoo — 10 : 10 : 80 (o lo más cercano posible)
 4) Cacería del Oso: Amadeus — 10 : 10 : 80 (o lo más cercano posible)
 5) Ataque (PvP general): Amadeus (si está desarrollado) o Chenko — 50 : 20 : 30
-6) Defensa: Howard / Gordon — 60 : 20 : 20 es nuestra configuración equilibrada por defecto. Ajusta cuando el liderazgo solicite una formación específica.
+6) Defensa: Saul / Gordon — 60 : 20 : 20 es nuestra configuración equilibrada por defecto. Ajusta cuando el liderazgo solicite una formación específica.
 Líderes de Ataque Conjunto: Usa tu alineación ofensiva de héroes más fuerte y completa.
 Participantes de Ataque Conjunto: Sigue los límites de tropas indicados por el liderazgo.
 7) Total vikingo: Howard / Gordon — 60 : 40 Sigue el límite de tropas (~76,000)
@@ -582,7 +582,7 @@ ATAQUE → DEFENSA
 Ejemplo: Amadeus / Chenko 50 : 20 : 30
 🛡️ 2. CAMBIA A DEFENSA
 Una vez capturado el edificio:
-1. Envía inmediatamente otra marcha usando tu formación de DEFENSA. Ejemplo: Gordon / Howard 60 : 20 : 20
+1. Envía inmediatamente otra marcha usando tu formación de DEFENSA. Ejemplo: Saul / Gordon 60 : 20 : 20
 2. Observa cómo tu marcha de defensa se dirige hacia el edificio capturado.
 3. Cuando falten aproximadamente 5 segundos de marcha — o según las instrucciones del liderazgo — retira tu marcha de ATAQUE original.
 4. Tu marcha de DEFENSA llega y reemplaza a tu marcha ofensiva en la guarnición.
@@ -991,7 +991,7 @@ Conéctate 1 hora antes de las 10:00 UTC.
 📋 ANTES DE LA BATALLA
 Guarda tus formaciones de ataque y defensa con antelación:
 ⚔️ Ataque: 50:20:30 (como para unirte al Oso)
-🛡️ Defensa: 60:20:20 con Howard o Gordon
+🛡️ Defensa: 60:20:20 con Saul o Gordon
 Líderes de rally y participantes: activad el potenciador de capacidad de despliegue.
 🔊 Todos los líderes de rally deben estar en el chat de voz de Discord.
 👑 PARA LÍDERES DE RALLY
@@ -1002,9 +1002,9 @@ Usa tus héroes más fuertes:
 En cuanto tomemos el control, envía enseguida tus héroes de defensa con tropas. Cuando su llegada marque 5–6 segundos, retira tus héroes de ataque para que la defensa llegue justo a tiempo a guarnecer.
 🏰 Rotación del capitán de guarnición
 Pon a participantes como capitán de guarnición, rotando, hasta que los puestos 2–5 tengan:
-2 × Howard
+2 × Saul
 2 × Gordon
-Esto da +50 % de defensa y +50 % de salud. Después, vuelve a ponerte como capitán de guarnición en el puesto 1.
+Esto da +20 % de defensa y +80 % de salud. Después, vuelve a ponerte como capitán de guarnición en el puesto 1.
 ⚠️ Eres responsable de tu guarnición. Mantén la proporción correcta de tropas de todos. Expulsa jugadores si hace falta para que entren las tropas y héroes correctos.
 🩺 FASE 3: TRIAJE DE CAMPO (RECUPERACIÓN DE TROPAS)
 Tasa de Rescate Base: 30% de las tropas perdidas que no llegaron a la Enfermería.

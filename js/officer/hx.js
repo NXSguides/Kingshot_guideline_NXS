@@ -283,6 +283,9 @@ function vsHtml(t) {
     <div class="hx-vsr">${rows.map(([u, w]) => `<div><span>${ICON[u]} ${esc(t.leg[u])}</span><b dir="auto">${w === "=" ? esc(t.tie) : esc(hname(w))}</b></div>`).join("")}</div>
     <p dir="auto">${esc(fill(t.vs[i]))}</p></div>`).join("")}</div></div>`;
 }
+/* the garrison joiners the alliance uses (R4 / R5, 2026-12-10): shown for "join rallies" and "hold garrison" */
+const GJT = {"en":"🛡️ Garrison joiners","zh":"🛡️ 駐防加入者","pt":"🛡️ Participantes da guarnição","ar":"🛡️ المنضمون إلى الحامية","ko":"🛡️ 방어 합류자","de":"🛡️ Besetzungs-Beitretende","fr":"🛡️ Participants de garnison","es":"🛡️ Los que se unen a la guarnición","tr":"🛡️ Garnizona katılanlar","id":"🛡️ Peserta garnisun","ru":"🛡️ Участники гарнизона","th":"🛡️ ผู้เข้าร่วมทหารคุ้มกัน"};
+const garJoin = () => `<div class="hx-rg"><h4 dir="auto">${esc(GJT[lang] || GJT.en)}</h4><div class="hx-nos">${["saul", "gordon"].map((id) => `<span class="hx-who">${pic(id, "sm")}<b dir="auto">2 × ${esc(hname(id))}</b></span>`).join("")}</div></div>`;
 function dtHtml(t, u) {
   const btn = (k, v, label, on) => `<button type="button" class="hx-b${on ? " on" : ""}" data-k="${k}" data-v="${v}">${esc(label)}</button>`;
   const seat = (k) => SEATS.find((x) => x[0] === k)[1];
@@ -302,7 +305,7 @@ function dtHtml(t, u) {
     groups.push([t.pj, at(JP, dt.g), dt.g < 9 ? at(JP, dt.g + 1).filter((id) => !at(JP, dt.g).includes(id)) : null, at(PJ_OK, dt.g), at(PJ_NO, dt.g)]); }
   out += `<div class="hx-res">${groups.filter((x) => x[1].length).map(([label, ids, nx, ok, no]) => `<div class="hx-rg"><h4 dir="auto">${esc(label)}</h4><div class="hx-rl">${esc(t.now)}</div><ul class="hx-pick">${ids.map(line).join("")}</ul>
     ${nx ? `<div class="hx-rl">${esc(t.next)}</div>${nx.length ? `<ul class="hx-pick">${nx.map(line).join("")}</ul>` : `<p class="hx-mute">${esc(t.same)}</p>`}` : ""}
-    ${ok && ok.length ? `<div class="hx-rl">${esc(t.okL)}</div><ul class="hx-pick">${ok.map((id) => line(id, 0, 0, true)).join("")}</ul>` : ""}${no && no.length ? `<div class="hx-rl">❌ ${esc(t.noL)}</div><div class="hx-nos">${no.map((id) => `<span class="hx-who">${pic(id, "sm")}<b dir="auto">${esc(hname(id))}</b></span>`).join("")}</div>` : ""}</div>`).join("")}</div>`;
+    ${ok && ok.length ? `<div class="hx-rl">${esc(t.okL)}</div><ul class="hx-pick">${ok.map((id) => line(id, 0, 0, true)).join("")}</ul>` : ""}${no && no.length ? `<div class="hx-rl">❌ ${esc(t.noL)}</div><div class="hx-nos">${no.map((id) => `<span class="hx-who">${pic(id, "sm")}<b dir="auto">${esc(hname(id))}</b></span>`).join("")}</div>` : ""}</div>`).join("")}${dt.role === "join" || dt.role === "gar" ? garJoin() : ""}</div>`;
   return `<div class="card"><h3>${esc(t.dtH)}</h3>${out}</div>`;
 }
 function render() {

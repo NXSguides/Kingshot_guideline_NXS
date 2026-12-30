@@ -12,10 +12,10 @@ const T = {
       ["Whose stats count", "The rally leader's", "The strongest person inside"],
       ["Widget type", "Offensive (rally)", "Defensive (garrison)"],
       ["Troop ratio", "50:20:30 · Infantry ≥ 40%", "High infantry (infantry is the wall)"],
-      ["Joiner skills", "First 4 people with a hero: 2 Attack + 2 Lethality", "Up to 4: different kinds best; 2 Gordon + 2 Howard also good → 🛡️ Garrison joiners"],
+      ["Joiner skills", "First 4 people with a hero: 2 Attack + 2 Lethality", "2 Saul + 2 Gordon → 🛡️ Garrison joiners"],
       ["Tactics / losses", "Strong target: expendable rallies first, the strongest leader last", "The lead takes ~32% more losses — Infirmary ready"],
       ["Bonus", "—", "Defensive Widgets also work when your own city is attacked"]],
-    gjT: "🛡️ Garrison joiners", gjNote: "From guides online + our calculation — not checked with our battle reports yet.", gjRules: ["Up to 4 count — each one's first hero, top-right skill only", "Who counts: higher skill level first; same level → whoever joined first. The garrison lead and R4/R5 can change the order", "Same kind of bonus adds up (each extra one gives less); different kinds multiply → 4 different kinds is best", "Chance skills (Jabel, Helga): the same one only counts once"], gjH: ["Joiners", "vs the best"], gjBest: "best", gjCmb: "2 Gordon + 2 Howard",
+    gjT: "🛡️ Garrison joiners", gjNote: "From guides online + our calculation — not checked with our battle reports yet.", gjRules: ["Up to 4 count — each one's first hero, top-right skill only", "Who counts: higher skill level first; same level → whoever joined first. The garrison lead and R4/R5 can change the order", "Same bonus adds up. Damage cuts (Howard, Quinn, Fahd) do not: only one counts", "Chance skills (Jabel, Helga): the same one only counts once"], gjH: ["Joiners", "What it gives"], gjBest: "we use this",
     heroT: "Heroes for each side", heroNote: "Grouped by troop. The tag = what the Widget adds in rallies or garrisons; → = upgrade path.",
     st: { atk: "Attack", leth: "Lethality", def: "Defense", hp: "Health" }, tag: { paid: "paid", roulette: "Hero Roulette", heavy: "heavy spend", free: "free" },
     trp: { inf: "🛡️ Infantry", cav: "🐎 Cavalry", arc: "🏹 Archer" },
@@ -34,10 +34,10 @@ const T = {
       ["用誰的屬性", "集結隊長的", "守軍裡最強的人"],
       ["零件派別", "集結派", "守城派"],
       ["兵種比例", "50:20:30・步兵 ≥ 40%", "步兵多（步兵是牆）"],
-      ["加入者技能", "前 4 個帶英雄的人：2 攻擊力＋2 殺傷力", "最多 4 個：不同種類最好；2 戈登＋2 霍華德也很好 → 🛡️ 駐防加入者"],
+      ["加入者技能", "前 4 個帶英雄的人：2 攻擊力＋2 殺傷力", "2 薩洛＋2 戈登 → 🛡️ 駐防加入者"],
       ["戰術／傷亡", "打強目標：可犧牲的團先上，最強的隊長最後", "帶頭者多扛約 32% 傷亡——野戰醫院先準備"],
       ["額外好處", "—", "守城派零件在自己的城被打時也有用"]],
-    gjT: "🛡️ 駐防加入者", gjNote: "來自網路攻略＋我們的計算——還沒用戰報確認。", gjRules: ["最多算 4 個——每人只看第一位英雄的右上技能", "算誰：技能等級高的先；同等級先到的先。駐防帶頭和 R4/R5 可以調整順序", "同一種加成相加（越疊越少），不同種類相乘 → 4 個不同種類最好", "機率型技能（潔貝爾、赫爾加）同一種只算一個"], gjH: ["加入者", "跟最好的比"], gjBest: "最好", gjCmb: "2 戈登＋2 霍華德",
+    gjT: "🛡️ 駐防加入者", gjNote: "來自網路攻略＋我們的計算——還沒用戰報確認。", gjRules: ["最多算 4 個——每人只看第一位英雄的右上技能", "算誰：技能等級高的先；同等級先到的先。駐防帶頭和 R4/R5 可以調整順序", "同樣的加成會相加。減傷類（霍華德、奎恩、法赫德）不會疊加，只算一個", "機率型技能（潔貝爾、赫爾加）同一種只算一個"], gjH: ["加入者", "效果"], gjBest: "我們用這組",
     heroT: "兩邊各用哪些英雄", heroNote: "依兵種分。標籤＝零件在集結或駐防時加什麼；→＝升級路線。",
     st: { atk: "攻擊力", leth: "殺傷力", def: "防禦力", hp: "生命值" }, tag: { paid: "付費", roulette: "英雄轉盤", heavy: "重課", free: "免費" },
     trp: { inf: "🛡️ 步兵", cav: "🐎 騎兵", arc: "🏹 弓兵" },
@@ -56,10 +56,10 @@ const T = {
       ["Atributos de quem", "Do líder do rally", "Da pessoa mais forte lá dentro"],
       ["Tipo de Ferramenta", "Ofensiva (rally)", "Defensiva (guarnição)"],
       ["Proporção", "50:20:30 · Infantaria ≥ 40%", "Muita infantaria (infantaria é o muro)"],
-      ["Habilidades de participante", "4 primeiras pessoas com herói: 2 Ataque + 2 Letalidade", "Até 4: tipos diferentes é melhor; 2 Gordon + 2 Howard também é bom → 🛡️ Participantes da guarnição"],
+      ["Habilidades de participante", "4 primeiras pessoas com herói: 2 Ataque + 2 Letalidade", "2 Saul + 2 Gordon → 🛡️ Participantes da guarnição"],
       ["Tática / perdas", "Alvo forte: descartáveis primeiro, o líder mais forte por último", "O líder tem ~32% mais perdas — Enfermaria pronta"],
       ["Extra", "—", "Ferramentas defensivas também ajudam quando sua cidade é atacada"]],
-    gjT: "🛡️ Participantes da guarnição", gjNote: "De guias online + nosso cálculo — ainda não conferido com relatórios de batalha.", gjRules: ["Contam até 4 — só a habilidade de cima à direita do primeiro herói de cada um", "Quem conta: nível de habilidade maior primeiro; mesmo nível → quem entrou antes. O líder da guarnição e R4/R5 podem mudar a ordem", "O mesmo tipo de bônus soma (cada um a mais rende menos); tipos diferentes multiplicam → 4 tipos diferentes é o melhor", "Habilidades de chance (Jabel, Helga): a mesma só conta uma vez"], gjH: ["Participantes", "vs o melhor"], gjBest: "melhor", gjCmb: "2 Gordon + 2 Howard",
+    gjT: "🛡️ Participantes da guarnição", gjNote: "De guias online + nosso cálculo — ainda não conferido com relatórios de batalha.", gjRules: ["Contam até 4 — só a habilidade de cima à direita do primeiro herói de cada um", "Quem conta: nível de habilidade maior primeiro; mesmo nível → quem entrou antes. O líder da guarnição e R4/R5 podem mudar a ordem", "O mesmo bônus soma. Reduções de dano (Howard, Quinn, Fahd) não: só uma conta", "Habilidades de chance (Jabel, Helga): a mesma só conta uma vez"], gjH: ["Participantes", "O que dá"], gjBest: "usamos este",
     heroT: "Heróis de cada lado", heroNote: "Por tropa. A etiqueta = o que a Ferramenta soma em rally ou guarnição; → = caminho de evolução.",
     st: { atk: "Ataque", leth: "Letalidade", def: "Defesa", hp: "Vida" }, tag: { paid: "pago", roulette: "Roleta do Herói", heavy: "muito gasto", free: "grátis" },
     trp: { inf: "🛡️ Infantaria", cav: "🐎 Cavalaria", arc: "🏹 Arquearia" },
@@ -78,10 +78,10 @@ const T = {
       ["إحصاءات من", "قائد الحشد", "أقوى شخص في الحامية"],
       ["نوع الأجزاء", "هجومية (حشد)", "دفاعية (حامية)"],
       ["نسبة القوات", "50:20:30 · المشاة ≥ 40%", "مشاة كثيرون (المشاة جدار)"],
-      ["مهارات المنضمين", "أول 4 أشخاص لديهم بطل: 2 هجوم + 2 فتك", "حتى 4: الأنواع المختلفة أفضل؛ 2 جوردن + 2 هاورد جيد أيضًا ← 🛡️ المنضمون إلى الحامية"],
+      ["مهارات المنضمين", "أول 4 أشخاص لديهم بطل: 2 هجوم + 2 فتك", "2 شاول + 2 جوردن ← 🛡️ المنضمون إلى الحامية"],
       ["التكتيك / الخسائر", "هدف قوي: الحشود القابلة للتضحية أولًا والأقوى أخيرًا", "القائد يتحمل ~32% خسائر أكثر — جهّز المستوصف"],
       ["ميزة", "—", "الأجزاء الدفاعية تفيد أيضًا عند مهاجمة مدينتك"]],
-    gjT: "🛡️ المنضمون إلى الحامية", gjNote: "من أدلة على الإنترنت + حسابنا — لم يُتحقق منه بتقارير معاركنا بعد.", gjRules: ["يُحسب حتى 4 — فقط المهارة العلوية اليمنى للبطل الأول لكل واحد", "من يُحسب: مستوى المهارة الأعلى أولًا؛ نفس المستوى ← من انضم أولًا. قائد الحامية وR4/R5 يمكنهم تغيير الترتيب", "نفس نوع المكافأة يُجمع (كل إضافة تعطي أقل)؛ الأنواع المختلفة تتضاعف ← 4 أنواع مختلفة هو الأفضل", "مهارات الاحتمال (جبل، هيلجا): المهارة نفسها تُحسب مرة واحدة"], gjH: ["المنضمون", "مقارنة بالأفضل"], gjBest: "الأفضل", gjCmb: "2 جوردن + 2 هاورد",
+    gjT: "🛡️ المنضمون إلى الحامية", gjNote: "من أدلة على الإنترنت + حسابنا — لم يُتحقق منه بتقارير معاركنا بعد.", gjRules: ["يُحسب حتى 4 — فقط المهارة العلوية اليمنى للبطل الأول لكل واحد", "من يُحسب: مستوى المهارة الأعلى أولًا؛ نفس المستوى ← من انضم أولًا. قائد الحامية وR4/R5 يمكنهم تغيير الترتيب", "المكافأة نفسها تُجمع. أما تقليل الضرر (هاورد، كوين، فهد) فلا يُجمع: يُحسب واحد فقط", "مهارات الاحتمال (جبل، هيلجا): المهارة نفسها تُحسب مرة واحدة"], gjH: ["المنضمون", "ما تعطيه"], gjBest: "نستخدم هذه",
     heroT: "أبطال كل جهة", heroNote: "حسب القوات. الوسم = ما تضيفه الأجزاء في الحشد أو الحامية؛ → = مسار الترقية.",
     st: { atk: "هجوم", leth: "فتك", def: "دفاع", hp: "صحة" }, tag: { paid: "مدفوع", roulette: "روليت البطل", heavy: "إنفاق كبير", free: "مجاني" },
     trp: { inf: "🛡️ المشاة", cav: "🐎 الفرسان", arc: "🏹 الرماة" },
@@ -100,10 +100,10 @@ const T = {
       ["누구 능력치", "집결 대장의 것", "안에 있는 가장 강한 사람"],
       ["부속품 종류", "공격형 (집결)", "방어형 (방어)"],
       ["병종 비율", "50:20:30 · 보병 ≥ 40%", "보병 많이 (보병이 벽)"],
-      ["집결원 스킬", "영웅을 데려간 앞 4명: 공격력 2 + 파괴력 2", "최대 4명: 다른 종류가 최고; 고든 2 + 하워드 2도 좋음 → 🛡️ 방어 합류자"],
+      ["집결원 스킬", "영웅을 데려간 앞 4명: 공격력 2 + 파괴력 2", "살로 2 + 고든 2 → 🛡️ 방어 합류자"],
       ["전술 / 손실", "강한 목표: 버려도 되는 집결 먼저, 가장 강한 대장 마지막", "대장이 손실을 약 32% 더 떠안음 — 야전 병원 준비"],
       ["추가 이점", "—", "방어형 부속품은 내 도시가 공격받을 때도 적용"]],
-    gjT: "🛡️ 방어 합류자", gjNote: "온라인 공략 + 우리 계산 — 아직 전투 보고서로 확인 안 됨.", gjRules: ["최대 4명까지 — 각자 첫 영웅의 오른쪽 위 스킬만", "누가 들어가나: 스킬 레벨 높은 순; 같은 레벨이면 먼저 온 순. 방어 대장과 R4/R5가 순서를 바꿀 수 있음", "같은 종류 보너스는 더해짐 (많을수록 효율↓); 다른 종류는 곱해짐 → 서로 다른 4종류가 최고", "확률 스킬 (제이벨, 헬가): 같은 스킬은 하나만 적용"], gjH: ["합류자", "최고 대비"], gjBest: "최고", gjCmb: "고든 2 + 하워드 2",
+    gjT: "🛡️ 방어 합류자", gjNote: "온라인 공략 + 우리 계산 — 아직 전투 보고서로 확인 안 됨.", gjRules: ["최대 4명까지 — 각자 첫 영웅의 오른쪽 위 스킬만", "누가 들어가나: 스킬 레벨 높은 순; 같은 레벨이면 먼저 온 순. 방어 대장과 R4/R5가 순서를 바꿀 수 있음", "같은 보너스는 더해짐. 피해 감소(하워드, 퀸, 파드)는 중첩되지 않고 하나만 적용", "확률 스킬 (제이벨, 헬가): 같은 스킬은 하나만 적용"], gjH: ["합류자", "효과"], gjBest: "우리가 쓰는 조합",
     heroT: "각 쪽에 쓰는 영웅", heroNote: "병종별. 태그 = 집결이나 방어에서 부속품이 더해 주는 것; → = 육성 순서.",
     st: { atk: "공격력", leth: "파괴력", def: "방어력", hp: "HP" }, tag: { paid: "유료", roulette: "영웅 룰렛", heavy: "고과금", free: "무료" },
     trp: { inf: "🛡️ 보병", cav: "🐎 기병", arc: "🏹 궁병" },
@@ -311,7 +311,7 @@ const SU = {
     suH: ["What for", "Fixed bonus (first choice)", "Chance-based (second choice)"],
     suR: { out: "⚔️🐻 Damage joiner (Bear, PvP rallies)", gar: "🛡️ Garrison joiner", none: "❌ No use as a joiner" },
     suS: { atk: "Atk", leth: "Leth", def: "Def", hp: "HP", etk: "Enemy dmg taken", edef: "Enemy Def", hurt: "Dmg taken", edmg: "Enemy dmg", eatk: "Enemy Atk", eleth: "Enemy Leth", extra: "Extra hit every 4 rounds" },
-    suRules: ["Garrison: pick 4 different kinds (same kind adds up with less each time, different kinds multiply). E.g. 1 damage cut (Howard) + Saul + Hilde + 1 Lethality (Chenko).",
+    suRules: ["Garrison: 2 Saul + 2 Gordon. Health and Defense add up; damage cuts (Howard, Quinn, Fahd) do not.",
       "Two-in-one top-right skills (Saul, Hilde) are extra good: one slot, two stats — multiplied, better than one +25%.",
       "When WE rally a garrison, defensive joiners help too: the garrison hits back, and Enemy Atk −20% (Eric), Dmg taken −20% (Howard, Quinn) cut our losses."],
     spT: "Hero by hero",
@@ -330,7 +330,7 @@ const SU = {
     suH: ["用途", "固定加成（優先）", "機率型（次選）"],
     suR: { out: "⚔️🐻 輸出加入（熊獵、PvP 集結）", gar: "🛡️ 駐防加入", none: "❌ 當加入者沒用" },
     suS: { atk: "攻", leth: "殺傷", def: "防", hp: "生命", etk: "敵受傷", edef: "敵防", hurt: "我方受傷", edmg: "敵傷害", eatk: "敵攻", eleth: "敵殺傷", extra: "每 4 回合額外一擊" },
-    suRules: ["駐防：4 個選 4 種不同類型（同一種疊在一起會遞減，不同種相乘）。例：1 減傷（霍華德）＋ 薩洛 ＋ 希爾德 ＋ 1 殺傷力（琴科）。",
+    suRules: ["駐防：2 薩洛＋2 戈登。生命值和防禦力會相加；減傷類（霍華德、奎恩、法赫德）不會疊加。",
       "「兩項合一」的右上（薩洛、希爾德）特別划算：一格給兩種屬性，相乘之後比單項 +25% 好。",
       "我們集結打駐防時，防守類加入者也有用：駐防方會反擊，敵攻 −20%（艾瑞克）、我方受傷 −20%（霍華德、奎恩）都能減少我們的損失。"],
     spT: "個別英雄",
@@ -349,7 +349,7 @@ const SU = {
     suH: ["Para quê", "Bônus fixo (primeira escolha)", "Por chance (segunda escolha)"],
     suR: { out: "⚔️🐻 Participante de dano (Urso, rallies PvP)", gar: "🛡️ Participante de guarnição", none: "❌ Inútil como participante" },
     suS: { atk: "Atq", leth: "Let", def: "Def", hp: "Vida", etk: "Dano sofrido inimigo", edef: "Def inimiga", hurt: "Dano sofrido", edmg: "Dano inimigo", eatk: "Atq inimigo", eleth: "Let inimiga", extra: "Golpe extra a cada 4 turnos" },
-    suRules: ["Guarnição: escolha 4 tipos diferentes (o mesmo tipo soma com menos a cada vez; tipos diferentes se multiplicam). Ex.: 1 redução de dano (Howard) + Saul + Hilde + 1 Letalidade (Chenko).",
+    suRules: ["Guarnição: 2 Saul + 2 Gordon. Vida e Defesa somam; reduções de dano (Howard, Quinn, Fahd) não.",
       "Habilidades \"dois em um\" (Saul, Hilde) valem muito: um espaço, dois atributos — multiplicados, melhor que um +25%.",
       "Quando NÓS atacamos uma guarnição, participantes defensivos também ajudam: a guarnição revida, e Atq inimigo −20% (Eric), Dano sofrido −20% (Howard, Quinn) reduzem nossas perdas."],
     spT: "Herói por herói",
@@ -368,7 +368,7 @@ const SU = {
     suH: ["الغرض", "مكافأة ثابتة (الخيار الأول)", "بالاحتمال (الخيار الثاني)"],
     suR: { out: "⚔️🐻 منضم للضرر (الدب، حشود PvP)", gar: "🛡️ منضم للحامية", none: "❌ لا فائدة كمنضم" },
     suS: { atk: "هجوم", leth: "فتك", def: "دفاع", hp: "صحة", etk: "ضرر يتلقاه العدو", edef: "دفاع العدو", hurt: "الضرر المتلقى", edmg: "ضرر العدو", eatk: "هجوم العدو", eleth: "فتك العدو", extra: "ضربة إضافية كل 4 جولات" },
-    suRules: ["الحامية: اختر 4 أنواع مختلفة (النوع نفسه يُجمع ويقل في كل مرة، والأنواع المختلفة تتضاعف). مثال: 1 تقليل ضرر (هاورد) + شاول + هيلدي + 1 فتك (تشينكو).",
+    suRules: ["الحامية: 2 شاول + 2 جوردن. الصحة والدفاع يُجمعان؛ وتقليل الضرر (هاورد، كوين، فهد) لا يُجمع.",
       "المهارات \"اثنان في واحد\" (شاول وهيلدي) مفيدة جدًا: خانة واحدة وصفتان — تتضاعفان فتتفوقان على +25% واحدة.",
       "عندما نحشد نحن على حامية، يفيد المنضمون الدفاعيون أيضًا: الحامية ترد، وهجوم العدو −20% (إيريك) والضرر المتلقى −20% (هاورد وكوين) تقلل خسائرنا."],
     spT: "بطلًا بطلًا",
@@ -387,7 +387,7 @@ const SU = {
     suH: ["용도", "고정 버프 (우선)", "확률형 (차선)"],
     suR: { out: "⚔️🐻 딜 집결원 (곰, PvP 집결)", gar: "🛡️ 방어 집결원", none: "❌ 집결원으로 쓸모없음" },
     suS: { atk: "공격", leth: "파괴", def: "방어", hp: "HP", etk: "적 받는 피해", edef: "적 방어", hurt: "받는 피해", edmg: "적 피해", eatk: "적 공격", eleth: "적 파괴", extra: "4턴마다 추가 1타" },
-    suRules: ["방어: 4명은 서로 다른 종류로 (같은 종류는 겹칠수록 덜 오르고, 다른 종류는 곱해져). 예: 피해 감소 1 (하워드) + 살로 + 힐데 + 파괴력 1 (첸코).",
+    suRules: ["방어: 살로 2 + 고든 2. HP와 방어력은 더해지고, 피해 감소(하워드, 퀸, 파드)는 중첩되지 않음.",
       "\"두 가지 한 번에\"인 오른쪽 위 (살로, 힐데)가 특히 좋아: 한 칸에 두 능력치 — 곱해져서 +25% 하나보다 좋아.",
       "우리가 방어 건물을 집결할 때도 방어형 집결원이 도움이 돼: 상대가 반격하니까 적 공격 −20% (에릭), 받는 피해 −20% (하워드, 퀸)가 우리 손실을 줄여."],
     spT: "영웅별",
@@ -420,7 +420,8 @@ const SIDE = {
   def: { inf: [["eric", "def"], ["alcar", "hp"], ["longfei", "atk", "roulette"], ["zoe", "atk", "roulette"]], cav: [["jabel", "leth", "free"], ["margot", ""], ["hilde", "hp"]], arc: [["jaeger", "hp"], ["saul", "atk", "roulette"], ["vivian", "def"]] },
 };
 const GENS = { amadeus: 1, helga: 1, jabel: 1, saul: 1, zoe: 2, hilde: 2, marlin: 2, eric: 3, petra: 3, jaeger: 3, alcar: 4, margot: 4, rosa: 4, longfei: 5, thrud: 5, vivian: 5 };
-const GJ = [[[["howard", 1], ["saul", 1], ["hilde", 1], ["chenko", 1]], 0], [[["gordon", 2], ["howard", 2]], 5], [[["chenko", 2], ["amane", 2]], 9], [[["gordon", 4]], 19]];
+/* garrison joiners: [heroes, what the 4 skills give at Lv5, our set] */
+const GJ = [[[["saul", 2], ["gordon", 2]], [["hp", 80], ["def", 20]], 1], [[["gordon", 2], ["saul", 1], ["eric", 1]], [["hp", 65], ["def", 10], ["eatk", -20]], 0]];
 /* 🌳 When to pick a direction (Sherry 2026-11-04): milestones from the Investment price ruler (≈ 20,000 gems per +1% line),
    master and pet skills from the main-site guides (#master-academy, #pet). Rows: [icon, system, milestone, why]. */
 const RD = {
@@ -531,7 +532,7 @@ function renderHr() {
     ${on("cmp") ? hcHtml(L) + cmpHtml(L) : ""}
     ${on("join") ? `<div class="card"><h3>${esc(L.gjT)}</h3>
       <div class="gr-tw"><table class="gr-cmp gr-gj"><thead><tr>${L.gjH.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
-      <tbody>${GJ.map(([c, d]) => `<tr><td><div class="gr-chips">${c.map(([id, n]) => chip([id, "", ""]).replace('<span class="gr-pic">', `<span class="gr-pic">${n > 1 ? `<b class="gr-n">×${n}</b>` : ""}`)).join("")}</div></td><td class="gr-gjv">${d ? `−${d}%` : `✅ ${esc(L.gjBest)}`}</td></tr>`).join("")}</tbody></table></div>${grDet(ul(GR_PUB ? L.gjRules.slice(0, 3) : L.gjRules))}</div>
+      <tbody>${GJ.map(([c, d, our]) => `<tr><td><div class="gr-chips">${c.map(([id, n]) => chip([id, "", ""]).replace('<span class="gr-pic">', `<span class="gr-pic">${n > 1 ? `<b class="gr-n">×${n}</b>` : ""}`)).join("")}</div></td><td class="gr-gjv">${d.map(([k, n]) => `<div dir="auto">${esc(L.suS[k])} ${n > 0 ? "+" : "−"}${Math.abs(n)}%</div>`).join("")}${our ? `<small>✅ ${esc(L.gjBest)}</small>` : ""}</td></tr>`).join("")}</tbody></table></div>${grDet(ul(GR_PUB ? L.gjRules.slice(0, 3) : L.gjRules))}</div>
     ${suHtml(L)}` : ""}
     ${GR_PUB ? "" : g4Html(L)}
     ${OFFICER.vidCard("hr", lang)}

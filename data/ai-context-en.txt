@@ -454,7 +454,7 @@ For each battle, R4 assign roles based on who signed up and their power: Attacke
 The three roles side by side
  | Attackers | Defenders | Joiners
 Your own marches | ⚔️ 50:20:30 · 🛡️ 60:20:20 | 🛡️ 60:20:20 | Best not needed
-For joining rallies | ⚔️ ×2 · Amane / Chenko | ⚔️ ×1 · Chenko · 🛡️ ×2+ · Howard / Gordon / Saul | ⚔️ ×2 · Amane / Chenko · 🛡️ ×3 · Howard / Gordon / Saul
+For joining rallies | ⚔️ ×2 · Amane / Chenko | ⚔️ ×1 · Chenko · 🛡️ ×2+ · Saul / Gordon | ⚔️ ×2 · Amane / Chenko · 🛡️ ×3 · Saul / Gordon
 Buffs | 20% ready, on if needed | 10% before the battle (≈14,400 Gems) | 10% Deployment Capacity (2,000 Gems)
 Pet skills | All on | All on | On
 ⚔️ = attack march · 🛡️ = defense march
@@ -566,7 +566,7 @@ All troop ratios are Infantry : Cavalry : Archers. Save separate presets with ea
 3) Bear Hunt: Yeonwoo — 10 : 10 : 80 (or closest possible)
 4) Bear Hunt: Amadeus — 10 : 10 : 80 (or closest possible)
 5) Attack (General PvP): Amadeus (if built) or Chenko — 50 : 20 : 30
-6) Defense: Howard / Gordon — 60 : 20 : 20 is our balanced default. Adjust when leadership calls for a specific formation.
+6) Defense: Saul / Gordon — 60 : 20 : 20 is our balanced default. Adjust when leadership calls for a specific formation.
 Rally Leaders: Use your strongest complete offensive hero lineup.
 Rally Joiners: Please follow any troop limits posted by leadership.
 7) Viking HQ: Howard / Gordon — 60 : 40 Follow troop limit (~76,000)
@@ -582,7 +582,7 @@ Join the initial rally using your ATTACK preset.
 Example: Amadeus / Chenko 50 : 20 : 30
 🛡️ 2. SWITCH TO DEFENSE
 Once the building is captured:
-1. Immediately send another march using your DEFENSE preset. Example: Gordon / Howard 60 : 20 : 20
+1. Immediately send another march using your DEFENSE preset. Example: Saul / Gordon 60 : 20 : 20
 2. Watch your defense march travel toward the captured building.
 3. When approximately 5 seconds of march time remain — or as instructed by leadership — recall your original ATTACK march.
 4. Your DEFENSE march arrives and replaces your offensive march in the garrison.
@@ -990,7 +990,7 @@ Be online 1 hour before 10:00 UTC.
 📋 BEFORE THE BATTLE
 Save your attack and defense formations in advance:
 ⚔️ Attack: 50:20:30 (bear joiner setup)
-🛡️ Defense: 60:20:20 with Howard or Gordon
+🛡️ Defense: 60:20:20 with Saul or Gordon
 Rally Leaders & Joiners: activate your Deployment Capacity buff.
 🔊 All Rally Leads need to be on Discord voice chat.
 👑 FOR RALLY LEADERS
@@ -1001,9 +1001,9 @@ Use your strongest heroes:
 Once we take control, immediately dispatch your defense heroes with troops. When their arrival timer reaches 5–6 seconds, recall your attack heroes so your defense heroes arrive just in time to garrison.
 🏰 Garrison Captain rotation
 Assign joiners as Garrison Captain, rotating until spots 2–5 have:
-2 × Howard
+2 × Saul
 2 × Gordon
-This gives us +50% Defense and +50% Health. Once they're in place, put yourself back as Garrison Captain in spot #1.
+This gives us +20% Defense and +80% Health. Once they're in place, put yourself back as Garrison Captain in spot #1.
 ⚠️ You are responsible for your garrison. Keep the correct troop ratio for all joiners. Kick players when needed so the correct troops and heroes can get in.
 🩺 PHASE 3: FIELD TRIAGE (TROOP RECOVERY)
 Base Rescue Rate: 30% of lost troops that bypassed the Infirmary.

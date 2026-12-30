@@ -454,7 +454,7 @@ R4'ler her savaşta kayıt olanlara ve güçlerine göre rolleri belirler: Sald�
 Üç rol yan yana
  | Saldırganlar | Savunmacılar | Katılımcılar
 Kendi seferlerin | ⚔️ 50:20:30 · 🛡️ 60:20:20 | 🛡️ 60:20:20 | En iyiler gerekmez
-Katılmak için | ⚔️ ×2 · Amane / Chenko | ⚔️ ×1 · Chenko · 🛡️ ×2+ · Howard / Gordon / Saul | ⚔️ ×2 · Amane / Chenko · 🛡️ ×3 · Howard / Gordon / Saul
+Katılmak için | ⚔️ ×2 · Amane / Chenko | ⚔️ ×1 · Chenko · 🛡️ ×2+ · Saul / Gordon | ⚔️ ×2 · Amane / Chenko · 🛡️ ×3 · Saul / Gordon
 Takviyeler | %20 hazır, gerekirse aç | Savaştan önce %10 (≈14.400 Elmas) | %10 Konuşlandırma Kapasitesi (2.000 Elmas)
 Pet Yetenekleri | Hepsi açık | Hepsi açık | Açık
 ⚔️ = saldırı seferi · 🛡️ = savunma seferi
@@ -565,7 +565,7 @@ Tüm birlik oranları Piyade : Süvari : Okçu şeklindedir. Her kahraman için,
 3) Ayı Avı: Yeonwoo — 10 : 10 : 80 (veya olabildiğince yakın)
 4) Ayı Avı: Amadeus — 10 : 10 : 80 (veya olabildiğince yakın)
 5) Saldırı (genel PvP): Amadeus (geliştirildiyse) veya Chenko — 50 : 20 : 30
-6) Savunma: Howard / Gordon — 60 : 20 : 20 dengeli varsayılanımızdır. Yönetim belirli bir dizilişi istediğinde ayarlayın.
+6) Savunma: Saul / Gordon — 60 : 20 : 20 dengeli varsayılanımızdır. Yönetim belirli bir dizilişi istediğinde ayarlayın.
 Seferberlik Liderleri: En güçlü, eksiksiz saldırı kahraman kadronuzu kullanın.
 Seferberliğe Katılanlar: Lütfen yönetimin duyurduğu birlik sınırlarına uyun.
 7) Viking Karargahı (Viking HQ): Howard / Gordon — 60 : 40 Birlik sınırına uyun (~76,000)
@@ -580,7 +580,7 @@ SALDIRI → SAVUNMA
 Örnek: Amadeus / Chenko 50 : 20 : 30
 🛡️ 2. SAVUNMAYA GEÇİŞ
 Bina ele geçirildikten sonra:
-1. SAVUNMA presetinizle hemen bir intikal daha gönderin. Örnek: Gordon / Howard 60 : 20 : 20
+1. SAVUNMA presetinizle hemen bir intikal daha gönderin. Örnek: Saul / Gordon 60 : 20 : 20
 2. Savunma intikalinizin ele geçirilen binaya doğru ilerleyişini izleyin.
 3. Yaklaşık 5 saniyelik intikal süresi kaldığında — veya yönetimin talimatıyla — ilk SALDIRI intikalinizi geri çağırın.
 4. SAVUNMA intikaliniz varır ve garnizonda saldırı intikalinizin yerini alır.
@@ -990,7 +990,7 @@ Günlük Top 2000 / Top 200 kişisel sıralama ödüllerini garantilemek için k
 📋 SAVAŞTAN ÖNCE
 Saldırı ve savunma dizilişlerini önceden kaydet:
 ⚔️ Saldırı: 50:20:30 (Ayı katılımcı düzeni)
-🛡️ Savunma: 60:20:20, Howard veya Gordon ile
+🛡️ Savunma: 60:20:20, Saul veya Gordon ile
 Seferberlik liderleri ve katılımcılar: konuşlanma kapasitesi takviyesini aç.
 🔊 Tüm seferberlik liderleri Discord sesli sohbette olmalı.
 👑 SEFERBERLİK LİDERLERİ İÇİN
@@ -1001,9 +1001,9 @@ En güçlü kahramanlarını kullan:
 Kontrolü alır almaz savunma kahramanlarını askerleriyle gönder. Varış sayacı 5–6 saniyeye gelince saldırı kahramanlarını geri çağır; savunma tam zamanında garnizona girer.
 🏰 Garnizon önderi rotasyonu
 Katılımcıları sırayla garnizon önderi yap; 2–5. sıralarda şunlar olana kadar:
-2 × Howard
+2 × Saul
 2 × Gordon
-Bu +%50 savunma ve +%50 can verir. Sonra kendini tekrar 1. sırada garnizon önderi yap.
+Bu +%20 savunma ve +%80 can verir. Sonra kendini tekrar 1. sırada garnizon önderi yap.
 ⚠️ Garnizonundan sen sorumlusun. Tüm katılımcılarda doğru asker oranını koru. Gerekirse oyuncuları çıkar ki doğru asker ve kahramanlar girebilsin.
 🩺 3. AŞAMA: SAHA TRİYAJI (ASKER KURTARMA)
 Temel Kurtarma Oranı: Revire ulaşamayan kayıp askerlerin %30'u.

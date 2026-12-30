@@ -454,7 +454,7 @@ Untuk setiap pertempuran, R4 membagi peran berdasarkan siapa yang mendaftar dan 
 Tiga peran berdampingan
  | Penyerang | Bertahan | Pengikut reli
 Pasukan sendiri | ⚔️ 50:20:30 · 🛡️ 60:20:20 | 🛡️ 60:20:20 | Tidak perlu yang terbaik
-Untuk ikut reli | ⚔️ ×2 · Amane / Chenko | ⚔️ ×1 · Chenko · 🛡️ ×2+ · Howard / Gordon / Saul | ⚔️ ×2 · Amane / Chenko · 🛡️ ×3 · Howard / Gordon / Saul
+Untuk ikut reli | ⚔️ ×2 · Amane / Chenko | ⚔️ ×1 · Chenko · 🛡️ ×2+ · Saul / Gordon | ⚔️ ×2 · Amane / Chenko · 🛡️ ×3 · Saul / Gordon
 Buff | 20% siap, aktifkan bila perlu | 10% sebelum pertempuran (≈14.400 Permata) | Kapasitas Penerapan 10% (2.000 Permata)
 Skill Peliharaan | Semua aktif | Semua aktif | Aktif
 ⚔️ = pasukan serang · 🛡️ = pasukan bertahan
@@ -566,7 +566,7 @@ Semua rasio pasukan berurutan Infanteri : Kavaleri : Pemanah. Simpan preset terp
 3) Bear Hunt: Yeonwoo — 10 : 10 : 80 (atau sedekat mungkin)
 4) Bear Hunt: Amadeus — 10 : 10 : 80 (atau sedekat mungkin)
 5) Serangan (PvP umum): Amadeus (jika sudah dikembangkan) atau Chenko — 50 : 20 : 30
-6) Pertahanan: Howard / Gordon — 60 : 20 : 20 adalah standar seimbang kita. Sesuaikan bila pimpinan meminta formasi tertentu.
+6) Pertahanan: Saul / Gordon — 60 : 20 : 20 adalah standar seimbang kita. Sesuaikan bila pimpinan meminta formasi tertentu.
 Pemimpin Reli: Gunakan susunan hero ofensif terkuat dan lengkapmu.
 Peserta Reli: Ikuti batas pasukan yang diumumkan pimpinan.
 7) Markas Viking (Viking HQ): Howard / Gordon — 60 : 40 Ikuti batas pasukan (~76,000)
@@ -581,7 +581,7 @@ Bergabunglah ke reli awal menggunakan preset SERANGAN-mu.
 Contoh: Amadeus / Chenko 50 : 20 : 30
 🛡️ 2. BERALIH KE PERTAHANAN
 Setelah bangunan berhasil direbut:
-1. Segera kirim satu barisan lagi menggunakan preset PERTAHANAN-mu. Contoh: Gordon / Howard 60 : 20 : 20
+1. Segera kirim satu barisan lagi menggunakan preset PERTAHANAN-mu. Contoh: Saul / Gordon 60 : 20 : 20
 2. Perhatikan barisan pertahananmu bergerak menuju bangunan yang direbut.
 3. Saat waktu barisan tersisa sekitar 5 detik — atau sesuai instruksi pimpinan — Panggil Kembali barisan SERANGAN awalmu.
 4. Barisan PERTAHANAN-mu tiba dan menggantikan barisan ofensifmu di garnisun.
@@ -991,7 +991,7 @@ Online 1 jam sebelum 10:00 UTC.
 📋 SEBELUM PERTEMPURAN
 Simpan formasi serang dan bertahan lebih dulu:
 ⚔️ Serang: 50:20:30 (sama seperti join Beruang)
-🛡️ Bertahan: 60:20:20 dengan Howard atau Gordon
+🛡️ Bertahan: 60:20:20 dengan Saul atau Gordon
 Pemimpin reli & peserta: aktifkan buff kapasitas pengerahan.
 🔊 Semua pemimpin reli harus ada di voice chat Discord.
 👑 UNTUK PEMIMPIN RELI
@@ -1002,9 +1002,9 @@ Pakai hero terkuatmu:
 Begitu kita menguasai, langsung kirim hero bertahan beserta pasukan. Saat timer kedatangan tinggal 5–6 detik, tarik kembali hero serang supaya hero bertahan tiba tepat waktu untuk berjaga.
 🏰 Rotasi kapten garnisun
 Jadikan peserta kapten garnisun bergantian sampai slot 2–5 berisi:
-2 × Howard
+2 × Saul
 2 × Gordon
-Ini memberi +50% pertahanan dan +50% HP. Setelah itu, jadikan dirimu lagi kapten garnisun di slot 1.
+Ini memberi +20% pertahanan dan +80% HP. Setelah itu, jadikan dirimu lagi kapten garnisun di slot 1.
 ⚠️ Garnisunmu tanggung jawabmu. Jaga rasio pasukan semua peserta tetap benar. Keluarkan pemain bila perlu agar pasukan dan hero yang tepat bisa masuk.
 🩺 FASE 3: TRIASE LAPANGAN (PEMULIHAN PASUKAN)
 Tingkat Penyelamatan Dasar: 30% dari pasukan yang hilang dan tidak sempat masuk Infirmary.

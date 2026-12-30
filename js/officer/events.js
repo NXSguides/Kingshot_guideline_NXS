@@ -94,7 +94,7 @@ Don't miss it, rewards are good.
 • No solo attacks
 • Rally from home, save your teleporters
 • Join with exactly 70,080 troops: 35,040 Inf / 14,016 Cav / 21,024 Arc` },
-    { title: "Defence swap (after capture)", text: `@所有人 garrison time – let's do a defence swap, Howard/Gordon 60:20:20 - 42,048/14,016/14,016` },
+    { title: "Defence swap (after capture)", text: `@所有人 garrison time – let's do a defence swap, Saul/Gordon 60:20:20 - 42,048/14,016/14,016` },
     { title: "Defence swap – timing", text: `@所有人 you can send your defence right after rally departs, wait for 20 seconds and don't speed up.` },
   ],
   "cesares-fury": [
@@ -181,7 +181,7 @@ KvK Prep Days 2 & 3 give 8,000 pts per spin – save your Lucky Chips & Gems for
 
 🔹CAPTURE: Join the rally with your ATTACK preset: Amadeus/Chenko 50:20:30.
 
-🔹ONCE CAPTURED: Immediately send your DEFENSE preset: Gordon/Howard 60:20:20. (Troop limit as specified eg. 68k)
+🔹ONCE CAPTURED: Immediately send your DEFENSE preset: Saul/Gordon 60:20:20. (Troop limit as specified eg. 68k)
 
 ❗ Watch your defense march. At ~5 sec before arrival, recall your ATTACK march. Your defense march will arrive and replace it.
 
@@ -433,8 +433,8 @@ const VV_TODO = [
 const SANCTUARY_TODO = [
   { due: 0, en: "R4+: register if we meet the requirements — 1 Sanctuary + 1 Fortress, 3 time slots (the slot most alliances pick wins). Pick targets we can realistically take and hold (competition, location, our strength), not just the most prestigious. Sanctuaries we held last week are signed up automatically.",
             zh: "R4 以上：符合條件就報名，1 個遺跡＋1 座要塞、選 3 個時段（最多聯盟選的時段開打）。選我們實際打得下、守得住的目標（看競爭、位置、實力），不要只看名氣。上期佔領的遺跡會自動報名。" },
-  { due: 3, post: 1, en: "Contest day: post the rally message about 1.5 h before the slot (exact 70,080 troops, rally from home, no solo attacks). Once a building is taken, post the defence swap (Howard/Gordon 60:20:20).",
-            zh: "爭奪日：開打前約 1.5 小時發集結公告（剛好 70,080 兵、在家發集結、不要單打）。打下建築後發換防公告（Howard/Gordon 60:20:20）。" },
+  { due: 3, post: 1, en: "Contest day: post the rally message about 1.5 h before the slot (exact 70,080 troops, rally from home, no solo attacks). Once a building is taken, post the defence swap (Saul/Gordon 60:20:20).",
+            zh: "爭奪日：開打前約 1.5 小時發集結公告（剛好 70,080 兵、在家發集結、不要單打）。打下建築後發換防公告（Saul/Gordon 60:20:20）。" },
 ];
 const MOBILIZATION_TODO = [
   { due: 0, post: 1, en: "Post the mission rules (no KvK Prep items; best picks). R4+: refresh shared missions — remove poor ones so members aren't left with tasks they avoid.",

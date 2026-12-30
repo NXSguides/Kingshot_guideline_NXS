@@ -454,7 +454,7 @@ RÔLES ET RESPONSABILITÉS
 Les trois rôles côte à côte
  | Attaquants | Défenseurs | Renforts
 Vos marches | ⚔️ 50:20:30 · 🛡️ 60:20:20 | 🛡️ 60:20:20 | Pas besoin des meilleurs
-Pour rejoindre | ⚔️ ×2 · Amane / Chenko | ⚔️ ×1 · Chenko · 🛡️ ×2+ · Howard / Gordon / Saul | ⚔️ ×2 · Amane / Chenko · 🛡️ ×3 · Howard / Gordon / Saul
+Pour rejoindre | ⚔️ ×2 · Amane / Chenko | ⚔️ ×1 · Chenko · 🛡️ ×2+ · Saul / Gordon | ⚔️ ×2 · Amane / Chenko · 🛡️ ×3 · Saul / Gordon
 Bonus | 20 % prêts, à activer si besoin | 10 % avant la bataille (≈14 400 Gemmes) | 10 % de Capacité de Déploiement (2 000 Gemmes)
 Compétences animalières | Toutes activées | Toutes activées | Activées
 ⚔️ = marche d'attaque · 🛡️ = marche de défense
@@ -566,7 +566,7 @@ Tous les ratios de troupes suivent l'ordre Infanterie : Cavalerie : Archer. Enre
 3) Chasse à l'Ours : Yeonwoo — 10 : 10 : 80 (ou au plus proche)
 4) Chasse à l'Ours : Amadeus — 10 : 10 : 80 (ou au plus proche)
 5) Attaque (PvP général) : Amadeus (si monté) ou Chenko — 50 : 20 : 30
-6) Défense : Howard / Gordon — 60 : 20 : 20 est notre configuration équilibrée par défaut. Ajustez-la quand la direction demande une formation précise.
+6) Défense : Saul / Gordon — 60 : 20 : 20 est notre configuration équilibrée par défaut. Ajustez-la quand la direction demande une formation précise.
 Leaders de ralliement : utilisez votre meilleure composition de héros offensifs, au complet.
 Participants au ralliement : merci de respecter les limites de troupes publiées par la direction.
 7) QG Viking (Viking HQ) : Howard / Gordon — 60 : 40 Respectez la limite de troupes (~76,000)
@@ -581,7 +581,7 @@ Rejoignez le ralliement initial avec votre preset d'ATTAQUE.
 Exemple : Amadeus / Chenko 50 : 20 : 30
 🛡️ 2. PASSER EN DÉFENSE
 Une fois le bâtiment capturé :
-1. Envoyez immédiatement une autre marche avec votre preset de DÉFENSE. Exemple : Gordon / Howard 60 : 20 : 20
+1. Envoyez immédiatement une autre marche avec votre preset de DÉFENSE. Exemple : Saul / Gordon 60 : 20 : 20
 2. Regardez votre marche de défense se diriger vers le bâtiment capturé.
 3. Quand il reste environ 5 secondes de temps de marche — ou sur instruction de la direction — rappelez votre marche d'ATTAQUE d'origine.
 4. Votre marche de DÉFENSE arrive et remplace votre marche offensive dans la garnison.
@@ -992,7 +992,7 @@ Sois en ligne 1 heure avant 10:00 UTC.
 📋 AVANT LA BATAILLE
 Enregistre tes formations d'attaque et de défense à l'avance :
 ⚔️ Attaque : 50:20:30 (comme pour rejoindre l'Ours)
-🛡️ Défense : 60:20:20 avec Howard ou Gordon
+🛡️ Défense : 60:20:20 avec Saul ou Gordon
 Chefs de ralliement & participants : activez le bonus de capacité de déploiement.
 🔊 Tous les chefs de ralliement doivent être sur le vocal Discord.
 👑 POUR LES CHEFS DE RALLIEMENT
@@ -1003,9 +1003,9 @@ Utilise tes héros les plus forts :
 Dès qu'on prend le contrôle, envoie tout de suite tes héros de défense avec des troupes. Quand leur minuteur d'arrivée affiche 5–6 secondes, rappelle tes héros d'attaque pour que la défense arrive pile à temps en garnison.
 🏰 Rotation du capitaine de garnison
 Nomme des participants capitaine de garnison à tour de rôle jusqu'à avoir aux places 2–5 :
-2 × Howard
+2 × Saul
 2 × Gordon
-Cela donne +50 % de défense et +50 % de PV. Ensuite, remets-toi capitaine de garnison en place n°1.
+Cela donne +20 % de défense et +80 % de PV. Ensuite, remets-toi capitaine de garnison en place n°1.
 ⚠️ Tu es responsable de ta garnison. Garde le bon ratio de troupes pour tous les participants. Expulse des joueurs si besoin pour laisser entrer les bonnes troupes et héros.
 🩺 PHASE 3 : TRIAGE SUR LE TERRAIN (RÉCUPÉRATION DES TROUPES)
 Taux de Secours de Base : 30 % des troupes perdues n'ayant pas atteint l'infirmerie.

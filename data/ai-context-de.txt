@@ -454,7 +454,7 @@ R4 verteilt die Rollen für jede Schlacht nach den Anmeldungen und der Macht: An
 Die drei Rollen im Vergleich
  | Angreifer | Verteidiger | Mitläufer
 Eigene Märsche | ⚔️ 50:20:30 · 🛡️ 60:20:20 | 🛡️ 60:20:20 | Beste nicht nötig
-Zum Beitreten | ⚔️ ×2 · Amane / Chenko | ⚔️ ×1 · Chenko · 🛡️ ×2+ · Howard / Gordon / Saul | ⚔️ ×2 · Amane / Chenko · 🛡️ ×3 · Howard / Gordon / Saul
+Zum Beitreten | ⚔️ ×2 · Amane / Chenko | ⚔️ ×1 · Chenko · 🛡️ ×2+ · Saul / Gordon | ⚔️ ×2 · Amane / Chenko · 🛡️ ×3 · Saul / Gordon
 Buffs | 20 % bereit, bei Bedarf an | 10 % vor der Schlacht (≈14.400 Edelsteine) | 10 % Einsatzkapazität (2.000 Edelsteine)
 Begleittierfähigkeiten | Alle an | Alle an | An
 ⚔️ = Angriffsmarsch · 🛡️ = Verteidigungsmarsch
@@ -566,7 +566,7 @@ Alle Truppenverhältnisse gelten als Infanterie : Kavallerie : Bogenschütze. Sp
 3) Bärenjagd: Yeonwoo — 10 : 10 : 80 (oder so nah wie möglich)
 4) Bärenjagd: Amadeus — 10 : 10 : 80 (oder so nah wie möglich)
 5) Angriff (allgemeines PvP): Amadeus (falls ausgebaut) oder Chenko — 50 : 20 : 30
-6) Verteidigung: Howard / Gordon — 60 : 20 : 20 ist unser ausgewogener Standard. Passe es an, wenn die Führung eine bestimmte Formation verlangt.
+6) Verteidigung: Saul / Gordon — 60 : 20 : 20 ist unser ausgewogener Standard. Passe es an, wenn die Führung eine bestimmte Formation verlangt.
 Rally-Anführer: Nutze deine stärkste, vollständige Angriffs-Heldenaufstellung.
 Rally-Joiner: Bitte halte dich an die von der Führung angegebenen Truppenlimits.
 7) Wikinger-HQ (Viking HQ): Howard / Gordon — 60 : 40 Truppenlimit beachten (~76,000)
@@ -582,7 +582,7 @@ Tritt der ersten Rally mit deinem ANGRIFFS-Preset bei.
 Beispiel: Amadeus / Chenko 50 : 20 : 30
 🛡️ 2. ZUR VERTEIDIGUNG WECHSELN
 Sobald das Gebäude erobert ist:
-1. Sende sofort einen weiteren Marsch mit deinem VERTEIDIGUNGS-Preset. Beispiel: Gordon / Howard 60 : 20 : 20
+1. Sende sofort einen weiteren Marsch mit deinem VERTEIDIGUNGS-Preset. Beispiel: Saul / Gordon 60 : 20 : 20
 2. Beobachte, wie dein Verteidigungsmarsch zum eroberten Gebäude unterwegs ist.
 3. Wenn noch etwa 5 Sekunden Marschzeit übrig sind — oder nach Anweisung der Führung — rufe deinen ursprünglichen ANGRIFFS-Marsch zurück.
 4. Dein VERTEIDIGUNGS-Marsch kommt an und ersetzt deinen Angriffsmarsch in der Garnison.
@@ -991,7 +991,7 @@ Sei 1 Stunde vor 10:00 UTC online.
 📋 VOR DER SCHLACHT
 Speichere vorher deine Angriffs- und Verteidigungsformation:
 ⚔️ Angriff: 50:20:30 (wie beim Bären-Beitritt)
-🛡️ Verteidigung: 60:20:20 mit Howard oder Gordon
+🛡️ Verteidigung: 60:20:20 mit Saul oder Gordon
 Rally-Leiter & Teilnehmer: aktiviert den Buff Einsatzkapazität.
 🔊 Alle Rally-Leiter müssen im Discord-Sprachkanal sein.
 👑 FÜR RALLY-LEITER
@@ -1002,9 +1002,9 @@ Nimm deine stärksten Helden:
 Sobald wir übernehmen, sofort die Verteidigungshelden mit Truppen schicken. Wenn ihr Ankunftstimer bei 5–6 Sekunden steht, die Angriffshelden zurückrufen, damit die Verteidiger genau rechtzeitig besetzen.
 🏰 Garnisonskapitän-Rotation
 Teilnehmer reihum als Garnisonskapitän setzen, bis die Plätze 2–5 so belegt sind:
-2 × Howard
+2 × Saul
 2 × Gordon
-Das gibt +50 % Verteidigung und +50 % Leben. Danach dich selbst wieder als Garnisonskapitän auf Platz 1 setzen.
+Das gibt +20 % Verteidigung und +80 % Leben. Danach dich selbst wieder als Garnisonskapitän auf Platz 1 setzen.
 ⚠️ Du bist für deine Garnison verantwortlich. Halte bei allen Teilnehmern das richtige Truppenverhältnis. Wirf Spieler raus, wenn nötig, damit die richtigen Truppen und Helden reinkommen.
 🩺 PHASE 3: FELDVERSORGUNG (TRUPPENRETTUNG)
 Basis-Rettungsrate: 30 % der verlorenen Truppen, die das Lazarett nicht erreicht haben.
