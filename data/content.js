@@ -5758,8 +5758,6 @@ const GUIDES = {
             "50/20/30 ➡️ 35,040 / 14,016 / 21,024"
           ]},
 
-          { type: "h", text: "🎬 HOW TO SWITCH FROM ATTACKING TO DEFENSIVE HEROES" },
-          { type: "video", src: "figures/switch_hero.mp4", caption: "📎 Video found online (TikTok @yelloe_hair) — not our own footage." }
         ]
       },
       zh: {
@@ -5822,8 +5820,6 @@ const GUIDES = {
             "50/20/30 ➡️ 35,040 / 14,016 / 21,024"
           ]},
 
-          { type: "h", text: "🎬 如何從進攻英雄切換為防守英雄" },
-          { type: "video", src: "figures/switch_hero.mp4", caption: "📎 影片來自網路（TikTok @yelloe_hair），並非我們自己拍攝。" }
         ]
       },
       ko: { title: "부대 진형 & 집결 팁", blocks: [
@@ -5861,8 +5857,6 @@ const GUIDES = {
         {"type":"callout","text":"⚠️ **간부진이 다른 병력 제한을 공지하는 경우 항상 해당 공지를 우선으로 따르세요.**"},
         {"type":"p","text":"예를 들어 {=rally} 병력 상한을 기준으로 하면, 이 숫자를 계산기에 입력한 뒤 해당 병종 칸에 그대로 넣으면 됩니다. 다음은 세 가지 예시입니다:"},
         {"type":"list","items":["60/20/20 ➡️ 42,048 / 14,016 / 14,016","60/40 ➡️ 42,048 / 28,032","50/20/30 ➡️ 35,040 / 14,016 / 21,024"]},
-        {"type":"h","text":"🎬 공격 영웅에서 방어 영웅으로 전환하는 방법"},
-        {"type":"video","src":"figures/switch_hero.mp4","caption":"📎 이 영상은 인터넷에서 가져온 것으로(TikTok @yelloe_hair), 우리가 직접 촬영한 것이 아닙니다."}
       ]},
       de: {
         title: "Trupp-Formationen & Rally-Tipps",
@@ -5924,8 +5918,6 @@ const GUIDES = {
             "50/20/30 ➡️ 35.040 / 14.016 / 21.024"
           ]},
 
-          { type: "h", text: "🎬 SO WECHSELST DU VON ANGRIFFS- ZU VERTEIDIGUNGSHELDEN" },
-          { type: "video", src: "figures/switch_hero.mp4", caption: "📎 Video aus dem Internet (TikTok @yelloe_hair) – nicht unser eigenes Material." }
         ]
       },
       fr: {
@@ -5988,8 +5980,6 @@ const GUIDES = {
           ]},
           { type: "p", text: "[[squad:page]]" },
 
-          { type: "h", text: "🎬 COMMENT PASSER DES HÉROS D'ATTAQUE AUX HÉROS DE DÉFENSE" },
-          { type: "video", src: "figures/switch_hero.mp4", caption: "📎 Vidéo trouvée en ligne (TikTok @yelloe_hair) — pas notre propre séquence." }
         ]
       },
       pt: {
@@ -6052,8 +6042,6 @@ const GUIDES = {
           ]},
           { type: "p", text: "[[squad:page]]" },
 
-          { type: "h", text: "🎬 COMO TROCAR DE HERÓIS DE ATAQUE PARA HERÓIS DE DEFESA" },
-          { type: "video", src: "figures/switch_hero.mp4", caption: "📎 Vídeo encontrado online (TikTok @yelloe_hair) — não é filmagem nossa." }
         ]
       },
       es: {
@@ -6117,8 +6105,6 @@ const GUIDES = {
             "50/20/30 ➡️ 35,040 / 14,016 / 21,024"
           ]},
 
-          { type: "h", text: "🎬 CÓMO CAMBIAR DE HÉROES OFENSIVOS A DEFENSIVOS" },
-          { type: "video", src: "figures/switch_hero.mp4", caption: "📎 Video encontrado en línea (TikTok @yelloe_hair) — no es material propio." }
         ]
       },
       tr: {
@@ -6181,8 +6167,6 @@ const GUIDES = {
           ]},
           { type: "p", text: "[[squad:page]]" },
 
-          { type: "h", text: "🎬 SALDIRI KAHRAMANLARINDAN SAVUNMA KAHRAMANLARINA NASIL GEÇİLİR" },
-          { type: "video", src: "figures/switch_hero.mp4", caption: "📎 Video internetten alınmıştır (TikTok @yelloe_hair) — kendi çekimimiz değil." }
         ]
       },
       id: {
@@ -6245,8 +6229,6 @@ const GUIDES = {
           ]},
           { type: "p", text: "[[squad:page]]" },
 
-          { type: "h", text: "🎬 CARA BERALIH DARI HERO SERANGAN KE HERO PERTAHANAN" },
-          { type: "video", src: "figures/switch_hero.mp4", caption: "📎 Video ditemukan di internet (TikTok @yelloe_hair) — bukan rekaman kami sendiri." }
         ]
       },
       ru: {
@@ -6309,8 +6291,6 @@ const GUIDES = {
           ]},
           { type: "p", text: "[[squad:page]]" },
 
-          { type: "h", text: "🎬 КАК ПЕРЕКЛЮЧИТЬСЯ С АТАКУЮЩИХ ГЕРОЕВ НА ЗАЩИТНЫХ" },
-          { type: "video", src: "figures/switch_hero.mp4", caption: "📎 Видео найдено в интернете (TikTok @yelloe_hair) — не наши собственные съёмки." }
         ]
       },
       th: {
@@ -6373,8 +6353,6 @@ const GUIDES = {
           ]},
           { type: "p", text: "[[squad:page]]" },
 
-          { type: "h", text: "🎬 วิธีสลับจากฮีโร่โจมตีเป็นฮีโร่ป้องกัน" },
-          { type: "video", src: "figures/switch_hero.mp4", caption: "📎 วิดีโอจากอินเทอร์เน็ต (TikTok @yelloe_hair) — ไม่ใช่ฟุตเทจของเราเอง" }
         ]
       },
       ar: {
@@ -6438,8 +6416,6 @@ const GUIDES = {
           ]},
           { type: "p", text: "[[squad:page]]" },
 
-          { type: "h", text: "🎬 كيف تبدّل من أبطال الهجوم إلى أبطال الدفاع" },
-          { type: "video", src: "figures/switch_hero.mp4", caption: "📎 فيديو من الإنترنت (TikTok @yelloe_hair) — ليس من تصويرنا." }
         ]
       },
     }
@@ -12879,7 +12855,6 @@ Object.assign(GLOSSARY, {
 })();
 
 /* 🎬 Battle Tips (Sherry 2026-12-30): short tips, each with a ▶ that opens the video in a small window at the right second.
-   hold: the page opens by its address (#/zh/battle-tips) but is in no menu, search or AI text yet — waiting for her 上線.
    Each clip: yt = YouTube id (or src = our own file), s / e = start and end second, by = channel, al = spoken language. */
 (function () {
   const NAME = {"en":"Battle Tips","zh":"戰鬥小技巧","ko":"전투 팁","de":"Kampftipps","fr":"Astuces de combat","pt":"Dicas de Batalha","es":"Trucos de batalla","tr":"Savaş İpuçları","id":"Tips Bertempur","ru":"Боевые советы","th":"เคล็ดลับการต่อสู้","ar":"نصائح المعارك"};
@@ -12915,5 +12890,5 @@ Object.assign(GLOSSARY, {
   const sections = {};
   for (const l of Object.keys(T)) { const x = T[l], card = (i) => ({ e: C[i][0], t: x[3 + i * 2], p: x[4 + i * 2], v: C[i][1] });
     sections[l] = { title: NAME[l], blocks: [{ type: "p", text: x[0] }, { type: "h", text: x[1] }, { type: "clips", items: [0, 1, 2, 3, 4, 5, 6, 7].map(card) }, { type: "h", text: x[2] }, { type: "clips", items: [8, 9, 10, 11, 12].map(card) }] }; }
-  GUIDES["battle-tips"] = { emoji: "🎬", hidden: true, hold: true, name: NAME, sections };
+  GUIDES["battle-tips"] = { emoji: "🎬", name: NAME, sections };
 })();
