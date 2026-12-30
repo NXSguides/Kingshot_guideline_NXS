@@ -16,7 +16,9 @@ function contentMerge(lang, c) {
   for (const id in c.glossary) { if (!GLOSSARY[id]) GLOSSARY[id] = {}; Object.assign(GLOSSARY[id], c.glossary[id]); }
   for (const id in c.sections) if (GUIDES[id]) Object.assign(GUIDES[id].sections, c.sections[id]);
   for (const l in c.journeyTr) JOURNEY_TR[l] = c.journeyTr[l];
-  for (const k in c.heroCardUi) { if (!HERO_CARD_UI[k]) HERO_CARD_UI[k] = {}; Object.assign(HERO_CARD_UI[k], c.heroCardUi[k]); }
+  for (const k in c.heroCardUi) { if (!HERO_CARD_UI[k]) HERO_CARD_UI[k] = {}; 
+    if (k === "roles") for (const r in c.heroCardUi.roles) HERO_CARD_UI.roles[r] = Object.assign(HERO_CARD_UI.roles[r] || {}, c.heroCardUi.roles[r]);   // one level deeper: a second language must add to the first, not replace it
+    else Object.assign(HERO_CARD_UI[k], c.heroCardUi[k]); }
   for (const id in c.heroCards) { const h = HERO_CARDS.find((x) => x.id === id); if (h) Object.assign(h.t, c.heroCards[id]); }
   CONTENT_LOADED[lang] = true;
 }
