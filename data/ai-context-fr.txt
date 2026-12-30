@@ -256,10 +256,27 @@ Dans les cinq autres zones, les Explorateurs de l'Épreuve fournissent des solda
 ⚔️ Compétence de l'Animal (combat)
 🔹 Élan – Regard d'Épouvante : Santé de l'escouade ennemie ↓ pendant 2 h
 🔹 Grizzly – Le Hurleur : Vitesse de marche ↑ + Létalité de l'escouade ennemie ↓ pendant 2 h
+🔹 Rhinocéros Géant – Charge Sauvage : Attaque de toutes les escouades ↑ pendant 2 h (compétence Niv. 1 +2,5 % · Niv. 5 +5 % · Niv. 10 +10 %)
+🔹 Puissant Bison – Rugissement Intrépide : plus de troupes dans chacune de tes marches pendant 2 h (+1 500 par niveau de compétence, Niv. 10 +15 000)
+🔓 Rhinocéros Géant au Niv. 30 permet de capturer Puissant Bison.
 📍 Où fonctionne une ⚔️ Compétence de l'Animal ?
 ✅ Bêtes, Rebelles, Ralliement contre la Terreur & Loup Redoutable — fonctionne
 ❌ Chasse à l'Ours — les malus infligés à l'ennemi ne fonctionnent pas (l'ours n'a pas de barre de vie)
-👑 Ralliement : seule la ⚔️ Compétence de l'Animal du lanceur du ralliement compte
+🐻 Chasse à l'Ours — Charge Sauvage et Rugissement Intrépide fonctionnent dans le Ralliement que tu lances. Quand tu rejoins les autres, garde 90,000 troupes
+👑 Ralliement : seule la ⚔️ Compétence de l'Animal du lanceur du ralliement compte. Exception, Rugissement Intrépide : tu envoies aussi plus de troupes quand tu rejoins
+🛡️ Garnison : seuls les animaux du défenseur le plus fort comptent (réponse du support Kingshot citée dans une vidéo, pas testée par nous)
+📈 Jusqu'où monter chaque animal
+D'après des vidéos de guide, pour les joueurs qui dépensent peu. L'image ci-dessous montre l'ordre après la compétence Niv. 4.
+Tous les animaux, petit à petit : Niv. 40 (compétence Niv. 4). Jusque-là, aucune médaille de promotion n'est nécessaire
+Lion : les médailles d'abord pour lui. Au Niv. 80, sa compétence est prête chaque jour
+Rhinocéros Géant : d'abord Niv. 30, pour Puissant Bison. Plus haut si tu lances des ralliements
+Puissant Bison : Niv. 50 (+7 500 troupes), utile aussi si tu ne fais que rejoindre
+Élan, Grizzly : au-delà du Niv. 40 seulement si tu lances des ralliements
+🔄 Affiner
+Le jeu compare seulement le total. Regarde chaque stat toi-même, d'abord Santé (Infanterie) et Létalité (Archer)
+Une stat qui atteint la couleur suivante ne redescend plus en dessous
+Gris, vert et bleu : Marque de Dressage Commune. Couleurs au-dessus : Marque de Dressage Avancée
+Garde les marques et les objets d'avancement pour les événements qui donnent des points (ex. préparation KvK, jour 3). Utilise les compétences Guépard, Lynx et Lion dès qu'elles sont prêtes
 Guide complet : https://kingshotmastery.com/guides/kingshot-pet-guide
 ℹ️ Le contenu est trop long pour être traduit, merci d'ouvrir le lien pour le consulter.
 

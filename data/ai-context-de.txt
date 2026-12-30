@@ -256,10 +256,27 @@ In den anderen fünf Zonen stellen die Prüferkunder Lv.10-Soldaten bereit – v
 ⚔️ Begleittierfertigkeit (Kampf)
 🔹 Elch – Horrorblick: Gesundheit der gegnerischen Schwadron ↓ für 2 Std.
 🔹 Grizzlybär – Der Heuler: Marschgeschwindigkeit ↑ + Tödlichkeit der gegnerischen Schwadron ↓ für 2 Std.
+🔹 Riesennashorn – Wilder Ansturm: Angriff aller Schwadronen ↑ für 2 Std. (Fertigkeit Lv. 1 +2,5% · Lv. 5 +5% · Lv. 10 +10%)
+🔹 Mächtiger Bison – Furchtloses Gebrüll: mehr Truppen in jedem deiner Märsche für 2 Std. (+1.500 pro Fertigkeitsstufe, Lv. 10 +15.000)
+🔓 Mit Riesennashorn auf Lv. 30 kannst du Mächtiger Bison fangen.
 📍 Wo wirkt eine ⚔️ Begleittierfertigkeit?
 ✅ Bestien, Rebellen, Terror-Rallys & Höllenwolf — wirkt
 ❌ Bärenjagd — Schwächungen des Gegners wirken nicht (der Bär hat keine Lebensleiste)
-👑 Rally: Nur die ⚔️ Begleittierfertigkeit des Rally-Anführers zählt
+🐻 Bärenjagd — Wilder Ansturm und Furchtloses Gebrüll wirken in der Rally, die du selbst startest. Wenn du anderen beitrittst, bleib bei 90,000 Truppen
+👑 Rally: Nur die ⚔️ Begleittierfertigkeit des Rally-Anführers zählt. Ausnahme Furchtloses Gebrüll: Damit schickst du auch beim Beitreten mehr Truppen
+🛡️ Garnison: Nur die Begleittiere des stärksten Verteidigers zählen (Antwort des Kingshot-Supports laut einem Video – von uns nicht getestet)
+📈 Wie weit jedes Begleittier
+Aus Guide-Videos, für Spieler, die wenig ausgeben. Das Bild unten zeigt die Reihenfolge ab Fertigkeit Lv. 4.
+Alle Begleittiere nach und nach auf Lv. 40 (Fertigkeit Lv. 4). Bis dahin brauchst du keine Beförderungsmedaillen
+Löwe: bekommt die Medaillen zuerst. Auf Lv. 80 ist die Fertigkeit jeden Tag bereit
+Riesennashorn: zuerst Lv. 30, für Mächtiger Bison. Höher, wenn du Rallys startest
+Mächtiger Bison: Lv. 50 (+7.500 Truppen), auch gut, wenn du nur beitrittst
+Elch, Grizzlybär: über Lv. 40 nur, wenn du Rallys startest
+🔄 Veredeln
+Das Spiel vergleicht nur die Summe. Sieh dir jeden Wert selbst an, zuerst Infanterie-Gesundheit und Bogenschütze-Tödlichkeit
+Ein Wert, der die nächste Farbe erreicht, fällt nicht mehr darunter
+Gewöhnliche Zähmungszeichen für Grau, Grün und Blau; Fortgeschrittene Zähmungszeichen für die Farben darüber
+Heb Zähmungszeichen und Aufstiegsmaterial für Events auf, die dafür Punkte geben (z. B. KvK-Vorbereitung Tag 3). Nutze die Fertigkeiten von Cheetah, Luchs und Löwe, sobald sie bereit sind
 Vollständiger Guide: https://kingshotmastery.com/guides/kingshot-pet-guide
 ℹ️ Der Inhalt ist zu lang zum Übersetzen – bitte öffne den Link und lies ihn dort.
 

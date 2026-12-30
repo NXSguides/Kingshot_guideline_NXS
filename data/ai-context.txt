@@ -256,10 +256,27 @@ In the other five zones the Trial Explorers supply Lv.10 soldiers, so just raise
 ⚔️ Pet Skills (battle)
 🔹 Moose – Horror Stare: enemy squad Health ↓ for 2h
 🔹 Grizzly Bear – The Howler: March Speed ↑ + enemy squad Lethality ↓ for 2h
+🔹 Giant Rhino – Wild Charge: all squads' Attack ↑ for 2h (skill Lv. 1 +2.5% · Lv. 5 +5% · Lv. 10 +10%)
+🔹 Mighty Bison – Fearless Roar: more troops in each of your marches for 2h (+1,500 per skill level, Lv. 10 +15,000)
+🔓 Giant Rhino at Lv. 30 lets you capture Mighty Bison.
 📍 Where do ⚔️ Pet Skills work?
 ✅ Beasts, Rebels, Terror rallies & Dreadwolf — works
 ❌ Bear Hunt — enemy debuffs don't work (the bear has no health bar)
-👑 Rally: only the rally leader's ⚔️ Pet Skills count
+🐻 Bear Hunt — Wild Charge and Fearless Roar work in the Rally you start. When you join others, keep to 90,000 troops
+👑 Rally: only the rally leader's ⚔️ Pet Skills count. Fearless Roar is different: it also lets you send more troops when you join
+🛡️ Garrison: only the pets of the strongest defender count (Kingshot support's answer, reported in a video — not tested by us)
+📈 How far to raise each pet
+From guide videos, for players who spend little. The picture below shows the order once the skill is above Lv. 4.
+All pets, step by step: Lv. 40 (skill Lv. 4). Up to there you need no promotion medals
+Lion: gets the medals first. At Lv. 80 its skill is ready every day
+Giant Rhino: Lv. 30 first, for Mighty Bison. Higher if you lead rallies
+Mighty Bison: Lv. 50 (+7,500 troops), also good if you only join
+Moose, Grizzly Bear: above Lv. 40 only if you lead rallies
+🔄 Refining
+The game only compares the total. Look at each stat yourself, first Infantry Health and Archer Lethality
+A stat that reaches the next colour can't fall back below it
+Common Taming Marks for grey, green and blue; Advanced Taming Marks for the colours above
+Keep marks and advancement items for events that give points for them (e.g. KvK Prep Day 3). Use the Cheetah, Lynx and Lion skills as soon as they are ready
 Full guide: https://kingshotmastery.com/guides/kingshot-pet-guide
 ℹ️ The content is too long to translate, so please open the link and read it there.
 

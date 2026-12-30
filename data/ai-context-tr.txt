@@ -256,10 +256,27 @@ Diğer beş bölgede İmtihan Kaşifleri Seviye 10 asker sağlar; sadece bölgen
 ⚔️ Pet Yeteneği (savaş)
 🔹 Geyik – Korku Bakışı: düşman ekibin Sağlık değeri ↓ (2 saat)
 🔹 Boz Ayı – Korkunç Kükreme: Yürüyüş Hızı ↑ + düşman ekibin Öldürücülük değeri ↓ (2 saat)
+🔹 Dev Gergedan – Vahşi Hücum: tüm ekiplerin Saldırı değeri ↑ (2 saat; yetenek Sv. 1 %2,5 · Sv. 5 %5 · Sv. 10 %10)
+🔹 Kudretli Bizon – Korkusuz Kükreme: her yürüyüşünde daha fazla birlik (2 saat; yetenek seviyesi başına +1.500, Sv. 10 +15.000)
+🔓 Dev Gergedan Sv. 30 olunca Kudretli Bizon yakalanabilir.
 📍 ⚔️ Pet Yeteneği nerede işe yarar?
 ✅ Hayvanlar, İsyancılar, Dehşet (Seferberlik) & Korkunç Kurt — işe yarar
 ❌ Ayı Avı — düşmanı zayıflatma etkileri işe yaramaz (ayının can barı yok)
-👑 Seferberlik: Yalnızca seferberliği başlatanın ⚔️ Pet Yeteneği geçerlidir
+🐻 Ayı Avı — Vahşi Hücum ve Korkusuz Kükreme kendi başlattığın seferberlikte işe yarar. Başkalarına katılırken 90,000 birlik sınırına uy
+👑 Seferberlik: Yalnızca seferberliği başlatanın ⚔️ Pet Yeteneği geçerlidir. Korkusuz Kükreme farklıdır: katılırken de daha fazla birlik gönderirsin
+🛡️ Garnizon: Yalnızca en güçlü savunucunun petleri geçerlidir (bir videoda aktarılan Kingshot destek yanıtı, biz test etmedik)
+📈 Her pet nereye kadar
+Rehber videolarından, az harcayan oyuncular için. Aşağıdaki resim, yetenek Sv. 4'ten sonraki sırayı gösterir.
+Tüm petler yavaş yavaş Sv. 40 (yetenek Sv. 4). Oraya kadar terfi madalyası gerekmez
+Aslan: madalyalar önce ona. Sv. 80'de yeteneği her gün hazır olur
+Dev Gergedan: Kudretli Bizon için önce Sv. 30. Seferberlik başlatıyorsan daha yukarı
+Kudretli Bizon: Sv. 50 (+7.500 birlik), yalnızca katılanlar için de iyi
+Geyik, Boz Ayı: Sv. 40 üstü yalnızca seferberlik başlatıyorsan
+🔄 Geliştirme
+Oyun yalnızca toplamı karşılaştırır. Her değere kendin bak; önce Sağlık (Piyade) ve Öldürücülük (Okçu)
+Bir sonraki renge ulaşan değer artık o rengin altına düşmez
+Gri, yeşil ve mavi için Sıradan Evcilleştirme İşareti, üstündeki renkler için Gelişmiş Evcilleştirme İşareti
+İşaretleri ve ilerletme malzemelerini puan veren etkinliklere sakla (ör. KvK hazırlık 3. gün). Çita, Vaşak ve Aslan yeteneklerini hazır olur olmaz kullan
 Tam rehber: https://kingshotmastery.com/guides/kingshot-pet-guide
 ℹ️ İçerik çevrilemeyecek kadar uzun, lütfen bağlantıyı açıp oradan okuyun.
 
@@ -2913,8 +2930,11 @@ Scent Mastery = Koku Ustalığı
 Horror Stare = Korku Bakışı
 Gift of the King = Kralın Hediyesi
 The Howler = Korkunç Kükreme
+Wild Charge = Vahşi Hücum
+Fearless Roar = Korkusuz Kükreme
 Pet Skill = Pet Yeteneği
 Skill Effect = Yetenek Etkisi
+Quick Use = Hızlı Kullan
 Cooldown (Pet Skill) = Bekleme
 On Cooldown = Beklemede
 Pet List = Evcil Hayvan Listesi
