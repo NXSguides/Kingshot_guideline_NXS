@@ -2573,6 +2573,7 @@ Adventure Supply = Suplai Petualangan
 Lostlands = Tanah Terlupakan
 Pet Skill = Skill Hewan Peliharaan
 Skill Effect = Efek Skill
+Quick Use = Gunakan Cepat
 Cooldown (Pet Skill) = Waktu Tunggu
 On Cooldown = Sedang cooldown
 Pet List = Daftar Peliharaan
