@@ -25,13 +25,14 @@ const BOARDS = ["personal_power", "kills", "town_center", "rebel_conquest", "sin
   "mystic_trial", "coliseum", "forest_of_life", "crystal_cave", "knowledge_nexus", "molten_fort", "radiant_spire", "master_power",
   "alliance_power", "alliance_kills"];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-let minuteLeft = 60;
+let minuteLeft = 60, outOfCalls = false;
 async function get(path) {
   for (let i = 1; i <= 4; i++) {
-    if (Date.now() - T0 > BUDGET_MS) return { status: 0, body: null };
+    if (outOfCalls || Date.now() - T0 > BUDGET_MS) return { status: 0, body: null };
     try {
       const res = await fetch(BASE + path, { headers: { Authorization: `Bearer ${KEY}` }, signal: AbortSignal.timeout(80000) });
       const m = +res.headers.get("x-ratelimit-remaining-minute"); if (!isNaN(m) && res.headers.get("x-ratelimit-remaining-minute") != null) minuteLeft = m;
+      if (res.status === 429 && +res.headers.get("retry-after") > 300) { outOfCalls = true; console.log("the daily allowance is used up: stopping"); return { status: 429, body: null }; }
       if (res.status === 429) { await sleep((+res.headers.get("retry-after") || 30) * 1000 + 1000); continue; }
       if (res.status >= 500) { await sleep(5000); continue; }
       return { status: res.status, body: await res.json().catch(() => null) };
@@ -85,9 +86,10 @@ function who() {
   db.events = db.events || {}; db.kingdoms = db.kingdoms || {};
   // a full run that comes less than 3 hours after today's last full run is the same due time started twice (the Worker and GitHub's own schedule): skip it, it would only use up the allowance
   const lastFull = db.runs.filter((r) => !r.only).map((r) => Date.parse(r.at)).pop() || 0;
-  if (!OURS && !REQ && !plus.length && !minus.size && Date.now() - lastFull < 3 * 3600000) { console.log("a full run is less than 3 hours old: nothing to do"); return; }
+  if (!OURS && !REQ && !plus.length && !minus.size && Date.now() - lastFull < (process.env.TRACK_BACKUP ? 5.5 : 3) * 3600000) { console.log("the last full run is recent enough: nothing to do"); return; }   // GitHub's schedule is only a backup for the Worker and may start hours late
   const perRun = list.length * 2 + (OURS ? 0 : list.filter((x) => !db.events[x]).length) + kids.size * (BOARDS.length + 1);
   console.log(`players: ${list.length}, kingdoms: ${kids.size}, requests needed about ${perRun}`);
+  if (!OURS && !plus.length && !minus.size && usage && usage.left < perRun * 1.12 + KEEP_DAILY) { console.log("not enough daily allowance left for a full run: skipped, the rest is kept for the 23:50 UTC run and the roster"); return; }
   if (usage && usage.left < perRun + 200) console.log("⚠️ not enough daily allowance for everything — the run stops when it runs out");
   const at = new Date().toISOString(), recs = {};
   // 1. players + stats, 50 at a time
@@ -106,6 +108,7 @@ function who() {
     console.log(`  still updating: ${stale.length}, asking again`); await sleep(90000);
     for (let i = 0; i < stale.length; i += 50) await ask(stale.slice(i, i + 50));
   }
+  if (!Object.keys(recs).length) { console.log("nothing could be read: nothing saved"); process.exit(1); }
   let ok = 0, added = 0;
   for (const id of list) if (recs[id] && recs[id].player) { ok++; added += addSnap(db.players, id, at, clean(recs[id])); }
   // 2. event-score history, once a day

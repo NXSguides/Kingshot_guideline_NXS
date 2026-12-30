@@ -2,7 +2,7 @@ name: Player tracking
 # 🔎 full record of every player we fetch (NXS, nxs, the kingdom leaderboards, Scout kingdoms, plus IDs added by hand), kept per day — see scripts/track-players.js
 on:
   schedule:
-    - cron: "10 0,4,8,12,16,20 * * *"   # right after the daily reset (00:00 UTC) and every 4 hours (Sherry 2026-12-27; it was every 6). One run is about 2,650 calls of the 30,000 a day the account has; GitHub may start late or skip
+    - cron: "10 0,6,12,18 * * *"   # backup only: the Worker starts the same four times (GH_JOBS). A full run is about 4,750 calls (the day's first about 7,000) of the 30,000 a day, so more than four a day does not fit (2026-12-30: every 4 hours used it all up)
   push:
     branches: [main]
     paths: ["data/track-request.json"]   # a change to this file starts a run now ({ "only": "ours" } = the short run), like data/roster-request.json does for the roster
@@ -22,6 +22,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # the newest files, not those from when this run was queued: a run that waited behind another one ended in a merge conflict (2026-12-30)
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: node scripts/track-players.js
@@ -31,6 +32,7 @@ jobs:
           TRACK_IDS: ${{ inputs.ids }}
           UNTRACK_IDS: ${{ inputs.remove }}
           TRACK_ONLY: ${{ inputs.only }}
+          TRACK_BACKUP: ${{ github.event_name == 'schedule' && '1' || '' }}
           TRACK_REQ: ${{ github.event_name == 'push' && '1' || '' }}
       - run: |
           git config user.name "track-bot"
