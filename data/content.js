@@ -12886,7 +12886,7 @@ Object.assign(GLOSSARY, {
   /* [emoji, clips, steps with a picture, channel of the pictures]; a number in front = index into the texts */
   const C = [
     ["🧰", [{ yt: "FNo_iyJAEGw", s: 26, e: 136, by: "Sabrina Brooks" }], ["gear1", "gear2", "gear3"], "Sabrina Brooks"],
-    ["🔁", [{ yt: "d79jNlkd_VQ", s: 11, e: 91, by: "Royce Mclain" }], ["swap1", "swap2", "swap3"], "Royce Mclain"],
+    ["🔁", [{ yt: "d79jNlkd_VQ", s: 22, e: 91, by: "Royce Mclain" }], ["swap1", "swap2", "swap3"], "Royce Mclain"],
     ["🛡️", [{ yt: "R8R6UCr5Dko", s: 235, e: 428, by: W }], ["refill1", "refill2", "refill3"], W],
     ["⏩", [{ yt: "0yC0uJNc5wI", s: 170, e: 234, by: F }], ["late1", "late2"], F],
     ["🏰", [], [], ""],
