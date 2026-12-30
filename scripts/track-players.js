@@ -1,6 +1,8 @@
 // 🔎 Player tracking (Sherry 2026-12-25: "everything we can possibly track gets tracked — it is evidence").
-// Who: every NXS and nxs member, every member of every alliance in the 🕵️ watch file (all tracked alliances of the kingdom),
-//      every player on the kingdom leaderboards of the latest daily snapshot, every 🔭 Scout player, plus IDs added by hand
+// Who (Sherry 2026-12-30: "only the NAP members — the rules only bind them anyway"; the KvK opponent stays): every NXS and nxs member,
+//      the members of the NAP 5 alliances and their academy / farm tags (NAP below; read from the 🕵️ watch file),
+//      every 🔭 Scout player and the players the daily snapshot fetched (the KvK opponent's top players), plus IDs added by hand.
+//      Until 2026-12-30 it was all 40 alliances of the kingdom and everyone on its leaderboards: 2,110 players, about 4,750 calls a run — more than the day's allowance carried
 //      (workflow input "ids"; "remove" takes them out again).
 // What, every run: the FULL player record (base, ranks, heroes, troops, Governor Gear) and the power by part (/stats),
 //      through the 50-ID list calls; players whose update was still queued are asked again once (that call is free).
@@ -56,17 +58,19 @@ function addSnap(store, id, at, rec) {
   if (!Object.keys(parts).length) return 0;
   prev.push({ at, parts }); return 1;
 }
+const NAP = new Set(["NXS", "nxs", "nXs", "NRD", "nBd", "Nbd", "RED", "ReD", "ESA", "EsA", "UNI", "IDN", "idn"]);   // the tags of the 🤝 NAP Rules guide, case-sensitive
 function who() {
   const out = new Set(), add = (x) => { const s = String(x || ""); if (/^\d{5,12}$/.test(s)) out.add(s); };
-  const kids = new Set([2189]);
+  const kids = new Set([2189]), seen = new Set(["NXS", "nxs"]);
   for (const f of ["data/roster-x7k2p9.json", "data/n2-roster-x7k2p9.json"]) { try { (readData(f).members || []).forEach((m) => add(m.id)); } catch (e) {} }
   if (OURS) return { ids: out, kids: new Set() };
   for (const f of ["data/watch-x7k2p9.json", "data/watch-n2-x7k2p9.json"]) {
-    try { const w = readData(f); for (const a of Object.values((w && w.others) || {})) { if (a.kid) kids.add(+a.kid); (a.members || []).forEach((m) => add(Array.isArray(m) ? m[0] : m && m.id)); } } catch (e) {}
+    try { const w = readData(f); for (const a of Object.values((w && w.others) || {})) { if (+a.kid !== 2189 || !NAP.has(a.tag)) continue; seen.add(a.tag); (a.members || []).forEach((m) => add(Array.isArray(m) ? m[0] : m && m.id)); } } catch (e) {}
   }
   try { const days = fs.readdirSync("data/mp-history").filter((f) => /^\d{4}-\d\d-\d\d-x7k2p9\.json$/.test(f)).sort(); const h = days.length && readData("data/mp-history/" + days[days.length - 1]);
-    if (h) { Object.values(h.boards || {}).forEach((b) => (b.rows || []).forEach((r) => add(r.governor_id))); Object.keys(h.players || {}).forEach(add); Object.keys(h.kingdoms || {}).forEach((k) => kids.add(+k)); } } catch (e) {}
+    if (h) { Object.keys(h.players || {}).forEach(add); Object.keys(h.kingdoms || {}).forEach((k) => kids.add(+k)); } } catch (e) {}
   try { const sc = readData("data/scout-x7k2p9.json"); for (const k of Object.values(sc.kingdoms || {})) { if (k.kingdom && k.kingdom.kid) kids.add(+k.kingdom.kid); (k.players || []).forEach((p) => add(p.id)); } } catch (e) {}
+  console.log(`NAP tags found: ${seen.size}/${NAP.size}` + (seen.size < NAP.size ? ` (not in the watch file: ${[...NAP].filter((x) => !seen.has(x)).join(", ")})` : ""));
   return { ids: out, kids };
 }
 (async () => {

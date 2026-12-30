@@ -21,7 +21,7 @@ const WATCH_F = "data/watch-n2-x7k2p9.json";   // 🏰 nxs's own member history 
 const WATCH_KINGDOMS = [2189];
 const ALLIANCES_PER_KINGDOM = 40;
 // Alliances we always read, even if they drop out of the top list (kingdom 2189). Tags are case-sensitive.
-const ALWAYS = { 2189: ["RED", "ESA", "NRD"] };
+const ALWAYS = { 2189: ["RED", "ESA", "NRD", "ReD", "EsA", "UNI", "nBd", "Nbd", "IDN", "idn", "nXs"] };   // the NAP 5 with their academy / farm tags: 🔎 player tracking reads their members from the watch file
 const KEEP_POINTS = 60;        // days of power / kills history kept per member
 // 2026-12-09: a record older than 2 hours is refreshed by the source before it answers (it waits up to 30 s for that); before, a member's
 // numbers could be 13 hours old although the roster had "just updated". A record still in its refresh cooldown comes back as it is.
