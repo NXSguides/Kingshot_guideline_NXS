@@ -13,7 +13,7 @@
 const $ = (id) => document.getElementById(id), esc = OFFICER.util.esc;
 let lang = OFFICER.lang || "en";
 const T = {
-  en: { mt: "Minute timer", mtOpen: "🔁 Minute timer", every: "Every (s)", hold: "Hold (s)", start: "Start", stop: "Stop / reset", next: "next in", holding: "hold", opa: "See-through", pop: "Keep on top of other windows (computer)", snd: "Sound", drag: "Drag to move",
+  en: { mt: "Minute timer", mtOpen: "🔁 Minute timer", every: "Every (s)", hold: "Hold (s)", start: "Start", stop: "Stop / reset", next: "next in", holding: "hold", opa: "See-through", pop: "Keep on top of other windows (computer)", popV: "Small floating window (Safari: it only shows the countdown — press Start first; nothing in it can be pressed)", snd: "Sound", drag: "Drag to move",
     t: "Rally timing", d2: "Double rally", d3: "Triple rally", c1: "Counter-rally", c2: "Counter double rally",
     rally: "Rally time (min)", who: "Rally captain", march: "March (s)", after: "Lands after (s)", aHintD: "Lands after: 0 = lands first. Type 1 for a rally that should land 1 second later.",
     aHintC: "Lands after: how many seconds after their rally ours should land.", eM: "Their march (s)",
@@ -21,7 +21,7 @@ const T = {
     cant: "Cannot be done: started together with theirs it lands {n} s after them.", land0: "All land in the same second.", landN: "{a} lands {n} s later.",
     need: "Fill in every march time.", needE: "Fill in their march time and ours.", note: "Same rally time for everyone. The countdown is the one shown on the rally in the game.",
     copy: "Copy for the game chat", copied: "Copied", keep: "Names and times stay on this device.", close: "Close", tip: "Rally timing" },
-  zh: { mt: "每分鐘計時器", mtOpen: "🔁 每分鐘計時器", every: "每幾秒", hold: "停留（秒）", start: "開始", stop: "停止／歸零", next: "下一次", holding: "停留", opa: "透明度", pop: "固定在其他視窗上面（電腦）", snd: "聲音", drag: "拖曳移動",
+  zh: { mt: "每分鐘計時器", mtOpen: "🔁 每分鐘計時器", every: "每幾秒", hold: "停留（秒）", start: "開始", stop: "停止／歸零", next: "下一次", holding: "停留", opa: "透明度", pop: "固定在其他視窗上面（電腦）", popV: "小浮動視窗（Safari：只會顯示倒數，先按開始；裡面不能按任何東西）", snd: "聲音", drag: "拖曳移動",
     t: "集結時間計算", d2: "雙集結", d3: "三集結", c1: "反集結", c2: "反雙集結",
     rally: "集結時間（分鐘）", who: "隊長", march: "行軍（秒）", after: "晚幾秒打到", aHintD: "晚幾秒打到：0 = 最先打到。要晚 1 秒打到的那一團填 1。",
     aHintC: "晚幾秒打到：我們要比對方的集結晚幾秒打到。", eM: "對方行軍（秒）",
@@ -29,7 +29,7 @@ const T = {
     cant: "做不到：就算跟對方同時開，也會比對方晚 {n} 秒打到。", land0: "全部同一秒打到。", landN: "{a} 晚 {n} 秒打到。",
     need: "請把每個人的行軍時間都填上。", needE: "請填對方和我們的行軍時間。", note: "大家的集結時間要一樣。倒數就是遊戲裡集結上顯示的那個倒數。",
     copy: "複製給遊戲聊天", copied: "已複製", keep: "名字和時間只留在這台裝置上。", close: "關閉", tip: "集結時間計算" },
-  pt: { mt: "Timer de minuto", mtOpen: "🔁 Timer de minuto", every: "A cada (s)", hold: "Segurar (s)", start: "Iniciar", stop: "Parar / zerar", next: "próximo em", holding: "segurar", opa: "Transparência", pop: "Manter por cima das outras janelas (computador)", snd: "Som", drag: "Arraste para mover",
+  pt: { mt: "Timer de minuto", mtOpen: "🔁 Timer de minuto", every: "A cada (s)", hold: "Segurar (s)", start: "Iniciar", stop: "Parar / zerar", next: "próximo em", holding: "segurar", opa: "Transparência", pop: "Manter por cima das outras janelas (computador)", popV: "Janelinha flutuante (Safari: só mostra a contagem — aperte Iniciar antes; nada nela pode ser tocado)", snd: "Som", drag: "Arraste para mover",
     t: "Tempo dos rallies", d2: "Rally duplo", d3: "Rally triplo", c1: "Contra-rally", c2: "Contra-rally duplo",
     rally: "Tempo de rally (min)", who: "Capitão do Rally", march: "Marcha (s)", after: "Chega depois (s)", aHintD: "Chega depois: 0 = chega primeiro. Digite 1 no rally que deve chegar 1 segundo depois.",
     aHintC: "Chega depois: quantos segundos depois do rally deles o nosso deve chegar.", eM: "Marcha deles (s)",
@@ -37,7 +37,7 @@ const T = {
     cant: "Não dá: mesmo abrindo junto com o deles, chega {n} s depois.", land0: "Todos chegam no mesmo segundo.", landN: "{a} chega {n} s depois.",
     need: "Preencha todos os tempos de marcha.", needE: "Preencha a marcha deles e a nossa.", note: "O mesmo tempo de rally para todos. A contagem é a que aparece no rally dentro do jogo.",
     copy: "Copiar para o chat do jogo", copied: "Copiado", keep: "Nomes e tempos ficam só neste aparelho.", close: "Fechar", tip: "Tempo dos rallies" },
-  ar: { mt: "مؤقّت الدقيقة", mtOpen: "🔁 مؤقّت الدقيقة", every: "كل (ث)", hold: "انتظار (ث)", start: "ابدأ", stop: "إيقاف / تصفير", next: "التالي بعد", holding: "انتظار", opa: "الشفافية", pop: "إبقاؤه فوق النوافذ الأخرى (الكمبيوتر)", snd: "الصوت", drag: "اسحب للتحريك",
+  ar: { mt: "مؤقّت الدقيقة", mtOpen: "🔁 مؤقّت الدقيقة", every: "كل (ث)", hold: "انتظار (ث)", start: "ابدأ", stop: "إيقاف / تصفير", next: "التالي بعد", holding: "انتظار", opa: "الشفافية", pop: "إبقاؤه فوق النوافذ الأخرى (الكمبيوتر)", popV: "نافذة صغيرة عائمة (Safari: تعرض العدّ فقط — اضغط ابدأ أولاً؛ لا يمكن الضغط على شيء داخلها)", snd: "الصوت", drag: "اسحب للتحريك",
     t: "توقيت الحشود", d2: "حشد مزدوج", d3: "حشد ثلاثي", c1: "حشد مضاد", c2: "حشد مضاد مزدوج",
     rally: "مدة الحشد (دقيقة)", who: "قائد الحشد", march: "الزحف (ث)", after: "يصل بعد (ث)", aHintD: "يصل بعد: 0 = يصل أولًا. اكتب 1 للحشد الذي يجب أن يصل بعد ثانية واحدة.",
     aHintC: "يصل بعد: بكم ثانية يجب أن يصل حشدنا بعد حشدهم.", eM: "زحفهم (ث)",
@@ -45,7 +45,7 @@ const T = {
     cant: "غير ممكن: حتى لو بدأ مع حشدهم سيصل بعدهم بـ {n} ث.", land0: "الجميع يصل في الثانية نفسها.", landN: "{a} يصل بعد {n} ث.",
     need: "أدخل كل أوقات الزحف.", needE: "أدخل زحفهم وزحفنا.", note: "مدة الحشد نفسها للجميع. العدّاد هو الظاهر على الحشد داخل اللعبة.",
     copy: "نسخ لدردشة اللعبة", copied: "تم النسخ", keep: "الأسماء والأوقات تبقى على هذا الجهاز فقط.", close: "إغلاق", tip: "توقيت الحشود" },
-  ko: { mt: "1분 타이머", mtOpen: "🔁 1분 타이머", every: "주기 (초)", hold: "대기 (초)", start: "시작", stop: "정지 / 초기화", next: "다음까지", holding: "대기", opa: "투명도", pop: "다른 창 위에 고정 (컴퓨터)", snd: "소리", drag: "끌어서 이동",
+  ko: { mt: "1분 타이머", mtOpen: "🔁 1분 타이머", every: "주기 (초)", hold: "대기 (초)", start: "시작", stop: "정지 / 초기화", next: "다음까지", holding: "대기", opa: "투명도", pop: "다른 창 위에 고정 (컴퓨터)", popV: "작은 떠 있는 창 (Safari: 카운트다운만 보여요 — 먼저 시작을 누르세요; 창 안에서는 아무것도 누를 수 없어요)", snd: "소리", drag: "끌어서 이동",
     t: "집결 시간 계산", d2: "2중 집결", d3: "3중 집결", c1: "반격 집결", c2: "2중 반격 집결",
     rally: "집결 시간 (분)", who: "대장", march: "행군 (초)", after: "늦게 도착 (초)", aHintD: "늦게 도착: 0 = 가장 먼저 도착. 1초 늦게 도착할 집결에는 1을 입력하세요.",
     aHintC: "늦게 도착: 상대 집결보다 몇 초 뒤에 도착할지.", eM: "상대 행군 (초)",
@@ -117,7 +117,7 @@ function build() {
     save(); out(); });
   dlg.addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (!b) return; const a = b.dataset.a;
     if (a === "close") { if (rpip) { const p = rpip; rpip = null; try { p.close(); } catch (er) {} dlg.classList.remove("pip"); document.body.appendChild(dlg); } return dlg.close(); }
-    if (a === "pip") return rpop();
+    if (a === "pip") return "documentPictureInPicture" in window ? rpop() : VP.start(paintR, 420, 70 + rows().length * 50);
     if (a === "mt") { if (innerWidth < 700) dlg.close(); return MT.open(); }
     if (a === "mode") { S.mode = b.dataset.v; save(); return draw(); }
     if (a === "copy") { const p = plan(); if (p.err) return; const txt = copyText(p), ok = () => { b.textContent = "✅ " + t("copied"); setTimeout(() => { b.textContent = "📋 " + t("copy"); }, 1500); };
@@ -126,7 +126,7 @@ function build() {
 }
 function draw() {
   const c = counter(), inp = (k, v, ph, i, mode) => `<input data-k="${k}"${i != null ? ` data-i="${i}"` : ""} value="${esc(v ?? "")}" placeholder="${esc(ph || "")}" inputmode="${mode || "text"}" autocomplete="off" dir="auto">`;
-  dlg.innerHTML = `<style>${CSS}</style><div class="rt-h"><h2>⏱️ ${esc(t("t"))}</h2><span style="display:flex;gap:6px"><button type="button" class="btn small" data-a="mt">${esc(t("mtOpen"))}</button>${"documentPictureInPicture" in window ? `<button type="button" class="btn" data-a="pip" title="${esc(t("pop"))}" aria-label="${esc(t("pop"))}">⧉</button>` : ""}<button type="button" class="btn" data-a="close" aria-label="${esc(t("close"))}">✕</button></span></div>
+  dlg.innerHTML = `<style>${CSS}</style><div class="rt-h"><h2>⏱️ ${esc(t("t"))}</h2><span style="display:flex;gap:6px"><button type="button" class="btn small" data-a="mt">${esc(t("mtOpen"))}</button>${"documentPictureInPicture" in window || VP.can() ? `<button type="button" class="btn" data-a="pip" title="${esc(t(VP.can() ? "popV" : "pop"))}" aria-label="${esc(t(VP.can() ? "popV" : "pop"))}">⧉</button>` : ""}<button type="button" class="btn" data-a="close" aria-label="${esc(t("close"))}">✕</button></span></div>
     <div class="rt-modes">${Object.keys(MODES).map((m) => `<button type="button" class="btn${S.mode === m ? " on" : ""}" data-a="mode" data-v="${m}">${esc(t(m))}</button>`).join("")}</div>
     <div class="rt-f"><label>${esc(t("rally"))}${inp("rally", S.rally, "5", null, "numeric")}</label>${c ? `<label>${esc(t("eM"))}${inp("eM", S.eM, "40", null, "numeric")}</label>` : ""}</div>
     <div class="rt-grid"><span class="rt-lbl">${esc(t("who"))}</span><span class="rt-lbl">${esc(t("march"))}</span><span class="rt-lbl">${esc(t("after"))}</span>${rows().map((r, i) => inp("n", r.n, String.fromCharCode(65 + i), i) + inp("m", r.m, "42", i, "numeric") + inp("d", r.d, c ? "2" : "0", i, "numeric")).join("")}</div>
@@ -169,8 +169,40 @@ function open() { build(); draw(); if (!dlg.open) dlg.show(); place(); }
    see-through with the slider, one button starts and stops (stopping resets). A round = "every" seconds counting down, then "hold" seconds, then
    the next round by itself. A short beep and a flash at each change. On a computer (Chrome / Edge) ⧉ puts it in its own little window that stays
    on top of other windows; a web page cannot float over the game on a phone, and it cannot press anything in the game. Settings stay on the device. ===== */
+/* 📺 ⧉ on Safari (Mac, iPad, iPhone) — Armada works on a Mac or a tablet and had no ⧉ button (Sherry 2026-12-31). A page gets a window of its
+   own (Document Picture-in-Picture) only in Chrome / Edge on a computer. Everywhere else the one thing that may float above other windows and
+   apps is a VIDEO in picture-in-picture — so the countdown is painted on a canvas four times a second and that canvas is played as a video.
+   It shows only: nothing in it can be pressed (start the timer first), and the system decides its size and corner. Whether it keeps running
+   while another app is in front is up to the system. */
+const VP = (() => {
+  let cur = null;
+  const can = () => { if ("documentPictureInPicture" in window) return false; try { const v = document.createElement("video"); return !!HTMLCanvasElement.prototype.captureStream && (!!document.pictureInPictureEnabled || (typeof v.webkitSupportsPresentationMode === "function" && v.webkitSupportsPresentationMode("picture-in-picture"))); } catch (e) { return false; } };
+  function stop(only) { if (!cur || (typeof only === "function" && cur.paint !== only)) return; const c = cur; cur = null; clearInterval(c.iv); try { c.stream.getTracks().forEach((x) => x.stop()); } catch (e) {} c.v.remove(); }
+  async function start(paint, w, h) {
+    if (cur) { const same = cur.paint === paint; try { if (document.pictureInPictureElement) await document.exitPictureInPicture(); else if (cur.v.webkitSetPresentationMode) cur.v.webkitSetPresentationMode("inline"); } catch (e) {} stop(); if (same) return false; }
+    const cv = document.createElement("canvas"); cv.width = w * 2; cv.height = h * 2; const g = cv.getContext("2d"); g.scale(2, 2);
+    const cs = getComputedStyle(document.documentElement), col = { bg: cs.getPropertyValue("--panel").trim() || "#fffaf0", fg: cs.getPropertyValue("--ink").trim() || cs.getPropertyValue("--text").trim() || "#2a2118" };
+    const tick = () => { try { paint(g, w, h, col); } catch (e) {} }; tick();
+    const stream = cv.captureStream(10), v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.autoplay = true; v.srcObject = stream;
+    v.style.cssText = "position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none"; document.body.appendChild(v);
+    cur = { v, stream, paint, iv: setInterval(tick, 250) };
+    v.addEventListener("leavepictureinpicture", () => stop()); v.addEventListener("webkitpresentationmodechanged", () => { if (v.webkitPresentationMode === "inline") stop(); });
+    try { await v.play(); if (v.requestPictureInPicture) await v.requestPictureInPicture(); else v.webkitSetPresentationMode("picture-in-picture"); } catch (e) { stop(); return false; }
+    return true;
+  }
+  return { can, start, stop };
+})();
+const fitText = (g, txt, max) => { txt = String(txt); if (g.measureText(txt).width <= max) return txt; while (txt.length > 1 && g.measureText(txt + "…").width > max) txt = txt.slice(0, -1); return txt + "…"; };
+function paintR(g, w, h, col) {   // the rally plan as a picture: who starts when
+  const p = plan(), F = (px, b) => `${b ? "700 " : ""}${px}px system-ui,-apple-system,"Segoe UI",sans-serif`;
+  g.fillStyle = col.bg; g.fillRect(0, 0, w, h); g.fillStyle = col.fg; g.textBaseline = "middle"; g.textAlign = "left"; g.font = F(17, 1); g.fillText("⏱️ " + t(S.mode), 14, 22);
+  if (p.err) { g.font = F(15); g.fillText(fitText(g, p.err, w - 28), 14, 60); return; }
+  p.list.forEach((r, i) => { const y = 62 + i * 50, txt = r.kind === "first" ? t("first") : r.kind === "same" ? t("same", { a: r.ref }) : r.kind === "when" ? t("when", { a: r.ref }) : r.kind === "theirs" ? t("theirs") : t("cant", { n: r.late });
+    g.textAlign = "right"; g.font = F(30, 1); const big = r.cd != null ? dur(r.cd) : ""; g.fillStyle = r.kind === "cant" ? "#c0392b" : col.fg; if (big) g.fillText(big, w - 14, y);
+    const room = w - 28 - (big ? g.measureText(big).width + 12 : 0); g.textAlign = "left"; g.font = F(17, 1); g.fillText(fitText(g, (i + 1) + ". " + r.n, room), 14, y - 10); g.font = F(13); g.fillText(fitText(g, txt, room), 14, y + 11); });
+}
 const MT = (() => {
-  const K = "nxs-mt-v1"; let M = { every: 60, hold: 0, opa: 100, snd: 1, x: null, y: null }, el = null, t0 = 0, iv = 0, last = "", pip = null, ac = null;
+  const K = "nxs-mt-v1"; let M = { every: 60, hold: 0, opa: 100, snd: 1, x: null, y: null }, el = null, t0 = 0, iv = 0, last = "", pip = null, ac = null, flashAt = 0;
   try { Object.assign(M, JSON.parse(localStorage.getItem(K) || "{}")); } catch (e) {}
   const keep = () => { try { localStorage.setItem(K, JSON.stringify(M)); } catch (e) {} };
   const CSSM = `#mtBox{position:fixed;z-index:2147483000;width:216px;box-sizing:border-box;padding:0 10px 10px;border:1px solid var(--line,rgba(127,127,127,.45));border-radius:12px;background:var(--panel,#fff);background:color-mix(in srgb,var(--panel,#fff) calc(var(--rt-a,100)*1%),transparent);color:var(--ink,inherit);box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:13px;touch-action:none}
@@ -191,13 +223,19 @@ const MT = (() => {
     if (!t0) { q(".mt-t").textContent = ev; q(".mt-p").textContent = ho ? `+ ${t("holding")} ${ho}` : ""; el.classList.remove("hold"); last = ""; return; }
     const x = ((Date.now() - t0) / 1000) % (ev + ho), inHold = x >= ev, left = Math.ceil(inHold ? ev + ho - x : ev - x), n = Math.floor((Date.now() - t0) / 1000 / (ev + ho)) + 1, ph = (inHold ? "h" : "c") + n;
     q(".mt-t").textContent = left; q(".mt-p").textContent = `${inHold ? t("holding") : t("next")} · #${n}`; el.classList.toggle("hold", inHold);
-    if (last && ph !== last) { beep(inHold || !ho); el.classList.add("flash"); setTimeout(() => el && el.classList.remove("flash"), 450); }   // the round is over (→ hold, or → next round when there is no hold): high beep; hold over: low beep
+    if (last && ph !== last) { beep(inHold || !ho); flashAt = Date.now(); el.classList.add("flash"); setTimeout(() => el && el.classList.remove("flash"), 450); }   // the round is over (→ hold, or → next round when there is no hold): high beep; hold over: low beep
     last = ph;
+  }
+  function paintM(g, w, h, col) {   // the same numbers as show(), as a picture for ⧉ on Safari
+    const ev = num(M.every, 60, 5, 3600), ho = num(M.hold, 0, 0, 3600), F = (px, b) => `${b ? "800 " : ""}${px}px system-ui,-apple-system,"Segoe UI",sans-serif`; let big = ev, sub = ho ? `+ ${t("holding")} ${ho}` : "", hold = false;
+    if (t0) { const x = ((Date.now() - t0) / 1000) % (ev + ho); hold = x >= ev; big = Math.ceil(hold ? ev + ho - x : ev - x); sub = `${hold ? t("holding") : t("next")} · #${Math.floor((Date.now() - t0) / 1000 / (ev + ho)) + 1}`; }
+    g.fillStyle = Date.now() - flashAt < 450 ? "#e8c44c" : col.bg; g.fillRect(0, 0, w, h); g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillStyle = col.fg; g.font = F(15, 1); g.fillText("🔁 " + t("mt"), w / 2, 20); g.fillStyle = hold ? "#2f8a4e" : col.fg; g.font = F(104, 1); g.fillText(String(big), w / 2, h / 2 + 6); g.fillStyle = col.fg; g.font = F(17); g.fillText(sub, w / 2, h - 22);
   }
   function place() { if (!el || pip) return; const w = el.offsetWidth || 216, h = el.offsetHeight || 230; M.x = Math.max(4, Math.min(innerWidth - w - 4, M.x == null ? innerWidth - w - 14 : M.x)); M.y = Math.max(4, Math.min(innerHeight - h - 4, M.y == null ? 76 : M.y)); el.style.left = M.x + "px"; el.style.top = M.y + "px"; el.style.setProperty("--rt-a", num(M.opa, 100, 20, 100)); }
   function make() {
-    el = document.createElement("div"); el.id = "mtBox"; const canPip = "documentPictureInPicture" in window;
-    el.innerHTML = `<style>${CSSM}</style><div class="mt-bar" title="${esc(t("drag"))}"><span>🔁 ${esc(t("mt"))}</span>${canPip ? `<button type="button" data-m="pip" title="${esc(t("pop"))}" aria-label="${esc(t("pop"))}">⧉</button>` : ""}<button type="button" data-m="snd" title="${esc(t("snd"))}" aria-label="${esc(t("snd"))}">${M.snd ? "🔔" : "🔕"}</button><button type="button" data-m="x" aria-label="${esc(t("close"))}">✕</button></div>
+    el = document.createElement("div"); el.id = "mtBox"; const vp = VP.can(), canPip = "documentPictureInPicture" in window || vp;
+    el.innerHTML = `<style>${CSSM}</style><div class="mt-bar" title="${esc(t("drag"))}"><span>🔁 ${esc(t("mt"))}</span>${canPip ? `<button type="button" data-m="pip" title="${esc(t(vp ? "popV" : "pop"))}" aria-label="${esc(t(vp ? "popV" : "pop"))}">⧉</button>` : ""}<button type="button" data-m="snd" title="${esc(t("snd"))}" aria-label="${esc(t("snd"))}">${M.snd ? "🔔" : "🔕"}</button><button type="button" data-m="x" aria-label="${esc(t("close"))}">✕</button></div>
       <div class="mt-t" dir="ltr"></div><div class="mt-p" dir="auto"></div><button type="button" class="mt-go" data-m="go"></button>
       <div class="mt-f"><label>${esc(t("every"))}<input type="text" inputmode="numeric" data-mk="every" value="${esc(M.every)}"></label><label>${esc(t("hold"))}<input type="text" inputmode="numeric" data-mk="hold" value="${esc(M.hold)}"></label>
       <label class="mt-o">${esc(t("opa"))}<input type="range" min="20" max="100" step="5" data-mk="opa" value="${esc(M.opa)}"></label></div>`;
@@ -205,7 +243,7 @@ const MT = (() => {
       if (m === "go") { if (t0) { t0 = 0; } else { t0 = Date.now(); last = ""; beep(false); } return show(); }
       if (m === "snd") { M.snd = M.snd ? 0 : 1; b.textContent = M.snd ? "🔔" : "🔕"; return keep(); }
       if (m === "x") return close();
-      if (m === "pip") return pop(); });
+      if (m === "pip") return "documentPictureInPicture" in window ? pop() : VP.start(paintM, 300, 190); });
     el.addEventListener("input", (e) => { const k = e.target.dataset.mk; if (!k) return; M[k] = e.target.value; keep(); if (k === "opa") place(); else if (!t0) show(); });
     const bar = el.querySelector(".mt-bar"); let d = null;
     bar.addEventListener("pointerdown", (e) => { if (pip || e.target.closest("button")) return; d = { x: e.clientX - M.x, y: e.clientY - M.y }; bar.setPointerCapture(e.pointerId); });
@@ -220,7 +258,7 @@ const MT = (() => {
     pip.document.body.style.margin = "0"; el.classList.add("pip"); el.style.left = el.style.top = ""; pip.document.body.appendChild(el);
     pip.addEventListener("pagehide", () => { pip = null; if (!el) return; el.classList.remove("pip"); document.body.appendChild(el); place(); });
   }
-  function close() { clearInterval(iv); iv = 0; t0 = 0; if (pip) { const p = pip; pip = null; try { p.close(); } catch (e) {} } if (el) el.remove(); el = null; }
+  function close() { VP.stop(paintM); clearInterval(iv); iv = 0; t0 = 0; if (pip) { const p = pip; pip = null; try { p.close(); } catch (e) {} } if (el) el.remove(); el = null; }
   function openM() { if (el) return; make(); document.body.appendChild(el); place(); show(); iv = setInterval(show, 200); }
   window.addEventListener("resize", place);
   return { open: openM, close, redraw() { if (!el) return; const run = t0, p = pip; if (p) return; el.remove(); el = null; clearInterval(iv); make(); document.body.appendChild(el); t0 = run; place(); show(); iv = setInterval(show, 200); } };
