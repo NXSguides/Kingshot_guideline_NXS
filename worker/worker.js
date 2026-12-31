@@ -3107,6 +3107,10 @@ async function pollPost(env, stub, p, perms) {   // a poll opened on the board g
   if (!env.DISCORD_BOT_TOKEN || !/^\d{15,21}$/.test(cfg.pollCh || "")) return "no_channel";
   try { const r = await pollApi(env, "POST", "/channels/" + cfg.pollCh + "/messages", pollMsg(p, perms, Date.now())); if (!r.ok) return "discord_" + r.status; const m = await r.json(); p.ch = cfg.pollCh; p.msg = String(m.id || ""); await stub.kvSet(pollKey(p.n), p); return ""; } catch (e) { return "discord"; }
 }
+async function pollDrop(env, ctx, stub, p, uid, now) {   // delete a poll (kept under "polldel:"), and take its message out of the Discord channel in the background
+  await stub.kvSet("polldel:" + String(p.n).padStart(5, "0"), { ...p, delBy: uid, delAt: now }); await stub.kvDelPrefix(pollKey(p.n));
+  if (env.DISCORD_BOT_TOKEN && p.ch && p.msg) { const job = pollApi(env, "DELETE", "/channels/" + p.ch + "/messages/" + p.msg).catch(() => {}); if (ctx && ctx.waitUntil) ctx.waitUntil(job); }
+}
 function pollSync(env, ctx, p, perms) {   // a vote on the board: the Discord message gets the new counts (in the background; a failure changes nothing)
   if (!env.DISCORD_BOT_TOKEN || !p.ch || !p.msg) return;
   const job = pollApi(env, "PATCH", "/channels/" + p.ch + "/messages/" + p.msg, pollMsg(p, perms, Date.now())).catch(() => {});
@@ -3127,7 +3131,7 @@ async function pollRoute(env, ctx, stub, user, body, token, perms) {
   const p = await stub.kvGet(pollKey(Math.round(+body.n))); if (!p) return json({ error: "gone", token }, 404);
   if (op === "vote") { if (!pollVote(p, user, Math.round(+body.i), now)) return json({ error: "closed", token }, 400); await stub.kvSet(pollKey(p.n), p); pollSync(env, ctx, p, perms); return out(); }
   if (op === "close") { if (!admin && p.by.id !== user.id) return json({ error: "not_yours", token }, 403); if (pollLive(p, now)) { p.closed = true; p.closedAt = now; await stub.kvSet(pollKey(p.n), p); pollSync(env, ctx, p, perms); } return out(); }
-  if (op === "del") { if (!admin && p.by.id !== user.id) return json({ error: "not_yours", token }, 403); await stub.kvSet("polldel:" + String(p.n).padStart(5, "0"), { ...p, delBy: user.id, delAt: now }); await stub.kvDelPrefix(pollKey(p.n)); return out(); }
+  if (op === "del") { if (!admin && p.by.id !== user.id) return json({ error: "not_yours", token }, 403); await pollDrop(env, ctx, stub, p, user.id, now); return out(); }
   return bad();
 }
 /* 🗳️ the Discord side: /poll new (a form), /poll here (admins: the channel board-made polls go to), and the buttons on a poll */
@@ -3146,7 +3150,8 @@ async function botPoll(it, d, env, ctx, stub, perms, du) {
       if (!pick.length) return botSay("There is no poll yet. `/poll new` opens one.");
       const line = (p) => { const o = pollOut(p, perms, user.id, now); return "**" + botCut(o.q, 80) + "** — " + o.voted + " of " + o.of + " voted" + (o.live ? (o.end ? " · closes <t:" + Math.floor(o.end / 1000) + ":R>" : "") + (o.mine.length ? " · you voted" : " · **you have not voted**") : " · closed"); };
       return botSay((live.length ? "🗳️ Running (" + live.length + "):\n" + live.map(line).join("\n") : "🗳️ No poll is running.") + (done.length ? "\n\nFinished:\n" + done.map(line).join("\n") : ""),
-        { components: [{ type: 1, components: [{ type: 3, custom_id: "pv:0:again", placeholder: "Post one in this channel again…", options: pick.map((p) => ({ label: botCut((pollLive(p, now) ? "🟢 " : "⚪ ") + p.q, 100), value: String(p.n) })) }] }] });
+        { components: [{ type: 1, components: [{ type: 3, custom_id: "pv:0:again", placeholder: "Post one in this channel again…", options: pick.map((p) => ({ label: botCut((pollLive(p, now) ? "🟢 " : "⚪ ") + p.q, 100), value: String(p.n) })) }] }]
+          .concat(pick.some((p) => admin || p.by.id === user.id) ? [{ type: 1, components: [{ type: 3, custom_id: "pv:0:del", placeholder: "🗑 Delete a poll…", options: pick.filter((p) => admin || p.by.id === user.id).map((p) => ({ label: botCut((pollLive(p, now) ? "🟢 " : "⚪ ") + p.q, 100), value: String(p.n) })) }] }] : []) });
     }
     if (lvl !== "edit") return botSay("You can vote, but opening a poll needs the edit right on 💬 Board (👥 table).");
     return botModal("pvn:" + (o.anonymous ? 0 : 1) + ":" + (o.several ? 1 : 0) + ":" + (Math.round(+o.hours) || 0), "New poll", [botInput("q", "Question", { max: 200 }), botInput("opts", "Options, one per line (2 to 10)", { long: true, max: 900 })]);
@@ -3162,7 +3167,15 @@ async function botPoll(it, d, env, ctx, stub, perms, du) {
     return Response.json({ type: 4, data: pollMsg(p, perms, now) });
   }
   if (it.type === 3) {
-    const [, ns, act] = String(d.custom_id).split(":"), p = await stub.kvGet(pollKey(Math.round(+(act === "again" ? (d.values || [])[0] : ns)))); if (!p) return botSay("This poll does not exist any more.");
+    const [, ns, act] = String(d.custom_id).split(":"), p = await stub.kvGet(pollKey(Math.round(+(act === "again" || act === "del" ? (d.values || [])[0] : ns)))); if (!p) return botSay("This poll does not exist any more.");
+    if (act === "del" || act === "delyes" || act === "delno") {   // 🗑 Sherry 2027-01-01: delete from Discord too; the person who opened it or an admin, asked first, and its message in the channel goes with it
+      if (!admin && p.by.id !== user.id) return botSay("Only the person who opened the poll, or an admin, can delete it.");
+      if (act === "delno") return Response.json({ type: 7, data: { content: "Nothing was deleted.", flags: 64, components: [] } });
+      if (act === "del") return Response.json({ type: 7, data: { content: "Delete the poll **" + botCut(p.q, 150) + "**" + (pollLive(p, now) ? " (it is still running)" : "") + "? Its votes and its message in the channel are removed. This cannot be undone.", flags: 64, allowed_mentions: { parse: [] },
+        components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, delete", custom_id: "pv:" + p.n + ":delyes" }, { type: 2, style: 2, label: "Keep", custom_id: "pv:" + p.n + ":delno" }] }] } });
+      await pollDrop(env, ctx, stub, p, user.id, now);
+      return Response.json({ type: 7, data: { content: "✓ The poll **" + botCut(p.q, 150) + "** was deleted.", flags: 64, allowed_mentions: { parse: [] }, components: [] } });
+    }
     if (act === "again") {   // a fresh message with the poll as it stands; from now on this is the one that follows votes made on the board
       p.ch = String(it.channel_id || p.ch || ""); p.msg = ""; await stub.kvSet(pollKey(p.n), p);
       if (ctx && ctx.waitUntil && it.application_id && it.token) ctx.waitUntil((async () => { await new Promise((r) => setTimeout(r, 1500)); const r = await fetch("https://discord.com/api/v10/webhooks/" + it.application_id + "/" + it.token + "/messages/@original"); if (!r.ok) return; const m = await r.json(), cur = await stub.kvGet(pollKey(p.n)); if (cur && m.id && !cur.msg) { cur.msg = String(m.id); await stub.kvSet(pollKey(p.n), cur); } })().catch(() => {}));
