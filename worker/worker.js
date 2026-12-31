@@ -3201,7 +3201,15 @@ function evParseTimes(txt) {   // → { times, timeDays?, tags? } or null
 const evShowTimes = (ET, k) => { const T = Array.isArray(ET && ET[k]) ? ET[k] : [], td = ((ET && ET.timeDays) || {})[k], g = ((ET && ET.tags) || {})[k]; return T.map((t, i) => t + (Array.isArray(td) && td[i] ? "@" + td[i] : "") + (Array.isArray(g) && g[i] ? " " + g[i] : "")).join(", "); };
 const evIso = (t) => new Date(t).toISOString().slice(0, 10);
 const evName = (e, lang) => (e.emoji ? e.emoji + " " : "") + String((e.name && (e.name[lang] || e.name.en)) || e.id);
-const evOn = (cal, day) => ((cal && cal.events) || []).filter((e) => e.start <= day && day <= e.end).map((e) => { const n = Math.round((Date.parse(day) - Date.parse(e.start)) / 86400000) + 1; return { e, n, times: (e.times && e.times[n]) || [], fight: (e.fightDays || []).includes(n) }; });
+// Sherry 2027-01-01: a reminder for "19:00 Viking Vengeance" came up that was the second alliance's time ("我們目前都是以NXS為主的"). The calendar file has the times
+// of both alliances without their tags, so the tags are read from event-times.json: a time that is only tagged nxs / nXs is left out; no tag = NXS.
+function evMain(et, id, n, tm) {
+  const ts = et && Array.isArray(et[id]) ? et[id] : null, tg = et && et.tags && et.tags[id], td = et && et.timeDays && et.timeDays[id];
+  if (!ts || !Array.isArray(tg)) return true;
+  const hit = ts.map((t, i) => i).filter((i) => ts[i] === tm && (!Array.isArray(td) || td[i] == null || td[i] === n));
+  return !hit.length || hit.some((i) => !tg[i] || tg[i] === "NXS");
+}
+const evOn = (cal, day) => ((cal && cal.events) || []).filter((e) => e.start <= day && day <= e.end).map((e) => { const n = Math.round((Date.parse(day) - Date.parse(e.start)) / 86400000) + 1; return { e, n, times: ((e.times && e.times[n]) || []).filter((tm) => evMain(cal.et, e.id, n, tm)), fight: (e.fightDays || []).includes(n) }; });
 function evDayText(cal, day, lang, label) {
   const on = evOn(cal, day), L = ["**" + EV_DOW[new Date(day + "T00:00:00Z").getUTCDay()] + " " + day + "**" + (label ? " — " + label : "")];
   const timed = on.filter((x) => x.times.length), rest = on.filter((x) => !x.times.length), dn = (x) => (x.e.days > 1 ? " (day " + x.n + " of " + x.e.days + ")" : "");
@@ -3227,7 +3235,7 @@ function evSoon(cal, now) {   // the set times that start within the next 65 min
     const key = evIso(d) + " " + tm; if (!by.has(key)) by.set(key, { key, at, time: tm, ids: [], names: [] }); const g = by.get(key); if (!g.ids.includes(x.e.id)) { g.ids.push(x.e.id); g.names.push(evName(x.e, "en")); } }
   return [...by.values()].sort((a, b) => a.at - b.at);
 }
-async function evCal() { try { const c = JSON.parse(await getText("data/calendar.json")); return c && Array.isArray(c.events) ? c : null; } catch (e) { return null; } }
+async function evCal() { try { const c = JSON.parse(await getText("data/calendar.json")); if (!c || !Array.isArray(c.events)) return null; try { c.et = JSON.parse(await getText("data/event-times.json")); } catch (e) {} return c; } catch (e) { return null; } }
 async function evTick(env) {   // from the 10-minute timer
   if (!env.DISCORD_BOT_TOKEN || !env.TIMERS) return;
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), cfg = (await stub.kvGet("bot-cfg")) || {};

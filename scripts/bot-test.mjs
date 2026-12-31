@@ -245,4 +245,8 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
   r = await ks(cmd(ADMIN, "list")); ok(/Unknown command/.test(text(r)), "the kingdom bot knows none of the alliance's commands", r);
   r = await send(kc(A, "transfer", "list")); ok(!/Transfer batch/.test(text(r)), "… and the alliance's bot none of the kingdom's", r);
 }
+// 📅 a time tagged only for the second alliance is not announced (the tags come from event-times.json)
+{ const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), i = src.indexOf("function evMain("), evMain = new Function(src.slice(i, src.indexOf("\n}", i) + 2) + "; return evMain;")();
+  const et = { "viking-vengeance": ["13:00", "19:00", "22:00", "22:00"], tags: { "viking-vengeance": ["NXS", "nxs", "nxs", "NXS"] }, timeDays: { "viking-vengeance": [1, 3, 1, 3] }, "bear-hunt": ["12:00"] };
+  ok(evMain(et, "viking-vengeance", 3, "19:00") === false && evMain(et, "viking-vengeance", 3, "22:00") === true && evMain(et, "viking-vengeance", 1, "13:00") === true && evMain(et, "viking-vengeance", 1, "22:00") === false && evMain(et, "bear-hunt", 1, "12:00") === true && evMain(null, "x", 1, "10:00") === true, "events: the second alliance's own times are left out, NXS and untagged times stay"); }
 process.exit(fail);
