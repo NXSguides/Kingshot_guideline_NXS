@@ -34,6 +34,11 @@ jobs:
           TRACK_ONLY: ${{ inputs.only }}
           TRACK_BACKUP: ${{ github.event_name == 'schedule' && '1' || '' }}
           TRACK_REQ: ${{ github.event_name == 'push' && '1' || '' }}
+      - name: Change summary for the Discord bot (data/track/digest-*.json — who changed what over 1 / 3 / 7 days)
+        continue-on-error: true
+        run: node scripts/track-digest.js
+        env:
+          DATA_KEY: ${{ secrets.DATA_KEY }}
       - run: |
           git config user.name "track-bot"
           git config user.email "actions@github.com"

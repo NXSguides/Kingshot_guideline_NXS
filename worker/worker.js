@@ -2746,9 +2746,10 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2026-12-31d";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2026-12-31e";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
+const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
 const BOT_COMMANDS = [
   { name: "case", description: "Member cases", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "new", description: "Log a new member case", options: [
@@ -2767,6 +2768,11 @@ const BOT_COMMANDS = [
       { type: 5, name: "several", description: "Allow several choices (default: one)" },
       { type: 4, name: "hours", description: "Close by itself after this many hours (empty: until closed by hand)", min_value: 1, max_value: 1440 }] },
     { type: 1, name: "here", description: "Admins: polls opened on the board are posted in this channel" }] },
+  { name: "changes", description: "Player tracking: who changed what (a summary, written 4 times a day)", contexts: [0], integration_types: [0], options: [
+    { type: 3, name: "what", description: "Which part", required: true, choices: CH_KINDS.map(([value, name]) => ({ name, value })) },
+    { type: 4, name: "days", description: "Since when (default: today)", choices: [{ name: "Today (since the reset)", value: 1 }, { name: "Last 3 days", value: 3 }, { name: "Last 7 days", value: 7 }] },
+    { type: 3, name: "who", description: "Whose (default: NXS + nxs)", choices: [{ name: "NXS + nxs", value: "ours" }, { name: "Kingdom #2189 (tracked alliances)", value: "kid" }, { name: "Everyone tracked", value: "all" }] },
+    { type: 3, name: "player", description: "Only this player (part of the name, or the ID)", max_length: 60 }] },
   { name: "events", description: "Game events: what is on, which day, what time (UTC)", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "show", description: "Today and the next days", options: [{ type: 4, name: "days", description: "How many days (default 2: today and tomorrow)", min_value: 1, max_value: 7 }] },
     { type: 1, name: "time", description: "Set an event's times (UTC) — the site follows" },
@@ -2870,6 +2876,7 @@ async function botRoute(req, env, ctx) {
   const du = (it.member && it.member.user) || it.user || {}, d = it.data || {};
   if (!/^\d{15,21}$/.test(String(du.id || "")) || !env.TIMERS) return botSay("Something is missing on the server side. Nothing was saved.");
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), perms = withSeed(await stub.kvGet("perms"));
+  if (d.name === "changes") { try { return await botChanges(it, d, env, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 🔎 changes
   if (d.name === "events" || /^ev:/.test(String(d.custom_id || ""))) { try { return await botEvents(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was changed."); } }   // 📅 events
   if (d.name === "poll" || /^pv[n:]/.test(String(d.custom_id || ""))) { try { return await botPoll(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved — please try again later." : "Something went wrong on the server. Nothing was saved."); } }   // 🗳️ polls: their own rights (💬 Board)
   const admin = roleOf(perms, du.id) === "admin", pu = perms.users && perms.users[du.id];
@@ -3152,6 +3159,37 @@ async function botEvents(it, d, env, stub, perms, du) {
   const days = Math.max(1, Math.min(7, Math.round(+o.days) || 2)), cal = await evCal();
   if (!cal) return botSay("The calendar could not be read just now. Please try again in a few minutes.");
   return botSay(evText(cal, days, lang, Date.now()), { components: [{ type: 1, components: [{ type: 2, style: 2, label: "📣 Post in channel", custom_id: "ev:post:" + days }, { type: 2, style: 2, label: "⏱️ Set an event's times", custom_id: "ev:set" }] }] });
+}
+/* 🔎 CHANGES in Discord (Sherry 2026-12-31: "who upgraded what today — pick the time range and the kind of data"; she agreed that the bot may
+   read a SUMMARY of the player tracking, never the day files). The tracking job writes data/track/digest-{1,3,7}-x7k2p9.json (scripts/track-digest.js,
+   the same counting rules as the 🔎 Changes page); /changes reads one of them. Who may: the 🔎 Changes column of the 👥 table (admins until it is set).
+   Fetched numbers and their difference only — no score, no rating. The answer is only ever shown to the person who asked. */
+const chShort = (n) => { const a = Math.abs(n); return a >= 1e9 ? (n / 1e9).toFixed(2) + "B" : a >= 1e6 ? (n / 1e6).toFixed(2) + "M" : a >= 1e4 ? (n / 1e3).toFixed(1) + "K" : String(Math.round(n)); };
+const chHas = (r, k) => (k === "tc" ? !!r.tc : k === "tier" ? !!r.tier : !!(r.p && r.p[k]) || (k === "hgear" && !!r.hg) || (k === "ggear" && !!r.gg) || (k === "hero" && !!r.hero));
+function chText(dg, kind, who, q) {
+  const lab = (CH_KINDS.find((x) => x[0] === kind) || [0, kind])[1], nq = botNorm(q);
+  const rows = ((dg && dg.rows) || []).filter((r) => chHas(r, kind) && (who === "all" || (who === "kid" ? r.k : r.o)) && (!nq || botNorm(r.n).includes(nq) || String(r.id).includes(nq)));
+  const amt = (r) => (r.p && r.p[kind] ? r.p[kind][1] - r.p[kind][0] : 0);
+  rows.sort((a, b) => Math.abs(amt(b)) - Math.abs(amt(a)) || String(a.n).localeCompare(String(b.n)));
+  const head = "🔎 " + lab + " — since the end of " + dg.from + " up to " + String(dg.to).slice(5, 16).replace("T", " ") + " UTC — " + (who === "all" ? "everyone tracked" : who === "kid" ? "Kingdom #2189" : "NXS + nxs") + ": **" + rows.length + "** of " + dg.players + " tracked players";
+  if (!rows.length) return head + "\nNo change in this part.";
+  const out = [head]; let used = head.length, shown = 0;
+  for (const r of rows) {
+    const L = ["**" + r.n + "**" + (r.al ? " [" + r.al + "]" : "") + (r.p && r.p[kind] ? " — " + chShort(r.p[kind][0]) + " → " + chShort(r.p[kind][1]) + " (" + (amt(r) > 0 ? "+" : "−") + chShort(Math.abs(amt(r))) + ")" : kind === "tc" ? " — " + r.tc[0] + " → " + r.tc[1] : "")];
+    const det = kind === "hgear" ? r.hg : kind === "ggear" ? r.gg : kind === "hero" ? r.hero : kind === "tier" ? r.tier : null;
+    if (det) { det.slice(0, 5).forEach((x) => L.push("　• " + x)); if (det.length > 5) L.push("　• … " + (det.length - 5) + " more"); }
+    const txt = L.join("\n"); if (used + txt.length + 1 > 1850) break; out.push(txt); used += txt.length + 1; shown++;
+  }
+  if (shown < rows.length) out.push("… and " + (rows.length - shown) + " more — add `player:` to look one up, or open 🔎 Changes on the officer page.");
+  return out.join("\n");
+}
+async function botChanges(it, d, env, perms, du) {
+  const u = perms.users && perms.users[du.id], lvl = roleOf(perms, du.id) === "admin" ? "edit" : (u && u.perms && u.perms.chg) || "none";
+  if (lvl !== "edit" && lvl !== "view") return botSay("This needs access to 🔎 Changes on the 👥 officer table. Nothing was shown.");
+  const o = Object.fromEntries((d.options || []).map((x) => [x.name, x.value])), days = [1, 3, 7].includes(+o.days) ? +o.days : 1, kind = CH_KINDS.some((x) => x[0] === o.what) ? o.what : "hgear", who = ["ours", "kid", "all"].includes(o.who) ? o.who : "ours";
+  let dg = null; try { dg = await openData(JSON.parse(await getText("data/track/digest-" + days + "-x7k2p9.json")), env); } catch (e) {}
+  if (!dg || !Array.isArray(dg.rows)) return botSay("There is no summary for this range yet. It is written by the player-tracking job (4 times a day); a range also needs a record from that many days ago.");
+  return botSay(chText(dg, kind, who, o.player || ""));
 }
 async function kvkRoute(stub, user, body, token, perms, env) {
   const admin = roleOf(perms, user.id) === "admin", u = perms && perms.users && perms.users[user.id];

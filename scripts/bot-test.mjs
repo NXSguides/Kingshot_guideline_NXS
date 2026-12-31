@@ -103,4 +103,16 @@ r = await send(form(ADMIN, "ev:tm:bear-hunt", { t: "21:00" })); ok(/could not be
 r = await send(form(ADMIN, "ev:tm:cesares-fury", { t: "21:05" })); ok(/token is missing|could not be started/.test(text(r)), "events time: without the job token nothing is changed, and it says so", r);
 r = await send({ type: 3, ...who(STRANGER), message: { components: [] }, data: { custom_id: "ev:set" } }); ok(/officers on the/.test(text(r)), "events time: not for someone outside the 👥 table", r);
 r = await send(ecmd(ADMIN, "off")); r = await fetch("http://127.0.0.1:" + port + "/discord").then((x) => x.json()); ok(r.eventsChannel === false, "events off: switched off again", r);
+// 🔎 changes: the text, on a made-up summary
+{ const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), cut = (a, b) => src.slice(src.indexOf(a), src.indexOf(b));
+  const chText = new Function(cut("const botNorm = ", "const botCode = ") + cut("const CH_KINDS = ", "const BOT_COMMANDS = ") + cut("const chShort = ", "async function botChanges") + "; return chText;")();
+  const dg = { from: "2026-12-30", to: "2026-12-31T12:10:00Z", players: 40, rows: [
+    { id: "1", n: "Alpha", al: "NXS", o: 1, k: 1, tc: [50, 55], p: { hgear: [12000000, 12500000] }, hg: ["Petra · Helmet · Lv 70 → 73", "Petra · Gloves · Lv 71 → 74"] },
+    { id: "2", n: "Bravo", al: "nxs", o: 1, k: 1, p: { hgear: [12000000, 11000000], charm: [5e6, 5.2e6] } }, { id: "3", n: "Rival", al: "RED", o: 0, k: 1, p: { hgear: [2e7, 2.4e7] } }, { id: "4", n: "Far", al: "XXX", o: 0, k: 0, p: { hgear: [1e7, 1.1e7] } }] };
+  let tx = chText(dg, "hgear", "ours", "");
+  ok(/Hero Gear — since the end of 2026-12-30 up to 12-31 12:10 UTC — NXS \+ nxs: \*\*2\*\* of 40/.test(tx) && tx.indexOf("Bravo") < tx.indexOf("Alpha") && /\*\*Alpha\*\* \[NXS\] — 12\.00M → 12\.50M \(\+500\.0K\)\n　• Petra · Helmet · Lv 70 → 73/.test(tx) && /\*\*Bravo\*\* \[nxs\] — 12\.00M → 11\.00M \(−1\.00M\)/.test(tx) && !/Rival/.test(tx), "changes: our players, biggest change first, with the pieces that went up", tx);
+  ok(/\*\*3\*\* of 40/.test(chText(dg, "hgear", "kid", "")) && /\*\*4\*\* of 40/.test(chText(dg, "hgear", "all", "")) && /\*\*1\*\* of 40/.test(chText(dg, "hgear", "all", "riv")), "changes: kingdom, everyone, one player by name");
+  ok(/\*\*Alpha\*\* \[NXS\] — 50 → 55/.test(chText(dg, "tc", "ours", "")) && /No change in this part/.test(chText(dg, "pet", "all", "")), "changes: Town Center levels; a part nobody changed"); }
+r = await send({ type: 2, ...who(STRANGER), data: { type: 1, name: "changes", options: [{ name: "what", value: "hgear" }] } }); ok(/needs access to 🔎 Changes/.test(text(r)), "changes: not without the 🔎 Changes right", r);
+r = await send({ type: 2, ...who(ADMIN), data: { type: 1, name: "changes", options: [{ name: "what", value: "hgear" }] } }); ok(r.j.data.flags === 64 && /no summary for this range yet/.test(text(r)), "changes: private answer; says so when there is no summary yet", r);
 process.exit(fail);
