@@ -2746,7 +2746,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2026-12-31g";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2026-12-31h";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
@@ -2767,6 +2767,7 @@ const BOT_COMMANDS = [
       { type: 5, name: "anonymous", description: "Anonymous: nobody sees who voted what (default: named)" },
       { type: 5, name: "several", description: "Allow several choices (default: one)" },
       { type: 4, name: "hours", description: "Close by itself after this many hours (empty: until closed by hand)", min_value: 1, max_value: 1440 }] },
+    { type: 1, name: "list", description: "Running and finished polls — and post one in this channel again" },
     { type: 1, name: "here", description: "Admins: polls opened on the board are posted in this channel" }] },
   { name: "blacklist", description: "All Out blacklist: look up, add, remove, note what they did", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "show", description: "The whole list with positions" },
@@ -3089,6 +3090,13 @@ async function botPoll(it, d, env, ctx, stub, perms, du) {
     if (sub.name === "here") { if (!admin) return botSay("Only an admin can choose the poll channel.");
       const cfg = (await stub.kvGet("bot-cfg")) || {}; cfg.pollCh = String(it.channel_id || ""); await stub.kvSet("bot-cfg", cfg);
       return botSay("✓ Polls opened on the 💬 board will be posted in this channel. The bot must be able to see this channel and send messages here."); }
+    if (sub.name === "list") {   // 📋 the polls again (Sherry 2026-12-31: "a poll must be callable again"): pick one and it is posted anew in this channel
+      const all = (await stub.kvPrefix("poll:")).sort((a, b) => b.at - a.at), live = all.filter((p) => pollLive(p, now)), done = all.filter((p) => !pollLive(p, now)).slice(0, 10), pick = live.concat(done).slice(0, 25);
+      if (!pick.length) return botSay("There is no poll yet. `/poll new` opens one.");
+      const line = (p) => { const o = pollOut(p, perms, user.id, now); return "**" + botCut(o.q, 80) + "** — " + o.voted + " of " + o.of + " voted" + (o.live ? (o.end ? " · closes <t:" + Math.floor(o.end / 1000) + ":R>" : "") + (o.mine.length ? " · you voted" : " · **you have not voted**") : " · closed"); };
+      return botSay((live.length ? "🗳️ Running (" + live.length + "):\n" + live.map(line).join("\n") : "🗳️ No poll is running.") + (done.length ? "\n\nFinished:\n" + done.map(line).join("\n") : ""),
+        { components: [{ type: 1, components: [{ type: 3, custom_id: "pv:0:again", placeholder: "Post one in this channel again…", options: pick.map((p) => ({ label: botCut((pollLive(p, now) ? "🟢 " : "⚪ ") + p.q, 100), value: String(p.n) })) }] }] });
+    }
     if (lvl !== "edit") return botSay("You can vote, but opening a poll needs the edit right on 💬 Board (👥 table).");
     return botModal("pvn:" + (o.anonymous ? 0 : 1) + ":" + (o.several ? 1 : 0) + ":" + (Math.round(+o.hours) || 0), "New poll", [botInput("q", "Question", { max: 200 }), botInput("opts", "Options, one per line (2 to 10)", { long: true, max: 900 })]);
   }
@@ -3103,7 +3111,12 @@ async function botPoll(it, d, env, ctx, stub, perms, du) {
     return Response.json({ type: 4, data: pollMsg(p, perms, now) });
   }
   if (it.type === 3) {
-    const [, ns, act] = String(d.custom_id).split(":"), p = await stub.kvGet(pollKey(Math.round(+ns))); if (!p) return botSay("This poll does not exist any more.");
+    const [, ns, act] = String(d.custom_id).split(":"), p = await stub.kvGet(pollKey(Math.round(+(act === "again" ? (d.values || [])[0] : ns)))); if (!p) return botSay("This poll does not exist any more.");
+    if (act === "again") {   // a fresh message with the poll as it stands; from now on this is the one that follows votes made on the board
+      p.ch = String(it.channel_id || p.ch || ""); p.msg = ""; await stub.kvSet(pollKey(p.n), p);
+      if (ctx && ctx.waitUntil && it.application_id && it.token) ctx.waitUntil((async () => { await new Promise((r) => setTimeout(r, 1500)); const r = await fetch("https://discord.com/api/v10/webhooks/" + it.application_id + "/" + it.token + "/messages/@original"); if (!r.ok) return; const m = await r.json(), cur = await stub.kvGet(pollKey(p.n)); if (cur && m.id && !cur.msg) { cur.msg = String(m.id); await stub.kvSet(pollKey(p.n), cur); } })().catch(() => {}));
+      return Response.json({ type: 4, data: pollMsg(p, perms, now) });
+    }
     if (it.message && it.message.id && (!p.msg || !p.ch)) { p.msg = String(it.message.id); p.ch = String(it.channel_id || p.ch || ""); }
     if (act === "close") { if (!admin && p.by.id !== user.id) return botSay("Only the person who opened the poll, or an admin, can close it."); if (pollLive(p, now)) { p.closed = true; p.closedAt = now; } }
     else if (!pollVote(p, user, Math.round(+act), now)) { await stub.kvSet(pollKey(p.n), p); return Response.json({ type: 7, data: pollMsg(p, perms, now) }); }   // closed meanwhile: the message shows it
