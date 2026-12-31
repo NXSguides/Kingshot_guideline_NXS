@@ -180,6 +180,12 @@ r = await send(rpick({ pick1: "u|Alpha|Castle", pick2: "u|Bravo|Castle" })); ok(
 r = await send(rpick({ pick1: "u|Bravo|Castle", pickenemy: "e|Rival|Castle" })); ok(/Counter-rally/.test(text(r)) && /their march 0:40/.test(text(r)) && /\*\*Bravo\*\* \(march 0:42\) starts when THEIR rally countdown shows \*\*5:00\*\*/.test(text(r)), "rally: one of ours against one of theirs", r);
 r = await send(rpick({ pick1: "u|Nobody|Castle", march2: "42" })); ok(/is not in the saved march times/.test(text(r)), "rally: a pick that is not saved says so", r);
 r = await send(mcmd(ADMIN, "remove", { name: "Alpha", target: "North Turret" })); r = await send(mcmd(ADMIN, "remove", { name: "Rival", side: "theirs" })); r = await send(mcmd(ADMIN, "list")); ok(!/1:10/.test(text(r)) && !/Rival/.test(text(r)) && /Alpha — Castle/.test(text(r)), "march remove: one target, or the whole person", r);
+await send(mcmd(ADMIN, "set", { name: "Cy", seconds: "30", target: "Turret" })); await send(mcmd(ADMIN, "set", { name: "Foe", seconds: "33", target: "Castle", side: "theirs" }));
+r = await send(mcmd(ADMIN, "clear", { target: "castle", side: "ours" })); ok(/Clear \*\*2\*\* march time\(s\) for “castle” — ours only\?/.test(text(r)) && r.j.data.components[0].components[0].custom_id === "mc|u|castle", "march clear: says how many and asks first", r);
+r = await send({ type: 3, ...who(ADMIN), message: { components: [] }, data: { custom_id: "mc|u|castle" } }); ok(r.j.type === 7 && /Cleared 2/.test(text(r)), "march clear: one target, ours only", r);
+r = await send(mcmd(ADMIN, "list")); ok(/Cy — Turret/.test(text(r)) && /Foe — Castle/.test(text(r)) && !/Alpha|Bravo/.test(text(r)), "… the other target and theirs are still there", r);
+r = await send({ type: 3, ...who(ADMIN), message: { components: [] }, data: { custom_id: "mc||" } }); r = await send(mcmd(ADMIN, "list")); ok(/No march time is saved yet/.test(text(r)), "march clear: everything", r);
+r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "march clear: an empty list says so", r);
 // 🎯 blacklist: shield and hand-typed values
 { const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), cut = (a, b) => src.slice(src.indexOf(a), src.indexOf(b));
   const blText = new Function("botCut", cut("const botNorm = ", "const botCode = ") + cut("function blText", "async function botBlacklist") + "; return blText;")((x, n) => (String(x).length > n ? String(x).slice(0, n - 1) + "…" : String(x)));

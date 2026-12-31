@@ -2746,7 +2746,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2027-01-01b";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2027-01-01c";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
@@ -2788,6 +2788,9 @@ const BOT_COMMANDS = [
       { type: 3, name: "name", description: "Rally captain", required: true, max_length: 30, autocomplete: true }, { type: 3, name: "seconds", description: "March time — seconds (42) or min:sec (1:05)", required: true, max_length: 8 },
       { type: 3, name: "target", description: "Target (Castle, North Turret…)", max_length: 24, autocomplete: true }, { type: 3, name: "side", description: "Ours or theirs (default: ours)", choices: [{ name: "Ours", value: "ours" }, { name: "Theirs", value: "theirs" }] }] },
     { type: 1, name: "list", description: "Everyone's saved march times", options: [{ type: 3, name: "target", description: "Only this target", max_length: 24, autocomplete: true }] },
+    { type: 1, name: "clear", description: "Clear everyone at once — all, one target, or one side (asks first)", options: [
+      { type: 3, name: "target", description: "Only this target (empty: every target)", max_length: 24, autocomplete: true },
+      { type: 3, name: "side", description: "Only ours or only theirs (empty: both)", choices: [{ name: "Ours", value: "ours" }, { name: "Theirs", value: "theirs" }] }] },
     { type: 1, name: "remove", description: "Remove a saved march time", options: [
       { type: 3, name: "name", description: "Rally captain", required: true, max_length: 30, autocomplete: true }, { type: 3, name: "target", description: "Only this target (empty: all of that person's)", max_length: 24, autocomplete: true },
       { type: 3, name: "side", description: "Ours or theirs (default: ours)", choices: [{ name: "Ours", value: "ours" }, { name: "Theirs", value: "theirs" }] }] }] },
@@ -2944,7 +2947,7 @@ async function botRoute(req, env, ctx) {
   if (d.name === "where") { try { return await botWhere(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 📍 who is where
   if (d.name === "rally") { try { return await botRally(it, d, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server."); } }   // ⏱️ rally timing
   if (d.name === "help") return botHelp(it, d, perms, du);   // 🤖 what it can do
-  if (d.name === "march") { try { return await botMarch(it, d, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 📒 shared march times
+  if (d.name === "march" || /^mc\|/.test(String(d.custom_id || ""))) { try { return await botMarch(it, d, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 📒 shared march times
   if (d.name === "todo" || String(d.custom_id || "") === "td:done") { try { return await botTodo(it, d, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was changed."); } }   // 📋 board to-dos
   if (d.name === "blacklist") { try { return await botBlacklist(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was changed."); } }   // 🎯 blacklist
   if (d.name === "player" || /^pl:/.test(String(d.custom_id || ""))) { try { return await botPlayer(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 🪪 player
@@ -3406,6 +3409,13 @@ function mbPut(list, name, enemy, target, sec) {   // false = not a name + time,
 }
 function mbDel(list, name, enemy, target) { const pi = list.findIndex((x) => mbSame(x.n, name) && !!x.e === !!enemy); if (pi < 0) return false; const p = list[pi], n0 = p.t.length;
   p.t = target == null ? [] : p.t.filter((x) => !mbSame(x[0], target)); if (!p.t.length) list.splice(pi, 1); return p.t.length !== n0; }
+/* 🧹 everything at once (Sherry 2027-01-01: "how do I remove everyone in one go" — after a battle the whole list is stale): all of it, or only one
+   target, or only one side. side: "" = both, "u" = ours, "e" = theirs. Returns how many times went. */
+function mbClear(list, target, side) { let n = 0;
+  for (let i = list.length - 1; i >= 0; i--) { const p = list[i]; if ((side === "u" && p.e) || (side === "e" && !p.e)) continue; const k = p.t.length;
+    p.t = target ? p.t.filter((x) => !mbSame(x[0], target)) : []; n += k - p.t.length; if (!p.t.length) list.splice(i, 1); }
+  return n; }
+const mbCount = (list, target, side) => mbClear(JSON.parse(JSON.stringify(list)), target, side);
 const mbClean = (l) => (Array.isArray(l) ? l : []).filter((p) => p && typeof p.n === "string" && Array.isArray(p.t)).map((p) => ({ n: p.n, e: p.e ? 1 : 0, t: p.t.filter((x) => Array.isArray(x)).map((x) => [String(x[0] || ""), String(x[1] || "")]) }));
 async function mbGet(stub) { return mbClean(((await stub.kvGet("rt-book")) || {}).list); }
 async function rtBookRoute(stub, user, body, token, perms) {
@@ -3414,6 +3424,7 @@ async function rtBookRoute(stub, user, body, token, perms) {
   if (op === "get") return json({ ok: true, token, list });
   if (op === "put") return mbPut(list, body.n, body.e, body.g, body.s) ? done() : json({ error: "bad request", token }, 400);
   if (op === "del") return mbDel(list, body.n, body.e, body.g) ? done() : json({ ok: true, token, list });
+  if (op === "clear") return mbClear(list, String(body.g || "").trim(), body.side === "u" || body.side === "e" ? body.side : "") ? done() : json({ ok: true, token, list });
   if (op === "import") { let n = 0; for (const p of mbClean(body.list).slice(0, 150)) for (const x of p.t.slice(0, 12)) if (mbPut(list, p.n, p.e, x[0], x[1])) n++; return n ? done() : json({ ok: true, token, list }); }
   return json({ error: "bad request", token }, 400);
 }
@@ -3429,6 +3440,12 @@ async function botMarch(it, d, stub, perms, du) {
     return botSay(botCut(["📒 **March times**" + (only ? " — " + only : "")].concat(part(false, "Ours:"), part(true, "Theirs:")).join("\n"), 1990)); }
   let nm = ""; try { nm = (await stub.nameOf(du.id)) || ""; } catch (e) {} const by = botCut(nm || (it.member && it.member.nick) || du.global_name || du.username || "?", 40);
   const save = () => stub.kvSet("rt-book", { list, at: Date.now(), by });
+  if (it.type === 3) {   // the "yes, clear" button: mc|<side>|<target>
+    const [, sd, ...g] = String(d.custom_id).split("|"), n = mbClear(list, g.join("|"), sd); if (n) await save();
+    return Response.json({ type: 7, data: { content: n ? "✓ Cleared " + n + " march time(s)." : "Nothing was left to clear.", components: [], flags: 64 } }); }
+  if (sub.name === "clear") { const tg = String(o.target || "").trim(), sd = o.side === "ours" ? "u" : o.side === "theirs" ? "e" : "", n = mbCount(list, tg, sd);
+    if (!n) return botSay("There is nothing to clear" + (tg ? " for “" + botCut(tg, 40) + "”" : "") + ".");
+    return botSay("🧹 Clear **" + n + "** march time(s)" + (tg ? " for “" + botCut(tg, 40) + "”" : "") + (sd ? " — " + (sd === "u" ? "ours only" : "theirs only") : " — ours and theirs") + "? This is the list every officer shares; it cannot be undone.", { components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, clear " + n, custom_id: botCut("mc|" + sd + "|" + tg, 100) }] }] }); }
   if (sub.name === "set") { if (!mbPut(list, o.name, enemy, o.target, o.seconds)) return botSay("That could not be saved: a name and a march time are needed — seconds (`42`) or minutes:seconds (`1:05`). Nothing was changed."); await save();
     const p = list.find((x) => mbSame(x.n, o.name) && !!x.e === enemy); return botSay("✓ " + (enemy ? "Theirs" : "Ours") + " · **" + p.n + "** — " + mbLine(p)); }
   if (sub.name === "remove") { if (!mbDel(list, o.name, enemy, o.target == null || String(o.target).trim() === "" ? null : o.target)) return botSay("Nothing like that is saved (check the name, the side and the target). Nothing was changed."); await save(); return botSay("✓ Removed."); }
@@ -3446,7 +3463,7 @@ const BOT_HELP = {
     "🔎 `/changes` — who upgraded what: today, 3 days or 7 days",
     "🎯 `/blacklist show` · `find` · `add` · `note` · `remove` — the All Out blacklist",
     "⏱️ `/rally` — who starts first and at which rally countdown the others start",
-    "📒 `/march set` · `list` · `remove` — saved march times (ours and theirs); `/rally` can pick from them",
+    "📒 `/march set` · `list` · `remove` · `clear` — saved march times (ours and theirs); `/rally` can pick from them",
     "📋 `/todo` — your board tasks, mentions and open “To decide” lines",
     "", "Admins: `/poll here`, `/events here`, `/events off`",
     "Answers are shown only to you unless you post them. Every command follows your rights on the 👥 officer table. Changes to the blacklist and to event times reach the site in about 2–3 minutes."],
@@ -3459,7 +3476,7 @@ const BOT_HELP = {
     "🔎 `/changes` — 誰升級了什麼：今天、3 天或 7 天",
     "🎯 `/blacklist show`・`find`・`add`・`note`・`remove` — All Out 黑名單",
     "⏱️ `/rally` — 誰先開集結，其他人在集結倒數到幾分幾秒時開",
-    "📒 `/march set`・`list`・`remove` — 記住的行軍時間（我方和對方）；`/rally` 可以直接從裡面選人",
+    "📒 `/march set`・`list`・`remove`・`clear` — 記住的行軍時間（我方和對方）；`/rally` 可以直接從裡面選人",
     "📋 `/todo` — 留言板上你的任務、提到你的訊息、還沒決定的事項",
     "", "管理員：`/poll here`、`/events here`、`/events off`",
     "回覆預設只有自己看得到，按了貼到頻道才會公開。每個指令都照你在 👥 幹部表上的權限。黑名單和活動時間的更動，大約 2 到 3 分鐘後網站才會跟上。"],
