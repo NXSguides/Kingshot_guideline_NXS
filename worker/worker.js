@@ -2746,7 +2746,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2026-12-31h";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2026-12-31j";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
@@ -2769,6 +2769,17 @@ const BOT_COMMANDS = [
       { type: 4, name: "hours", description: "Close by itself after this many hours (empty: until closed by hand)", min_value: 1, max_value: 1440 }] },
     { type: 1, name: "list", description: "Running and finished polls — and post one in this channel again" },
     { type: 1, name: "here", description: "Admins: polls opened on the board are posted in this channel" }] },
+  { name: "rally", description: "Rally timing: who starts first, and at which rally countdown the others start", contexts: [0], integration_types: [0], options: [
+    { type: 3, name: "march1", description: "Leader 1: march time — seconds (42) or min:sec (1:05)", required: true, max_length: 8 },
+    { type: 3, name: "march2", description: "Leader 2: march time", max_length: 8 }, { type: 3, name: "march3", description: "Leader 3: march time", max_length: 8 },
+    { type: 3, name: "enemy", description: "Counter-rally: THEIR march time (then march1–3 are ours)", max_length: 8 },
+    { type: 4, name: "rally", description: "Rally length in minutes (default 5)", min_value: 1, max_value: 60 },
+    { type: 3, name: "gap", description: "Seconds between landings (default: together; counter: 2 s after them)", max_length: 8 },
+    { type: 3, name: "name1", description: "Leader 1: name", max_length: 30 }, { type: 3, name: "name2", description: "Leader 2: name", max_length: 30 }, { type: 3, name: "name3", description: "Leader 3: name", max_length: 30 },
+    { type: 5, name: "share", description: "Post the answer in the channel (default: only you see it)" }] },
+  { name: "where", description: "Where a member is placed in the battle tables (📊 Roster plans)", contexts: [0], integration_types: [0], options: [
+    { type: 3, name: "player", description: "Name or ID", required: true, max_length: 60, autocomplete: true }] },
+  { name: "todo", description: "What waits for you on the board: tasks, mentions, open To decide lines", contexts: [0], integration_types: [0] },
   { name: "blacklist", description: "All Out blacklist: look up, add, remove, note what they did", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "show", description: "The whole list with positions" },
     { type: 1, name: "find", description: "One player on the list", options: [{ type: 3, name: "player", description: "Part of the name, the ID, or a word of the note", required: true, max_length: 60 }] },
@@ -2918,6 +2929,9 @@ async function botRoute(req, env, ctx) {
   const du = (it.member && it.member.user) || it.user || {}, d = it.data || {};
   if (!/^\d{15,21}$/.test(String(du.id || "")) || !env.TIMERS) return botSay("Something is missing on the server side. Nothing was saved.");
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), perms = withSeed(await stub.kvGet("perms"));
+  if (d.name === "where") { try { return await botWhere(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 📍 who is where
+  if (d.name === "rally") return botRally(it, d, perms, du);   // ⏱️ rally timing
+  if (d.name === "todo" || String(d.custom_id || "") === "td:done") { try { return await botTodo(it, d, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was changed."); } }   // 📋 board to-dos
   if (d.name === "blacklist") { try { return await botBlacklist(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was changed."); } }   // 🎯 blacklist
   if (d.name === "player" || /^pl:/.test(String(d.custom_id || ""))) { try { return await botPlayer(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 🪪 player
   if (d.name === "changes") { try { return await botChanges(it, d, env, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 🔎 changes
@@ -3288,6 +3302,64 @@ async function botBlacklist(it, d, env, stub, perms, du) {
   let st = 0; try { st = (await fetch("https://api.github.com/repos/NXSguides/Kingshot_guideline_NXS/actions/workflows/blacklist-edit.yml/dispatches", { method: "POST", headers: { Authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "nxs-ai-worker", "Content-Type": "application/json" }, body: JSON.stringify({ ref: "main", inputs: { p: await blSeal(env, { op: sub.name, id, note, by }) } }) })).status; } catch (e) {}
   if (st !== 204) return botSay("The job that saves the list could not be started (GitHub answered " + (st || "nothing") + "). Nothing was changed.");
   return botSay("✓ " + (sub.name === "add" ? "Adding ID " + id + " to the blacklist" + (note ? " with the note “" + note + "”" : "") : sub.name === "remove" ? "Taking ID " + id + " off the blacklist" : "Adding to the note of ID " + id + ": “" + note + "”") + ". The officer page and `/blacklist show` follow in about 2–3 minutes." + (sub.name === "add" ? " The list holds 40 players at most; someone already on it keeps one entry." : ""));
+}
+/* ⏱️ /rally (Sherry 2026-12-31) — the ⏱️ rally timing window's sum, in Discord: who starts first and at which RALLY COUNTDOWN the others start, so
+   no clock has to be matched. Up to three leaders with their march times ("42" or "1:05"); with `enemy` (their march time) it is a counter-rally:
+   at which countdown of THEIR rally each of ours starts. The same sums as js/officer/rt.js plan(). Any officer on the 👥 table. */
+const rlSecs = (v) => { v = String(v ?? "").trim(); if (!v) return NaN; const m = v.split(/[:：.]/).map(Number); if (m.some((x) => isNaN(x) || x < 0) || m.length > 2) return NaN; return m.length === 1 ? m[0] : m[0] * 60 + m[1]; };
+const rlDur = (x) => { x = Math.max(0, Math.round(x)); return Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0"); };
+function rlText(o) {
+  const rally = Math.max(1, Math.min(60, Math.round(+o.rally) || 5)) * 60, gap = isNaN(rlSecs(o.gap)) ? null : rlSecs(o.gap), em = rlSecs(o.enemy), counter = !isNaN(em);
+  const rs = [1, 2, 3].map((i) => ({ n: String(o["name" + i] || "").trim().slice(0, 30) || String.fromCharCode(64 + i), m: rlSecs(o["march" + i]), has: o["march" + i] != null && String(o["march" + i]).trim() !== "" })).filter((r) => r.has);
+  if (!rs.length || rs.some((r) => isNaN(r.m))) return { err: "A march time could not be read. Write seconds (`42`) or minutes:seconds (`1:05`)." };
+  if (!counter && rs.length < 2) return { err: "Give at least two march times (march1, march2) — or `enemy` for a counter-rally." };
+  const head = "⏱️ **" + (counter ? (rs.length > 1 ? "Counter double rally" : "Counter-rally") : rs.length > 2 ? "Triple rally" : "Double rally") + "** — rallies of " + rally / 60 + " min";
+  if (counter) { const d = gap == null ? 2 : gap;
+    return { text: [head + " · their march " + rlDur(em) + " · we land " + d + " s after them"].concat(rs.map((r, i) => { const cd = rally + r.m - em - d; return (i + 1) + ". **" + r.n + "** (march " + rlDur(r.m) + ") " + (cd > rally ? "— cannot be done: started together with theirs it lands " + (d + (cd - rally)) + " s after them." : "starts when THEIR rally countdown shows **" + rlDur(cd) + "**"); })).join("\n") }; }
+  const list = rs.map((r, i) => ({ ...r, d: i === 0 || gap == null ? 0 : gap * i })).sort((a, b) => (a.d - a.m) - (b.d - b.m)), f = list[0], key = (r) => r.d - r.m;
+  return { text: [head + (gap ? " · landing " + gap + " s apart" : " · landing in the same second")].concat(list.map((r, i) => (i + 1) + ". **" + r.n + "** (march " + rlDur(r.m) + ") " + (i === 0 ? "starts the rally first" : key(r) === key(f) ? "starts together with " + f.n : "starts when " + f.n + "'s rally countdown shows **" + rlDur(rally - (key(r) - key(f))) + "**"))).join("\n") };
+}
+function botRally(it, d, perms, du) {
+  if (!roleOf(perms, du.id)) return botSay("This is for officers on the 👥 officer table. Nothing was done.");
+  const o = Object.fromEntries((d.options || []).map((x) => [x.name, x.value])), r = rlText(o);
+  if (r.err) return botSay(r.err);
+  return o.share ? Response.json({ type: 4, data: { content: r.text, allowed_mentions: { parse: [] } } }) : botSay(r.text + "\n\n(Only you see this. Add `share: True` to post it in the channel.)");
+}
+/* 📋 /todo (Sherry 2026-12-31: "the board can work like the polls") — what waits for this officer on the 💬 board: the tasks assigned to them that
+   are not ticked, the messages of the last 14 days that @ them, and the topics that still have open ☑️ To decide lines. A task can be ticked
+   as done from the list (the same tick as on the board). Texts are shown in the reader's Discord language when the board has that translation. */
+const TODO_URL = "https://nxsguides.github.io/Kingshot_guideline_NXS/officer-x7k2p9.html#board?t=";
+async function botTodo(it, d, stub, perms, du) {
+  const lvl = pollMay(perms, du.id); if (lvl === "none") return botSay("This needs access to 💬 Board on the 👥 officer table. Nothing was shown.");
+  const uid = String(du.id), lang = EV_LANGS[it.locale] || "en", pk = (x) => String((x && (x[lang] || x.en || x.orig || Object.values(x)[0])) || "").replace(/\s+/g, " ").trim();
+  if (it.type === 3) { const pid = String((d.values || [])[0] || ""); if (!/^[\w-]{1,60}$/.test(pid)) return botSay("That task could not be found."); const tasks = await stub.boardTasks(uid); if (!tasks.some((x) => x.id === pid)) return botSay("That task is not waiting for you any more."); await stub.boardDone(pid, uid, true); }
+  const tasks = await stub.boardTasks(uid), ments = await stub.boardMentions(uid), open = (await stub.boardList()).filter((t) => Array.isArray(t.ck) && t.ck[1] > t.ck[0]);
+  const L = ["📋 **Your tasks on the board** (" + tasks.length + ")"].concat(tasks.slice(0, 8).map((x) => "• " + botCut(pk(x.txt), 150) + " — *" + botCut(pk(x.title), 50) + "*, from " + ((x.by && x.by.name) || "?") + " · [open](<" + TODO_URL + x.tid + "&p=" + x.id + ">)"));
+  if (tasks.length > 8) L.push("… and " + (tasks.length - 8) + " more"); if (!tasks.length) L.push("• nothing is waiting for you");
+  if (ments.length) { L.push("", "📣 **Mentions of you, last 14 days** (" + ments.length + ")"); ments.slice(0, 5).forEach((x) => L.push("• " + ((x.by && x.by.name) || "?") + ": " + botCut(pk(x.txt), 110) + " · [open](<" + TODO_URL + x.tid + "&p=" + x.id + ">)")); if (ments.length > 5) L.push("… and " + (ments.length - 5) + " more"); }
+  if (open.length) { L.push("", "☑️ **Topics with open “To decide” lines** (" + open.length + ")"); open.slice(0, 8).forEach((t) => L.push("• " + botCut(pk(t.title), 70) + " — " + t.ck[0] + "/" + t.ck[1] + " · [open](<" + TODO_URL + t.id + ">)")); if (open.length > 8) L.push("… and " + (open.length - 8) + " more"); }
+  const data = { content: botCut(L.join("\n"), 1990), flags: 64, allowed_mentions: { parse: [] }, components: tasks.length ? [{ type: 1, components: [{ type: 3, custom_id: "td:done", placeholder: "✅ Tick a task as done…", options: tasks.slice(0, 25).map((x) => ({ label: botCut(pk(x.txt) || "(no text)", 100), value: x.id })) }] }] : [] };
+  return Response.json({ type: it.type === 3 ? 7 : 4, data });
+}
+/* 📍 /where (Sherry 2026-12-31: "who is where — an extra") — every place a member has in the battle tables of the shared 📊 Roster plans (NXS and nxs):
+   plan, stage, building, and whether as attacker, defender or joiner (the plan's own column names). Who may: the 📊 Roster column of the 👥 table. */
+function whText(plans, r) {
+  const L = [], split = (v) => String(v || "").split(/[,，]/).map((x) => x.trim()).filter(Boolean);   // as listOf() on the page
+  const list = Object.values(plans || {}).filter((p) => p && p.w !== "f" && p.tb && Array.isArray(p.tb.groups)).sort((a, b) => (b.at || b.t || 0) - (a.at || a.t || 0));
+  for (const p of list) { const tb = p.tb, st = split(tb.stages), teams = split(tb.teams), cols = tb.cols || {}, hits = [];
+    for (const g of tb.groups) { const row = (g.rows || [])[0]; if (!row) continue;
+      for (const k of ["att", "def", "join"]) if ((row[k] || []).some((c) => c && c.kind === "p" && String(c.id) === r[0])) hits.push((st[g.sec] || "Stage " + ((g.sec || 0) + 1)) + " · " + ([String(row.target || "").trim(), String(row.tl || "").trim() || (tb.ev === "tri" ? teams[g.team] || "" : "")].filter(Boolean).join(" · ") || "(no building)") + " — " + (cols[k] || { att: "Attacker", def: "Defenders", join: "Joiners" }[k])); }
+    if (hits.length) { L.push("**" + botCut(p.name || "(plan)", 50) + "** [" + (p.w === "x" ? "nxs" : "NXS") + "]"); hits.slice(0, 8).forEach((h) => L.push("　• " + botCut(h, 160))); if (hits.length > 8) L.push("　• … " + (hits.length - 8) + " more"); } }
+  return "📍 **" + r[1] + "** [" + r[2] + "] in the battle tables" + (L.length ? ":\n" + L.join("\n") : ": not placed in any plan.");
+}
+async function botWhere(it, d, env, stub, perms, du) {
+  const u = perms.users && perms.users[du.id], lvl = roleOf(perms, du.id) === "admin" ? "edit" : (u && u.perms && u.perms.ranking) || "none", ok = lvl === "edit" || lvl === "view";
+  if (it.type === 4) { if (!ok) return Response.json({ type: 8, data: { choices: [] } }); const f = (d.options || []).find((o) => o.focused) || {}; return Response.json({ type: 8, data: { choices: botFind(await botRoster(env, stub, false), f.value).map((r) => ({ name: botCut(r[1] + " · " + r[0] + " · [" + r[2] + "]", 100), value: "#" + r[0] })) } }); }
+  if (!ok) return botSay("This needs access to 📊 Roster on the 👥 officer table. Nothing was shown.");
+  const ros = await botRoster(env, stub, false), q = String(((d.options || []).find((o) => o.name === "player") || {}).value || "").trim(), pick = /^#(\d{5,12})$/.exec(q), r = pick ? ros.find((x) => x[0] === pick[1]) : botFind(ros, q)[0];
+  if (!ros.length) return botSay("The roster could not be read just now. Please try again in a few minutes.");
+  if (!r) return botSay("Nobody in the NXS or nxs roster matches “" + botCut(q, 60) + "”.");
+  return botSay(botCut(whText(await stub.rpAll(), r), 1990));
 }
 async function kvkRoute(stub, user, body, token, perms, env) {
   const admin = roleOf(perms, user.id) === "admin", u = perms && perms.users && perms.users[user.id];

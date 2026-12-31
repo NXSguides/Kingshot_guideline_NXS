@@ -143,4 +143,24 @@ const bcmd = (id, sub, options = []) => ({ type: 2, ...who(id), data: { type: 1,
 r = await send(bcmd(STRANGER, "show")); ok(/needs access to 🎯 Blacklist/.test(text(r)), "blacklist: not without the 🎯 Blacklist right", r);
 r = await send(bcmd(ADMIN, "add", [{ name: "id", value: "12" }])); ok(/5 to 12 digits/.test(text(r)), "blacklist add: a bad ID is refused", r);
 r = await send(bcmd(ADMIN, "add", [{ name: "id", value: "123456" }, { name: "note", value: "x" }])); ok(r.j.data.flags === 64 && /a key is missing/.test(text(r)), "blacklist add: without the keys nothing is changed, and it says so", r);
+// ⏱️ rally timing: the same sums as the rally window (56 s and 42 s, 5 min → the second starts at 4:46)
+const rcmd = (id, o) => ({ type: 2, ...who(id), data: { type: 1, name: "rally", options: Object.entries(o).map(([name, value]) => ({ name, value })) } });
+r = await send(rcmd(ADMIN, { march1: "56", march2: "42" })); ok(r.j.data.flags === 64 && /Double rally\*\* — rallies of 5 min · landing in the same second\n1\. \*\*A\*\* \(march 0:56\) starts the rally first\n2\. \*\*B\*\* \(march 0:42\) starts when A's rally countdown shows \*\*4:46\*\*/.test(text(r)), "rally: double — the longer march starts first, the other at 4:46", r);
+r = await send(rcmd(ADMIN, { march1: "42", march2: "1:10", march3: "42", name1: "Ann", name2: "Bo", name3: "Cy", share: true })); ok(!r.j.data.flags && /Triple rally/.test(text(r)) && /1\. \*\*Bo\*\* \(march 1:10\) starts the rally first\n2\. \*\*Ann\*\* \(march 0:42\) starts when Bo's rally countdown shows \*\*4:32\*\*\n3\. \*\*Cy\*\* \(march 0:42\) starts when Bo's rally countdown shows \*\*4:32\*\*/.test(text(r)), "rally: triple with names, shared in the channel", r);
+r = await send(rcmd(ADMIN, { march1: "30", enemy: "40" })); ok(/Counter-rally\*\* — rallies of 5 min · their march 0:40 · we land 2 s after them\n1\. \*\*A\*\* \(march 0:30\) starts when THEIR rally countdown shows \*\*4:48\*\*/.test(text(r)), "rally: counter — 5:00 + 0:30 − 0:40 − 2 s = 4:48 on their countdown", r);
+r = await send(rcmd(ADMIN, { march1: "60", enemy: "20" })); ok(/cannot be done: started together with theirs it lands 40 s after them/.test(text(r)), "rally: a counter that cannot land in time says so", r);
+r = await send(rcmd(ADMIN, { march1: "soon", march2: "42" })); ok(/could not be read/.test(text(r)), "rally: a march time that is not a time is refused", r);
+r = await send(rcmd(ADMIN, { march1: "42" })); ok(/at least two march times/.test(text(r)), "rally: one march alone needs the enemy's", r);
+// 📋 board to-dos
+r = await send({ type: 2, ...who(STRANGER), data: { type: 1, name: "todo" } }); ok(/needs access to 💬 Board/.test(text(r)), "todo: not without the 💬 Board right", r);
+r = await send({ type: 2, ...who(ADMIN), data: { type: 1, name: "todo" } }); ok(r.j.type === 4 && r.j.data.flags === 64 && /Your tasks on the board\*\* \(0\)\n• nothing is waiting for you/.test(text(r)) && r.j.data.components.length === 0, "todo: an empty list says so", r);
+// 📍 who is where: on made-up plans
+{ const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), cut = (a, b) => src.slice(src.indexOf(a), src.indexOf(b));
+  const whText = new Function("botCut", cut("function whText", "async function botWhere") + "; return whText;")((x, n) => (String(x).length > n ? String(x).slice(0, n - 1) + "…" : String(x)));
+  const P = (id) => ({ kind: "p", id }), plans = { a: { name: "Legion 1", at: 2, tb: { ev: "swordland", stages: "Phase 1, Phase 2", cols: { att: "Attacker", def: "Defenders", join: "Joiners" }, groups: [{ sec: 0, rows: [{ target: "Royal Stables", tl: "#2", att: [P(7)], def: [P(8)], join: [] }] }, { sec: 1, rows: [{ target: "Sanctum", tl: "", att: [], def: [], join: [P(7), { kind: "t", text: "7" }] }] }] } },
+    b: { name: "TAC", w: "x", at: 3, tb: { ev: "tri", stages: "Stage 0，Stage 1", teams: "Team 1, Team 2", cols: { def: "Team" }, groups: [{ sec: 1, team: 1, rows: [{ target: "", tl: "", att: [], def: [P("7")], join: [] }] }] } }, c: { name: "Old farm", w: "f", tb: { groups: [{ sec: 0, rows: [{ target: "X", att: [P(7)] }] }] } } };
+  const tx = whText(plans, ["7", "Alpha", "NXS"]);
+  ok(/📍 \*\*Alpha\*\* \[NXS\] in the battle tables:\n\*\*TAC\*\* \[nxs\]\n　• Stage 1 · Team 2 — Team\n\*\*Legion 1\*\* \[NXS\]\n　• Phase 1 · Royal Stables · #2 — Attacker\n　• Phase 2 · Sanctum — Joiners/.test(tx) && !/Old farm/.test(tx), "where: every place, newest plan first; the old farm's plans are left out", tx);
+  ok(/not placed in any plan/.test(whText(plans, ["99", "Nobody", "nxs"])), "where: someone without a place"); }
+r = await send({ type: 2, ...who(STRANGER), data: { type: 1, name: "where", options: [{ name: "player", value: "x" }] } }); ok(/needs access to 📊 Roster/.test(text(r)), "where: not without the 📊 Roster right", r);
 process.exit(fail);
