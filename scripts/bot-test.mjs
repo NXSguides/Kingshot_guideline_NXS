@@ -125,4 +125,19 @@ r = await send({ type: 2, ...who(ADMIN), data: { type: 1, name: "changes", optio
   ok(/Town Center: \*\*29\*\*/.test(plText(["1", "B", "nxs", botBasics({ tc: 29 })], false, "")) && /Troops: –/.test(plText(["1", "B", "nxs", botBasics({})], false, "")), "player: below TG the plain level; missing parts show –"); }
 r = await send({ type: 2, ...who(STRANGER), data: { type: 1, name: "player", options: [{ name: "name", value: "x" }] } }); ok(/needs access to 📊 Roster/.test(text(r)), "player: not without the 📊 Roster right", r);
 r = await send({ type: 2, ...who(ADMIN), data: { type: 1, name: "player", options: [{ name: "name", value: "x" }] } }); ok(r.j.data.flags === 64 && /roster could not be read/.test(text(r)), "player: private answer; says so when the roster cannot be read (as here)", r);
+// 🎯 blacklist: the request really is unreadable without the key, and the job's script can open it; the list text on made-up entries
+{ const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), cut = (a, b) => src.slice(src.indexOf(a), src.indexOf(b));
+  const { blSeal, blText } = new Function("b64", "botCut", cut("const botNorm = ", "const botCode = ") + cut("async function blSeal", "async function botBlacklist") + "; return { blSeal, blText };")((x) => Uint8Array.from(atob(x), (c) => c.charCodeAt(0)), (x, n) => (String(x).length > n ? String(x).slice(0, n - 1) + "…" : String(x)));
+  const k = crypto.randomBytes(32), p = JSON.parse(await blSeal({ DATA_KEY: k.toString("base64") }, { op: "add", id: "123456", note: "hit our farm", by: "Tester" }));
+  const buf = Buffer.from(p.data, "base64"), dec = crypto.createDecipheriv("aes-256-gcm", k, Buffer.from(p.iv, "base64")); dec.setAuthTag(buf.subarray(buf.length - 16));
+  const back = JSON.parse(Buffer.concat([dec.update(buf.subarray(0, buf.length - 16)), dec.final()]).toString("utf8"));
+  ok(back.id === "123456" && back.note === "hit our farm" && !/123456|farm|Tester/.test(JSON.stringify(p)), "blacklist: the request travels encrypted, and opens with the key", p);
+  const list = [{ id: "111111", note: "12-30 A: took our tile" }, { id: "222222", note: "" }], live = { fetched: "2026-12-31T12:00:00Z", rows: [{ id: "111111", name: "Raider", alliance: "XXX", kid: 2190, x: 500, y: 600 }] };
+  const tx = blText(list, live, "");
+  ok(/2 player\(s\) · positions looked up 12-31 12:00 UTC/.test(tx) && /\*\*Raider\*\* \[XXX\] #2190 · ID 111111 · X:500 Y:600\n　📝 12-30 A: took our tile/.test(tx) && /name not looked up yet\)\*\* · ID 222222/.test(tx), "blacklist: the list with names, positions and notes", tx);
+  ok(/1 of 2/.test(blText(list, live, "raid")) && /1 of 2/.test(blText(list, live, "tile")) && /1 of 2/.test(blText(list, live, "2222")) && /Nobody on the list matches/.test(blText(list, live, "zzz")), "blacklist: find by name, by a word of the note, by ID"); }
+const bcmd = (id, sub, options = []) => ({ type: 2, ...who(id), data: { type: 1, name: "blacklist", options: [{ type: 1, name: sub, options }] } });
+r = await send(bcmd(STRANGER, "show")); ok(/needs access to 🎯 Blacklist/.test(text(r)), "blacklist: not without the 🎯 Blacklist right", r);
+r = await send(bcmd(ADMIN, "add", [{ name: "id", value: "12" }])); ok(/5 to 12 digits/.test(text(r)), "blacklist add: a bad ID is refused", r);
+r = await send(bcmd(ADMIN, "add", [{ name: "id", value: "123456" }, { name: "note", value: "x" }])); ok(r.j.data.flags === 64 && /a key is missing/.test(text(r)), "blacklist add: without the keys nothing is changed, and it says so", r);
 process.exit(fail);

@@ -2746,7 +2746,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2026-12-31f";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2026-12-31g";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
@@ -2768,6 +2768,12 @@ const BOT_COMMANDS = [
       { type: 5, name: "several", description: "Allow several choices (default: one)" },
       { type: 4, name: "hours", description: "Close by itself after this many hours (empty: until closed by hand)", min_value: 1, max_value: 1440 }] },
     { type: 1, name: "here", description: "Admins: polls opened on the board are posted in this channel" }] },
+  { name: "blacklist", description: "All Out blacklist: look up, add, remove, note what they did", contexts: [0], integration_types: [0], options: [
+    { type: 1, name: "show", description: "The whole list with positions" },
+    { type: 1, name: "find", description: "One player on the list", options: [{ type: 3, name: "player", description: "Part of the name, the ID, or a word of the note", required: true, max_length: 60 }] },
+    { type: 1, name: "add", description: "Put a player on the list", options: [{ type: 3, name: "id", description: "Player ID (the number on the in-game profile)", required: true, max_length: 12 }, { type: 3, name: "note", description: "Why (optional)", max_length: 240 }] },
+    { type: 1, name: "note", description: "Record what a listed player did", options: [{ type: 3, name: "id", description: "Player ID", required: true, max_length: 12 }, { type: 3, name: "text", description: "What happened (your name and today's date are added)", required: true, max_length: 240 }] },
+    { type: 1, name: "remove", description: "Take a player off the list", options: [{ type: 3, name: "id", description: "Player ID", required: true, max_length: 12 }] }] },
   { name: "player", description: "A member's basic numbers (NXS and nxs rosters)", contexts: [0], integration_types: [0], options: [
     { type: 3, name: "name", description: "Name or ID", required: true, max_length: 60, autocomplete: true }] },
   { name: "changes", description: "Player tracking: who changed what (a summary, written 4 times a day)", contexts: [0], integration_types: [0], options: [
@@ -2911,6 +2917,7 @@ async function botRoute(req, env, ctx) {
   const du = (it.member && it.member.user) || it.user || {}, d = it.data || {};
   if (!/^\d{15,21}$/.test(String(du.id || "")) || !env.TIMERS) return botSay("Something is missing on the server side. Nothing was saved.");
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), perms = withSeed(await stub.kvGet("perms"));
+  if (d.name === "blacklist") { try { return await botBlacklist(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was changed."); } }   // 🎯 blacklist
   if (d.name === "player" || /^pl:/.test(String(d.custom_id || ""))) { try { return await botPlayer(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 🪪 player
   if (d.name === "changes") { try { return await botChanges(it, d, env, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 🔎 changes
   if (d.name === "events" || /^ev:/.test(String(d.custom_id || ""))) { try { return await botEvents(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was changed."); } }   // 📅 events
@@ -3226,6 +3233,48 @@ async function botChanges(it, d, env, perms, du) {
   let dg = null; try { dg = await openData(JSON.parse(await getText("data/track/digest-" + days + "-x7k2p9.json")), env); } catch (e) {}
   if (!dg || !Array.isArray(dg.rows)) return botSay("There is no summary for this range yet. It is written by the player-tracking job (4 times a day); a range also needs a record from that many days ago.");
   return botSay(chText(dg, kind, who, o.player || ""));
+}
+/* 🎯 ALL OUT BLACKLIST in Discord (Sherry 2026-12-31: "look up, add, remove — and record what they did"). The list is the site file
+   data/blacklist-x7k2p9.json (encrypted; id + note), the positions are the Worker's own copy (kv "bl-live"). Looking up reads both. A change
+   cannot be written from here, so the workflow blacklist-edit.yml is started — its inputs can be read in the public run log, so the request
+   is ENCRYPTED with the officer data key first (blSeal) and only that travels. "What they did" goes into the entry's note, as a dated line
+   with the officer's name. Who may: the 🎯 Blacklist column of the 👥 table (view = look up, edit = change). */
+async function blSeal(env, obj) {
+  const key = await crypto.subtle.importKey("raw", b64(String(env.DATA_KEY).trim()), "AES-GCM", false, ["encrypt"]), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify(obj)))), e = (u) => { let x = ""; u.forEach((c) => (x += String.fromCharCode(c))); return btoa(x); };
+  return JSON.stringify({ iv: e(iv), data: e(ct) });
+}
+function blText(list, live, q) {
+  const rows = new Map(((live && live.rows) || []).map((r) => [String(r.id), r])), nq = botNorm(q), dq = String(q || "").replace(/\D/g, "");
+  const all = list.map((it) => ({ ...it, r: rows.get(it.id) || {} })).filter((x) => !nq || (dq.length >= 3 && dq === nq && x.id.includes(dq)) || botNorm(x.r.name).includes(nq) || botNorm(x.note).includes(nq));
+  const head = "🎯 All Out blacklist — " + (q ? all.length + " of " + list.length : list.length + " player(s)") + (live && live.fetched ? " · positions looked up " + String(live.fetched).slice(5, 16).replace("T", " ") + " UTC" : " · positions not looked up yet");
+  if (!all.length) return head + (q ? "\nNobody on the list matches “" + botCut(q, 60) + "”." : "\nThe list is empty.");
+  const out = [head]; let used = head.length, shown = 0;
+  for (const x of all) { const r = x.r, line = "**" + (r.name || "(name not looked up yet)") + "**" + (r.alliance ? " [" + r.alliance + "]" : "") + (r.kid ? " #" + r.kid : "") + " · ID " + x.id + (r.x != null && r.y != null ? " · X:" + r.x + " Y:" + r.y : "") + (x.note ? "\n　📝 " + botCut(x.note, q ? 600 : 160) : "");
+    if (used + line.length + 1 > 1850) break; out.push(line); used += line.length + 1; shown++; }
+  if (shown < all.length) out.push("… and " + (all.length - shown) + " more — use `/blacklist find`, or open 🎯 Blacklist on the officer page.");
+  return out.join("\n");
+}
+async function botBlacklist(it, d, env, stub, perms, du) {
+  const u = perms.users && perms.users[du.id], lvl = roleOf(perms, du.id) === "admin" ? "edit" : (u && u.perms && u.perms.hunt) || "none";
+  if (lvl !== "edit" && lvl !== "view") return botSay("This needs access to 🎯 Blacklist on the 👥 officer table. Nothing was shown.");
+  const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
+  if (sub.name === "show" || sub.name === "find") {
+    let L = null; try { const r = await fetch(BL_RAW + "?t=" + Date.now(), { cf: { cacheTtl: 0 } }); if (r.ok) L = await openData(await r.json(), env); } catch (e) {}
+    if (!L || !Array.isArray(L.list)) return botSay("The blacklist could not be read just now. Please try again in a few minutes.");
+    const seen = new Set(), list = L.list.map((x) => ({ id: String(x.id || "").replace(/\D/g, ""), note: String(x.note || "") })).filter((x) => x.id && !seen.has(x.id) && seen.add(x.id));
+    return botSay(blText(list, await stub.kvGet("bl-live"), sub.name === "find" ? String(o.player || "") : ""));
+  }
+  if (lvl !== "edit") return botSay("You can look the list up, but changing it needs the edit right on 🎯 Blacklist (👥 table). Nothing was changed.");
+  const id = String(o.id || "").replace(/\D/g, ""), text = String(o.note || o.text || "").replace(/[\r\n\t]+/g, " ").trim().slice(0, 240);
+  if (!/^\d{5,12}$/.test(id)) return botSay("The player ID is 5 to 12 digits (the number on the in-game profile). Nothing was changed.");
+  if (sub.name === "note" && !text) return botSay("Write what happened in `text`. Nothing was changed.");
+  if (!env.GH_DISPATCH_TOKEN || !env.DATA_KEY) return botSay("The server cannot start the job that saves the list (a key is missing). Nothing was changed.");
+  let nm = ""; try { nm = (await stub.nameOf(du.id)) || ""; } catch (e) {} const by = botCut(nm || (it.member && it.member.nick) || du.global_name || du.username || "?", 40);
+  const note = sub.name === "note" ? new Date().toISOString().slice(5, 10) + " " + by + ": " + text : text;
+  let st = 0; try { st = (await fetch("https://api.github.com/repos/NXSguides/Kingshot_guideline_NXS/actions/workflows/blacklist-edit.yml/dispatches", { method: "POST", headers: { Authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "nxs-ai-worker", "Content-Type": "application/json" }, body: JSON.stringify({ ref: "main", inputs: { p: await blSeal(env, { op: sub.name, id, note, by }) } }) })).status; } catch (e) {}
+  if (st !== 204) return botSay("The job that saves the list could not be started (GitHub answered " + (st || "nothing") + "). Nothing was changed.");
+  return botSay("✓ " + (sub.name === "add" ? "Adding ID " + id + " to the blacklist" + (note ? " with the note “" + note + "”" : "") : sub.name === "remove" ? "Taking ID " + id + " off the blacklist" : "Adding to the note of ID " + id + ": “" + note + "”") + ". The officer page and `/blacklist show` follow in about 2–3 minutes." + (sub.name === "add" ? " The list holds 40 players at most; someone already on it keeps one entry." : ""));
 }
 async function kvkRoute(stub, user, body, token, perms, env) {
   const admin = roleOf(perms, user.id) === "admin", u = perms && perms.users && perms.users[user.id];
