@@ -86,7 +86,8 @@ function copyText(p) {
   if (!counter()) { const late = p.list.filter((r) => r.d > 0); L.push(late.length ? late.map((r) => `${r.n} lands ${r.d}s later.`).join(" ") : "All land in the same second."); }
   return L.join("\n");
 }
-const CSS = `#rtDlg{position:fixed;margin:0;z-index:2147482000;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.35);width:min(94vw,520px);max-height:92vh;padding:14px;border:1px solid var(--line,rgba(127,127,127,.35));border-radius:14px;background:var(--panel,#fff);color:inherit;box-sizing:border-box}
+const CSS = `#rtDlg{position:fixed;margin:0;z-index:2147482000;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.35);width:min(94vw,520px);max-height:92vh;padding:14px;border:1px solid var(--line,rgba(127,127,127,.35));border-radius:14px;background:var(--panel,#fff);background:color-mix(in srgb,var(--panel,#fff) calc(var(--rt-a,100)*1%),transparent);color:inherit;box-sizing:border-box}
+#rtDlg.pip{position:static;width:auto;max-height:none;min-height:100vh;border:0;border-radius:0;box-shadow:none;background:var(--panel,#fff)}#rtDlg.pip .rt-opa{display:none}#rtDlg.pip .rt-h{cursor:default}
 #rtDlg h2{margin:0;font-size:18px}#rtDlg .rt-opa{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:12.5px;margin-top:8px}#rtDlg .rt-opa input{flex:1;height:24px;padding:0;border:0}#rtDlg .rt-h{cursor:move;user-select:none;-webkit-user-select:none;touch-action:none;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 #rtDlg .rt-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}#rtDlg .rt-modes .btn{min-height:40px;white-space:normal}
 #rtDlg .rt-modes .btn.on{border-width:2px;font-weight:700;border-color:var(--accent,#b3541e)}
@@ -106,7 +107,7 @@ function build() {
   dlg = document.createElement("dialog"); dlg.id = "rtDlg"; document.body.appendChild(dlg);
   /* the window is not modal (2026-12-31: "he still cannot drag it"): drag it by its top row, the page behind stays usable; position and see-through are kept on the device */
   let dr = null;
-  dlg.addEventListener("pointerdown", (e) => { const h = e.target.closest(".rt-h"); if (!h || e.target.closest("button,input")) return; dr = { x: e.clientX - S.x, y: e.clientY - S.y }; dlg.setPointerCapture(e.pointerId); });
+  dlg.addEventListener("pointerdown", (e) => { const h = e.target.closest(".rt-h"); if (!h || rpip || e.target.closest("button,input")) return; dr = { x: e.clientX - S.x, y: e.clientY - S.y }; dlg.setPointerCapture(e.pointerId); });
   dlg.addEventListener("pointermove", (e) => { if (!dr) return; S.x = e.clientX - dr.x; S.y = e.clientY - dr.y; place(); });
   const up = () => { if (dr) { dr = null; save(); } }; dlg.addEventListener("pointerup", up); dlg.addEventListener("pointercancel", up);
   addEventListener("resize", () => { if (dlg.open) place(); });
@@ -115,7 +116,8 @@ function build() {
     if (i != null) { rows(); S.rows[+i][k] = el.value; } else if (k) S[k] = el.value;
     save(); out(); });
   dlg.addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (!b) return; const a = b.dataset.a;
-    if (a === "close") return dlg.close();
+    if (a === "close") { if (rpip) { const p = rpip; rpip = null; try { p.close(); } catch (er) {} dlg.classList.remove("pip"); document.body.appendChild(dlg); } return dlg.close(); }
+    if (a === "pip") return rpop();
     if (a === "mt") { if (innerWidth < 700) dlg.close(); return MT.open(); }
     if (a === "mode") { S.mode = b.dataset.v; save(); return draw(); }
     if (a === "copy") { const p = plan(); if (p.err) return; const txt = copyText(p), ok = () => { b.textContent = "✅ " + t("copied"); setTimeout(() => { b.textContent = "📋 " + t("copy"); }, 1500); };
@@ -124,7 +126,7 @@ function build() {
 }
 function draw() {
   const c = counter(), inp = (k, v, ph, i, mode) => `<input data-k="${k}"${i != null ? ` data-i="${i}"` : ""} value="${esc(v ?? "")}" placeholder="${esc(ph || "")}" inputmode="${mode || "text"}" autocomplete="off" dir="auto">`;
-  dlg.innerHTML = `<style>${CSS}</style><div class="rt-h"><h2>⏱️ ${esc(t("t"))}</h2><span style="display:flex;gap:6px"><button type="button" class="btn small" data-a="mt">${esc(t("mtOpen"))}</button><button type="button" class="btn" data-a="close" aria-label="${esc(t("close"))}">✕</button></span></div>
+  dlg.innerHTML = `<style>${CSS}</style><div class="rt-h"><h2>⏱️ ${esc(t("t"))}</h2><span style="display:flex;gap:6px"><button type="button" class="btn small" data-a="mt">${esc(t("mtOpen"))}</button>${"documentPictureInPicture" in window ? `<button type="button" class="btn" data-a="pip" title="${esc(t("pop"))}" aria-label="${esc(t("pop"))}">⧉</button>` : ""}<button type="button" class="btn" data-a="close" aria-label="${esc(t("close"))}">✕</button></span></div>
     <div class="rt-modes">${Object.keys(MODES).map((m) => `<button type="button" class="btn${S.mode === m ? " on" : ""}" data-a="mode" data-v="${m}">${esc(t(m))}</button>`).join("")}</div>
     <div class="rt-f"><label>${esc(t("rally"))}${inp("rally", S.rally, "5", null, "numeric")}</label>${c ? `<label>${esc(t("eM"))}${inp("eM", S.eM, "40", null, "numeric")}</label>` : ""}</div>
     <div class="rt-grid"><span class="rt-lbl">${esc(t("who"))}</span><span class="rt-lbl">${esc(t("march"))}</span><span class="rt-lbl">${esc(t("after"))}</span>${rows().map((r, i) => inp("n", r.n, String.fromCharCode(65 + i), i) + inp("m", r.m, "42", i, "numeric") + inp("d", r.d, c ? "2" : "0", i, "numeric")).join("")}</div>
@@ -145,9 +147,19 @@ function out() {
     + (counter() ? "" : `<div class="rt-sum" dir="auto">${p.list.some((r) => r.d > 0) ? p.list.filter((r) => r.d > 0).map((r) => esc(t("landN", { a: r.n, n: r.d }))).join(" ") : esc(t("land0"))}</div>`);
 }
 function place() {
-  if (!dlg) return; const w = dlg.offsetWidth || 320, h = dlg.offsetHeight || 300;
+  if (!dlg || rpip) return; const w = dlg.offsetWidth || 320, h = dlg.offsetHeight || 300;
   S.x = Math.max(4, Math.min(innerWidth - w - 4, S.x == null ? (innerWidth - w) / 2 : +S.x)); S.y = Math.max(4, Math.min(Math.max(4, innerHeight - h - 4), S.y == null ? Math.max(4, (innerHeight - h) / 2) : +S.y));
-  dlg.style.left = S.x + "px"; dlg.style.top = S.y + "px"; const o = +S.opa; dlg.style.opacity = Math.max(0.2, Math.min(1, (isNaN(o) || !o ? 100 : o) / 100));
+  dlg.style.left = S.x + "px"; dlg.style.top = S.y + "px"; const o = +S.opa; dlg.style.setProperty("--rt-a", Math.max(20, Math.min(100, isNaN(o) || !o ? 100 : o)));
+}
+/* ⧉ its own window that can leave the browser and stays above other windows (Chrome / Edge on a computer); the page cannot make that window see-through */
+let rpip = null;
+async function rpop() {
+  if (rpip) { rpip.close(); return; }
+  try { rpip = await window.documentPictureInPicture.requestWindow({ width: 440, height: 600 }); } catch (e) { rpip = null; return; }
+  rpip.document.documentElement.setAttribute("style", document.documentElement.getAttribute("style") || ""); rpip.document.documentElement.className = document.documentElement.className;
+  [...document.querySelectorAll("style,link[rel=stylesheet]")].forEach((st) => { if (st.closest("#rtDlg,#mtBox")) return; const c = st.cloneNode(true); if (st.href) c.href = st.href; rpip.document.head.appendChild(c); });
+  rpip.document.body.style.margin = "0"; dlg.classList.add("pip"); dlg.style.left = dlg.style.top = ""; rpip.document.body.appendChild(dlg); if (!dlg.open) dlg.show();
+  rpip.addEventListener("pagehide", () => { if (!rpip) return; rpip = null; dlg.classList.remove("pip"); document.body.appendChild(dlg); if (!dlg.open) dlg.show(); place(); });
 }
 function open() { build(); draw(); if (!dlg.open) dlg.show(); place(); }
 
@@ -161,8 +173,8 @@ const MT = (() => {
   const K = "nxs-mt-v1"; let M = { every: 60, hold: 0, opa: 100, snd: 1, x: null, y: null }, el = null, t0 = 0, iv = 0, last = "", pip = null, ac = null;
   try { Object.assign(M, JSON.parse(localStorage.getItem(K) || "{}")); } catch (e) {}
   const keep = () => { try { localStorage.setItem(K, JSON.stringify(M)); } catch (e) {} };
-  const CSSM = `#mtBox{position:fixed;z-index:2147483000;width:216px;box-sizing:border-box;padding:0 10px 10px;border:1px solid var(--line,rgba(127,127,127,.45));border-radius:12px;background:var(--panel,#fff);color:var(--ink,inherit);box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:13px;touch-action:none}
-#mtBox.pip{position:static;width:auto;border:0;border-radius:0;box-shadow:none;opacity:1!important;min-height:100vh}#mtBox.pip .mt-o{display:none}
+  const CSSM = `#mtBox{position:fixed;z-index:2147483000;width:216px;box-sizing:border-box;padding:0 10px 10px;border:1px solid var(--line,rgba(127,127,127,.45));border-radius:12px;background:var(--panel,#fff);background:color-mix(in srgb,var(--panel,#fff) calc(var(--rt-a,100)*1%),transparent);color:var(--ink,inherit);box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:13px;touch-action:none}
+#mtBox.pip{position:static;width:auto;border:0;border-radius:0;box-shadow:none;background:var(--panel,#fff);min-height:100vh}#mtBox.pip .mt-o{display:none}
 #mtBox .mt-bar{display:flex;align-items:center;gap:6px;height:34px;cursor:move;user-select:none;-webkit-user-select:none;font-weight:700}#mtBox .mt-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #mtBox .mt-bar button{border:0;background:transparent;color:inherit;font:inherit;font-size:16px;width:28px;height:28px;cursor:pointer;border-radius:6px}#mtBox .mt-bar button:hover{background:rgba(127,127,127,.2)}
 #mtBox .mt-t{font-size:54px;font-weight:800;line-height:1;text-align:center;font-variant-numeric:tabular-nums;padding:4px 0 0}#mtBox .mt-p{text-align:center;font-size:12.5px;opacity:.8;min-height:17px;margin-bottom:6px}
@@ -182,7 +194,7 @@ const MT = (() => {
     if (last && ph !== last) { beep(inHold || !ho); el.classList.add("flash"); setTimeout(() => el && el.classList.remove("flash"), 450); }   // the round is over (→ hold, or → next round when there is no hold): high beep; hold over: low beep
     last = ph;
   }
-  function place() { if (!el || pip) return; const w = el.offsetWidth || 216, h = el.offsetHeight || 230; M.x = Math.max(4, Math.min(innerWidth - w - 4, M.x == null ? innerWidth - w - 14 : M.x)); M.y = Math.max(4, Math.min(innerHeight - h - 4, M.y == null ? 76 : M.y)); el.style.left = M.x + "px"; el.style.top = M.y + "px"; el.style.opacity = Math.max(0.2, num(M.opa, 100, 20, 100) / 100); }
+  function place() { if (!el || pip) return; const w = el.offsetWidth || 216, h = el.offsetHeight || 230; M.x = Math.max(4, Math.min(innerWidth - w - 4, M.x == null ? innerWidth - w - 14 : M.x)); M.y = Math.max(4, Math.min(innerHeight - h - 4, M.y == null ? 76 : M.y)); el.style.left = M.x + "px"; el.style.top = M.y + "px"; el.style.setProperty("--rt-a", num(M.opa, 100, 20, 100)); }
   function make() {
     el = document.createElement("div"); el.id = "mtBox"; const canPip = "documentPictureInPicture" in window;
     el.innerHTML = `<style>${CSSM}</style><div class="mt-bar" title="${esc(t("drag"))}"><span>🔁 ${esc(t("mt"))}</span>${canPip ? `<button type="button" data-m="pip" title="${esc(t("pop"))}" aria-label="${esc(t("pop"))}">⧉</button>` : ""}<button type="button" data-m="snd" title="${esc(t("snd"))}" aria-label="${esc(t("snd"))}">${M.snd ? "🔔" : "🔕"}</button><button type="button" data-m="x" aria-label="${esc(t("close"))}">✕</button></div>
