@@ -198,4 +198,46 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
   r = await send({ type: 2, ...who(ADMIN), locale: "zh-TW", data: { type: 1, name: "help" } }); const zh = text(r);
   r = await send({ type: 2, ...who(ADMIN), locale: "ko", data: { type: 1, name: "help", options: [{ name: "share", value: true }] } }); const en = text(r);
   ok(names.length >= 10 && names.every((n) => zh.includes("`/" + n) && en.includes("`/" + n)) && /機器人能做的事/.test(zh) && /what it can do/.test(en) && !r.j.data.flags && zh.length < 2000 && en.length < 2000, "help: every command (" + names.length + ") is in it, Chinese for a Chinese Discord, English when shared", names.filter((n) => !zh.includes("`/" + n) || !en.includes("`/" + n))); }
+// 🏛️ kingdom space: its own rights (a role of the kingdom server), 🧳 transfer list by batch. Made-up names only; the look-up cannot be reached here.
+{ const KG = "222222222222222222", ROLE = "333333333333333333";
+  const kwho = (id, roles = [], g = KG) => ({ member: { user: { id, username: "kd", global_name: "Kd Tester" }, roles }, guild_id: g, application_id: "1", token: "t" });
+  const kc = (w, name, sub, o = {}, focus) => ({ type: focus ? 4 : 2, ...w, data: { type: 1, name, options: [{ type: 1, name: sub, options: Object.entries(o).map(([n, value]) => ({ name: n, value, ...(n === focus ? { focused: true } : {}) })) }] } });
+  const kp = (w, custom_id, values) => ({ type: 3, ...w, message: { components: [{}, {}] }, data: { custom_id, ...(values ? { values } : {}) } });
+  const kf = (w, custom_id, fields, message) => ({ type: 5, ...w, ...(message ? { message } : {}), data: { custom_id, components: Object.entries(fields).map(([k, value]) => ({ type: 1, components: [{ type: 4, custom_id: k, value }] })) } });
+  const A = kwho(ADMIN), M = kwho(STRANGER, [ROLE]), X = kwho(STRANGER, ["444444444444444444"]), O = kwho(STRANGER, [ROLE], "555555555555555555");
+  r = await send(kc(M, "transfer", "list")); ok(/not set up yet/.test(text(r)), "kingdom: nothing works before the set-up", r);
+  r = await send(kc(M, "kingdom", "setup", { role: ROLE })); ok(/Only an admin/.test(text(r)), "kingdom setup: admins only", r);
+  r = await send(kc(A, "kingdom", "setup", { role: ROLE })); ok(/now the kingdom space/.test(text(r)) && r.j.data.flags === 64, "kingdom setup: server and role saved", r);
+  r = await send(kc(X, "transfer", "list")); ok(/kingdom role/.test(text(r)), "kingdom: someone without the role gets nothing", r);
+  r = await send(kc(O, "transfer", "list")); ok(/kingdom role/.test(text(r)), "kingdom: the role in another server does not count", r);
+  r = await send(kc(M, "transfer", "list")); ok(/no batch yet/.test(text(r)), "transfer: no batch at first", r);
+  r = await send(kc(M, "transfer", "add", { name: "Early" })); ok(/no batch yet/.test(text(r)), "transfer add: needs a batch", r);
+  r = await send(kc(M, "transfer", "batch", { number: 2 })); ok(r.j.type === 9 && r.j.data.custom_id === "kt:bm:2" && r.j.data.components.length === 5, "transfer batch: opens a form", r);
+  r = await send(kf(M, "kt:bm:2", { dates: "2027-01-03 → 01-09", inv: "35", sp: "3", cap: "", notes: "Passes: ask first." })); ok(/Batch 2 saved/.test(text(r)) && /Ordinary invites left: 35 · Special invites left: 3/.test(text(r)) && /Passes: ask first\./.test(text(r)), "transfer batch: saved and shown", r);
+  r = await send(kc(M, "transfer", "add", {})); ok(/Give a player ID or a name/.test(text(r)), "transfer add: needs an ID or a name", r);
+  r = await send(kc(M, "transfer", "add", { id: "12" })); ok(/5 to 12 digits/.test(text(r)), "transfer add: a bad ID is refused", r);
+  r = await send(kc(M, "transfer", "add", { name: "Mover One", from: "2188", joining: "NXS", note: "friend of a member" })); ok(/Added to batch 2/.test(text(r)) && /Kingdom: #2188/.test(text(r)) && /Joining: NXS/.test(text(r)) && /Status: \*\*📝 Applied\*\*/.test(text(r)) && r.j.data.flags === 64 && r.j.data.components.length === 2, "transfer add: by name, shown as a card only to the person", r);
+  r = await send(kc(M, "transfer", "add", { name: "mover one" })); ok(/Already on batch 2/.test(text(r)), "transfer add: the same name twice is refused", r);
+  r = await send(kc(M, "transfer", "add", { id: "12345678", joining: "RED" })); ok(/Added to batch 2/.test(text(r)) && /Looking the player up/.test(text(r)) && /ID: 12345678/.test(text(r)), "transfer add: by ID (the look-up follows)", r);
+  r = await send(kc(M, "transfer", "paste")); ok(r.j.type === 9 && r.j.data.custom_id === "kt:pm:2", "transfer paste: opens a form", r);
+  r = await send(kf(M, "kt:pm:2", { text: "23456789 wants NXS\n12345678\nSome Name\n\nMover One" })); ok(/2 added to batch 2 · 2 skipped/.test(text(r)) && /Some Name/.test(text(r)) && /23456789 — wants NXS/.test(text(r)), "transfer paste: IDs and names read, known ones skipped", r);
+  r = await send(kc(M, "transfer", "open", { player: "mov" }, "player")); ok(r.j.type === 8 && r.j.data.choices.length === 1 && r.j.data.choices[0].value === "#1", "transfer open: suggestions from the batch", r);
+  r = await send(kc(X, "transfer", "open", { player: "" }, "player")); ok(r.j.type === 8 && r.j.data.choices.length === 0, "… none for someone without the role", r);
+  r = await send(kc(M, "transfer", "open", { player: "#1" })); ok(/Batch 2 · Mover One/.test(text(r)), "transfer open: the card", r);
+  r = await send(kp(M, "kt:st:2:1", ["ok"])); ok(r.j.type === 7 && /Status: \*\*✅ Approved\*\*/.test(text(r)) && /📝 Applied → ✅ Approved/.test(text(r)), "status changed, with who and when in the History", r);
+  r = await send(kp(M, "kt:ed:2:1")); ok(r.j.type === 9 && r.j.data.custom_id === "kt:edm:2:1" && r.j.data.components[0].components[0].value === "Mover One", "edit: opens a form with what is there", r);
+  r = await send(kf(M, "kt:edm:2:1", { name: "Mover One", kid: "2190", to: "ESA", note: "changed" }, { components: [{}, {}] })); ok(r.j.type === 7 && /Kingdom: #2190/.test(text(r)) && /Joining: ESA/.test(text(r)) && /Note: changed/.test(text(r)), "edit saved", r);
+  r = await send(kp(M, "kt:post:2:1")); ok(!r.j.data.flags && /Batch 2 · ✅ Approved\n\*\*Mover One\*\* · #2190 → ESA — changed/.test(text(r)), "post in channel: one line for everyone", r);
+  r = await send(kc(M, "transfer", "list", { status: "ok" })); ok(/Applicants: 4/.test(text(r)) && /✅ Approved\*\* \(1\)/.test(text(r)) && !/Some Name/.test(text(r)) && r.j.data.components[0].components[0].options.length === 1, "transfer list: one status, with a list to open from", r);
+  r = await send(kc(M, "transfer", "list", { share: true })); ok(!r.j.data.flags && /📝 Applied\*\* \(3\)/.test(text(r)), "transfer list: shared with the channel on request", r);
+  r = await send(kp(M, "kt:rm:2:3")); ok(r.j.type === 7 && /cannot be undone/.test(text(r)), "remove asks first", r);
+  r = await send(kp(M, "kt:keep:2:3")); ok(/Batch 2 · /.test(text(r)), "… Keep goes back to the card", r);
+  r = await send(kp(M, "kt:rmy:2:3")); ok(/Removed from batch 2/.test(text(r)), "… Yes removes", r);
+  r = await send(kp(X, "kt:rmy:2:1")); ok(/kingdom role/.test(text(r)), "a button pressed by someone without the role does nothing", r);
+  r = await send(kf(M, "kt:bm:3", { dates: "", inv: "", sp: "", cap: "", notes: "" })); r = await send(kc(M, "transfer", "list")); ok(/Transfer batch 3/.test(text(r)) && /Nobody is on this list yet/.test(text(r)), "a new batch starts empty and becomes the current one", r);
+  r = await send(kc(M, "transfer", "list", { batch: 2 })); ok(/Applicants: 3/.test(text(r)), "… the older batch is kept", r);
+  r = await send(kc(M, "transfer", "batch")); ok(/• Batch 2 · 2027-01-03 → 01-09 · 3 applicant\(s\)\n▶ Batch 3/.test(text(r)), "transfer batch: all batches, the current one marked", r);
+  r = await send(kc(A, "kingdom", "status")); ok(/This server is the kingdom space/.test(text(r)) && /Transfer batch now: 3/.test(text(r)) && !/mightpulse/i.test(text(r)), "kingdom status", r);
+  r = await send(cmd(STRANGER, "list")); ok(/officers on the/.test(text(r)), "the kingdom role opens nothing of the alliance's own commands", r);
+}
 process.exit(fail);
