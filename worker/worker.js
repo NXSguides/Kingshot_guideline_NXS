@@ -2746,7 +2746,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2026-12-31c";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2026-12-31d";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const BOT_COMMANDS = [
@@ -2769,6 +2769,7 @@ const BOT_COMMANDS = [
     { type: 1, name: "here", description: "Admins: polls opened on the board are posted in this channel" }] },
   { name: "events", description: "Game events: what is on, which day, what time (UTC)", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "show", description: "Today and the next days", options: [{ type: 4, name: "days", description: "How many days (default 2: today and tomorrow)", min_value: 1, max_value: 7 }] },
+    { type: 1, name: "time", description: "Set an event's times (UTC) — the site follows" },
     { type: 1, name: "here", description: "Admins: post the events in this channel every day, and a line before each set time" },
     { type: 1, name: "off", description: "Admins: stop the daily event post" }] },
 ];
@@ -3066,7 +3067,24 @@ async function botPoll(it, d, env, ctx, stub, perms, du) {
    /events here (admins) = this channel gets one post a day after the reset and a line about an hour before each set time; /events off stops it.
    The 10-minute timer does the posting, so "an hour before" means 50–65 minutes. All times UTC. */
 const EV_DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], EV_LANGS = { "zh-TW": "zh", "zh-CN": "zh", ko: "ko", "pt-BR": "pt", de: "de", fr: "fr", tr: "tr", id: "id", ru: "ru", th: "th", "es-ES": "es", "es-419": "es" };
-const EV_QUIET = ["bear-hunt"];   // no line before these (Sherry 2026-12-31: "Bear trap 不用"); they stay in the daily post
+const EV_QUIET = ["bear-hunt", "eternity-reach"];   // no line before these (Sherry 2026-12-31: "Bear trap 不用", Eternity's Reach "這個不要"); they stay in the daily post
+/* ⏱️ SETTING AN EVENT'S TIMES FROM DISCORD (Sherry 2026-12-31: "a button on the day's post to set whether the time changes … keep it in step
+   with the site"). The times live in the site file data/event-times.json, which the Worker cannot write — so it starts the GitHub job
+   event-times.yml (the same token as the on-time jobs), which writes the file and the calendar; the site follows in about 2–3 minutes.
+   The text is the one the ⏰ fields of 📅 Events take: "13:00, 22:00" · "19:00@3" = only on day 3 of the event · "NXS" / "nxs" after a time. */
+const EV_SET = [["viking-vengeance", "🧯 Viking Vengeance"], ["cesares-fury", "🗡️ Cesares Fury"], ["swordland-showdown", "⚔️ Swordland Showdown"], ["tri-alliance-clash", "🔱 Tri-Alliance Clash"]];
+function evParseTimes(txt) {   // → { times, timeDays?, tags? } or null
+  const parts = String(txt || "").replace(/\s*@\s*/g, "@").split(/[,，;\s]+/).filter(Boolean), out = [];
+  for (const p0 of parts) { if (/^(NXS|nxs|nXs)$/.test(p0)) { if (out.length) out[out.length - 1][2] = p0; continue; }
+    const p = p0.replace(/[：.．]/g, ":").replace(/^(\d{1,2})(\d{2})(?=@|$)/, "$1:$2"), x = p.match(/^(\d{1,2})(?::(\d{2}))?(?:@(\d{1,2}))?$/);
+    if (!x || +x[1] > 23 || +(x[2] || 0) > 59 || (x[3] != null && (+x[3] < 1 || +x[3] > 14))) return null;
+    out.push([String(+x[1]).padStart(2, "0") + ":" + (x[2] || "00"), x[3] != null ? +x[3] : null, ""]); }
+  if (!out.length || out.length > 12) return null;
+  out.sort((a, b) => a[0].localeCompare(b[0]) || (a[1] || 0) - (b[1] || 0));
+  const r = { times: out.map((o) => o[0]) }; if (out.some((o) => o[1] != null)) r.timeDays = out.map((o) => o[1]); if (out.some((o) => o[2])) r.tags = out.map((o) => o[2]);
+  return r;
+}
+const evShowTimes = (ET, k) => { const T = Array.isArray(ET && ET[k]) ? ET[k] : [], td = ((ET && ET.timeDays) || {})[k], g = ((ET && ET.tags) || {})[k]; return T.map((t, i) => t + (Array.isArray(td) && td[i] ? "@" + td[i] : "") + (Array.isArray(g) && g[i] ? " " + g[i] : "")).join(", "); };
 const evIso = (t) => new Date(t).toISOString().slice(0, 10);
 const evName = (e, lang) => (e.emoji ? e.emoji + " " : "") + String((e.name && (e.name[lang] || e.name.en)) || e.id);
 const evOn = (cal, day) => ((cal && cal.events) || []).filter((e) => e.start <= day && day <= e.end).map((e) => { const n = Math.round((Date.parse(day) - Date.parse(e.start)) / 86400000) + 1; return { e, n, times: (e.times && e.times[n]) || [], fight: (e.fightDays || []).includes(n) }; });
@@ -3102,8 +3120,8 @@ async function evTick(env) {   // from the 10-minute timer
   if (!/^\d{15,21}$/.test(cfg.evCh || "")) return;
   const cal = await evCal(); if (!cal) return;
   const now = Date.now(), today = evIso(now); let st = (await stub.kvGet("bot-ev")) || {}, dirty = false;
-  const say = async (content) => { try { const r = await pollApi(env, "POST", "/channels/" + cfg.evCh + "/messages", { content, allowed_mentions: { parse: [] } }); if (!r.ok && st.err !== r.status) { st.err = r.status; dirty = true; } if (r.ok && st.err) { delete st.err; dirty = true; } return r.ok; } catch (e) { return false; } };
-  if (st.day !== today) { if (await say(evText(cal, 2, "en", now))) { st = { day: today, sent: (st.sent || []).filter((k) => k >= evIso(now - 86400000)) }; dirty = true; } }
+  const say = async (content, components) => { try { const r = await pollApi(env, "POST", "/channels/" + cfg.evCh + "/messages", { content, allowed_mentions: { parse: [] }, ...(components ? { components } : {}) }); if (!r.ok && st.err !== r.status) { st.err = r.status; dirty = true; } if (r.ok && st.err) { delete st.err; dirty = true; } return r.ok; } catch (e) { return false; } };
+  if (st.day !== today) { if (await say(evText(cal, 2, "en", now), [{ type: 1, components: [{ type: 2, style: 2, label: "⏱️ Set an event's times", custom_id: "ev:set" }] }])) { st = { day: today, sent: (st.sent || []).filter((k) => k >= evIso(now - 86400000)) }; dirty = true; } }
   if (st.day === today) for (const g of evSoon(cal, now)) { if ((st.sent || []).includes(g.key)) continue;
     if (await say("⏰ **" + g.time + " UTC** (<t:" + Math.floor(g.at / 1000) + ":R>) — " + g.names.join(", "))) { st.sent = (st.sent || []).concat(g.key); dirty = true; } }
   if (dirty) await stub.kvSet("bot-ev", st);
@@ -3111,6 +3129,21 @@ async function evTick(env) {   // from the 10-minute timer
 async function botEvents(it, d, env, stub, perms, du) {
   if (!roleOf(perms, du.id)) return botSay("This is for officers on the 👥 officer table. Nothing was done.");
   const admin = roleOf(perms, du.id) === "admin", lang = EV_LANGS[it.locale] || "en";
+  const setRow = { type: 1, components: [{ type: 3, custom_id: "ev:pick", placeholder: "⏱️ Set an event's times…", options: EV_SET.map(([value, label]) => ({ label, value })) }] };
+  if ((it.type === 3 && /^ev:(set|pick)/.test(String(d.custom_id))) || it.type === 5 || (it.type === 2 && ((d.options || [])[0] || {}).name === "time")) {
+    if (!canEdit(perms, du.id, "events")) return botSay("Changing event times needs the edit right on 📅 Events (👥 table). Nothing was changed.");
+    if (it.type === 5) {
+      const k = String(d.custom_id).split(":")[2], lab = (EV_SET.find((x) => x[0] === k) || [])[1]; let txt = ""; for (const row of d.components || []) for (const c of row.components || []) txt = String(c.value || "");
+      const v = lab && evParseTimes(txt); if (!v) return botSay("That could not be read as times. Nothing was changed — your text:\n" + botCut(txt, 300) + "\nExamples: `19:00, 22:00` · `13:00@1, 22:00@3` (day 1 and day 3 of the event) · `13:00 NXS, 22:00 nxs`");
+      if (!env.GH_DISPATCH_TOKEN) return botSay("The server cannot start the job that saves the times (its token is missing). Nothing was changed.");
+      let st = 0; try { st = (await fetch("https://api.github.com/repos/NXSguides/Kingshot_guideline_NXS/actions/workflows/event-times.yml/dispatches", { method: "POST", headers: { Authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "nxs-ai-worker", "Content-Type": "application/json" }, body: JSON.stringify({ ref: "main", inputs: { key: k, value: JSON.stringify(v) } }) })).status; } catch (e) {}
+      return botSay(st === 204 ? "✓ " + lab + ": **" + evShowTimes({ [k]: v.times, timeDays: { [k]: v.timeDays }, tags: { [k]: v.tags } }, k) + "** UTC is being saved. The site, the ⏰ reminders and the posts here follow in about 2–3 minutes." : "The job that saves the times could not be started (GitHub answered " + (st || "nothing") + "). Nothing was changed.");
+    }
+    const k = it.type === 3 && String(d.custom_id) === "ev:pick" ? (d.values || [])[0] : null, lab = k && (EV_SET.find((x) => x[0] === k) || [])[1];
+    if (!lab) return botSay("Which event?", { components: [setRow] });
+    let cur = ""; try { cur = evShowTimes(JSON.parse(await getText("data/event-times.json", true)), k); } catch (e) {}
+    return botModal("ev:tm:" + k, botCut(lab + ": times (UTC)", 45), [botInput("t", "Times, UTC — 19:00@3 = day 3 only", { max: 200, value: cur, hint: "13:00, 22:00   ·   13:00@1 NXS, 22:00@3 nxs" })]);
+  }
   if (it.type === 3) { const days = Math.max(1, Math.min(7, Math.round(+String(d.custom_id).split(":")[2]) || 2)), cal = await evCal(); return cal ? Response.json({ type: 4, data: { content: evText(cal, days, "en", Date.now()), allowed_mentions: { parse: [] } } }) : botSay("The calendar could not be read just now. Please try again in a few minutes."); }
   const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
   if (sub.name === "here" || sub.name === "off") { if (!admin) return botSay("Only an admin can choose where the daily event post goes.");
@@ -3118,7 +3151,7 @@ async function botEvents(it, d, env, stub, perms, du) {
     return botSay(sub.name === "here" ? "✓ This channel now gets one event post a day (after the 00:00 UTC reset; the first one within 10 minutes) and a line about an hour before each set time. The bot must be able to see this channel and send messages here. /events off stops it." : "✓ The daily event post is off."); }
   const days = Math.max(1, Math.min(7, Math.round(+o.days) || 2)), cal = await evCal();
   if (!cal) return botSay("The calendar could not be read just now. Please try again in a few minutes.");
-  return botSay(evText(cal, days, lang, Date.now()), { components: [{ type: 1, components: [{ type: 2, style: 2, label: "📣 Post in channel", custom_id: "ev:post:" + days }] }] });
+  return botSay(evText(cal, days, lang, Date.now()), { components: [{ type: 1, components: [{ type: 2, style: 2, label: "📣 Post in channel", custom_id: "ev:post:" + days }, { type: 2, style: 2, label: "⏱️ Set an event's times", custom_id: "ev:set" }] }] });
 }
 async function kvkRoute(stub, user, body, token, perms, env) {
   const admin = roleOf(perms, user.id) === "admin", u = perms && perms.users && perms.users[user.id];

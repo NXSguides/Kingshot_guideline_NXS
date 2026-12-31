@@ -85,10 +85,22 @@ r = await fetch("http://127.0.0.1:" + port + "/discord").then((x) => x.json()); 
   const soon = evSoon(cal, now); ok(soon.length === 1 && soon[0].key === "2027-01-01 13:00" && soon[0].names[0] === "🐻 Bear Hunt", "events: 13:00 is within the hour at 12:05; 19:00 is not", soon);
   ok(evSoon({ events: [{ ...cal.events[0], id: "bear-hunt" }] }, now).length === 0, "events: no line before a Bear Hunt");
   ok(evSoon(cal, Date.parse("2027-01-01T13:01:00Z")).length === 0 && evSoon(cal, Date.parse("2027-01-02T01:10:00Z"))[0].time === "02:00", "events: nothing once it has started; the next day's 02:00 is found after midnight"); }
+{ const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), cut = (a, b) => src.slice(src.indexOf(a), src.indexOf(b));
+  const { evParseTimes, evShowTimes } = new Function(cut("function evParseTimes", "const evIso = ") + "; return { evParseTimes, evShowTimes };")();
+  const v = evParseTimes("22:00@3 NXS，1300@1 nxs  19.00 @ 3");
+  ok(JSON.stringify(v) === JSON.stringify({ times: ["13:00", "19:00", "22:00"], timeDays: [1, 3, 3], tags: ["nxs", "", "NXS"] }), "event times: sorted, with days and alliance names", v);
+  ok(JSON.stringify(evParseTimes("9, 2235")) === '{"times":["09:00","22:35"]}' && evParseTimes("25:00") === null && evParseTimes("soon") === null && evParseTimes("") === null, "event times: plain times; nonsense is refused");
+  ok(evShowTimes({ k: v.times, timeDays: { k: v.timeDays }, tags: { k: v.tags } }, "k") === "13:00@1 nxs, 19:00@3, 22:00@3 NXS", "event times: shown back in the same form"); }
 const ecmd = (id, sub, options = []) => ({ type: 2, ...who(id), channel_id: "555555555555555555", data: { type: 1, name: "events", options: [{ type: 1, name: sub, options }] } });
 r = await send(ecmd(STRANGER, "show")); ok(/officers on the/.test(text(r)), "events: not for someone outside the 👥 table", r);
 r = await send(ecmd(ADMIN, "show")); ok(r.j.type === 4 && r.j.data.flags === 64, "events show: answers privately (here: the calendar cannot be read)", r);
 r = await send(ecmd(ADMIN, "here")); ok(/one event post a day/.test(text(r)), "events here: the channel is set", r);
 r = await fetch("http://127.0.0.1:" + port + "/discord").then((x) => x.json()); ok(r.eventsChannel === true && r.pollChannel === true, "… and the status page says so", r);
+r = await send(ecmd(ADMIN, "time")); ok(r.j.type === 4 && r.j.data.components[0].components[0].custom_id === "ev:pick" && r.j.data.components[0].components[0].options.length === 4, "events time: asks which event (4 to choose from)", r);
+r = await send({ type: 3, ...who(ADMIN), message: { components: [] }, data: { custom_id: "ev:pick", values: ["cesares-fury"] } }); ok(r.j.type === 9 && r.j.data.custom_id === "ev:tm:cesares-fury", "events time: a form for that event", r);
+r = await send(form(ADMIN, "ev:tm:cesares-fury", { t: "half past ten" })); ok(/could not be read as times/.test(text(r)), "events time: text that is not a time is refused", r);
+r = await send(form(ADMIN, "ev:tm:bear-hunt", { t: "21:00" })); ok(/could not be read as times/.test(text(r)), "events time: an event that is not on the list is refused", r);
+r = await send(form(ADMIN, "ev:tm:cesares-fury", { t: "21:05" })); ok(/token is missing|could not be started/.test(text(r)), "events time: without the job token nothing is changed, and it says so", r);
+r = await send({ type: 3, ...who(STRANGER), message: { components: [] }, data: { custom_id: "ev:set" } }); ok(/officers on the/.test(text(r)), "events time: not for someone outside the 👥 table", r);
 r = await send(ecmd(ADMIN, "off")); r = await fetch("http://127.0.0.1:" + port + "/discord").then((x) => x.json()); ok(r.eventsChannel === false, "events off: switched off again", r);
 process.exit(fail);

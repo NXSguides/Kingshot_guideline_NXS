@@ -1,0 +1,43 @@
+name: Event times (from the Discord bot)
+# an officer set an event's times in Discord → the Worker starts this job → data/event-times.json + the home calendar as data
+on:
+  workflow_dispatch:
+    inputs:
+      key: { description: "event id", required: true }
+      value: { description: "JSON: times, timeDays, tags", required: true }
+concurrency:
+  group: game-events
+  cancel-in-progress: false
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Write the times (checked by the script; the inputs never reach a shell line)
+        run: node scripts/set-event-times.js
+        env:
+          KEY: ${{ inputs.key }}
+          VALUE: ${{ inputs.value }}
+      - name: Home calendar as data (data/calendar.json — what the bot's event posts read)
+        continue-on-error: true
+        run: |
+          npm i --no-save playwright@1.49.0
+          npx playwright install --with-deps chromium
+          node scripts/export-calendar.mjs
+      - run: |
+          git config user.name "events-bot"
+          git config user.email "actions@github.com"
+          git add data/event-times.json data/calendar.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Event times (set in Discord)"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null
+            sleep 5
+          done
+          exit 1
