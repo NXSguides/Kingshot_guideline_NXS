@@ -86,8 +86,8 @@ function copyText(p) {
   if (!counter()) { const late = p.list.filter((r) => r.d > 0); L.push(late.length ? late.map((r) => `${r.n} lands ${r.d}s later.`).join(" ") : "All land in the same second."); }
   return L.join("\n");
 }
-const CSS = `#rtDlg{width:min(94vw,520px);max-height:92vh;padding:14px;border:1px solid var(--line,rgba(127,127,127,.35));border-radius:14px;background:var(--panel,#fff);color:inherit;box-sizing:border-box}
-#rtDlg::backdrop{background:rgba(0,0,0,.55)}#rtDlg h2{margin:0;font-size:18px}#rtDlg .rt-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+const CSS = `#rtDlg{position:fixed;margin:0;z-index:2147482000;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.35);width:min(94vw,520px);max-height:92vh;padding:14px;border:1px solid var(--line,rgba(127,127,127,.35));border-radius:14px;background:var(--panel,#fff);color:inherit;box-sizing:border-box}
+#rtDlg h2{margin:0;font-size:18px}#rtDlg .rt-opa{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:12.5px;margin-top:8px}#rtDlg .rt-opa input{flex:1;height:24px;padding:0;border:0}#rtDlg .rt-h{cursor:move;user-select:none;-webkit-user-select:none;touch-action:none;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 #rtDlg .rt-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}#rtDlg .rt-modes .btn{min-height:40px;white-space:normal}
 #rtDlg .rt-modes .btn.on{border-width:2px;font-weight:700;border-color:var(--accent,#b3541e)}
 #rtDlg .rt-note{font-size:12px;opacity:.75;margin-bottom:10px}#rtDlg .rt-lbl{font-size:12.5px;opacity:.8}
@@ -104,13 +104,19 @@ let dlg = null;
 function build() {
   if (dlg) return;
   dlg = document.createElement("dialog"); dlg.id = "rtDlg"; document.body.appendChild(dlg);
-  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  /* the window is not modal (2026-12-31: "he still cannot drag it"): drag it by its top row, the page behind stays usable; position and see-through are kept on the device */
+  let dr = null;
+  dlg.addEventListener("pointerdown", (e) => { const h = e.target.closest(".rt-h"); if (!h || e.target.closest("button,input")) return; dr = { x: e.clientX - S.x, y: e.clientY - S.y }; dlg.setPointerCapture(e.pointerId); });
+  dlg.addEventListener("pointermove", (e) => { if (!dr) return; S.x = e.clientX - dr.x; S.y = e.clientY - dr.y; place(); });
+  const up = () => { if (dr) { dr = null; save(); } }; dlg.addEventListener("pointerup", up); dlg.addEventListener("pointercancel", up);
+  addEventListener("resize", () => { if (dlg.open) place(); });
   dlg.addEventListener("input", (e) => { const el = e.target, k = el.dataset.k, i = el.dataset.i;
+    if (k === "opa") { S.opa = el.value; save(); return place(); }
     if (i != null) { rows(); S.rows[+i][k] = el.value; } else if (k) S[k] = el.value;
     save(); out(); });
   dlg.addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (!b) return; const a = b.dataset.a;
     if (a === "close") return dlg.close();
-    if (a === "mt") { dlg.close(); return MT.open(); }
+    if (a === "mt") { if (innerWidth < 700) dlg.close(); return MT.open(); }
     if (a === "mode") { S.mode = b.dataset.v; save(); return draw(); }
     if (a === "copy") { const p = plan(); if (p.err) return; const txt = copyText(p), ok = () => { b.textContent = "✅ " + t("copied"); setTimeout(() => { b.textContent = "📋 " + t("copy"); }, 1500); };
       (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(ok, () => { const ta = document.createElement("textarea"); ta.value = txt; dlg.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch (er) {} ta.remove(); }); }
@@ -125,8 +131,9 @@ function draw() {
     <div class="rt-note">${esc(t(c ? "aHintC" : "aHintD"))}</div>
     <div class="rt-out" id="rtOut"></div>
     <div class="rt-f" style="margin:10px 0 0"><button type="button" class="btn" data-a="copy" id="rtCopy">📋 ${esc(t("copy"))}</button></div>
-    <div class="rt-note" style="margin:8px 0 0">${esc(t("note"))} ${esc(t("keep"))}</div>`;
-  out();
+    <div class="rt-note" style="margin:8px 0 0">${esc(t("note"))} ${esc(t("keep"))}</div>
+    <label class="rt-opa">${esc(t("opa"))}<input type="range" min="20" max="100" step="5" data-k="opa" value="${esc(S.opa == null ? 100 : S.opa)}"></label>`;
+  out(); if (dlg.open) place();
 }
 function out() {
   if (!dlg) return; const p = plan(), o = $("rtOut"); if (!o) return; $("rtCopy").disabled = !!p.err;
@@ -137,7 +144,12 @@ function out() {
     return `<div class="rt-row${r.kind === "cant" ? " bad" : ""}"><span class="rt-i">${i + 1}</span><span class="rt-x" dir="auto">${body}</span>${r.cd != null ? big(r.cd) : ""}</div>`; }).join("")
     + (counter() ? "" : `<div class="rt-sum" dir="auto">${p.list.some((r) => r.d > 0) ? p.list.filter((r) => r.d > 0).map((r) => esc(t("landN", { a: r.n, n: r.d }))).join(" ") : esc(t("land0"))}</div>`);
 }
-function open() { build(); draw(); if (!dlg.open) dlg.showModal(); }
+function place() {
+  if (!dlg) return; const w = dlg.offsetWidth || 320, h = dlg.offsetHeight || 300;
+  S.x = Math.max(4, Math.min(innerWidth - w - 4, S.x == null ? (innerWidth - w) / 2 : +S.x)); S.y = Math.max(4, Math.min(Math.max(4, innerHeight - h - 4), S.y == null ? Math.max(4, (innerHeight - h) / 2) : +S.y));
+  dlg.style.left = S.x + "px"; dlg.style.top = S.y + "px"; const o = +S.opa; dlg.style.opacity = Math.max(0.2, Math.min(1, (isNaN(o) || !o ? 100 : o) / 100));
+}
+function open() { build(); draw(); if (!dlg.open) dlg.show(); place(); }
 
 /* ===== 🔁 Minute timer (asked for on 2026-12-31 for Eternity's Reach, where one skill can be used again every 60 seconds: "a 1 minute recurring
    timer with a field for how many seconds we want to hold until next sequence, 1 button for start and stop/reset, a separate thing we can detach
@@ -150,7 +162,7 @@ const MT = (() => {
   try { Object.assign(M, JSON.parse(localStorage.getItem(K) || "{}")); } catch (e) {}
   const keep = () => { try { localStorage.setItem(K, JSON.stringify(M)); } catch (e) {} };
   const CSSM = `#mtBox{position:fixed;z-index:2147483000;width:216px;box-sizing:border-box;padding:0 10px 10px;border:1px solid var(--line,rgba(127,127,127,.45));border-radius:12px;background:var(--panel,#fff);color:var(--ink,inherit);box-shadow:0 6px 24px rgba(0,0,0,.3);font-size:13px;touch-action:none}
-#mtBox.pip{position:static;width:auto;border:0;border-radius:0;box-shadow:none;opacity:1!important;min-height:100vh}
+#mtBox.pip{position:static;width:auto;border:0;border-radius:0;box-shadow:none;opacity:1!important;min-height:100vh}#mtBox.pip .mt-o{display:none}
 #mtBox .mt-bar{display:flex;align-items:center;gap:6px;height:34px;cursor:move;user-select:none;-webkit-user-select:none;font-weight:700}#mtBox .mt-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #mtBox .mt-bar button{border:0;background:transparent;color:inherit;font:inherit;font-size:16px;width:28px;height:28px;cursor:pointer;border-radius:6px}#mtBox .mt-bar button:hover{background:rgba(127,127,127,.2)}
 #mtBox .mt-t{font-size:54px;font-weight:800;line-height:1;text-align:center;font-variant-numeric:tabular-nums;padding:4px 0 0}#mtBox .mt-p{text-align:center;font-size:12.5px;opacity:.8;min-height:17px;margin-bottom:6px}
