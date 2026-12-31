@@ -74,7 +74,7 @@ r = await fetch("http://127.0.0.1:" + port + "/discord").then((x) => x.json()); 
 // 📅 events: the text, on a made-up calendar (the local Worker cannot read the site's calendar file)
 { const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), cut = (a, b) => src.slice(src.indexOf(a), src.indexOf(b));
   const { evText, evSoon } = new Function(cut("const EV_DOW = ", "async function evCal()") + "; return { evText, evSoon };")();
-  const cal = { events: [{ id: "bear", emoji: "🐻", name: { en: "Bear Hunt", zh: "熊獵" }, start: "2027-01-01", end: "2027-01-01", days: 1, fightDays: [1], times: { 1: ["13:00", "19:00"] } },
+  const cal = { events: [{ id: "vv", emoji: "🐻", name: { en: "Bear Hunt", zh: "熊獵" }, start: "2027-01-01", end: "2027-01-01", days: 1, fightDays: [1], times: { 1: ["13:00", "19:00"] } },
     { id: "kvk", emoji: "👑", name: { en: "KvK" }, start: "2026-12-28", end: "2027-01-04", days: 8, fightDays: [6], times: {} },
     { id: "ss", emoji: "⚔️", name: { en: "Swordland" }, start: "2026-12-27", end: "2027-01-02", days: 7, fightDays: [7], times: { 7: ["02:00", "14:00"] } },
     { id: "bb", name: { en: "Brawl" }, start: "2027-01-01", end: "2027-01-02", days: 2, fightDays: [], times: {} }, { id: "hr", name: { en: "Roulette" }, start: "2026-12-30", end: "2027-01-01", days: 3, fightDays: [], times: {} }] };
@@ -83,6 +83,7 @@ r = await fetch("http://127.0.0.1:" + port + "/discord").then((x) => x.json()); 
   ok(/\*\*Sat 2027-01-02\*\* — tomorrow\n⏰ ⚔️ Swordland \(day 7 of 7\) — \*\*02:00 · 14:00 UTC\*\*\n⚔️ 👑 KvK \(day 6 of 8\) — battle day/.test(tx), "events: tomorrow — a timed last day and a battle day without a time", tx);
   ok(/熊獵/.test(evText(cal, 1, "zh", now)) && /Bear Hunt/.test(evText(cal, 1, "xx", now)), "events: names in the reader's language, English otherwise");
   const soon = evSoon(cal, now); ok(soon.length === 1 && soon[0].key === "2027-01-01 13:00" && soon[0].names[0] === "🐻 Bear Hunt", "events: 13:00 is within the hour at 12:05; 19:00 is not", soon);
+  ok(evSoon({ events: [{ ...cal.events[0], id: "bear-hunt" }] }, now).length === 0, "events: no line before a Bear Hunt");
   ok(evSoon(cal, Date.parse("2027-01-01T13:01:00Z")).length === 0 && evSoon(cal, Date.parse("2027-01-02T01:10:00Z"))[0].time === "02:00", "events: nothing once it has started; the next day's 02:00 is found after midnight"); }
 const ecmd = (id, sub, options = []) => ({ type: 2, ...who(id), channel_id: "555555555555555555", data: { type: 1, name: "events", options: [{ type: 1, name: sub, options }] } });
 r = await send(ecmd(STRANGER, "show")); ok(/officers on the/.test(text(r)), "events: not for someone outside the 👥 table", r);

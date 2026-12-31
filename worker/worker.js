@@ -3066,6 +3066,7 @@ async function botPoll(it, d, env, ctx, stub, perms, du) {
    /events here (admins) = this channel gets one post a day after the reset and a line about an hour before each set time; /events off stops it.
    The 10-minute timer does the posting, so "an hour before" means 50–65 minutes. All times UTC. */
 const EV_DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], EV_LANGS = { "zh-TW": "zh", "zh-CN": "zh", ko: "ko", "pt-BR": "pt", de: "de", fr: "fr", tr: "tr", id: "id", ru: "ru", th: "th", "es-ES": "es", "es-419": "es" };
+const EV_QUIET = ["bear-hunt"];   // no line before these (Sherry 2026-12-31: "Bear trap 不用"); they stay in the daily post
 const evIso = (t) => new Date(t).toISOString().slice(0, 10);
 const evName = (e, lang) => (e.emoji ? e.emoji + " " : "") + String((e.name && (e.name[lang] || e.name.en)) || e.id);
 const evOn = (cal, day) => ((cal && cal.events) || []).filter((e) => e.start <= day && day <= e.end).map((e) => { const n = Math.round((Date.parse(day) - Date.parse(e.start)) / 86400000) + 1; return { e, n, times: (e.times && e.times[n]) || [], fight: (e.fightDays || []).includes(n) }; });
@@ -3089,7 +3090,7 @@ function evText(cal, days, lang, now) {
 }
 function evSoon(cal, now) {   // the set times that start within the next 65 minutes: [{ key, at, time, names }]
   const t0 = Math.floor(now / 86400000) * 86400000, by = new Map();
-  for (const d of [t0, t0 + 86400000]) for (const x of evOn(cal, evIso(d))) for (const tm of x.times) { const m = /^(\d\d):(\d\d)$/.exec(tm); if (!m) continue;
+  for (const d of [t0, t0 + 86400000]) for (const x of evOn(cal, evIso(d))) for (const tm of EV_QUIET.includes(x.e.id) ? [] : x.times) { const m = /^(\d\d):(\d\d)$/.exec(tm); if (!m) continue;
     const at = d + (+m[1] * 60 + +m[2]) * 60000; if (at - now <= 0 || at - now > 65 * 60000) continue;
     const key = evIso(d) + " " + tm; if (!by.has(key)) by.set(key, { key, at, time: tm, ids: [], names: [] }); const g = by.get(key); if (!g.ids.includes(x.e.id)) { g.ids.push(x.e.id); g.names.push(evName(x.e, "en")); } }
   return [...by.values()].sort((a, b) => a.at - b.at);
