@@ -2773,12 +2773,32 @@ async function botVerify(req, env, raw) {
 async function botRegister(env) {   // from the 10-minute timer: one call to Discord when the command list changed (a failure is tried again an hour later)
   if (!env.DISCORD_BOT_TOKEN || !env.TIMERS) return;
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), cur = await stub.kvGet("bot-cmd");
+  if (env.DISCORD_BOT_PUBLIC_KEY) { try { await botRoster(env, stub, true); } catch (e) {} }   // 👥 the player list, when its copy is old
   if (cur && cur.v === BOT_CMD_V && (cur.ok || Date.now() - cur.at < 3600000)) return;
   let app = ""; try { app = atob(String(env.DISCORD_BOT_TOKEN).split(".")[0].replace(/-/g, "+").replace(/_/g, "/")); } catch (e) {}
   let status = 0, why = "";   // why: Discord's own error text when it refuses the list (it holds no secret) — shown by GET /discord
   if (/^\d{15,21}$/.test(app)) { try { const r = await fetch("https://discord.com/api/v10/applications/" + app + "/commands", { method: "PUT", headers: { Authorization: "Bot " + env.DISCORD_BOT_TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(BOT_COMMANDS) }); status = r.status; if (!r.ok) why = (await r.text()).slice(0, 400); } catch (e) { why = "no answer from Discord"; } }
   else why = "the bot token does not look like a Discord bot token";
   await stub.kvSet("bot-cmd", { v: BOT_CMD_V, ok: status >= 200 && status < 300, status, at: Date.now(), ...(why ? { why } : {}) });
+}
+/* 👥 the player list of /case new (Sherry 2026-12-31: "so we can add new people"): our two rosters, read from the site's officer files and kept
+   here as [id, name, alliance] under kv "bot-roster" — the 10-minute timer reads them again when the copy is over 3 hours old (the rosters are
+   fetched 4× a day), so a command never waits for it. Kept on the server only. */
+async function botRoster(env, stub, refresh) {
+  let c = null; try { c = await stub.kvGet("bot-roster"); } catch (e) {}
+  if (c && (!refresh || Date.now() - c.at < 3 * 3600000)) return c.list || [];
+  const list = []; let ok = 0;
+  for (const [file, al] of [["data/roster-x7k2p9.json", "NXS"], ["data/n2-roster-x7k2p9.json", "nxs"]]) {
+    try { const r = await openData(JSON.parse(await getText(file)), env); for (const m of (r && r.members) || []) { const id = String(m.id || "").replace(/\D/g, ""); if (id && m.name) list.push([id, String(m.name).slice(0, 60), String((r.alliance && r.alliance.tag) || al).slice(0, 12)]); } ok++; } catch (e) {}
+  }
+  if (!ok) return c ? c.list || [] : [];
+  await stub.kvSet("bot-roster", { at: Date.now(), list }); return list;
+}
+const botNorm = (x) => String(x || "").normalize("NFKC").toLowerCase().replace(/[\s\u200b-\u200f\u3000]+/g, "");
+function botFind(list, q) {   // names that start with what was typed first, then names that hold it; 3+ digits also match the start of the ID
+  const n = botNorm(q), d = String(q || "").replace(/\D/g, ""); if (!n) return list.slice(0, 25);
+  const a = [], b = []; for (const r of list) { const nm = botNorm(r[1]); if (nm.startsWith(n) || (d.length >= 3 && d === n && r[0].startsWith(d))) a.push(r); else if (nm.includes(n)) b.push(r); }
+  return a.concat(b).slice(0, 25);
 }
 const botCode = (c) => "NXS-" + String(c.n).padStart(3, "0");
 const botCat = (k) => (BOT_CATS.find((x) => x[0] === k) || [0, k])[1];
@@ -2827,7 +2847,8 @@ async function botRoute(req, env, ctx) {
   if (req.method === "GET") {   // is it set up? (no secret in the answer)
     let cmd = null; const rd = async () => { try { cmd = env.TIMERS ? await env.TIMERS.get(env.TIMERS.idFromName("all")).kvGet("bot-cmd") : null; } catch (e) {} };
     await rd(); if (env.DISCORD_BOT_TOKEN && !(cmd && cmd.v === BOT_CMD_V)) { try { await botRegister(env); } catch (e) {} await rd(); }   // not registered yet: do it now instead of waiting for the 10-minute timer
-    return json({ key: !!env.DISCORD_BOT_PUBLIC_KEY, token: !!env.DISCORD_BOT_TOKEN, v: BOT_CMD_V, commands: cmd || null });
+    let players = 0; try { if (env.TIMERS && env.DISCORD_BOT_PUBLIC_KEY) players = (await botRoster(env, env.TIMERS.get(env.TIMERS.idFromName("all")), true)).length; } catch (e) {}   // a count only, never a name
+    return json({ key: !!env.DISCORD_BOT_PUBLIC_KEY, token: !!env.DISCORD_BOT_TOKEN, v: BOT_CMD_V, commands: cmd || null, players });
   }
   if (req.method !== "POST") return json({ error: "forbidden" }, 403);
   const raw = await req.text();
@@ -2845,7 +2866,10 @@ async function botRoute(req, env, ctx) {
     if (!allowed) return Response.json({ type: 8, data: { choices: [] } });
     const sub = (d.options || [])[0] || {}, f = (sub.options || []).find((o) => o.focused) || {}, q = String(f.value || "").trim().toLowerCase(), all = await stub.kvPrefix("mc:");
     let choices = [];
-    if (f.name === "player") { const seen = new Set(); for (const c of all.slice().reverse()) { const k = c.name.toLowerCase(); if (!seen.has(k) && (!q || k.includes(q) || String(c.pid).includes(q))) { seen.add(k); choices.push({ name: botCut(c.name + (c.pid ? " · " + c.pid : ""), 100), value: botCut(c.name, 100) }); } } }
+    if (f.name === "player") {   // our rosters first (the choice carries the player's ID), then people who only appear in earlier cases
+      const ros = await botRoster(env, stub, false), inR = new Set(ros.map((r) => r[0])), seen = new Set();
+      choices = botFind(ros, f.value).map((r) => ({ name: botCut(r[1] + " · " + r[0] + " · [" + r[2] + "]", 100), value: "#" + r[0] }));
+      for (const c of all.slice().reverse()) { const k = c.name.toLowerCase(); if (!inR.has(c.pid) && !seen.has(k) && (!q || k.includes(q) || String(c.pid).includes(q))) { seen.add(k); choices.push({ name: botCut(c.name + (c.pid ? " · " + c.pid : ""), 100), value: botCut(c.name, 100) }); } } }
     else choices = all.slice().reverse().filter((c) => !q || c.name.toLowerCase().includes(q) || String(c.pid).includes(q) || botCode(c).toLowerCase().includes(q) || String(c.n) === q).map((c) => ({ name: botCut(botCode(c) + " · " + c.name + " · " + (BOT_ST[c.st] || c.st), 100), value: String(c.n) }));
     return Response.json({ type: 8, data: { choices: choices.slice(0, 25) } });
   }
@@ -2875,8 +2899,9 @@ async function botRoute(req, env, ctx) {
         return hit ? view(hit.n, 4) : botSay("No case matches “" + botCut(q, 60) + "”.");
       }
       if (sub.name === "new") {
-        const pid = String(o.id || "").replace(/\D/g, ""), nm = String(o.player || "").trim(), all = await stub.kvPrefix("mc:");
-        const known = all.slice().reverse().find((c) => botSame({ name: nm, pid }, c)), v = { name: nm, pid: pid || (known && known.pid) || "", al: o.alliance || (known && known.al) || "" };
+        const pick = /^#(\d{5,12})$/.exec(String(o.player || "").trim()), ros = pick ? await botRoster(env, stub, false) : [], rm = pick && ros.find((r) => r[0] === pick[1]);   // picked from the list: "#<player ID>"
+        const pid = pick ? pick[1] : String(o.id || "").replace(/\D/g, ""), nm = rm ? rm[1] : pick ? "" : String(o.player || "").trim(), all = await stub.kvPrefix("mc:");
+        const known = all.slice().reverse().find((c) => botSame({ name: nm, pid }, c)), v = { name: nm || (known && known.name) || "", pid: pid || (known && known.pid) || "", al: o.alliance || (rm && rm[2]) || (known && known.al) || "" };
         const dup = all.filter((c) => c.st !== "closed" && botSame(v, c));
         if (dup.length) return botSay("⚠️ This player already has a case that is not closed:\n" + dup.map((c) => "**" + botCode(c) + "** · " + (BOT_ST[c.st] || c.st) + " · " + (c.h ? "handled by " + c.h.name : "nobody handles it yet")).join("\n"),
           { components: [{ type: 1, components: dup.slice(0, 3).map((c) => ({ type: 2, style: 1, label: "Open " + botCode(c), custom_id: "mc:ref:" + c.n })).concat([{ type: 2, style: 2, label: "New case anyway", custom_id: botCut("mcf|" + o.category + "|" + (o.reminder ? 1 : 0) + "|" + v.pid + "|" + v.al + "|" + v.name, 100) }]) }] });

@@ -48,4 +48,12 @@ r = await send({ type: 4, ...who(ADMIN), data: { name: "case", options: [{ type:
 r = await send(press(ADMIN, "mc:post:1")); ok(r.j.type === 4 && !r.j.data.flags && !r.j.data.components && r.j.data.allowed_mentions.parse.length === 0, "post in channel: visible to all, no buttons, pings nobody", r);
 r = await send({ type: 2, ...who(ADMIN), data: { type: 3, name: "Log as a member case", target_id: "5", resolved: { messages: { 5: { id: "5", channel_id: "222222222222222222", content: "He did it again." } } } } }); ok(r.j.type === 9 && /He did it again\.\nhttps:\/\/discord\.com\/channels\/111111111111111111\/222222222222222222\/5/.test(r.j.data.components[3].components[0].value), "right-click a message: the form holds its text and link", r);
 r = await send(press(ADMIN, "mc:st:1", ["closed"])); r = await send(cmd(ADMIN, "list")); ok(/No case is open\. 1 case/.test(text(r)), "closed cases leave the list", r);
+// 👥 the player search of /case new, on a made-up list (the local Worker cannot read the real rosters)
+{ const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), cut = (a, b) => src.slice(src.indexOf(a), src.indexOf(b));
+  const botFind = new Function(cut("const botNorm = ", "const botCode = ") + "; return botFind;")();
+  const L = [["100001", "Alpha", "NXS"], ["100002", "ΔLPHΔ two", "NXS"], ["200003", "Beta alpha", "nxs"], ["300004", "Ｇａｍｍａ", "nxs"]];
+  ok(botFind(L, "alp").map((r) => r[0]).join() === "100001,200003", "player search: a name that starts with it first, then names that hold it", botFind(L, "alp"));
+  ok(botFind(L, "gamma").length === 1 && botFind(L, "1000").length === 2 && botFind(L, "").length === 4 && botFind(L, "zzz").length === 0, "player search: wide letters, the start of an ID, empty, nothing found"); }
+r = await send({ type: 4, ...who(ADMIN), data: { name: "case", options: [{ type: 1, name: "new", options: [{ name: "player", value: "test", focused: true }] }] } }); ok(r.j.type === 8 && r.j.data.choices.some((c) => c.value === "Test Player"), "new: without a roster, players of earlier cases are still suggested", r);
+r = await send(cmd(ADMIN, "new", [{ name: "player", value: "#987654" }, { name: "category", value: "other" }])); ok(r.j.type === 9 && r.j.data.components[1].components[0].value === "987654", "new: a player picked by ID opens the form with that ID", r);
 process.exit(fail);
