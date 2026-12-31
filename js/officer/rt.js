@@ -177,15 +177,19 @@ function open() { build(); draw(); if (!dlg.open) dlg.show(); place(); }
 const VP = (() => {
   let cur = null;
   const can = () => { if ("documentPictureInPicture" in window) return false; try { const v = document.createElement("video"); return !!HTMLCanvasElement.prototype.captureStream && (!!document.pictureInPictureEnabled || (typeof v.webkitSupportsPresentationMode === "function" && v.webkitSupportsPresentationMode("picture-in-picture"))); } catch (e) { return false; } };
-  function stop(only) { if (!cur || (typeof only === "function" && cur.paint !== only)) return; const c = cur; cur = null; clearInterval(c.iv); try { c.stream.getTracks().forEach((x) => x.stop()); } catch (e) {} c.v.remove(); }
+  function stop(only) { if (!cur || (typeof only === "function" && cur.paint !== only)) return; const c = cur; cur = null; clearInterval(c.iv); try { c.stream.getTracks().forEach((x) => x.stop()); } catch (e) {} try { if (c.ac) c.ac.close(); } catch (e) {} c.v.remove(); }
   async function start(paint, w, h) {
     if (cur) { const same = cur.paint === paint; try { if (document.pictureInPictureElement) await document.exitPictureInPicture(); else if (cur.v.webkitSetPresentationMode) cur.v.webkitSetPresentationMode("inline"); } catch (e) {} stop(); if (same) return false; }
     const cv = document.createElement("canvas"); cv.width = w * 2; cv.height = h * 2; const g = cv.getContext("2d"); g.scale(2, 2);
     const cs = getComputedStyle(document.documentElement), col = { bg: cs.getPropertyValue("--panel").trim() || "#fffaf0", fg: cs.getPropertyValue("--ink").trim() || cs.getPropertyValue("--text").trim() || "#2a2118" };
     const tick = () => { try { paint(g, w, h, col); } catch (e) {} }; tick();
-    const stream = cv.captureStream(10), v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.autoplay = true; v.srcObject = stream;
+    const stream = cv.captureStream(10), v = document.createElement("video"); v.playsInline = true; v.setAttribute("playsinline", ""); v.autoplay = true;
+    /* a silent sound track, and the video NOT muted (Sherry's iPhone, 2026-12-31: the picture went away as soon as she left the app): iOS treats a
+       muted video without sound as decoration and stops it in the background; one with a sound track counts as something playing */
+    let ac = null; try { ac = new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g0 = ac.createGain(), dst = ac.createMediaStreamDestination(); g0.gain.value = 0.0001; o.connect(g0); g0.connect(dst); o.start(); dst.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr)); } catch (e) { ac = null; v.muted = true; }
+    v.srcObject = stream;
     v.style.cssText = "position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none"; document.body.appendChild(v);
-    cur = { v, stream, paint, iv: setInterval(tick, 250) };
+    cur = { v, stream, paint, ac, iv: setInterval(tick, 250) };
     v.addEventListener("leavepictureinpicture", () => stop()); v.addEventListener("webkitpresentationmodechanged", () => { if (v.webkitPresentationMode === "inline") stop(); });
     try { await v.play(); if (v.requestPictureInPicture) await v.requestPictureInPicture(); else v.webkitSetPresentationMode("picture-in-picture"); } catch (e) { stop(); return false; }
     return true;
