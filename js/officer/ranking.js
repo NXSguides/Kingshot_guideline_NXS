@@ -965,6 +965,7 @@ const tbUseTip = (id) => { const b = tbUseBy[id]; if (!b) return ""; const st = 
 
 function tbRender() {
   const host = $("tbCard"); if (!host || !data) return;
+  const tgW = [window.scrollX, window.scrollY], tgO = $("tbg"), tgG = tgO ? [tgO.scrollLeft, tgO.scrollTop] : null;   // a redraw must not move the page or the grid
   tbSync();
   const counts = tbCounts();
   const pool = ranking(), inPool = new Set(pool.map((m) => String(m.id)));
@@ -1012,8 +1013,8 @@ function tbRender() {
     <div class="tb-stickwrap"><div class="tb-sticky"><div class="tb-pool-h">${esc(tt("pool"))}${tbPick ? ` · <b>${esc(tt("picked"))} ${esc(chipLabel(tbPick))}</b>` : ""}</div>
     <div class="tb-counts">${swPreset.groups.map((g, gi) => g.count == null ? "" : `<label>${esc(g.name[lang] || ptOf(g.name.en))} <input type="number" min="0" max="99" data-rolecount="${gi}" value="${groupCount(swPreset, gi)}"></label>`).join("")}</div>
     <div class="tb-pool">${pool.length ? roleGroups.map(({ g, list }, ri) => list.length ? `<div class="tb-role r${ri}"><div class="tb-role-h">${esc(g.name[lang] || ptOf(g.name.en))} <span>(${list.length})</span></div>${list.map((m) => `<span class="tb-chip pool r${ri}${tbPick && tbPick.kind === "p" && String(tbPick.id) === String(m.id) ? " on" : ""}" draggable="true" data-pid="${m.id}">${esc(TB.short ? shortName(m.name) : m.name)}${counts[m.id] ? `<i title="${esc(tbUseTip(m.id))}">${counts[m.id]}</i>` : ""}</span>`).join("")}</div>` : "").join("") : `<span class="muted">${esc(tt("poolEmpty"))}</span>`}${subPool.length ? `<div class="tb-role rsub"><div class="tb-role-h">${esc(tt("unc"))} <span>(${subPool.length})</span></div>${subPool.map((m) => `<span class="tb-chip pool rsub${tbPick && tbPick.kind === "p" && String(tbPick.id) === String(m.id) ? " on" : ""}" draggable="true" data-pid="${m.id}">${confirmed(m.id) ? "" : "⏳ "}${esc(TB.short ? shortName(m.name) : m.name)}${subs.has(m.id) ? ` <b class="tb-subtag">${esc(tr("sub"))}</b>` : ""}${counts[m.id] ? `<i title="${esc(tbUseTip(m.id))}">${counts[m.id]}</i>` : ""}</span>`).join("")}</div>` : ""}</div></div>
-    <div class="row tb-edit" style="margin:8px 0 4px"><button class="btn small" data-act="clear">${esc(tt("clear"))}</button> <button class="btn small" data-act="undo" ${hist.length ? "" : "disabled"}>${esc(tt("undo"))}</button></div>
-    ${tri ? tbTriGrid(cell) : `<div class="tb-tbl" style="--tbcols:${[TB.show.target ? "clamp(230px,19vw,300px)" : "44px", ...PEOPLE_COLS.filter((k) => TB.show[k]).map((k) => `minmax(0,${{ att: ".8fr", def: "1fr", join: "1.5fr" }[k]})`), ...(TB.show.note ? ["minmax(0,1.3fr)"] : []), "150px"].join(" ")}">${stList().map((sn, si) => `<h3 class="tb-sec">${esc(sn)}</h3><label class="tb-cell tb-notel tb-secnote" style="display:flex;margin:0 0 8px"><span class="tb-lab">📝 ${esc(tt("secNote"))}:</span><input class="tb-note" data-secnote="${si}" value="${esc((Array.isArray(TB.secNotes) ? TB.secNotes : [])[si] || "")}"></label><div class="tb-thead"><span>${TB.show.target ? esc(TB.cols.target) : ""}</span>${PEOPLE_COLS.filter((k) => TB.show[k]).map((k) => `<span>${{ att: "⚔️", def: "🛡️", join: "👥" }[k] || ""} ${esc(TB.cols[k])}</span>`).join("")}${TB.show.note ? `<span>📝 ${esc(TB.cols.note)}</span>` : ""}<span></span></div>${TB.groups.map((g, gi) => g.sec !== si ? "" : `
+    <div class="row tb-edit" style="margin:8px 0 4px"><button class="btn small" data-act="clear">${esc(tt("clear"))}</button> <button class="btn small" data-act="undo" ${hist.length ? "" : "disabled"}>${esc(tt("undo"))}</button>${tri ? "" : `<span class="cb-vw">${[[0, "vC"], [1, "vT"]].map(([v, k]) => `<button type="button" class="btn small${!!tbSheet === !!v ? " on" : ""}" data-act="sheet" data-v="${v}">${esc(tgT(k))}</button>`).join("")}</span>`}</div>
+    ${tri ? tbTriGrid(cell) : tbSheet ? tgHtml() : `<div class="tb-tbl" style="--tbcols:${[TB.show.target ? "clamp(230px,19vw,300px)" : "44px", ...PEOPLE_COLS.filter((k) => TB.show[k]).map((k) => `minmax(0,${{ att: ".8fr", def: "1fr", join: "1.5fr" }[k]})`), ...(TB.show.note ? ["minmax(0,1.3fr)"] : []), "150px"].join(" ")}">${stList().map((sn, si) => `<h3 class="tb-sec">${esc(sn)}</h3><label class="tb-cell tb-notel tb-secnote" style="display:flex;margin:0 0 8px"><span class="tb-lab">📝 ${esc(tt("secNote"))}:</span><input class="tb-note" data-secnote="${si}" value="${esc((Array.isArray(TB.secNotes) ? TB.secNotes : [])[si] || "")}"></label><div class="tb-thead"><span>${TB.show.target ? esc(TB.cols.target) : ""}</span>${PEOPLE_COLS.filter((k) => TB.show[k]).map((k) => `<span>${{ att: "⚔️", def: "🛡️", join: "👥" }[k] || ""} ${esc(TB.cols[k])}</span>`).join("")}${TB.show.note ? `<span>📝 ${esc(TB.cols.note)}</span>` : ""}<span></span></div>${TB.groups.map((g, gi) => g.sec !== si ? "" : `
       <div class="tb-group" style="border-color:${g.color};background:color-mix(in srgb, ${g.color} 22%, var(--panel))">
         ${g.rows.slice(0, 1).map((r, ri) => `
         <div class="tb-ghead">
@@ -1042,6 +1043,161 @@ function tbRender() {
     <datalist id="tbTLabels">${listOf(TB.tlabels).map((s) => `<option value="${esc(s)}">`).join("")}</datalist>
     <datalist id="tbTargets">${targetOpts.map((s) => `<option value="${esc(s)}">`).join("")}</datalist>`;
   tbMsg = "";
+  tgAfter(tgW, tgG);
+}
+
+/* ===== 📊 ④ as a spreadsheet (Sherry 2026-12-31, after the same for 🏰 Castle Battle groups: "try the same thing on the roster"). The same table, drawn as
+   a grid for the events with one row per building (not 🔱 Tri-Alliance Clash, which has its own team grid and Excel read-back): a band per phase, then one
+   row per building — #, building, attacker, defenders, joiners, note — and a + row that adds a building when typed in. Click a cell and type; several names
+   in one cell are separated by commas; arrows / Tab / Enter; a range with the mouse or Shift; copy / cut / paste as tab-separated text (to and from Excel or
+   Google Sheets); Delete; Ctrl+Z = the page's own ↩️ undo. A click on a people cell opens the people list next to it: search, click a name to add it, click
+   again to take it out. Cells copied from another row (Abbeys, linked Stay behind cells) are read-only here. Colours and "move to phase" stay in 🗂️ Cards. ===== */
+const TGT = {
+  en: { vC: "🗂️ Cards", vT: "📊 Table", hint: "Works like a spreadsheet: click a cell and type; several names in one cell are separated by commas. Arrow keys, Tab and Enter move; Ctrl+C / X / V copy, cut and paste, also to and from Excel or Google Sheets; Delete empties; Ctrl+Z undoes. A click on a people cell opens the people list: search, click a name to add it, click again to take it out. Typing in a + row adds a building. Colours and moving a building to another phase are in 🗂️ Cards.", q: "Search a name…", none: "No one found", lock: "Copied from another row: change it there, or unlink it in 🗂️ Cards" },
+  zh: { vC: "🗂️ 卡片", vT: "📊 表格", hint: "跟試算表一樣用：點一格直接打字；同一格有好幾個名字時用逗號分開。方向鍵、Tab、Enter 移動；Ctrl+C／X／V 複製、剪下、貼上，也可以跟 Excel 或 Google 試算表互相貼；Delete 清空；Ctrl+Z 復原。點放人的格子會跳出人員選單：可以搜尋，點名字加進去，再點一次拿掉。在「+」那一列打字會新增一個建築。顏色和把建築移到別的階段在 🗂️ 卡片 裡改。", q: "搜尋名字…", none: "找不到", lock: "這格是從別的列複製來的：到那一列改，或在 🗂️ 卡片 裡解除連結" },
+  pt: { vC: "🗂️ Cartões", vT: "📊 Tabela", hint: "Funciona como uma planilha: clique em uma célula e digite; vários nomes na mesma célula são separados por vírgulas. Setas, Tab e Enter movem; Ctrl+C / X / V copiam, recortam e colam, também de e para o Excel ou o Google Sheets; Delete esvazia; Ctrl+Z desfaz. Um clique numa célula de pessoas abre a lista de pessoas: pesquise, clique num nome para adicionar, clique de novo para tirar. Digitar numa linha + adiciona um edifício. Cores e mover um edifício para outra fase ficam em 🗂️ Cartões.", q: "Buscar um nome…", none: "Ninguém encontrado", lock: "Copiado de outra linha: mude lá, ou desvincule em 🗂️ Cartões" },
+  ar: { vC: "🗂️ بطاقات", vT: "📊 جدول", hint: "يعمل مثل جدول البيانات: اضغط خلية واكتب؛ الأسماء المتعددة في خلية واحدة تُفصل بفواصل. الأسهم وTab وEnter للتنقل؛ Ctrl+C / X / V للنسخ والقص واللصق، ومن وإلى Excel أو Google Sheets أيضًا؛ Delete للتفريغ؛ Ctrl+Z للتراجع. الضغط على خلية أشخاص يفتح قائمة الأشخاص: ابحث، اضغط اسمًا لإضافته، واضغط مرة أخرى لإزالته. الكتابة في صف + تضيف مبنى. الألوان ونقل مبنى إلى مرحلة أخرى في 🗂️ بطاقات.", q: "ابحث عن اسم…", none: "لا أحد", lock: "منسوخة من صف آخر: غيّرها هناك، أو افصلها في 🗂️ بطاقات" },
+  ko: { vC: "🗂️ 카드", vT: "📊 표", hint: "스프레드시트처럼 사용해요: 칸을 누르고 바로 입력; 한 칸에 이름이 여러 개면 쉼표로 구분. 방향키, Tab, Enter로 이동; Ctrl+C / X / V로 복사, 잘라내기, 붙여넣기 — Excel이나 Google 스프레드시트와도 가능; Delete로 비우기; Ctrl+Z로 되돌리기. 사람 칸을 누르면 사람 목록이 열려요: 검색하고, 이름을 누르면 추가, 다시 누르면 빼기. + 줄에 입력하면 건물이 추가돼요. 색과 건물을 다른 단계로 옮기는 것은 🗂️ 카드에서.", q: "이름 검색…", none: "없음", lock: "다른 줄에서 복사된 칸: 그 줄에서 바꾸거나 🗂️ 카드에서 연결을 풀어요" },
+};
+const tgT = (k) => (TGT[lang] || TGT.en)[k] || TGT.en[k];
+let tbSheet = (() => { try { const v = localStorage.getItem("nxs-tb-sheet"); return v != null ? v === "1" : window.innerWidth >= 900; } catch (e) { return false; } })();
+const TG = { r: 1, c: 0, r2: 1, c2: 0, edit: null, end: null, drag: false, focus: false, pick: false, q: "" };
+const tgOn = () => tbSheet && !!TB.ev && TB.ev !== "tri";
+const tgCan = () => !(typeof planId !== "undefined" && planId && plans[planId] && !planCanEdit(plans[planId]));
+const tgCols = () => [...(TB.show.target ? ["target", "tl"] : []), ...PEOPLE_COLS.filter((k) => TB.show[k]), ...(TB.show.note ? ["note"] : [])];
+function tgRows() { const R = []; stList().forEach((name, si) => { R.push({ t: "sec", si, name }); TB.groups.forEach((g, gi) => { if (g.sec === si) R.push({ t: "g", si, gi }); }); R.push({ t: "new", si }); }); return R; }
+const tgIsP = (k) => PEOPLE_COLS.includes(k);
+const tgLocked = (g, k) => tgIsP(k) && (!!g.follow || (tbLinkCols(g).includes(k) && !!tbDefSrc(TB, g)));
+const tgVal = (row, k) => { if (!row || row.t !== "g") return ""; const r = TB.groups[row.gi].rows[0]; return tgIsP(k) ? r[k].map(chipLabel).join(", ") : String(r[k] || ""); };
+const tgNorm = (x) => String(x || "").normalize("NFKC").toLowerCase().replace(/[\s\u200b-\u200f\u3000]+/g, "");
+function tgPeople() { const pool = ranking(), inP = new Set(pool.map((m) => String(m.id))); return pool.concat(ranking(true, true, true).filter((m) => !inP.has(String(m.id)) && subs.has(m.id))); }
+/* text of a people cell → chips: a name that matches exactly one person of the list is that person, anything else stays as text */
+function tgChips(txt) { const ppl = tgPeople(), out = [], seen = new Set();
+  String(txt || "").split(/[,，;；\n\r\t]+/).map((x) => x.trim()).filter(Boolean).forEach((raw) => { const n = tgNorm(raw);
+    let hit = ppl.filter((m) => tgNorm(m.name) === n || tgNorm(shortName(m.name)) === n); if (!hit.length && n.length >= 3) hit = ppl.filter((m) => tgNorm(m.name).includes(n));
+    const chip = hit.length === 1 ? { kind: "p", id: hit[0].id } : { kind: "t", text: raw.slice(0, 60) }, key = chipKey(chip); if (!seen.has(key)) { seen.add(key); out.push(chip); } });
+  return out; }
+const tgNewG = (si) => { TB.groups.push({ color: TB_COLORS[TB.groups.length % TB_COLORS.length], sec: si, rows: [newRow()] }); return TB.groups[TB.groups.length - 1]; };
+/* write cells: [{ row, k, v }] (row = an entry of tgRows(); a "new" row makes its building once per row.n) — one save, one undo step */
+function tgWrite(ch) {
+  if (!tgCan()) return; const made = new Map(); let did = false;
+  for (const { row, k, v } of ch) { let g = null;
+    if (row.t === "g") g = TB.groups[row.gi];
+    else if (row.t === "new") { if (!String(v ?? "").trim()) continue; const key = row.si + ":" + (row.n || 0); if (!made.has(key)) made.set(key, tgNewG(row.si)); g = made.get(key); }
+    if (!g || tgLocked(g, k)) continue; const r = g.rows[0];
+    if (tgIsP(k)) r[k] = tgChips(v); else if (k === "note") r.note = String(v ?? "").replace(/\r/g, ""); else r[k] = String(v ?? "").replace(/[\r\n\t]+/g, " ").trim().slice(0, 60);
+    did = true; }
+  TG.focus = true; if (did) tbSave(); tbRender();
+}
+function tgHtml() {
+  const cols = tgCols(), rows = tgRows(), ed = tgCan(), lab = (k) => ({ target: "#", tl: TB.cols.target, att: "⚔️ " + TB.cols.att, def: "🛡️ " + TB.cols.def, join: "👥 " + TB.cols.join, note: "📝 " + TB.cols.note })[k]; let n = 0;
+  const cell = (g, k) => { const r = g.rows[0]; if (k === "note") return r.note ? `<div class="tbg-clip" title="${esc(r.note)}">${esc(r.note)}</div>` : ""; if (!tgIsP(k)) return esc(String(r[k] || ""));
+    return (tgLocked(g, k) ? "🔗 " : "") + r[k].map((x) => `<bdi${x.kind === "t" ? ' class="cbs-free"' : ""}>${esc(chipLabel(x))}</bdi>`).join(", "); };
+  return `<div class="muted msg" style="margin:0 0 6px">${esc(tgT("hint"))}</div><div class="cbs-wrap tbg" id="tbg" tabindex="0"><table class="cbs"><thead><tr><th></th>${cols.map((k) => `<th class="tbg-${k}">${esc(lab(k))}</th>`).join("")}<th></th></tr></thead><tbody>${rows.map((row, ri) => {
+    if (row.t === "sec") { n = 0; return `<tr class="cbs-sec"><th></th><td colspan="${cols.length + 1}" class="tbg-band">${esc(row.name)}</td></tr>`; }
+    const g = row.t === "g" ? TB.groups[row.gi] : null;
+    return `<tr${g ? ` style="--tbg:${esc(g.color || "transparent")}"` : ' class="tbg-new"'}><th>${g ? ++n : "+"}</th>${cols.map((k, ci) => { const lock = g && tgLocked(g, k); return `<td data-r="${ri}" data-c="${ci}" class="tbg-${k}${lock ? " tbg-lock" : ""}"${lock ? ` title="${esc(tgT("lock"))}"` : ""}>${g ? cell(g, k) : ""}</td>`; }).join("")}<td class="tbg-act">${g && ed ? `<button class="btn small" data-act="delGroup" data-g="${row.gi}" title="${esc(tt("delGroup"))}">🗑</button>` : ""}</td></tr>`; }).join("")}</tbody></table></div>`;
+}
+const tgTd = (r, c) => { const w = $("tbg"); return w && w.querySelector(`td[data-r="${r}"][data-c="${c}"]`); };
+const tgBox = () => [Math.min(TG.r, TG.r2), Math.max(TG.r, TG.r2), Math.min(TG.c, TG.c2), Math.max(TG.c, TG.c2)];
+function tgMark() { const w = $("tbg"); if (!w) return; const [r0, r1, c0, c1] = tgBox();
+  w.querySelectorAll("td[data-r]").forEach((td) => { const r = +td.dataset.r, c = +td.dataset.c; td.classList.toggle("sel", r >= r0 && r <= r1 && c >= c0 && c <= c1); td.classList.toggle("cur", r === TG.r && c === TG.c); }); }
+function tgGo(r, c, keep, dir) {
+  const rows = tgRows(), nC = tgCols().length, d = dir || 1; r = Math.max(0, Math.min(rows.length - 1, r)); c = Math.max(0, Math.min(nC - 1, c));
+  while (rows[r] && rows[r].t === "sec") r += d;   // the phase bands are not cells
+  if (!rows[r]) { r -= d; while (rows[r] && rows[r].t === "sec") r -= d; } if (!rows[r]) return;
+  if (keep) { TG.r2 = r; TG.c2 = c; } else { TG.r = TG.r2 = r; TG.c = TG.c2 = c; } tgMark(); const td = tgTd(r, c); if (td && td.scrollIntoView) td.scrollIntoView({ block: "nearest", inline: "nearest" }); setTimeout(tgPick, 0);
+}
+/* after every redraw of ④: the page and the grid stay where they were, the selection and the people list come back */
+function tgAfter(keepW, keepG) {
+  const w = $("tbg");
+  if (w) { const rows = tgRows(); if (!rows[TG.r] || rows[TG.r].t === "sec") TG.r = TG.r2 = 1; const nC = tgCols().length; if (TG.c >= nC) TG.c = TG.c2 = Math.max(0, nC - 1);
+    if (keepG) { w.scrollLeft = keepG[0]; w.scrollTop = keepG[1]; } tgMark(); if (TG.focus) w.focus({ preventScroll: true }); }
+  TG.focus = false; if (keepW && (window.scrollX !== keepW[0] || window.scrollY !== keepW[1])) window.scrollTo(keepW[0], keepW[1]); tgPick();
+}
+function tgEdit(first) {
+  if (!tgCan() || TG.edit) return; const row = tgRows()[TG.r], k = tgCols()[TG.c], td = tgTd(TG.r, TG.c); if (!td || !row || row.t === "sec") return;
+  if (row.t === "g" && tgLocked(TB.groups[row.gi], k)) return;
+  const old = tgVal(row, k), r0 = TG.r, c0 = TG.c; td.innerHTML = `<textarea class="cbs-in tbg-in" rows="1" autocomplete="off" dir="auto"></textarea>`; const inp = td.firstChild; inp.value = first != null ? first : old; TG.edit = inp;
+  const fit = () => { inp.style.height = "auto"; inp.style.height = Math.max(22, inp.scrollHeight) + "px"; }, last = () => inp.value.split(/[,，;；\n]/).pop().trim();
+  fit(); inp.focus({ preventScroll: true }); if (first == null) inp.select(); else inp.setSelectionRange(inp.value.length, inp.value.length);
+  if (tgIsP(k)) { TG.pick = true; TG.q = first != null ? last() : ""; tgPick(); }
+  inp.addEventListener("input", () => { fit(); if (tgIsP(k)) { TG.q = last(); tgPick(); } });
+  let done = false; const end = (save, dr, dc) => { if (done) return; done = true; TG.edit = null; TG.end = null; TG.q = ""; const v = inp.value;
+    if (save && v.trim() !== old.trim()) tgWrite([{ row, k, v }]); else { TG.focus = true; tbRender(); }
+    if (dr || dc) tgGo(r0 + (dr || 0), c0 + (dc || 0), false, dr < 0 ? -1 : 1); };
+  inp.addEventListener("keydown", (e) => { if (e.isComposing) return;
+    if (e.key === "Enter" && e.altKey) { e.preventDefault(); inp.setRangeText("\n", inp.selectionStart, inp.selectionEnd, "end"); fit(); }   // Alt+Enter = a new line inside the cell, as in Excel
+    else if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); end(true, 1, 0); } else if (e.key === "Tab") { e.preventDefault(); end(true, 0, e.shiftKey ? -1 : 1); } else if (e.key === "Escape") { e.preventDefault(); end(false); }
+    e.stopPropagation(); });
+  inp.addEventListener("blur", () => end(true)); TG.end = end;
+}
+/* 👤 add / take out one person in the selected people cell (from the people list, or a click on a name in the people box above the table) */
+function tgToggle(id) {
+  if (!tgOn() || !tgCan()) return false; let row = tgRows()[TG.r]; const k = tgCols()[TG.c], m = memberById(id); if (!row || row.t === "sec" || !tgIsP(k) || !m) return false;
+  if (TG.edit && TG.end) { TG.edit.value = tgVal(row, k); TG.end(false); row = tgRows()[TG.r]; }   // what was being typed was only the search
+  const g = row.t === "new" ? tgNewG(row.si) : TB.groups[row.gi]; if (!g || tgLocked(g, k)) return false;
+  const chip = { kind: "p", id: m.id }, r = g.rows[0], j = r[k].findIndex((x) => chipKey(x) === chipKey(chip)); if (j >= 0) r[k].splice(j, 1); else r[k].push(chip);
+  const pk = $("tbg_pick"); TG.focus = !(pk && document.activeElement === pk.querySelector(".cbs-pk-q")); tbSave(); tbRender(); return true;
+}
+function tgPick() {
+  let box = $("tbg_pick"); const row = tgOn() ? tgRows()[TG.r] : null, k = tgCols()[TG.c];
+  const ok = TG.pick && tgCan() && row && row.t !== "sec" && tgIsP(k) && TG.r === TG.r2 && TG.c === TG.c2 && !(row.t === "g" && tgLocked(TB.groups[row.gi], k)), td = ok ? tgTd(TG.r, TG.c) : null;
+  if (!td || !td.offsetParent) { if (box) box.remove(); return; }
+  if (!box) { box = document.createElement("div"); box.id = "tbg_pick"; box.className = "cbs-pick"; box.innerHTML = `<div class="cbs-pk-h"><input class="cbs-pk-q" autocomplete="off" dir="auto"><button type="button" class="cbs-pk-x" aria-label="✕">✕</button></div><div class="cbs-pk-l"></div>`; document.body.appendChild(box);
+    box.addEventListener("mousedown", (e) => { if (!e.target.closest(".cbs-pk-q")) e.preventDefault(); });   // keeps the cell being typed in open
+    box.addEventListener("input", (e) => { if (e.target.classList.contains("cbs-pk-q")) { TG.q = e.target.value; tgPickList(box); } });
+    box.addEventListener("keydown", (e) => { if (e.key === "Escape") { TG.pick = false; tgPick(); const w = $("tbg"); if (w) w.focus({ preventScroll: true }); } else if (e.key === "Enter" && e.target.classList.contains("cbs-pk-q")) { const b = box.querySelector("[data-pk]"); if (b) b.click(); } e.stopPropagation(); });
+    box.addEventListener("click", (e) => { if (e.target.closest(".cbs-pk-x")) { TG.pick = false; return tgPick(); } const b = e.target.closest("[data-pk]"); if (!b) return;
+      const q = box.querySelector(".cbs-pk-q"), had = document.activeElement === q; TG.q = ""; if (had) q.value = ""; tgToggle(b.dataset.pk); }); }
+  const q = box.querySelector(".cbs-pk-q"); q.placeholder = tgT("q"); if (document.activeElement !== q) q.value = TG.edit ? "" : TG.q; q.hidden = !!TG.edit;
+  tgPickList(box);
+  const R = td.getBoundingClientRect(), w = 250, h = Math.min(340, innerHeight - 16), rtl = document.dir === "rtl";
+  let x = rtl ? R.left - w - 6 : R.right + 6; if (x + w > innerWidth - 6) x = R.left - w - 6; if (x < 6) x = Math.max(6, Math.min(innerWidth - w - 6, R.left));
+  let y = Math.max(8, Math.min(innerHeight - h - 8, R.top)); if (x < R.right && x + w > R.left) y = R.bottom + 4 + h > innerHeight ? Math.max(8, R.top - h - 4) : R.bottom + 4;
+  box.style.left = x + "px"; box.style.top = y + "px"; box.style.maxHeight = h + "px";
+}
+function tgPickList(box) {
+  const row = tgRows()[TG.r], k = tgCols()[TG.c], inCell = new Set(row && row.t === "g" && tgIsP(k) ? TB.groups[row.gi].rows[0][k].filter((x) => x.kind === "p").map((x) => String(x.id)) : []), counts = tbCounts(), nq = tgNorm(TG.q);
+  const all = tgPeople().filter((m) => !nq || tgNorm(m.name).includes(nq)).slice(0, 300);
+  box.querySelector(".cbs-pk-l").innerHTML = all.map((m) => { const on = inCell.has(String(m.id)); return `<button type="button" data-pk="${esc(m.id)}"${on ? ' class="on"' : ""}><bdi>${on ? "✓ " : ""}${esc(TB.short ? shortName(m.name) : m.name)}</bdi>${subs.has(m.id) ? ` <span class="cbs-lv">${esc(tr("sub"))}</span>` : ""}${counts[m.id] ? `<span class="cbs-pk-w" title="${esc(tbUseTip(m.id))}">×${counts[m.id]}</span>` : ""}</button>`; }).join("") || `<div class="muted" style="padding:8px">${esc(tgT("none"))}</div>`;
+}
+const tgTsv = (v) => /[\t\n"]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+function tgParse(txt) { const rows = [[]]; let cur = "", q = false; txt = String(txt || "").replace(/\r\n?/g, "\n");
+  for (let i = 0; i < txt.length; i++) { const ch = txt[i];
+    if (q) { if (ch === '"') { if (txt[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"' && cur === "") q = true; else if (ch === "\t") { rows[rows.length - 1].push(cur); cur = ""; } else if (ch === "\n") { rows[rows.length - 1].push(cur); cur = ""; rows.push([]); } else cur += ch; }
+  rows[rows.length - 1].push(cur); if (rows.length > 1 && rows[rows.length - 1].every((x) => x === "")) rows.pop(); return rows; }
+function tgEvents(el) {
+  const inGrid = (e) => e.target.closest && e.target.closest("#tbg"), cellOf = (e) => e.target.closest && e.target.closest("#tbg td[data-r]");
+  const clearSel = () => { const [r0, r1, c0, c1] = tgBox(), rows = tgRows(), cols = tgCols(), ch = []; for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) if (rows[r] && rows[r].t === "g" && tgVal(rows[r], cols[c])) ch.push({ row: rows[r], k: cols[c], v: "" }); if (ch.length) tgWrite(ch); };
+  el.addEventListener("mousedown", (e) => { const td = cellOf(e); if (!td || TG.edit) return; e.preventDefault(); $("tbg").focus({ preventScroll: true }); TG.drag = true; tgGo(+td.dataset.r, +td.dataset.c, e.shiftKey); TG.pick = !e.shiftKey; TG.q = ""; tgPick(); });
+  el.addEventListener("mouseover", (e) => { if (!TG.drag) return; const td = cellOf(e); if (td) { tgGo(+td.dataset.r, +td.dataset.c, true); tgPick(); } });
+  document.addEventListener("mouseup", () => { TG.drag = false; });
+  document.addEventListener("mousedown", (e) => { if (!TG.pick || (e.target.closest && e.target.closest("#tbg td[data-r],#tbg_pick,#tbCard .tb-chip.pool"))) return; TG.pick = false; tgPick(); });
+  addEventListener("scroll", () => { if (TG.pick) tgPick(); }, true); addEventListener("resize", () => { if (TG.pick) tgPick(); });
+  el.addEventListener("dblclick", (e) => { if (cellOf(e)) tgEdit(); });
+  el.addEventListener("keydown", (e) => { if (!inGrid(e) || TG.edit || e.isComposing) return; const k = e.key, mod = e.ctrlKey || e.metaKey;
+    const mv = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, document.dir === "rtl" ? 1 : -1], ArrowRight: [0, document.dir === "rtl" ? -1 : 1] }[k];
+    if (mv) { e.preventDefault(); const br = e.shiftKey ? TG.r2 : TG.r, bc = e.shiftKey ? TG.c2 : TG.c; return tgGo(br + mv[0], bc + mv[1], e.shiftKey, mv[0] < 0 ? -1 : 1); }
+    if (k === "Tab") { e.preventDefault(); return tgGo(TG.r, TG.c + (e.shiftKey ? -1 : 1)); }
+    if (k === "Enter") { e.preventDefault(); return tgGo(TG.r + (e.shiftKey ? -1 : 1), TG.c, false, e.shiftKey ? -1 : 1); }
+    if (k === "F2") { e.preventDefault(); return tgEdit(); }
+    if (mod && (k === "z" || k === "Z")) { e.preventDefault(); TG.focus = true; return histUndo(); }
+    if (k === "Delete" || k === "Backspace") { e.preventDefault(); return clearSel(); }
+    if (k === "Process") return tgEdit("");   // an input method (Chinese, Korean…) is starting: open the cell so the text lands in it
+    if (!mod && !e.altKey && k.length === 1) { e.preventDefault(); return tgEdit(k); } });
+  const copyOut = (e) => { if (!inGrid(e) || TG.edit) return false; const [r0, r1, c0, c1] = tgBox(), rows = tgRows(), cols = tgCols(), L = [];
+    for (let r = r0; r <= r1; r++) { const line = []; for (let c = c0; c <= c1; c++) line.push(tgTsv(rows[r].t === "sec" ? (c === c0 ? rows[r].name : "") : tgVal(rows[r], cols[c]))); L.push(line.join("\t")); }
+    e.clipboardData.setData("text/plain", L.join("\n")); e.preventDefault(); return true; };
+  el.addEventListener("copy", copyOut);
+  el.addEventListener("cut", (e) => { if (copyOut(e) && tgCan()) clearSel(); });
+  /* paste a block: it starts at the selected cell; rows that run past the last building of the phase become new buildings of that phase */
+  el.addEventListener("paste", (e) => { if (!inGrid(e) || TG.edit || !tgCan()) return; e.preventDefault(); const block = tgParse(e.clipboardData.getData("text/plain")), [r0, , c0] = tgBox(), rows = tgRows(), cols = tgCols(), ch = [];
+    let r = r0, n = 0; block.slice(0, 200).forEach((line) => { const row = rows[r]; if (!row || row.t === "sec") return;
+      const tgt = row.t === "new" ? { t: "new", si: row.si, n: n++ } : row; line.forEach((v, j) => { if (cols[c0 + j]) ch.push({ row: tgt, k: cols[c0 + j], v }); });
+      if (row.t !== "new") r++; });
+    if (ch.length) tgWrite(ch); });
 }
 
 /* 🔱 the Tri-Alliance table looks like the alliance's plan sheet: one row per stage, one column per team (TB.teams).
@@ -1385,6 +1541,7 @@ function tbClick(e) {
   if (t.dataset.pt !== undefined) return;   // the person's own target box
   // pick from pool
   const pc = t.closest(".tb-chip.pool");
+  if (pc && tgOn() && tgToggle(pc.dataset.pid)) return;   // 📊 table mode: a name from the people box goes into (or out of) the selected cell
   if (pc) { const id = pc.dataset.pid; tbPick = tbPick && tbPick.kind === "p" && String(tbPick.id) === String(id) ? null : { kind: "p", id: Number(id) || id }; tbRender(); return; }
   // 🛡️ Stay behind: set a copied cell free / link it again
   if (t.dataset.unlink || t.dataset.relink) { const g = TB.groups[t.dataset.g]; if (!g) return;
@@ -1402,6 +1559,7 @@ function tbClick(e) {
   if (t.dataset.color) { TB.groups[t.dataset.g].color = t.dataset.color; tbSave(); tbRender(); return; }
   const a = t.closest("[data-act]"); if (!a) return;
   const gi = a.dataset.g, ri = a.dataset.r, act = a.dataset.act;
+  if (act === "sheet") { tbSheet = a.dataset.v === "1"; try { localStorage.setItem("nxs-tb-sheet", tbSheet ? "1" : "0"); } catch (x) {} TG.pick = false; return tbRender(); }
   if (act === "addGroup") TB.groups.push({ color: TB_COLORS[(a.dataset.team != null ? +a.dataset.team : TB.groups.length) % TB_COLORS.length], sec: +a.dataset.sec || 0, ...(a.dataset.team != null ? { team: +a.dataset.team } : {}), rows: [newRow()] });
   if (act === "undo") return histUndo();
   if (act === "ncDel") TB.groups.forEach((g) => g.rows.forEach((r) => PEOPLE_COLS.forEach((k) => { r[k] = r[k].filter((x) => !(x.kind === "p" && !confirmed(x.id))); })));   // ⏳ / ❌ out of the table
@@ -1884,7 +2042,7 @@ function tbShowImg(url) {
 
 (function tbInit() {
   const host = $("tbCard");
-  host.addEventListener("click", tbClick);
+  host.addEventListener("click", tbClick); tgEvents(host);
   host.addEventListener("input", (e) => { if (e.target.type !== "checkbox") tbInput(e); });
   host.addEventListener("change", (e) => { if (e.target.type === "checkbox") tbInput(e); else if (e.target.dataset.set || e.target.dataset.col || e.target.dataset.rolecount !== undefined) tbRender(); });
   host.addEventListener("dragstart", tbDragStart);
