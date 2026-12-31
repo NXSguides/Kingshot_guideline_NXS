@@ -3201,19 +3201,20 @@ function evParseTimes(txt) {   // → { times, timeDays?, tags? } or null
 const evShowTimes = (ET, k) => { const T = Array.isArray(ET && ET[k]) ? ET[k] : [], td = ((ET && ET.timeDays) || {})[k], g = ((ET && ET.tags) || {})[k]; return T.map((t, i) => t + (Array.isArray(td) && td[i] ? "@" + td[i] : "") + (Array.isArray(g) && g[i] ? " " + g[i] : "")).join(", "); };
 const evIso = (t) => new Date(t).toISOString().slice(0, 10);
 const evName = (e, lang) => (e.emoji ? e.emoji + " " : "") + String((e.name && (e.name[lang] || e.name.en)) || e.id);
-// Sherry 2027-01-01: a reminder for "19:00 Viking Vengeance" came up that was the second alliance's time ("我們目前都是以NXS為主的"). The calendar file has the times
-// of both alliances without their tags, so the tags are read from event-times.json: a time that is only tagged nxs / nXs is left out; no tag = NXS.
-function evMain(et, id, n, tm) {
+// Sherry 2027-01-01: a reminder for "19:00 Viking Vengeance" came up that was the second alliance's time. The calendar file has the times of both
+// alliances without their tags, so the tags are read from event-times.json. She wants those times kept but marked ("標nxs"): → "nxs" / "nXs" for a
+// time that is only the second alliance's (or the farm's), "" for NXS, untagged, or a time both share.
+function evTag(et, id, n, tm) {
   const ts = et && Array.isArray(et[id]) ? et[id] : null, tg = et && et.tags && et.tags[id], td = et && et.timeDays && et.timeDays[id];
-  if (!ts || !Array.isArray(tg)) return true;
+  if (!ts || !Array.isArray(tg)) return "";
   const hit = ts.map((t, i) => i).filter((i) => ts[i] === tm && (!Array.isArray(td) || td[i] == null || td[i] === n));
-  return !hit.length || hit.some((i) => !tg[i] || tg[i] === "NXS");
+  return !hit.length || hit.some((i) => !tg[i] || tg[i] === "NXS") ? "" : String(tg[hit[0]]);
 }
-const evOn = (cal, day) => ((cal && cal.events) || []).filter((e) => e.start <= day && day <= e.end).map((e) => { const n = Math.round((Date.parse(day) - Date.parse(e.start)) / 86400000) + 1; return { e, n, times: ((e.times && e.times[n]) || []).filter((tm) => evMain(cal.et, e.id, n, tm)), fight: (e.fightDays || []).includes(n) }; });
+const evOn = (cal, day) => ((cal && cal.events) || []).filter((e) => e.start <= day && day <= e.end).map((e) => { const n = Math.round((Date.parse(day) - Date.parse(e.start)) / 86400000) + 1; return { e, n, times: (e.times && e.times[n]) || [], tag: (tm) => evTag(cal.et, e.id, n, tm), fight: (e.fightDays || []).includes(n) }; });
 function evDayText(cal, day, lang, label) {
   const on = evOn(cal, day), L = ["**" + EV_DOW[new Date(day + "T00:00:00Z").getUTCDay()] + " " + day + "**" + (label ? " — " + label : "")];
   const timed = on.filter((x) => x.times.length), rest = on.filter((x) => !x.times.length), dn = (x) => (x.e.days > 1 ? " (day " + x.n + " of " + x.e.days + ")" : "");
-  timed.sort((a, b) => a.times[0].localeCompare(b.times[0])).forEach((x) => L.push("⏰ " + evName(x.e, lang) + dn(x) + " — **" + x.times.join(" · ") + " UTC**"));
+  timed.sort((a, b) => a.times[0].localeCompare(b.times[0])).forEach((x) => L.push("⏰ " + evName(x.e, lang) + dn(x) + " — **" + x.times.map((tm) => tm + (x.tag(tm) ? " (" + x.tag(tm) + ")" : "")).join(" · ") + " UTC**"));
   rest.filter((x) => x.fight && x.e.days > 1 && (x.e.fightDays || []).length < x.e.days).forEach((x) => L.push("⚔️ " + evName(x.e, lang) + dn(x) + " — battle day"));
   const starts = rest.filter((x) => x.n === 1), ends = on.filter((x) => x.n === x.e.days && x.e.days > 1), run = rest.filter((x) => x.n > 1 && x.n < x.e.days);
   if (starts.length) L.push("▶️ Starts: " + starts.map((x) => evName(x.e, lang) + (x.e.days > 1 ? " (" + x.e.days + " days)" : "")).join(", "));
@@ -3232,7 +3233,7 @@ function evSoon(cal, now) {   // the set times that start within the next 65 min
   const t0 = Math.floor(now / 86400000) * 86400000, by = new Map();
   for (const d of [t0, t0 + 86400000]) for (const x of evOn(cal, evIso(d))) for (const tm of EV_QUIET.includes(x.e.id) ? [] : x.times) { const m = /^(\d\d):(\d\d)$/.exec(tm); if (!m) continue;
     const at = d + (+m[1] * 60 + +m[2]) * 60000; if (at - now <= 0 || at - now > 65 * 60000) continue;
-    const key = evIso(d) + " " + tm; if (!by.has(key)) by.set(key, { key, at, time: tm, ids: [], names: [] }); const g = by.get(key); if (!g.ids.includes(x.e.id)) { g.ids.push(x.e.id); g.names.push(evName(x.e, "en")); } }
+    const key = evIso(d) + " " + tm; if (!by.has(key)) by.set(key, { key, at, time: tm, ids: [], names: [] }); const g = by.get(key); if (!g.ids.includes(x.e.id)) { g.ids.push(x.e.id); g.names.push(evName(x.e, "en") + (x.tag(tm) ? " (" + x.tag(tm) + ")" : "")); } }
   return [...by.values()].sort((a, b) => a.at - b.at);
 }
 async function evCal() { try { const c = JSON.parse(await getText("data/calendar.json")); if (!c || !Array.isArray(c.events)) return null; try { c.et = JSON.parse(await getText("data/event-times.json")); } catch (e) {} return c; } catch (e) { return null; } }

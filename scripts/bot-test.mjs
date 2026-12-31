@@ -245,8 +245,12 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
   r = await ks(cmd(ADMIN, "list")); ok(/Unknown command/.test(text(r)), "the kingdom bot knows none of the alliance's commands", r);
   r = await send(kc(A, "transfer", "list")); ok(!/Transfer batch/.test(text(r)), "… and the alliance's bot none of the kingdom's", r);
 }
-// 📅 a time tagged only for the second alliance is not announced (the tags come from event-times.json)
-{ const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), i = src.indexOf("function evMain("), evMain = new Function(src.slice(i, src.indexOf("\n}", i) + 2) + "; return evMain;")();
+// 📅 a time that is only the second alliance's is marked (the tags come from event-times.json)
+{ const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), cut2 = (a, b) => src.slice(src.indexOf(a), src.indexOf(b));
+  const { evTag, evText, evSoon } = new Function(cut2("const EV_DOW = ", "async function evCal()") + "; return { evTag, evText, evSoon };")();
   const et = { "viking-vengeance": ["13:00", "19:00", "22:00", "22:00"], tags: { "viking-vengeance": ["NXS", "nxs", "nxs", "NXS"] }, timeDays: { "viking-vengeance": [1, 3, 1, 3] }, "bear-hunt": ["12:00"] };
-  ok(evMain(et, "viking-vengeance", 3, "19:00") === false && evMain(et, "viking-vengeance", 3, "22:00") === true && evMain(et, "viking-vengeance", 1, "13:00") === true && evMain(et, "viking-vengeance", 1, "22:00") === false && evMain(et, "bear-hunt", 1, "12:00") === true && evMain(null, "x", 1, "10:00") === true, "events: the second alliance's own times are left out, NXS and untagged times stay"); }
+  ok(evTag(et, "viking-vengeance", 3, "19:00") === "nxs" && evTag(et, "viking-vengeance", 3, "22:00") === "" && evTag(et, "viking-vengeance", 1, "13:00") === "" && evTag(et, "viking-vengeance", 1, "22:00") === "nxs" && evTag(et, "bear-hunt", 1, "12:00") === "" && evTag(null, "x", 1, "10:00") === "", "events: which times are only the second alliance's");
+  const cal = { et, events: [{ id: "viking-vengeance", name: { en: "Viking Vengeance" }, emoji: "", start: "2026-12-29", end: "2026-12-31", days: 3, fightDays: [3], times: { 3: ["19:00", "22:00"] } }] }, now = Date.parse("2026-12-31T18:01:00Z");
+  const day = evText(cal, 1, "en", now), soon = evSoon(cal, now);
+  ok(/19:00 \(nxs\) · 22:00 UTC/.test(day) && soon.length === 1 && /Viking Vengeance \(nxs\)$/.test(soon[0].names[0]) && !/\(nxs\)/.test(evSoon(cal, Date.parse("2026-12-31T21:01:00Z"))[0].names[0]), "events: the day list and the hour-before line mark nxs, NXS has no mark", { day, soon }); }
 process.exit(fail);
