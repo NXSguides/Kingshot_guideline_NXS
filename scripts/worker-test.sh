@@ -6,7 +6,7 @@ cd "$(dirname "$0")/../worker"
 PORT=${PORT:-8787}
 BOTKEY=$(mktemp)   # 🤖 a throw-away key pair for the Discord bot test (the real public key is a Cloudflare secret)
 BOTPUB=$(node -e 'const c=require("crypto"),k=c.generateKeyPairSync("ed25519");require("fs").writeFileSync(process.argv[1],k.privateKey.export({type:"pkcs8",format:"pem"}));process.stdout.write(k.publicKey.export({type:"spki",format:"der"}).subarray(-32).toString("hex"))' "$BOTKEY")
-printf 'DISCORD_CLIENT_SECRET=test-only\nOFFICER_PASSWORD=test-pw\nVAPID_PRIVATE=\nDISCORD_BOT_PUBLIC_KEY=%s\n' "$BOTPUB" > .dev.vars   # dummy secrets for the local run only (file is git-ignored)
+printf 'DISCORD_CLIENT_SECRET=test-only\nOFFICER_PASSWORD=test-pw\nVAPID_PRIVATE=\nDISCORD_BOT_PUBLIC_KEY=%s\nKINGDOM_BOT_PUBLIC_KEY=%s\n' "$BOTPUB" "$BOTPUB" > .dev.vars   # dummy secrets for the local run only (file is git-ignored)
 pkill -f workerd 2>/dev/null && sleep 2 || true; rm -rf .wrangler/state 2>/dev/null || { sleep 2; rm -rf .wrangler/state 2>/dev/null || true; }   # every run starts empty: what an earlier local run stored (cases, rate limits) would change the answers
 npx --yes wrangler@4 dev --local --port "$PORT" --ip 127.0.0.1 >/tmp/wrangler-dev.log 2>&1 &
 WP=$!

@@ -70,7 +70,7 @@ const json = (obj, status = 200) => Response.json(obj, { status, headers: cors }
 export default {
   /* ⏱️ one timed job (Cloudflare cron, wrangler.jsonc): every 10 min read who holds each Outpost (GitHub's own 30-min schedule skipped runs
      for 12 h on 2026-12-07). The 🎯 blacklist is still looked up only when an officer presses ↻ Reload. */
-  async scheduled(ev, env, ctx) { ctx.waitUntil(opLiveFetch(env).catch(() => {})); ctx.waitUntil(ghJobs(env).catch(() => {})); ctx.waitUntil(botRegister(env).catch(() => {})); ctx.waitUntil(evTick(env).catch(() => {})); if (env.TIMERS) ctx.waitUntil((async () => { await attRescue(env).catch(() => {}); const st = env.TIMERS.get(env.TIMERS.idFromName("all")); await st.attSnap(); await st.boardSnap(); })().catch(() => {})); },
+  async scheduled(ev, env, ctx) { ctx.waitUntil(opLiveFetch(env).catch(() => {})); ctx.waitUntil(ghJobs(env).catch(() => {})); ctx.waitUntil(botRegister(env).catch(() => {})); ctx.waitUntil(kdRegister(env).catch(() => {})); ctx.waitUntil(evTick(env).catch(() => {})); if (env.TIMERS) ctx.waitUntil((async () => { await attRescue(env).catch(() => {}); const st = env.TIMERS.get(env.TIMERS.idFromName("all")); await st.attSnap(); await st.boardSnap(); })().catch(() => {})); },
   async fetch(req, env, ctx) {
     if (req.method === "POST" && env.LIMITS) { try { if (await env.LIMITS.get("rescue-lock")) return json({ error: "maintenance" }, 503); } catch (e) {} }   // 🛟 a few seconds while lost attendance lists are read back (attRescue)
     try { return await handle(req, env, ctx); }
@@ -86,6 +86,7 @@ async function handle(req, env, ctx) {
   {
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
     const path = new URL(req.url).pathname;
+    if (path === "/kdbot") return kdRoute(req, env, ctx);   // 🏛️ the kingdom bot (its own Discord application)
     if (path === "/discord") return botRoute(req, env, ctx);   // 🤖 Discord bot: commands and buttons sent by Discord (signed), GET = is it set up
     if (path === "/jobs-status") { let last = null; try { last = await env.TIMERS.get(env.TIMERS.idFromName("all")).kvGet("gh-jobs"); } catch (e) {} return json({ token: !!env.GH_DISPATCH_TOKEN, last: last || {} }); }   // ⏰ on-time jobs: is the token set, when each job was last started and GitHub's answer (204 = started) — no secret in it
     if (path === "/rescue-status") return json((env.LIMITS && await env.LIMITS.get("rescue-status", "json")) || {});   // 🛟 attRescue result: counts and list titles only
@@ -2746,11 +2747,29 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2027-01-01d";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2027-01-01e";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
 const KD_ST = [["applied", "📝 Applied"], ["review", "🔎 Checking"], ["ok", "✅ Approved"], ["invited", "✉️ Invited"], ["arrived", "🏠 Arrived"], ["no", "⛔ Declined"], ["left", "↩️ Withdrew"]];   // 🏛️ kingdom transfer list (above the command list: it is built at load)
+const KD_CMD_V = "2027-01-01a";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
+const KD_COMMANDS = [
+  { name: "transfer", description: "Kingdom transfer list, by batch", contexts: [0], integration_types: [0], options: [
+    { type: 1, name: "add", description: "Add one applicant (with a player ID the basic data is looked up)", options: [
+      { type: 3, name: "id", description: "Player ID", max_length: 12 }, { type: 3, name: "name", description: "Name (when there is no ID)", max_length: 40 },
+      { type: 3, name: "from", description: "Kingdom they come from, e.g. 2188", max_length: 6 }, { type: 3, name: "joining", description: "Alliance they want to join here", max_length: 12 },
+      { type: 3, name: "note", description: "Note", max_length: 200 }] },
+    { type: 1, name: "paste", description: "Add several at once: player IDs or names, one per line" },
+    { type: 1, name: "list", description: "Show the list", options: [
+      { type: 4, name: "batch", description: "Batch number (empty = the current one)", min_value: 1, max_value: 99 }, { type: 3, name: "status", description: "Only this status", choices: KD_ST.map(([value, name]) => ({ name, value })) },
+      { type: 5, name: "share", description: "Show it to the channel (default: only you)" }] },
+    { type: 1, name: "open", description: "Open one applicant: status, note, look-up", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] },
+    { type: 1, name: "batch", description: "Batches: show them, or start / edit one (dates, invites, passes)", options: [{ type: 4, name: "number", description: "Batch number to start or edit (it becomes the current one)", min_value: 1, max_value: 99 }] }] },
+  { name: "kingdom", description: "Kingdom space: set-up and status", contexts: [0], integration_types: [0], options: [
+    { type: 1, name: "setup", description: "Make this server the kingdom space and choose the role that may use it (admins)", options: [{ type: 8, name: "role", description: "Role that may use the kingdom commands", required: true }] },
+    { type: 1, name: "status", description: "What is set up" },
+    { type: 1, name: "help", description: "What this bot can do" }] },
+];
 const BOT_COMMANDS = [
   { name: "case", description: "Member cases", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "new", description: "Log a new member case", options: [
@@ -2784,20 +2803,6 @@ const BOT_COMMANDS = [
   { name: "where", description: "Where a member is placed in the battle tables (📊 Roster plans)", contexts: [0], integration_types: [0], options: [
     { type: 3, name: "player", description: "Name or ID", required: true, max_length: 60, autocomplete: true }] },
   { name: "help", description: "What this bot can do, in short", contexts: [0], integration_types: [0], options: [{ type: 5, name: "share", description: "Post it in the channel, in English (default: only you see it)" }] },
-  { name: "transfer", description: "Kingdom transfer list, by batch", contexts: [0], integration_types: [0], options: [
-    { type: 1, name: "add", description: "Add one applicant (with a player ID the basic data is looked up)", options: [
-      { type: 3, name: "id", description: "Player ID", max_length: 12 }, { type: 3, name: "name", description: "Name (when there is no ID)", max_length: 40 },
-      { type: 3, name: "from", description: "Kingdom they come from, e.g. 2188", max_length: 6 }, { type: 3, name: "joining", description: "Alliance they want to join here", max_length: 12 },
-      { type: 3, name: "note", description: "Note", max_length: 200 }] },
-    { type: 1, name: "paste", description: "Add several at once: player IDs or names, one per line" },
-    { type: 1, name: "list", description: "Show the list", options: [
-      { type: 4, name: "batch", description: "Batch number (empty = the current one)", min_value: 1, max_value: 99 }, { type: 3, name: "status", description: "Only this status", choices: KD_ST.map(([value, name]) => ({ name, value })) },
-      { type: 5, name: "share", description: "Show it to the channel (default: only you)" }] },
-    { type: 1, name: "open", description: "Open one applicant: status, note, look-up", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] },
-    { type: 1, name: "batch", description: "Batches: show them, or start / edit one (dates, invites, passes)", options: [{ type: 4, name: "number", description: "Batch number to start or edit (it becomes the current one)", min_value: 1, max_value: 99 }] }] },
-  { name: "kingdom", description: "Kingdom space: set-up and status", contexts: [0], integration_types: [0], options: [
-    { type: 1, name: "setup", description: "Make this server the kingdom space and choose the role that may use it (admins)", options: [{ type: 8, name: "role", description: "Role that may use the kingdom commands", required: true }] },
-    { type: 1, name: "status", description: "What is set up" }] },
   { name: "march", description: "Saved march times: who marches how many seconds to which target (ours and theirs)", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "set", description: "Save a march time (the same name and target again replaces it)", options: [
       { type: 3, name: "name", description: "Rally captain", required: true, max_length: 30, autocomplete: true }, { type: 3, name: "seconds", description: "March time — seconds (42) or min:sec (1:05)", required: true, max_length: 8 },
@@ -2830,11 +2835,11 @@ const BOT_COMMANDS = [
     { type: 1, name: "off", description: "Admins: stop the daily event post" }] },
 ];
 const botHex = (h) => new Uint8Array((String(h).match(/../g) || []).map((b) => parseInt(b, 16)));
-async function botVerify(req, env, raw) {
+async function botVerify(req, env, raw, pub = env.DISCORD_BOT_PUBLIC_KEY) {   // pub: the kingdom bot has its own key
   const sig = req.headers.get("X-Signature-Ed25519") || "", ts = req.headers.get("X-Signature-Timestamp") || "";
-  if (!/^[0-9a-f]{128}$/i.test(sig) || !/^\d{1,20}$/.test(ts) || !/^[0-9a-f]{64}$/i.test(env.DISCORD_BOT_PUBLIC_KEY || "")) return false;
+  if (!/^[0-9a-f]{128}$/i.test(sig) || !/^\d{1,20}$/.test(ts) || !/^[0-9a-f]{64}$/i.test(pub || "")) return false;
   try {
-    const key = await crypto.subtle.importKey("raw", botHex(env.DISCORD_BOT_PUBLIC_KEY), { name: "Ed25519" }, false, ["verify"]);
+    const key = await crypto.subtle.importKey("raw", botHex(pub), { name: "Ed25519" }, false, ["verify"]);
     return await crypto.subtle.verify({ name: "Ed25519" }, key, botHex(sig), new TextEncoder().encode(ts + raw));
   } catch (e) { return false; }
 }
@@ -2959,7 +2964,6 @@ async function botRoute(req, env, ctx) {
   const du = (it.member && it.member.user) || it.user || {}, d = it.data || {};
   if (!/^\d{15,21}$/.test(String(du.id || "")) || !env.TIMERS) return botSay("Something is missing on the server side. Nothing was saved.");
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), perms = withSeed(await stub.kvGet("perms"));
-  if (d.name === "transfer" || d.name === "kingdom" || /^kt:/.test(String(d.custom_id || ""))) { try { return await botKingdom(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 🏛️ kingdom space
   if (d.name === "where") { try { return await botWhere(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 📍 who is where
   if (d.name === "rally") { try { return await botRally(it, d, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server."); } }   // ⏱️ rally timing
   if (d.name === "help") return botHelp(it, d, perms, du);   // 🤖 what it can do
@@ -3480,7 +3484,6 @@ const BOT_HELP = {
     "🎯 `/blacklist show` · `find` · `add` · `note` · `remove` — the All Out blacklist",
     "⏱️ `/rally` — who starts first and at which rally countdown the others start",
     "📒 `/march set` · `list` · `remove` · `clear` — saved march times (ours and theirs); `/rally` can pick from them",
-    "🧳 `/transfer add` · `paste` · `list` · `open` · `batch` — the kingdom's transfer list, by batch (kingdom space: `/kingdom setup`, `/kingdom status`)",
     "📋 `/todo` — your board tasks, mentions and open “To decide” lines",
     "", "Admins: `/poll here`, `/events here`, `/events off`",
     "Answers are shown only to you unless you post them. Every command follows your rights on the 👥 officer table. Changes to the blacklist and to event times reach the site in about 2–3 minutes."],
@@ -3494,7 +3497,6 @@ const BOT_HELP = {
     "🎯 `/blacklist show`・`find`・`add`・`note`・`remove` — All Out 黑名單",
     "⏱️ `/rally` — 誰先開集結，其他人在集結倒數到幾分幾秒時開",
     "📒 `/march set`・`list`・`remove`・`clear` — 記住的行軍時間（我方和對方）；`/rally` 可以直接從裡面選人",
-    "🧳 `/transfer add`・`paste`・`list`・`open`・`batch` — 王國的移民名單，分批次（王國空間：`/kingdom setup`、`/kingdom status`）",
     "📋 `/todo` — 留言板上你的任務、提到你的訊息、還沒決定的事項",
     "", "管理員：`/poll here`、`/events here`、`/events off`",
     "回覆預設只有自己看得到，按了貼到頻道才會公開。每個指令都照你在 👥 幹部表上的權限。黑名單和活動時間的更動，大約 2 到 3 分鐘後網站才會跟上。"],
@@ -3505,7 +3507,7 @@ function botHelp(it, d, perms, du) {
   return share ? Response.json({ type: 4, data: { content: txt, allowed_mentions: { parse: [] } } }) : botSay(txt);
 }
 // ───────────────────────── 🏛️ KINGDOM SPACE (2027-01-01) ─────────────────────────
-// Sherry: NAP and transfer matters of the whole kingdom get their own space: same bot, same Worker, but its own data (kv "kd-…"), its own
+// Sherry: NAP and transfer matters of the whole kingdom get their own space: their OWN bot (a second Discord application, address /kdbot), same Worker, its own data (kv "kd-…"), its own
 // rights (a Discord role of the kingdom server, not the 👥 table) and nothing of the officer page. It may borrow a player look-up by ID.
 // 🧳 Transfer list by batch ("上次是第一批 這次第二"): kd-tr = { cur, b: { <n>: { dates, inv, sp, cap, notes, by, at } } }, kd-trl:<n> = [ entry ].
 // Applicants' names stay on the Worker. A reply never names where the look-up comes from.
@@ -3573,6 +3575,7 @@ function kdListText(n, b, list, st) {
 async function botKingdom(it, d, env, ctx, stub, perms, du) {
   const cfg = (await stub.kvGet("kd-cfg")) || {}, lvl = kdMay(it, cfg, perms, du), cid = String(d.custom_id || "");
   const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
+  if ((it.type === 2 || it.type === 4) && d.name !== "transfer" && d.name !== "kingdom") return it.type === 4 ? Response.json({ type: 8, data: { choices: [] } }) : botSay("Unknown command.");   // this bot only has its own two commands
   if (it.type === 4) {   // suggestions while typing: applicants of the current batch
     if (lvl === "none") return Response.json({ type: 8, data: { choices: [] } });
     const m = await kdMeta(stub), list = m.cur ? (await stub.kvGet(kdL(m.cur))) || [] : [], f = (sub.options || []).find((x) => x.focused) || {}, q = String(f.value || "").trim().toLowerCase();
@@ -3586,6 +3589,7 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
       return botSay("✓ This server is now the kingdom space. People with the role <@&" + o.role + "> can use `/transfer` here. The kingdom's data is kept apart from the alliance's officer data.");
     }
     if (lvl === "none") return botSay("This is for people with the kingdom role. Nothing was shown.");
+    if (sub.name === "help") return botSay(KD_HELP.join("\n"));
     const use = (await stub.kvGet("kd-use")) || {}, m = await kdMeta(stub);
     return botSay(["🏛️ **Kingdom space**", cfg.g ? (String(it.guild_id || "") === cfg.g ? "This server is the kingdom space." : "The kingdom space is another server.") + " Role: <@&" + cfg.role + ">" : "Not set up yet: an admin runs `/kingdom setup` in the kingdom server.",
       "Transfer batch now: " + (m.cur || "none") + " · batches kept: " + (Object.keys(m.b).length || 0), "Player look-ups today: " + (use.day === botDay(Date.now()) ? use.n : 0) + " / " + KD_DAY + " · own look-up key: " + (env.KINGDOM_LOOKUP_KEY ? "yes" : "no (the alliance's key is used)")].join("\n"));
@@ -3671,6 +3675,37 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
     }
   }
   return botSay("Unknown command.");
+}
+
+const KD_HELP = ["🏛️ **Kingdom bot — what it can do**", "🧳 `/transfer batch` — the batches; with `number:` start or edit one (dates, invites left, Transfer Power Cap, notes about passes and rules)", "🧳 `/transfer add` — add one applicant; with a player ID the name, kingdom, alliance, Town Center level and power are filled in",
+  "🧳 `/transfer paste` — add several at once, one per line: a player ID (text after it becomes the note) or a name", "🧳 `/transfer list` — the list by status; `status:` shows one status, `batch:` an older batch, `share:` shows it to the channel",
+  "🧳 `/transfer open` — one applicant: change the status, edit, look up again, post in the channel, remove", "🏛️ `/kingdom status` — what is set up · `/kingdom setup` — choose this server and the role (admins)", "Answers are shown only to you unless you choose to share them."];
+async function kdRegister(env) {   // the kingdom bot's own command list, at its own Discord application
+  if (!env.KINGDOM_BOT_TOKEN || !env.TIMERS) return;
+  const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), cur = await stub.kvGet("kd-cmd");
+  if (cur && cur.v === KD_CMD_V && (cur.ok || Date.now() - cur.at < 3600000)) return;
+  let app = ""; try { app = atob(String(env.KINGDOM_BOT_TOKEN).split(".")[0].replace(/-/g, "+").replace(/_/g, "/")); } catch (e) {}
+  let status = 0, why = "";
+  if (/^\d{15,21}$/.test(app)) { try { const r = await fetch("https://discord.com/api/v10/applications/" + app + "/commands", { method: "PUT", headers: { Authorization: "Bot " + env.KINGDOM_BOT_TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(KD_COMMANDS) }); status = r.status; if (!r.ok) why = (await r.text()).slice(0, 400); } catch (e) { why = "no answer from Discord"; } }
+  else why = "the bot token does not look like a Discord bot token";
+  await stub.kvSet("kd-cmd", { v: KD_CMD_V, ok: status >= 200 && status < 300, status, at: Date.now(), ...(why ? { why } : {}) });
+}
+async function kdRoute(req, env, ctx) {   // 🏛️ POST = what Discord sends for the kingdom bot (signed with ITS key), GET = is it set up (no secret in the answer)
+  if (req.method === "GET") {
+    let cmd = null; const rd = async () => { try { cmd = env.TIMERS ? await env.TIMERS.get(env.TIMERS.idFromName("all")).kvGet("kd-cmd") : null; } catch (e) {} };
+    await rd(); if (env.KINGDOM_BOT_TOKEN && !(cmd && cmd.v === KD_CMD_V)) { try { await kdRegister(env); } catch (e) {} await rd(); }
+    let space = false; try { space = !!((await env.TIMERS.get(env.TIMERS.idFromName("all")).kvGet("kd-cfg")) || {}).g; } catch (e) {}
+    return json({ key: !!env.KINGDOM_BOT_PUBLIC_KEY, token: !!env.KINGDOM_BOT_TOKEN, v: KD_CMD_V, commands: cmd || null, space, lookupKey: !!env.KINGDOM_LOOKUP_KEY });
+  }
+  if (req.method !== "POST") return json({ error: "forbidden" }, 403);
+  const raw = await req.text();
+  if (!(await botVerify(req, env, raw, env.KINGDOM_BOT_PUBLIC_KEY))) return new Response("invalid request signature", { status: 401 });
+  let it; try { it = JSON.parse(raw); } catch (e) { return json({ error: "bad request" }, 400); }
+  if (it.type === 1) return Response.json({ type: 1 });
+  const du = (it.member && it.member.user) || it.user || {}, d = it.data || {};
+  if (!/^\d{15,21}$/.test(String(du.id || "")) || !env.TIMERS) return botSay("Something is missing on the server side. Nothing was saved.");
+  const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), perms = withSeed(await stub.kvGet("perms"));
+  try { return await botKingdom(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); }
 }
 
 async function kvkRoute(stub, user, body, token, perms, env) {
