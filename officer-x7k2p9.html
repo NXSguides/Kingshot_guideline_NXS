@@ -319,6 +319,14 @@
   #pg-cb .cbs .cbs-sec td { background: rgba(86, 156, 214, .30); font-weight: 700; } #pg-cb .cbs .cbs-team td { background: rgba(232, 196, 76, .34); font-weight: 600; } #pg-cb .cbs .cbs-ldr td { font-weight: 700; border-bottom-width: 2px; }
   #pg-cb .cbs td.sel { background-image: linear-gradient(rgba(179, 84, 30, .16), rgba(179, 84, 30, .16)); } #pg-cb .cbs td.cur { box-shadow: inset 0 0 0 2px var(--accent); }
   #pg-cb .cbs td.cbs-auto { font-style: italic; opacity: .8; } #pg-cb .cbs .cbs-free { text-decoration: underline dotted; text-underline-offset: 3px; } #pg-cb .cbs .cbs-lv { font-size: 11px; opacity: .65; font-weight: 400; }
+  .cbs-pick { position: fixed; z-index: 880; width: 250px; display: flex; flex-direction: column; background: var(--panel); color: var(--text); border: 1px solid var(--accent); border-radius: 10px; box-shadow: 0 8px 26px rgba(0,0,0,.3); overflow: hidden; font-size: 14px; }
+  .cbs-pick .cbs-pk-h { display: flex; gap: 4px; padding: 6px; border-bottom: 1px solid var(--rule); } .cbs-pick .cbs-pk-h:has(.cbs-pk-q[hidden]) { justify-content: flex-end; padding: 2px 6px; }
+  .cbs-pick .cbs-pk-q { flex: 1; min-width: 0; height: 32px; font: inherit; font-size: 16px; padding: 0 8px; border: 1px solid var(--rule); border-radius: 8px; background: transparent; color: inherit; }
+  .cbs-pick .cbs-pk-x { flex: none; width: 30px; height: 30px; border: 0; background: transparent; color: inherit; cursor: pointer; border-radius: 6px; font-size: 14px; }
+  .cbs-pick .cbs-pk-l { overflow-y: auto; overscroll-behavior: contain; }
+  .cbs-pick .cbs-pk-l button { display: flex; align-items: center; gap: 6px; width: 100%; padding: 7px 10px; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+  .cbs-pick .cbs-pk-l button:hover, .cbs-pick .cbs-pk-l button.on { background: var(--panel-2); } .cbs-pick .cbs-pk-l bdi { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cbs-pick .cbs-lv { flex: none; font-size: 11.5px; opacity: .7; } .cbs-pick .cbs-pk-w { margin-inline-start: auto; flex: none; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; opacity: .65; }
   #pg-cb .cbs .cbs-in { width: 100%; height: 26px; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; text-align: center; padding: 0; user-select: text; -webkit-user-select: text; }
   #pg-cb .cbs-notes { display: block; margin-top: 12px; font-size: 13px; } #pg-cb .cbs-notes textarea { width: 100%; box-sizing: border-box; margin-top: 4px; font: inherit; }
   #pg-cb .cb-mv { position: sticky; bottom: 10px; z-index: 6; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--accent); background: var(--panel); box-shadow: 0 6px 20px var(--shadow, rgba(0,0,0,.3)); }

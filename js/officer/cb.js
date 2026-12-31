@@ -13,7 +13,7 @@ const $ = (id) => document.getElementById(id), esc = OFFICER.util.esc;
 const FILE = "data/castle-groups-x7k2p9.json", OUR_KID = 2189, LS = "nxs-cb-v1";
 const KINDS = ["inf", "cav", "arc"], SRC = { inf: "infantry", cav: "cavalry", arc: "archer" }, ICON = { inf: "🛡️", cav: "🐎", arc: "🏹" }, EN = { inf: "Inf", cav: "Cav", arc: "Arc" };
 const T = {
-  en: { vCards: "🗂️ Cards", vTable: "📊 Table", shT: "📊 Teams as a table", shHint: "Works like a spreadsheet: click a cell and type. Arrow keys, Tab and Enter move; drag or Shift+arrows select several cells; Ctrl+C / Ctrl+X / Ctrl+V copy, cut and paste — also to and from Excel or Google Sheets; Delete empties; Ctrl+Z undoes. A name we know is linked to that player (the troop level shows next to it); anything else stays as typed.", sec: "Section", team: "Team", ldrRow: "Leader", notes: "Guidelines (shown under the table)", autoTip: "Filled in automatically by troop level. Typing in this column makes the list yours.", freeTip: "Typed text: not one of the players on our lists.", restPick: "Click a cell first, then a name here to put that player into it.", title: "🏰 Castle Battle groups", intro: "Everyone sorted by troop level, and split into groups under the leaders you pick. The level is the highest of a player's three troop types, as fetched.",
+  en: { pkQ: "Search a name…", pkNone: "No one found", vCards: "🗂️ Cards", vTable: "📊 Table", shT: "📊 Teams as a table", shHint: "Works like a spreadsheet: click a cell and type. Arrow keys, Tab and Enter move; drag or Shift+arrows select several cells; Ctrl+C / Ctrl+X / Ctrl+V copy, cut and paste — also to and from Excel or Google Sheets; Delete empties; Ctrl+Z undoes. A name we know is linked to that player (the troop level shows next to it); anything else stays as typed.", sec: "Section", team: "Team", ldrRow: "Leader", notes: "Guidelines (shown under the table)", autoTip: "Filled in automatically by troop level. Typing in this column makes the list yours.", freeTip: "Typed text: not one of the players on our lists.", restPick: "Click a cell first, then a name here to put that player into it.", title: "🏰 Castle Battle groups", intro: "Everyone sorted by troop level, and split into groups under the leaders you pick. The level is the highest of a player's three troop types, as fetched.",
     own: "Our kingdom's Castle Battle", kvk: "KvK Castle Battle", ownN: "{a} members: {n} players. Switch NXS | nxs at the top for the other alliance.", kvkN: "Our two alliances + the kingdom's top players from 🔭 Scout: {n} players.", noScout: "The 🔭 Scout file has no kingdom #2189 yet, so only our two alliances are listed.",
     byT: "📋 By troop level", atk: "⚔️ Attack", def: "🛡️ Garrison", atkTip: "Infantry first, then archers", defTip: "Infantry first, then cavalry", same: "all three the same", none: "No troop level fetched",
     grT: "👥 Groups", grNote: "Groups fill from the top one down: each takes the levels ticked, best sorted first, until it is full. Whoever is left goes to the next group. Tap a name to move that player by hand.",
@@ -22,7 +22,7 @@ const T = {
     mvT: "Move {n} to:", mvAuto: "↩ back to automatic", mvOut: "🚫 not coming", mvX: "✕", pinned: "put here by hand",
     saving: "Saving…", saved: "Saved ✓", errAuth: "⚠️ Not saved: your login cannot save. Log in again.", errNet: "⚠️ Not saved: no connection. It is kept on this device and saved at the next change.", ro: "👁️ View only: you can look, not change.", locked: "🔒 Officer data is locked. Log in first.",
     planT: "📋 Plan", planN: "Plan {n}", planPh: "Name this plan", planNew: "＋ New plan", planDup: "⧉ Copy this plan", planDel: "🗑 Delete plan", tsv: "📊 Copy as a table (Google Sheets)", csv: "⬇️ CSV", hd: "Castle Battle groups", ldr: "leader", lv: { inf: "Infantry", cav: "Cavalry", arc: "Archers" } },
-  zh: { vCards: "🗂️ 卡片", vTable: "📊 表格", shT: "📊 分隊表格", shHint: "跟試算表一樣用：點一格直接打字。方向鍵、Tab、Enter 移動；拖曳或 Shift+方向鍵選多格；Ctrl+C／Ctrl+X／Ctrl+V 複製、剪下、貼上，也可以跟 Excel 或 Google 試算表互相貼；Delete 清空；Ctrl+Z 復原。認得的名字會連到那位玩家（旁邊顯示兵種等級），其他的照你打的字留著。", sec: "區塊", team: "隊伍", ldrRow: "隊長", notes: "規則說明（顯示在表格下方）", autoTip: "照兵種等級自動填的。在這一欄打字後，這一欄就照你排的。", freeTip: "手打的文字：不是我們名單上的玩家。", restPick: "先點一格，再點這裡的名字，就會把那個人放進去。", title: "🏰 城堡戰分組", intro: "把大家照兵種等級排好，再分到你選的隊長底下。等級取每個人三個兵種裡最高的那個，照抓到的資料。",
+  zh: { pkQ: "搜尋名字…", pkNone: "找不到", vCards: "🗂️ 卡片", vTable: "📊 表格", shT: "📊 分隊表格", shHint: "跟試算表一樣用：點一格直接打字。方向鍵、Tab、Enter 移動；拖曳或 Shift+方向鍵選多格；Ctrl+C／Ctrl+X／Ctrl+V 複製、剪下、貼上，也可以跟 Excel 或 Google 試算表互相貼；Delete 清空；Ctrl+Z 復原。認得的名字會連到那位玩家（旁邊顯示兵種等級），其他的照你打的字留著。", sec: "區塊", team: "隊伍", ldrRow: "隊長", notes: "規則說明（顯示在表格下方）", autoTip: "照兵種等級自動填的。在這一欄打字後，這一欄就照你排的。", freeTip: "手打的文字：不是我們名單上的玩家。", restPick: "先點一格，再點這裡的名字，就會把那個人放進去。", title: "🏰 城堡戰分組", intro: "把大家照兵種等級排好，再分到你選的隊長底下。等級取每個人三個兵種裡最高的那個，照抓到的資料。",
     own: "我們王國的城堡戰", kvk: "KvK 城堡戰", ownN: "{a} 的成員：{n} 人。另一個聯盟用最上面的 NXS | nxs 切換。", kvkN: "我們兩個聯盟＋🔭 偵察抓到的王國前段玩家：{n} 人。", noScout: "🔭 偵察檔裡還沒有 #2189 王國，所以只列我們兩個聯盟。",
     byT: "📋 照兵種等級", atk: "⚔️ 攻擊", def: "🛡️ 駐防", atkTip: "先看步兵，再看弓兵", defTip: "先看步兵，再看騎兵", same: "三種都一樣", none: "沒抓到兵種等級",
     grT: "👥 分組", grNote: "由上到下依序填：每組拿它勾的等級，排前面的先進，滿了為止；剩下的人給下一組。點名字可以手動把人移到別組。",
@@ -31,7 +31,7 @@ const T = {
     mvT: "把 {n} 移到：", mvAuto: "↩ 回到自動分配", mvOut: "🚫 不參加", mvX: "✕", pinned: "手動放的",
     saving: "儲存中…", saved: "已儲存 ✓", errAuth: "⚠️ 沒存到：你的登入不能儲存，請重新登入。", errNet: "⚠️ 沒存到：連不上。先留在這台裝置，下次改動時再存。", ro: "👁️ 只能看，不能改。", locked: "🔒 幹部資料還沒解鎖，請先登入。",
     planT: "📋 計畫", planN: "計畫 {n}", planPh: "幫這個計畫取名", planNew: "＋ 新計畫", planDup: "⧉ 複製這個計畫", planDel: "🗑 刪除計畫", tsv: "📊 複製成表格（Google 試算表）", csv: "⬇️ CSV", hd: "Castle Battle groups", ldr: "leader", lv: { inf: "步兵", cav: "騎兵", arc: "弓兵" } },
-  pt: { vCards: "🗂️ Cartões", vTable: "📊 Tabela", shT: "📊 Equipes em tabela", shHint: "Funciona como uma planilha: clique em uma célula e digite. Setas, Tab e Enter movem; arraste ou use Shift+setas para selecionar várias células; Ctrl+C / Ctrl+X / Ctrl+V copiam, recortam e colam — também de e para o Excel ou o Google Sheets; Delete limpa; Ctrl+Z desfaz. Um nome que conhecemos fica ligado ao jogador (o nível de tropa aparece ao lado); o resto fica como foi digitado.", sec: "Seção", team: "Equipe", ldrRow: "Líder", notes: "Orientações (aparecem abaixo da tabela)", autoTip: "Preenchido automaticamente pelo nível de tropa. Ao digitar nesta coluna, a lista passa a ser a sua.", freeTip: "Texto digitado: não é um jogador das nossas listas.", restPick: "Clique primeiro em uma célula e depois em um nome aqui para colocar o jogador nela.", title: "🏰 Grupos da Batalha do Castelo", intro: "Todos ordenados pelo nível das tropas e divididos em grupos sob os líderes escolhidos. O nível é o mais alto dos três tipos de tropa do jogador, como foi buscado.",
+  pt: { pkQ: "Buscar um nome…", pkNone: "Ninguém encontrado", vCards: "🗂️ Cartões", vTable: "📊 Tabela", shT: "📊 Equipes em tabela", shHint: "Funciona como uma planilha: clique em uma célula e digite. Setas, Tab e Enter movem; arraste ou use Shift+setas para selecionar várias células; Ctrl+C / Ctrl+X / Ctrl+V copiam, recortam e colam — também de e para o Excel ou o Google Sheets; Delete limpa; Ctrl+Z desfaz. Um nome que conhecemos fica ligado ao jogador (o nível de tropa aparece ao lado); o resto fica como foi digitado.", sec: "Seção", team: "Equipe", ldrRow: "Líder", notes: "Orientações (aparecem abaixo da tabela)", autoTip: "Preenchido automaticamente pelo nível de tropa. Ao digitar nesta coluna, a lista passa a ser a sua.", freeTip: "Texto digitado: não é um jogador das nossas listas.", restPick: "Clique primeiro em uma célula e depois em um nome aqui para colocar o jogador nela.", title: "🏰 Grupos da Batalha do Castelo", intro: "Todos ordenados pelo nível das tropas e divididos em grupos sob os líderes escolhidos. O nível é o mais alto dos três tipos de tropa do jogador, como foi buscado.",
     own: "Batalha do Castelo do nosso reino", kvk: "Batalha do Castelo do KvK", ownN: "Membros de {a}: {n} jogadores. Troque NXS | nxs no topo para a outra aliança.", kvkN: "As nossas duas alianças + os melhores do reino no 🔭 Scout: {n} jogadores.", noScout: "O arquivo do 🔭 Scout ainda não tem o reino #2189, então só aparecem as nossas duas alianças.",
     byT: "📋 Por nível de tropa", atk: "⚔️ Ataque", def: "🛡️ Guarnição", atkTip: "Infantaria primeiro, depois arqueiros", defTip: "Infantaria primeiro, depois cavalaria", same: "os três iguais", none: "Nível de tropa não buscado",
     grT: "👥 Grupos", grNote: "Os grupos enchem de cima para baixo: cada um pega os níveis marcados, os primeiros da ordem antes, até encher. Quem sobra vai para o grupo seguinte. Toque num nome para mover o jogador à mão.",
@@ -40,7 +40,7 @@ const T = {
     mvT: "Mover {n} para:", mvAuto: "↩ voltar ao automático", mvOut: "🚫 não vem", mvX: "✕", pinned: "posto à mão",
     saving: "Salvando…", saved: "Salvo ✓", errAuth: "⚠️ Não salvo: o seu login não pode salvar. Entre de novo.", errNet: "⚠️ Não salvo: sem conexão. Fica neste aparelho e é salvo na próxima mudança.", ro: "👁️ Só leitura: você pode ver, não mudar.", locked: "🔒 Os dados dos oficiais estão bloqueados. Entre primeiro.",
     planT: "📋 Plano", planN: "Plano {n}", planPh: "Dê um nome ao plano", planNew: "＋ Novo plano", planDup: "⧉ Copiar este plano", planDel: "🗑 Apagar plano", tsv: "📊 Copiar como tabela (Google Sheets)", csv: "⬇️ CSV", hd: "Castle Battle groups", ldr: "leader", lv: { inf: "Infantaria", cav: "Cavalaria", arc: "Arqueiros" } },
-  ar: { vCards: "🗂️ بطاقات", vTable: "📊 جدول", shT: "📊 الفرق في جدول", shHint: "يعمل مثل جدول البيانات: اضغط خلية واكتب. الأسهم وTab وEnter للتنقل؛ اسحب أو استخدم Shift+الأسهم لتحديد عدة خلايا؛ Ctrl+C / Ctrl+X / Ctrl+V للنسخ والقص واللصق، ومن وإلى Excel أو Google Sheets أيضًا؛ Delete للمسح؛ Ctrl+Z للتراجع. الاسم الذي نعرفه يُربط باللاعب (ويظهر مستوى القوات بجانبه)، وأي شيء آخر يبقى كما كُتب.", sec: "القسم", team: "الفريق", ldrRow: "القائد", notes: "الإرشادات (تظهر تحت الجدول)", autoTip: "مُلئت تلقائيًا حسب مستوى القوات. الكتابة في هذا العمود تجعل القائمة كما ترتّبها أنت.", freeTip: "نص مكتوب: ليس لاعبًا في قوائمنا.", restPick: "اضغط خلية أولًا ثم اسمًا هنا لوضع اللاعب فيها.", title: "🏰 مجموعات معركة القلعة", intro: "الجميع مرتّبون حسب مستوى القوات ومقسّمون إلى مجموعات تحت القادة الذين تختارهم. المستوى هو الأعلى بين أنواع قوات اللاعب الثلاثة كما جُلب.",
+  ar: { pkQ: "ابحث عن اسم…", pkNone: "لا أحد", vCards: "🗂️ بطاقات", vTable: "📊 جدول", shT: "📊 الفرق في جدول", shHint: "يعمل مثل جدول البيانات: اضغط خلية واكتب. الأسهم وTab وEnter للتنقل؛ اسحب أو استخدم Shift+الأسهم لتحديد عدة خلايا؛ Ctrl+C / Ctrl+X / Ctrl+V للنسخ والقص واللصق، ومن وإلى Excel أو Google Sheets أيضًا؛ Delete للمسح؛ Ctrl+Z للتراجع. الاسم الذي نعرفه يُربط باللاعب (ويظهر مستوى القوات بجانبه)، وأي شيء آخر يبقى كما كُتب.", sec: "القسم", team: "الفريق", ldrRow: "القائد", notes: "الإرشادات (تظهر تحت الجدول)", autoTip: "مُلئت تلقائيًا حسب مستوى القوات. الكتابة في هذا العمود تجعل القائمة كما ترتّبها أنت.", freeTip: "نص مكتوب: ليس لاعبًا في قوائمنا.", restPick: "اضغط خلية أولًا ثم اسمًا هنا لوضع اللاعب فيها.", title: "🏰 مجموعات معركة القلعة", intro: "الجميع مرتّبون حسب مستوى القوات ومقسّمون إلى مجموعات تحت القادة الذين تختارهم. المستوى هو الأعلى بين أنواع قوات اللاعب الثلاثة كما جُلب.",
     own: "معركة القلعة في مملكتنا", kvk: "معركة القلعة في KvK", ownN: "أعضاء {a}: {n} لاعبًا. بدّل NXS | nxs في الأعلى للتحالف الآخر.", kvkN: "تحالفانا + أفضل لاعبي المملكة من 🔭 الاستطلاع: {n} لاعبًا.", noScout: "ملف 🔭 الاستطلاع لا يحتوي المملكة #2189 بعد، لذلك يظهر تحالفانا فقط.",
     byT: "📋 حسب مستوى القوات", atk: "⚔️ هجوم", def: "🛡️ حامية", atkTip: "المشاة أولًا ثم الرماة", defTip: "المشاة أولًا ثم الفرسان", same: "الثلاثة متساوية", none: "لم يُجلب مستوى القوات",
     grT: "👥 المجموعات", grNote: "تُملأ المجموعات من الأعلى إلى الأسفل: كل مجموعة تأخذ المستويات المحددة، الأوائل في الترتيب أولًا، حتى تمتلئ. من يبقى يذهب إلى المجموعة التالية. اضغط اسمًا لنقل اللاعب يدويًا.",
@@ -49,7 +49,7 @@ const T = {
     mvT: "انقل {n} إلى:", mvAuto: "↩ عودة إلى التوزيع التلقائي", mvOut: "🚫 لن يحضر", mvX: "✕", pinned: "وُضع يدويًا",
     saving: "جارٍ الحفظ…", saved: "تم الحفظ ✓", errAuth: "⚠️ لم يُحفظ: تسجيل دخولك لا يسمح بالحفظ. سجّل الدخول مجددًا.", errNet: "⚠️ لم يُحفظ: لا اتصال. يبقى على هذا الجهاز ويُحفظ عند التغيير التالي.", ro: "👁️ للعرض فقط: يمكنك المشاهدة لا التعديل.", locked: "🔒 بيانات الضباط مقفلة. سجّل الدخول أولًا.",
     planT: "📋 الخطة", planN: "الخطة {n}", planPh: "سمِّ هذه الخطة", planNew: "＋ خطة جديدة", planDup: "⧉ نسخ هذه الخطة", planDel: "🗑 حذف الخطة", tsv: "📊 نسخ كجدول (Google Sheets)", csv: "⬇️ CSV", hd: "Castle Battle groups", ldr: "leader", lv: { inf: "المشاة", cav: "الفرسان", arc: "الرماة" } },
-  ko: { vCards: "🗂️ 카드", vTable: "📊 표", shT: "📊 팀 표", shHint: "스프레드시트처럼 사용해요: 칸을 누르고 바로 입력. 방향키, Tab, Enter로 이동; 드래그하거나 Shift+방향키로 여러 칸 선택; Ctrl+C / Ctrl+X / Ctrl+V로 복사, 잘라내기, 붙여넣기 — Excel이나 Google 시트와도 주고받을 수 있어요; Delete로 지우기; Ctrl+Z로 되돌리기. 아는 이름은 그 플레이어와 연결되고(옆에 부대 레벨 표시), 나머지는 입력한 그대로 남아요.", sec: "구역", team: "팀", ldrRow: "리더", notes: "안내 (표 아래에 표시)", autoTip: "부대 레벨에 따라 자동으로 채워졌어요. 이 열에 입력하면 직접 정한 명단이 돼요.", freeTip: "입력한 글자: 우리 명단에 없는 플레이어.", restPick: "먼저 칸을 누른 뒤 여기 이름을 누르면 그 칸에 들어가요.", title: "🏰 성 전투 조 편성", intro: "모두를 부대 레벨로 정렬하고, 고른 리더 아래 조로 나눠요. 레벨은 세 병종 중 가장 높은 것을 가져온 그대로 써요.",
+  ko: { pkQ: "이름 검색…", pkNone: "없음", vCards: "🗂️ 카드", vTable: "📊 표", shT: "📊 팀 표", shHint: "스프레드시트처럼 사용해요: 칸을 누르고 바로 입력. 방향키, Tab, Enter로 이동; 드래그하거나 Shift+방향키로 여러 칸 선택; Ctrl+C / Ctrl+X / Ctrl+V로 복사, 잘라내기, 붙여넣기 — Excel이나 Google 시트와도 주고받을 수 있어요; Delete로 지우기; Ctrl+Z로 되돌리기. 아는 이름은 그 플레이어와 연결되고(옆에 부대 레벨 표시), 나머지는 입력한 그대로 남아요.", sec: "구역", team: "팀", ldrRow: "리더", notes: "안내 (표 아래에 표시)", autoTip: "부대 레벨에 따라 자동으로 채워졌어요. 이 열에 입력하면 직접 정한 명단이 돼요.", freeTip: "입력한 글자: 우리 명단에 없는 플레이어.", restPick: "먼저 칸을 누른 뒤 여기 이름을 누르면 그 칸에 들어가요.", title: "🏰 성 전투 조 편성", intro: "모두를 부대 레벨로 정렬하고, 고른 리더 아래 조로 나눠요. 레벨은 세 병종 중 가장 높은 것을 가져온 그대로 써요.",
     own: "우리 왕국의 성 전투", kvk: "KvK 성 전투", ownN: "{a} 멤버: {n}명. 다른 연맹은 위의 NXS | nxs로 바꾸세요.", kvkN: "우리 두 연맹 + 🔭 정찰의 왕국 상위 플레이어: {n}명.", noScout: "🔭 정찰 파일에 #2189 왕국이 아직 없어서 우리 두 연맹만 보여요.",
     byT: "📋 부대 레벨별", atk: "⚔️ 공격", def: "🛡️ 주둔", atkTip: "보병 먼저, 그다음 궁병", defTip: "보병 먼저, 그다음 기병", same: "세 병종 동일", none: "부대 레벨을 못 가져옴",
     grT: "👥 조", grNote: "조는 위에서부터 채워요: 각 조가 체크한 레벨을 정렬 순서대로 받고, 다 차면 멈춰요. 남은 사람은 다음 조로 가요. 이름을 누르면 직접 옮길 수 있어요.",
@@ -144,6 +144,7 @@ function paint() {
   const kindBtns = (cur, attr) => ["atk", "def"].map((k) => `<button type="button" class="btn small${cur === k ? " on" : ""}" ${attr}="${k}" title="${esc(t(k + "Tip"))}"${attr !== "data-view" && !ed ? " disabled" : ""}>${esc(t(k))}</button>`).join("");
   const opts = (cur) => `<option value="">${esc(t("noLeader"))}</option>` + (cur && cur[0] === "~" ? `<option value="${esc(cur)}" selected>${esc(cur.slice(1))}</option>` : "") + all.map((p) => `<option value="${esc(p.id)}"${cur === p.id ? " selected" : ""}>${esc(p.name)}${p.al ? " [" + esc(p.al) + "]" : ""} · ${esc(KINDS.map((k) => lvTxt(p.lv[k])).join("/"))}</option>`).join("");
   const sp = sel && W(sel);
+  const oldG = $("cbs"), keepG = oldG ? [oldG.scrollLeft, oldG.scrollTop] : null, keepW = [window.scrollX, window.scrollY];   // a redraw must not move the page or the table (2026-12-31: every change jumped to the top)
   el.innerHTML = `
     <div class="card"><div class="row cb-modes">${["own", "kvk"].map((m) => `<button type="button" class="btn${mode === m ? " on" : ""}" data-mode="${m}">${esc(t(m))}</button>`).join("")}</div>
       <div class="muted cb-n">${esc(t(mode + "N").replace("{n}", pool.length).replace("{a}", isF() ? "nxs" : "NXS"))}${mode === "kvk" && !hasScout ? " " + esc(t("noScout")) : ""}</div>
@@ -170,7 +171,9 @@ function paint() {
     ${sp && ed && !sheet ? `<div class="cb-mv" id="cb_mv"><b>${esc(t("mvT").replace("{n}", sp.name))}</b> ${P.groups.map((g, i) => `<button type="button" class="btn small" data-to="${i}">${esc(g.name || "#" + (i + 1))}</button>`).join("")}<button type="button" class="btn small" data-to="auto">${esc(t("mvAuto"))}</button><button type="button" class="btn small" data-to="out">${esc(t("mvOut"))}</button><button type="button" class="btn small" data-to="x">${t("mvX")}</button></div>` : ""}`;
   el.classList.toggle("cb-sheet", sheet);
   el.querySelector(".cb-modes").insertAdjacentHTML("beforeend", `<span class="cb-vw">${[[false, "vCards"], [true, "vTable"]].map(([v, k]) => `<button type="button" class="btn small${sheet === v ? " on" : ""}" data-sheet="${v ? 1 : 0}">${esc(t(k))}</button>`).join("")}</span>`);
-  if (sheet) { const old = $("cbs"), sx = old ? [old.scrollLeft, old.scrollTop] : null; $("cb_groups").outerHTML = sheetHtml(P, A, ed); const w = $("cbs"); if (w) { if (sx) { w.scrollLeft = sx[0]; w.scrollTop = sx[1]; } mark(); if (G.focus) { G.focus = false; w.focus({ preventScroll: true }); } } }
+  if (sheet) { $("cb_groups").outerHTML = sheetHtml(P, A, ed); const w = $("cbs"); if (w) { if (keepG) { w.scrollLeft = keepG[0]; w.scrollTop = keepG[1]; } mark(); if (G.focus) { G.focus = false; w.focus({ preventScroll: true }); } } }
+  if (window.scrollX !== keepW[0] || window.scrollY !== keepW[1]) window.scrollTo(keepW[0], keepW[1]);
+  pick();
 }
 
 /* ===== 📊 Table mode (Sherry 2026-12-30: the officers plan such lists in Excel and "need to see it like this to work" — one column per team:
@@ -179,7 +182,7 @@ function paint() {
    from Excel or Google Sheets), Delete, Ctrl+Z. A typed name that matches exactly one player of the list is linked to that player; anything else
    stays as text ("~" + text). Typing in a column that was filled automatically first turns what it shows into a hand-made list (man: 1, take emptied). ===== */
 let sheet = (() => { try { const v = localStorage.getItem(LS + "-sheet"); return v != null ? v === "1" : window.innerWidth >= 900; } catch (e) { return false; } })();
-const G = { r: 3, c: 0, r2: 3, c2: 0, edit: null, drag: false, focus: false, undo: [] }, HEAD = 3;   // rows 0–2 = section, team, leader
+const G = { r: 3, c: 0, r2: 3, c2: 0, edit: null, drag: false, focus: false, undo: [], pick: false, q: "", end: null }, HEAD = 3;   // rows 0–2 = section, team, leader
 const norm = (x) => String(x || "").normalize("NFKC").toLowerCase().replace(/[\s\u200b-\u200f\u3000]+/g, "");
 function resolve(txt) {
   const raw = String(txt || "").replace(/[\r\n\t]+/g, " ").trim(); if (!raw) return "";
@@ -196,7 +199,7 @@ function sheetHtml(P, A, ed) {
   let h = `<div class="card" id="cb_groups"><h2>${esc(t("shT"))}</h2><div class="muted cb-note">${esc(t("shHint"))}</div>
     <div class="cbs-wrap" id="cbs" tabindex="0"><table class="cbs"><thead><tr><th></th>${Array.from({ length: nC }, (_, c) => `<th>${String.fromCharCode(65 + c % 26)}</th>`).join("")}</tr></thead><tbody>`;
   for (let r = 0; r < nR; r++) h += `<tr class="${cls[r] || ""}"><th>${r < HEAD ? esc(lab[r]) : r - HEAD + 1}</th>${Array.from({ length: nC }, (_, c) => `<td data-r="${r}" data-c="${c}"${r >= HEAD && auto(c) && A.res[c][r - HEAD] && !A.pins.has(A.res[c][r - HEAD].id) ? ` class="cbs-auto" title="${esc(t("autoTip"))}"` : ""}>${cell(r, c)}</td>`).join("")}</tr>`;
-  h += `</tbody></table></div><datalist id="cbs_dl">${poolNow().map((p) => `<option value="${esc(cellTxt(p))}">`).join("")}</datalist>
+  h += `</tbody></table></div>
     <label class="cbs-notes"><span class="muted">${esc(t("notes"))}</span><textarea class="inp" id="cb_notes" rows="4"${ed ? "" : " disabled"}>${esc(P.notes || "")}</textarea></label>
     <div class="row" style="margin-top:10px">${P.groups.length ? `<button type="button" class="btn" id="cb_tsv">${esc(t("tsv"))}</button><button type="button" class="btn" id="cb_csv">${esc(t("csv"))}</button><button type="button" class="btn" id="cb_copyall">${esc(t("copyAll"))}</button>` : ""}</div>
     ${P.groups.length ? `<div class="cb-g cb-rest"><div class="cb-gh"><b>${esc(t("rest"))}</b> <span class="muted">${A.rest.length}</span>${ed ? ` <span class="muted" style="font-size:12.5px">${esc(t("restPick"))}</span>` : ""}</div><div class="cb-gl">${listHtml(A.rest)}</div></div>` : ""}
@@ -207,7 +210,7 @@ const tdAt = (r, c) => { const w = $("cbs"); return w && w.querySelector(`td[dat
 const box4 = () => [Math.min(G.r, G.r2), Math.max(G.r, G.r2), Math.min(G.c, G.c2), Math.max(G.c, G.c2)];
 function mark() { const w = $("cbs"); if (!w) return; const [r0, r1, c0, c1] = box4();
   w.querySelectorAll("td").forEach((td) => { const r = +td.dataset.r, c = +td.dataset.c; td.classList.toggle("sel", r >= r0 && r <= r1 && c >= c0 && c <= c1); td.classList.toggle("cur", r === G.r && c === G.c); }); }
-function go(r, c, keep) { const w = $("cbs"); if (!w) return; const rows = w.querySelectorAll("tbody tr").length, cols = w.querySelectorAll("thead th").length - 1;
+function go(r, c, keep) { const w = $("cbs"); if (!w) return; setTimeout(pick, 0); const rows = w.querySelectorAll("tbody tr").length, cols = w.querySelectorAll("thead th").length - 1;
   r = Math.max(0, Math.min(rows - 1, r)); c = Math.max(0, Math.min(cols - 1, c));
   if (keep) { G.r2 = r; G.c2 = c; } else { G.r = G.r2 = r; G.c = G.c2 = c; } mark(); const td = tdAt(keep ? G.r2 : G.r, keep ? G.c2 : G.c); if (td && td.scrollIntoView) td.scrollIntoView({ block: "nearest", inline: "nearest" }); }
 const valAt = (r, c) => { const P = plan(), g = P.groups[c]; if (!g) return ""; if (r === 0) return g.sec || ""; if (r === 1) return g.name || ""; if (r === 2) return cellTxt(W(g.leader)); return cellTxt(assign().res[c][r - HEAD]); };
@@ -219,9 +222,9 @@ function apply(ch) {
   const cols = new Map(), col = (c) => { if (!cols.has(c)) { const g = P.groups[c]; if (!g.man) { g.pins = (A.res[c] || []).map((p) => p.id); g.take = []; g.man = 1; } cols.set(c, (g.pins || []).slice()); } return cols.get(c); };
   const detach = (id) => { if (!id || id[0] === "~") return; P.out = P.out.filter((y) => y !== id);
     P.groups.forEach((x, i) => { if (x.leader === id) x.leader = ""; if (cols.has(i)) { const a = cols.get(i); for (let k = 0; k < a.length; k++) if (a[k] === id) a[k] = ""; } else if ((x.pins || []).includes(id)) x.pins = x.pins.filter((y) => y !== id); }); };
-  for (const { r, c, v } of ch) { const g = P.groups[c]; if (!g) continue; const txt = String(v ?? "").replace(/[\r\n\t]+/g, " ").trim();
+  for (const { r, c, v, id: pid } of ch) { const g = P.groups[c]; if (!g) continue; const txt = String(v ?? "").replace(/[\r\n\t]+/g, " ").trim();
     if (r === 0) g.sec = txt.slice(0, 40); else if (r === 1) g.name = txt.slice(0, 40);
-    else { const id = resolve(txt); if (r === 2) { detach(id); g.leader = id; } else { const a = col(c), k = r - HEAD; detach(id); while (a.length <= k) a.push(""); a[k] = id; } } }
+    else { const id = pid || resolve(txt); if (r === 2) { detach(id); g.leader = id; } else { const a = col(c), k = r - HEAD; detach(id); while (a.length <= k) a.push(""); a[k] = id; } } }
   cols.forEach((a, c) => { P.groups[c].pins = a.filter(Boolean); });
   while (P.groups.length) { const g = P.groups[P.groups.length - 1]; if (g.sec || g.name || g.leader || (g.pins || []).length || (g.take || []).length) break; P.groups.pop(); }   // empty columns at the end go away again
   G.focus = true; changed();
@@ -229,12 +232,43 @@ function apply(ch) {
 function undo() { const s0 = G.undo.pop(); if (!s0 || !canEdit()) return; const B = box(), i = B.plans.findIndex((p) => p.id === B.cur); if (i < 0) return; B.plans[i] = JSON.parse(s0); G.focus = true; changed(); }
 function edit(first) {
   if (!canEdit() || G.edit) return; const td = tdAt(G.r, G.c); if (!td) return; const r = G.r, c = G.c, old = valAt(r, c);
-  td.innerHTML = `<input class="cbs-in" ${r >= 2 ? 'list="cbs_dl"' : ""} autocomplete="off" dir="auto">`; const inp = td.firstChild; inp.value = first != null ? first : old; G.edit = inp; inp.focus(); if (first == null) inp.select();
-  let done = false; const end = (save, dr, dc) => { if (done) return; done = true; G.edit = null; const v = inp.value;
+  td.innerHTML = `<input class="cbs-in" autocomplete="off" dir="auto">`; const inp = td.firstChild; inp.value = first != null ? first : old; G.edit = inp; inp.focus(); if (first == null) inp.select();
+  if (r >= 2) { G.pick = true; G.q = first != null ? first : ""; pick(); inp.addEventListener("input", () => { G.q = inp.value; pick(); }); }
+  let done = false; const end = (save, dr, dc) => { if (done) return; done = true; G.edit = null; G.end = null; G.q = ""; const v = inp.value;
     if (save && v.trim() !== old.trim()) { if (dr || dc) { G.r = G.r2 = r + (dr || 0); G.c = G.c2 = Math.max(0, c + (dc || 0)); } apply([{ r, c, v }]); }
     else { G.focus = true; paint(); if (dr || dc) go(r + (dr || 0), c + (dc || 0)); } };
   inp.addEventListener("keydown", (e) => { if (e.isComposing) return; if (e.key === "Enter") { e.preventDefault(); end(true, 1, 0); } else if (e.key === "Tab") { e.preventDefault(); end(true, 0, e.shiftKey ? -1 : 1); } else if (e.key === "Escape") { e.preventDefault(); end(false); } e.stopPropagation(); });
-  inp.addEventListener("blur", () => end(true));
+  inp.addEventListener("blur", () => end(true)); G.end = end;
+}
+/* 👤 the people list next to the cell (Sherry 2026-12-31: "click a cell and a people menu pops up next to it, to search instead of scrolling up and down").
+   Shown for the leader row and the name rows after a click on a cell or while typing in one; what is typed in the cell (or in its own search box) filters it.
+   A click on a name puts that player in the cell and moves one row down. Free players first, then the ones already in a team (with the team's name). */
+function pick() {
+  let box = $("cbs_pick"); const td = sheet && G.pick && canEdit() && G.r >= 2 && G.r === G.r2 && G.c === G.c2 ? tdAt(G.r, G.c) : null;
+  if (!td) { if (box) box.remove(); return; }
+  if (!box) { box = document.createElement("div"); box.id = "cbs_pick"; box.className = "cbs-pick"; box.innerHTML = `<div class="cbs-pk-h"><input class="cbs-pk-q" autocomplete="off" dir="auto"><button type="button" class="cbs-pk-x" aria-label="✕">✕</button></div><div class="cbs-pk-l"></div>`; document.body.appendChild(box);
+    box.addEventListener("mousedown", (e) => { if (!e.target.closest(".cbs-pk-q")) e.preventDefault(); });   // keeps the cell being typed in open
+    box.addEventListener("input", (e) => { if (e.target.classList.contains("cbs-pk-q")) { G.q = e.target.value; pickList(box); } });
+    box.addEventListener("keydown", (e) => { if (e.key === "Escape") { G.pick = false; pick(); const w = $("cbs"); if (w) w.focus({ preventScroll: true }); } else if (e.key === "Enter" && e.target.classList.contains("cbs-pk-q")) { const b = box.querySelector("[data-pk]"); if (b) b.click(); } e.stopPropagation(); });
+    box.addEventListener("click", (e) => { if (e.target.closest(".cbs-pk-x")) { G.pick = false; return pick(); } const b = e.target.closest("[data-pk]"); if (!b) return;
+      const r = G.r, c = G.c, id = b.dataset.pk, refocus = document.activeElement === box.querySelector(".cbs-pk-q");
+      if (G.edit) { const inp = G.edit; inp.value = valAt(r, c); G.end && G.end(false); }
+      G.q = ""; G.r = G.r2 = r + 1; G.c = G.c2 = c; apply([{ r, c, v: cellTxt(W(id)), id }]);
+      if (refocus) { const q = $("cbs_pick") && $("cbs_pick").querySelector(".cbs-pk-q"); if (q) { q.value = ""; q.focus({ preventScroll: true }); } } }); }
+  const q = box.querySelector(".cbs-pk-q"); q.placeholder = t("pkQ"); if (document.activeElement !== q) q.value = G.edit ? "" : G.q; q.hidden = !!G.edit;
+  pickList(box);
+  const R = td.getBoundingClientRect(), w = 250, h = Math.min(340, innerHeight - 16), rtl = document.dir === "rtl";
+  let x = rtl ? R.left - w - 6 : R.right + 6; if (x + w > innerWidth - 6) x = R.left - w - 6; if (x < 6) x = Math.max(6, Math.min(innerWidth - w - 6, R.left));
+  let y = Math.max(8, Math.min(innerHeight - h - 8, R.top)); if (x < R.right && x + w > R.left) y = R.bottom + 4 + h > innerHeight ? Math.max(8, R.top - h - 4) : R.bottom + 4;
+  box.style.left = x + "px"; box.style.top = y + "px"; box.style.maxHeight = h + "px";
+}
+function pickList(box) {
+  const A = assign(), P = plan(), where = new Map(), nq = norm(G.q);
+  P.groups.forEach((g, i) => { const nm = g.name || "#" + (i + 1); if (g.leader) where.set(g.leader, nm); (A.res[i] || []).forEach((p) => where.set(p.id, nm)); });
+  const cur = (() => { const g = P.groups[G.c]; if (!g) return ""; if (G.r === 2) return g.leader || ""; const p = (A.res[G.c] || [])[G.r - HEAD]; return p ? p.id : ""; })();
+  const all = poolNow().filter((p) => !nq || norm(cellTxt(p)).includes(nq)), free = all.filter((p) => !where.has(p.id)), used = all.filter((p) => where.has(p.id));
+  const row = (p) => `<button type="button" data-pk="${esc(p.id)}"${p.id === cur ? ' class="on"' : ""}><bdi>${esc(cellTxt(p))}</bdi>${p.top ? ` <span class="cbs-lv">${esc(lvTxt(p.top))}</span>` : ""}${where.has(p.id) ? `<span class="cbs-pk-w">${esc(where.get(p.id))}</span>` : ""}</button>`;
+  box.querySelector(".cbs-pk-l").innerHTML = (free.concat(used).slice(0, 300).map(row).join("")) || `<div class="muted" style="padding:8px">${esc(t("pkNone"))}</div>`;
 }
 /* tab-separated text ↔ rows; a quoted cell may hold tabs, line breaks and "" */
 function parseTsv(txt) { const rows = [[]]; let cur = "", q = false; txt = String(txt || "").replace(/\r\n?/g, "\n");
@@ -244,8 +278,10 @@ function parseTsv(txt) { const rows = [[]]; let cur = "", q = false; txt = Strin
   rows[rows.length - 1].push(cur); if (rows.length > 1 && rows[rows.length - 1].every((x) => x === "")) rows.pop(); return rows; }
 function gridEvents(el) {
   const inGrid = (e) => e.target.closest && e.target.closest("#cbs");
-  el.addEventListener("mousedown", (e) => { const td = e.target.closest && e.target.closest("#cbs td"); if (!td || G.edit) return; e.preventDefault(); $("cbs").focus({ preventScroll: true }); G.drag = true; go(+td.dataset.r, +td.dataset.c, e.shiftKey); });
-  el.addEventListener("mouseover", (e) => { if (!G.drag) return; const td = e.target.closest && e.target.closest("#cbs td"); if (td) go(+td.dataset.r, +td.dataset.c, true); });
+  el.addEventListener("mousedown", (e) => { const td = e.target.closest && e.target.closest("#cbs td"); if (!td || G.edit) return; e.preventDefault(); $("cbs").focus({ preventScroll: true }); G.drag = true; go(+td.dataset.r, +td.dataset.c, e.shiftKey); G.pick = !e.shiftKey; G.q = ""; pick(); });
+  document.addEventListener("mousedown", (e) => { if (!G.pick || (e.target.closest && e.target.closest("#cbs td,#cbs_pick"))) return; G.pick = false; pick(); });
+  addEventListener("scroll", () => { if (G.pick) pick(); }, true); addEventListener("resize", () => { if (G.pick) pick(); });
+  el.addEventListener("mouseover", (e) => { if (!G.drag) return; const td = e.target.closest && e.target.closest("#cbs td"); if (td) { go(+td.dataset.r, +td.dataset.c, true); pick(); } });
   document.addEventListener("mouseup", () => { G.drag = false; });
   el.addEventListener("dblclick", (e) => { if (e.target.closest && e.target.closest("#cbs td")) edit(); });
   el.addEventListener("keydown", (e) => { if (!inGrid(e) || G.edit || e.isComposing) return; const k = e.key, mod = e.ctrlKey || e.metaKey;
