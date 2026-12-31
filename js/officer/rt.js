@@ -20,7 +20,7 @@ const T = {
     first: "starts the rally first", when: "starts when {a}'s rally countdown shows", same: "starts together with {a}", theirs: "starts when their rally countdown shows",
     cant: "Cannot be done: started together with theirs it lands {n} s after them.", land0: "All land in the same second.", landN: "{a} lands {n} s later.",
     need: "Fill in every march time.", needE: "Fill in their march time and ours.", note: "Same rally time for everyone. The countdown is the one shown on the rally in the game.",
-    copy: "Copy for the game chat", copied: "Copied", keep: "Names and times stay on this device.", close: "Close", tip: "Rally timing" },
+    copy: "Copy for the game chat", copied: "Copied", keep: "Names and times stay on this device.", close: "Close", tip: "Rally timing", bk: "Saved march times", bkAll: "All targets", bkU: "Ours", bkE: "Theirs", bkN: "Name", bkG: "Target (Castle, North Turret…)", bkAdd: "＋ Add", bkSave: "💾 Save the rows below under this target", bkEdit: "✏️ Remove…", bkDone: "Done", bkNone: "Nothing saved yet. Add a name, a target and the march time — after that one tap fills a row.", bkHint: "Tap one of ours to fill the next row. Tap one of theirs for their march time (the window turns to a counter-rally).", bkDelHint: "Tap a time to remove it.", bkBad: "A name and a march time are needed (42 or 1:05).", bkBadRows: "No row with a name and a march time to save.", eN: "Their captain" },
   zh: { mt: "每分鐘計時器", mtOpen: "🔁 每分鐘計時器", every: "每幾秒", hold: "停留（秒）", start: "開始", stop: "停止／歸零", next: "下一次", holding: "停留", opa: "透明度", pop: "固定在其他視窗上面（電腦）", popV: "小浮動畫面（Mac 的 Safari：只會顯示倒數，先按開始；裡面不能按任何東西）", snd: "聲音", drag: "拖曳移動",
     t: "集結時間計算", d2: "雙集結", d3: "三集結", c1: "反集結", c2: "反雙集結",
     rally: "集結時間（分鐘）", who: "隊長", march: "行軍（秒）", after: "晚幾秒打到", aHintD: "晚幾秒打到：0 = 最先打到。要晚 1 秒打到的那一團填 1。",
@@ -28,7 +28,7 @@ const T = {
     first: "先開集結", when: "在 {a} 的集結倒數到這個時間時開集結", same: "跟 {a} 同時開集結", theirs: "在對方的集結倒數到這個時間時開集結",
     cant: "做不到：就算跟對方同時開，也會比對方晚 {n} 秒打到。", land0: "全部同一秒打到。", landN: "{a} 晚 {n} 秒打到。",
     need: "請把每個人的行軍時間都填上。", needE: "請填對方和我們的行軍時間。", note: "大家的集結時間要一樣。倒數就是遊戲裡集結上顯示的那個倒數。",
-    copy: "複製給遊戲聊天", copied: "已複製", keep: "名字和時間只留在這台裝置上。", close: "關閉", tip: "集結時間計算" },
+    copy: "複製給遊戲聊天", copied: "已複製", keep: "名字和時間只留在這台裝置上。", close: "關閉", tip: "集結時間計算", bk: "記住的行軍時間", bkAll: "全部目標", bkU: "我方", bkE: "對方", bkN: "名字", bkG: "目標（王城、北砲台…）", bkAdd: "＋ 加入", bkSave: "💾 把下面幾列存到這個目標", bkEdit: "✏️ 刪除…", bkDone: "完成", bkNone: "還沒有記錄。加入名字、目標和行軍時間，之後點一下就能填入一列。", bkHint: "點我方的人會填入下一列。點對方的人會變成對方的行軍時間（視窗會切成反集結）。", bkDelHint: "點一個時間就刪掉它。", bkBad: "需要名字和行軍時間（42 或 1:05）。", bkBadRows: "下面沒有同時有名字和行軍時間的列可以存。", eN: "對方隊長" },
   pt: { mt: "Timer de minuto", mtOpen: "🔁 Timer de minuto", every: "A cada (s)", hold: "Segurar (s)", start: "Iniciar", stop: "Parar / zerar", next: "próximo em", holding: "segurar", opa: "Transparência", pop: "Manter por cima das outras janelas (computador)", popV: "Imagem flutuante pequena (Safari no Mac: só mostra a contagem — aperte Iniciar antes; nada nela pode ser tocado)", snd: "Som", drag: "Arraste para mover",
     t: "Tempo dos rallies", d2: "Rally duplo", d3: "Rally triplo", c1: "Contra-rally", c2: "Contra-rally duplo",
     rally: "Tempo de rally (min)", who: "Capitão do Rally", march: "Marcha (s)", after: "Chega depois (s)", aHintD: "Chega depois: 0 = chega primeiro. Digite 1 no rally que deve chegar 1 segundo depois.",
@@ -36,7 +36,7 @@ const T = {
     first: "abre o rally primeiro", when: "abre quando a contagem do rally de {a} mostrar", same: "abre junto com {a}", theirs: "abre quando a contagem do rally deles mostrar",
     cant: "Não dá: mesmo abrindo junto com o deles, chega {n} s depois.", land0: "Todos chegam no mesmo segundo.", landN: "{a} chega {n} s depois.",
     need: "Preencha todos os tempos de marcha.", needE: "Preencha a marcha deles e a nossa.", note: "O mesmo tempo de rally para todos. A contagem é a que aparece no rally dentro do jogo.",
-    copy: "Copiar para o chat do jogo", copied: "Copiado", keep: "Nomes e tempos ficam só neste aparelho.", close: "Fechar", tip: "Tempo dos rallies" },
+    copy: "Copiar para o chat do jogo", copied: "Copiado", keep: "Nomes e tempos ficam só neste aparelho.", close: "Fechar", tip: "Tempo dos rallies", bk: "Tempos de marcha guardados", bkAll: "Todos os alvos", bkU: "Nossos", bkE: "Deles", bkN: "Nome", bkG: "Alvo (Castelo, Torre Norte…)", bkAdd: "＋ Adicionar", bkSave: "💾 Guardar as linhas abaixo neste alvo", bkEdit: "✏️ Remover…", bkDone: "Pronto", bkNone: "Nada guardado ainda. Adicione um nome, um alvo e o tempo de marcha — depois um toque preenche uma linha.", bkHint: "Toque num dos nossos para preencher a próxima linha. Toque num deles para o tempo de marcha deles (a janela muda para contra-rally).", bkDelHint: "Toque num tempo para removê-lo.", bkBad: "É preciso um nome e um tempo de marcha (42 ou 1:05).", bkBadRows: "Nenhuma linha com nome e tempo de marcha para guardar.", eN: "Capitão deles" },
   ar: { mt: "مؤقّت الدقيقة", mtOpen: "🔁 مؤقّت الدقيقة", every: "كل (ث)", hold: "انتظار (ث)", start: "ابدأ", stop: "إيقاف / تصفير", next: "التالي بعد", holding: "انتظار", opa: "الشفافية", pop: "إبقاؤه فوق النوافذ الأخرى (الكمبيوتر)", popV: "صورة صغيرة عائمة (Safari على Mac: تعرض العدّ فقط — اضغط ابدأ أولاً؛ لا يمكن الضغط على شيء داخلها)", snd: "الصوت", drag: "اسحب للتحريك",
     t: "توقيت الحشود", d2: "حشد مزدوج", d3: "حشد ثلاثي", c1: "حشد مضاد", c2: "حشد مضاد مزدوج",
     rally: "مدة الحشد (دقيقة)", who: "قائد الحشد", march: "الزحف (ث)", after: "يصل بعد (ث)", aHintD: "يصل بعد: 0 = يصل أولًا. اكتب 1 للحشد الذي يجب أن يصل بعد ثانية واحدة.",
@@ -44,7 +44,7 @@ const T = {
     first: "يبدأ الحشد أولًا", when: "يبدأ عندما يُظهر عدّاد حشد {a}", same: "يبدأ مع {a} في اللحظة نفسها", theirs: "يبدأ عندما يُظهر عدّاد حشدهم",
     cant: "غير ممكن: حتى لو بدأ مع حشدهم سيصل بعدهم بـ {n} ث.", land0: "الجميع يصل في الثانية نفسها.", landN: "{a} يصل بعد {n} ث.",
     need: "أدخل كل أوقات الزحف.", needE: "أدخل زحفهم وزحفنا.", note: "مدة الحشد نفسها للجميع. العدّاد هو الظاهر على الحشد داخل اللعبة.",
-    copy: "نسخ لدردشة اللعبة", copied: "تم النسخ", keep: "الأسماء والأوقات تبقى على هذا الجهاز فقط.", close: "إغلاق", tip: "توقيت الحشود" },
+    copy: "نسخ لدردشة اللعبة", copied: "تم النسخ", keep: "الأسماء والأوقات تبقى على هذا الجهاز فقط.", close: "إغلاق", tip: "توقيت الحشود", bk: "أوقات المسير المحفوظة", bkAll: "كل الأهداف", bkU: "لنا", bkE: "لهم", bkN: "الاسم", bkG: "الهدف (القلعة، البرج الشمالي…)", bkAdd: "＋ إضافة", bkSave: "💾 احفظ الصفوف أدناه تحت هذا الهدف", bkEdit: "✏️ حذف…", bkDone: "تم", bkNone: "لا شيء محفوظ بعد. أضف اسماً وهدفاً ووقت المسير — بعدها ضغطة واحدة تملأ صفاً.", bkHint: "اضغط أحد لاعبينا لملء الصف التالي. اضغط أحد لاعبيهم ليصبح وقت مسيرهم (تتحول النافذة إلى حشد مضاد).", bkDelHint: "اضغط وقتاً لحذفه.", bkBad: "مطلوب اسم ووقت مسير (42 أو 1:05).", bkBadRows: "لا يوجد صف فيه اسم ووقت مسير للحفظ.", eN: "قائدهم" },
   ko: { mt: "1분 타이머", mtOpen: "🔁 1분 타이머", every: "주기 (초)", hold: "대기 (초)", start: "시작", stop: "정지 / 초기화", next: "다음까지", holding: "대기", opa: "투명도", pop: "다른 창 위에 고정 (컴퓨터)", popV: "작은 떠 있는 화면 (Mac의 Safari: 카운트다운만 보여요 — 먼저 시작을 누르세요; 안에서는 아무것도 누를 수 없어요)", snd: "소리", drag: "끌어서 이동",
     t: "집결 시간 계산", d2: "2중 집결", d3: "3중 집결", c1: "반격 집결", c2: "2중 반격 집결",
     rally: "집결 시간 (분)", who: "대장", march: "행군 (초)", after: "늦게 도착 (초)", aHintD: "늦게 도착: 0 = 가장 먼저 도착. 1초 늦게 도착할 집결에는 1을 입력하세요.",
@@ -52,10 +52,34 @@ const T = {
     first: "먼저 집결을 엽니다", when: "{a}의 집결 카운트다운이 이 시간일 때 엽니다", same: "{a}와 동시에 엽니다", theirs: "상대 집결 카운트다운이 이 시간일 때 엽니다",
     cant: "불가능: 상대와 동시에 열어도 {n}초 늦게 도착합니다.", land0: "모두 같은 초에 도착합니다.", landN: "{a}: {n}초 늦게 도착.",
     need: "행군 시간을 모두 입력하세요.", needE: "상대와 우리의 행군 시간을 입력하세요.", note: "모두 같은 집결 시간이어야 합니다. 카운트다운은 게임 집결 화면에 보이는 것입니다.",
-    copy: "게임 채팅용 복사", copied: "복사됨", keep: "이름과 시간은 이 기기에만 저장됩니다.", close: "닫기", tip: "집결 시간 계산" } };
+    copy: "게임 채팅용 복사", copied: "복사됨", keep: "이름과 시간은 이 기기에만 저장됩니다.", close: "닫기", tip: "집결 시간 계산", bk: "저장한 행군 시간", bkAll: "모든 목표", bkU: "우리", bkE: "상대", bkN: "이름", bkG: "목표 (성, 북쪽 포탑…)", bkAdd: "＋ 추가", bkSave: "💾 아래 줄을 이 목표로 저장", bkEdit: "✏️ 삭제…", bkDone: "완료", bkNone: "아직 저장된 것이 없어요. 이름, 목표, 행군 시간을 추가하면 한 번 눌러 줄을 채울 수 있어요.", bkHint: "우리 사람을 누르면 다음 줄이 채워져요. 상대를 누르면 상대 행군 시간이 돼요(창이 반격 집결로 바뀌어요).", bkDelHint: "시간을 누르면 삭제돼요.", bkBad: "이름과 행군 시간이 필요해요 (42 또는 1:05).", bkBadRows: "이름과 행군 시간이 있는 줄이 없어요.", eN: "상대 집결장" } };
 const t = (k, v) => { let s = (T[lang] || T.en)[k] ?? T.en[k]; for (const a in (v || {})) s = s.replace("{" + a + "}", v[a]); return s; };
 const MODES = { d2: 2, d3: 3, c1: 1, c2: 2 }, KEY = "nxs-rt-v2";
-let S = { mode: "d2", rally: 5, rows: [], eM: "" };
+let S = { mode: "d2", rally: 5, rows: [], eM: "", eN: "", book: [], bt: "", bkOpen: 1, fill: 0 };
+/* 📒 saved march times (Sherry 2026-12-31: "the rally timer has to remember who is how many seconds, ours and the opponent's, so we can quickly pick
+   who goes with whom" — one person can have several targets; kept on this device only). S.book = [{ n: name, e: 1 for theirs, t: [[target, "42"]] }].
+   Pick a target, then tap a name: one of ours fills the next row, one of theirs becomes "their march" (and the window turns to a counter-rally). */
+let BK = { n: "", g: "", s: "", e: 0 }, bkEdit = false, bkMsg = "";
+const bkSame = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
+function bkPut(name, enemy, target, sec) {   // one time for one person and target; the same target again replaces it
+  name = String(name || "").trim().slice(0, 30); target = String(target || "").trim().slice(0, 24); sec = String(sec || "").trim(); if (!name || isNaN(secs(sec))) return false;
+  if (!Array.isArray(S.book)) S.book = []; let p = S.book.find((x) => bkSame(x.n, name) && !!x.e === !!enemy); if (!p) { if (S.book.length >= 80) return false; p = { n: name, e: enemy ? 1 : 0, t: [] }; S.book.push(p); }
+  const i = p.t.findIndex((x) => bkSame(x[0], target)); if (i >= 0) p.t[i] = [target, sec]; else { if (p.t.length >= 12) return false; p.t.push([target, sec]); }
+  return true;
+}
+const bkTargets = () => { const out = []; for (const p of S.book || []) for (const x of p.t || []) if (x[0] && !out.some((y) => bkSame(y, x[0]))) out.push(x[0]); return out; };
+function bkHtml() {
+  const book = Array.isArray(S.book) ? S.book : [], tg = bkTargets(), cur = tg.find((x) => bkSame(x, S.bt)) || "";
+  const chips = (enemy) => { const L = []; book.forEach((p, pi) => { if (!!p.e !== !!enemy) return; (p.t || []).forEach((x, ti) => { if (cur && !bkSame(x[0], cur)) return; const s = secs(x[1]);
+      L.push(`<button type="button" class="rt-chip${enemy ? " en" : ""}" data-a="${bkEdit ? "bdel" : "buse"}" data-p="${pi}" data-t="${ti}"><b dir="auto">${esc(p.n)}</b>${cur || !x[0] ? "" : ` <span dir="auto">${esc(x[0])}</span>`} <i dir="ltr">${isNaN(s) ? esc(x[1]) : dur(s)}</i>${bkEdit ? " ✕" : ""}</button>`); }); }); return L.join(""); };
+  const u = chips(0), e = chips(1);
+  return `<div class="rt-bk"><button type="button" class="rt-bkh" data-a="bk">${S.bkOpen ? "▾" : "▸"} 📒 ${esc(t("bk"))}${book.length ? ` <span>(${book.length})</span>` : ""}</button>${!S.bkOpen ? "" : `
+    ${tg.length ? `<div class="rt-bkt"><button type="button" class="btn small${cur ? "" : " on"}" data-a="bt" data-v="">${esc(t("bkAll"))}</button>${tg.map((x) => `<button type="button" class="btn small${bkSame(x, cur) ? " on" : ""}" data-a="bt" data-v="${esc(x)}" dir="auto">${esc(x)}</button>`).join("")}</div>` : ""}
+    ${book.length ? `${u ? `<div class="rt-bkl"><span>${esc(t("bkU"))}</span>${u}</div>` : ""}${e ? `<div class="rt-bkl"><span>${esc(t("bkE"))}</span>${e}</div>` : ""}<div class="rt-note" style="margin:4px 0 0">${esc(t(bkEdit ? "bkDelHint" : "bkHint"))}</div>` : `<div class="rt-note" style="margin:4px 0 0">${esc(t("bkNone"))}</div>`}
+    <div class="rt-bka"><input data-b="n" value="${esc(BK.n)}" placeholder="${esc(t("bkN"))}" autocomplete="off" dir="auto"><input data-b="g" value="${esc(BK.g)}" placeholder="${esc(t("bkG"))}" autocomplete="off" dir="auto" list="rtBkT"><input data-b="s" value="${esc(BK.s)}" placeholder="42" inputmode="numeric" autocomplete="off"><datalist id="rtBkT">${tg.map((x) => `<option value="${esc(x)}">`).join("")}</datalist>
+      <button type="button" class="btn small${BK.e ? " on" : ""}" data-a="bside">${esc(t(BK.e ? "bkE" : "bkU"))}</button><button type="button" class="btn small" data-a="badd">${esc(t("bkAdd"))}</button></div>
+    <div class="rt-bka"><button type="button" class="btn small" data-a="bsave">${esc(t("bkSave"))}</button>${book.length ? `<button type="button" class="btn small${bkEdit ? " on" : ""}" data-a="bedit">${esc(t(bkEdit ? "bkDone" : "bkEdit"))}</button>` : ""}</div>${bkMsg ? `<div class="rt-err" style="margin-top:4px">${esc(bkMsg)}</div>` : ""}`}</div>`;
+}
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
 if (!MODES[S.mode]) S.mode = "d2";
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -86,7 +110,11 @@ function copyText(p) {
   if (!counter()) { const late = p.list.filter((r) => r.d > 0); L.push(late.length ? late.map((r) => `${r.n} lands ${r.d}s later.`).join(" ") : "All land in the same second."); }
   return L.join("\n");
 }
-const CSS = `#rtDlg{position:fixed;margin:0;z-index:2147482000;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.35);width:min(94vw,520px);max-height:92vh;padding:14px;border:1px solid var(--line,rgba(127,127,127,.35));border-radius:14px;background:var(--panel,#fff);background:color-mix(in srgb,var(--panel,#fff) calc(var(--rt-a,100)*1%),transparent);color:inherit;box-sizing:border-box}
+const CSS = `#rtDlg .rt-bk{margin:8px 0;padding:6px 8px;border:1px dashed var(--line,rgba(127,127,127,.45));border-radius:10px}#rtDlg .rt-bkh{border:0;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:2px 0}#rtDlg .rt-bkh span{font-weight:400;opacity:.7}
+#rtDlg .rt-bkt,#rtDlg .rt-bkl,#rtDlg .rt-bka{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}#rtDlg .rt-bkl>span{font-size:12px;opacity:.75;min-width:38px}
+#rtDlg .rt-chip{border:1px solid var(--line,rgba(127,127,127,.45));background:transparent;color:inherit;font:inherit;font-size:13px;border-radius:999px;padding:4px 10px;cursor:pointer}#rtDlg .rt-chip:hover{border-color:var(--accent,#b3541e)}#rtDlg .rt-chip.en{border-style:dashed}#rtDlg .rt-chip i{font-style:normal;font-variant-numeric:tabular-nums;opacity:.85}#rtDlg .rt-chip span{opacity:.7;font-size:12px}
+#rtDlg .rt-bka input{font:inherit;font-size:15px;height:32px;padding:0 6px;border:1px solid var(--line,rgba(127,127,127,.45));border-radius:8px;background:transparent;color:inherit;min-width:0;flex:1 1 90px}#rtDlg .rt-bka input[data-b="s"]{flex:0 0 64px}
+#rtDlg{position:fixed;margin:0;z-index:2147482000;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.35);width:min(94vw,520px);max-height:92vh;padding:14px;border:1px solid var(--line,rgba(127,127,127,.35));border-radius:14px;background:var(--panel,#fff);background:color-mix(in srgb,var(--panel,#fff) calc(var(--rt-a,100)*1%),transparent);color:inherit;box-sizing:border-box}
 #rtDlg.pip{position:static;width:auto;max-height:none;min-height:100vh;border:0;border-radius:0;box-shadow:none;background:var(--panel,#fff)}#rtDlg.pip .rt-opa{display:none}#rtDlg.pip .rt-h{cursor:default}
 #rtDlg h2{margin:0;font-size:18px}#rtDlg .rt-opa{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:12.5px;margin-top:8px}#rtDlg .rt-opa input{flex:1;height:24px;padding:0;border:0}#rtDlg .rt-h{cursor:move;user-select:none;-webkit-user-select:none;touch-action:none;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
 #rtDlg .rt-modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}#rtDlg .rt-modes .btn{min-height:40px;white-space:normal}
@@ -112,6 +140,7 @@ function build() {
   const up = () => { if (dr) { dr = null; save(); } }; dlg.addEventListener("pointerup", up); dlg.addEventListener("pointercancel", up);
   addEventListener("resize", () => { if (dlg.open) place(); });
   dlg.addEventListener("input", (e) => { const el = e.target, k = el.dataset.k, i = el.dataset.i;
+    if (el.dataset.b) { BK[el.dataset.b] = el.value; return; }   // 📒 the add row: nothing is saved until ＋
     if (k === "opa") { S.opa = el.value; save(); return place(); }
     if (i != null) { rows(); S.rows[+i][k] = el.value; } else if (k) S[k] = el.value;
     save(); out(); });
@@ -120,6 +149,18 @@ function build() {
     if (a === "pip") return "documentPictureInPicture" in window ? rpop() : VP.start(paintR, 420, 70 + rows().length * 50);
     if (a === "mt") { if (innerWidth < 700) dlg.close(); return MT.open(); }
     if (a === "mode") { S.mode = b.dataset.v; save(); return draw(); }
+    if (/^b/.test(a) && a !== "badd" && a !== "bsave") bkMsg = "";
+    if (a === "bk") { S.bkOpen = S.bkOpen ? 0 : 1; save(); return draw(); }
+    if (a === "bt") { S.bt = b.dataset.v; save(); return draw(); }
+    if (a === "bside") { BK.e = BK.e ? 0 : 1; return draw(); }
+    if (a === "bedit") { bkEdit = !bkEdit; bkMsg = ""; return draw(); }
+    if (a === "badd") { if (!bkPut(BK.n, BK.e, BK.g, BK.s)) { bkMsg = t("bkBad"); return draw(); } bkMsg = ""; if (BK.g) S.bt = BK.g; BK = { ...BK, n: "", s: "" }; save(); draw(); const f = dlg.querySelector('[data-b="n"]'); if (f) f.focus(); return; }
+    if (a === "bsave") { let n = 0; rows().forEach((r) => { if ((r.n || "").trim() && bkPut(r.n, 0, BK.g, r.m)) n++; }); if (counter() && (S.eN || "").trim() && bkPut(S.eN, 1, BK.g, S.eM)) n++; bkMsg = n ? "" : t("bkBadRows"); if (n && BK.g) S.bt = BK.g; save(); return draw(); }
+    if (a === "bdel") { const p = S.book[+b.dataset.p]; if (p) { p.t.splice(+b.dataset.t, 1); if (!p.t.length) S.book.splice(+b.dataset.p, 1); } if (!S.book.length) bkEdit = false; save(); return draw(); }
+    if (a === "buse") { const p = S.book[+b.dataset.p], x = p && p.t[+b.dataset.t]; if (!x) return;
+      if (p.e) { S.eM = x[1]; S.eN = p.n; if (!counter()) S.mode = MODES[S.mode] > 2 || S.mode === "d2" ? "c2" : "c1"; }   // one of theirs: their march, and the sum becomes a counter-rally
+      else { const R = rows(); let i = R.findIndex((r) => bkSame(r.n, p.n)); if (i < 0) i = R.findIndex((r) => !String(r.m || "").trim()); if (i < 0) i = (+S.fill || 0) % R.length; S.rows[i].n = p.n; S.rows[i].m = x[1]; S.fill = i + 1; }
+      save(); return draw(); }
     if (a === "copy") { const p = plan(); if (p.err) return; const txt = copyText(p), ok = () => { b.textContent = "✅ " + t("copied"); setTimeout(() => { b.textContent = "📋 " + t("copy"); }, 1500); };
       (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(ok, () => { const ta = document.createElement("textarea"); ta.value = txt; dlg.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch (er) {} ta.remove(); }); }
   });
@@ -128,7 +169,8 @@ function draw() {
   const c = counter(), inp = (k, v, ph, i, mode) => `<input data-k="${k}"${i != null ? ` data-i="${i}"` : ""} value="${esc(v ?? "")}" placeholder="${esc(ph || "")}" inputmode="${mode || "text"}" autocomplete="off" dir="auto">`;
   dlg.innerHTML = `<style>${CSS}</style><div class="rt-h"><h2>⏱️ ${esc(t("t"))}</h2><span style="display:flex;gap:6px"><button type="button" class="btn small" data-a="mt">${esc(t("mtOpen"))}</button>${"documentPictureInPicture" in window || VP.can() ? `<button type="button" class="btn" data-a="pip" title="${esc(t(VP.can() ? "popV" : "pop"))}" aria-label="${esc(t(VP.can() ? "popV" : "pop"))}">⧉</button>` : ""}<button type="button" class="btn" data-a="close" aria-label="${esc(t("close"))}">✕</button></span></div>
     <div class="rt-modes">${Object.keys(MODES).map((m) => `<button type="button" class="btn${S.mode === m ? " on" : ""}" data-a="mode" data-v="${m}">${esc(t(m))}</button>`).join("")}</div>
-    <div class="rt-f"><label>${esc(t("rally"))}${inp("rally", S.rally, "5", null, "numeric")}</label>${c ? `<label>${esc(t("eM"))}${inp("eM", S.eM, "40", null, "numeric")}</label>` : ""}</div>
+    <div class="rt-f"><label>${esc(t("rally"))}${inp("rally", S.rally, "5", null, "numeric")}</label>${c ? `<label>${esc(t("eM"))}${inp("eM", S.eM, "40", null, "numeric")}</label><label>${esc(t("eN"))}${inp("eN", S.eN, "", null)}</label>` : ""}</div>
+    ${bkHtml()}
     <div class="rt-grid"><span class="rt-lbl">${esc(t("who"))}</span><span class="rt-lbl">${esc(t("march"))}</span><span class="rt-lbl">${esc(t("after"))}</span>${rows().map((r, i) => inp("n", r.n, String.fromCharCode(65 + i), i) + inp("m", r.m, "42", i, "numeric") + inp("d", r.d, c ? "2" : "0", i, "numeric")).join("")}</div>
     <div class="rt-note">${esc(t(c ? "aHintC" : "aHintD"))}</div>
     <div class="rt-out" id="rtOut"></div>
