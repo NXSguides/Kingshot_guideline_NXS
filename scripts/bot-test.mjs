@@ -1,0 +1,51 @@
+// 🤖 Discord bot: signed stand-in requests against the local Worker (called by worker-test.sh). Checks the signature gate, who may use it,
+// and a whole member case from Discord: new → open → status → handler → update → warning → edit → post in channel. Made-up names only.
+import crypto from "node:crypto";
+import fs from "node:fs";
+const [port, keyFile] = process.argv.slice(2), key = crypto.createPrivateKey(fs.readFileSync(keyFile));
+const ADMIN = "1547403844374368327", STRANGER = "999999999999999999";
+let fail = 0;
+const ok = (cond, label, got) => { if (cond) console.log("✅ bot: " + label); else { console.log("❌ bot: " + label + (got ? " — got: " + JSON.stringify(got).slice(0, 400) : "")); fail = 1; } };
+async function send(body, sign = true) {
+  const raw = JSON.stringify(body), ts = String(Math.floor(Date.now() / 1000));
+  const sig = sign ? crypto.sign(null, Buffer.from(ts + raw), key).toString("hex") : "00".repeat(64);
+  const r = await fetch("http://127.0.0.1:" + port + "/discord", { method: "POST", headers: { "Content-Type": "application/json", "X-Signature-Ed25519": sig, "X-Signature-Timestamp": ts }, body: raw });
+  let j = null; try { j = await r.json(); } catch (e) {}
+  return { status: r.status, j };
+}
+const who = (id) => ({ member: { user: { id, username: "tester", global_name: "Tester" } }, guild_id: "111111111111111111" });
+const cmd = (id, sub, options = []) => ({ type: 2, ...who(id), data: { type: 1, name: "case", options: [{ type: 1, name: sub, options }] } });
+const form = (id, custom_id, fields, message) => ({ type: 5, ...who(id), ...(message ? { message } : {}), data: { custom_id, components: Object.entries(fields).map(([k, value]) => ({ type: 1, components: [{ type: 4, custom_id: k, value }] })) } });
+const press = (id, custom_id, values, comps = 4) => ({ type: 3, ...who(id), message: { components: Array(comps).fill({}) }, data: { custom_id, ...(values ? { values } : {}) } });
+const text = (r) => (r.j && r.j.data && r.j.data.content) || "";
+
+let r = await fetch("http://127.0.0.1:" + port + "/discord").then((x) => x.json());
+ok(r.key === true && r.token === false, "GET /discord says what is set up, no secret", r);
+r = await send({ type: 1 }, false); ok(r.status === 401, "a request with a wrong signature is refused (401)", r);
+r = await send({ type: 1 }); ok(r.j && r.j.type === 1, "Discord's own check is answered", r);
+if (fail) { console.log("❌ bot: the signed check failed — is an old local Worker still running on this port?"); process.exit(1); }
+r = await send(cmd(STRANGER, "list")); ok(r.j.data.flags === 64 && /officers on the/.test(text(r)), "someone not on the 👥 table gets nothing", r);
+r = await send({ type: 4, ...who(STRANGER), data: { name: "case", options: [{ type: 1, name: "open", options: [{ name: "case", value: "", focused: true }] }] } }); ok(r.j.type === 8 && r.j.data.choices.length === 0, "… and no suggestions either", r);
+r = await send(cmd(ADMIN, "list")); ok(/No case is open/.test(text(r)), "list: empty at first", r);
+r = await send(cmd(ADMIN, "new", [{ name: "player", value: "Test Player" }, { name: "category", value: "rule" }, { name: "id", value: "123456" }])); ok(r.j.type === 9 && r.j.data.custom_id === "mcn:rule:0" && r.j.data.components[0].components[0].value === "Test Player", "new: opens the form with the name filled in", r);
+r = await send(form(ADMIN, "mcn:rule:0", { name: "Test Player", pid: "12", al: "NXS", what: "Something happened." })); ok(/5 to 12 digits/.test(text(r)), "new: a bad player ID is refused and the text is given back", r);
+r = await send(form(ADMIN, "mcn:rule:0", { name: "Test Player", pid: "123456", al: "NXS", what: "Something happened." })); ok(r.j.type === 4 && r.j.data.flags === 64 && /Saved as NXS-001/.test(text(r)) && /Another alliance rule/.test(text(r)) && r.j.data.components.length === 4, "new: saved, shown only to the person, with its buttons", r);
+r = await send(cmd(ADMIN, "new", [{ name: "player", value: "test player" }, { name: "category", value: "tg" }])); ok(r.j.type === 4 && /already has a case/.test(text(r)) && r.j.data.components[0].components.some((b) => String(b.custom_id).startsWith("mcf|tg|0|123456|NXS|")), "new: the same player again → the open case is shown first", r);
+r = await send(press(ADMIN, "mcf|tg|0|123456|NXS|test player", null, 1)); ok(r.j.type === 9 && r.j.data.components[1].components[0].value === "123456", "… and \"New case anyway\" opens the form", r);
+r = await send(press(ADMIN, "mc:st:1", ["wait"])); ok(r.j.type === 7 && /Status: \*\*Awaiting reply\*\*/.test(text(r)) && /Status: Open → Awaiting reply/.test(text(r)), "status changed, and written in the History", r);
+r = await send(press(ADMIN, "mc:me:1")); ok(/Handled by: Tester/.test(text(r)), "🙋 I'll handle it", r);
+r = await send(press(ADMIN, "mc:cat:1", ["behav"])); ok(/Category: Behaviour/.test(text(r)), "category changed", r);
+r = await send(press(ADMIN, "mc:note:1")); ok(r.j.type === 9 && r.j.data.custom_id === "mcu:note:1", "add an update: opens a form", r);
+r = await send(form(ADMIN, "mcu:note:1", { text: "The player answered." }, { components: Array(4).fill({}) })); ok(r.j.type === 7 && /The player answered\./.test(text(r)), "update saved in the History", r);
+r = await send(form(ADMIN, "mcu:warn:1", { at: "tomorrow", ch: "" }, { components: Array(4).fill({}) })); ok(/could not be saved/.test(text(r)), "warning: a bad date is refused", r);
+r = await send(form(ADMIN, "mcu:warn:1", { at: "2026-12-31", ch: "in-game chat" }, { components: Array(4).fill({}) })); ok(/Warning 1 sent 2026-12-31 \(in-game chat\)/.test(text(r)), "warning sent: date, channel and the count", r);
+r = await send(press(ADMIN, "mc:edit:1")); ok(r.j.type === 9 && r.j.data.components[0].components[0].value === "Something happened.", "edit: the form holds the present text", r);
+r = await send(form(ADMIN, "mcu:edit:1", { what: "Something else happened." }, { components: Array(4).fill({}) })); ok(/> Something else happened\./.test(text(r)) && /description was changed/.test(text(r)), "edit saved; the History says it was changed", r);
+r = await send(press(ADMIN, "mc:g:1")); ok(/Reminder only/.test(text(r)), "reminder only switched on", r);
+r = await send(cmd(ADMIN, "open", [{ name: "case", value: "nxs-001" }])); ok(r.j.type === 4 && r.j.data.flags === 64 && /\*\*NXS-001\*\*/.test(text(r)), "open by case number", r);
+r = await send(cmd(ADMIN, "open", [{ name: "case", value: "test pl" }])); ok(/\*\*NXS-001\*\*/.test(text(r)), "open by part of the name", r);
+r = await send({ type: 4, ...who(ADMIN), data: { name: "case", options: [{ type: 1, name: "open", options: [{ name: "case", value: "123", focused: true }] }] } }); ok(r.j.type === 8 && r.j.data.choices.length === 1 && r.j.data.choices[0].value === "1", "suggestions while typing", r);
+r = await send(press(ADMIN, "mc:post:1")); ok(r.j.type === 4 && !r.j.data.flags && !r.j.data.components && r.j.data.allowed_mentions.parse.length === 0, "post in channel: visible to all, no buttons, pings nobody", r);
+r = await send({ type: 2, ...who(ADMIN), data: { type: 3, name: "Log as a member case", target_id: "5", resolved: { messages: { 5: { id: "5", channel_id: "222222222222222222", content: "He did it again." } } } } }); ok(r.j.type === 9 && /He did it again\.\nhttps:\/\/discord\.com\/channels\/111111111111111111\/222222222222222222\/5/.test(r.j.data.components[3].components[0].value), "right-click a message: the form holds its text and link", r);
+r = await send(press(ADMIN, "mc:st:1", ["closed"])); r = await send(cmd(ADMIN, "list")); ok(/No case is open\. 1 case/.test(text(r)), "closed cases leave the list", r);
+process.exit(fail);

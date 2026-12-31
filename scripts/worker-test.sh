@@ -4,10 +4,13 @@
 set -e
 cd "$(dirname "$0")/../worker"
 PORT=${PORT:-8787}
-printf 'DISCORD_CLIENT_SECRET=test-only\nOFFICER_PASSWORD=test-pw\nVAPID_PRIVATE=\n' > .dev.vars   # dummy secrets for the local run only (file is git-ignored)
+BOTKEY=$(mktemp)   # 🤖 a throw-away key pair for the Discord bot test (the real public key is a Cloudflare secret)
+BOTPUB=$(node -e 'const c=require("crypto"),k=c.generateKeyPairSync("ed25519");require("fs").writeFileSync(process.argv[1],k.privateKey.export({type:"pkcs8",format:"pem"}));process.stdout.write(k.publicKey.export({type:"spki",format:"der"}).subarray(-32).toString("hex"))' "$BOTKEY")
+printf 'DISCORD_CLIENT_SECRET=test-only\nOFFICER_PASSWORD=test-pw\nVAPID_PRIVATE=\nDISCORD_BOT_PUBLIC_KEY=%s\n' "$BOTPUB" > .dev.vars   # dummy secrets for the local run only (file is git-ignored)
+pkill -f workerd 2>/dev/null || true; rm -rf .wrangler/state   # every run starts empty: what an earlier local run stored (cases, rate limits) would change the answers
 npx --yes wrangler@4 dev --local --port "$PORT" --ip 127.0.0.1 >/tmp/wrangler-dev.log 2>&1 &
 WP=$!
-trap 'kill $WP 2>/dev/null || true; rm -f .dev.vars' EXIT
+trap 'pkill -P $WP 2>/dev/null || true; kill $WP 2>/dev/null || true; pkill -f workerd 2>/dev/null || true; rm -f .dev.vars "$BOTKEY"' EXIT   # the children too: a Worker left running answers the next run with the old test key
 for i in $(seq 1 60); do curl -s -o /dev/null "http://127.0.0.1:$PORT/check" && break; sleep 1; done
 O="Origin: https://nxsguides.github.io"
 post() { curl -s -X POST "http://127.0.0.1:$PORT$1" -H "$O" -H "Content-Type: application/json" -d "$2"; }
@@ -48,5 +51,6 @@ expect /auth/me '{}'              '"logged_out"'
 expect /push/save '{"sub":{"endpoint":"https://x.example/a","keys":{"p256dh":"a","auth":"b"}},"timers":[]}' '"ok":true\|push_key_missing'
 expect /push/save '{}'            '"bad subscription"\|push_key_missing'
 expect /        '{"question":""}' '"empty"'
+node ../scripts/bot-test.mjs "$PORT" "$BOTKEY" || fail=1   # 🤖 Discord bot: signature, who may use it, a whole member case
 curl -s "http://127.0.0.1:$PORT/check" | grep -q '"worker":"ok"' && echo "✅ /check" || { echo "❌ /check"; fail=1; }
 exit $fail

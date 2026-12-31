@@ -70,7 +70,7 @@ const json = (obj, status = 200) => Response.json(obj, { status, headers: cors }
 export default {
   /* ⏱️ one timed job (Cloudflare cron, wrangler.jsonc): every 10 min read who holds each Outpost (GitHub's own 30-min schedule skipped runs
      for 12 h on 2026-12-07). The 🎯 blacklist is still looked up only when an officer presses ↻ Reload. */
-  async scheduled(ev, env, ctx) { ctx.waitUntil(opLiveFetch(env).catch(() => {})); ctx.waitUntil(ghJobs(env).catch(() => {})); if (env.TIMERS) ctx.waitUntil((async () => { await attRescue(env).catch(() => {}); const st = env.TIMERS.get(env.TIMERS.idFromName("all")); await st.attSnap(); await st.boardSnap(); })().catch(() => {})); },
+  async scheduled(ev, env, ctx) { ctx.waitUntil(opLiveFetch(env).catch(() => {})); ctx.waitUntil(ghJobs(env).catch(() => {})); ctx.waitUntil(botRegister(env).catch(() => {})); if (env.TIMERS) ctx.waitUntil((async () => { await attRescue(env).catch(() => {}); const st = env.TIMERS.get(env.TIMERS.idFromName("all")); await st.attSnap(); await st.boardSnap(); })().catch(() => {})); },
   async fetch(req, env, ctx) {
     if (req.method === "POST" && env.LIMITS) { try { if (await env.LIMITS.get("rescue-lock")) return json({ error: "maintenance" }, 503); } catch (e) {} }   // 🛟 a few seconds while lost attendance lists are read back (attRescue)
     try { return await handle(req, env, ctx); }
@@ -86,6 +86,7 @@ async function handle(req, env, ctx) {
   {
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
     const path = new URL(req.url).pathname;
+    if (path === "/discord") return botRoute(req, env, ctx);   // 🤖 Discord bot: commands and buttons sent by Discord (signed), GET = is it set up
     if (path === "/jobs-status") { let last = null; try { last = await env.TIMERS.get(env.TIMERS.idFromName("all")).kvGet("gh-jobs"); } catch (e) {} return json({ token: !!env.GH_DISPATCH_TOKEN, last: last || {} }); }   // ⏰ on-time jobs: is the token set, when each job was last started and GitHub's answer (204 = started) — no secret in it
     if (path === "/rescue-status") return json((env.LIMITS && await env.LIMITS.get("rescue-status", "json")) || {});   // 🛟 attRescue result: counts and list titles only
     if (path === "/outposts-live") {   // 🎮 who holds each Outpost (alliances only, same shape as data/outposts-live.json); no login: the repo file is public too
@@ -580,7 +581,7 @@ NEWER TOOLS (officers)
 [attend] - 📋 Attendance (出席): sheets made from a shared Ranking plan; ① Confirmed (tap = sub), add people by pasting names, 📷 voter screenshots or by hand; ② after the battle tap ✓ showed up → X no-show → 🛌 excused; repeat misses turn orange (2nd) and red (3rd). Save / Copy for Discord.
 [ranking] - ⚔️ BATTLE RESULTS (2026-12-14, Armada via Sherry): under the Swordland map in ② (📊 Roster, Swordland Showdown picked) a card keeps each battle's in-game result screen: both sides' total score and the five rows named as on the game's result screen — Control Rewards (控制建築獲得, holding buildings), Gathering Rewards (採集獲得, gathering at the Undercellars / 地窖), Loot Rewards (拾取獲得, picking up the supply loot / 輜重), KO Rewards (擊殺敵軍獲得), Swordshrine control duration (控制聖劍祭壇時間), plus the screenshot, per Legion (L1 / L2) and per alliance (NXS / nxs). The latest shows by itself; any other can be picked from the list; "Earlier vs this opponent" links other battles against the same kingdom. Two views (2026-12-14): 🔍 One battle (the list, the numbers, the screenshot) and 📊 All battles: for each row in how many of the saved battles the opponent had more, ⚠️ when more than half; folded under it, every saved battle side by side: for each row ✅ / ❌ = we had more / less than that opponent, with both numbers; the last column counts the battles where the opponent had more, and rows where we were behind in more than half of the battles are marked ⚠️. The old average of our share is gone. Editors of 📊 Roster add one with "➕ Add a result": upload the screenshot, the numbers are read automatically, check them, pick the Legion, save; ✏️ Edit / 🗑 Delete too. Stored on the Worker, never in the repo.
 [ranking] - 🗺️ OPEN ABBEY ROWS ON THE ANNOUNCEMENT MAP (2026-12-13, Sherry): when Phase 1 has Abbey rows with no # that leave the choice open (e.g. "Abbey Home Side 4.2/4.4 pick one…"), the Swordland map in the announcement puts the team whose first Attacker ranks higher (the stronger one) on the Abbey nearer the enemy (4.3, then 4.4; 4.2 and 4.1 are on our side) and the other on the next one. Only the map placement changes; the table text stays as written. Buildings with no # are placed on the map by their name.
-[ranking] - 📊 BATTLE TABLE, TABLE MODE (2026-12-31, Sherry, after the same for Castle Battle groups: the officers work in Excel): in ④ Battle table, next to ↩️ Undo, two buttons — 🗂️ Cards (the boxes, as before) and 📊 Table. A computer starts with the table, a phone with the cards; the choice is kept on the device. The table has a band per phase (Phase 1, Phase 2, Stay behind) and one row per building: #, Building, Attacker, Defenders, Joiners, Note (the columns ticked in Table setup). It works like a spreadsheet: click a cell and type; several names in one cell are separated by commas; arrow keys, Tab and Enter move; drag or Shift+arrows select; Ctrl+C / X / V copy, cut and paste, also to and from Excel or Google Sheets (rows pasted past the last building of a phase become new buildings of that phase); Delete empties; Ctrl+Z is the page's own undo; Alt+Enter is a new line inside a note. A typed name that matches exactly one ticked person is that person, anything else stays as text. Typing in the + row under a phase adds a building. PEOPLE LIST: a click on an Attacker / Defenders / Joiners cell opens a people list next to it with a search box; a click on a name adds that person to the cell, a second click takes them out, the number on the right is how many places they have in the whole table; a name clicked in the people box above the table does the same. Cells copied from another row (Abbeys, linked Stay behind cells) show 🔗 and cannot be changed there — change the source row, or unlink it in 🗂️ Cards. Row colours and moving a building to another phase are in 🗂️ Cards. 🗑 at the end of a row deletes that building. A change does not move the page. Not for 🔱 Tri-Alliance Clash: that table has its own team grid and 📥 Read Excel back.
+[ranking] - 📊 BATTLE TABLE, TABLE MODE (2026-12-31, Sherry, after the same for Castle Battle groups: the officers work in Excel): in ④ Battle table, next to ↩️ Undo, two buttons — 🗂️ Cards (the boxes, as before) and 📊 Table. A computer starts with the table, a phone with the cards; the choice is kept on the device. The table has a band per phase (Phase 1, Phase 2, Stay behind) and one row per building: #, Building, Attacker, Defenders, Joiners, Note (the columns ticked in Table setup). It works like a spreadsheet: click a cell and type; several names in one cell are separated by commas; arrow keys, Tab and Enter move; drag or Shift+arrows select; Ctrl+C / X / V copy, cut and paste, also to and from Excel or Google Sheets (rows pasted past the last building of a phase become new buildings of that phase); Delete empties; Ctrl+Z is the page's own undo; Alt+Enter is a new line inside a note. A typed name that matches exactly one ticked person is that person, anything else stays as text. Typing in the + row under a phase adds a building. PEOPLE LIST: a click on an Attacker / Defenders / Joiners cell opens a people list next to it with a search box; a click on a name adds that person to the cell, a second click takes them out, the number on the right is how many places they have in the whole table; a name clicked in the people box above the table does the same. Cells copied from another row show 🔗: a 🛡️ Stay behind cell copied from its building's Phase 1 row has a small 🔗 ✕ button inside the cell — one click unlinks it, the names stay and can be changed there from then on, and ↩ 🔗 in the same cell links it to Phase 1 again (2026-12-31: the unlink link in 🗂️ Cards was hard to find; it is still there too). Abbey rows always copy their Phase 1 team and cannot be unlinked — change that row. Row colours and moving a building to another phase are in 🗂️ Cards. 🗑 at the end of a row deletes that building. A change does not move the page. Not for 🔱 Tri-Alliance Clash: that table has its own team grid and 📥 Read Excel back.
 [ranking] - 🔢 THE NUMBER ON A PERSON IN THE BATTLE TABLE'S PEOPLE BOX (2026-12-13, Armada): how many places that person has in the WHOLE table — every phase and every building, the copied ones (Abbeys 1-4, Stay behind) included; hover it for the count per phase. (Before, it counted only Phase 1 buildings.)
 [attend] - 📜 OLD LISTS (2026-12-13, Sherry): "＋ Add an old list" at the top of 📋 Attendance (editors) makes a list for a battle from before the page kept lists (back to 2026-09-20). It records only who was put in, has no attendance marks, never counts as a miss and is left out of the attendance rate; the sheet shows it with 📜 and the number of people. The first pasted line ("10/4 SS Legion 2") fills in the date, event and Legion.
 [attend] - 🚫 NO-SHOW BLACKLIST (2026-12-08, Sherry): a card near the top of 📋 Attendance lists everyone who missed 2 or more battles, all events together, all time (one per battle day: Legion 1 and 2 of the same day count once; excused, subs and lists nobody has been marked on yet don't count), with the days missed (date + SS / TAC). On 📊 Ranking's roster the same people show a red "🚫 Blacklist X2" badge instead of the plain X count; 1 miss stays "X1". Not the same as the 🎯 Blacklist tab (All Out targets).
@@ -2736,6 +2737,184 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
     return ok({ gone: c.n });
   }
   return bad();
+}
+/* 🤖 DISCORD BOT (2026-12-31, Sherry) — slash commands and buttons, sent by Discord to POST /discord (an "Interactions Endpoint URL"). The bot
+   only acts when someone uses a command or a button: it never reads a channel. First part: 📁 member cases from Discord, through the very same
+   code as the officer page (casesRoute), so the rules, the History and the translations are identical.
+   WHO MAY USE IT: the person's Discord id is looked up on the 👥 table, exactly as on the officer page (the 📁 cases column). A command can also
+   be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
+   SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
+   (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
+const BOT_CMD_V = "2026-12-31a";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
+const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
+const BOT_COMMANDS = [
+  { name: "case", description: "Member cases", contexts: [0], integration_types: [0], options: [
+    { type: 1, name: "new", description: "Log a new member case", options: [
+      { type: 3, name: "player", description: "Player name", required: true, max_length: 60, autocomplete: true },
+      { type: 3, name: "category", description: "Category", required: true, choices: BOT_CATS.map(([value, name]) => ({ name, value })) },
+      { type: 3, name: "id", description: "Player ID (5 to 12 digits)", max_length: 12 },
+      { type: 3, name: "alliance", description: "Alliance tag", max_length: 12 },
+      { type: 5, name: "reminder", description: "Reminder only (no warning is meant)" }] },
+    { type: 1, name: "open", description: "Show a case, to read or change it", options: [
+      { type: 3, name: "case", description: "Case number, player name or ID", required: true, autocomplete: true }] },
+    { type: 1, name: "list", description: "The cases that are not closed" }] },
+  { type: 3, name: "Log as a member case", contexts: [0], integration_types: [0] },
+];
+const botHex = (h) => new Uint8Array((String(h).match(/../g) || []).map((b) => parseInt(b, 16)));
+async function botVerify(req, env, raw) {
+  const sig = req.headers.get("X-Signature-Ed25519") || "", ts = req.headers.get("X-Signature-Timestamp") || "";
+  if (!/^[0-9a-f]{128}$/i.test(sig) || !/^\d{1,20}$/.test(ts) || !/^[0-9a-f]{64}$/i.test(env.DISCORD_BOT_PUBLIC_KEY || "")) return false;
+  try {
+    const key = await crypto.subtle.importKey("raw", botHex(env.DISCORD_BOT_PUBLIC_KEY), { name: "Ed25519" }, false, ["verify"]);
+    return await crypto.subtle.verify({ name: "Ed25519" }, key, botHex(sig), new TextEncoder().encode(ts + raw));
+  } catch (e) { return false; }
+}
+async function botRegister(env) {   // from the 10-minute timer: one call to Discord when the command list changed (a failure is tried again an hour later)
+  if (!env.DISCORD_BOT_TOKEN || !env.TIMERS) return;
+  const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), cur = await stub.kvGet("bot-cmd");
+  if (cur && cur.v === BOT_CMD_V && (cur.ok || Date.now() - cur.at < 3600000)) return;
+  let app = ""; try { app = atob(String(env.DISCORD_BOT_TOKEN).split(".")[0].replace(/-/g, "+").replace(/_/g, "/")); } catch (e) {}
+  let status = 0;
+  if (/^\d{15,21}$/.test(app)) { try { status = (await fetch("https://discord.com/api/v10/applications/" + app + "/commands", { method: "PUT", headers: { Authorization: "Bot " + env.DISCORD_BOT_TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(BOT_COMMANDS) })).status; } catch (e) {} }
+  await stub.kvSet("bot-cmd", { v: BOT_CMD_V, ok: status >= 200 && status < 300, status, at: Date.now() });
+}
+const botCode = (c) => "NXS-" + String(c.n).padStart(3, "0");
+const botCat = (k) => (BOT_CATS.find((x) => x[0] === k) || [0, k])[1];
+const botCut = (s, n) => { s = String(s == null ? "" : s); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
+const botDay = (t) => new Date(t).toISOString().slice(0, 10);
+const botSay = (content, more = {}) => Response.json({ type: 4, data: { content: botCut(content, 1990), flags: 64, allowed_mentions: { parse: [] }, ...more } });   // flags 64 = only the person who asked sees it
+const botEv = (e) => {
+  const [k, a, b] = e;
+  if (k === "st") return "Status: " + (BOT_ST[a] || a) + " → " + (BOT_ST[b] || b);
+  if (k === "g") return "Reminder only: " + (b ? "yes" : "no");
+  if (k === "cat") return "Category: " + botCat(a) + " → " + botCat(b);
+  if (k === "warn") return b && b.sent ? "Warning sent (" + b.at + (b.ch ? ", " + b.ch : "") + ")" : "Warning: not sent";
+  if (k === "h") return "Handled by: " + (a || "nobody") + " → " + (b || "nobody");
+  if (k === "what") return "The description was changed";
+  if (k === "who") return "Player: " + a + " → " + b;
+  return k;
+};
+function botCaseText(c, all) {   // the case as text; the description as it was written (no translation here)
+  const head = "**" + botCode(c) + "** · " + c.name + (c.pid ? " · " + c.pid : "") + (c.al ? " · [" + c.al + "]" : "");
+  const warns = all.filter((x) => x.pid && x.pid === c.pid ? true : !x.pid && !c.pid && x.name.toLowerCase() === c.name.toLowerCase()).filter((x) => x.warn && x.warn.sent && !x.g && x.n <= c.n).length;
+  const lines = [head,
+    "Category: " + botCat(c.cat) + " · Status: **" + (BOT_ST[c.st] || c.st) + "** · Handled by: " + (c.h ? c.h.name : "nobody yet"),
+    (c.g ? "Reminder only" : c.warn && c.warn.sent ? "Warning " + warns + " sent " + c.warn.at + (c.warn.ch ? " (" + c.warn.ch + ")" : "") : "Warning: not sent") + " · Reported by " + ((c.by && c.by.name) || "?") + " · " + botDay(c.at),
+    "", botCut(c.what && c.what.orig, 900).split("\n").map((l) => "> " + l).join("\n")];
+  const log = (c.log || []).slice(-6);
+  if (log.length) { lines.push("", "History" + (c.log.length > log.length ? " (last " + log.length + " of " + c.log.length + ")" : "") + ":");
+    for (const l of log) lines.push("• " + botDay(l.at).slice(5) + " " + ((l.by && l.by.name) || "?") + ": " + botCut(l.ev ? l.ev.map(botEv).join("; ") : (l.t && l.t.orig) || (l.pics ? "(pictures)" : ""), 220)); }
+  if (c.img) lines.push("", "🖼️ " + c.img + " picture(s): on the officer page");
+  return botCut(lines.join("\n"), 1950);
+}
+function botCaseView(c, all) {
+  const n = c.n, btn = (id, label, style = 2) => ({ type: 2, style, label, custom_id: "mc:" + id + ":" + n });
+  return { content: botCaseText(c, all), components: [
+    { type: 1, components: [{ type: 3, custom_id: "mc:st:" + n, options: Object.entries(BOT_ST).map(([value, label]) => ({ label: "Status: " + label, value, default: value === c.st })) }] },
+    { type: 1, components: [{ type: 3, custom_id: "mc:cat:" + n, options: BOT_CATS.concat(BOT_CATS.some((x) => x[0] === c.cat) ? [] : [[c.cat, c.cat]]).map(([value, label]) => ({ label: botCut("Category: " + label, 100), value: botCut(value, 100), default: value === c.cat })) }] },
+    { type: 1, components: [btn("me", "🙋 I'll handle it", 1), btn("note", "➕ Add an update"), btn("edit", "✏️ Edit the text"), btn("warn", c.warn && c.warn.sent ? "Warning: sent ✓" : "Warning sent…"), btn("g", c.g ? "Reminder only ✓" : "Reminder only")] },
+    { type: 1, components: [btn("post", "📣 Post in channel"), btn("ref", "🔄 Refresh")].concat(c.warn && c.warn.sent ? [btn("unwarn", "Warning: not sent")] : []) }] };
+}
+const botInput = (custom_id, label, o = {}) => ({ type: 1, components: [{ type: 4, custom_id, label, style: o.long ? 2 : 1, required: o.required !== false, max_length: o.max || 100, ...(o.value ? { value: botCut(o.value, o.max || 100) } : {}), ...(o.hint ? { placeholder: o.hint } : {}) }] });
+const botModal = (custom_id, title, rows) => Response.json({ type: 9, data: { custom_id, title: botCut(title, 45), components: rows } });
+const botNewModal = (cat, g, v = {}) => botModal("mcn:" + botCut(cat, 40) + ":" + (g ? 1 : 0), "New member case", [
+  botInput("name", "Player", { max: 60, value: v.name }), botInput("pid", "Player ID (5 to 12 digits)", { required: false, max: 12, value: v.pid }),
+  botInput("al", "Alliance", { required: false, max: 12, value: v.al }), botInput("what", "What happened", { long: true, max: 3000, value: v.what })]);
+const botSame = (a, b) => (a.pid && b.pid ? a.pid === b.pid : String(a.name).trim().toLowerCase() === String(b.name).trim().toLowerCase());
+async function botRoute(req, env, ctx) {
+  if (req.method === "GET") {   // is it set up? (no secret in the answer)
+    let cmd = null; try { cmd = env.TIMERS ? await env.TIMERS.get(env.TIMERS.idFromName("all")).kvGet("bot-cmd") : null; } catch (e) {}
+    return json({ key: !!env.DISCORD_BOT_PUBLIC_KEY, token: !!env.DISCORD_BOT_TOKEN, v: BOT_CMD_V, commands: cmd || null });
+  }
+  if (req.method !== "POST") return json({ error: "forbidden" }, 403);
+  const raw = await req.text();
+  if (!(await botVerify(req, env, raw))) return new Response("invalid request signature", { status: 401 });
+  let it; try { it = JSON.parse(raw); } catch (e) { return json({ error: "bad request" }, 400); }
+  if (it.type === 1) return Response.json({ type: 1 });   // Discord's own check of the address
+  const du = (it.member && it.member.user) || it.user || {}, d = it.data || {};
+  if (!/^\d{15,21}$/.test(String(du.id || "")) || !env.TIMERS) return botSay("Something is missing on the server side. Nothing was saved.");
+  const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), perms = withSeed(await stub.kvGet("perms"));
+  const admin = roleOf(perms, du.id) === "admin", pu = perms.users && perms.users[du.id];
+  const lvl = admin ? "edit" : (pu && pu.perms && (pu.perms.cases || pu.perms.board)) || "none";
+  const cfg = (await stub.kvGet("bot-cfg")) || {}, only = cfg.only && Array.isArray(cfg.only.case) ? cfg.only.case : null;
+  const allowed = lvl !== "none" && (admin || !only || !only.length || only.includes(du.id));
+  if (it.type === 4) {   // suggestions while typing: players who already have a case, or the cases themselves
+    if (!allowed) return Response.json({ type: 8, data: { choices: [] } });
+    const sub = (d.options || [])[0] || {}, f = (sub.options || []).find((o) => o.focused) || {}, q = String(f.value || "").trim().toLowerCase(), all = await stub.kvPrefix("mc:");
+    let choices = [];
+    if (f.name === "player") { const seen = new Set(); for (const c of all.slice().reverse()) { const k = c.name.toLowerCase(); if (!seen.has(k) && (!q || k.includes(q) || String(c.pid).includes(q))) { seen.add(k); choices.push({ name: botCut(c.name + (c.pid ? " · " + c.pid : ""), 100), value: botCut(c.name, 100) }); } } }
+    else choices = all.slice().reverse().filter((c) => !q || c.name.toLowerCase().includes(q) || String(c.pid).includes(q) || botCode(c).toLowerCase().includes(q) || String(c.n) === q).map((c) => ({ name: botCut(botCode(c) + " · " + c.name + " · " + (BOT_ST[c.st] || c.st), 100), value: String(c.n) }));
+    return Response.json({ type: 8, data: { choices: choices.slice(0, 25) } });
+  }
+  if (!allowed) return botSay(lvl === "none" ? "This is for officers on the 👥 officer table with access to 📁 Member cases. Nothing was done." : "This command is limited to chosen officers. Nothing was done.");
+  let name = ""; try { name = (await stub.nameOf(du.id)) || ""; } catch (e) {}
+  const user = { id: String(du.id), name: botCut(name || (it.member && it.member.nick) || du.global_name || du.username || "?", 40) };
+  const call = async (body) => { const r = await casesRoute(env, ctx, stub, user, body, undefined, false, perms); let j = {}; try { j = await r.json(); } catch (e) {} return j; };
+  const failed = (j) => botSay(j.error === "view_only" ? "You can read the cases but not change them (👥 table). Nothing was saved." : j.error === "gone" ? "That case does not exist (any more)." : j.error === "db_limit" ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved — please try again later." : "It could not be saved (" + (j.error || "error") + "). Nothing was changed.");
+  const view = async (n, type, note) => { const all = await stub.kvPrefix("mc:"), c = all.find((x) => x.n === n); if (!c) return botSay("That case does not exist (any more)."); const v = botCaseView(c, all); if (note) v.content = botCut(note + "\n" + v.content, 1990); return Response.json({ type, data: { ...v, flags: 64, allowed_mentions: { parse: [] } } }); };
+  try {
+    if (it.type === 2 && d.type === 3) {   // right-click a message → Apps → Log as a member case
+      const m = (d.resolved && d.resolved.messages && d.resolved.messages[d.target_id]) || {};
+      const link = it.guild_id && m.channel_id && m.id ? "https://discord.com/channels/" + it.guild_id + "/" + m.channel_id + "/" + m.id : "";
+      return botNewModal("other", 0, { what: botCut(String(m.content || ""), 2800) + (link ? "\n" + link : "") });
+    }
+    if (it.type === 2) {
+      const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
+      if (sub.name === "list") {
+        const all = await stub.kvPrefix("mc:"), open = all.filter((c) => c.st !== "closed").reverse();
+        if (!open.length) return botSay("No case is open. " + all.length + " case(s) in all.");
+        return botSay(open.length + " case(s) not closed:\n" + open.slice(0, 20).map((c) => "**" + botCode(c) + "** · " + botCut(c.name, 30) + " · " + botCat(c.cat) + " · " + (BOT_ST[c.st] || c.st) + " · " + (c.h ? c.h.name : "nobody yet")).join("\n") + (open.length > 20 ? "\n… and " + (open.length - 20) + " more (officer page)" : ""),
+          { components: [{ type: 1, components: [{ type: 3, custom_id: "mc:open:0", placeholder: "Open a case…", options: open.slice(0, 25).map((c) => ({ label: botCut(botCode(c) + " · " + c.name, 100), value: String(c.n) })) }] }] });
+      }
+      if (sub.name === "open") {
+        const q = String(o.case || "").trim(), all = await stub.kvPrefix("mc:"), num = /^(?:nxs-)?0*(\d{1,5})$/i.exec(q);
+        const hit = (num && all.find((c) => c.n === +num[1])) || all.slice().reverse().find((c) => c.name.toLowerCase() === q.toLowerCase() || (q && c.pid === q)) || all.slice().reverse().find((c) => q && c.name.toLowerCase().includes(q.toLowerCase()));
+        return hit ? view(hit.n, 4) : botSay("No case matches “" + botCut(q, 60) + "”.");
+      }
+      if (sub.name === "new") {
+        const pid = String(o.id || "").replace(/\D/g, ""), nm = String(o.player || "").trim(), all = await stub.kvPrefix("mc:");
+        const known = all.slice().reverse().find((c) => botSame({ name: nm, pid }, c)), v = { name: nm, pid: pid || (known && known.pid) || "", al: o.alliance || (known && known.al) || "" };
+        const dup = all.filter((c) => c.st !== "closed" && botSame(v, c));
+        if (dup.length) return botSay("⚠️ This player already has a case that is not closed:\n" + dup.map((c) => "**" + botCode(c) + "** · " + (BOT_ST[c.st] || c.st) + " · " + (c.h ? "handled by " + c.h.name : "nobody handles it yet")).join("\n"),
+          { components: [{ type: 1, components: dup.slice(0, 3).map((c) => ({ type: 2, style: 1, label: "Open " + botCode(c), custom_id: "mc:ref:" + c.n })).concat([{ type: 2, style: 2, label: "New case anyway", custom_id: botCut("mcf|" + o.category + "|" + (o.reminder ? 1 : 0) + "|" + v.pid + "|" + v.al + "|" + v.name, 100) }]) }] });
+        return botNewModal(o.category || "other", !!o.reminder, v);
+      }
+    }
+    if (it.type === 3) {   // a button or a list on one of the bot's messages
+      const id = String(d.custom_id || "");
+      if (id.startsWith("mcf|")) { const [, cat, g, pid, al, ...nm] = id.split("|"); return botNewModal(cat, g === "1", { name: nm.join("|"), pid, al }); }
+      const [, act, ns] = id.split(":"), n = act === "open" ? Math.round(+((d.values || [])[0])) : Math.round(+ns);
+      if (act === "open") return view(n, 4);
+      if (act === "ref") return view(n, it.message && it.message.components && it.message.components.length > 2 ? 7 : 4);
+      if (act === "post") { const all = await stub.kvPrefix("mc:"), c = all.find((x) => x.n === n); return c ? Response.json({ type: 4, data: { content: botCaseText(c, all), allowed_mentions: { parse: [] } } }) : botSay("That case does not exist (any more)."); }
+      if (act === "note") return botModal("mcu:note:" + n, botCode({ n }) + ": add an update", [botInput("text", "Update (a reply, what was decided…)", { long: true, max: 3000 })]);
+      if (act === "warn") return botModal("mcu:warn:" + n, botCode({ n }) + ": warning sent", [botInput("at", "Date (YYYY-MM-DD, UTC)", { max: 10, value: botDay(Date.now()) }), botInput("ch", "Channel (in-game chat, Discord…)", { required: false, max: 40 })]);
+      if (act === "edit") { const c = await stub.kvGet(caseKey(n)); if (!c) return botSay("That case does not exist (any more)."); if (!admin && !(c.by && c.by.id === user.id)) return botSay("Only the person who reported the case, or an admin, can edit its text. You can ➕ add an update instead."); return botModal("mcu:edit:" + n, botCode(c) + ": edit the text", [botInput("what", "What happened", { long: true, max: 3000, value: c.what && c.what.orig })]); }
+      let set = null;
+      if (act === "st") set = { st: (d.values || [])[0] }; else if (act === "cat") set = { cat: (d.values || [])[0] }; else if (act === "me") set = { h: "me" }; else if (act === "unwarn") set = { warn: null };
+      else if (act === "g") { const c = await stub.kvGet(caseKey(n)); if (!c) return botSay("That case does not exist (any more)."); set = { g: !c.g }; }
+      if (!set) return botSay("Unknown button.");
+      const j = await call({ op: "upd", n, set }); return j.ok ? view(n, 7) : failed(j);
+    }
+    if (it.type === 5) {   // a filled form
+      const id = String(d.custom_id || ""), f = {}; for (const row of d.components || []) for (const c of row.components || (row.component ? [row.component] : [])) f[c.custom_id] = String(c.value == null ? "" : c.value);
+      if (id.startsWith("mcn:")) {
+        const [, cat, g] = id.split(":"), pid = String(f.pid || "").replace(/\D/g, "");
+        if (pid && !/^\d{5,12}$/.test(pid)) return botSay("The player ID is 5 to 12 digits. Nothing was saved — your text:\n" + botCut(f.what, 1500));
+        const before = (await stub.kvPrefix("mc:")).filter((c) => c.st !== "closed" && botSame({ name: f.name, pid }, c));
+        const j = await call({ op: "add", name: f.name, pid, al: f.al, cat, g: g === "1", what: f.what });
+        if (!j.ok) return failed(j);
+        return view(j.case.n, 4, "✓ Saved as " + botCode(j.case) + "." + (before.length ? " ⚠️ This player also has " + before.map(botCode).join(", ") + " not closed." : ""));
+      }
+      if (id.startsWith("mcu:")) {
+        const [, act, ns] = id.split(":"), n = Math.round(+ns), fromView = !!(it.message && it.message.components && it.message.components.length > 2);
+        const j = act === "note" ? await call({ op: "note", n, text: f.text }) : act === "edit" ? await call({ op: "upd", n, set: { what: f.what } }) : act === "warn" ? (/^\d{4}-\d\d-\d\d$/.test(f.at.trim()) ? await call({ op: "upd", n, set: { warn: { sent: true, at: f.at.trim(), ch: f.ch } } }) : { error: "the date must look like 2026-12-31" }) : { error: "bad request" };
+        return j.ok ? view(n, fromView ? 7 : 4) : failed(j);
+      }
+    }
+  } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved — please try again later." : "Something went wrong on the server. Nothing was saved."); }
+  return botSay("Unknown command.");
 }
 async function kvkRoute(stub, user, body, token, perms, env) {
   const admin = roleOf(perms, user.id) === "admin", u = perms && perms.users && perms.users[user.id];
