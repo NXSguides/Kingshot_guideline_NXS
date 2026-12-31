@@ -2775,9 +2775,10 @@ async function botRegister(env) {   // from the 10-minute timer: one call to Dis
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), cur = await stub.kvGet("bot-cmd");
   if (cur && cur.v === BOT_CMD_V && (cur.ok || Date.now() - cur.at < 3600000)) return;
   let app = ""; try { app = atob(String(env.DISCORD_BOT_TOKEN).split(".")[0].replace(/-/g, "+").replace(/_/g, "/")); } catch (e) {}
-  let status = 0;
-  if (/^\d{15,21}$/.test(app)) { try { status = (await fetch("https://discord.com/api/v10/applications/" + app + "/commands", { method: "PUT", headers: { Authorization: "Bot " + env.DISCORD_BOT_TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(BOT_COMMANDS) })).status; } catch (e) {} }
-  await stub.kvSet("bot-cmd", { v: BOT_CMD_V, ok: status >= 200 && status < 300, status, at: Date.now() });
+  let status = 0, why = "";   // why: Discord's own error text when it refuses the list (it holds no secret) — shown by GET /discord
+  if (/^\d{15,21}$/.test(app)) { try { const r = await fetch("https://discord.com/api/v10/applications/" + app + "/commands", { method: "PUT", headers: { Authorization: "Bot " + env.DISCORD_BOT_TOKEN, "Content-Type": "application/json" }, body: JSON.stringify(BOT_COMMANDS) }); status = r.status; if (!r.ok) why = (await r.text()).slice(0, 400); } catch (e) { why = "no answer from Discord"; } }
+  else why = "the bot token does not look like a Discord bot token";
+  await stub.kvSet("bot-cmd", { v: BOT_CMD_V, ok: status >= 200 && status < 300, status, at: Date.now(), ...(why ? { why } : {}) });
 }
 const botCode = (c) => "NXS-" + String(c.n).padStart(3, "0");
 const botCat = (k) => (BOT_CATS.find((x) => x[0] === k) || [0, k])[1];
@@ -2824,7 +2825,8 @@ const botNewModal = (cat, g, v = {}) => botModal("mcn:" + botCut(cat, 40) + ":" 
 const botSame = (a, b) => (a.pid && b.pid ? a.pid === b.pid : String(a.name).trim().toLowerCase() === String(b.name).trim().toLowerCase());
 async function botRoute(req, env, ctx) {
   if (req.method === "GET") {   // is it set up? (no secret in the answer)
-    let cmd = null; try { cmd = env.TIMERS ? await env.TIMERS.get(env.TIMERS.idFromName("all")).kvGet("bot-cmd") : null; } catch (e) {}
+    let cmd = null; const rd = async () => { try { cmd = env.TIMERS ? await env.TIMERS.get(env.TIMERS.idFromName("all")).kvGet("bot-cmd") : null; } catch (e) {} };
+    await rd(); if (env.DISCORD_BOT_TOKEN && !(cmd && cmd.v === BOT_CMD_V)) { try { await botRegister(env); } catch (e) {} await rd(); }   // not registered yet: do it now instead of waiting for the 10-minute timer
     return json({ key: !!env.DISCORD_BOT_PUBLIC_KEY, token: !!env.DISCORD_BOT_TOKEN, v: BOT_CMD_V, commands: cmd || null });
   }
   if (req.method !== "POST") return json({ error: "forbidden" }, 403);
