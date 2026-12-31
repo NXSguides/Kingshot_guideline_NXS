@@ -69,6 +69,7 @@ const BD = { ko: {"mkFirst": "⬆️ 주제 설명으로 지정", "mkFirstAsk": 
 };
 const LANG_LABEL = { zh: "中文", en: "English", pt: "Português", ko: "한국어", de: "Deutsch", fr: "Français", es: "Español", tr: "Türkçe", id: "Bahasa Indonesia", ru: "Русский", th: "ไทย", ar: "العربية", ja: "日本語" };
 let ments = [];
+let mayDel = false;   // 🗑 this officer may delete other people's messages (👥 table; told by the server with the list)
 let lang = OFFICER.lang, topics = [], cur = null, timer = null, openOrig = new Set(), armed = null, editing = null, trBusy = new Set(), pendT = 0, pasting = null;
 /* 🌐 "Translate for everyone" on this device (default off) */
 const TXALL_LS = "nxs-board-txall";
@@ -255,7 +256,7 @@ function renderList() {
 async function loadBk() {
   const box = $("bd_bkBody"); if (!box) return;
   try { const l = (await api("bk")).list || [];
-    box.innerHTML = l.length ? l.map((e) => `<div class="bd-pin"><div style="flex:1;min-width:0"><b>${esc(e.topic != null ? e.topic : e.text)}</b><div class="muted" style="font-size:12px">${esc(e.topic != null ? t("bkTopic", { n: e.n }) : t("bkPost"))}${e.by ? " · " + esc(e.by) : ""} · ${esc(t("bkDel", { t: when(e.at) }))}</div>${e.topic != null && e.text ? `<div class="muted" style="font-size:12.5px">${esc(e.text)}</div>` : ""}</div><button class="btn" data-bkput="${esc(e.day)}">${esc(t("bkPut"))}</button></div>`).join("") : `<div class="muted">${esc(t("bkNone"))}</div>`;
+    box.innerHTML = l.length ? l.map((e) => `<div class="bd-pin"><div style="flex:1;min-width:0"><b>${esc(e.topic != null ? e.topic : e.text)}</b><div class="muted" style="font-size:12px">${esc(e.topic != null ? t("bkTopic", { n: e.n }) : t("bkPost"))}${e.by ? " · " + esc(e.by) : ""} · ${esc(t("bkDel", { t: when(e.at) }))}${e.del ? " · 🗑 " + esc(e.del) : ""}</div>${e.topic != null && e.text ? `<div class="muted" style="font-size:12.5px">${esc(e.text)}</div>` : ""}</div><button class="btn" data-bkput="${esc(e.day)}">${esc(t("bkPut"))}</button></div>`).join("") : `<div class="muted">${esc(t("bkNone"))}</div>`;
     box.querySelectorAll("[data-bkput]").forEach((b) => b.onclick = async () => { if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = t("bkAsk"); return; }
       b.disabled = true; try { await api("bkput", { day: b.dataset.bkput }); await loadList(); const d = $("bd_bk"); if (d) { d.open = true; loadBk(); } } catch (e) { b.disabled = false; b.dataset.ok = ""; b.textContent = e.code === "no_topic" ? t("bkNoTopic") : errText(e); } });
   } catch (e) { box.textContent = errText(e); }
@@ -295,7 +296,7 @@ function postHtml(p, i) {
          <button class="btn" data-dec="${esc(isDec ? "" : p.id)}">${esc(isDec ? t("clearDec") : t("setDec"))}</button>
          <button class="btn" data-pin="${esc(p.id)}" data-on="${isPin ? "0" : "1"}">${esc(isPin ? t("unpinPost") : t("pinPost"))}</button>
          ${i > 0 ? `<button class="btn" data-mkfirst="${esc(p.id)}">${esc(t("mkFirst"))}</button>` : ""}
-         ${me ? `<button class="btn" data-edit="${esc(p.id)}">${esc(t("edit"))}</button><button class="btn" data-del="${esc(p.id)}">${esc(armed === p.id ? (i === 0 ? t("delTopic") : t("delAsk")) : t("del"))}</button>` : ""}
+         ${me ? `<button class="btn" data-edit="${esc(p.id)}">${esc(t("edit"))}</button>` : ""}${me || mayDel ? `<button class="btn" data-del="${esc(p.id)}">${esc(armed === p.id ? (i === 0 ? t("delTopic") : t("delAsk")) : t("del"))}</button>` : ""}
        </div>`;
   const myId = VID(), mt = p.meta || {}, toMe = (mt.to || []).includes(myId), atMe = (mt.m || []).includes(myId);
   return `<div class="card bd-post${isDec ? " is-dec" : ""}${isPin ? " is-pin" : ""}${toMe || atMe ? " bd-forme" : ""}" id="bdp-${esc(p.id)}">${isDec ? `<div class="bd-dechead"><b>${esc(t("decision"))}</b> <span class="muted">· ${esc(t("decBy", { name: cur.dby ? cur.dby.name : "?", t: when(cur.dat) }))}</span></div>` : ""}
@@ -344,7 +345,7 @@ function renderTopic0() {
 }
 async function loadList(quiet) {
   if (!quiet) $("bd_list").innerHTML = `<div class="muted">${esc(t("loading"))}</div>`;
-  try { const j = await api("list", quiet ? { since: stamp } : {}); if (j.unchanged) return; topics = j.topics; users = j.users || users; tasks = j.tasks || []; ments = j.ments || []; rxGot(j.rx); lastErr = null; renderList(); }
+  try { const j = await api("list", quiet ? { since: stamp } : {}); if (j.unchanged) return; mayDel = !!j.mayDel; topics = j.topics; users = j.users || users; tasks = j.tasks || []; ments = j.ments || []; rxGot(j.rx); lastErr = null; renderList(); }
   catch (e) { if (!quiet) { lastErr = e; renderList(); } if (e.code === "logged_out") showLogin(); }
 }
 async function loadTopic(id, quiet) {

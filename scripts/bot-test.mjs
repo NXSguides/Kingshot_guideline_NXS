@@ -204,6 +204,40 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
   r = await send({ type: 2, ...who(ADMIN), locale: "zh-TW", data: { type: 1, name: "help" } }); const zh = text(r);
   r = await send({ type: 2, ...who(ADMIN), locale: "ko", data: { type: 1, name: "help", options: [{ name: "share", value: true }] } }); const en = text(r);
   ok(names.length >= 10 && names.every((n) => zh.includes("`/" + n) && en.includes("`/" + n)) && /機器人能做的事/.test(zh) && /what it can do/.test(en) && !r.j.data.flags && zh.length < 2000 && en.length < 2000, "help: every command (" + names.length + ") is in it, Chinese for a Chinese Discord, English when shared", names.filter((n) => !zh.includes("`/" + n) || !en.includes("`/" + n))); }
+// 💬 the board from Discord: new topic, open, reply, edit an own message, delete a message, delete the topic. Made-up text only.
+{ const bc = (id, sub, o = {}, focus) => ({ type: focus ? 4 : 2, ...who(id), locale: "en-US", data: { type: 1, name: "board", options: [{ type: 1, name: sub, options: Object.entries(o).map(([name, value]) => ({ name, value, ...(name === focus ? { focused: true } : {}) })) }] } });
+  const bp = (id, custom_id, values) => ({ type: 3, ...who(id), locale: "en-US", message: { id: "1", components: [{}] }, data: { custom_id, ...(values ? { values } : {}) } });
+  const bf = (id, custom_id, fields, message) => ({ type: 5, ...who(id), locale: "en-US", ...(message ? { message } : {}), data: { custom_id, components: Object.entries(fields).map(([k, value]) => ({ type: 1, components: [{ type: 4, custom_id: k, value }] })) } });
+  r = await send(bc(STRANGER, "list")); ok(/officers on the/.test(text(r)), "board: not for someone outside the 👥 table", r);
+  r = await send(bc(ADMIN, "list")); ok(/no topic yet/.test(text(r)), "board list: empty at first", r);
+  r = await send(bc(ADMIN, "new")); ok(r.j.type === 9 && r.j.data.custom_id === "bbn:0", "board new: opens a form", r);
+  r = await send(bf(ADMIN, "bbn:0", { title: "", text: "x" })); ok(/A title and a text are needed/.test(text(r)) && /Your text/.test(text(r)), "board new: an empty title is refused, the text is given back", r);
+  r = await send(bf(ADMIN, "bbn:0", { title: "Castle plan", text: "Who takes which turret?" })); ok(r.j.type === 4 && r.j.data.flags === 64 && /Topic opened/.test(text(r)) && /\*\*Castle plan\*\*/.test(text(r)) && /Who takes which turret\?/.test(text(r)) && /1 message\(s\) · \[open on the site\]/.test(text(r)), "board new: saved, the topic card comes back", r);
+  const tid = (r.j.data.components[0].components[0].custom_id || "").split(":")[2]; ok(/^[a-z0-9]{6,24}$/.test(tid) && r.j.data.components[0].components.map((b) => b.label).join("|") === "💬 Reply|✏️ Edit|🗑 Delete|📣 Post in channel|🔄", "… with Reply, Edit, Delete, Post, Refresh", r);
+  r = await send(bc(ADMIN, "open", { topic: "cast" }, "topic")); ok(r.j.type === 8 && r.j.data.choices.length === 1 && r.j.data.choices[0].value === tid, "board open: suggestions by name", r);
+  r = await send(bc(ADMIN, "open", { topic: "castle" })); ok(/\*\*Castle plan\*\*/.test(text(r)), "board open: by typed name too", r);
+  r = await send(bp(ADMIN, "bb:re:" + tid)); ok(r.j.type === 9 && r.j.data.custom_id === "bbr:" + tid, "reply: opens a form", r);
+  r = await send(bf(ADMIN, "bbr:" + tid, { text: "I take North." }, { components: [{}] })); ok(r.j.type === 7 && /Sent/.test(text(r)) && /— Latest —/.test(text(r)) && /I take North\./.test(text(r)) && /2 message\(s\)/.test(text(r)), "reply saved and shown under Latest", r);
+  r = await send(bp(ADMIN, "bb:ed:" + tid)); ok(r.j.type === 7 && r.j.data.components[0].components[0].custom_id === "bb:edp:" + tid && r.j.data.components[0].components[0].options.length === 2, "edit: asks which of the own messages", r);
+  const pid = r.j.data.components[0].components[0].options[1].value;
+  r = await send(bp(ADMIN, "bb:edp:" + tid, [pid])); ok(r.j.type === 9 && r.j.data.custom_id === "bbe:" + tid + ":" + pid && r.j.data.components.length === 1 && r.j.data.components[0].components[0].value === "I take North.", "edit: a form with the text as it is", r);
+  r = await send(bf(ADMIN, "bbe:" + tid + ":" + pid, { text: "I take South." }, { components: [{}] })); ok(r.j.type === 7 && /Saved/.test(text(r)) && /I take South\./.test(text(r)) && !/I take North/.test(text(r)), "edit saved", r);
+  r = await send(bp(ADMIN, "bb:post:" + tid)); ok(!r.j.data.flags && /\*\*Castle plan\*\*/.test(text(r)) && !r.j.data.components, "post in channel: the topic for everyone, no buttons", r);
+  r = await send(bp(ADMIN, "bb:dl:" + tid)); ok(r.j.type === 7 && r.j.data.components[0].components[0].options.length === 2 && /whole topic/.test(r.j.data.components[0].components[0].options[0].description), "delete: asks which message; the first one is marked as the whole topic", r);
+  r = await send(bp(ADMIN, "bb:dlp:" + tid, [pid])); ok(r.j.type === 7 && /Delete this message by/.test(text(r)) && /400 days/.test(text(r)) && r.j.data.components[0].components[0].custom_id === "bb:dly:" + tid + ":" + pid, "delete: asks first", r);
+  r = await send(bp(STRANGER, "bb:dly:" + tid + ":" + pid)); ok(/officers on the/.test(text(r)), "delete: a button pressed by someone outside the table does nothing", r);
+  r = await send(bp(ADMIN, "bb:dly:" + tid + ":" + pid)); ok(r.j.type === 7 && /✓ Deleted\./.test(text(r)) && /1 message\(s\)/.test(text(r)) && !/I take South/.test(text(r)), "delete: the message is gone, the topic stays", r);
+  r = await send({ type: 2, ...who(ADMIN), data: { type: 3, name: "Add to the board", target_id: "9", resolved: { messages: { 9: { id: "9", channel_id: "8", content: "From the chat." } } } } }); ok(r.j.type === 9 && r.j.data.custom_id === "bbn:0" && /From the chat\.\nhttps:\/\/discord\.com\/channels\//.test(r.j.data.components[1].components[0].value), "right-click a message → Add to the board: a form with its text and link", r);
+  r = await send(bc(ADMIN, "new", { under: tid })); ok(r.j.type === 9 && r.j.data.custom_id === "bbn:" + tid, "board new under a topic", r);
+  r = await send(bf(ADMIN, "bbn:" + tid, { title: "North turret", text: "Details." })); ok(/under: Castle plan/.test(text(r)), "… the sub-topic says where it belongs", r);
+  r = await send(bc(ADMIN, "list")); ok(/1 topic\(s\)/.test(text(r)) && /\*\*Castle plan\*\* · 1 msg · 1 sub/.test(text(r)) && r.j.data.components[0].components[0].options.length === 1, "board list: top topics with their counts", r);
+  r = await send(bp(ADMIN, "bb:dl:" + tid)); const first = r.j.data.components[0].components[0].options[0].value;
+  r = await send(bp(ADMIN, "bb:dlp:" + tid, [first])); ok(/Delete the WHOLE topic \*\*Castle plan\*\*/.test(text(r)), "delete the first message: says it is the whole topic", r);
+  r = await send(bp(ADMIN, "bb:dly:" + tid + ":" + first)); ok(/The topic \*\*Castle plan\*\* was deleted/.test(text(r)) && r.j.data.components.length === 0, "… and deletes it", r);
+  r = await send(bp(ADMIN, "bb:ref:" + tid)); ok(/does not exist/.test(text(r)), "… a deleted topic cannot be opened", r);
+  const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), i = src.indexOf("const boardMayDel = "), boardMayDel = new Function("roleOf", src.slice(i, src.indexOf("\n", i)) + "; return boardMayDel;")((p, id) => (p.users[id] && p.users[id].admin ? "admin" : p.users[id] ? "officer" : ""));
+  const P = { users: { a: { admin: true }, b: { bdel: true }, c: {} } };
+  ok(boardMayDel(P, "a", false) && boardMayDel(P, "b", true) && !boardMayDel(P, "b", false) && !boardMayDel(P, "c", true) && !boardMayDel(P, "x", true), "who may delete other people's messages: admins, and ticked officers who may post"); }
 // 🏛️ kingdom bot (its own Discord application, address /kdbot): its own rights (a role of the kingdom server), 🧳 transfer list by batch. Made-up names only; the look-up cannot be reached here.
 { const KG = "222222222222222222", ROLE = "333333333333333333";
   const kwho = (id, roles = [], g = KG) => ({ member: { user: { id, username: "kd", global_name: "Kd Tester" }, roles }, guild_id: g, application_id: "1", token: "t" });

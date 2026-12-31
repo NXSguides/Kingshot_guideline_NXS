@@ -593,6 +593,7 @@ NEWER TOOLS (officers)
 [attend] - 📋 Attendance: misses are counted over ALL event sheets together (Swordland, Tri-Alliance…; Sherry, 2026-11-01): a 1st miss = yellow (2026-11-17, it used to be a red outline and read as "3rd+"); the row of marks (✓ / X / ·) at the end of each line reads left to right from the oldest event to the newest, a 2nd miss anywhere = orange, 3rd = solid red, even on different lists; a sheet's summary adds "(N across all events)" when the total is higher than that sheet's own count; the Discord copy's (2nd)/(3rd) count all events too.
 [events] - 📅 Events → ✏️ edit an event → each action item has "👤 Only remind" (只提醒, Sherry 2026-11-04 — e.g. the Alliance Championship 22:30 UTC troop-update reminder for Armada only): tick officers and ONLY they get that to-do's reminder, sent by the Worker itself (at the item's exact time, or 12:00 UTC on its day if it has none) to every phone where they turned notifications on while logged in with Discord (💬 Board or the ⏰ panel) — no Events tab visit or 🛠️ switch needed on their phone; nobody else gets it, whatever their 🔔. Untouched = everyone by 🔔 as before. The list is refreshed whenever an officer who may edit Events opens the Events tab; a warning lists chosen people with no phone with notifications on. The notification title starts with 👤.
 [perms] - 👥 Officers (幹部, admins only): one row per officer; per tab ✏️ Edit / 👁️ View / — Hidden (saves by itself); 🔔 which events they get officer to-do reminders for; 👁️ Preview as; + Add officer (name + 18-digit Discord ID). 🏰 Alliance column (2026-11-16): NXS + nxs (default, both) / NXS / nxs for each non-admin officer — on the pages split by alliance (🚩 Territory, 🐝 Hive) an officer set to one alliance opens on it and has no NXS | nxs switch, and cannot change the other alliance's Bear Trap marks; admins always have both. The NXS | nxs pick is shared: switching on 🚩 Territory also switches 🐝 Hive and the other way round.
+[perms] - 🗑 BOARD: MAY DELETE OTHERS (2027-01-01, Sherry: board messages must be removable by more than their writer): a column "🗑 Board" on the 👥 table with one tick box per officer. Ticked = that officer may delete any message or whole topic on the 💬 Board (they still need ✏️ Edit on Board); not ticked = only their own. Admins always may. Editing stays with the writer only. Whatever is deleted stays 400 days in 🗄️ Deleted on the board (admins restore it there) and the list shows who deleted it.
 
 LITTLE SPARROW (🐦 on the officer page)
 - The first time an officer opens the officer page on a device (after the greeting, and only if they have not already changed tab or scrolled; unanswered it goes away after 15 seconds — since 2026-11-16 it no longer asks on every visit) and whenever they tap the sparrow, it asks "Want a quick tour of the officer page?": 👀 Yes = the page's own controls top to bottom (← main site, language, light/dark, 🔗 copy link, ↻ refresh, your Discord name (tap to change how it shows; Log out), the tabs you have, the 🐦 button next to every feature, Ask AI), then "🎓 How do I use…" leads on to the tab tours; "No thanks" = the list of tab tours in the chat.
@@ -1579,8 +1580,9 @@ export class PushTimers extends DurableObject {
     const cut = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10), cutDel = "del:" + new Date(Date.now() - 400 * 864e5).toISOString();
     this.sql.exec(`DELETE FROM bbk WHERE (day NOT LIKE 'del:%' AND day < ?) OR (day LIKE 'del:%' AND day < ?)`, cut, cutDel); return true;
   }
-  boardKeep(topicRow, postRows) {
+  boardKeep(topicRow, postRows, who) {
     const day = "del:" + new Date().toISOString(), now = Date.now();
+    if (who && who.id) this.sql.exec(`INSERT OR REPLACE INTO bbk VALUES (?, 'w', ?, ?, ?)`, day, "who", JSON.stringify({ id: String(who.id), name: String(who.name || "").slice(0, 40) }), now);   // 🗑 who deleted it (2027-01-01: chosen officers may delete other people's messages)
     if (topicRow) this.sql.exec(`INSERT OR REPLACE INTO bbk VALUES (?, 't', ?, ?, ?)`, day, topicRow.id, JSON.stringify(topicRow), now);
     for (const r of postRows) { this.sql.exec(`INSERT OR REPLACE INTO bbk VALUES (?, 'p', ?, ?, ?)`, day, r.id, JSON.stringify(r), now);
       let m = null; try { m = r.meta ? JSON.parse(r.meta) : null; } catch (e) {}
@@ -1591,6 +1593,7 @@ export class PushTimers extends DurableObject {
     for (const r of this.sql.exec(`SELECT day, kind, id, data FROM bbk WHERE day LIKE 'del:%' AND kind != 'i' ORDER BY day DESC`)) {
       const e = by.get(r.day) || { day: r.day, at: Date.parse(r.day.slice(4)) || 0, topic: null, n: 0, text: "", by: "", tid: null }; by.set(r.day, e);
       let d = null; try { d = JSON.parse(r.data); } catch (x) { continue; }
+      if (r.kind === "w") { e.del = String(d.name || ""); continue; }
       if (r.kind === "t") { try { e.topic = JSON.parse(d.title).orig || ""; } catch (x) { e.topic = ""; } e.tid = d.id; }
       else { e.n++; if (!e.text) { try { e.text = String(JSON.parse(d.txt).orig || "").slice(0, 160); e.by = JSON.parse(d.by).name || ""; } catch (x) {} } if (!e.tid) e.tid = d.tid; }
     }
@@ -1609,17 +1612,17 @@ export class PushTimers extends DurableObject {
     this.sql.exec(`DELETE FROM bbk WHERE day = ?`, String(day));
     return { ok: true, put, tid: (T[0] && T[0].id) || (P[0] && P[0].tid) || null };
   }
-  boardDelete(pid) {
+  boardDelete(pid, who) {
     const p = this.boardPost(pid); if (!p) return null;
     const fp = ([...this.sql.exec(`SELECT fp FROM bt WHERE id = ?`, p.tid)][0] || {}).fp;
     const first = (fp && [...this.sql.exec(`SELECT id FROM bp WHERE tid = ? AND id = ?`, p.tid, fp)][0]) || [...this.sql.exec(`SELECT id FROM bp WHERE tid = ? ORDER BY at LIMIT 1`, p.tid)][0];   // the description: the chosen message, otherwise the oldest
     if (first && first.id === pid) {   // the opening message → the whole topic goes
-      this.boardKeep([...this.sql.exec(`SELECT * FROM bt WHERE id = ?`, p.tid)][0], [...this.sql.exec(`SELECT * FROM bp WHERE tid = ?`, p.tid)]);   // 🗄️ kept 400 days
+      this.boardKeep([...this.sql.exec(`SELECT * FROM bt WHERE id = ?`, p.tid)][0], [...this.sql.exec(`SELECT * FROM bp WHERE tid = ?`, p.tid)], who);   // 🗄️ kept 400 days
       this.boardImgDrop([...this.sql.exec(`SELECT meta FROM bp WHERE tid = ?`, p.tid)].map((r) => { try { return JSON.parse(r.meta); } catch (e) { return null; } }));
       this.sql.exec(`DELETE FROM brx WHERE pid IN (SELECT id FROM bp WHERE tid = ?)`, p.tid);
       this.sql.exec(`DELETE FROM bp WHERE tid = ?`, p.tid); this.sql.exec(`DELETE FROM bt WHERE id = ?`, p.tid); this.sql.exec(`UPDATE bt SET par = NULL WHERE par = ?`, p.tid); return { gone: true };   // its sub-topics go back to the top level
     }
-    this.boardKeep(null, [...this.sql.exec(`SELECT * FROM bp WHERE id = ?`, pid)]);   // 🗄️ kept 400 days
+    this.boardKeep(null, [...this.sql.exec(`SELECT * FROM bp WHERE id = ?`, pid)], who);   // 🗄️ kept 400 days
     this.boardImgDrop([p.meta]);
     this.sql.exec(`DELETE FROM bp WHERE id = ?`, pid);
     this.sql.exec(`DELETE FROM brx WHERE pid = ?`, pid);
@@ -2254,7 +2257,7 @@ async function permsRoute(stub, user, body, token, role) {
     for (const [k, v] of Object.entries(u.perms || {}).slice(0, 30)) if (/^[a-z]{1,12}$/.test(k) && PERM_LEVELS.includes(v)) perms[k] = v;
     const notify = cleanNotify(u.notify);   // 🔔 events whose officer to-dos this person is reminded of
     const isAdm = u.admin || ADMIN_IDS.includes(id), side = !isAdm && (u.side === "m" || u.side === "f") ? u.side : null;   // 🏰 NXS / nxs (none = both; admins always both)
-    users[id] = { name: String(u.name || "").slice(0, 40), ...(isAdm ? { admin: true } : {}), perms, ...(notify ? { notify } : {}), ...(side ? { side } : {}) };
+    users[id] = { name: String(u.name || "").slice(0, 40), ...(isAdm ? { admin: true } : {}), perms, ...(notify ? { notify } : {}), ...(side ? { side } : {}), ...(u.bdel && !isAdm ? { bdel: true } : {}) };   // bdel: 🗑 may delete other people's board messages (admins always)
   }
   if (!users[PERMS_OWNER]) users[PERMS_OWNER] = { name: "Sparrow", admin: true, perms: {} };   // nobody can lock the owner out
   const seedOut = Object.keys(SEED_VIEWERS).filter((id) => !users[id]);   // seeded people the admin removed stay removed
@@ -2747,7 +2750,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2027-01-01e";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2027-01-01f";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
@@ -2782,6 +2785,11 @@ const BOT_COMMANDS = [
       { type: 3, name: "case", description: "Case number, player name or ID", required: true, autocomplete: true }] },
     { type: 1, name: "list", description: "The cases that are not closed" }] },
   { type: 3, name: "Log as a member case", contexts: [0], integration_types: [0] },
+  { type: 3, name: "Add to the board", contexts: [0], integration_types: [0] },
+  { name: "board", description: "The officers' board: topics and messages", contexts: [0], integration_types: [0], options: [
+    { type: 1, name: "list", description: "The topics" },
+    { type: 1, name: "open", description: "Open a topic: read, reply, edit, delete", options: [{ type: 3, name: "topic", description: "Topic name", required: true, autocomplete: true, max_length: 100 }] },
+    { type: 1, name: "new", description: "Open a new topic", options: [{ type: 3, name: "under", description: "Put it under this topic (optional)", autocomplete: true, max_length: 100 }] }] },
   { name: "poll", description: "Officer polls (also shown on the 💬 board)", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "new", description: "Open a poll in this channel", options: [
       { type: 5, name: "anonymous", description: "Anonymous: nobody sees who voted what (default: named)" },
@@ -2964,6 +2972,7 @@ async function botRoute(req, env, ctx) {
   const du = (it.member && it.member.user) || it.user || {}, d = it.data || {};
   if (!/^\d{15,21}$/.test(String(du.id || "")) || !env.TIMERS) return botSay("Something is missing on the server side. Nothing was saved.");
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), perms = withSeed(await stub.kvGet("perms"));
+  if (d.name === "board" || d.name === "Add to the board" || /^bb[nre]?:/.test(String(d.custom_id || ""))) { try { return await botBoard(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 💬 board
   if (d.name === "where") { try { return await botWhere(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 📍 who is where
   if (d.name === "rally") { try { return await botRally(it, d, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server."); } }   // ⏱️ rally timing
   if (d.name === "help") return botHelp(it, d, perms, du);   // 🤖 what it can do
@@ -3498,7 +3507,7 @@ async function botMarch(it, d, stub, perms, du) {
 const BOT_HELP = {
   en: ["🤖 **NXS bot — what it can do**",
     "📁 `/case new` · `open` · `list` — member cases. Also: right-click a message → Apps → *Log as a member case*",
-    "🗳️ `/poll new` · `list` — officer polls, the same ones as on the 💬 board; `list` posts one again",
+    "🗳️ `/poll new` · `list` — officer polls, the same ones as on the 💬 board; `list` posts one again or deletes one",
     "📅 `/events show` — what is on today and the next days (UTC) · `/events time` — set an event's times",
     "🪪 `/player` — a member's basics: Power, Town Center, troops, Mystic Trial",
     "📍 `/where` — where a member is placed in the battle tables",
@@ -3506,12 +3515,13 @@ const BOT_HELP = {
     "🎯 `/blacklist show` · `find` · `add` · `note` · `remove` — the All Out blacklist",
     "⏱️ `/rally` — who starts first and at which rally countdown the others start",
     "📒 `/march set` · `list` · `remove` · `clear` — saved march times (ours and theirs); `/rally` can pick from them",
+    "💬 `/board list` · `open` · `new` — the officers' board: read a topic, reply, edit your own messages, delete. Also: right-click a message → Apps → *Add to the board*",
     "📋 `/todo` — your board tasks, mentions and open “To decide” lines",
     "", "Admins: `/poll here`, `/events here`, `/events off`",
     "Answers are shown only to you unless you post them. Every command follows your rights on the 👥 officer table. Changes to the blacklist and to event times reach the site in about 2–3 minutes."],
   zh: ["🤖 **NXS 機器人能做的事**",
     "📁 `/case new`・`open`・`list` — 成員個案。也可以對訊息按右鍵 → 應用程式 → *Log as a member case*",
-    "🗳️ `/poll new`・`list` — 幹部投票，跟 💬 留言板上的是同一批；`list` 可以把投票重新貼出來",
+    "🗳️ `/poll new`・`list` — 幹部投票，跟 💬 留言板上的是同一批；`list` 可以把投票重新貼出來，也可以刪除",
     "📅 `/events show` — 今天和接下來幾天有什麼活動（UTC）・`/events time` — 設定活動時間",
     "🪪 `/player` — 成員的基本資料：實力、主城、兵種、秘境試煉",
     "📍 `/where` — 某個成員被排在戰鬥分工表的哪裡",
@@ -3519,6 +3529,7 @@ const BOT_HELP = {
     "🎯 `/blacklist show`・`find`・`add`・`note`・`remove` — All Out 黑名單",
     "⏱️ `/rally` — 誰先開集結，其他人在集結倒數到幾分幾秒時開",
     "📒 `/march set`・`list`・`remove`・`clear` — 記住的行軍時間（我方和對方）；`/rally` 可以直接從裡面選人",
+    "💬 `/board list`・`open`・`new` — 幹部留言板：看主題、回覆、編輯自己的留言、刪除。也可以對訊息按右鍵 → 應用程式 → *Add to the board*",
     "📋 `/todo` — 留言板上你的任務、提到你的訊息、還沒決定的事項",
     "", "管理員：`/poll here`、`/events here`、`/events off`",
     "回覆預設只有自己看得到，按了貼到頻道才會公開。每個指令都照你在 👥 幹部表上的權限。黑名單和活動時間的更動，大約 2 到 3 分鐘後網站才會跟上。"],
@@ -3528,6 +3539,99 @@ function botHelp(it, d, perms, du) {
   const share = (d.options || []).some((x) => x.name === "share" && x.value), txt = (BOT_HELP[share ? "en" : EV_LANGS[it.locale] === "zh" ? "zh" : "en"]).join("\n");
   return share ? Response.json({ type: 4, data: { content: txt, allowed_mentions: { parse: [] } } }) : botSay(txt);
 }
+// ───────────────────────── 💬 BOARD FROM DISCORD (2027-01-01) ─────────────────────────
+// Sherry: "留言板應該也要可以跟poll一樣 可以被加東西 可以被叫出來 可以被修改 可以被刪除". Everything goes through boardRoute, so the rights, translations,
+// notifications and the 🗄️ Deleted list are the same as on the officer page. Editing: own messages only. Deleting: own, or any with the 👥 switch.
+// Pictures are not shown in Discord (a count and the link to the site). custom_id: bb:<act>:<topic>[:<post>], forms bbn:<parent> / bbr:<topic> / bbe:<topic>:<post>.
+const bbPk = (x, lang) => String((x && (x[lang] || x.en || x.orig || Object.values(x).find((v) => typeof v === "string"))) || "").replace(/\s+\n/g, "\n").trim();
+const bbOne = (x, lang, n) => botCut(bbPk(x, lang).replace(/\s+/g, " "), n);
+const bbId = (v) => (/^[a-z0-9]{6,24}$/.test(String(v || "")) ? String(v) : "");
+function bbListText(topics, lang) {
+  const top = topics.filter((t) => !t.par), kids = (id) => topics.filter((t) => t.par === id).length;
+  if (!top.length) return "💬 The board has no topic yet. `/board new` opens one.";
+  const L = ["💬 **Board** — " + top.length + " topic(s)"];
+  for (const t of top.slice(0, 25)) { const s = (t.pin ? "📌 " : "") + (t.act ? "🟢 " : "") + (t.dec ? "🔨 " : "") + "**" + bbOne(t.title, lang, 70) + "** · " + t.n + " msg" + (kids(t.id) ? " · " + kids(t.id) + " sub" : "") + (t.ck ? " · ☑ " + t.ck[0] + "/" + t.ck[1] : "") + " · <t:" + Math.floor(t.last / 1000) + ":R>"; if (L.join("\n").length + s.length > 1850) break; L.push(s); }
+  if (top.length > L.length - 1) L.push("… and " + (top.length - (L.length - 1)) + " more (type a name in `/board open`)");
+  return L.join("\n");
+}
+function bbCard(t, lang, uid, mayDel, note) {
+  const first = t.posts[0] || {}, rest = t.posts.slice(1), img = (p) => (p.meta && p.meta.img && p.meta.img.length ? " 🖼×" + p.meta.img.length : ""), dec = t.dec && t.posts.find((p) => p.id === t.dec);
+  const L = [(note ? note + "\n" : "") + "💬 **" + bbOne(t.title, lang, 120) + "**" + (t.act ? " · 🟢 in progress" : "") + (t.pin ? " · 📌" : ""), t.parTitle ? "under: " + bbOne(t.parTitle, lang, 80) : "",
+    botCut(bbPk(first.txt, lang), 600) + img(first), "— " + ((first.by && first.by.name) || "?") + " · <t:" + Math.floor((first.at || t.at) / 1000) + ":R>",
+    dec ? "🔨 **Decision:** " + bbOne(dec.txt, lang, 250) : "", t.chk && t.chk.length ? "☑ To decide (" + t.chk.filter((c) => c.d).length + "/" + t.chk.length + "): " + t.chk.slice(0, 8).map((c) => (c.d ? "~~" + bbOne(c.t, lang, 50) + "~~" : bbOne(c.t, lang, 50))).join(" · ") : "",
+    t.subs && t.subs.length ? "🗂️ Sub-topics: " + t.subs.slice(0, 8).map((x) => bbOne(x.title, lang, 40)).join(" · ") : ""].filter(Boolean);
+  if (rest.length) { L.push("**— Latest —**"); for (const p of rest.slice(-4)) L.push("**" + ((p.by && p.by.name) || "?") + "** · <t:" + Math.floor(p.at / 1000) + ":R>: " + bbOne(p.txt, lang, 220) + img(p)); }
+  L.push(t.posts.length + " message(s) · [open on the site](<" + TODO_URL + t.id + ">)");
+  const mine = t.posts.some((p) => p.by && p.by.id === uid), b = (label, act, style) => ({ type: 2, style: style || 2, label, custom_id: "bb:" + act + ":" + t.id });
+  const rows = [{ type: 1, components: [b("💬 Reply", "re", 1)].concat(mine ? [b("✏️ Edit", "ed")] : [], mine || mayDel ? [b("🗑 Delete", "dl")] : [], [b("📣 Post in channel", "post"), b("🔄", "ref")]) }];
+  if (t.subs && t.subs.length) rows.push({ type: 1, components: [{ type: 3, custom_id: "bb:open:0", placeholder: "Open a sub-topic…", options: t.subs.slice(0, 25).map((x) => ({ label: botCut(bbOne(x.title, lang, 90), 100), value: x.id })) }] });
+  return { content: botCut(L.join("\n"), 1990), flags: 64, allowed_mentions: { parse: [] }, components: rows };
+}
+async function botBoard(it, d, env, ctx, stub, perms, du) {
+  const lvl = pollMay(perms, du.id), lang = EV_LANGS[it.locale] || "en", cid = String(d.custom_id || ""), uid = String(du.id);
+  if (it.type === 4) {   // suggestions: topics by name
+    if (lvl === "none") return Response.json({ type: 8, data: { choices: [] } });
+    const sub = (d.options || [])[0] || {}, f = (sub.options || []).find((x) => x.focused) || {}, q = String(f.value || "").trim().toLowerCase(), all = await stub.boardList();
+    return Response.json({ type: 8, data: { choices: all.filter((t) => !q || Object.values(t.title || {}).some((v) => typeof v === "string" && v.toLowerCase().includes(q))).slice(0, 25).map((t) => ({ name: botCut((t.par ? "↳ " : "") + bbOne(t.title, lang, 90), 100), value: t.id })) } });
+  }
+  if (lvl === "none") return botSay("The board is for officers on the 👥 officer table with access to 💬 Board. Nothing was done.");
+  const mayPost = lvl === "edit", mayDel = boardMayDel(perms, uid, mayPost);
+  let nm = ""; try { nm = (await stub.nameOf(du.id)) || ""; } catch (e) {}
+  const user = { id: uid, name: botCut(nm || (it.member && it.member.nick) || du.global_name || du.username || "?", 40), avatar: "" };
+  const call = async (body) => { const r = await boardRoute(env, ctx, stub, user, { ...body, lang }, undefined, mayPost, perms); let j = {}; try { j = await r.json(); } catch (e) {} return j; };
+  const failed = (j, text) => botSay((j.error === "view_only" ? "You can read the board but not write on it (👥 table)." : j.error === "not_yours" ? "That message is not yours. Only its writer can edit it; deleting other people's messages needs the 🗑 Board tick on the 👥 table." : j.error === "gone" ? "That topic or message does not exist (any more)." : j.error === "db_limit" ? "The server's daily storage allowance is used up (it resets at 00:00 UTC)." : j.error === "empty" ? "A title and a text are needed." : "It could not be saved (" + botCut(String(j.error || "error"), 40) + ").") + " Nothing was changed." + (text ? "\nYour text:\n" + botCut(text, 1400) : ""));
+  const card = async (tid, type, note) => { const t = await stub.boardThread(tid); return t ? Response.json({ type, data: bbCard(t, lang, uid, mayDel, note) }) : botSay("That topic does not exist (any more)."); };
+  const noWrite = () => botSay("You can read the board but not write on it (👥 table). Nothing was changed.");
+  if (it.type === 2 && d.type === 3) {   // right-click a message → Apps → Add to the board
+    if (!mayPost) return noWrite();
+    const m = (d.resolved && d.resolved.messages && d.resolved.messages[d.target_id]) || {}, link = it.guild_id && m.channel_id && m.id ? "https://discord.com/channels/" + it.guild_id + "/" + m.channel_id + "/" + m.id : "";
+    return botModal("bbn:0", "New board topic", [botInput("title", "Title", { max: 120 }), botInput("text", "Text", { long: true, max: 3800, value: botCut(String(m.content || ""), 3500) + (link ? "\n" + link : "") })]);
+  }
+  if (it.type === 2) {
+    const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
+    if (sub.name === "list") { const all = await stub.boardList(), top = all.filter((t) => !t.par).slice(0, 25);
+      return botSay(bbListText(all, lang), top.length ? { components: [{ type: 1, components: [{ type: 3, custom_id: "bb:open:0", placeholder: "Open a topic…", options: top.map((t) => ({ label: botCut(bbOne(t.title, lang, 90), 100), value: t.id })) }] }] } : {}); }
+    if (sub.name === "open") { const q = String(o.topic || "").trim(); let tid = bbId(q);
+      if (!tid || !(await stub.boardThread(tid))) { const all = await stub.boardList(), hit = all.find((t) => Object.values(t.title || {}).some((v) => typeof v === "string" && v.toLowerCase() === q.toLowerCase())) || all.find((t) => q && Object.values(t.title || {}).some((v) => typeof v === "string" && v.toLowerCase().includes(q.toLowerCase()))); tid = hit ? hit.id : ""; }
+      return tid ? card(tid, 4) : botSay("No topic matches “" + botCut(q, 60) + "”."); }
+    if (sub.name === "new") { if (!mayPost) return noWrite(); const par = bbId(o.under);
+      if (o.under && !(par && (await stub.boardThread(par)))) return botSay("The topic to put it under was not found: pick it from the suggestions. Nothing was saved.");
+      return botModal("bbn:" + (par || "0"), "New board topic", [botInput("title", "Title", { max: 120 }), botInput("text", "Text", { long: true, max: 3800 })]); }
+  }
+  if (it.type === 3) {
+    const [, act, a, b] = cid.split(":"), tid = act === "open" ? bbId((d.values || [])[0]) : bbId(a);
+    if (act === "open") return card(tid, 4);
+    if (act === "ref") return card(tid, 7);
+    const t = await stub.boardThread(tid); if (!t) return botSay("That topic does not exist (any more).");
+    if (act === "post") return Response.json({ type: 4, data: { content: bbCard(t, "en", "", false).content, allowed_mentions: { parse: [] } } });
+    if (act === "re") return mayPost || (perms.cfg && perms.cfg.mReply) ? botModal("bbr:" + tid, botCut("Reply: " + bbOne(t.title, lang, 30), 45), [botInput("text", "Your message", { long: true, max: 3800 })]) : noWrite();
+    const label = (p, i) => ({ label: botCut((i === 0 ? "★ " : "") + ((p.by && p.by.name) || "?") + ": " + bbOne(p.txt, lang, 70), 100), value: p.id, ...(i === 0 ? { description: act === "dl" ? "The first message: deleting it deletes the whole topic" : "The topic's description" } : {}) });
+    const pickRow = (id, ph, list) => ({ content: ph, flags: 64, components: [{ type: 1, components: [{ type: 3, custom_id: id, placeholder: "Choose a message…", options: list.slice(-25).map((p) => label(p, t.posts.indexOf(p))) }] }, { type: 1, components: [{ type: 2, style: 2, label: "Back", custom_id: "bb:ref:" + tid }] }] });
+    const editForm = (p) => botModal("bbe:" + tid + ":" + p.id, "Edit your message", (t.posts[0].id === p.id ? [botInput("title", "Title", { max: 120, value: bbPk(t.title, "orig") })] : []).concat([botInput("text", "Text", { long: true, max: 3800, value: String((p.txt && p.txt.orig) || "") })]));
+    if (act === "ed") { const mine = t.posts.filter((p) => p.by && p.by.id === uid); if (!mine.length) return botSay("You have no message in this topic. Only the writer can edit a message.");
+      return mine.length === 1 ? editForm(mine[0]) : Response.json({ type: 7, data: pickRow("bb:edp:" + tid, "✏️ Which of your messages?", mine) }); }
+    if (act === "edp") { const p = t.posts.find((x) => x.id === (d.values || [])[0]); return p && p.by.id === uid ? editForm(p) : botSay("That message is not yours (or is gone)."); }
+    if (act === "dl") { const can = t.posts.filter((p) => mayDel || (p.by && p.by.id === uid)); if (!can.length) return botSay("There is nothing here you may delete. Deleting other people's messages needs the 🗑 Board tick on the 👥 table.");
+      return Response.json({ type: 7, data: pickRow("bb:dlp:" + tid, "🗑 Which message?" + (mayDel ? "" : " (yours only)"), can) }); }
+    if (act === "dlp" || act === "dly") { const pid = act === "dlp" ? String((d.values || [])[0] || "") : String(b || ""), p = t.posts.find((x) => x.id === pid); if (!p) return botSay("That message does not exist (any more).");
+      if (!mayDel && p.by.id !== uid) return botSay("That message is not yours. Deleting other people's messages needs the 🗑 Board tick on the 👥 table. Nothing was deleted.");
+      const whole = t.posts[0].id === pid;
+      if (act === "dlp") return Response.json({ type: 7, data: { content: (whole ? "Delete the WHOLE topic **" + bbOne(t.title, lang, 100) + "** with its " + t.posts.length + " message(s)?" : "Delete this message by **" + ((p.by && p.by.name) || "?") + "**?\n> " + bbOne(p.txt, lang, 300)) + "\nAdmins can bring it back for 400 days (🗄️ Deleted on the board).", flags: 64, allowed_mentions: { parse: [] },
+        components: [{ type: 1, components: [{ type: 2, style: 4, label: whole ? "Yes, delete the topic" : "Yes, delete", custom_id: "bb:dly:" + tid + ":" + pid }, { type: 2, style: 2, label: "Keep", custom_id: "bb:ref:" + tid }] }] } });
+      const j = await call({ op: "del", post: pid }); if (!j.ok) return failed(j);
+      return j.gone ? Response.json({ type: 7, data: { content: "✓ The topic **" + bbOne(t.title, lang, 100) + "** was deleted.", flags: 64, allowed_mentions: { parse: [] }, components: [] } }) : card(tid, 7, "✓ Deleted."); }
+    return botSay("Unknown button.");
+  }
+  if (it.type === 5) {
+    const f = {}; for (const row of d.components || []) for (const c of row.components || (row.component ? [row.component] : [])) f[c.custom_id] = String(c.value == null ? "" : c.value);
+    const [kind, a, b] = cid.split(":");
+    if (kind === "bbn") { const j = await call({ op: "new", title: f.title, text: f.text, ...(bbId(a) ? { par: bbId(a) } : {}) }); return j.ok && j.topic ? Response.json({ type: 4, data: bbCard(j.topic, lang, uid, mayDel, "✓ Topic opened.") }) : failed(j, f.title + "\n" + f.text); }
+    if (kind === "bbr") { const j = await call({ op: "reply", id: bbId(a), text: f.text }); return j.ok && j.topic ? Response.json({ type: it.message ? 7 : 4, data: bbCard(j.topic, lang, uid, mayDel, "✓ Sent.") }) : failed(j, f.text); }
+    if (kind === "bbe") { const j = await call({ op: "edit", post: String(b || ""), text: f.text, ...(f.title != null ? { title: f.title } : {}) }); return j.ok ? card(bbId(a), it.message ? 7 : 4, "✓ Saved.") : failed(j, f.text); }
+  }
+  return botSay("Unknown command.");
+}
+
 // ───────────────────────── 🏛️ KINGDOM SPACE (2027-01-01) ─────────────────────────
 // Sherry: NAP and transfer matters of the whole kingdom get their own space: their OWN bot (a second Discord application, address /kdbot), same Worker, its own data (kv "kd-…"), its own
 // rights (a Discord role of the kingdom server, not the 👥 table) and nothing of the officer page. It may borrow a player look-up by ID.
@@ -3994,6 +4098,8 @@ async function ssresRoute(env, stub, user, body, token, perms) {
   });
   return json({ error: "bad op", token }, 400);
 }
+// 🗑 Sherry 2027-01-01: "留言板會需要可以被刪掉 … 不只是自己發出去的東西" → a switch per officer on the 👥 table ("預設我們三個管理員都可以刪除"); it needs the right to post too.
+const boardMayDel = (perms, uid, mayPost) => roleOf(perms, uid) === "admin" || !!(mayPost && perms && perms.users && perms.users[uid] && perms.users[uid].bdel);
 async function boardRoute(env, ctx, stub, user, body, token, mayPost, perms) {
   const op = body.op, lang = BOARD_LANGS.includes(body.lang) ? body.lang : null;
   const by = { id: user.id, name: user.name, avatar: user.avatar || "" };
@@ -4034,7 +4140,7 @@ async function boardRoute(env, ctx, stub, user, body, token, mayPost, perms) {
   /* 👥 the officer table decides who can be @'d or given a task: only people still on it (the fixed admins always), under the name the table shows.
      Before (found 2026-12-20, Sherry: "the @ list does not follow my changes"): everyone who had ever used the board stayed listed, under the name of their last visit. */
   const onTable = async () => { const pu = (perms && perms.users) || {}; return (await stub.boardUsers()).filter((u) => pu[u.id] || ADMIN_IDS.includes(u.id)).map((u) => (pu[u.id] && pu[u.id].name ? { ...u, name: pu[u.id].name } : u)); };
-  if (op === "list") return ok({ topics: await stub.boardList(), users: await onTable(), tasks: await stub.boardTasks(vid), ments: await stub.boardMentions(vid), rx: await stub.boardRxFor(vid, Math.max(+body.rxSince || 0, Date.now() - 14 * 864e5)), stamp: stamp || await boardTouch(env) });
+  if (op === "list") return ok({ mayDel: boardMayDel(perms, vid, vid === user.id ? mayPost : true), topics: await stub.boardList(), users: await onTable(), tasks: await stub.boardTasks(vid), ments: await stub.boardMentions(vid), rx: await stub.boardRxFor(vid, Math.max(+body.rxSince || 0, Date.now() - 14 * 864e5)), stamp: stamp || await boardTouch(env) });
   if (op === "get") { const t = await stub.boardThread(String(body.id || "")); if (t) retryTx(env, ctx, stub, t); return t ? ok({ topic: t, stamp: stamp || await boardTouch(env) }) : json({ error: "gone", token }, 404); }
   // writes: when the database refuses (allowance used up), say so clearly — the page keeps the text so nothing is lost
   const write = async (fn) => { try { return await fn(); } catch (e) { return json({ error: /limit|exceed|quota|allow/i.test(String(e && e.message)) ? "db_limit" : "db", detail: [String(e && e.message || e)] }, 503); } };
@@ -4106,8 +4212,8 @@ async function boardRoute(env, ctx, stub, user, body, token, mayPost, perms) {
   });
   if (op === "edit" || op === "del") return write(async () => {
     if (!p) return json({ error: "gone" }, 404);
-    if (p.by.id !== user.id) return json({ error: "not_yours" }, 403);
-    if (op === "del") return ok({ ...(await stub.boardDelete(p.id)), stamp: await boardTouch(env) });
+    if (p.by.id !== user.id && !(op === "del" && boardMayDel(perms, user.id, mayPost))) return json({ error: "not_yours" }, 403);
+    if (op === "del") return ok({ ...(await stub.boardDelete(p.id, { id: user.id, name: user.name })), stamp: await boardTouch(env) });
     const text = str(body.text, 4000), title = body.title != null ? str(body.title, 120) : "";
     if (!text) return json({ error: "empty" }, 400);
     // 🌐 saved at once; if the post had translations (or "Translate for everyone" is on) they are made again in the background,
