@@ -56,4 +56,19 @@ r = await send(press(ADMIN, "mc:st:1", ["closed"])); r = await send(cmd(ADMIN, "
   ok(botFind(L, "gamma").length === 1 && botFind(L, "1000").length === 2 && botFind(L, "").length === 4 && botFind(L, "zzz").length === 0, "player search: wide letters, the start of an ID, empty, nothing found"); }
 r = await send({ type: 4, ...who(ADMIN), data: { name: "case", options: [{ type: 1, name: "new", options: [{ name: "player", value: "test", focused: true }] }] } }); ok(r.j.type === 8 && r.j.data.choices.some((c) => c.value === "Test Player"), "new: without a roster, players of earlier cases are still suggested", r);
 r = await send(cmd(ADMIN, "new", [{ name: "player", value: "#987654" }, { name: "category", value: "other" }])); ok(r.j.type === 9 && r.j.data.components[1].components[0].value === "987654", "new: a player picked by ID opens the form with that ID", r);
+// 🗳️ polls
+const pcmd = (id, sub, options = []) => ({ type: 2, ...who(id), channel_id: "333333333333333333", data: { type: 1, name: "poll", options: [{ type: 1, name: sub, options }] } });
+r = await send(pcmd(STRANGER, "new")); ok(/officers on the/.test(text(r)), "poll: not for someone outside the 👥 table", r);
+r = await send(pcmd(ADMIN, "new", [{ name: "hours", value: 24 }])); ok(r.j.type === 9 && r.j.data.custom_id === "pvn:1:0:24", "poll new: a form (named, one choice, 24 h)", r);
+r = await send(form(ADMIN, "pvn:1:0:24", { q: "Which day?", opts: "Only one" })); ok(/at least two options/.test(text(r)), "poll: one option is refused, the text is given back", r);
+r = await send({ ...form(ADMIN, "pvn:1:0:24", { q: "Which day?", opts: "Saturday\nSunday\n\nSunday\nMonday" }), channel_id: "333333333333333333" }); ok(r.j.type === 4 && !r.j.data.flags && /\*\*Which day\?\*\*/.test(text(r)) && /3\. Monday — \*\*0\*\*/.test(text(r)) && /named · one choice · closes <t:\d+:R> · poll 1/.test(text(r)) && r.j.data.components.length === 2 && r.j.data.components[0].components.length === 3, "poll: posted for the channel, 3 options (the double one once), vote buttons + close", r);
+const pv = (id, cid) => ({ type: 3, ...who(id), channel_id: "333333333333333333", message: { id: "444444444444444444", components: [] }, data: { custom_id: cid } });
+r = await send(pv(STRANGER, "pv:1:0")); ok(r.j.type === 4 && r.j.data.flags === 64, "poll: a vote from outside the 👥 table is refused, only they see it", r);
+r = await send(pv(ADMIN, "pv:1:1")); ok(r.j.type === 7 && /2\. Sunday — \*\*1\*\*  \(Tester\)/.test(text(r)) && /^1 of \d+ officers voted/m.test(text(r)), "poll: a vote is counted and, named, shows the name", r);
+r = await send(pv(ADMIN, "pv:1:2")); ok(/2\. Sunday — \*\*0\*\*/.test(text(r)) && /3\. Monday — \*\*1\*\*/.test(text(r)), "poll: one choice — the vote moves", r);
+r = await send(pv(ADMIN, "pv:1:2")); ok(/3\. Monday — \*\*0\*\*/.test(text(r)) && /^0 of/m.test(text(r)), "poll: the same button again takes the vote back", r);
+r = await send(pv(ADMIN, "pv:1:0")); r = await send(pv(ADMIN, "pv:1:close")); ok(r.j.type === 7 && /\*\*closed\*\*/.test(text(r)) && r.j.data.components.length === 0 && /1\. Saturday — \*\*1\*\*/.test(text(r)), "poll: closed — result stays, buttons gone", r);
+r = await send(form(ADMIN, "pvn:0:1:0", { q: "Secret?", opts: "Yes\nNo" })); r = await send(pv(ADMIN, "pv:2:0")); r = await send(pv(ADMIN, "pv:2:1")); ok(/1\. Yes — \*\*1\*\*$/m.test(text(r)) && /2\. No — \*\*1\*\*$/m.test(text(r)) && !/Tester/.test(text(r)) && /anonymous · several choices · open until closed/.test(text(r)), "poll: anonymous + several choices — both counted, no name anywhere", r);
+r = await send(pcmd(ADMIN, "here")); ok(/will be posted in this channel/.test(text(r)), "poll here: the channel for board-made polls is set", r);
+r = await fetch("http://127.0.0.1:" + port + "/discord").then((x) => x.json()); ok(r.pollChannel === true, "… and the status page says so", r);
 process.exit(fail);

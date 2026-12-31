@@ -1251,6 +1251,13 @@
   #pg-board .bd-task .done { opacity: .6; text-decoration: line-through; }
   #pg-board .bd-task .btn { padding: 3px 9px; font-size: 12.5px; }
   #pg-board .bd-tasks h3 { margin: 0 0 6px; font-size: 15px; }
+  /* 🗳️ polls on the board */
+  #pg-board .bd-polls h3 { font-size: 15px; } #pg-board .pl-one { border-top: 1px solid var(--rule); margin-top: 10px; padding-top: 10px; } #pg-board .pl-q { font-weight: 700; font-size: 15px; } #pg-board .pl-meta { font-size: 12.5px; margin: 2px 0 6px; }
+  #pg-board .pl-opt { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; width: 100%; box-sizing: border-box; margin: 4px 0; padding: 7px 10px; border: 1px solid var(--rule); border-radius: 8px; background: transparent; color: inherit; font: inherit; text-align: start; overflow: hidden; }
+  #pg-board button.pl-opt { cursor: pointer; } #pg-board button.pl-opt:hover { border-color: var(--accent, #d08a3c); } #pg-board .pl-opt.on { border-color: var(--accent, #d08a3c); border-width: 2px; font-weight: 700; }
+  #pg-board .pl-bar { position: absolute; inset-block: 0; inset-inline-start: 0; background: color-mix(in srgb, var(--accent, #d08a3c) 22%, transparent); pointer-events: none; } #pg-board .pl-t, #pg-board .pl-c, #pg-board .pl-who { position: relative; }
+  #pg-board .pl-t { flex: 1 1 60%; min-width: 0; overflow-wrap: anywhere; } #pg-board .pl-c { font-variant-numeric: tabular-nums; } #pg-board .pl-who { flex: 1 1 100%; font-size: 12.5px; font-weight: 400; opacity: .8; }
+  #pg-board .pl-form { margin-top: 8px; } #pg-board .pl-ck { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 8px; font-size: 14px; } #pg-board .pl-old { margin-top: 12px; } #pg-board .pl-old summary { cursor: pointer; font-size: 13.5px; } #pg-board .pl-done { opacity: .85; }
   #pg-board .bd-tasks a { display: block; text-decoration: none; color: inherit; padding: 6px 0; border-top: 1px solid var(--rule); font-size: 13.5px; }
   #pg-board .bd-tasks a .muted { font-size: 12px; }
   /* 💬 board */
@@ -2192,6 +2199,7 @@
   <div class="bd-tip" id="bd_tip"></div>
   <div id="bd_app" hidden>
     <div id="bd_listView">
+      <div class="card bd-polls" id="bd_polls" hidden></div>
       <div class="card bd-tasks" id="bd_tasks" hidden></div>
       <div class="row" style="margin:4px 0 10px"><button class="btn primary" id="bd_newBtn"></button></div>
       <div class="card bd-form" id="bd_newForm" hidden>
@@ -2447,6 +2455,7 @@
 <script src="js/officer/tr.js"></script>
 <script src="js/officer/bt.js"></script>
 <script src="js/officer/board.js"></script>
+<script src="js/officer/polls.js"></script>
 <script src="js/officer/cases.js"></script>
 <script src="js/officer/chg.js"></script>
 <script src="js/officer/perms.js"></script>

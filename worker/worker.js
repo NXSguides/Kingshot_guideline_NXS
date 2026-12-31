@@ -92,7 +92,7 @@ async function handle(req, env, ctx) {
     if (path === "/outposts-live") {   // 🎮 who holds each Outpost (alliances only, same shape as data/outposts-live.json); no login: the repo file is public too
       const v = await env.LIMITS.get("op-live"); return new Response(v || "{}", { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
     }
-    if (path.startsWith("/auth/") || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/ssres" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws" || path === "/kvkadm" || path === "/cases") return authRoute(req, env, path, ctx);   // 🔑 officer login with Discord
+    if (path.startsWith("/auth/") || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/ssres" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws" || path === "/kvkadm" || path === "/cases" || path === "/polls") return authRoute(req, env, path, ctx);   // 🔑 officer login with Discord
     if (path === "/push/save" || path === "/push/test") {
       if (req.method !== "POST" || req.headers.get("Origin") !== SITE_ORIGIN) return json({ error: "forbidden" }, 403);
       return pushRoute(req, env, path);
@@ -566,6 +566,7 @@ NEWER TOOLS (officers)
 [chg] - 🔎 CHANGES (資料變化, 2026-12-26, Sherry: "like the before / after cards we made — I want this as a feature; for the events of a day, which KvK resources they use, then find who changed a lot"): its own tab after 📁 Member cases, with its own column on the 👥 officer table (nobody but admins until it is set there). It reads the player-tracking records (several fetches a day; who is tracked since 2026-12-30, Sherry: only the NAP 5 alliances with their academy / farm tags — NXS, nxs and nXs included — plus the KvK opponent's players from 🔭 Scout and IDs added by hand; before that day it was every alliance of the kingdom, so older records hold more players) and compares two of them. Top bar: Before and After (a day and one of that day's fetch times; it starts with the last record before the daily reset and the newest record), Who (Kingdom #2189 to start with — Sherry: the whole kingdom is the point; NXS + nxs or everyone tracked as a filter), Event, Show (one part only), and a name or ID search. Event: Armament Competition A / B, Officer Project A / B, Alliance Brawl, Strongest Governor (the version of a run follows the weekday it starts on: Armament Monday = A, Friday = B; Officer Project Wednesday = A, Sunday = B) — picking one keeps only the players whose record moved in the parts that event's KvK resources go into (speedups → buildings, Town Center; Truegold → Town Center, buildings, troop level; Mithril / Widgets / Forgehammers → Hero Gear; shards → heroes; Master Emblems / Manuscripts → Masters; Taming Marks → pets; Charm score → Governor Charms; Gear score → Governor Gear), biggest change first (the sum of those power-by-part differences, shown as Σ; a Town Center or troop level change comes first). Events running on the chosen days are listed first in the Event menu. Picking one of them sets Before to the last record before that run started (the last record of the day before its first day) and After to the last record of its last day, or the newest one while it still runs. Armament Competition B as listed in the game on 2026-12-26: Truegold 100, Governor Gear max score 3, Hero Gear Forgehammer 800, Widget 1,600, and 1 per minute of construction / research / training / master-skill speedups. Each player is one line with chips: Town Center or troop level change in orange, then each part KvK resources go into with its difference. The list is only about KvK resources (Sherry 2026-12-26): buildings and the Town Center level only count for players who were already at Town Center 30 or above in the Before record — 29 → 30 does not count, 30 onward does (Truegold is used from 30; below it, players are still listed for everything else), a troop level change only counts from T10 on (the Truegold levels; reaching T10 is plain training), and troop power (training, healing — it moves for almost everyone every day), research (only speedups go into it, and speedups cannot be policed), kills, names and rank fields do not put anyone on the list; the card still shows them. Under the chips each line lists the exact amounts (Sherry: how much it really went up): every counted part as before → after with the difference in whole numbers, plus what moved — which hero (stars, level, exclusive gear level), which Hero Gear piece (level, Mastery Forging level), which Governor Gear piece. Tapping a name opens the full before / after card: key numbers, troops (tier · Truegold level), power by part with kingdom rank, the five profile heroes with every Hero Gear piece (level, Mastery Forging level; changed pieces shaded), Governor Gear pieces (or a note that the player hides them), other kingdom boards that moved. A hero or gear piece that the earlier record does not have is marked "not in the earlier record" and is not counted as a change. Only fetched numbers and their difference: no score, no tiers, nothing about last login. A change in the record shows that something was upgraded in that time, not which item was used or why — an officer still has to look before acting. The numbers can lag the game by up to about an hour. The AI does not get this data; send officers to the tab.
 [cases] - 📁 MEMBER CASES (成員案件, 2026-12-25, Sherry): its own tab next to 💬 Board, with its own column on the 👥 officer table (✏️ Edit = add and update, 👁️ View = read, — Hidden); an officer with no setting there yet has the same level as their 💬 Board. One table of incidents with members: case number (NXS-001…), player and ID, category (Truegold before KvK Prep, another alliance rule, behaviour, other, or a typed one), which warning it is for that player, who handles it, status (Open / Awaiting reply / Closed), whether the warning was sent (date, channel), what happened, who reported it, date. ➕ New case: type a name or ID and pick the player from our two rosters or fill name and ID by hand, category, what happened, up to 4 screenshots, and a tick for "Reminder only" (not a warning). If the player already has a case that is not closed, it is shown first with who handles it, so nobody does the same thing twice. Tap a row to open it: change status, handler (a list of officers, or 🙋 I'll handle it), category, reminder only, warning sent + date + channel — each change is saved by itself, there is no save button; add an update (text and screenshots) under History; the reporter or an admin can ✏️ edit the description. Every change adds a line to the History with who and when — nothing is overwritten. The player's other cases are listed at the bottom. The warning count is worked out by itself over the cases whose warning was sent; a reminder does not count. Texts are translated in the background (Chinese, English, Korean; Portuguese and Arabic readers get the English), with a "Show the original" link. Sparrow alone also has "✍️ Paste translations" under the table: 📋 copy the texts that are not in all five languages yet (or all texts, to redo wrong ones) as one NXS-CASES block, have Claude translate it, paste the NXS-CASES-TR block back and ✅ use it — no AI quota, and Portuguese and Arabic readers then get their own language. Filters: status, handler, search; cases that are not closed stay on top. Admins can 🗑 delete a case (it stays on the server). The cases are stored only on the site's server: not on GitHub, and their content is NOT given to this assistant — it cannot answer what a case says or who has cases; it can only explain how the tab works. Facts only: no score and no rating of people.
 [board] - 🗄️ BOARD BACKUP (留言板備份, 2026-12-10, Sherry: the board is stored on the site's server, not on GitHub, so it gets its own safety net): (1) SENDING: a message is cleared from the box only after the server confirmed it — if sending fails the text stays in the box with the error, and an unsent draft is also kept on that device. (2) DAILY COPY: once a day the server copies every topic and message (text), kept 30 days. (3) DELETED ITEMS: a deleted message or a whole deleted topic (with its pictures) is kept 400 days. Admins have a folded "🗄️ Deleted (kept 400 days)" card under the topic list: each entry shows the topic title or the start of the message, who wrote it and when it was deleted, with ↩︎ Restore (asks once more). A single message whose topic was deleted too cannot go back alone — restore the topic. Non-admins who lost something: ask an admin.
+[board] - 🗳️ POLLS (投票, 2026-12-31, Sherry: polls in Discord, linked to the board — "poll running" and "poll results"): a 🗳️ Polls card at the top of the 💬 Board topic list shows the polls that are running, each with its question, its options with a bar and the number of votes, how many officers of all have voted, who opened it and when it closes. Tap an option to vote; tap it again to take the vote back; in a one-choice poll a tap on another option moves the vote. ➕ New poll (officers who may post on the board): a question, 2 to 10 options one per line, Named or anonymous, one or several choices, and whether it closes by itself (12 h, 24 h, 2 / 3 / 7 days) or only by hand. NAMED poll: under each option the names of who chose it, and a "Not voted yet" line. ANONYMOUS poll: only the counts — nobody, also not an admin and not this assistant, can see who voted what. The person who opened a poll or an admin closes it (press twice); finished polls stay under "Finished polls" with their results, and can be deleted there by the same people. Who may vote: every officer who can read the board (view-only too). DISCORD: the same polls are in Discord through the alliance's bot — an officer types /poll new there (options: anonymous, several, hours), fills the question and options, and the bot posts the poll in that channel with a button per option; or, on the board, the tick "Also post it in Discord" posts a board-made poll in the channel an admin chose once with /poll here (until that is done the tick is greyed out and says so). A vote on either side shows on both; the Discord message is updated with the counts. Only officers on the 👥 table can vote in Discord too — anyone else pressing a button gets a private "for officers" note. Poll questions and options are shown as written (no translation). Polls are stored only on the site's server and their content is NOT given to this assistant: it cannot say what polls exist or how they stand, only how the feature works.
 [board] - ↕️ ORDER BY HAND (排順序, 2026-12-10, Sherry): small ▲ ▼ buttons move a topic one place. (1) PINNED TOPICS in the topic list: ▲ ▼ on each pinned topic set which pinned one comes first (pinned topics stay above the rest; un-pinned topics are always by newest activity and cannot be arranged). (2) SUB-TOPICS: in a big topic's Sub-topics card, ▲ ▼ on each row. The groups keep their order — 🟢 in progress first, then the plain ones, 🔨 decided last — and ▲ ▼ arrange within a group. A newly pinned topic or a new sub-topic goes after the arranged ones until someone moves it. "Move under…" is a different thing: it puts a topic inside a big topic (or takes it out), it is not an order. Anyone who may post can arrange.
 [board] - ☑️ TO DECIDE (待決定事項, 2026-12-10): every topic (big or sub-topic) has a "☑️ To decide" list right under its description — one line per question the topic has to settle, with a tick box. Anyone who may post can add a line (type it, ➕ Add or Enter), tick it when it is settled (the line shows who ticked it and when; ticking again takes it off), write a short result next to a ticked line with ✍️ (for example "stays 02:00 UTC"), change a line's words with ✏️ (its translations are dropped and can be made again), and remove a line with ✕ (tap twice). The card title and the topic list show the count, e.g. "☑️ 3/9" (in the list a big topic counts its sub-topics too). This is separate from 🔨 Decision (one message that is the topic's final decision) and from 🟢 In progress (which nobody's ticks change). Translation: when some lines or results are not in the reader's language, the card shows "🌐 Translate to …" — one tap translates all of them into that language at once and keeps it for everyone who reads that language (view-only officers may press it too). A result that is changed loses its translation and can be translated again the same way. The site owner (Sparrow) also has "✍️ Paste translations" on the card: "📋 Copy the original for Claude" copies the whole list as an NXS-LIST block, and the NXS-LIST-TR block that comes back is pasted in to set the translations of all lines at once (no AI call). At most 40 lines per topic.
 [board] - 🌐 EDITING: TRANSLATE AGAIN OR NOT (2026-12-10): the edit box of a message has its own "🌐 Translate for everyone" tick next to Save (it starts the way the writer's tick for new messages is set). Ticked: after saving, the message is translated again into all 5 languages in the background. Not ticked: nothing is translated — the translations the message already had stay exactly as they were and everyone who reads the message in a translation sees a note above it: "✏️ This message was edited after it was translated. The translation below is the old one." with a 🔁 Translate again button that anyone may press (it translates all languages again). The note goes away once the message is translated again or the writer pastes new translations. A changed title is shown in its original until it is translated again. Before this, editing a message that had translations always translated it again.
@@ -2745,7 +2746,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2026-12-31a";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2026-12-31b";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const BOT_COMMANDS = [
@@ -2760,6 +2761,12 @@ const BOT_COMMANDS = [
       { type: 3, name: "case", description: "Case number, player name or ID", required: true, autocomplete: true }] },
     { type: 1, name: "list", description: "The cases that are not closed" }] },
   { type: 3, name: "Log as a member case", contexts: [0], integration_types: [0] },
+  { name: "poll", description: "Officer polls (also shown on the 💬 board)", contexts: [0], integration_types: [0], options: [
+    { type: 1, name: "new", description: "Open a poll in this channel", options: [
+      { type: 5, name: "anonymous", description: "Anonymous: nobody sees who voted what (default: named)" },
+      { type: 5, name: "several", description: "Allow several choices (default: one)" },
+      { type: 4, name: "hours", description: "Close by itself after this many hours (empty: until closed by hand)", min_value: 1, max_value: 1440 }] },
+    { type: 1, name: "here", description: "Admins: polls opened on the board are posted in this channel" }] },
 ];
 const botHex = (h) => new Uint8Array((String(h).match(/../g) || []).map((b) => parseInt(b, 16)));
 async function botVerify(req, env, raw) {
@@ -2848,7 +2855,7 @@ async function botRoute(req, env, ctx) {
     let cmd = null; const rd = async () => { try { cmd = env.TIMERS ? await env.TIMERS.get(env.TIMERS.idFromName("all")).kvGet("bot-cmd") : null; } catch (e) {} };
     await rd(); if (env.DISCORD_BOT_TOKEN && !(cmd && cmd.v === BOT_CMD_V)) { try { await botRegister(env); } catch (e) {} await rd(); }   // not registered yet: do it now instead of waiting for the 10-minute timer
     let players = 0; try { if (env.TIMERS && env.DISCORD_BOT_PUBLIC_KEY) players = (await botRoster(env, env.TIMERS.get(env.TIMERS.idFromName("all")), true)).length; } catch (e) {}   // a count only, never a name
-    return json({ key: !!env.DISCORD_BOT_PUBLIC_KEY, token: !!env.DISCORD_BOT_TOKEN, v: BOT_CMD_V, commands: cmd || null, players });
+    return json({ key: !!env.DISCORD_BOT_PUBLIC_KEY, token: !!env.DISCORD_BOT_TOKEN, v: BOT_CMD_V, commands: cmd || null, players, pollChannel: await (async () => { try { return !!((await env.TIMERS.get(env.TIMERS.idFromName("all")).kvGet("bot-cfg")) || {}).pollCh; } catch (e) { return false; } })() });
   }
   if (req.method !== "POST") return json({ error: "forbidden" }, 403);
   const raw = await req.text();
@@ -2858,6 +2865,7 @@ async function botRoute(req, env, ctx) {
   const du = (it.member && it.member.user) || it.user || {}, d = it.data || {};
   if (!/^\d{15,21}$/.test(String(du.id || "")) || !env.TIMERS) return botSay("Something is missing on the server side. Nothing was saved.");
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), perms = withSeed(await stub.kvGet("perms"));
+  if (d.name === "poll" || /^pv[n:]/.test(String(d.custom_id || ""))) { try { return await botPoll(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved — please try again later." : "Something went wrong on the server. Nothing was saved."); } }   // 🗳️ polls: their own rights (💬 Board)
   const admin = roleOf(perms, du.id) === "admin", pu = perms.users && perms.users[du.id];
   const lvl = admin ? "edit" : (pu && pu.perms && (pu.perms.cases || pu.perms.board)) || "none";
   const cfg = (await stub.kvGet("bot-cfg")) || {}, only = cfg.only && Array.isArray(cfg.only.case) ? cfg.only.case : null;
@@ -2941,6 +2949,111 @@ async function botRoute(req, env, ctx) {
       }
     }
   } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved — please try again later." : "Something went wrong on the server. Nothing was saved."); }
+  return botSay("Unknown command.");
+}
+/* 🗳️ POLLS (2026-12-31, Sherry: polls in Discord, linked to the 💬 board — "poll running" and "poll results" shown there; both directions).
+   One store for both sides: kv "poll:<number>" = { n, q, opts, named, multi, by, at, end, closed, votes: { <Discord id>: [option index] }, ch, msg }.
+   Officers only: whoever may read the board may vote (on the board or with the buttons in Discord); whoever may post there may open one;
+   the person who opened it or an admin closes it. A poll is named or anonymous, chosen when it is opened: an anonymous poll never gives
+   out who voted what — not to the board, not to Discord, not to admins. Kept on the server only; never given to the AI. No names in this file. */
+const pollKey = (n) => "poll:" + String(n).padStart(5, "0");
+const pollLive = (p, now) => !p.closed && !(p.end && now > p.end);
+const pollMay = (perms, id) => { if (roleOf(perms, id) === "admin") return "edit"; const u = perms && perms.users && perms.users[id], v = u && u.perms && u.perms.board; return v === "edit" || v === "view" ? v : "none"; };
+const pollVoters = (perms) => [...new Set(ADMIN_IDS.concat(Object.keys((perms && perms.users) || {})))].filter((id) => pollMay(perms, id) !== "none" && ((perms.users && perms.users[id]) || ADMIN_IDS.includes(id)));
+const pollName = (perms, id, p) => String((perms.users && perms.users[id] && perms.users[id].name) || (p.names && p.names[id]) || "?").slice(0, 40);
+function pollOut(p, perms, me, now) {   // what a reader gets: counts always; names only in a named poll
+  const votes = p.votes || {}, ids = Object.keys(votes).filter((id) => votes[id].length), all = pollVoters(perms);
+  const o = { n: p.n, q: p.q, opts: p.opts, named: !!p.named, multi: !!p.multi, by: p.by, at: p.at, end: p.end || 0, live: pollLive(p, now), closedAt: p.closedAt || 0, disc: !!p.msg,
+    counts: p.opts.map((_, i) => ids.filter((id) => votes[id].includes(i)).length), voted: ids.length, of: Math.max(all.length, ids.length), mine: (votes[me] || []).slice() };
+  if (p.named) { o.who = p.opts.map((_, i) => ids.filter((id) => votes[id].includes(i)).map((id) => pollName(perms, id, p))); o.missing = all.filter((id) => !ids.includes(id)).map((id) => pollName(perms, id, p)); }
+  return o;
+}
+function pollMake(body, by, now) {
+  const clean = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, n);
+  const q = clean(body.q, 200), opts = [...new Set((Array.isArray(body.opts) ? body.opts : String(body.opts || "").split(/\r?\n/)).map((x) => clean(x, 80)).filter(Boolean))].slice(0, 10);
+  const hours = Math.round(+body.hours) || 0;
+  if (!q || opts.length < 2) return null;
+  return { q, opts, named: !!body.named, multi: !!body.multi, by, at: now, end: hours > 0 ? now + Math.min(hours, 24 * 60) * 3600000 : 0, closed: false, votes: {}, names: {} };
+}
+async function pollSave(stub, p) { if (!p.n) { const seq = (await stub.kvGet("pollseq")) || { n: 0 }; seq.n++; await stub.kvSet("pollseq", seq); p.n = seq.n; } await stub.kvSet(pollKey(p.n), p); return p; }
+function pollVote(p, user, i, now) {   // false = closed or no such option
+  if (!pollLive(p, now) || !(i >= 0 && i < p.opts.length)) return false;
+  const cur = (p.votes[user.id] || []).slice(), has = cur.includes(i);
+  p.votes[user.id] = p.multi ? (has ? cur.filter((x) => x !== i) : cur.concat(i).sort((a, b) => a - b)) : has ? [] : [i];
+  if (p.named) { p.names = p.names || {}; p.names[user.id] = String(user.name || "").slice(0, 40); }
+  return true;
+}
+/* the poll as a Discord message: the question, a line per option with its count (and the names in a named poll), buttons to vote */
+function pollMsg(p, perms, now) {
+  const o = pollOut(p, perms, "", now), cut = (s, n) => (String(s).length > n ? String(s).slice(0, n - 1) + "…" : String(s));
+  const lines = ["🗳️ **" + o.q + "**"].concat(o.opts.map((t, i) => (i + 1) + ". " + t + " — **" + o.counts[i] + "**" + (o.named && o.who[i].length ? "  (" + cut(o.who[i].join(", "), 300) + ")" : "")));
+  lines.push("", o.voted + " of " + o.of + " officers voted · " + (o.named ? "named" : "anonymous") + " · " + (o.multi ? "several choices" : "one choice") + " · " + (o.live ? (o.end ? "closes <t:" + Math.floor(o.end / 1000) + ":R>" : "open until closed") : "**closed**") + " · poll " + o.n);
+  const rows = [];
+  if (o.live) { for (let i = 0; i < o.opts.length; i += 5) rows.push({ type: 1, components: o.opts.slice(i, i + 5).map((t, k) => ({ type: 2, style: 1, label: cut((i + k + 1) + ". " + t, 80), custom_id: "pv:" + o.n + ":" + (i + k) })) });
+    rows.push({ type: 1, components: [{ type: 2, style: 2, label: "Close the poll", custom_id: "pv:" + o.n + ":close" }] }); }
+  return { content: cut(lines.join("\n"), 1990), components: rows, allowed_mentions: { parse: [] } };
+}
+const pollApi = (env, method, path, body) => fetch("https://discord.com/api/v10" + path, { method, headers: { Authorization: "Bot " + env.DISCORD_BOT_TOKEN, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+async function pollPost(env, stub, p, perms) {   // a poll opened on the board goes to the channel chosen with /poll here
+  const cfg = (await stub.kvGet("bot-cfg")) || {};
+  if (!env.DISCORD_BOT_TOKEN || !/^\d{15,21}$/.test(cfg.pollCh || "")) return "no_channel";
+  try { const r = await pollApi(env, "POST", "/channels/" + cfg.pollCh + "/messages", pollMsg(p, perms, Date.now())); if (!r.ok) return "discord_" + r.status; const m = await r.json(); p.ch = cfg.pollCh; p.msg = String(m.id || ""); await stub.kvSet(pollKey(p.n), p); return ""; } catch (e) { return "discord"; }
+}
+function pollSync(env, ctx, p, perms) {   // a vote on the board: the Discord message gets the new counts (in the background; a failure changes nothing)
+  if (!env.DISCORD_BOT_TOKEN || !p.ch || !p.msg) return;
+  const job = pollApi(env, "PATCH", "/channels/" + p.ch + "/messages/" + p.msg, pollMsg(p, perms, Date.now())).catch(() => {});
+  if (ctx && ctx.waitUntil) ctx.waitUntil(job);
+}
+async function pollRoute(env, ctx, stub, user, body, token, perms) {
+  const lvl = pollMay(perms, user.id), admin = roleOf(perms, user.id) === "admin", now = Date.now();
+  if (lvl === "none") return json({ error: "no_access", token }, 403);
+  const op = String(body.op || "list"), bad = () => json({ error: "bad request", token }, 400);
+  const out = async (more = {}) => { const cfg = (await stub.kvGet("bot-cfg")) || {}; return json({ ok: true, token, polls: (await stub.kvPrefix("poll:")).map((p) => pollOut(p, perms, user.id, now)), edit: lvl === "edit", admin, canPost: !!(env.DISCORD_BOT_TOKEN && cfg.pollCh), ...more }); };
+  if (op === "list") return out();
+  if (op === "add") {
+    if (lvl !== "edit") return json({ error: "view_only", token }, 403);
+    const p = pollMake(body, { id: user.id, name: String(user.name || "").slice(0, 40) }, now); if (!p) return bad();
+    await pollSave(stub, p); const why = body.post ? await pollPost(env, stub, p, perms) : "";
+    return out({ made: p.n, ...(body.post ? { posted: !why, why } : {}) });
+  }
+  const p = await stub.kvGet(pollKey(Math.round(+body.n))); if (!p) return json({ error: "gone", token }, 404);
+  if (op === "vote") { if (!pollVote(p, user, Math.round(+body.i), now)) return json({ error: "closed", token }, 400); await stub.kvSet(pollKey(p.n), p); pollSync(env, ctx, p, perms); return out(); }
+  if (op === "close") { if (!admin && p.by.id !== user.id) return json({ error: "not_yours", token }, 403); if (pollLive(p, now)) { p.closed = true; p.closedAt = now; await stub.kvSet(pollKey(p.n), p); pollSync(env, ctx, p, perms); } return out(); }
+  if (op === "del") { if (!admin && p.by.id !== user.id) return json({ error: "not_yours", token }, 403); await stub.kvSet("polldel:" + String(p.n).padStart(5, "0"), { ...p, delBy: user.id, delAt: now }); await stub.kvDelPrefix(pollKey(p.n)); return out(); }
+  return bad();
+}
+/* 🗳️ the Discord side: /poll new (a form), /poll here (admins: the channel board-made polls go to), and the buttons on a poll */
+async function botPoll(it, d, env, ctx, stub, perms, du) {
+  const admin = roleOf(perms, du.id) === "admin", lvl = pollMay(perms, du.id), now = Date.now();
+  if (lvl === "none") return botSay("Polls are for officers on the 👥 officer table with access to 💬 Board. Nothing was done.");
+  let nm = ""; try { nm = (await stub.nameOf(du.id)) || ""; } catch (e) {}
+  const user = { id: String(du.id), name: botCut(nm || (it.member && it.member.nick) || du.global_name || du.username || "?", 40) };
+  if (it.type === 2) {
+    const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
+    if (sub.name === "here") { if (!admin) return botSay("Only an admin can choose the poll channel.");
+      const cfg = (await stub.kvGet("bot-cfg")) || {}; cfg.pollCh = String(it.channel_id || ""); await stub.kvSet("bot-cfg", cfg);
+      return botSay("✓ Polls opened on the 💬 board will be posted in this channel. The bot must be able to see this channel and send messages here."); }
+    if (lvl !== "edit") return botSay("You can vote, but opening a poll needs the edit right on 💬 Board (👥 table).");
+    return botModal("pvn:" + (o.anonymous ? 0 : 1) + ":" + (o.several ? 1 : 0) + ":" + (Math.round(+o.hours) || 0), "New poll", [botInput("q", "Question", { max: 200 }), botInput("opts", "Options, one per line (2 to 10)", { long: true, max: 900 })]);
+  }
+  if (it.type === 5) {
+    const f = {}; for (const row of d.components || []) for (const c of row.components || []) f[c.custom_id] = String(c.value == null ? "" : c.value);
+    const [, named, multi, hours] = String(d.custom_id).split(":"), p = pollMake({ q: f.q, opts: f.opts, named: named === "1", multi: multi === "1", hours }, user, now);
+    if (!p) return botSay("A poll needs a question and at least two options (one per line). Nothing was saved — your text:\n" + botCut(f.q + "\n" + f.opts, 1500));
+    p.ch = String(it.channel_id || ""); await pollSave(stub, p);
+    if (ctx && ctx.waitUntil && it.application_id && it.token) ctx.waitUntil((async () => {   // which message it became, so a vote on the board can update it
+      await new Promise((r) => setTimeout(r, 1500)); const r = await fetch("https://discord.com/api/v10/webhooks/" + it.application_id + "/" + it.token + "/messages/@original"); if (!r.ok) return;
+      const m = await r.json(), cur = await stub.kvGet(pollKey(p.n)); if (cur && m.id) { cur.msg = String(m.id); await stub.kvSet(pollKey(p.n), cur); } })().catch(() => {}));
+    return Response.json({ type: 4, data: pollMsg(p, perms, now) });
+  }
+  if (it.type === 3) {
+    const [, ns, act] = String(d.custom_id).split(":"), p = await stub.kvGet(pollKey(Math.round(+ns))); if (!p) return botSay("This poll does not exist any more.");
+    if (it.message && it.message.id && (!p.msg || !p.ch)) { p.msg = String(it.message.id); p.ch = String(it.channel_id || p.ch || ""); }
+    if (act === "close") { if (!admin && p.by.id !== user.id) return botSay("Only the person who opened the poll, or an admin, can close it."); if (pollLive(p, now)) { p.closed = true; p.closedAt = now; } }
+    else if (!pollVote(p, user, Math.round(+act), now)) { await stub.kvSet(pollKey(p.n), p); return Response.json({ type: 7, data: pollMsg(p, perms, now) }); }   // closed meanwhile: the message shows it
+    await stub.kvSet(pollKey(p.n), p);
+    return Response.json({ type: 7, data: pollMsg(p, perms, now) });
+  }
   return botSay("Unknown command.");
 }
 async function kvkRoute(stub, user, body, token, perms, env) {
@@ -3587,7 +3700,7 @@ async function authRoute(req, env, path, ctx) {
       return back("login=" + session);
     } catch (e) { return back("login_error=discord"); }
   }
-  if (path === "/auth/me" || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/ssres" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws" || path === "/kvkadm" || path === "/cases") {
+  if (path === "/auth/me" || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/ssres" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws" || path === "/kvkadm" || path === "/cases" || path === "/polls") {
     if (req.method !== "POST" || req.headers.get("Origin") !== SITE_ORIGIN) return json({ error: "forbidden" }, 403);
     let body; try { body = await req.json(); } catch (e) { return json({ error: "bad request" }, 400); }
     const c = await sessionCheck(req, env, body.token);   // Discord login only (the officer password alone no longer opens anything)
@@ -3621,6 +3734,7 @@ async function authRoute(req, env, path, ctx) {
     if (path === "/ssres") return ssresRoute(env, stub, u, body, token, perms);
     if (path === "/kvkadm") return kvkRoute(stub, u, body, token, perms, env);
     if (path === "/cases") return casesRoute(env, ctx, stub, u, body, token, false, perms);
+    if (path === "/polls") return pollRoute(env, ctx, stub, u, body, token, perms);
     if (path === "/attend") return attendRoute(env, stub, u, body, token, canEdit(perms, s.u.id, "attend"), perms);
     if (path === "/plans") return plansRoute(env, stub, u, body, token, perms);
     if (path === "/rewards") return rewardsRoute(stub, u, body, token, perms);
