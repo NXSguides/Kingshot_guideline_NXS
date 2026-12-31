@@ -2746,7 +2746,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2026-12-31e";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2026-12-31f";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
@@ -2768,6 +2768,8 @@ const BOT_COMMANDS = [
       { type: 5, name: "several", description: "Allow several choices (default: one)" },
       { type: 4, name: "hours", description: "Close by itself after this many hours (empty: until closed by hand)", min_value: 1, max_value: 1440 }] },
     { type: 1, name: "here", description: "Admins: polls opened on the board are posted in this channel" }] },
+  { name: "player", description: "A member's basic numbers (NXS and nxs rosters)", contexts: [0], integration_types: [0], options: [
+    { type: 3, name: "name", description: "Name or ID", required: true, max_length: 60, autocomplete: true }] },
   { name: "changes", description: "Player tracking: who changed what (a summary, written 4 times a day)", contexts: [0], integration_types: [0], options: [
     { type: 3, name: "what", description: "Which part", required: true, choices: CH_KINDS.map(([value, name]) => ({ name, value })) },
     { type: 4, name: "days", description: "Since when (default: today)", choices: [{ name: "Today (since the reset)", value: 1 }, { name: "Last 3 days", value: 3 }, { name: "Last 7 days", value: 7 }] },
@@ -2804,13 +2806,46 @@ async function botRegister(env) {   // from the 10-minute timer: one call to Dis
    fetched 4× a day), so a command never waits for it. Kept on the server only. */
 async function botRoster(env, stub, refresh) {
   let c = null; try { c = await stub.kvGet("bot-roster"); } catch (e) {}
-  if (c && (!refresh || Date.now() - c.at < 3 * 3600000)) return c.list || [];
+  if (c && c.v === 2 && (!refresh || Date.now() - c.at < 3 * 3600000)) return c.list || [];   // v 2: each entry also carries the basic numbers for /player
   const list = []; let ok = 0;
   for (const [file, al] of [["data/roster-x7k2p9.json", "NXS"], ["data/n2-roster-x7k2p9.json", "nxs"]]) {
-    try { const r = await openData(JSON.parse(await getText(file)), env); for (const m of (r && r.members) || []) { const id = String(m.id || "").replace(/\D/g, ""); if (id && m.name) list.push([id, String(m.name).slice(0, 60), String((r.alliance && r.alliance.tag) || al).slice(0, 12)]); } ok++; } catch (e) {}
+    try { const r = await openData(JSON.parse(await getText(file)), env); for (const m of (r && r.members) || []) { const id = String(m.id || "").replace(/\D/g, ""); if (id && m.name) list.push([id, String(m.name).slice(0, 60), String((r.alliance && r.alliance.tag) || al).slice(0, 12), botBasics(m)]); } ok++; } catch (e) {}
   }
   if (!ok) return c ? c.list || [] : [];
-  await stub.kvSet("bot-roster", { at: Date.now(), list }); return list;
+  await stub.kvSet("bot-roster", { v: 2, at: Date.now(), list }); return list;
+}
+/* 🪪 /player (Sherry 2026-12-31: "only the basics — Power, Town Center level, troop levels, Mystic Trial; more can be called up"): the numbers
+   the roster fetch already holds for each member of our two alliances, kept with the player list above. Fetched numbers only — nothing worked out,
+   no rating, nothing about being online. Who may: the 📊 Roster column of the 👥 table. */
+function botBasics(m) {
+  const raw = m.raw || {}, tr = raw.troops || {}, st = raw.stats || {}, tt = (z) => (z && z.tier != null ? "T" + z.tier + (z.truegold_level ? " TG" + z.truegold_level : "") : "");
+  const parts = {}; for (const k of ["troop_power", "building_power", "research_power", "hero_power", "hero_gear_power", "governor_gear_power", "governor_charm_power", "pet_power", "master_power"]) { const v = st[k] && (st[k].value ?? st[k]); if (v != null && !isNaN(+v)) parts[k] = +v; }
+  return { p: m.power ?? null, tc: m.tc ?? null, rk: String(m.rank || "").slice(0, 8), k: m.kills ?? null, my: m.mystic ?? null, myr: m.mysticRank ?? null, tr: [tt(tr.infantry), tt(tr.cavalry), tt(tr.archer)], st: parts, at: m.asOf || null };
+}
+const PL_PARTS = [["troop_power", "Troops"], ["building_power", "Buildings"], ["research_power", "Research"], ["hero_power", "Heroes"], ["hero_gear_power", "Hero Gear"], ["governor_gear_power", "Governor Gear"], ["governor_charm_power", "Governor Charms"], ["pet_power", "Pets"], ["master_power", "Masters"]];
+function plText(r, more, cases) {
+  const b = r[3] || {}, n = (v) => (v == null || isNaN(+v) ? "–" : Number(v).toLocaleString("en-US")), tc = b.tc == null ? "–" : +b.tc >= 35 ? "TG" + Math.floor((+b.tc - 30) / 5) + " (" + b.tc + ")" : String(b.tc);
+  const L = ["**" + r[1] + "** [" + r[2] + "] · ID " + r[0] + (b.rk ? " · " + b.rk : ""), "Power: **" + n(b.p) + "** · Town Center: **" + tc + "**" + (b.k != null ? " · Kills: " + n(b.k) : "")];
+  const tr = b.tr || []; L.push("Troops: " + (tr.some(Boolean) ? ["Infantry", "Cavalry", "Archer"].map((x, i) => x + " " + (tr[i] || "–")).join(" · ") : "–"));
+  L.push("Mystic Trial: " + n(b.my) + (b.myr != null ? " (rank " + n(b.myr) + ")" : ""));
+  if (more) { const P = PL_PARTS.filter(([k]) => b.st && b.st[k] != null); L.push("", "Power by part:", P.length ? P.map(([k, lab]) => "• " + lab + ": " + n(b.st[k])).join("\n") : "• not in the roster record");
+    if (cases) L.push("", cases); }
+  L.push("", "From the roster fetch" + (b.at ? " of " + String(b.at).slice(0, 16).replace("T", " ") + " UTC" : "") + ".");
+  return L.join("\n");
+}
+async function botPlayer(it, d, env, stub, perms, du) {
+  const u = perms.users && perms.users[du.id], admin = roleOf(perms, du.id) === "admin", lvl = admin ? "edit" : (u && u.perms && u.perms.ranking) || "none";
+  if (it.type === 4) { if (lvl !== "edit" && lvl !== "view") return Response.json({ type: 8, data: { choices: [] } }); const f = (d.options || []).find((o) => o.focused) || {}; return Response.json({ type: 8, data: { choices: botFind(await botRoster(env, stub, false), f.value).map((r) => ({ name: botCut(r[1] + " · " + r[0] + " · [" + r[2] + "]", 100), value: "#" + r[0] })) } }); }
+  if (lvl !== "edit" && lvl !== "view") return botSay("This needs access to 📊 Roster on the 👥 officer table. Nothing was shown.");
+  const ros = await botRoster(env, stub, false), cid = String(d.custom_id || "").split(":"), q = it.type === 3 ? "#" + cid[2] : String(((d.options || []).find((o) => o.name === "name") || {}).value || "").trim();
+  const pick = /^#(\d{5,12})$/.exec(q), r = pick ? ros.find((x) => x[0] === pick[1]) : botFind(ros, q)[0];
+  if (!ros.length) return botSay("The roster could not be read just now. Please try again in a few minutes.");
+  if (!r) return botSay("Nobody in the NXS or nxs roster matches “" + botCut(q, 60) + "”. This looks up our own two alliances only.");
+  const more = it.type === 3 && (cid[1] === "more" || cid[1] === "postm"), post = it.type === 3 && /^post/.test(cid[1]);
+  let cases = ""; if (more && !post) { const cl = admin ? "edit" : (u && u.perms && (u.perms.cases || u.perms.board)) || "none"; if (cl === "edit" || cl === "view") { const open = (await stub.kvPrefix("mc:")).filter((c) => c.st !== "closed" && (c.pid ? c.pid === r[0] : botNorm(c.name) === botNorm(r[1]))); cases = "📁 Member cases not closed: " + (open.length ? open.map(botCode).join(", ") : "none"); } }
+  const data = { content: botCut(plText(r, more, cases), 1990), allowed_mentions: { parse: [] } };
+  if (post) return Response.json({ type: 4, data });
+  return Response.json({ type: it.type === 3 ? 7 : 4, data: { ...data, flags: 64, components: [{ type: 1, components: (more ? [] : [{ type: 2, style: 1, label: "➕ More", custom_id: "pl:more:" + r[0] }]).concat([{ type: 2, style: 2, label: "📣 Post in channel", custom_id: "pl:" + (more ? "postm" : "post") + ":" + r[0] }]) }] } });
 }
 const botNorm = (x) => String(x || "").normalize("NFKC").toLowerCase().replace(/[\s\u200b-\u200f\u3000]+/g, "");
 function botFind(list, q) {   // names that start with what was typed first, then names that hold it; 3+ digits also match the start of the ID
@@ -2876,6 +2911,7 @@ async function botRoute(req, env, ctx) {
   const du = (it.member && it.member.user) || it.user || {}, d = it.data || {};
   if (!/^\d{15,21}$/.test(String(du.id || "")) || !env.TIMERS) return botSay("Something is missing on the server side. Nothing was saved.");
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), perms = withSeed(await stub.kvGet("perms"));
+  if (d.name === "player" || /^pl:/.test(String(d.custom_id || ""))) { try { return await botPlayer(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 🪪 player
   if (d.name === "changes") { try { return await botChanges(it, d, env, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 🔎 changes
   if (d.name === "events" || /^ev:/.test(String(d.custom_id || ""))) { try { return await botEvents(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was changed."); } }   // 📅 events
   if (d.name === "poll" || /^pv[n:]/.test(String(d.custom_id || ""))) { try { return await botPoll(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved — please try again later." : "Something went wrong on the server. Nothing was saved."); } }   // 🗳️ polls: their own rights (💬 Board)

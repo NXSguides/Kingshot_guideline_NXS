@@ -115,4 +115,14 @@ r = await send(ecmd(ADMIN, "off")); r = await fetch("http://127.0.0.1:" + port +
   ok(/\*\*Alpha\*\* \[NXS\] — 50 → 55/.test(chText(dg, "tc", "ours", "")) && /No change in this part/.test(chText(dg, "pet", "all", "")), "changes: Town Center levels; a part nobody changed"); }
 r = await send({ type: 2, ...who(STRANGER), data: { type: 1, name: "changes", options: [{ name: "what", value: "hgear" }] } }); ok(/needs access to 🔎 Changes/.test(text(r)), "changes: not without the 🔎 Changes right", r);
 r = await send({ type: 2, ...who(ADMIN), data: { type: 1, name: "changes", options: [{ name: "what", value: "hgear" }] } }); ok(r.j.data.flags === 64 && /no summary for this range yet/.test(text(r)), "changes: private answer; says so when there is no summary yet", r);
+// 🪪 player: the text, on a made-up member
+{ const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), cut = (a, b) => src.slice(src.indexOf(a), src.indexOf(b));
+  const { botBasics, plText } = new Function(cut("function botBasics", "async function botPlayer") + "; return { botBasics, plText };")();
+  const m = { id: 123456, name: "Alpha", power: 123456789, tc: 45, rank: "R4", kills: 5000000, mystic: 1234, mysticRank: 12, asOf: "2026-12-31T14:13:00Z", raw: { troops: { infantry: { tier: 10, truegold_level: 4 }, cavalry: { tier: 10 }, archer: null }, stats: { hero_gear_power: { value: 12000000, rank: 3 }, pet_power: { value: 500 } } } };
+  const r = ["123456", "Alpha", "NXS", botBasics(m)], tx = plText(r, false, "");
+  ok(/\*\*Alpha\*\* \[NXS\] · ID 123456 · R4\nPower: \*\*123,456,789\*\* · Town Center: \*\*TG3 \(45\)\*\* · Kills: 5,000,000\nTroops: Infantry T10 TG4 · Cavalry T10 · Archer –\nMystic Trial: 1,234 \(rank 12\)/.test(tx) && /roster fetch of 2026-12-31 14:13 UTC/.test(tx) && !/Power by part/.test(tx), "player: the basics", tx);
+  const t2 = plText(r, true, "📁 Member cases not closed: NXS-001"); ok(/Power by part:\n• Hero Gear: 12,000,000\n• Pets: 500\n\n📁 Member cases not closed: NXS-001/.test(t2), "player: More — power by part and open cases", t2);
+  ok(/Town Center: \*\*29\*\*/.test(plText(["1", "B", "nxs", botBasics({ tc: 29 })], false, "")) && /Troops: –/.test(plText(["1", "B", "nxs", botBasics({})], false, "")), "player: below TG the plain level; missing parts show –"); }
+r = await send({ type: 2, ...who(STRANGER), data: { type: 1, name: "player", options: [{ name: "name", value: "x" }] } }); ok(/needs access to 📊 Roster/.test(text(r)), "player: not without the 📊 Roster right", r);
+r = await send({ type: 2, ...who(ADMIN), data: { type: 1, name: "player", options: [{ name: "name", value: "x" }] } }); ok(r.j.data.flags === 64 && /roster could not be read/.test(text(r)), "player: private answer; says so when the roster cannot be read (as here)", r);
 process.exit(fail);
