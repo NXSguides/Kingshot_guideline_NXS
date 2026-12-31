@@ -13,7 +13,7 @@
 const $ = (id) => document.getElementById(id), esc = OFFICER.util.esc;
 let lang = OFFICER.lang || "en";
 const T = {
-  en: { mt: "Minute timer", mtOpen: "🔁 Minute timer", every: "Every (s)", hold: "Hold (s)", start: "Start", stop: "Stop / reset", next: "next in", holding: "hold", opa: "See-through", pop: "Keep on top of other windows (computer)", popV: "Small floating window (Safari: it only shows the countdown — press Start first; nothing in it can be pressed)", snd: "Sound", drag: "Drag to move",
+  en: { mt: "Minute timer", mtOpen: "🔁 Minute timer", every: "Every (s)", hold: "Hold (s)", start: "Start", stop: "Stop / reset", next: "next in", holding: "hold", opa: "See-through", pop: "Keep on top of other windows (computer)", popV: "Small floating picture (Safari on a Mac: it only shows the countdown — press Start first; nothing in it can be pressed)", snd: "Sound", drag: "Drag to move",
     t: "Rally timing", d2: "Double rally", d3: "Triple rally", c1: "Counter-rally", c2: "Counter double rally",
     rally: "Rally time (min)", who: "Rally captain", march: "March (s)", after: "Lands after (s)", aHintD: "Lands after: 0 = lands first. Type 1 for a rally that should land 1 second later.",
     aHintC: "Lands after: how many seconds after their rally ours should land.", eM: "Their march (s)",
@@ -21,7 +21,7 @@ const T = {
     cant: "Cannot be done: started together with theirs it lands {n} s after them.", land0: "All land in the same second.", landN: "{a} lands {n} s later.",
     need: "Fill in every march time.", needE: "Fill in their march time and ours.", note: "Same rally time for everyone. The countdown is the one shown on the rally in the game.",
     copy: "Copy for the game chat", copied: "Copied", keep: "Names and times stay on this device.", close: "Close", tip: "Rally timing" },
-  zh: { mt: "每分鐘計時器", mtOpen: "🔁 每分鐘計時器", every: "每幾秒", hold: "停留（秒）", start: "開始", stop: "停止／歸零", next: "下一次", holding: "停留", opa: "透明度", pop: "固定在其他視窗上面（電腦）", popV: "小浮動視窗（Safari：只會顯示倒數，先按開始；裡面不能按任何東西）", snd: "聲音", drag: "拖曳移動",
+  zh: { mt: "每分鐘計時器", mtOpen: "🔁 每分鐘計時器", every: "每幾秒", hold: "停留（秒）", start: "開始", stop: "停止／歸零", next: "下一次", holding: "停留", opa: "透明度", pop: "固定在其他視窗上面（電腦）", popV: "小浮動畫面（Mac 的 Safari：只會顯示倒數，先按開始；裡面不能按任何東西）", snd: "聲音", drag: "拖曳移動",
     t: "集結時間計算", d2: "雙集結", d3: "三集結", c1: "反集結", c2: "反雙集結",
     rally: "集結時間（分鐘）", who: "隊長", march: "行軍（秒）", after: "晚幾秒打到", aHintD: "晚幾秒打到：0 = 最先打到。要晚 1 秒打到的那一團填 1。",
     aHintC: "晚幾秒打到：我們要比對方的集結晚幾秒打到。", eM: "對方行軍（秒）",
@@ -29,7 +29,7 @@ const T = {
     cant: "做不到：就算跟對方同時開，也會比對方晚 {n} 秒打到。", land0: "全部同一秒打到。", landN: "{a} 晚 {n} 秒打到。",
     need: "請把每個人的行軍時間都填上。", needE: "請填對方和我們的行軍時間。", note: "大家的集結時間要一樣。倒數就是遊戲裡集結上顯示的那個倒數。",
     copy: "複製給遊戲聊天", copied: "已複製", keep: "名字和時間只留在這台裝置上。", close: "關閉", tip: "集結時間計算" },
-  pt: { mt: "Timer de minuto", mtOpen: "🔁 Timer de minuto", every: "A cada (s)", hold: "Segurar (s)", start: "Iniciar", stop: "Parar / zerar", next: "próximo em", holding: "segurar", opa: "Transparência", pop: "Manter por cima das outras janelas (computador)", popV: "Janelinha flutuante (Safari: só mostra a contagem — aperte Iniciar antes; nada nela pode ser tocado)", snd: "Som", drag: "Arraste para mover",
+  pt: { mt: "Timer de minuto", mtOpen: "🔁 Timer de minuto", every: "A cada (s)", hold: "Segurar (s)", start: "Iniciar", stop: "Parar / zerar", next: "próximo em", holding: "segurar", opa: "Transparência", pop: "Manter por cima das outras janelas (computador)", popV: "Imagem flutuante pequena (Safari no Mac: só mostra a contagem — aperte Iniciar antes; nada nela pode ser tocado)", snd: "Som", drag: "Arraste para mover",
     t: "Tempo dos rallies", d2: "Rally duplo", d3: "Rally triplo", c1: "Contra-rally", c2: "Contra-rally duplo",
     rally: "Tempo de rally (min)", who: "Capitão do Rally", march: "Marcha (s)", after: "Chega depois (s)", aHintD: "Chega depois: 0 = chega primeiro. Digite 1 no rally que deve chegar 1 segundo depois.",
     aHintC: "Chega depois: quantos segundos depois do rally deles o nosso deve chegar.", eM: "Marcha deles (s)",
@@ -37,7 +37,7 @@ const T = {
     cant: "Não dá: mesmo abrindo junto com o deles, chega {n} s depois.", land0: "Todos chegam no mesmo segundo.", landN: "{a} chega {n} s depois.",
     need: "Preencha todos os tempos de marcha.", needE: "Preencha a marcha deles e a nossa.", note: "O mesmo tempo de rally para todos. A contagem é a que aparece no rally dentro do jogo.",
     copy: "Copiar para o chat do jogo", copied: "Copiado", keep: "Nomes e tempos ficam só neste aparelho.", close: "Fechar", tip: "Tempo dos rallies" },
-  ar: { mt: "مؤقّت الدقيقة", mtOpen: "🔁 مؤقّت الدقيقة", every: "كل (ث)", hold: "انتظار (ث)", start: "ابدأ", stop: "إيقاف / تصفير", next: "التالي بعد", holding: "انتظار", opa: "الشفافية", pop: "إبقاؤه فوق النوافذ الأخرى (الكمبيوتر)", popV: "نافذة صغيرة عائمة (Safari: تعرض العدّ فقط — اضغط ابدأ أولاً؛ لا يمكن الضغط على شيء داخلها)", snd: "الصوت", drag: "اسحب للتحريك",
+  ar: { mt: "مؤقّت الدقيقة", mtOpen: "🔁 مؤقّت الدقيقة", every: "كل (ث)", hold: "انتظار (ث)", start: "ابدأ", stop: "إيقاف / تصفير", next: "التالي بعد", holding: "انتظار", opa: "الشفافية", pop: "إبقاؤه فوق النوافذ الأخرى (الكمبيوتر)", popV: "صورة صغيرة عائمة (Safari على Mac: تعرض العدّ فقط — اضغط ابدأ أولاً؛ لا يمكن الضغط على شيء داخلها)", snd: "الصوت", drag: "اسحب للتحريك",
     t: "توقيت الحشود", d2: "حشد مزدوج", d3: "حشد ثلاثي", c1: "حشد مضاد", c2: "حشد مضاد مزدوج",
     rally: "مدة الحشد (دقيقة)", who: "قائد الحشد", march: "الزحف (ث)", after: "يصل بعد (ث)", aHintD: "يصل بعد: 0 = يصل أولًا. اكتب 1 للحشد الذي يجب أن يصل بعد ثانية واحدة.",
     aHintC: "يصل بعد: بكم ثانية يجب أن يصل حشدنا بعد حشدهم.", eM: "زحفهم (ث)",
@@ -45,7 +45,7 @@ const T = {
     cant: "غير ممكن: حتى لو بدأ مع حشدهم سيصل بعدهم بـ {n} ث.", land0: "الجميع يصل في الثانية نفسها.", landN: "{a} يصل بعد {n} ث.",
     need: "أدخل كل أوقات الزحف.", needE: "أدخل زحفهم وزحفنا.", note: "مدة الحشد نفسها للجميع. العدّاد هو الظاهر على الحشد داخل اللعبة.",
     copy: "نسخ لدردشة اللعبة", copied: "تم النسخ", keep: "الأسماء والأوقات تبقى على هذا الجهاز فقط.", close: "إغلاق", tip: "توقيت الحشود" },
-  ko: { mt: "1분 타이머", mtOpen: "🔁 1분 타이머", every: "주기 (초)", hold: "대기 (초)", start: "시작", stop: "정지 / 초기화", next: "다음까지", holding: "대기", opa: "투명도", pop: "다른 창 위에 고정 (컴퓨터)", popV: "작은 떠 있는 창 (Safari: 카운트다운만 보여요 — 먼저 시작을 누르세요; 창 안에서는 아무것도 누를 수 없어요)", snd: "소리", drag: "끌어서 이동",
+  ko: { mt: "1분 타이머", mtOpen: "🔁 1분 타이머", every: "주기 (초)", hold: "대기 (초)", start: "시작", stop: "정지 / 초기화", next: "다음까지", holding: "대기", opa: "투명도", pop: "다른 창 위에 고정 (컴퓨터)", popV: "작은 떠 있는 화면 (Mac의 Safari: 카운트다운만 보여요 — 먼저 시작을 누르세요; 안에서는 아무것도 누를 수 없어요)", snd: "소리", drag: "끌어서 이동",
     t: "집결 시간 계산", d2: "2중 집결", d3: "3중 집결", c1: "반격 집결", c2: "2중 반격 집결",
     rally: "집결 시간 (분)", who: "대장", march: "행군 (초)", after: "늦게 도착 (초)", aHintD: "늦게 도착: 0 = 가장 먼저 도착. 1초 늦게 도착할 집결에는 1을 입력하세요.",
     aHintC: "늦게 도착: 상대 집결보다 몇 초 뒤에 도착할지.", eM: "상대 행군 (초)",
@@ -169,14 +169,18 @@ function open() { build(); draw(); if (!dlg.open) dlg.show(); place(); }
    see-through with the slider, one button starts and stops (stopping resets). A round = "every" seconds counting down, then "hold" seconds, then
    the next round by itself. A short beep and a flash at each change. On a computer (Chrome / Edge) ⧉ puts it in its own little window that stays
    on top of other windows; a web page cannot float over the game on a phone, and it cannot press anything in the game. Settings stay on the device. ===== */
-/* 📺 ⧉ on Safari (Mac, iPad, iPhone) — Armada works on a Mac or a tablet and had no ⧉ button (Sherry 2026-12-31). A page gets a window of its
+/* 📺 ⧉ on Safari on a Mac — Armada works on a Mac or a tablet and had no ⧉ button (Sherry 2026-12-31). A page gets a window of its
    own (Document Picture-in-Picture) only in Chrome / Edge on a computer. Everywhere else the one thing that may float above other windows and
    apps is a VIDEO in picture-in-picture — so the countdown is painted on a canvas four times a second and that canvas is played as a video.
    It shows only: nothing in it can be pressed (start the timer first), and the system decides its size and corner. Whether it keeps running
    while another app is in front is up to the system. */
 const VP = (() => {
   let cur = null;
-  const can = () => { if ("documentPictureInPicture" in window) return false; try { const v = document.createElement("video"); return !!HTMLCanvasElement.prototype.captureStream && (!!document.pictureInPictureEnabled || (typeof v.webkitSupportsPresentationMode === "function" && v.webkitSupportsPresentationMode("picture-in-picture"))); } catch (e) { return false; } };
+  /* not on iPhone / iPad (Sherry tried it on her iPhone, 2026-12-31, from the Home Screen icon and from Safari, with and without the sound track):
+     the picture goes away as soon as the app is left — iOS stops the page, and a painted picture has nothing left to play. So there the button
+     is not shown at all; this stays for Safari on a Mac, where the browser keeps running behind other windows. */
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const can = () => { if ("documentPictureInPicture" in window || ios) return false; try { const v = document.createElement("video"); return !!HTMLCanvasElement.prototype.captureStream && (!!document.pictureInPictureEnabled || (typeof v.webkitSupportsPresentationMode === "function" && v.webkitSupportsPresentationMode("picture-in-picture"))); } catch (e) { return false; } };
   function stop(only) { if (!cur || (typeof only === "function" && cur.paint !== only)) return; const c = cur; cur = null; clearInterval(c.iv); try { c.stream.getTracks().forEach((x) => x.stop()); } catch (e) {} try { if (c.ac) c.ac.close(); } catch (e) {} c.v.remove(); }
   async function start(paint, w, h) {
     if (cur) { const same = cur.paint === paint; try { if (document.pictureInPictureElement) await document.exitPictureInPicture(); else if (cur.v.webkitSetPresentationMode) cur.v.webkitSetPresentationMode("inline"); } catch (e) {} stop(); if (same) return false; }
