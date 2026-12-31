@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-30T00:21:28.064Z",
+ "updated": "2026-12-31T00:21:23.976Z",
  "timezone": "UTC",
- "from": "2026-12-30",
+ "from": "2026-12-31",
  "days": 42,
  "events": [
   {
@@ -73,29 +73,6 @@
    "start": "2026-12-28",
    "end": "2027-01-03",
    "days": 7,
-   "fightDays": [],
-   "times": {}
-  },
-  {
-   "id": "Defeat nearby beasts",
-   "emoji": "🐺",
-   "name": {
-    "en": "Defeat nearby beasts",
-    "zh": "清理野獸",
-    "ko": "야수 처치",
-    "de": "Besiege Bestien in der Nähe",
-    "fr": "Bats la bête proche",
-    "pt": "Derrotar feras próximas",
-    "tr": "Civardaki hayvanları yen",
-    "id": "Lawan buas terdekat",
-    "ru": "Усмирение зверей",
-    "th": "เอาชนะสัตว์อสูรที่อยู่ใกล้เคียง",
-    "ar": "اهزم الوحوش القريبة",
-    "es": "Derrota bestias cerca"
-   },
-   "start": "2026-12-29",
-   "end": "2026-12-30",
-   "days": 2,
    "fightDays": [],
    "times": {}
   },
@@ -178,38 +155,6 @@
     ]
    },
    "guide": "viking-vengeance"
-  },
-  {
-   "id": "bear-hunt",
-   "emoji": "🐻",
-   "name": {
-    "en": "Bear Hunt",
-    "zh": "狩獵巨熊",
-    "ko": "자이언트 베어 사냥",
-    "de": "Bärenjagd",
-    "fr": "Chasse à l'Ours",
-    "pt": "Caça ao Urso",
-    "tr": "Ayı Avı",
-    "id": "Bear Hunt",
-    "ru": "Охота на медведя",
-    "th": "ล่าหมี",
-    "ar": "صيد الدببة",
-    "es": "Cacería del Oso"
-   },
-   "start": "2026-12-30",
-   "end": "2026-12-30",
-   "days": 1,
-   "fightDays": [
-    1
-   ],
-   "times": {
-    "1": [
-     "13:00",
-     "19:00",
-     "22:00"
-    ]
-   },
-   "guide": "bear-hunt"
   },
   {
    "id": "Blizzard Brawl",
@@ -2759,6 +2704,38 @@
    "fightDays": [],
    "times": {},
    "guide": "wavebound-voyage"
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-02-10",
+   "end": "2027-02-10",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
   }
  ]
 }
