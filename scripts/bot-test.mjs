@@ -71,4 +71,23 @@ r = await send(pv(ADMIN, "pv:1:0")); r = await send(pv(ADMIN, "pv:1:close")); ok
 r = await send(form(ADMIN, "pvn:0:1:0", { q: "Secret?", opts: "Yes\nNo" })); r = await send(pv(ADMIN, "pv:2:0")); r = await send(pv(ADMIN, "pv:2:1")); ok(/1\. Yes — \*\*1\*\*$/m.test(text(r)) && /2\. No — \*\*1\*\*$/m.test(text(r)) && !/Tester/.test(text(r)) && /anonymous · several choices · open until closed/.test(text(r)), "poll: anonymous + several choices — both counted, no name anywhere", r);
 r = await send(pcmd(ADMIN, "here")); ok(/will be posted in this channel/.test(text(r)), "poll here: the channel for board-made polls is set", r);
 r = await fetch("http://127.0.0.1:" + port + "/discord").then((x) => x.json()); ok(r.pollChannel === true, "… and the status page says so", r);
+// 📅 events: the text, on a made-up calendar (the local Worker cannot read the site's calendar file)
+{ const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), cut = (a, b) => src.slice(src.indexOf(a), src.indexOf(b));
+  const { evText, evSoon } = new Function(cut("const EV_DOW = ", "async function evCal()") + "; return { evText, evSoon };")();
+  const cal = { events: [{ id: "bear", emoji: "🐻", name: { en: "Bear Hunt", zh: "熊獵" }, start: "2027-01-01", end: "2027-01-01", days: 1, fightDays: [1], times: { 1: ["13:00", "19:00"] } },
+    { id: "kvk", emoji: "👑", name: { en: "KvK" }, start: "2026-12-28", end: "2027-01-04", days: 8, fightDays: [6], times: {} },
+    { id: "ss", emoji: "⚔️", name: { en: "Swordland" }, start: "2026-12-27", end: "2027-01-02", days: 7, fightDays: [7], times: { 7: ["02:00", "14:00"] } },
+    { id: "bb", name: { en: "Brawl" }, start: "2027-01-01", end: "2027-01-02", days: 2, fightDays: [], times: {} }, { id: "hr", name: { en: "Roulette" }, start: "2026-12-30", end: "2027-01-01", days: 3, fightDays: [], times: {} }] };
+  const now = Date.parse("2027-01-01T12:05:00Z"), tx = evText(cal, 2, "en", now);
+  ok(/now 12:05 UTC/.test(tx) && /\*\*Fri 2027-01-01\*\* — today\n⏰ 🐻 Bear Hunt — \*\*13:00 · 19:00 UTC\*\*/.test(tx) && /▶️ Starts: Brawl \(2 days\)/.test(tx) && /🔚 Last day: Roulette/.test(tx) && /🔁 Running: 👑 KvK 5\/8/.test(tx), "events: today — set times, starts, last day, running", tx);
+  ok(/\*\*Sat 2027-01-02\*\* — tomorrow\n⏰ ⚔️ Swordland \(day 7 of 7\) — \*\*02:00 · 14:00 UTC\*\*\n⚔️ 👑 KvK \(day 6 of 8\) — battle day/.test(tx), "events: tomorrow — a timed last day and a battle day without a time", tx);
+  ok(/熊獵/.test(evText(cal, 1, "zh", now)) && /Bear Hunt/.test(evText(cal, 1, "xx", now)), "events: names in the reader's language, English otherwise");
+  const soon = evSoon(cal, now); ok(soon.length === 1 && soon[0].key === "2027-01-01 13:00" && soon[0].names[0] === "🐻 Bear Hunt", "events: 13:00 is within the hour at 12:05; 19:00 is not", soon);
+  ok(evSoon(cal, Date.parse("2027-01-01T13:01:00Z")).length === 0 && evSoon(cal, Date.parse("2027-01-02T01:10:00Z"))[0].time === "02:00", "events: nothing once it has started; the next day's 02:00 is found after midnight"); }
+const ecmd = (id, sub, options = []) => ({ type: 2, ...who(id), channel_id: "555555555555555555", data: { type: 1, name: "events", options: [{ type: 1, name: sub, options }] } });
+r = await send(ecmd(STRANGER, "show")); ok(/officers on the/.test(text(r)), "events: not for someone outside the 👥 table", r);
+r = await send(ecmd(ADMIN, "show")); ok(r.j.type === 4 && r.j.data.flags === 64, "events show: answers privately (here: the calendar cannot be read)", r);
+r = await send(ecmd(ADMIN, "here")); ok(/one event post a day/.test(text(r)), "events here: the channel is set", r);
+r = await fetch("http://127.0.0.1:" + port + "/discord").then((x) => x.json()); ok(r.eventsChannel === true && r.pollChannel === true, "… and the status page says so", r);
+r = await send(ecmd(ADMIN, "off")); r = await fetch("http://127.0.0.1:" + port + "/discord").then((x) => x.json()); ok(r.eventsChannel === false, "events off: switched off again", r);
 process.exit(fail);

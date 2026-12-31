@@ -70,7 +70,7 @@ const json = (obj, status = 200) => Response.json(obj, { status, headers: cors }
 export default {
   /* ⏱️ one timed job (Cloudflare cron, wrangler.jsonc): every 10 min read who holds each Outpost (GitHub's own 30-min schedule skipped runs
      for 12 h on 2026-12-07). The 🎯 blacklist is still looked up only when an officer presses ↻ Reload. */
-  async scheduled(ev, env, ctx) { ctx.waitUntil(opLiveFetch(env).catch(() => {})); ctx.waitUntil(ghJobs(env).catch(() => {})); ctx.waitUntil(botRegister(env).catch(() => {})); if (env.TIMERS) ctx.waitUntil((async () => { await attRescue(env).catch(() => {}); const st = env.TIMERS.get(env.TIMERS.idFromName("all")); await st.attSnap(); await st.boardSnap(); })().catch(() => {})); },
+  async scheduled(ev, env, ctx) { ctx.waitUntil(opLiveFetch(env).catch(() => {})); ctx.waitUntil(ghJobs(env).catch(() => {})); ctx.waitUntil(botRegister(env).catch(() => {})); ctx.waitUntil(evTick(env).catch(() => {})); if (env.TIMERS) ctx.waitUntil((async () => { await attRescue(env).catch(() => {}); const st = env.TIMERS.get(env.TIMERS.idFromName("all")); await st.attSnap(); await st.boardSnap(); })().catch(() => {})); },
   async fetch(req, env, ctx) {
     if (req.method === "POST" && env.LIMITS) { try { if (await env.LIMITS.get("rescue-lock")) return json({ error: "maintenance" }, 503); } catch (e) {} }   // 🛟 a few seconds while lost attendance lists are read back (attRescue)
     try { return await handle(req, env, ctx); }
@@ -2746,7 +2746,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2026-12-31b";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2026-12-31c";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const BOT_COMMANDS = [
@@ -2767,6 +2767,10 @@ const BOT_COMMANDS = [
       { type: 5, name: "several", description: "Allow several choices (default: one)" },
       { type: 4, name: "hours", description: "Close by itself after this many hours (empty: until closed by hand)", min_value: 1, max_value: 1440 }] },
     { type: 1, name: "here", description: "Admins: polls opened on the board are posted in this channel" }] },
+  { name: "events", description: "Game events: what is on, which day, what time (UTC)", contexts: [0], integration_types: [0], options: [
+    { type: 1, name: "show", description: "Today and the next days", options: [{ type: 4, name: "days", description: "How many days (default 2: today and tomorrow)", min_value: 1, max_value: 7 }] },
+    { type: 1, name: "here", description: "Admins: post the events in this channel every day, and a line before each set time" },
+    { type: 1, name: "off", description: "Admins: stop the daily event post" }] },
 ];
 const botHex = (h) => new Uint8Array((String(h).match(/../g) || []).map((b) => parseInt(b, 16)));
 async function botVerify(req, env, raw) {
@@ -2855,7 +2859,7 @@ async function botRoute(req, env, ctx) {
     let cmd = null; const rd = async () => { try { cmd = env.TIMERS ? await env.TIMERS.get(env.TIMERS.idFromName("all")).kvGet("bot-cmd") : null; } catch (e) {} };
     await rd(); if (env.DISCORD_BOT_TOKEN && !(cmd && cmd.v === BOT_CMD_V)) { try { await botRegister(env); } catch (e) {} await rd(); }   // not registered yet: do it now instead of waiting for the 10-minute timer
     let players = 0; try { if (env.TIMERS && env.DISCORD_BOT_PUBLIC_KEY) players = (await botRoster(env, env.TIMERS.get(env.TIMERS.idFromName("all")), true)).length; } catch (e) {}   // a count only, never a name
-    return json({ key: !!env.DISCORD_BOT_PUBLIC_KEY, token: !!env.DISCORD_BOT_TOKEN, v: BOT_CMD_V, commands: cmd || null, players, pollChannel: await (async () => { try { return !!((await env.TIMERS.get(env.TIMERS.idFromName("all")).kvGet("bot-cfg")) || {}).pollCh; } catch (e) { return false; } })() });
+    return json({ key: !!env.DISCORD_BOT_PUBLIC_KEY, token: !!env.DISCORD_BOT_TOKEN, v: BOT_CMD_V, commands: cmd || null, players, ...(await (async () => { try { const st = env.TIMERS.get(env.TIMERS.idFromName("all")), c = (await st.kvGet("bot-cfg")) || {}, e = (await st.kvGet("bot-ev")) || {}; return { pollChannel: !!c.pollCh, eventsChannel: !!c.evCh, eventsLastPost: e.day || null, ...(e.err ? { eventsError: e.err } : {}) }; } catch (e) { return { pollChannel: false, eventsChannel: false }; } })()) });
   }
   if (req.method !== "POST") return json({ error: "forbidden" }, 403);
   const raw = await req.text();
@@ -2865,6 +2869,7 @@ async function botRoute(req, env, ctx) {
   const du = (it.member && it.member.user) || it.user || {}, d = it.data || {};
   if (!/^\d{15,21}$/.test(String(du.id || "")) || !env.TIMERS) return botSay("Something is missing on the server side. Nothing was saved.");
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), perms = withSeed(await stub.kvGet("perms"));
+  if (d.name === "events" || /^ev:/.test(String(d.custom_id || ""))) { try { return await botEvents(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was changed."); } }   // 📅 events
   if (d.name === "poll" || /^pv[n:]/.test(String(d.custom_id || ""))) { try { return await botPoll(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved — please try again later." : "Something went wrong on the server. Nothing was saved."); } }   // 🗳️ polls: their own rights (💬 Board)
   const admin = roleOf(perms, du.id) === "admin", pu = perms.users && perms.users[du.id];
   const lvl = admin ? "edit" : (pu && pu.perms && (pu.perms.cases || pu.perms.board)) || "none";
@@ -3055,6 +3060,64 @@ async function botPoll(it, d, env, ctx, stub, perms, du) {
     return Response.json({ type: 7, data: pollMsg(p, perms, now) });
   }
   return botSay("Unknown command.");
+}
+/* 📅 EVENTS in Discord (2026-12-31, Sherry: "what events are on, which day, what time UTC"). Source: data/calendar.json — the home-page
+   calendar as data (next 42 days, written 4× a day by the game-events job; exactly what members see). /events show = today and the next days;
+   /events here (admins) = this channel gets one post a day after the reset and a line about an hour before each set time; /events off stops it.
+   The 10-minute timer does the posting, so "an hour before" means 50–65 minutes. All times UTC. */
+const EV_DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], EV_LANGS = { "zh-TW": "zh", "zh-CN": "zh", ko: "ko", "pt-BR": "pt", de: "de", fr: "fr", tr: "tr", id: "id", ru: "ru", th: "th", "es-ES": "es", "es-419": "es" };
+const evIso = (t) => new Date(t).toISOString().slice(0, 10);
+const evName = (e, lang) => (e.emoji ? e.emoji + " " : "") + String((e.name && (e.name[lang] || e.name.en)) || e.id);
+const evOn = (cal, day) => ((cal && cal.events) || []).filter((e) => e.start <= day && day <= e.end).map((e) => { const n = Math.round((Date.parse(day) - Date.parse(e.start)) / 86400000) + 1; return { e, n, times: (e.times && e.times[n]) || [], fight: (e.fightDays || []).includes(n) }; });
+function evDayText(cal, day, lang, label) {
+  const on = evOn(cal, day), L = ["**" + EV_DOW[new Date(day + "T00:00:00Z").getUTCDay()] + " " + day + "**" + (label ? " — " + label : "")];
+  const timed = on.filter((x) => x.times.length), rest = on.filter((x) => !x.times.length), dn = (x) => (x.e.days > 1 ? " (day " + x.n + " of " + x.e.days + ")" : "");
+  timed.sort((a, b) => a.times[0].localeCompare(b.times[0])).forEach((x) => L.push("⏰ " + evName(x.e, lang) + dn(x) + " — **" + x.times.join(" · ") + " UTC**"));
+  rest.filter((x) => x.fight && x.e.days > 1 && (x.e.fightDays || []).length < x.e.days).forEach((x) => L.push("⚔️ " + evName(x.e, lang) + dn(x) + " — battle day"));
+  const starts = rest.filter((x) => x.n === 1), ends = on.filter((x) => x.n === x.e.days && x.e.days > 1), run = rest.filter((x) => x.n > 1 && x.n < x.e.days);
+  if (starts.length) L.push("▶️ Starts: " + starts.map((x) => evName(x.e, lang) + (x.e.days > 1 ? " (" + x.e.days + " days)" : "")).join(", "));
+  if (ends.length) L.push("🔚 Last day: " + ends.map((x) => evName(x.e, lang)).join(", "));
+  if (run.length) L.push("🔁 Running: " + run.map((x) => evName(x.e, lang) + " " + x.n + "/" + x.e.days).join(", "));
+  if (L.length === 1) L.push("(nothing on the calendar)");
+  return L.join("\n");
+}
+function evText(cal, days, lang, now) {
+  const t0 = Math.floor(now / 86400000) * 86400000, out = [];
+  for (let i = 0; i < days; i++) out.push(evDayText(cal, evIso(t0 + i * 86400000), lang, i === 0 ? "today" : i === 1 ? "tomorrow" : ""));
+  let s = "📅 All times UTC — now " + new Date(now).toISOString().slice(11, 16) + " UTC\n\n" + out.join("\n\n");
+  return s.length > 1950 ? s.slice(0, 1949) + "…" : s;
+}
+function evSoon(cal, now) {   // the set times that start within the next 65 minutes: [{ key, at, time, names }]
+  const t0 = Math.floor(now / 86400000) * 86400000, by = new Map();
+  for (const d of [t0, t0 + 86400000]) for (const x of evOn(cal, evIso(d))) for (const tm of x.times) { const m = /^(\d\d):(\d\d)$/.exec(tm); if (!m) continue;
+    const at = d + (+m[1] * 60 + +m[2]) * 60000; if (at - now <= 0 || at - now > 65 * 60000) continue;
+    const key = evIso(d) + " " + tm; if (!by.has(key)) by.set(key, { key, at, time: tm, ids: [], names: [] }); const g = by.get(key); if (!g.ids.includes(x.e.id)) { g.ids.push(x.e.id); g.names.push(evName(x.e, "en")); } }
+  return [...by.values()].sort((a, b) => a.at - b.at);
+}
+async function evCal() { try { const c = JSON.parse(await getText("data/calendar.json")); return c && Array.isArray(c.events) ? c : null; } catch (e) { return null; } }
+async function evTick(env) {   // from the 10-minute timer
+  if (!env.DISCORD_BOT_TOKEN || !env.TIMERS) return;
+  const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), cfg = (await stub.kvGet("bot-cfg")) || {};
+  if (!/^\d{15,21}$/.test(cfg.evCh || "")) return;
+  const cal = await evCal(); if (!cal) return;
+  const now = Date.now(), today = evIso(now); let st = (await stub.kvGet("bot-ev")) || {}, dirty = false;
+  const say = async (content) => { try { const r = await pollApi(env, "POST", "/channels/" + cfg.evCh + "/messages", { content, allowed_mentions: { parse: [] } }); if (!r.ok && st.err !== r.status) { st.err = r.status; dirty = true; } if (r.ok && st.err) { delete st.err; dirty = true; } return r.ok; } catch (e) { return false; } };
+  if (st.day !== today) { if (await say(evText(cal, 2, "en", now))) { st = { day: today, sent: (st.sent || []).filter((k) => k >= evIso(now - 86400000)) }; dirty = true; } }
+  if (st.day === today) for (const g of evSoon(cal, now)) { if ((st.sent || []).includes(g.key)) continue;
+    if (await say("⏰ **" + g.time + " UTC** (<t:" + Math.floor(g.at / 1000) + ":R>) — " + g.names.join(", "))) { st.sent = (st.sent || []).concat(g.key); dirty = true; } }
+  if (dirty) await stub.kvSet("bot-ev", st);
+}
+async function botEvents(it, d, env, stub, perms, du) {
+  if (!roleOf(perms, du.id)) return botSay("This is for officers on the 👥 officer table. Nothing was done.");
+  const admin = roleOf(perms, du.id) === "admin", lang = EV_LANGS[it.locale] || "en";
+  if (it.type === 3) { const days = Math.max(1, Math.min(7, Math.round(+String(d.custom_id).split(":")[2]) || 2)), cal = await evCal(); return cal ? Response.json({ type: 4, data: { content: evText(cal, days, "en", Date.now()), allowed_mentions: { parse: [] } } }) : botSay("The calendar could not be read just now. Please try again in a few minutes."); }
+  const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
+  if (sub.name === "here" || sub.name === "off") { if (!admin) return botSay("Only an admin can choose where the daily event post goes.");
+    const cfg = (await stub.kvGet("bot-cfg")) || {}; if (sub.name === "here") cfg.evCh = String(it.channel_id || ""); else delete cfg.evCh; await stub.kvSet("bot-cfg", cfg);
+    return botSay(sub.name === "here" ? "✓ This channel now gets one event post a day (after the 00:00 UTC reset; the first one within 10 minutes) and a line about an hour before each set time. The bot must be able to see this channel and send messages here. /events off stops it." : "✓ The daily event post is off."); }
+  const days = Math.max(1, Math.min(7, Math.round(+o.days) || 2)), cal = await evCal();
+  if (!cal) return botSay("The calendar could not be read just now. Please try again in a few minutes.");
+  return botSay(evText(cal, days, lang, Date.now()), { components: [{ type: 1, components: [{ type: 2, style: 2, label: "📣 Post in channel", custom_id: "ev:post:" + days }] }] });
 }
 async function kvkRoute(stub, user, body, token, perms, env) {
   const admin = roleOf(perms, user.id) === "admin", u = perms && perms.users && perms.users[user.id];
