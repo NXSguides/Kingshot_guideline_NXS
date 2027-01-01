@@ -4171,10 +4171,14 @@ function kvCard(e, note, open) {
 const kvRow = (e) => { const inc = kvInc(e), l = inc[inc.length - 1]; return { k: e.k, id: e.id || "", name: e.name || "", kid: e.kid || "", al: e.al || "", st: KV_LABEL[e.st] || "On record", n: inc.length, last: l ? kdDayMin(l[0]) : "", what: l ? String(l[2]) : "", first: kdDayMin(e.at), note: e.note || "" }; };
 async function kvSync(env, stub, touch) {   // copy the list into the NAP sheet and take over a status or a note typed there; → true / false / null (no sheet)
   if (!env.KINGDOM_NAP_SHEET_URL || !env.KINGDOM_NAP_SHEET_KEY) return null;
-  const list = await kvLoad(stub), looks = ((await stub.kvGet("kd-chlog")) || []).slice(-300); let res = null, err = "";
+  const list = await kvLoad(stub), looks = ((await stub.kvGet("kd-chlog")) || []).slice(-300); let res = null, err = "", sanc = null, records = null;
+  try { const sc = await ksGet(stub), now = Date.now(), cell = (r, p) => (p === 1 || (!r.k.length && !r.c.length) ? r.s.join("/") : [r.s.length ? "sign " + r.s.join("/") : "", r.k.length ? "keep " + r.k.join("/") : "", r.c.length ? "cxl " + r.c.join("/") : ""].filter(Boolean).join("\n")), ph = Array.from({ length: sc.n }, (_, i) => ksRows(sc, i + 1));   // 🏯 the plan as a grid for the sheet's "Sanctuaries" tab
+    sanc = { n: sc.n, now: ksNow(sc, now), tags: sc.order, forts: sc.order.map((t) => (sc.forts || {})[t] || 0), cells: sc.order.map((t, a) => ph.map((rows, i) => cell(rows[a], i + 1))), ffa: ph.map((rows, i) => { if (i < 2) return ""; const used = new Set(rows.flatMap((r) => r.s.concat(r.k))), free = []; for (let k = 1; k <= KS_N; k++) if (!used.has(k)) free.push(k); return free.join(" & "); }),
+      text: ksText(sc, ksNow(sc, now)).replace(/^```\n|\n```$/g, ""), at: kdDayMin(sc.at), by: (sc.by && sc.by.name) || "", run: sc.run ? "Posted every Tuesday 00:00 UTC; next: phase " + sc.run.p + " on " + kdDayMin(sc.run.at) + " UTC" : "" }; } catch (e) {}
+  try { records = (await krLoad(stub)).filter((r) => r.team === "nap").map((r) => ({ k: r.k, kind: r.kind, title: r.title, text: r.text, at: kdDayMin(r.at), by: (r.by && r.by.name) || "", ed: r.ed ? kdDayMin(r.ed.at) + " by " + r.ed.name : "" })); } catch (e) {}   // 📜 the NAP team's rules and decisions for the "Rules" tab
   const inc = []; for (const e of list) for (const v of kvInc(e)) inc.push([kdDayMin(v[0]), e.name || "", e.id || "", e.al || "", String(v[2]), v[3] || "", v[1]]);
   inc.sort((a, b) => (a[0] < b[0] ? 1 : -1));
-  try { const r = await fetch(env.KINGDOM_NAP_SHEET_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: env.KINGDOM_NAP_SHEET_KEY, op: "sync", rows: list.map(kvRow), touch: touch || {}, incidents: inc.slice(0, 2000),
+  try { const r = await fetch(env.KINGDOM_NAP_SHEET_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: env.KINGDOM_NAP_SHEET_KEY, op: "sync", rows: list.map(kvRow), touch: touch || {}, incidents: inc.slice(0, 2000), ...(sanc ? { sanc } : {}), ...(records ? { records } : {}),
       lookups: looks.slice().reverse().map((l) => [kdDayMin(l.at), l.name || "", (CH_KINDS.find((x) => x[0] === l.kind) || [0, l.kind])[1], l.days === 1 ? "today" : l.days + " days", l.al || "whole NAP", l.q || ""]) }) });
     res = await r.json().catch(() => null); if (!res || !res.ok) err = botCut(String((res && res.error) || "HTTP " + r.status), 120); }
   catch (e) { err = "no answer from the sheet"; }
@@ -4517,9 +4521,10 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
   const cfg = (await stub.kvGet("kd-cfg")) || {}, lvl = kdMay(it, cfg, perms, du, d.name === "kingdom" ? "any" : d.name === "changes" || isVio || isAnn || isSan ? "nap" : "tr");
   if (isVio) return kdVio(it, d, env, ctx, stub, perms, du, cfg, lvl);
   if (isAnn) return kdAnn(it, d, env, ctx, stub, perms, du, cfg, lvl);
-  if (isSan) return kdSanc(it, d, env, ctx, stub, perms, du, cfg, lvl);
-  if (d.name === "poll" || /^kq/.test(cid)) return kdPoll(it, d, env, ctx, stub, perms, du, cfg);
-  if (d.name === "record" || /^kr/.test(cid)) return kdRec(it, d, env, ctx, stub, perms, du, cfg);
+  const toSheet = () => { if (ctx && ctx.waitUntil) ctx.waitUntil(kvSync(env, stub, {}).catch(() => {})); };   // 📘 the Sanctuaries and Rules tabs follow at once (otherwise within 10 minutes)
+  if (isSan) { const r = await kdSanc(it, d, env, ctx, stub, perms, du, cfg, lvl); if (it.type === 5 || (it.type === 2 && ["schedule", "stop"].includes(((d.options || [])[0] || {}).name))) toSheet(); return r; }
+  if (d.name === "poll" || /^kq/.test(cid)) { const r = await kdPoll(it, d, env, ctx, stub, perms, du, cfg); if (/^kq:\d+:rec$/.test(cid)) toSheet(); return r; }
+  if (d.name === "record" || /^kr/.test(cid)) { const r = await kdRec(it, d, env, ctx, stub, perms, du, cfg); if (it.type === 5 || /^kr:rmy:/.test(cid)) toSheet(); return r; }
   const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
   if (it.type === 2 && d.name === "changes") {   // 🔎 Sherry 2027-01-01: the whole NAP can be looked up, but never quietly: "要讓大家看到你在查 才不會又亂查別人資料" → the answer always goes to the channel with the asker's name, and the look-up is kept (kd-chlog)
     if (lvl === "none") return botSay(cfg.g ? "This is for the kingdom's NAP team (their role, in the kingdom server). Nothing was shown." : "The kingdom space is not set up yet (an admin runs `/kingdom setup`). Nothing was shown.");
@@ -4705,7 +4710,7 @@ const KD_HELP_NAP = ["🤝 **NAP team**",
   "🏯 `/sanctuary schedule` — post the Sanctuaries and forts of the coming phase in this channel every Tuesday 00:00 UTC with @everyone (nothing to fill in) · `show` — this week's phase, and a list to look at the others · `stop` · `paste` — change the plan",
   "📣 `/announce new` · `list` · `open` · `delete` — an announcement written ahead, posted within 10 minutes after its time (UTC), with @everyone unless switched off; `weekly:` repeats it",
   "🔎 `/changes` — who upgraded what in the NAP alliances. The answer always goes to the channel with your name",
-  "📘 `/nap access` — open the NAP Google Sheet for your own Google account"];
+  "📘 `/nap access` — open the NAP Google Sheet for your own Google account (violations, incidents, look-ups, the Sanctuaries by phase, the rules and decisions)"];
 function kdHelp(tr, nap, admin, shared) {
   const L = ["🏛️ **Kingdom 2189 bot — what it can do**"];
   if (tr) L.push("", ...KD_HELP_TR);

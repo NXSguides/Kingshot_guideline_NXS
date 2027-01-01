@@ -1,5 +1,5 @@
 const fs = require("fs"); const src = fs.readFileSync(process.argv[2], "utf8");
-const { mergeRows, rowOf, HEAD } = new Function(src + "; return { mergeRows, rowOf, HEAD };")();
+const { mergeRows, rowOf, HEAD, sancGrid, ruleRows } = new Function(src + "; return { mergeRows, rowOf, HEAD, sancGrid, ruleRows };")();
 let fail = 0; const ok = (c, m, x) => { console.log((c ? "✅ " : "❌ ") + m + (c ? "" : " — " + JSON.stringify(x))); if (!c) fail++; };
 const rows = [{ k: 1, id: "111", name: "A", kid: 2189, al: "RED", st: "On record", n: 2, last: "2027-01-01 05:00", what: "hit a city", first: "2026-12-30 10:00", note: "" }, { k: 2, name: "B", st: "Warned", n: 1, note: "talked to R5" }];
 const r0 = rowOf(rows[0]); ok(r0.length === HEAD.length && r0[5] === "On record" && r0[6] === 2 && r0[8] === "hit a city", "NAP sheet: row of a player", r0);
@@ -7,4 +7,8 @@ let m = mergeRows([], rows, {}); ok(m.rows.length === 2 && !m.edits.length, "NAP
 const was = m.rows.map((r) => r.map(String)); was[0][5] = "Blacklisted"; was[0][10] = "agreed on 01-02"; was[1][5] = "nonsense"; was[1].push("own column");
 m = mergeRows(was, rows, {}); ok(m.rows[0][5] === "Blacklisted" && m.rows[0][10] === "agreed on 01-02" && m.edits.length === 1 && m.edits[0].k === 1 && m.edits[0].st === "Blacklisted" && m.edits[0].note === "agreed on 01-02" && m.rows[1][5] === "Warned" && m.rows[1][HEAD.length] === "own column", "NAP sheet: a status and a note typed in the sheet win and go back; an unknown status is not taken; own columns stay", m);
 m = mergeRows(was, [{ ...rows[0], st: "Cleared" }, rows[1]], { 1: ["st"] }); ok(m.rows[0][5] === "Cleared" && m.edits[0].st === undefined && m.edits[0].note === "agreed on 01-02", "NAP sheet: a status the bot just changed wins", m.edits);
+const g = sancGrid({ n: 3, now: 2, tags: ["AAA", "BB"], forts: [2, 0], cells: [["12", "sign 5\nkeep 12", "sign 10\nkeep 12\ncxl 5"], ["4", "sign 1\nkeep 4", "sign 2\nkeep 1\ncxl 4"]], ffa: ["", "", "3 & 4"] });
+ok(g.head.join("|") === "Alliance|Fort|Phase 1|Phase 2  ◀ this week|Phase 3" && g.rows.length === 3 && g.rows[0].join("|") === "AAA|F2|12|sign 5\nkeep 12|sign 10\nkeep 12\ncxl 5" && g.rows[1][1] === "" && g.rows[2].join("|") === "FFA||||3 & 4", "NAP sheet: Sanctuaries tab — a row per alliance, a column per phase, this week marked, FFA underneath", g);
+const rr = ruleRows([{ k: 3, kind: "decision", title: "D3", text: "t", at: "2027-01-01", by: "x" }, { k: 2, kind: "rule", title: "R2", text: "t" }, { k: 1, kind: "rule", title: "R1", text: "t" }, { k: 5, kind: "decision", title: "D5", text: "t", ed: "2027-01-02 by y" }]);
+ok(rr.map((r) => r[0] + r[1]).join() === "#1Rule,#2Rule,#5Decision,#3Decision" && rr[2][6] === "2027-01-02 by y" && rr[0].length === 7, "NAP sheet: Rules tab — rules first in their order, then decisions, newest first", rr);
 process.exit(fail);
