@@ -70,7 +70,7 @@ const json = (obj, status = 200) => Response.json(obj, { status, headers: cors }
 export default {
   /* ⏱️ one timed job (Cloudflare cron, wrangler.jsonc): every 10 min read who holds each Outpost (GitHub's own 30-min schedule skipped runs
      for 12 h on 2026-12-07). The 🎯 blacklist is still looked up only when an officer presses ↻ Reload. */
-  async scheduled(ev, env, ctx) { ctx.waitUntil(opLiveFetch(env).catch(() => {})); ctx.waitUntil(ghJobs(env).catch(() => {})); ctx.waitUntil(botRegister(env).catch(() => {})); ctx.waitUntil(kdRegister(env).catch(() => {})); ctx.waitUntil(kdCron(env).catch(() => {})); ctx.waitUntil(kaTick(env).catch(() => {})); ctx.waitUntil((async () => { if (env.KINGDOM_NAP_SHEET_URL && env.TIMERS) await kvSync(env, env.TIMERS.get(env.TIMERS.idFromName("all")), {}); })().catch(() => {})); ctx.waitUntil(evTick(env).catch(() => {})); if (env.TIMERS) ctx.waitUntil((async () => { await attRescue(env).catch(() => {}); const st = env.TIMERS.get(env.TIMERS.idFromName("all")); await st.attSnap(); await st.boardSnap(); })().catch(() => {})); },
+  async scheduled(ev, env, ctx) { ctx.waitUntil(opLiveFetch(env).catch(() => {})); ctx.waitUntil(ghJobs(env).catch(() => {})); ctx.waitUntil(botRegister(env).catch(() => {})); ctx.waitUntil(kdRegister(env).catch(() => {})); ctx.waitUntil(kdCron(env).catch(() => {})); ctx.waitUntil(kaTick(env).catch(() => {})); ctx.waitUntil(ksTick(env).catch(() => {})); ctx.waitUntil((async () => { if (env.KINGDOM_NAP_SHEET_URL && env.TIMERS) await kvSync(env, env.TIMERS.get(env.TIMERS.idFromName("all")), {}); })().catch(() => {})); ctx.waitUntil(evTick(env).catch(() => {})); if (env.TIMERS) ctx.waitUntil((async () => { await attRescue(env).catch(() => {}); const st = env.TIMERS.get(env.TIMERS.idFromName("all")); await st.attSnap(); await st.boardSnap(); })().catch(() => {})); },
   async fetch(req, env, ctx) {
     if (req.method === "POST" && env.LIMITS) { try { if (await env.LIMITS.get("rescue-lock")) return json({ error: "maintenance" }, 503); } catch (e) {} }   // 🛟 a few seconds while lost attendance lists are read back (attRescue)
     try { return await handle(req, env, ctx); }
@@ -2761,7 +2761,7 @@ const NAP_CHOICES = NAP_TAGS.map(([g, t]) => ({ name: g + " with its academy / f
 const napPick = (v) => { const g = /^g:(.+)$/.exec(String(v || "")), hit = g && NAP_TAGS.find((x) => x[0] === g[1]); return hit ? hit[1] : NAP_TAGS.some((x) => x[1].includes(v)) ? [v] : null; };
 const KD_ST = [["applied", "📝 Applied"], ["review", "🔎 Checking"], ["ok", "✅ Approved"], ["invited", "✉️ Invited"], ["arrived", "🏠 Arrived"], ["no", "⛔ Declined"], ["left", "↩️ Withdrew"]];   // 🏛️ kingdom transfer list (above the command list: it is built at load)
 const KV_ST = [["rec", "📝 On record"], ["warned", "⚠️ Warned"], ["black", "⛔ Blacklisted"], ["cleared", "✅ Cleared"]];
-const KD_CMD_V = "2027-01-01j";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
+const KD_CMD_V = "2027-01-01k";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
 const KD_COMMANDS = [
   { name: "transfer", description: "Kingdom transfer list, by batch", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "add", description: "Add one applicant (with a player ID the basic data is looked up)", options: [
@@ -2791,6 +2791,11 @@ const KD_COMMANDS = [
     { type: 1, name: "remove", description: "Take a player off the list for good", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] }]},
   { name: "nap", description: "NAP team: the Google Sheet", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "access", description: "Open the NAP Google Sheet for your own Google account", options: [{ type: 5, name: "view", description: "Only to look" }] }] },
+  { name: "sanctuary", description: "NAP team: Sanctuaries and forts by phase, posted every week", contexts: [0], integration_types: [0], options: [
+    { type: 1, name: "paste", description: "Paste or change the plan for all phases" },
+    { type: 1, name: "show", description: "Show one phase (default: the next one to be posted)", options: [{ type: 4, name: "phase", description: "Which phase", min_value: 1, max_value: 30 }, { type: 5, name: "share", description: "Post it here for everyone" }] },
+    { type: 1, name: "schedule", description: "Post a phase at a set time, then the next phase every 7 days", options: [{ type: 4, name: "phase", description: "The phase that goes out first", required: true, min_value: 1, max_value: 30 }, { type: 3, name: "when", description: "When, in UTC, as 2027-01-05 00:00", required: true, max_length: 20 }, { type: 7, name: "channel", description: "Where (default: this channel)", channel_types: [0, 5] }, { type: 5, name: "everyone", description: "Start with @everyone (default: yes)" }] },
+    { type: 1, name: "stop", description: "Stop the weekly post (the plan is kept)" }] },
   { name: "announce", description: "NAP team: announcements written ahead and posted on time", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "new", description: "Write an announcement for later", options: [{ type: 3, name: "when", description: "When, in UTC, as 2027-01-05 00:00", required: true, max_length: 20 }, { type: 7, name: "channel", description: "The channel it goes to (default: this one)", channel_types: [0, 5] }, { type: 5, name: "everyone", description: "Start it with @everyone (default: yes)" }, { type: 5, name: "weekly", description: "Post it again every week at that time" }] },
     { type: 1, name: "list", description: "The announcements that are waiting" },
@@ -4019,11 +4024,79 @@ async function kdAnn(it, d, env, ctx, stub, perms, du, cfg, lvl) {
   return botSay("Unknown command.");
 }
 
+// 🏯 Sanctuary assignment by phase (Sherry 2027-01-01: "遺跡每週要更新 根據是哪一期來更新 格式基本上是固定的 … 週二00:00"; "讓他好看一點 意思是文字對齊").
+// The plan is pasted in her own short form (an alliance tag on its own line, then "P3: +10, keep 12, cancel 5") and kept on the Worker only (kv kd-sanc): no plan in this file.
+const KS_N = 12;   // Sanctuaries on the map: the ones no alliance signs or keeps in a phase are listed as FFA
+const ksNums = (v) => (String(v).match(/\d+/g) || []).map(Number).filter((n) => n >= 1 && n <= 99);
+function ksParse(text) {   // → { order, plan: { TAG: { <phase>: { s, k, c } } }, forts, n, bad: [lines not understood] }
+  const out = { order: [], plan: {}, forts: {}, n: 0, bad: [] }; let tag = "";
+  for (const raw of String(text || "").split(/\r?\n/)) { const ln = raw.trim(); if (!ln) continue;
+    const fm = /^forts?\s*[:：]\s*(.+)$/i.exec(ln), pm = /^P(?:hase)?\s*(\d{1,2})\s*[:：]\s*(.+)$/i.exec(ln);
+    if (fm) { for (const m of fm[1].matchAll(/([A-Za-z0-9]{2,5})\s*[-:=]?\s*(\d{1,2})/g)) out.forts[m[1]] = +m[2]; continue; }
+    if (/^[A-Za-z0-9]{2,5}$/.test(ln) && !/^P\d+$/i.test(ln)) { tag = ln; if (!out.plan[tag]) { out.plan[tag] = {}; out.order.push(tag); } continue; }
+    if (pm && tag) { const e = { s: [], k: [], c: [] }; let ok = true;
+      for (const part of pm[2].split(/[,，;]/)) { const t = part.trim(); if (!t) continue; const m = /^(\+|sign(?:\s*up)?|keep|cancel|cxl)\s*(.+)$/i.exec(t), ns = m ? ksNums(m[2]) : [];
+        if (!m || !ns.length) { ok = false; continue; } const key = /^(\+|sign)/i.test(m[1]) ? "s" : /^keep/i.test(m[1]) ? "k" : "c"; e[key].push(...ns); }
+      if (!ok) out.bad.push(botCut(ln, 60)); out.plan[tag][+pm[1]] = e; out.n = Math.max(out.n, +pm[1]); continue; }
+    out.bad.push(botCut(ln, 60)); }
+  return out;
+}
+const ksDump = (sc) => (sc.order || []).map((t) => t + "\n" + Object.keys(sc.plan[t] || {}).map(Number).sort((a, b) => a - b).map((p) => { const e = sc.plan[t][p]; return "P" + p + ": " + [e.s.length ? "+" + e.s.join("/") : "", e.k.length ? "keep " + e.k.join("/") : "", e.c.length ? "cancel " + e.c.join("/") : ""].filter(Boolean).join(", "); }).join("\n")).join("\n\n") + (Object.keys(sc.forts || {}).length ? "\n\nForts: " + Object.entries(sc.forts).map(([t, n]) => t + " " + n).join(", ") : "");
+function ksRows(sc, p) {   // one row per alliance for this phase. A Sanctuary held in the phase before and neither kept nor signed again is a cancel, also when the pasted line left it out.
+  return (sc.order || []).map((t) => { const e = (sc.plan[t] || {})[p] || { s: [], k: [], c: [] }, b = (sc.plan[t] || {})[p - 1], held = b ? b.s.concat(b.k) : [];
+    return { t, s: e.s, k: e.k, c: [...new Set(e.c.concat(held.filter((n) => !e.k.includes(n) && !e.s.includes(n))))], f: (sc.forts || {})[t] }; });
+}
+function ksText(sc, p) {   // the post: a code block, so the columns line up in Discord
+  const rows = ksRows(sc, p), col = (key, label) => { if (!rows.some((r) => r[key].length)) return null; const w = Math.max(...rows.map((r) => r[key].join("/").length)); return (r) => (r[key].length ? label + " " + r[key].join("/").padStart(w) : " ".repeat(label.length + 1 + w)); };
+  const cols = [col("s", "sign"), col("k", "keep"), col("c", "cxl")].filter(Boolean), tw = Math.max(...rows.map((r) => r.t.length)), anyF = rows.some((r) => r.f);
+  const used = new Set(rows.flatMap((r) => r.s.concat(r.k))), free = []; for (let i = 1; i <= KS_N; i++) if (!used.has(i)) free.push(i);
+  const lines = rows.map((r) => (r.t.padEnd(tw) + "  " + cols.map((c) => c(r)).join("  ") + (anyF && r.f ? "   Fort " + r.f : "")).trimEnd());
+  return "```\nList of Sanctuaries and Forts\nPhase " + p + "\n\n" + lines.join("\n") + (free.length ? "\n\nFFA: " + free.join(" & ") : "") + "\n```";
+}
+const ksRun = (sc) => (sc.run ? "📅 Phase " + sc.run.p + " is posted " + kdDayMin(sc.run.at) + " UTC (<t:" + Math.floor(sc.run.at / 1000) + ":R>) in <#" + sc.run.ch + ">" + (sc.run.all ? " with @everyone" : "") + ", then the next phase every 7 days, up to phase " + sc.n + "." + (sc.run.err ? " ⚠️ last try: " + sc.run.err : "") : "📅 No weekly post is set (`/sanctuary schedule`).");
+async function ksTick(env) {   // the 10-minute timer: post the phase that is due, then move on one phase and one week
+  if (!env.KINGDOM_BOT_TOKEN || !env.TIMERS) return;
+  const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), sc = await stub.kvGet("kd-sanc"), now = Date.now(); if (!sc || !sc.run || sc.run.at > now) return;
+  const r = sc.run, err = await kaPost(env, { ch: r.ch, all: r.all, text: ksText(sc, r.p) });
+  if (err && now - r.at < 6 * 3600000) { await stub.kvSet("kd-sanc", { ...sc, run: { ...r, err } }); return; }   // failed: tried again for 6 hours, then this week is skipped
+  await stub.kvSet("kd-sanc", { ...sc, run: r.p + 1 > sc.n ? null : { ...r, p: r.p + 1, at: r.at + 7 * 86400000, err: err ? "phase " + r.p + " was not posted (" + err + ")" : "" } });
+}
+async function kdSanc(it, d, env, ctx, stub, perms, du, cfg, lvl) {
+  const cid = String(d.custom_id || ""), sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
+  if (lvl === "none") return botSay(cfg.g ? "This is for the kingdom's NAP team (their role, in the kingdom server). Nothing was done." : "The kingdom space is not set up yet (an admin runs `/kingdom setup`). Nothing was done.");
+  const who = botCut((it.member && it.member.nick) || du.global_name || du.username || "?", 40), sc = (await stub.kvGet("kd-sanc")) || null, now = Date.now(), none = "No Sanctuary plan is saved yet: `/sanctuary paste` takes it. Nothing was done.";
+  if (it.type === 2) {
+    if (sub.name === "paste") return botModal("ksp:0", "Sanctuary plan, all phases", [botInput("text", "Tag on its own line, then P1: +12, keep 5, cancel 3", { long: true, max: 4000, value: sc ? ksDump(sc).slice(0, 4000) : "" })]);
+    if (!sc) return botSay(none);
+    if (sub.name === "show") { const p = Math.round(+o.phase) || (sc.run ? sc.run.p : 1); if (p < 1 || p > sc.n) return botSay("The plan has phases 1 to " + sc.n + ".");
+      return o.share ? Response.json({ type: 4, data: { content: ksText(sc, p), allowed_mentions: { parse: [] } } }) : botSay(ksRun(sc) + "\n" + ksText(sc, p) + "\nPlan saved by " + ((sc.by && sc.by.name) || "?") + ", " + kdDayMin(sc.at) + " UTC · `share:True` posts it here for everyone"); }
+    if (sub.name === "schedule") { const p = Math.round(+o.phase), at = kaWhen(o.when), ch = String(o.channel || it.channel_id || "");
+      if (!(p >= 1 && p <= sc.n)) return botSay("The plan has phases 1 to " + sc.n + ". Nothing was set.");
+      if (!at) return botSay("Write the time as `2027-01-05 00:00` (UTC). Nothing was set.");
+      if (at < now - 60000) return botSay("That time is already over (now it is " + kdDayMin(now) + " UTC). Nothing was set.");
+      if (!/^\d{15,21}$/.test(ch)) return botSay("Choose the channel it goes to. Nothing was set.");
+      const next = { ...sc, run: { ch, all: o.everyone === false ? 0 : 1, p, at, err: "", by: who } }; await stub.kvSet("kd-sanc", next);
+      return botSay("✓ " + ksRun(next) + "\nThe bot must be able to see that channel, send messages there" + (next.run.all ? " and mention @everyone" : "") + ". `/sanctuary stop` ends it. This is what goes out first:\n" + ksText(next, p)); }
+    if (sub.name === "stop") { if (!sc.run) return botSay("No weekly post is set. Nothing was changed."); await stub.kvSet("kd-sanc", { ...sc, run: null }); return botSay("✓ The weekly post is stopped. The plan itself is kept."); }
+  }
+  if (it.type === 5 && cid.split(":")[0] === "ksp") {
+    const f = {}; for (const row of d.components || []) for (const c of row.components || (row.component ? [row.component] : [])) f[c.custom_id] = String(c.value == null ? "" : c.value).trim();
+    const pr = ksParse(f.text);
+    if (!pr.order.length || !pr.n) return botSay("No alliance with phases was found. Write the tag on its own line, then one line per phase, as `P1: +12, keep 5, cancel 3`. Nothing was saved.");
+    if (pr.bad.length) return botSay("⚠️ " + pr.bad.length + " line(s) were not understood, so nothing was saved:\n" + pr.bad.slice(0, 8).map((x) => "> " + x).join("\n") + "\nRun `/sanctuary paste` again" + (sc ? " (the saved plan is still there)." : "."));
+    const next = { order: pr.order, plan: pr.plan, forts: pr.forts, n: pr.n, by: { id: String(du.id), name: who }, at: now, run: sc && sc.run && sc.run.p <= pr.n ? sc.run : null }; await stub.kvSet("kd-sanc", next);
+    const gaps = pr.order.filter((t) => Object.keys(pr.plan[t]).length < pr.n), p = next.run ? next.run.p : 1;
+    return botSay("✓ Saved: " + pr.order.length + " alliances (" + pr.order.join(", ") + "), phases 1 to " + pr.n + (Object.keys(pr.forts).length ? ", forts for " + Object.keys(pr.forts).join(", ") : ", no forts line") + "." + (gaps.length ? "\n⚠️ Not every phase is filled for: " + gaps.join(", ") : "") + "\n" + ksRun(next) + "\nPhase " + p + " looks like this (`/sanctuary show phase:` for the others):\n" + ksText(next, p));
+  }
+  return botSay("Unknown command.");
+}
+
 async function botKingdom(it, d, env, ctx, stub, perms, du) {
-  const cid = String(d.custom_id || ""), isVio = d.name === "violation" || d.name === "nap" || d.name === "Log as a violation" || /^kv/.test(cid), isAnn = d.name === "announce" || /^ka/.test(cid);   // 🤝 the NAP team's parts
-  const cfg = (await stub.kvGet("kd-cfg")) || {}, lvl = kdMay(it, cfg, perms, du, d.name === "kingdom" ? "any" : d.name === "changes" || isVio || isAnn ? "nap" : "tr");
+  const cid = String(d.custom_id || ""), isVio = d.name === "violation" || d.name === "nap" || d.name === "Log as a violation" || /^kv/.test(cid), isAnn = d.name === "announce" || /^ka/.test(cid), isSan = d.name === "sanctuary" || /^ks/.test(cid);   // 🤝 the NAP team's parts
+  const cfg = (await stub.kvGet("kd-cfg")) || {}, lvl = kdMay(it, cfg, perms, du, d.name === "kingdom" ? "any" : d.name === "changes" || isVio || isAnn || isSan ? "nap" : "tr");
   if (isVio) return kdVio(it, d, env, ctx, stub, perms, du, cfg, lvl);
   if (isAnn) return kdAnn(it, d, env, ctx, stub, perms, du, cfg, lvl);
+  if (isSan) return kdSanc(it, d, env, ctx, stub, perms, du, cfg, lvl);
   const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
   if (it.type === 2 && d.name === "changes") {   // 🔎 Sherry 2027-01-01: the whole NAP can be looked up, but never quietly: "要讓大家看到你在查 才不會又亂查別人資料" → the answer always goes to the channel with the asker's name, and the look-up is kept (kd-chlog)
     if (lvl === "none") return botSay(cfg.g ? "This is for the kingdom's NAP team (their role, in the kingdom server). Nothing was shown." : "The kingdom space is not set up yet (an admin runs `/kingdom setup`). Nothing was shown.");
@@ -4196,9 +4269,20 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
 }
 
 // The help comes in two parts, one per team, and a person sees the part(s) of the team(s) they are in (Sherry 2027-01-01: "要分成transfer還有NAP的功能 … 根據權限可以看到不同的東西").
-const KD_HELP_TR = ["🧳 **Transfer team**", "🧳 `/transfer batch` — the batches; with `number:` start or edit one (dates, invites left, Transfer Power Cap, notes about passes and rules); with `delete:` an admin deletes one", "🧳 `/transfer add` — add one applicant; with a player ID the name, kingdom, alliance, Town Center level and power are filled in", "🧳 `/transfer paste` — add several at once (30 lines at most), one per line: a player ID (text after it becomes the note) or a name", "🧳 `/transfer list` — the list by status; `status:` shows one status, `batch:` an older batch, `share:` shows it to the channel", "👥 `/transfer group` — everyone of one kingdom + alliance at once: show the group, set everyone's status, or take the whole group off the list (asks first)", "📗 `/transfer access` — open the Google Sheet for your own Google account (you type its e-mail address; it is passed to the sheet and not kept by the bot)", "🧳 `/transfer open` — one applicant: comment, change the status, edit, look up again, post in the channel, remove"];
-const KD_HELP_NAP = ["🤝 **NAP team**", "🚫 `/violation add` · `list` · `open` · `remove` — violations and blacklist: one entry per player, every incident with what happened, when and who recorded it; status On record → Warned → Blacklisted → Cleared. Also: right-click a message → Apps → *Log as a violation*",
-  "📣 `/announce new` · `list` · `open` · `delete` — an announcement written ahead: it is posted in the chosen channel within 10 minutes after its time (UTC), with @everyone unless you switch that off; `weekly:` repeats it", "📘 `/nap access` — open the NAP Google Sheet for your own Google account", "🔎 `/changes` — NAP team: who upgraded what in the NAP alliances (whole NAP, one alliance, or one player). The answer always goes to the channel with your name, so everyone sees who looked what up."];
+const KD_HELP_TR = ["🧳 **Transfer team**",
+  "🧳 `/transfer batch` — the batches; `number:` starts or edits one (dates, invites left, Transfer Power Cap, notes); `delete:` (admins) deletes one",
+  "🧳 `/transfer add` — one applicant; with a player ID the name, kingdom, alliance, Town Center level and power are filled in",
+  "🧳 `/transfer paste` — several at once (30 lines at most): a player ID (text after it is the note) or a name per line",
+  "🧳 `/transfer list` — the list by status; `status:`, `batch:`, `share:`",
+  "🧳 `/transfer open` — one applicant: comment, status, edit, look up again, post in the channel, remove",
+  "👥 `/transfer group` — one kingdom + alliance at once: show, set everyone's status, or remove the group (asks first)",
+  "📗 `/transfer access` — open the Transfer Google Sheet for your own Google account"];
+const KD_HELP_NAP = ["🤝 **NAP team**",
+  "🚫 `/violation add` · `list` · `open` · `remove` — violations and blacklist: one entry per player with every incident; On record → Warned → Blacklisted → Cleared. Or right-click a message → Apps → *Log as a violation*",
+  "🏯 `/sanctuary paste` · `show` · `schedule` · `stop` — Sanctuaries and forts by phase: paste the plan once, the bot posts one phase every week (UTC) with @everyone",
+  "📣 `/announce new` · `list` · `open` · `delete` — an announcement written ahead, posted within 10 minutes after its time (UTC), with @everyone unless switched off; `weekly:` repeats it",
+  "🔎 `/changes` — who upgraded what in the NAP alliances. The answer always goes to the channel with your name",
+  "📘 `/nap access` — open the NAP Google Sheet for your own Google account"];
 function kdHelp(tr, nap, admin, shared) {
   const L = ["🏛️ **Kingdom 2189 bot — what it can do**"];
   if (tr) L.push("", ...KD_HELP_TR);
