@@ -70,7 +70,7 @@ const json = (obj, status = 200) => Response.json(obj, { status, headers: cors }
 export default {
   /* ⏱️ one timed job (Cloudflare cron, wrangler.jsonc): every 10 min read who holds each Outpost (GitHub's own 30-min schedule skipped runs
      for 12 h on 2026-12-07). The 🎯 blacklist is still looked up only when an officer presses ↻ Reload. */
-  async scheduled(ev, env, ctx) { ctx.waitUntil(opLiveFetch(env).catch(() => {})); ctx.waitUntil(ghJobs(env).catch(() => {})); ctx.waitUntil(botRegister(env).catch(() => {})); ctx.waitUntil(kdRegister(env).catch(() => {})); ctx.waitUntil(kdCron(env).catch(() => {})); ctx.waitUntil(kaTick(env).catch(() => {})); ctx.waitUntil(ksTick(env).catch(() => {})); ctx.waitUntil((async () => { if (env.KINGDOM_NAP_SHEET_URL && env.TIMERS) await kvSync(env, env.TIMERS.get(env.TIMERS.idFromName("all")), {}); })().catch(() => {})); ctx.waitUntil(evTick(env).catch(() => {})); if (env.TIMERS) ctx.waitUntil((async () => { await attRescue(env).catch(() => {}); const st = env.TIMERS.get(env.TIMERS.idFromName("all")); await st.attSnap(); await st.boardSnap(); })().catch(() => {})); },
+  async scheduled(ev, env, ctx) { ctx.waitUntil(opLiveFetch(env).catch(() => {})); ctx.waitUntil(ghJobs(env).catch(() => {})); ctx.waitUntil(botRegister(env).catch(() => {})); ctx.waitUntil(kdRegister(env).catch(() => {})); ctx.waitUntil(kdCron(env).catch(() => {})); ctx.waitUntil(kaTick(env).catch(() => {})); ctx.waitUntil(pollTick(env).catch(() => {})); ctx.waitUntil(ksTick(env).catch(() => {})); ctx.waitUntil((async () => { if (env.KINGDOM_NAP_SHEET_URL && env.TIMERS) await kvSync(env, env.TIMERS.get(env.TIMERS.idFromName("all")), {}); })().catch(() => {})); ctx.waitUntil(evTick(env).catch(() => {})); if (env.TIMERS) ctx.waitUntil((async () => { await attRescue(env).catch(() => {}); const st = env.TIMERS.get(env.TIMERS.idFromName("all")); await st.attSnap(); await st.boardSnap(); })().catch(() => {})); },
   async fetch(req, env, ctx) {
     if (req.method === "POST" && env.LIMITS) { try { if (await env.LIMITS.get("rescue-lock")) return json({ error: "maintenance" }, 503); } catch (e) {} }   // 🛟 a few seconds while lost attendance lists are read back (attRescue)
     try { return await handle(req, env, ctx); }
@@ -3067,6 +3067,33 @@ async function botRoute(req, env, ctx) {
   const du = (it.member && it.member.user) || it.user || {}, d = it.data || {};
   if (!/^\d{15,21}$/.test(String(du.id || "")) || !env.TIMERS) return botSay("Something is missing on the server side. Nothing was saved.");
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), perms = withSeed(await stub.kvGet("perms"));
+  return botOpen(it, d, await botDo(it, d, env, ctx, stub, perms, du));
+}
+// 📣 ANSWERS ARE FOR THE CHANNEL (Sherry 2027-01-01: "可不可以把他設定成大部分都是可以讓其他人看見的操作? 有些東西分享不出去有點麻煩" — the bot is used in the officers' channel only).
+// Every handler still builds its answer as "only you see it"; here, in one place, the answer to a command is opened to the channel. What stays with the asker alone:
+//   · personal things — /todo, the 🏯 Sanctuary Battle card while it is being filled in, /help (it has its own share option);
+//   · questions and refusals — "Delete …? Yes / Keep", "Nothing was changed", "Pick it from the suggestions" — they would only fill the channel;
+//   · whatever follows from a button on a message that only the asker sees.
+// The profile link of a player is taken out of anything the channel sees (also when a button later rewrites a public message): the data site's name must not show there.
+const BOT_OWN = new Set(["todo", "sanctuary", "help"]);
+const BOT_NOTICE = /Nothing was |There is no |[Ww]hich |is full|could not|cannot|Only an? |Unknown |Something |This is for|This needs|This command is limited|does not exist|not on the list|not there|any more|match|already|Give the|Write the|Pick |Which |Choose |You can read|Please try again|was empty/;
+const botScrub = (data) => { if (!data || typeof data.content !== "string") return data; return { ...data, content: data.content.split("\n").filter((l) => !/\[Profile\]\(|Profile link:/.test(l)).join("\n").replace(/<?https?:\/\/[^\s>)]*mightpulse[^\s>)]*>?/gi, "") }; };
+const botSeen = (it) => !!(it && (it._pub || (it.message && !((it.message.flags || 0) & 64))));   // is the message this interaction writes to one the channel sees?
+async function botOpen(it, d, res) {
+  try {
+    if (!res || it.type === 4) return res;
+    const j = await res.clone().json(); if (!j || !j.data) return res;
+    if (j.type === 7) return botSeen(it) ? Response.json({ ...j, data: botScrub(j.data) }) : res;                    // a button rewrote a message: if the channel sees it, no profile link
+    if ((j.type !== 4 && j.type !== 5) || !((j.data.flags || 0) & 64)) return res;                                       // only answers that were "only you see it"
+    if (BOT_OWN.has(String(d.name || "")) || /^(td|tdp|tdpn|tdpe|sn):/.test(String(d.custom_id || ""))) return res;      // personal
+    if ((it.type === 3 || it.type === 5) && it.message && ((it.message.flags || 0) & 64)) return res;                    // follows a message only the asker sees
+    if (j.type === 4) { const c = String(j.data.content || ""), ask = (j.data.components || []).some((r) => (r.components || []).some((b) => b.type === 2 && b.style === 4 && /^Yes/.test(String(b.label || ""))));
+      if (ask || (!/^✓/.test(c) && c.length < 400 && !c.includes("```") && BOT_NOTICE.test(c))) return res; }          // a question or a refusal
+    const data = botScrub({ ...j.data }); delete data.flags; if (/mightpulse/i.test(JSON.stringify(data))) return res;   // (never: the scrub took it out — but if a link is left, the answer stays private)
+    it._pub = true; return Response.json({ ...j, data });
+  } catch (e) { return res; }
+}
+async function botDo(it, d, env, ctx, stub, perms, du) {
   if (d.name === "board" || d.name === "Add to the board" || /^bb[nre]?:/.test(String(d.custom_id || ""))) { try { return await botBoard(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 💬 board
   if (d.name === "watch" || d.name === "Add to the watchlist" || /^ob[nte]?:/.test(String(d.custom_id || ""))) { try { return await botWatch(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 👁 observed players
   if (d.name === "where") { try { return await botWhere(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 📍 who is where
@@ -3227,20 +3254,39 @@ function pollVote(p, user, i, now) {   // false = closed or no such option
   return true;
 }
 /* the poll as a Discord message: the question, a line per option with its count (and the names in a named poll), buttons to vote */
-function pollMsg(p, perms, now) {
+// Sherry 2027-01-01: "開啟投票要@大家投票 … 投票結束後要@大家公布結果". A poll that opens in a channel starts with @everyone, and only that first post really notifies.
+// Later rewrites of the same message keep the word but notify nobody. When it closes — by the button, on the board, or by its own time — the result is posted
+// in that channel as a new message with @everyone (pollDone); p.ann marks that this was done, so it happens once. Polls closed before this existed are left alone.
+const POLL_ANN_T = Date.UTC(2027, 0, 1, 8);
+const pollTop = (counts) => { const m = Math.max(0, ...counts); return m > 0 ? counts.map((c, i) => (c === m ? i : -1)).filter((i) => i >= 0) : []; };
+function pollResult(p, perms, now) {
+  const o = pollOut(p, perms, "", now), top = pollTop(o.counts), L = ["@everyone", "📊 **Poll closed: " + o.q + "**"].concat(o.opts.map((t, i) => (i + 1) + ". " + t + " — **" + o.counts[i] + "**" + (o.named && o.who[i].length ? "  (" + botCut(o.who[i].join(", "), 300) + ")" : "")));
+  L.push("", (top.length ? "Most votes: " + top.map((i) => o.opts[i]).join(" / ") + " · " : "") + o.voted + " of " + o.of + " officers voted" + (o.named && o.missing && o.missing.length ? " · not voted: " + botCut(o.missing.join(", "), 300) : ""));
+  return { content: botCut(L.join("\n"), 1990), allowed_mentions: { parse: ["everyone"] } };
+}
+async function pollDone(env, stub, p, perms) { if (!env.DISCORD_BOT_TOKEN || !p.ch) return false; try { const r = await pollApi(env, "POST", "/channels/" + p.ch + "/messages", pollResult(p, perms, Date.now())); return r.ok; } catch (e) { return false; } }
+async function pollTick(env) {   // the 10-minute timer: polls that ended by their own time, or were closed on the board
+  if (!env.TIMERS) return; const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), now = Date.now(); let perms = null;
+  if (env.DISCORD_BOT_TOKEN) for (const p of await stub.kvPrefix("poll:")) { if (pollLive(p, now) || p.ann || !p.ch || (p.closedAt || p.end || 0) < POLL_ANN_T) continue;
+    perms = perms || withSeed(await stub.kvGet("perms")); p.ann = now; if (!p.closed) { p.closed = true; p.closedAt = p.end || now; } await stub.kvSet(pollKey(p.n), p); await pollDone(env, stub, p, perms); pollSync(env, null, p, perms); }
+  if (env.KINGDOM_BOT_TOKEN) for (const p of await stub.kvPrefix("kdpoll:")) { if (pollLive(p, now) || p.ann || !p.ch || (p.closedAt || p.end || 0) < POLL_ANN_T) continue;
+    p.ann = now; if (!p.closed) { p.closed = true; p.closedAt = p.end || now; } await stub.kvSet(kqKey(p.n), p); await kqDone(env, p, now);
+    if (p.msg) { try { await kdApi(env, "PATCH", "/channels/" + p.ch + "/messages/" + p.msg, kqMsg(p, now)); } catch (e) {} } }
+}
+function pollMsg(p, perms, now, ping) {
   const o = pollOut(p, perms, "", now), cut = (s, n) => (String(s).length > n ? String(s).slice(0, n - 1) + "…" : String(s));
-  const lines = ["🗳️ **" + o.q + "**"].concat(o.opts.map((t, i) => (i + 1) + ". " + t + " — **" + o.counts[i] + "**" + (o.named && o.who[i].length ? "  (" + cut(o.who[i].join(", "), 300) + ")" : "")));
+  const lines = (o.live ? ["@everyone"] : []).concat(["🗳️ **" + o.q + "**"]).concat(o.opts.map((t, i) => (i + 1) + ". " + t + " — **" + o.counts[i] + "**" + (o.named && o.who[i].length ? "  (" + cut(o.who[i].join(", "), 300) + ")" : "")));
   lines.push("", o.voted + " of " + o.of + " officers voted · " + (o.named ? "named" : "anonymous") + " · " + (o.multi ? "several choices" : "one choice") + " · " + (o.live ? (o.end ? "closes <t:" + Math.floor(o.end / 1000) + ":R>" : "open until closed") : "**closed**") + " · poll " + o.n);
   const rows = [];
   if (o.live) { for (let i = 0; i < o.opts.length; i += 5) rows.push({ type: 1, components: o.opts.slice(i, i + 5).map((t, k) => ({ type: 2, style: 1, label: cut((i + k + 1) + ". " + t, 80), custom_id: "pv:" + o.n + ":" + (i + k) })) });
     rows.push({ type: 1, components: [{ type: 2, style: 2, label: "Close the poll", custom_id: "pv:" + o.n + ":close" }] }); }
-  return { content: cut(lines.join("\n"), 1990), components: rows, allowed_mentions: { parse: [] } };
+  return { content: cut(lines.join("\n"), 1990), components: rows, allowed_mentions: { parse: ping && o.live ? ["everyone"] : [] } };
 }
 const pollApi = (env, method, path, body) => fetch("https://discord.com/api/v10" + path, { method, headers: { Authorization: "Bot " + env.DISCORD_BOT_TOKEN, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
 async function pollPost(env, stub, p, perms) {   // a poll opened on the board goes to the channel chosen with /poll here
   const cfg = (await stub.kvGet("bot-cfg")) || {};
   if (!env.DISCORD_BOT_TOKEN || !/^\d{15,21}$/.test(cfg.pollCh || "")) return "no_channel";
-  try { const r = await pollApi(env, "POST", "/channels/" + cfg.pollCh + "/messages", pollMsg(p, perms, Date.now())); if (!r.ok) return "discord_" + r.status; const m = await r.json(); p.ch = cfg.pollCh; p.msg = String(m.id || ""); await stub.kvSet(pollKey(p.n), p); return ""; } catch (e) { return "discord"; }
+  try { const r = await pollApi(env, "POST", "/channels/" + cfg.pollCh + "/messages", pollMsg(p, perms, Date.now(), true)); if (!r.ok) return "discord_" + r.status; const m = await r.json(); p.ch = cfg.pollCh; p.msg = String(m.id || ""); await stub.kvSet(pollKey(p.n), p); return ""; } catch (e) { return "discord"; }
 }
 async function pollDrop(env, ctx, stub, p, uid, now) {   // delete a poll (kept under "polldel:"), and take its message out of the Discord channel in the background
   await stub.kvSet("polldel:" + String(p.n).padStart(5, "0"), { ...p, delBy: uid, delAt: now }); await stub.kvDelPrefix(pollKey(p.n));
@@ -3304,7 +3350,7 @@ async function botPoll(it, d, env, ctx, stub, perms, du) {
     if (ctx && ctx.waitUntil && it.application_id && it.token) ctx.waitUntil((async () => {   // which message it became, so a vote on the board can update it
       await new Promise((r) => setTimeout(r, 1500)); const r = await fetch("https://discord.com/api/v10/webhooks/" + it.application_id + "/" + it.token + "/messages/@original"); if (!r.ok) return;
       const m = await r.json(), cur = await stub.kvGet(pollKey(p.n)); if (cur && m.id) { cur.msg = String(m.id); await stub.kvSet(pollKey(p.n), cur); } })().catch(() => {}));
-    return Response.json({ type: 4, data: pollMsg(p, perms, now) });
+    return Response.json({ type: 4, data: pollMsg(p, perms, now, true) });
   }
   if (it.type === 3) {
     const [, ns, act] = String(d.custom_id).split(":"), p = await stub.kvGet(pollKey(Math.round(+(act === "again" || act === "del" ? (d.values || [])[0] : ns)))); if (!p) return botSay("This poll does not exist any more.");
@@ -3319,10 +3365,11 @@ async function botPoll(it, d, env, ctx, stub, perms, du) {
     if (act === "again") {   // a fresh message with the poll as it stands; from now on this is the one that follows votes made on the board
       p.ch = String(it.channel_id || p.ch || ""); p.msg = ""; await stub.kvSet(pollKey(p.n), p);
       if (ctx && ctx.waitUntil && it.application_id && it.token) ctx.waitUntil((async () => { await new Promise((r) => setTimeout(r, 1500)); const r = await fetch("https://discord.com/api/v10/webhooks/" + it.application_id + "/" + it.token + "/messages/@original"); if (!r.ok) return; const m = await r.json(), cur = await stub.kvGet(pollKey(p.n)); if (cur && m.id && !cur.msg) { cur.msg = String(m.id); await stub.kvSet(pollKey(p.n), cur); } })().catch(() => {}));
-      return Response.json({ type: 4, data: pollMsg(p, perms, now) });
+      return Response.json({ type: 4, data: pollMsg(p, perms, now, true) });
     }
     if (it.message && it.message.id && (!p.msg || !p.ch)) { p.msg = String(it.message.id); p.ch = String(it.channel_id || p.ch || ""); }
-    if (act === "close") { if (!admin && p.by.id !== user.id) return botSay("Only the person who opened the poll, or an admin, can close it."); if (pollLive(p, now)) { p.closed = true; p.closedAt = now; } }
+    if (act === "close") { if (!admin && p.by.id !== user.id) return botSay("Only the person who opened the poll, or an admin, can close it.");
+      if (pollLive(p, now)) { p.closed = true; p.closedAt = now; p.ann = now; if (ctx && ctx.waitUntil) ctx.waitUntil(pollDone(env, stub, { ...p }, perms).catch(() => {})); } }   // 📊 the result goes to the channel with @everyone
     else if (!pollVote(p, user, Math.round(+act), now)) { await stub.kvSet(pollKey(p.n), p); return Response.json({ type: 7, data: pollMsg(p, perms, now) }); }   // closed meanwhile: the message shows it
     await stub.kvSet(pollKey(p.n), p);
     return Response.json({ type: 7, data: pollMsg(p, perms, now) });
@@ -3885,7 +3932,7 @@ const BOT_HELP = {
   en: ["🤖 **NXS bot — what it can do**",
     "📁 `/case new` · `open` · `list` · `delete` — member cases. Also: right-click a message → Apps → *Log as a member case*",
     "🖼️ Pictures: `/case new` and `/board new` take up to three (`picture:`); `/case picture` and `/board picture` add them to a case or a topic; a right-clicked message brings its pictures along",
-    "🗳️ `/poll new` · `list` · `delete` — officer polls, the same ones as on the 💬 board; `list` posts one again",
+    "🗳️ `/poll new` · `list` · `delete` — officer polls, the same ones as on the 💬 board; `list` posts one again. A poll opens with @everyone, and when it closes the result is posted with @everyone",
     "📅 `/events show` — what is on today and the next days (UTC) · `/events time` — set an event's times",
     "🪪 `/player` — a member's basics: Power, Town Center, troops, Mystic Trial",
     "📍 `/where` — where a member is placed in the battle tables",
@@ -3895,6 +3942,7 @@ const BOT_HELP = {
     "🏯 `/sanctuary show` · `time` · `clear` — Sanctuary Battle: what we signed up for, the hours, on Friday the final times; gives the text for the game (with the distance) and puts the times in the event posts. The same data as 🗂️ My workspace",
     "📋 `/guide show` · `save` · `delete` — the events' in-game guides, the same ones as on 📅 Events: each chat message as a block to copy (dates filled in, length checked against 512). Also: right-click a message → Apps → *Save as event guide*",
     "⏱️ `/rally` — who starts first and at which rally countdown the others start",
+    "📣 Answers are posted in the channel, for everyone there. Only you see: `/todo`, the 🏯 card while you fill it in, this list, and questions like “Delete …?”",
     "📒 `/march set` · `list` · `remove` · `clear` — saved march times (ours and theirs); `/rally` can pick from them",
     "💬 `/board list` · `open` · `new` · `delete` — the officers' board: read a topic, reply, edit your own messages, delete. Also: right-click a message → Apps → *Add to the board*",
     "📋 `/todo` — your own to-dos (add with ➕ or `add:`, tick, edit, delete — the same ones as the dated notes in 🗂️ My workspace), your events (today and the next 2 days), your board tasks, mentions and open “To decide” lines",
@@ -3903,7 +3951,7 @@ const BOT_HELP = {
   zh: ["🤖 **NXS 機器人能做的事**",
     "📁 `/case new`・`open`・`list`・`delete` — 成員個案。也可以對訊息按右鍵 → 應用程式 → *Log as a member case*",
     "🖼️ 圖片：`/case new` 和 `/board new` 最多可以附三張（`picture:`）；`/case picture`、`/board picture` 可以把圖片加進已有的個案或主題；對訊息按右鍵時，訊息裡的圖片會一起帶進去",
-    "🗳️ `/poll new`・`list`・`delete` — 幹部投票，跟 💬 留言板上的是同一批；`list` 可以把投票重新貼出來",
+    "🗳️ `/poll new`・`list`・`delete` — 幹部投票，跟 💬 留言板上的是同一批；`list` 可以把投票重新貼出來。開投票時會 @everyone，結束時會 @everyone 公布結果",
     "📅 `/events show` — 今天和接下來幾天有什麼活動（UTC）・`/events time` — 設定活動時間",
     "🪪 `/player` — 成員的基本資料：實力、主城、兵種、秘境試煉",
     "📍 `/where` — 某個成員被排在戰鬥分工表的哪裡",
@@ -3913,6 +3961,7 @@ const BOT_HELP = {
     "🏯 `/sanctuary show`・`time`・`clear` — 遺跡爭奪：報名了哪些、報名時段、星期五的最終時間；會給出貼到遊戲的文字（含距離），時間也會出現在活動貼文裡。跟 🗂️ 我的工作區是同一份資料",
     "📋 `/guide show`・`save`・`delete` — 各活動的遊戲內攻略，跟 📅 活動頁上的是同一批：每一則聊天訊息各一個可複製的區塊（日期會填好，並檢查有沒有超過 512 字）。也可以對訊息按右鍵 → 應用程式 → *Save as event guide*",
     "⏱️ `/rally` — 誰先開集結，其他人在集結倒數到幾分幾秒時開",
+    "📣 指令的回覆會直接貼在頻道上，頻道裡的人都看得到。只有自己看得到的：`/todo`、填寫中的 🏯 卡片、這份清單，以及「確定要刪除嗎？」這類詢問",
     "📒 `/march set`・`list`・`remove`・`clear` — 記住的行軍時間（我方和對方）；`/rally` 可以直接從裡面選人",
     "💬 `/board list`・`open`・`new`・`delete` — 幹部留言板：看主題、回覆、編輯自己的留言、刪除。也可以對訊息按右鍵 → 應用程式 → *Add to the board*",
     "📋 `/todo` — 你自己的待辦（用 ➕ 或 `add:` 新增，可以打勾、修改、刪除；跟 🗂️ 我的工作區裡有日期的筆記是同一批）、你負責的活動（今天和接下來 2 天）、留言板上你的任務、提到你的訊息、還沒決定的事項",
@@ -4119,7 +4168,7 @@ async function kdCron(env) {   // every 10 minutes: the current batch, so hand e
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), meta = await kdMeta(stub); if (meta.cur) await kdSync(env, stub, meta.cur);
 }
 async function kdEdit(it, data) {   // change the bot's own reply afterwards (the look-up takes longer than Discord waits)
-  try { await fetch("https://discord.com/api/v10/webhooks/" + it.application_id + "/" + it.token + "/messages/@original", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, allowed_mentions: { parse: [] } }) }); } catch (e) {}
+  try { await fetch("https://discord.com/api/v10/webhooks/" + it.application_id + "/" + it.token + "/messages/@original", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...(botSeen(it) ? botScrub(data) : data), allowed_mentions: { parse: [] } }) }); } catch (e) {}   // a message the channel sees never gets a profile link
 }
 function kdLine(e) {
   return "**" + botCut(e.name || "(no name yet)", 40) + "**" + (e.id ? " · " + e.id : "") + (e.kid ? " · #" + e.kid : "") + (e.al ? " [" + e.al + "]" : "") + (e.tc != null ? " · TC " + e.tc : "") + (e.pw != null ? " · " + kdPw(e.pw) : "") + (e.to ? " → " + e.to : "") + (e.note ? " — " + botCut(e.note, 80) : "") + (Array.isArray(e.c) && e.c.length ? " 💬" + e.c.length : "");
@@ -4414,15 +4463,21 @@ const kdTeamOf = (tm, want) => (want === "tr" || want === "nap" ? (tm[want] ? wa
 const kdNoTeam = (cfg) => (cfg.g ? "This is for the kingdom's Transfer team and NAP team (their roles, in the kingdom server). Nothing was done." : "The kingdom space is not set up yet (an admin runs `/kingdom setup`). Nothing was done.");
 const kdFields = (d) => { const f = {}; for (const row of d.components || []) for (const c of row.components || (row.component ? [row.component] : [])) f[c.custom_id] = String(c.value == null ? "" : c.value).trim(); return f; };
 const kqKey = (n) => "kdpoll:" + String(n).padStart(5, "0");
-function kqMsg(p, now) {   // the poll as a message in the channel: counts, the names in a named poll, buttons to vote
+function kqMsg(p, now, ping) {   // the poll as a message in the channel: counts, the names in a named poll, buttons to vote
   const votes = p.votes || {}, ids = Object.keys(votes).filter((id) => votes[id].length), live = pollLive(p, now);
-  const lines = ["🗳️ **" + p.q + "**"].concat(p.opts.map((t, i) => { const who = ids.filter((id) => votes[id].includes(i)); return (i + 1) + ". " + t + " — **" + who.length + "**" + (p.named && who.length ? "  (" + botCut(who.map((id) => (p.names && p.names[id]) || "?").join(", "), 300) + ")" : ""); }));
+  const lines = (live ? ["@everyone"] : []).concat(["🗳️ **" + p.q + "**"]).concat(p.opts.map((t, i) => { const who = ids.filter((id) => votes[id].includes(i)); return (i + 1) + ". " + t + " — **" + who.length + "**" + (p.named && who.length ? "  (" + botCut(who.map((id) => (p.names && p.names[id]) || "?").join(", "), 300) + ")" : ""); }));
   lines.push("", ids.length + " voted · " + KD_TEAM[p.team] + " · " + (p.named ? "named" : "anonymous") + " · " + (p.multi ? "several choices" : "one choice") + " · " + (live ? (p.end ? "closes <t:" + Math.floor(p.end / 1000) + ":R>" : "open until closed") : "**closed**") + " · poll " + p.n);
   const rows = [];
   if (live) { for (let i = 0; i < p.opts.length; i += 5) rows.push({ type: 1, components: p.opts.slice(i, i + 5).map((t, k) => ({ type: 2, style: 1, label: botCut((i + k + 1) + ". " + t, 80), custom_id: "kq:" + p.n + ":" + (i + k) })) });
     rows.push({ type: 1, components: [{ type: 2, style: 2, label: "Close the poll", custom_id: "kq:" + p.n + ":close" }] }); }
   else if (!p.rec) rows.push({ type: 1, components: [{ type: 2, style: 2, label: "📝 Keep the result as a decision", custom_id: "kq:" + p.n + ":rec" }] });
-  return { content: botCut(lines.join("\n"), 1990), components: rows, allowed_mentions: { parse: [] } };
+  return { content: botCut(lines.join("\n"), 1990), components: rows, allowed_mentions: { parse: ping && live ? ["everyone"] : [] } };
+}
+async function kqDone(env, p, now) {   // 📊 the result of a closed poll, in its channel, with @everyone
+  if (!env.KINGDOM_BOT_TOKEN || !p.ch) return false; const votes = p.votes || {}, ids = Object.keys(votes).filter((id) => votes[id].length), counts = p.opts.map((_, i) => ids.filter((id) => votes[id].includes(i)).length), top = pollTop(counts);
+  const L = ["@everyone", "📊 **Poll closed: " + p.q + "**"].concat(p.opts.map((t, i) => (i + 1) + ". " + t + " — **" + counts[i] + "**" + (p.named && counts[i] ? "  (" + botCut(ids.filter((id) => votes[id].includes(i)).map((id) => (p.names && p.names[id]) || "?").join(", "), 300) + ")" : "")));
+  L.push("", (top.length ? "Most votes: " + top.map((i) => p.opts[i]).join(" / ") + " · " : "") + ids.length + " voted · " + KD_TEAM[p.team]);
+  try { const r = await kdApi(env, "POST", "/channels/" + p.ch + "/messages", { content: botCut(L.join("\n"), 1990), allowed_mentions: { parse: ["everyone"] } }); return r.ok; } catch (e) { return false; }
 }
 const kqNote = (it, ctx, stub, n) => { if (ctx && ctx.waitUntil && it.application_id && it.token) ctx.waitUntil((async () => { await new Promise((r) => setTimeout(r, 1500)); const r = await fetch("https://discord.com/api/v10/webhooks/" + it.application_id + "/" + it.token + "/messages/@original"); if (!r.ok) return; const m = await r.json(), cur = await stub.kvGet(kqKey(n)); if (cur && m.id) { cur.msg = String(m.id); await stub.kvSet(kqKey(n), cur); } })().catch(() => {})); };   // which message the poll became, so deleting the poll can take it out of the channel
 async function kdPoll(it, d, env, ctx, stub, perms, du, cfg) {
@@ -4447,7 +4502,7 @@ async function kdPoll(it, d, env, ctx, stub, perms, du, cfg) {
     const p = pollMake({ q: f.q, opts: f.opts, named: named === "1", multi: multi === "1", hours }, user, now);
     if (!p) return botSay("A poll needs a question and at least two options (one per line). Nothing was saved — your text:\n" + botCut(f.q + "\n" + f.opts, 1500));
     const seq = (await stub.kvGet("kdpollseq")) || { n: 0 }; seq.n++; await stub.kvSet("kdpollseq", seq); p.n = seq.n; p.team = team; p.ch = String(it.channel_id || ""); await stub.kvSet(kqKey(p.n), p); kqNote(it, ctx, stub, p.n);
-    return Response.json({ type: 4, data: kqMsg(p, now) });
+    return Response.json({ type: 4, data: kqMsg(p, now, true) });
   }
   if (it.type === 3) {
     const [, ns, act] = cid.split(":"), p = await stub.kvGet(kqKey(Math.round(+(act === "again" || act === "del" ? (d.values || [])[0] : ns)))); if (!p) return botSay("This poll does not exist any more.");
@@ -4457,14 +4512,15 @@ async function kdPoll(it, d, env, ctx, stub, perms, du, cfg) {
       if (act === "del") return Response.json({ type: 7, data: { content: "Delete the poll **" + botCut(p.q, 150) + "**" + (pollLive(p, now) ? " (it is still running)" : "") + "? Its votes and its message in the channel are removed. This cannot be undone.", flags: 64, allowed_mentions: { parse: [] }, components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, delete", custom_id: "kq:" + p.n + ":delyes" }, { type: 2, style: 2, label: "Keep", custom_id: "kq:" + p.n + ":delno" }] }] } });
       await stub.kvDelPrefix(kqKey(p.n)); if (p.ch && p.msg && env.KINGDOM_BOT_TOKEN && ctx && ctx.waitUntil) ctx.waitUntil(kdApi(env, "DELETE", "/channels/" + p.ch + "/messages/" + p.msg).catch(() => {}));
       return Response.json({ type: 7, data: { content: "✓ The poll **" + botCut(p.q, 150) + "** was deleted.", flags: 64, allowed_mentions: { parse: [] }, components: [] } }); }
-    if (act === "again") { p.ch = String(it.channel_id || p.ch || ""); p.msg = ""; await stub.kvSet(kqKey(p.n), p); kqNote(it, ctx, stub, p.n); return Response.json({ type: 4, data: kqMsg(p, now) }); }
+    if (act === "again") { p.ch = String(it.channel_id || p.ch || ""); p.msg = ""; await stub.kvSet(kqKey(p.n), p); kqNote(it, ctx, stub, p.n); return Response.json({ type: 4, data: kqMsg(p, now, true) }); }
     if (it.message && it.message.id && (!p.msg || !p.ch)) { p.msg = String(it.message.id); p.ch = String(it.channel_id || p.ch || ""); }
     if (act === "rec") {   // 📝 the result of a closed poll becomes a decision in the team's record
       if (pollLive(p, now)) return botSay("The poll is still running: close it first.");
       if (!p.rec) { const votes = p.votes || {}, ids = Object.keys(votes).filter((id) => votes[id].length), rl = await krLoad(stub), k = rl.reduce((m, x) => Math.max(m, x.k || 0), 0) + 1;
         await stub.kvSet("kd-rec", { list: rl.concat([{ k, team: p.team, kind: "decision", title: botCut(p.q, 100), text: "Poll " + p.n + ", " + ids.length + " voted:\n" + p.opts.map((t, i) => (i + 1) + ". " + t + " — " + ids.filter((id) => votes[id].includes(i)).length).join("\n"), by: user, at: now }]).slice(-300) }); p.rec = k; await stub.kvSet(kqKey(p.n), p); }
       const m = kqMsg(p, now); return Response.json({ type: 7, data: { ...m, content: botCut(m.content + "\n📝 Kept as decision #" + p.rec + " (`/record open`)", 1990) } }); }
-    if (act === "close") { if (!own(p)) return botSay("Only the person who opened the poll, or an admin, can close it."); if (pollLive(p, now)) { p.closed = true; p.closedAt = now; } }
+    if (act === "close") { if (!own(p)) return botSay("Only the person who opened the poll, or an admin, can close it.");
+      if (pollLive(p, now)) { p.closed = true; p.closedAt = now; p.ann = now; p.ch = p.ch || String(it.channel_id || ""); if (ctx && ctx.waitUntil) ctx.waitUntil(kqDone(env, { ...p }, now).catch(() => {})); } }
     else pollVote(p, user, Math.round(+act), now);
     if (!p.named) p.names = {};
     await stub.kvSet(kqKey(p.n), p); return Response.json({ type: 7, data: kqMsg(p, now) });
@@ -4720,7 +4776,7 @@ function kdHelp(tr, nap, admin, shared) {
   const L = ["🏛️ **Kingdom 2189 bot — what it can do**"];
   if (tr) L.push("", ...KD_HELP_TR);
   if (nap) L.push("", ...KD_HELP_NAP);
-  L.push("", "🗳️ `/poll new` · `list` · `delete` — a poll for your team (named or anonymous, one or several choices, can close by itself); `list` posts one again; a closed poll can be kept as a decision", "📜 `/record add` · `list` · `open` · `delete` — your team's rules and decisions: write, read, edit, post in the channel; a rule can have a second, short wording for the game chat (its length is checked against 512)");
+  L.push("", "🗳️ `/poll new` · `list` · `delete` — a poll for your team (named or anonymous, one or several choices, can close by itself); `list` posts one again; a poll opens with @everyone and its result is posted with @everyone when it closes; a closed poll can be kept as a decision", "📜 `/record add` · `list` · `open` · `delete` — your team's rules and decisions: write, read, edit, post in the channel; a rule can have a second, short wording for the game chat (its length is checked against 512)");
   L.push("", "🏛️ `/kingdom status` — what is set up · `/kingdom help` — this list" + (admin && !shared ? " · `/kingdom setup` — choose this server and the two teams' roles (admins)" : ""));
   if (!shared) L.push("You see the part of the team(s) you are in. Answers are shown only to you unless you choose to share them.");
   return botCut(L.join("\n"), 4000);   // shown as an embed (4,096 characters), because both teams' parts together are longer than a message
