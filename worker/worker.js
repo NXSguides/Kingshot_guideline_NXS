@@ -3002,7 +3002,7 @@ async function botRoute(req, env, ctx) {
   if (d.name === "rally") { try { return await botRally(it, d, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server."); } }   // ⏱️ rally timing
   if (d.name === "help") return botHelp(it, d, perms, du);   // 🤖 what it can do
   if (d.name === "march" || /^mc\|/.test(String(d.custom_id || ""))) { try { return await botMarch(it, d, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 📒 shared march times
-  if (d.name === "todo" || String(d.custom_id || "") === "td:done") { try { return await botTodo(it, d, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was changed."); } }   // 📋 board to-dos
+  if (d.name === "todo" || String(d.custom_id || "") === "td:done") { try { return await botTodo(it, d, stub, perms, du, env); } catch (e) { return botSay("Something went wrong on the server. Nothing was changed."); } }   // 📋 board to-dos
   if (d.name === "blacklist") { try { return await botBlacklist(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was changed."); } }   // 🎯 blacklist
   if (d.name === "player" || /^pl:/.test(String(d.custom_id || ""))) { try { return await botPlayer(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 🪪 player
   if (d.name === "changes") { try { return await botChanges(it, d, env, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 🔎 changes
@@ -3455,7 +3455,25 @@ async function botRally(it, d, stub, perms, du) {
    are not ticked, the messages of the last 14 days that @ them, and the topics that still have open ☑️ To decide lines. A task can be ticked
    as done from the list (the same tick as on the board). Texts are shown in the reader's Discord language when the board has that translation. */
 const TODO_URL = "https://nxsguides.github.io/Kingshot_guideline_NXS/officer-x7k2p9.html#board?t=";
-async function botTodo(it, d, stub, perms, du) {
+// 🎯 MY EVENTS in /todo (Sherry 2027-01-01: "todo list的功能好像沒有把我們工作區的東西拉出來" → "加入我負責的活動吧 這樣應該就夠了"). Only this one part of 🗂️ My workspace:
+// which events the asker owns (kv "ws-owners", by Discord id) — not their notes, not what Sparrow sent them. The answer is shown to the asker alone.
+// For each own event that is on today or starts within 2 days: the day, today's times, and the event's officer to-dos of today and tomorrow (from the 📅 Events data).
+function tdEvents(cal, evs, mine, lang, now) {
+  const DAY = 86400000, t0 = Math.floor(now / DAY) * DAY, out = [], seen = new Set();
+  const src = (c) => (evs || []).find((e) => e.id === c.id) || (evs || []).find((e) => e.en && c.name && e.en === c.name.en) || null;
+  for (let i = 0; i <= 2; i++) for (const x of evOn(cal, evIso(t0 + i * DAY))) {
+    const key = x.e.id + "|" + x.e.start; if (!mine.includes(x.e.id) || seen.has(key) || (i > 0 && x.n !== 1)) continue; seen.add(key);
+    const len = Math.round((Date.parse(x.e.end) - Date.parse(x.e.start)) / DAY) + 1, head = "• **" + evName(x.e, lang) + "** — " + (i === 0 ? "day " + x.n + " of " + len : i === 1 ? "starts tomorrow" : "starts in 2 days")
+      + (i === 0 && x.times.length ? " · today " + x.times.map((tm) => tm + (x.tag(tm) ? " (" + x.tag(tm) + ")" : "")).join(" · ") + " UTC" : "") + (i === 0 && x.fight ? " · ⚔️ battle day" : "");
+    const L = [head], e = src(x.e), idx = i === 0 ? x.n - 1 : -i;   // day index of today inside the event: 0 = its first day, negative = before it starts
+    for (const [off, label] of [[0, "today"], [1, "tomorrow"]]) for (const t of (e && e.todo) || []) {
+      const days = [Math.round(+t.due || 0)].concat(Array.isArray(t.also) ? t.also.map((v) => Math.round(+v)).filter(isFinite) : []), span = Math.max(1, Math.round(+t.span) || 1);
+      if (days.some((dd) => idx + off - dd >= 0 && idx + off - dd < span)) L.push("　" + label + (t.at ? " " + t.at + " UTC" : "") + ": " + botCut(String((lang === "zh" ? t.zh || t.en : t.en || t.zh) || "").replace(/\s+/g, " "), 160)); }
+    out.push(L.join("\n"));
+  }
+  return out;
+}
+async function botTodo(it, d, stub, perms, du, env) {
   const lvl = pollMay(perms, du.id); if (lvl === "none") return botSay("This needs access to 💬 Board on the 👥 officer table. Nothing was shown.");
   const uid = String(du.id), lang = EV_LANGS[it.locale] || "en", pk = (x) => String((x && (x[lang] || x.en || x.orig || Object.values(x)[0])) || "").replace(/\s+/g, " ").trim();
   if (it.type === 3) { const pid = String((d.values || [])[0] || ""); if (!/^[\w-]{1,60}$/.test(pid)) return botSay("That task could not be found."); const tasks = await stub.boardTasks(uid); if (!tasks.some((x) => x.id === pid)) return botSay("That task is not waiting for you any more."); await stub.boardDone(pid, uid, true); }
@@ -3463,6 +3481,11 @@ async function botTodo(it, d, stub, perms, du) {
   const L = ["📋 **Your tasks on the board** (" + tasks.length + ")"].concat(tasks.slice(0, 8).map((x) => "• " + botCut(pk(x.txt), 150) + " — *" + botCut(pk(x.title), 50) + "*, from " + ((x.by && x.by.name) || "?") + " · [open](<" + TODO_URL + x.tid + "&p=" + x.id + ">)"));
   if (tasks.length > 8) L.push("… and " + (tasks.length - 8) + " more"); if (!tasks.length) L.push("• nothing is waiting for you");
   if (ments.length) { L.push("", "📣 **Mentions of you, last 14 days** (" + ments.length + ")"); ments.slice(0, 5).forEach((x) => L.push("• " + ((x.by && x.by.name) || "?") + ": " + botCut(pk(x.txt), 110) + " · [open](<" + TODO_URL + x.tid + "&p=" + x.id + ">)")); if (ments.length > 5) L.push("… and " + (ments.length - 5) + " more"); }
+  try { const own = ((await stub.kvGet("ws-owners")) || {})[uid] || [];   // 🎯 my events: only which events are mine, nothing else of the workspace
+    if (own.length) { const cal = await evCal(); let evs = []; try { const f = JSON.parse(await getText("data/events-x7k2p9.json")), dd = await openData(f.data, env); evs = (dd && dd.events) || []; } catch (e) {}
+      const mineNow = cal ? tdEvents(cal, evs, own, lang, Date.now()) : [];
+      L.unshift("🎯 **My events** (" + mineNow.length + ")", ...(mineNow.length ? mineNow.slice(0, 6) : ["• none of your events is on today or starts in the next 2 days"]), ""); }
+  } catch (e) {}
   if (open.length) { L.push("", "☑️ **Topics with open “To decide” lines** (" + open.length + ")"); open.slice(0, 8).forEach((t) => L.push("• " + botCut(pk(t.title), 70) + " — " + t.ck[0] + "/" + t.ck[1] + " · [open](<" + TODO_URL + t.id + ">)")); if (open.length > 8) L.push("… and " + (open.length - 8) + " more"); }
   const data = { content: botCut(L.join("\n"), 1990), flags: 64, allowed_mentions: { parse: [] }, components: tasks.length ? [{ type: 1, components: [{ type: 3, custom_id: "td:done", placeholder: "✅ Tick a task as done…", options: tasks.slice(0, 25).map((x) => ({ label: botCut(pk(x.txt) || "(no text)", 100), value: x.id })) }] }] : [] };
   return Response.json({ type: it.type === 3 ? 7 : 4, data });
@@ -3557,7 +3580,7 @@ const BOT_HELP = {
     "⏱️ `/rally` — who starts first and at which rally countdown the others start",
     "📒 `/march set` · `list` · `remove` · `clear` — saved march times (ours and theirs); `/rally` can pick from them",
     "💬 `/board list` · `open` · `new` — the officers' board: read a topic, reply, edit your own messages, delete. Also: right-click a message → Apps → *Add to the board*",
-    "📋 `/todo` — your board tasks, mentions and open “To decide” lines",
+    "📋 `/todo` — your own events (today and the next 2 days, with their officer to-dos), your board tasks, mentions and open “To decide” lines",
     "", "Admins: `/poll here`, `/events here`, `/events off`",
     "Answers are shown only to you unless you post them. Every command follows your rights on the 👥 officer table. Changes to the blacklist and to event times reach the site in about 2–3 minutes."],
   zh: ["🤖 **NXS 機器人能做的事**",
@@ -3572,7 +3595,7 @@ const BOT_HELP = {
     "⏱️ `/rally` — 誰先開集結，其他人在集結倒數到幾分幾秒時開",
     "📒 `/march set`・`list`・`remove`・`clear` — 記住的行軍時間（我方和對方）；`/rally` 可以直接從裡面選人",
     "💬 `/board list`・`open`・`new` — 幹部留言板：看主題、回覆、編輯自己的留言、刪除。也可以對訊息按右鍵 → 應用程式 → *Add to the board*",
-    "📋 `/todo` — 留言板上你的任務、提到你的訊息、還沒決定的事項",
+    "📋 `/todo` — 你負責的活動（今天和接下來 2 天，含幹部待辦）、留言板上你的任務、提到你的訊息、還沒決定的事項",
     "", "管理員：`/poll here`、`/events here`、`/events off`",
     "回覆預設只有自己看得到，按了貼到頻道才會公開。每個指令都照你在 👥 幹部表上的權限。黑名單和活動時間的更動，大約 2 到 3 分鐘後網站才會跟上。"],
 };
