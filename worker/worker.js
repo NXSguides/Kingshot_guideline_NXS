@@ -3315,21 +3315,21 @@ async function botEvents(it, d, env, stub, perms, du) {
    Fetched numbers and their difference only — no score, no rating. The answer is only ever shown to the person who asked. */
 const chShort = (n) => { const a = Math.abs(n); return a >= 1e9 ? (n / 1e9).toFixed(2) + "B" : a >= 1e6 ? (n / 1e6).toFixed(2) + "M" : a >= 1e4 ? (n / 1e3).toFixed(1) + "K" : String(Math.round(n)); };
 const chHas = (r, k) => (k === "tc" ? !!r.tc : k === "tier" ? !!r.tier : !!(r.p && r.p[k]) || (k === "hgear" && !!r.hg) || (k === "ggear" && !!r.gg) || (k === "hero" && !!r.hero));
-function chText(dg, kind, who, q, tags) {   // tags: only these alliance tags (then "who" does not count)
+function chText(dg, kind, who, q, tags, top) {   // tags: only these alliance tags (then "who" does not count); top: only the N biggest increases (the 2189 bot: "列出前五名就好 … 增加狀態最多的前五名")
   const lab = (CH_KINDS.find((x) => x[0] === kind) || [0, kind])[1], nq = botNorm(q);
   const rows = ((dg && dg.rows) || []).filter((r) => chHas(r, kind) && (tags ? tags.includes(r.al) : who === "all" || (who === "kid" ? r.k : r.o)) && (!nq || botNorm(r.n).includes(nq) || String(r.id).includes(nq)));
-  const amt = (r) => (r.p && r.p[kind] ? r.p[kind][1] - r.p[kind][0] : 0);
-  rows.sort((a, b) => Math.abs(amt(b)) - Math.abs(amt(a)) || String(a.n).localeCompare(String(b.n)));
+  const amt = (r) => (r.p && r.p[kind] ? r.p[kind][1] - r.p[kind][0] : kind === "tc" && r.tc ? r.tc[1] - r.tc[0] : 0);
+  rows.sort((a, b) => (top ? amt(b) - amt(a) : Math.abs(amt(b)) - Math.abs(amt(a))) || String(a.n).localeCompare(String(b.n)));
   const head = "🔎 " + lab + " — since the end of " + dg.from + " up to " + String(dg.to).slice(5, 16).replace("T", " ") + " UTC — " + (tags ? "[" + tags.join("] [") + "]" : who === "all" ? "everyone tracked" : who === "kid" ? "Kingdom #2189" : "NXS + nxs") + (nq ? " · “" + String(q).slice(0, 30) + "”" : "") + ": **" + rows.length + "** of " + dg.players + " tracked players";
   if (!rows.length) return head + "\nNo change in this part.";
-  const out = [head]; let used = head.length, shown = 0;
-  for (const r of rows) {
+  const out = [head + (top && rows.length > top ? " — the " + top + " biggest increases:" : "")]; let used = out[0].length, shown = 0;
+  for (const r of top ? rows.slice(0, top) : rows) {
     const L = ["**" + r.n + "**" + (r.al ? " [" + r.al + "]" : "") + (r.p && r.p[kind] ? " — " + chShort(r.p[kind][0]) + " → " + chShort(r.p[kind][1]) + " (" + (amt(r) > 0 ? "+" : "−") + chShort(Math.abs(amt(r))) + ")" : kind === "tc" ? " — " + r.tc[0] + " → " + r.tc[1] : "")];
     const det = kind === "hgear" ? r.hg : kind === "ggear" ? r.gg : kind === "hero" ? r.hero : kind === "tier" ? r.tier : null;
     if (det) { det.slice(0, 5).forEach((x) => L.push("　• " + x)); if (det.length > 5) L.push("　• … " + (det.length - 5) + " more"); }
     const txt = L.join("\n"); if (used + txt.length + 1 > 1850) break; out.push(txt); used += txt.length + 1; shown++;
   }
-  if (shown < rows.length) out.push("… and " + (rows.length - shown) + " more — add `player:` to look one up, or open 🔎 Changes on the officer page.");
+  if (!top && shown < rows.length) out.push("… and " + (rows.length - shown) + " more — add `player:` to look one up, or open 🔎 Changes on the officer page.");
   return out.join("\n");
 }
 async function botChanges(it, d, env, perms, du) {
@@ -3724,7 +3724,7 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
     if (!dg || !Array.isArray(dg.rows)) return botSay("There is no summary for this range yet (it is written 4 times a day). Nothing was shown, and nothing was posted.");
     const asker = botCut((it.member && it.member.nick) || du.global_name || du.username || "?", 40), q = String(o.player || "").slice(0, 60);
     try { const log = (await stub.kvGet("kd-chlog")) || []; await stub.kvSet("kd-chlog", log.concat([{ at: Date.now(), id: String(du.id), name: asker, kind, days, al: o.alliance || "", q }]).slice(-300)); } catch (e) {}
-    return Response.json({ type: 4, data: { content: botCut("👁️ Looked up by **" + asker + "** (<@" + du.id + ">)\n" + chText(dg, kind, "all", q, tags).replace(/ — add `player:` to look one up, or open 🔎 Changes on the officer page\./, " — add `alliance:` or `player:` to see fewer at once."), 1990), allowed_mentions: { parse: [] } } });
+    return Response.json({ type: 4, data: { content: botCut("👁️ Looked up by **" + asker + "** (<@" + du.id + ">)\n" + chText(dg, kind, "all", q, tags, 5), 1990), allowed_mentions: { parse: [] } } });
   }
   if ((it.type === 2 || it.type === 4) && d.name !== "transfer" && d.name !== "kingdom") return it.type === 4 ? Response.json({ type: 8, data: { choices: [] } }) : botSay("Unknown command.");   // this bot only has its own two commands
   if (it.type === 4) {   // suggestions while typing: applicants of the current batch
