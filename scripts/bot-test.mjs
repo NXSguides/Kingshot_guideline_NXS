@@ -336,6 +336,21 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
   { const cc = (w, o) => ({ type: 2, ...w, data: { type: 1, name: "changes", options: Object.entries(o).map(([name, value]) => ({ name, value })) } });
     r = await ks(cc(M, { what: "hgear" })); ok(/NAP team/.test(text(r)) && r.j.data.flags === 64, "kingdom /changes: the transfer team's role is not enough", r);
     r = await ks(cc(N, { what: "hgear", alliance: "g:ESA" })); ok(/no summary for this range yet/.test(text(r)) && /nothing was posted/.test(text(r)), "kingdom /changes: the NAP team may ask (no summary can be read in this test)", r); }
+  // 📗 the sheet: a stand-in for the Google Sheet's script listens on 8799 (the address the test Worker is given); it keeps what it was sent and can answer with hand edits
+  { const http = await import("node:http"), got = []; let edits = [];
+    const srv = http.createServer((q, res) => { let b = ""; q.on("data", (c) => (b += c)); q.on("end", () => { let j = {}; try { j = JSON.parse(b); } catch (e) {} got.push(j); res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(j.key === "test-sheet-key" ? { ok: true, edits, rows: (j.rows || []).length } : { ok: false, error: "wrong_key" })); edits = []; }); });
+    await new Promise((y) => srv.listen(8799, "127.0.0.1", y));
+    const wait = (ms) => new Promise((y) => setTimeout(y, ms)), until = async (f) => { for (let i = 0; i < 40 && !f(); i++) await wait(150); return f(); };
+    r = await ks(kp(M, "kt:st:2:1", ["invited"]));
+    ok(await until(() => got.some((g) => g.op === "sync" && g.batch === 2)), "sheet: a change is copied to the sheet after the answer", got.length);
+    const g1 = got.find((g) => g.op === "sync" && g.batch === 2) || { rows: [], log: [], touch: {} }, row1 = g1.rows.find((x) => x.k === 1) || {};
+    ok(g1.key === "test-sheet-key" && row1.name === "Mover One" && row1.st === "Invited" && row1.to === "ESA" && row1.cm === "Strong rally leader, I vote yes." && JSON.stringify(g1.touch) === '{"1":["st"]}' && /status: Approved → Invited/.test(g1.log[0][5]) && g1.log[0][2] === "Mover One" && g1.info.dates === "2027-01-03 → 01-09", "sheet: the whole batch with plain status words, the latest comment, which field the bot just changed, a log line and the batch's settings", g1);
+    edits = [{ k: 1, st: "Arrived", to: "RED", cm: "typed in the sheet" }]; got.length = 0;
+    r = await ks(kf(M, "kt:cmm:2:2", { text: "second applicant, fine by me" }, { components: [{}, {}] }));
+    await until(() => got.length > 0); await wait(400);
+    r = await ks(kp(M, "kt:open:2:0", ["1"])); ok(/Status: \*\*🏠 Arrived\*\*/.test(text(r)) && /Joining: RED/.test(text(r)) && /\*\*sheet\*\* \(\d\d-\d\d\): typed in the sheet/.test(text(r)) && /sheet: ✉️ Invited → 🏠 Arrived/.test(text(r)), "sheet: a status, a joining alliance and a comment typed in the sheet are taken over, marked as coming from the sheet", r);
+    r = await ks(kc(A, "kingdom", "status")); ok(/📗 Transfer sheet: ✓ last copied \d{4}-\d\d-\d\d \d\d:\d\d UTC \(batch 2, 3 row\(s\)\)/.test(text(r)), "kingdom status: says when the sheet was last written", r);
+    await new Promise((y) => srv.close(y)); }
   r = await ks(kc(M, "kingdom", "help")); ok(/Kingdom bot/.test(text(r)) && ["batch", "add", "paste", "list", "open"].every((x) => text(r).includes("`/transfer " + x)) && text(r).includes("`/changes`"), "kingdom help: every command is in it", r);
   r = await ks(cmd(ADMIN, "list")); ok(/Unknown command/.test(text(r)), "the kingdom bot knows none of the alliance's commands", r);
   r = await send(kc(A, "transfer", "list")); ok(!/Transfer batch/.test(text(r)), "… and the alliance's bot none of the kingdom's", r);

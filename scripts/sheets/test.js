@@ -1,0 +1,16 @@
+const fs = require("fs"); const src = fs.readFileSync(process.argv[2], "utf8");
+const { mergeRows, rosterBlocks, tcText, rowOf, HEAD } = new Function(src + "; return { mergeRows, rosterBlocks, tcText, rowOf, HEAD };")();
+let fail = 0; const ok = (c, m, x) => { console.log((c ? "✅ " : "❌ ") + m + (c ? "" : " — " + JSON.stringify(x))); if (!c) fail++; };
+ok(tcText(45) === "TG3" && tcText(40) === "TG2" && tcText(35) === "TG1" && tcText(30) === "30" && tcText(null) === "", "TC text");
+const rows = [{ k: 1, id: "111", name: "A", tc: 45, my: 1200, pw: 202700000, red: 12, pcs: 20, kid: 2231, al: "WIN", st: "Applied", to: "NXS", cm: "" }, { k: 2, id: "", name: "B", st: "Checking", to: "", cm: "hi" }];
+const r0 = rowOf(rows[0], 0); ok(r0.length === HEAD.length && r0[3] === "TG3" && r0[5] === 202.7 && r0[6] === "12 / 20" && r0[10] === "Applied", "row of an applicant", r0);
+let m = mergeRows([], rows, {}); ok(m.rows.length === 2 && m.edits.length === 0, "first write: nothing to read back");
+const was = m.rows.map((r) => r.map(String)); was[0][10] = "Approved"; was[0][12] = "typed in the sheet"; was[1][11] = "RED"; was[0].push("my own column");
+m = mergeRows(was, rows, {}); ok(m.rows[0][10] === "Approved" && m.rows[0][12] === "typed in the sheet" && m.rows[1][11] === "RED" && m.rows[0][HEAD.length] === "my own column" && m.edits.length === 2 && m.edits[0].k === 1 && m.edits[0].st === "Approved" && m.edits[0].cm === "typed in the sheet" && m.edits[1].to === "RED", "hand edits in the sheet win and go back to the bot; own columns stay", m.edits);
+m = mergeRows(was, [{ ...rows[0], st: "Invited" }, rows[1]], { 1: ["st"] }); ok(m.rows[0][10] === "Invited" && m.edits[0].st === undefined && m.edits[0].cm === "typed in the sheet", "a field the bot just changed wins over the sheet", m.edits);
+was[0][10] = "whatever"; m = mergeRows(was, rows, {}); ok(m.rows[0][10] === "Applied" && m.edits[0].st === undefined, "an unknown status typed by hand is not taken over", m.rows[0]);
+m = mergeRows(was, [rows[1]], {}); ok(m.rows.length === 1 && m.rows[0][0] === "2", "a removed applicant leaves the sheet");
+const many = []; for (let i = 0; i < 12; i++) many.push({ k: i + 1, id: String(1000 + i), name: "P" + i, tc: 30 + i, pw: (i + 1) * 1e7, red: i, pcs: 20, kid: 2231, al: "WIN", st: "Applied" });
+many.push({ k: 20, id: "9", name: "Solo", tc: 40, pw: 5e7, kid: 2188, al: "SAQ", st: "Applied" }, { k: 21, id: "", name: "NoData", st: "Applied" });
+const bl = rosterBlocks(many); ok(bl.length === 2 && bl[0].title === "Kingdom 2231 WIN (12)" && bl[0].rows[0][1] === "P11" && bl[0].rows[0][0] === 1 && bl[0].rows[9][5] !== "" && bl[0].rows[10][5] === "" && bl[1].title === "OTHERS (2)" && bl[1].rows[0][1] === "[SAQ]Solo" && bl[1].rows[0][0] === "" && bl[1].others, "roster: a table per kingdom + alliance from 5 people, strongest first, red gear for the top 10, the rest as OTHERS with [TAG]", bl.map((b) => b.title));
+process.exit(fail);
