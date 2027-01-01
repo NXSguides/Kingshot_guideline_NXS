@@ -292,8 +292,9 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
   r = await ks(kc(M, "transfer", "list")); ok(/not set up yet/.test(text(r)), "kingdom: nothing works before the set-up", r);
   r = await ks(kc(M, "kingdom", "setup", { transfer: ROLE })); ok(/Only an admin/.test(text(r)), "kingdom setup: admins only", r);
   r = await ks(kc(A, "kingdom", "setup", {})); ok(/at least one role/.test(text(r)), "kingdom setup: needs a role", r);
-  r = await ks(kc(A, "kingdom", "setup", { transfer: ROLE })); ok(/Transfer team: <@&333333333333333333>/.test(text(r)) && /NAP team: not set/.test(text(r)) && r.j.data.flags === 64, "kingdom setup: the transfer team's role saved", r);
-  r = await ks(kc(A, "kingdom", "setup", { nap: NAPR })); ok(/Transfer team: <@&333333333333333333>/.test(text(r)) && /NAP team: <@&666666666666666666>/.test(text(r)), "kingdom setup: the NAP team's role added, the other one kept", r);
+  { const q = kc(A, "kingdom", "setup", { transfer: ROLE }); q.data.resolved = { roles: { [ROLE]: { id: ROLE, name: "Transfer Team" } } }; r = await ks(q); }
+  ok(/Transfer team: @Transfer Team /.test(text(r)) && /NAP team: not set/.test(text(r)) && r.j.data.flags === 64, "kingdom setup: the transfer team's role saved, shown by its name", r);
+  r = await ks(kc(A, "kingdom", "setup", { nap: NAPR })); ok(/Transfer team: @Transfer Team /.test(text(r)) && /NAP team: <@&666666666666666666>/.test(text(r)), "kingdom setup: the NAP team's role added, the other one kept with its name", r);
   r = await ks(kc(N, "transfer", "list")); ok(/transfer team/.test(text(r)) && !/batch/.test(text(r)), "the NAP team's role alone does not open the transfer list", r);
   r = await ks(kc(N, "kingdom", "status")); ok(/This server is the kingdom space/.test(text(r)), "… but the NAP team sees the status", r);
   r = await ks(kc(X, "transfer", "list")); ok(/transfer team/.test(text(r)), "kingdom: someone without the role gets nothing", r);
@@ -328,11 +329,11 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
   r = await ks(kf(M, "kt:bm:3", { dates: "", inv: "", sp: "", cap: "", notes: "" })); r = await ks(kc(M, "transfer", "list")); ok(/Transfer batch 3/.test(text(r)) && /Nobody is on this list yet/.test(text(r)), "a new batch starts empty and becomes the current one", r);
   r = await ks(kc(M, "transfer", "list", { batch: 2 })); ok(/Applicants: 3/.test(text(r)), "… the older batch is kept", r);
   r = await ks(kc(M, "transfer", "batch")); ok(/• Batch 2 · 2027-01-03 → 01-09 · 3 applicant\(s\)\n▶ Batch 3/.test(text(r)), "transfer batch: all batches, the current one marked", r);
-  r = await ks(kc(A, "kingdom", "setup", { nap: KG })); ok(/NAP team: everyone in this server/.test(text(r)) && /every member of this server, in every channel/.test(text(r)) && /Transfer team: <@&333333333333333333>/.test(text(r)), "kingdom setup: @everyone is said plainly, with a warning", r);
+  r = await ks(kc(A, "kingdom", "setup", { nap: KG })); ok(/NAP team: everyone in this server/.test(text(r)) && /every member of this server, in every channel/.test(text(r)) && /Transfer team: @Transfer Team /.test(text(r)), "kingdom setup: @everyone is said plainly, with a warning", r);
   r = await ks(kc(X, "kingdom", "status")); ok(/NAP team: everyone in the server/.test(text(r)), "… and then a member without any role counts as NAP team", r);
   r = await ks(kc(X, "transfer", "list")); ok(/transfer team/.test(text(r)), "… but not as transfer team", r);
   r = await ks(kc(A, "kingdom", "setup", { nap: NAPR }));
-  r = await ks(kc(A, "kingdom", "status")); ok(/This server is the kingdom space/.test(text(r)) && /Transfer batch now: 3/.test(text(r)) && !/mightpulse/i.test(text(r)), "kingdom status", r);
+  r = await ks(kc(A, "kingdom", "status")); ok(/This server is the kingdom space/.test(text(r)) && /Transfer team: @Transfer Team · 🤝 NAP team: a role \(run/.test(text(r)) && /Transfer batch now: 3/.test(text(r)) && !/mightpulse/i.test(text(r)), "kingdom status", r);
   { const cc = (w, o) => ({ type: 2, ...w, data: { type: 1, name: "changes", options: Object.entries(o).map(([name, value]) => ({ name, value })) } });
     r = await ks(cc(M, { what: "hgear" })); ok(/NAP team/.test(text(r)) && r.j.data.flags === 64, "kingdom /changes: the transfer team's role is not enough", r);
     r = await ks(cc(N, { what: "hgear", alliance: "g:ESA" })); ok(/no summary for this range yet/.test(text(r)) && /nothing was posted/.test(text(r)), "kingdom /changes: the NAP team may ask (no summary can be read in this test)", r); }
