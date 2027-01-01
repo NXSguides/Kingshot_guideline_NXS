@@ -17,7 +17,7 @@ const who = (id) => ({ member: { user: { id, username: "tester", global_name: "T
 const cmd = (id, sub, options = []) => ({ type: 2, ...who(id), data: { type: 1, name: "case", options: [{ type: 1, name: sub, options }] } });
 const form = (id, custom_id, fields, message) => ({ type: 5, ...who(id), ...(message ? { message } : {}), data: { custom_id, components: Object.entries(fields).map(([k, value]) => ({ type: 1, components: [{ type: 4, custom_id: k, value }] })) } });
 const press = (id, custom_id, values, comps = 4) => ({ type: 3, ...who(id), message: { components: Array(comps).fill({}) }, data: { custom_id, ...(values ? { values } : {}) } });
-const text = (r) => (r.j && r.j.data && r.j.data.content) || "";
+const text = (r) => (r.j && r.j.data && (r.j.data.content || (r.j.data.embeds && r.j.data.embeds[0] && r.j.data.embeds[0].description))) || "";
 
 let r = await fetch("http://127.0.0.1:" + port + "/discord").then((x) => x.json());
 ok(r.key === true && r.token === false, "GET /discord says what is set up, no secret", r);
@@ -462,11 +462,47 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
     r = await ks(sc(N, "paste")); ok(r.j.data.components[0].components[0].value.startsWith("AAA\nP1: +12\nP2: +5, keep 12\nP3: +10, keep 12, cancel 5\n\nBB\n") && /Forts: AAA 2, BB 4$/.test(r.j.data.components[0].components[0].value), "sanctuary paste again: the saved plan is in the form, ready to change", r);
     r = await ks(sc(N, "stop")); ok(/weekly post is stopped\. The plan itself is kept/.test(text(r)), "sanctuary stop", r);
     r = await ks(sc(N, "show")); ok(/No weekly post is set/.test(text(r)) && /Phase 1\n/.test(text(r)), "… the plan is still there", r);
+    // 🗳️ polls and 📜 rules / decisions: for both teams, each entry belongs to one team
+    const pc = (w, sub, o = {}) => kc(w, "poll", sub, o), rc = (w, sub, o = {}, focus) => kc(w, "record", sub, o, focus);
+    r = await ks(pc(X, "list")); ok(/Transfer team and NAP team/.test(text(r)), "kingdom poll: not for someone in neither team", r);
+    r = await ks(pc(A, "new")); ok(/both teams: choose `team:`/.test(text(r)), "kingdom poll new: someone in both teams must choose the team", r);
+    r = await ks(pc(M, "new", { team: "nap" })); ok(/not in that team/.test(text(r)), "kingdom poll new: not for a team you are not in", r);
+    r = await ks(pc(M, "new")); ok(r.j.type === 9 && r.j.data.custom_id === "kqn:tr:1:0:0" && /Transfer team/.test(r.j.data.title), "kingdom poll new: a transfer member gets the form for the transfer team", r);
+    r = await ks(kf(M, "kqn:tr:1:0:0", { q: "Open batch 3 this week?", opts: "Yes\nNo" })); ok(!r.j.data.flags && /🗳️ \*\*Open batch 3 this week\?\*\*/.test(text(r)) && /0 voted · Transfer team · named · one choice · open until closed · poll 1/.test(text(r)) && r.j.data.components[0].components[0].custom_id === "kq:1:0", "kingdom poll: posted in the channel with vote buttons", r);
+    r = await ks(kp(N, "kq:1:0")); ok(/for the Transfer team/.test(text(r)) && r.j.data.flags === 64, "kingdom poll: the NAP team cannot vote in a transfer poll", r);
+    r = await ks(kp(M, "kq:1:0")); ok(r.j.type === 7 && /1\. Yes — \*\*1\*\*  \(Kd Tester\)/.test(text(r)) && /1 voted/.test(text(r)), "kingdom poll: a vote is counted, with the name", r);
+    r = await ks(kp(A, "kq:1:1")); ok(/2\. No — \*\*1\*\*/.test(text(r)) && /2 voted/.test(text(r)), "kingdom poll: an admin is in both teams and can vote", r);
+    r = await ks(pc(N, "list")); ok(/There is no poll yet/.test(text(r)), "kingdom poll list: the NAP team does not see the transfer team's poll", r);
+    r = await ks(pc(M, "list")); ok(/Running \(1\)/.test(text(r)) && /you voted/.test(text(r)) && r.j.data.components[0].components[0].custom_id === "kq:0:again" && r.j.data.components[1].components[0].custom_id === "kq:0:del", "kingdom poll list: running polls, post again, delete", r);
+    r = await ks(kp(M, "kq:0:again", ["1"])); ok(r.j.type === 4 && !r.j.data.flags && /Open batch 3/.test(text(r)), "kingdom poll: posted again in the channel", r);
+    r = await ks(kp(M, "kq:1:rec")); ok(/still running/.test(text(r)), "kingdom poll: a running poll cannot be kept as a decision", r);
+    r = await ks(kp(M, "kq:1:close")); ok(/\*\*closed\*\*/.test(text(r)) && r.j.data.components[0].components[0].custom_id === "kq:1:rec", "kingdom poll: closed by the person who opened it; now it can be kept as a decision", r);
+    r = await ks(kp(M, "kq:1:rec")); ok(/Kept as decision #1/.test(text(r)) && !r.j.data.components.length, "kingdom poll: the result is kept as a decision", r);
+    r = await ks(rc(M, "open", { record: "#1" })); ok(/✅ Decision \*\*#1 · Open batch 3 this week\?\*\*/.test(text(r)) && /Poll 1, 2 voted:\n1\. Yes — 1\n2\. No — 1/.test(text(r)), "record: the poll's result is there", r);
+    r = await ks(rc(N, "open", { record: "#1" })); ok(/No such record/.test(text(r)), "record: the other team cannot open it", r);
+    r = await ks(rc(N, "add", { kind: "rule" })); ok(r.j.type === 9 && r.j.data.custom_id === "krn:nap:rule", "record add: a form", r);
+    r = await ks(kf(N, "krn:nap:rule", { title: "No hits on farms", text: "Farm accounts of NAP alliances are not attacked." })); ok(/✓ Saved\.\n📏 Rule \*\*#2 · No hits on farms\*\*\nNAP team/.test(text(r)) && /not attacked\.$/.test(text(r)), "record add: saved as a rule of the NAP team", r);
+    r = await ks(rc(N, "list")); ok(/Rules and decisions\*\* \(1\)/.test(text(r)) && /📏 #2 \*\*No hits on farms\*\*/.test(text(r)) && !/Open batch/.test(text(r)), "record list: only the own team's", r);
+    r = await ks(rc(A, "list")); ok(/\(2\)/.test(text(r)) && /· NAP team/.test(text(r)) && /· Transfer team/.test(text(r)), "record list: someone in both teams sees both, marked", r);
+    r = await ks(rc(A, "list", { kind: "rule", share: true })); ok(!r.j.data.flags && /\(1\)/.test(text(r)), "record list: by kind, shared to the channel", r);
+    r = await ks(rc(N, "open", { record: "farm" }, "record")); ok(r.j.type === 8 && r.j.data.choices.length === 1 && r.j.data.choices[0].value === "#2", "record open: suggestions by title", r);
+    r = await ks(kp(N, "kr:ed:2")); r = await ks(kf(N, "kre:2", { title: "No hits on farms", text: "Changed text." }, { components: [{}] })); ok(r.j.type === 7 && /changed \d{4}-\d\d-\d\d by Kd Tester/.test(text(r)) && /Changed text\.$/.test(text(r)), "record: edited, with who changed it", r);
+    r = await ks(kp(N, "kr:post:2")); ok(r.j.type === 4 && !r.j.data.flags && !r.j.data.components, "record: posted in the channel, no buttons", r);
+    r = await ks(kp(M, "kr:rm:2")); ok(/gone, or it belongs to the other team/.test(text(r)), "record: the other team cannot delete it", r);
+    r = await ks(rc(N, "delete", { record: "#2" })); ok(/Delete rule \*\*#2/.test(text(r)) && r.j.data.components[0].components[0].custom_id === "kr:rmy:2", "record delete as a command: asks first", r);
+    r = await ks(kp(N, "kr:keep:2")); ok(/No hits on farms/.test(text(r)), "… Keep goes back to the card", r);
+    r = await ks(kp(N, "kr:rm:2")); r = await ks(kp(N, "kr:rmy:2")); ok(/was deleted/.test(text(r)), "record delete as a button", r);
+    r = await ks(pc(N, "delete")); ok(/There is no poll yet/.test(text(r)), "kingdom poll delete: nothing for the NAP team", r);
+    r = await ks(pc(M, "delete")); ok(r.j.data.components[0].components[0].custom_id === "kq:0:del", "kingdom poll delete as a command: choose one", r);
+    r = await ks(kp(M, "kq:0:del", ["1"])); ok(/Delete the poll \*\*Open batch 3/.test(text(r)), "… asks first", r);
+    r = await ks(kp(M, "kq:1:delyes")); ok(/was deleted/.test(text(r)), "… deleted", r);
+    r = await ks(kf(N, "kqn:nap:0:1:0", { q: "Secret?", opts: "A\nB\nC" })); r = await ks(kp(N, "kq:2:0")); r = await ks(kp(N, "kq:2:2")); ok(/1\. A — \*\*1\*\*\n/.test(text(r)) && /3\. C — \*\*1\*\*\n/.test(text(r)) && !/Kd Tester/.test(text(r)) && /anonymous · several choices/.test(text(r)), "kingdom poll: anonymous, several choices — counts only, no names", r);
+    r = await ks(kp(N, "kq:2:del")).catch(() => null); r = await ks(kp(N, "kq:2:delyes")); ok(/was deleted/.test(text(r)), "… and deleted again", r);
     const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), i = src.indexOf("const kaWhen = "), kaWhen = new Function(src.slice(i, src.indexOf("\n", i)) + "; return kaWhen;")();
     ok(kaWhen("2027-01-05 00:00") === Date.UTC(2027, 0, 5) && kaWhen("2027-1-5 0:05 UTC") === Date.UTC(2027, 0, 5, 0, 5) && kaWhen("2027-02-30 10:00") === 0 && kaWhen("2027-01-05 25:00") === 0 && kaWhen("tomorrow") === 0, "announce: times are read as UTC; a date that does not exist is refused"); }
   r = await ks(kc(A, "kingdom", "help")); ok(/Kingdom 2189 bot/.test(text(r)) && ["batch", "add", "paste", "list", "open", "group", "access"].every((x) => text(r).includes("`/transfer " + x)) && text(r).includes("`/changes`") && /\*\*Transfer team\*\*/.test(text(r)) && /\*\*NAP team\*\*/.test(text(r)) && /`\/kingdom setup`/.test(text(r)), "kingdom help: an admin sees both teams' parts, every command, and the set-up", r);
   r = await ks(kc(M, "kingdom", "help")); ok(/\*\*Transfer team\*\*/.test(text(r)) && /`\/transfer add`/.test(text(r)) && !/NAP team\*\*/.test(text(r)) && !/`\/changes`/.test(text(r)) && !/kingdom setup/.test(text(r)), "kingdom help: the transfer team sees only its own part", r);
-  r = await ks(kc(N, "kingdom", "help")); ok(/\*\*NAP team\*\*/.test(text(r)) && /`\/changes`/.test(text(r)) && /`\/violation add`/.test(text(r)) && /`\/announce new`/.test(text(r)) && /`\/nap access`/.test(text(r)) && /`\/sanctuary paste`/.test(text(r)) && !/`\/transfer/.test(text(r)), "kingdom help: the NAP team sees only its own part, with violations and announcements", r);
+  r = await ks(kc(N, "kingdom", "help")); ok(/\*\*NAP team\*\*/.test(text(r)) && /`\/changes`/.test(text(r)) && /`\/violation add`/.test(text(r)) && /`\/announce new`/.test(text(r)) && /`\/nap access`/.test(text(r)) && /`\/sanctuary paste`/.test(text(r)) && /`\/poll new`/.test(text(r)) && /`\/record add`/.test(text(r)) && !/`\/transfer/.test(text(r)), "kingdom help: the NAP team sees only its own part, with violations and announcements", r);
   r = await ks(kc(N, "kingdom", "help", { part: "transfer" })); ok(/for the other team/.test(text(r)), "kingdom help: asking for the other team's part shows nothing", r);
   r = await ks(kc(A, "kingdom", "help", { part: "nap" })); ok(/NAP team\*\*/.test(text(r)) && !/`\/transfer/.test(text(r)), "kingdom help: `part` narrows it to one team", r);
   r = await ks(kc(M, "kingdom", "help", { share: true })); ok(!r.j.data.flags && /Kingdom 2189 bot/.test(text(r)) && /Transfer team\*\*/.test(text(r)) && !/NAP team\*\*/.test(text(r)) && !/shown only to you/.test(text(r)) && r.j.data.allowed_mentions.parse.length === 0, "kingdom help: shared with the channel on request", r);

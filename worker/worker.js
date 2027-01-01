@@ -2761,7 +2761,7 @@ const NAP_CHOICES = NAP_TAGS.map(([g, t]) => ({ name: g + " with its academy / f
 const napPick = (v) => { const g = /^g:(.+)$/.exec(String(v || "")), hit = g && NAP_TAGS.find((x) => x[0] === g[1]); return hit ? hit[1] : NAP_TAGS.some((x) => x[1].includes(v)) ? [v] : null; };
 const KD_ST = [["applied", "📝 Applied"], ["review", "🔎 Checking"], ["ok", "✅ Approved"], ["invited", "✉️ Invited"], ["arrived", "🏠 Arrived"], ["no", "⛔ Declined"], ["left", "↩️ Withdrew"]];   // 🏛️ kingdom transfer list (above the command list: it is built at load)
 const KV_ST = [["rec", "📝 On record"], ["warned", "⚠️ Warned"], ["black", "⛔ Blacklisted"], ["cleared", "✅ Cleared"]];
-const KD_CMD_V = "2027-01-01k";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
+const KD_CMD_V = "2027-01-01l";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
 const KD_COMMANDS = [
   { name: "transfer", description: "Kingdom transfer list, by batch", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "add", description: "Add one applicant (with a player ID the basic data is looked up)", options: [
@@ -2791,6 +2791,15 @@ const KD_COMMANDS = [
     { type: 1, name: "remove", description: "Take a player off the list for good", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] }]},
   { name: "nap", description: "NAP team: the Google Sheet", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "access", description: "Open the NAP Google Sheet for your own Google account", options: [{ type: 5, name: "view", description: "Only to look" }] }] },
+  { name: "poll", description: "Polls for your team", contexts: [0], integration_types: [0], options: [
+    { type: 1, name: "new", description: "Open a poll for your team", options: [{ type: 3, name: "team", description: "Which team (needed only if you are in both)", choices: [{ name: "Transfer team", value: "tr" }, { name: "NAP team", value: "nap" }] }, { type: 5, name: "anonymous", description: "Do not show who voted what (default: names are shown)" }, { type: 5, name: "several", description: "Several choices allowed" }, { type: 4, name: "hours", description: "Close by itself after this many hours", min_value: 1, max_value: 1440 }] },
+    { type: 1, name: "list", description: "Running and finished polls; post one in this channel again" },
+    { type: 1, name: "delete", description: "Delete a poll (your own; admins: any)" }] },
+  { name: "record", description: "Rules and decisions of your team", contexts: [0], integration_types: [0], options: [
+    { type: 1, name: "add", description: "Write down a rule or a decision", options: [{ type: 3, name: "kind", description: "Rule or decision", required: true, choices: [{ name: "Rule", value: "rule" }, { name: "Decision", value: "decision" }] }, { type: 3, name: "team", description: "Which team (needed only if you are in both)", choices: [{ name: "Transfer team", value: "tr" }, { name: "NAP team", value: "nap" }] }] },
+    { type: 1, name: "list", description: "The list", options: [{ type: 3, name: "kind", description: "Only rules, or only decisions", choices: [{ name: "Rule", value: "rule" }, { name: "Decision", value: "decision" }] }, { type: 3, name: "team", description: "Only this team", choices: [{ name: "Transfer team", value: "tr" }, { name: "NAP team", value: "nap" }] }, { type: 5, name: "share", description: "Show it to the channel" }] },
+    { type: 1, name: "open", description: "Open one: read, edit, post in the channel, delete", options: [{ type: 3, name: "record", description: "Title or number", required: true, autocomplete: true, max_length: 100 }] },
+    { type: 1, name: "delete", description: "Delete one (asks first)", options: [{ type: 3, name: "record", description: "Title or number", required: true, autocomplete: true, max_length: 100 }] }] },
   { name: "sanctuary", description: "NAP team: Sanctuaries and forts by phase, posted every week", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "paste", description: "Paste or change the plan for all phases" },
     { type: 1, name: "show", description: "Show one phase (default: the next one to be posted)", options: [{ type: 4, name: "phase", description: "Which phase", min_value: 1, max_value: 30 }, { type: 5, name: "share", description: "Post it here for everyone" }] },
@@ -4091,12 +4100,124 @@ async function kdSanc(it, d, env, ctx, stub, perms, du, cfg, lvl) {
   return botSay("Unknown command.");
 }
 
+// 🗳️ Polls and 📜 rules / decisions for BOTH teams (Sherry 2027-01-01: "Transfer也可以有投票功能 規則 決議紀錄"). Each one belongs to one team: only that team sees it, votes and edits.
+const KD_TEAM = { tr: "Transfer team", nap: "NAP team" };
+const kdTeams = (it, cfg, perms, du) => ({ tr: kdMay(it, cfg, perms, du, "tr") !== "none", nap: kdMay(it, cfg, perms, du, "nap") !== "none", admin: roleOf(perms, du.id) === "admin" });
+const kdTeamOf = (tm, want) => (want === "tr" || want === "nap" ? (tm[want] ? want : "") : tm.tr && !tm.nap ? "tr" : tm.nap && !tm.tr ? "nap" : "");   // "" = not in that team, or in both and none chosen
+const kdNoTeam = (cfg) => (cfg.g ? "This is for the kingdom's Transfer team and NAP team (their roles, in the kingdom server). Nothing was done." : "The kingdom space is not set up yet (an admin runs `/kingdom setup`). Nothing was done.");
+const kdFields = (d) => { const f = {}; for (const row of d.components || []) for (const c of row.components || (row.component ? [row.component] : [])) f[c.custom_id] = String(c.value == null ? "" : c.value).trim(); return f; };
+const kqKey = (n) => "kdpoll:" + String(n).padStart(5, "0");
+function kqMsg(p, now) {   // the poll as a message in the channel: counts, the names in a named poll, buttons to vote
+  const votes = p.votes || {}, ids = Object.keys(votes).filter((id) => votes[id].length), live = pollLive(p, now);
+  const lines = ["🗳️ **" + p.q + "**"].concat(p.opts.map((t, i) => { const who = ids.filter((id) => votes[id].includes(i)); return (i + 1) + ". " + t + " — **" + who.length + "**" + (p.named && who.length ? "  (" + botCut(who.map((id) => (p.names && p.names[id]) || "?").join(", "), 300) + ")" : ""); }));
+  lines.push("", ids.length + " voted · " + KD_TEAM[p.team] + " · " + (p.named ? "named" : "anonymous") + " · " + (p.multi ? "several choices" : "one choice") + " · " + (live ? (p.end ? "closes <t:" + Math.floor(p.end / 1000) + ":R>" : "open until closed") : "**closed**") + " · poll " + p.n);
+  const rows = [];
+  if (live) { for (let i = 0; i < p.opts.length; i += 5) rows.push({ type: 1, components: p.opts.slice(i, i + 5).map((t, k) => ({ type: 2, style: 1, label: botCut((i + k + 1) + ". " + t, 80), custom_id: "kq:" + p.n + ":" + (i + k) })) });
+    rows.push({ type: 1, components: [{ type: 2, style: 2, label: "Close the poll", custom_id: "kq:" + p.n + ":close" }] }); }
+  else if (!p.rec) rows.push({ type: 1, components: [{ type: 2, style: 2, label: "📝 Keep the result as a decision", custom_id: "kq:" + p.n + ":rec" }] });
+  return { content: botCut(lines.join("\n"), 1990), components: rows, allowed_mentions: { parse: [] } };
+}
+const kqNote = (it, ctx, stub, n) => { if (ctx && ctx.waitUntil && it.application_id && it.token) ctx.waitUntil((async () => { await new Promise((r) => setTimeout(r, 1500)); const r = await fetch("https://discord.com/api/v10/webhooks/" + it.application_id + "/" + it.token + "/messages/@original"); if (!r.ok) return; const m = await r.json(), cur = await stub.kvGet(kqKey(n)); if (cur && m.id) { cur.msg = String(m.id); await stub.kvSet(kqKey(n), cur); } })().catch(() => {})); };   // which message the poll became, so deleting the poll can take it out of the channel
+async function kdPoll(it, d, env, ctx, stub, perms, du, cfg) {
+  const tm = kdTeams(it, cfg, perms, du), cid = String(d.custom_id || ""), now = Date.now(); if (!tm.tr && !tm.nap) return botSay(kdNoTeam(cfg));
+  const user = { id: String(du.id), name: botCut((it.member && it.member.nick) || du.global_name || du.username || "?", 40) }, mine = (p) => !!tm[p.team], own = (p) => tm.admin || (p.by && p.by.id === user.id);
+  const mark = (p) => botCut((pollLive(p, now) ? "🟢 " : "⚪ ") + (tm.tr && tm.nap ? (p.team === "tr" ? "[Transfer] " : "[NAP] ") : "") + p.q, 100);
+  if (it.type === 2) {
+    const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
+    if (sub.name === "new") { const team = kdTeamOf(tm, o.team); if (!team) return botSay(o.team ? "You are not in that team. Nothing was opened." : "You are in both teams: choose `team:`. Nothing was opened.");
+      return botModal("kqn:" + team + ":" + (o.anonymous ? 0 : 1) + ":" + (o.several ? 1 : 0) + ":" + (Math.round(+o.hours) || 0), "New poll · " + KD_TEAM[team], [botInput("q", "Question", { max: 200 }), botInput("opts", "Options, one per line (2 to 10)", { long: true, max: 900 })]); }
+    const all = (await stub.kvPrefix("kdpoll:")).filter(mine).sort((a, b) => b.at - a.at), live = all.filter((p) => pollLive(p, now)), done = all.filter((p) => !pollLive(p, now)).slice(0, 10), pick = live.concat(done).slice(0, 25), del = pick.filter(own);
+    const delRow = (ph) => ({ type: 1, components: [{ type: 3, custom_id: "kq:0:del", placeholder: ph, options: del.map((p) => ({ label: mark(p), value: String(p.n) })) }] });
+    if (sub.name === "list") { if (!pick.length) return botSay("There is no poll yet. `/poll new` opens one.");
+      const line = (p) => "**" + botCut(p.q, 80) + "** — " + Object.values(p.votes || {}).filter((v) => v.length).length + " voted" + (tm.tr && tm.nap ? " · " + KD_TEAM[p.team] : "") + (pollLive(p, now) ? (p.end ? " · closes <t:" + Math.floor(p.end / 1000) + ":R>" : "") + ((p.votes[user.id] || []).length ? " · you voted" : " · **you have not voted**") : " · closed");
+      return botSay((live.length ? "🗳️ Running (" + live.length + "):\n" + live.map(line).join("\n") : "🗳️ No poll is running.") + (done.length ? "\n\nFinished:\n" + done.map(line).join("\n") : ""),
+        { components: [{ type: 1, components: [{ type: 3, custom_id: "kq:0:again", placeholder: "Post one in this channel again…", options: pick.map((p) => ({ label: mark(p), value: String(p.n) })) }] }].concat(del.length ? [delRow("🗑 Delete a poll…")] : []) }); }
+    if (sub.name === "delete") return del.length ? botSay("🗑 Which poll? You are asked once more before it is deleted.", { components: [delRow("Delete a poll…")] }) : botSay(pick.length ? "There is no poll you may delete: only the person who opened a poll, or an admin, can delete it." : "There is no poll yet.");
+    return botSay("Unknown command.");
+  }
+  if (it.type === 5) {
+    const f = kdFields(d), [, team, named, multi, hours] = cid.split(":"); if (!tm[team]) return botSay("You are not in that team. Nothing was opened.");
+    const p = pollMake({ q: f.q, opts: f.opts, named: named === "1", multi: multi === "1", hours }, user, now);
+    if (!p) return botSay("A poll needs a question and at least two options (one per line). Nothing was saved — your text:\n" + botCut(f.q + "\n" + f.opts, 1500));
+    const seq = (await stub.kvGet("kdpollseq")) || { n: 0 }; seq.n++; await stub.kvSet("kdpollseq", seq); p.n = seq.n; p.team = team; p.ch = String(it.channel_id || ""); await stub.kvSet(kqKey(p.n), p); kqNote(it, ctx, stub, p.n);
+    return Response.json({ type: 4, data: kqMsg(p, now) });
+  }
+  if (it.type === 3) {
+    const [, ns, act] = cid.split(":"), p = await stub.kvGet(kqKey(Math.round(+(act === "again" || act === "del" ? (d.values || [])[0] : ns)))); if (!p) return botSay("This poll does not exist any more.");
+    if (!mine(p)) return botSay("This poll is for the " + KD_TEAM[p.team] + ". Nothing was changed.");
+    if (act === "del" || act === "delyes" || act === "delno") { if (!own(p)) return botSay("Only the person who opened the poll, or an admin, can delete it.");
+      if (act === "delno") return Response.json({ type: 7, data: { content: "Nothing was deleted.", flags: 64, components: [] } });
+      if (act === "del") return Response.json({ type: 7, data: { content: "Delete the poll **" + botCut(p.q, 150) + "**" + (pollLive(p, now) ? " (it is still running)" : "") + "? Its votes and its message in the channel are removed. This cannot be undone.", flags: 64, allowed_mentions: { parse: [] }, components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, delete", custom_id: "kq:" + p.n + ":delyes" }, { type: 2, style: 2, label: "Keep", custom_id: "kq:" + p.n + ":delno" }] }] } });
+      await stub.kvDelPrefix(kqKey(p.n)); if (p.ch && p.msg && env.KINGDOM_BOT_TOKEN && ctx && ctx.waitUntil) ctx.waitUntil(kdApi(env, "DELETE", "/channels/" + p.ch + "/messages/" + p.msg).catch(() => {}));
+      return Response.json({ type: 7, data: { content: "✓ The poll **" + botCut(p.q, 150) + "** was deleted.", flags: 64, allowed_mentions: { parse: [] }, components: [] } }); }
+    if (act === "again") { p.ch = String(it.channel_id || p.ch || ""); p.msg = ""; await stub.kvSet(kqKey(p.n), p); kqNote(it, ctx, stub, p.n); return Response.json({ type: 4, data: kqMsg(p, now) }); }
+    if (it.message && it.message.id && (!p.msg || !p.ch)) { p.msg = String(it.message.id); p.ch = String(it.channel_id || p.ch || ""); }
+    if (act === "rec") {   // 📝 the result of a closed poll becomes a decision in the team's record
+      if (pollLive(p, now)) return botSay("The poll is still running: close it first.");
+      if (!p.rec) { const votes = p.votes || {}, ids = Object.keys(votes).filter((id) => votes[id].length), rl = await krLoad(stub), k = rl.reduce((m, x) => Math.max(m, x.k || 0), 0) + 1;
+        await stub.kvSet("kd-rec", { list: rl.concat([{ k, team: p.team, kind: "decision", title: botCut(p.q, 100), text: "Poll " + p.n + ", " + ids.length + " voted:\n" + p.opts.map((t, i) => (i + 1) + ". " + t + " — " + ids.filter((id) => votes[id].includes(i)).length).join("\n"), by: user, at: now }]).slice(-300) }); p.rec = k; await stub.kvSet(kqKey(p.n), p); }
+      const m = kqMsg(p, now); return Response.json({ type: 7, data: { ...m, content: botCut(m.content + "\n📝 Kept as decision #" + p.rec + " (`/record open`)", 1990) } }); }
+    if (act === "close") { if (!own(p)) return botSay("Only the person who opened the poll, or an admin, can close it."); if (pollLive(p, now)) { p.closed = true; p.closedAt = now; } }
+    else pollVote(p, user, Math.round(+act), now);
+    if (!p.named) p.names = {};
+    await stub.kvSet(kqKey(p.n), p); return Response.json({ type: 7, data: kqMsg(p, now) });
+  }
+  return botSay("Unknown command.");
+}
+const KR_KIND = { rule: "📏 Rule", decision: "✅ Decision" };
+const krLoad = async (stub) => { const x = (await stub.kvGet("kd-rec")) || {}; return Array.isArray(x.list) ? x.list : []; };
+const krLine = (e, both) => KR_KIND[e.kind].split(" ")[0] + " #" + e.k + " **" + botCut(e.title, 80) + "** — " + botDay(e.at) + (both ? " · " + KD_TEAM[e.team] : "");
+function krCard(e, note, open) {
+  const b = (label, act, style) => ({ type: 2, style: style || 2, label, custom_id: "kr:" + act + ":" + e.k });
+  const content = botCut((note ? note + "\n" : "") + KR_KIND[e.kind] + " **#" + e.k + " · " + e.title + "**\n" + KD_TEAM[e.team] + " · " + botDay(e.at) + " · " + ((e.by && e.by.name) || "?") + (e.ed ? " · changed " + botDay(e.ed.at) + " by " + e.ed.name : "") + "\n────────\n" + e.text, 1990);
+  return open ? { content, allowed_mentions: { parse: [] } } : { content, flags: 64, allowed_mentions: { parse: [] }, components: [{ type: 1, components: [b("✏️ Edit", "ed"), b("📣 Post in channel", "post"), b("🗑 Delete", "rm", 4)] }] };
+}
+async function kdRec(it, d, env, ctx, stub, perms, du, cfg) {
+  const tm = kdTeams(it, cfg, perms, du), cid = String(d.custom_id || ""), now = Date.now(), sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value])), both = tm.tr && tm.nap;
+  const all = await krLoad(stub), list = all.filter((e) => tm[e.team]), find = (v) => { const m = /^#?(\d+)$/.exec(String(v || "").trim()); return m ? list.find((e) => e.k === +m[1]) : null; };
+  if (it.type === 4) { const q = String(o.record || "").toLowerCase(); return Response.json({ type: 8, data: { choices: list.filter((e) => !q || (e.title + " " + e.k).toLowerCase().includes(q.replace(/^#/, ""))).slice(-25).reverse().map((e) => ({ name: botCut("#" + e.k + " · " + KR_KIND[e.kind].split(" ")[1] + " · " + e.title, 100), value: "#" + e.k })) } }); }
+  if (!tm.tr && !tm.nap) return botSay(kdNoTeam(cfg));
+  const who = botCut((it.member && it.member.nick) || du.global_name || du.username || "?", 40), ask = (e) => ({ content: "Delete " + KR_KIND[e.kind].toLowerCase().split(" ")[1] + " **#" + e.k + " · " + botCut(e.title, 100) + "**? This cannot be undone.", flags: 64, allowed_mentions: { parse: [] }, components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, delete", custom_id: "kr:rmy:" + e.k }, { type: 2, style: 2, label: "Keep", custom_id: "kr:keep:" + e.k }] }] });
+  if (it.type === 2) {
+    if (sub.name === "add") { const team = kdTeamOf(tm, o.team), kind = o.kind === "rule" ? "rule" : "decision"; if (!team) return botSay(o.team ? "You are not in that team. Nothing was saved." : "You are in both teams: choose `team:`. Nothing was saved.");
+      return botModal("krn:" + team + ":" + kind, "New " + KR_KIND[kind].split(" ")[1].toLowerCase() + " · " + KD_TEAM[team], [botInput("title", "Title", { max: 100 }), botInput("text", "Text", { long: true, max: 1500 })]); }
+    if (sub.name === "list") { const rows = list.filter((e) => (!o.kind || e.kind === o.kind) && (!o.team || e.team === o.team)).slice().reverse(); if (!rows.length) return botSay(list.length ? "Nothing matches." : "Nothing is recorded yet. `/record add` writes a rule or a decision.");
+      const txt = "📜 **Rules and decisions** (" + rows.length + ")\n" + rows.slice(0, 25).map((e) => krLine(e, both)).join("\n") + (rows.length > 25 ? "\n… " + (rows.length - 25) + " older: `/record open` finds them by title" : "");
+      return o.share ? Response.json({ type: 4, data: { content: botCut(txt, 1990), allowed_mentions: { parse: [] } } }) : botSay(txt, { components: [{ type: 1, components: [{ type: 3, custom_id: "kr:open:0", placeholder: "Open one…", options: rows.slice(0, 25).map((e) => ({ label: botCut("#" + e.k + " · " + e.title, 100), value: String(e.k) })) }] }] }); }
+    const e = find(o.record); if (!e) return botSay("No such record: pick it from the suggestions. Nothing was changed.");
+    if (sub.name === "open") return Response.json({ type: 4, data: krCard(e) });
+    if (sub.name === "delete") return Response.json({ type: 4, data: ask(e) });
+  }
+  if (it.type === 3) {
+    const [, act, ks] = cid.split(":"), k = act === "open" ? Math.round(+((d.values || [])[0])) : Math.round(+ks), e = list.find((x) => x.k === k);
+    if (act === "nope") return Response.json({ type: 7, data: { content: "Nothing was deleted.", flags: 64, components: [] } });
+    if (!e) return botSay("That record is gone, or it belongs to the other team.");
+    if (act === "open") return Response.json({ type: 4, data: krCard(e) });
+    if (act === "keep") return Response.json({ type: 7, data: krCard(e) });
+    if (act === "post") return Response.json({ type: 4, data: krCard(e, "", true) });
+    if (act === "ed") return botModal("kre:" + k, botCut("Edit #" + k, 45), [botInput("title", "Title", { max: 100, value: e.title }), botInput("text", "Text", { long: true, max: 1500, value: e.text })]);
+    if (act === "rm") return Response.json({ type: 7, data: ask(e) });
+    if (act === "rmy") { await stub.kvSet("kd-rec", { list: all.filter((x) => x.k !== k) }); return Response.json({ type: 7, data: { content: "✓ #" + k + " **" + botCut(e.title, 100) + "** was deleted.", flags: 64, allowed_mentions: { parse: [] }, components: [] } }); }
+    return botSay("Unknown button.");
+  }
+  if (it.type === 5) {
+    const f = kdFields(d), p = cid.split(":"); if (!f.title || !f.text) return botSay("Title and text are both needed. Nothing was saved." + (f.text ? "\nYour text:\n" + botCut(f.text, 1400) : ""));
+    if (p[0] === "krn") { if (!tm[p[1]]) return botSay("You are not in that team. Nothing was saved."); const e = { k: all.reduce((m, x) => Math.max(m, x.k || 0), 0) + 1, team: p[1], kind: p[2] === "rule" ? "rule" : "decision", title: f.title.slice(0, 100), text: f.text.slice(0, 1500), by: { id: String(du.id), name: who }, at: now };
+      await stub.kvSet("kd-rec", { list: all.concat([e]).slice(-300) }); return Response.json({ type: 4, data: krCard(e, "✓ Saved.") }); }
+    if (p[0] === "kre") { const k = Math.round(+p[1]), e = list.find((x) => x.k === k); if (!e) return botSay("That record is gone. Your text:\n" + botCut(f.text, 1400));
+      const n = { ...e, title: f.title.slice(0, 100), text: f.text.slice(0, 1500), ed: { name: who, at: now } }; await stub.kvSet("kd-rec", { list: all.map((x) => (x.k === k ? n : x)) }); return Response.json({ type: it.message ? 7 : 4, data: krCard(n, "✓ Saved.") }); }
+  }
+  return botSay("Unknown command.");
+}
+
 async function botKingdom(it, d, env, ctx, stub, perms, du) {
   const cid = String(d.custom_id || ""), isVio = d.name === "violation" || d.name === "nap" || d.name === "Log as a violation" || /^kv/.test(cid), isAnn = d.name === "announce" || /^ka/.test(cid), isSan = d.name === "sanctuary" || /^ks/.test(cid);   // 🤝 the NAP team's parts
   const cfg = (await stub.kvGet("kd-cfg")) || {}, lvl = kdMay(it, cfg, perms, du, d.name === "kingdom" ? "any" : d.name === "changes" || isVio || isAnn || isSan ? "nap" : "tr");
   if (isVio) return kdVio(it, d, env, ctx, stub, perms, du, cfg, lvl);
   if (isAnn) return kdAnn(it, d, env, ctx, stub, perms, du, cfg, lvl);
   if (isSan) return kdSanc(it, d, env, ctx, stub, perms, du, cfg, lvl);
+  if (d.name === "poll" || /^kq/.test(cid)) return kdPoll(it, d, env, ctx, stub, perms, du, cfg);
+  if (d.name === "record" || /^kr/.test(cid)) return kdRec(it, d, env, ctx, stub, perms, du, cfg);
   const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
   if (it.type === 2 && d.name === "changes") {   // 🔎 Sherry 2027-01-01: the whole NAP can be looked up, but never quietly: "要讓大家看到你在查 才不會又亂查別人資料" → the answer always goes to the channel with the asker's name, and the look-up is kept (kd-chlog)
     if (lvl === "none") return botSay(cfg.g ? "This is for the kingdom's NAP team (their role, in the kingdom server). Nothing was shown." : "The kingdom space is not set up yet (an admin runs `/kingdom setup`). Nothing was shown.");
@@ -4131,7 +4252,7 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
     if (sub.name === "help") { const adm = lvl === "admin", mayTr = adm || kdMay(it, cfg, perms, du, "tr") !== "none", mayNap = adm || kdMay(it, cfg, perms, du, "nap") !== "none";
       const tr = o.part === "nap" ? false : mayTr, nap = o.part === "transfer" ? false : mayNap;   // `part` narrows it; it never shows a part the asker is not in
       if (!tr && !nap) return botSay("That part is for the other team. Nothing was shown.");
-      return o.share ? Response.json({ type: 4, data: { content: kdHelp(tr, nap, adm, true), allowed_mentions: { parse: [] } } }) : botSay(kdHelp(tr, nap, adm, false)); }   // share: for the whole channel ("kingdom help可以share嗎")
+      return Response.json({ type: 4, data: { embeds: [{ description: kdHelp(tr, nap, adm, !!o.share) }], allowed_mentions: { parse: [] }, ...(o.share ? {} : { flags: 64 }) } }); }   // share: for the whole channel ("kingdom help可以share嗎")
     const use = (await stub.kvGet("kd-use")) || {}, m = await kdMeta(stub);
     return botSay(["🏛️ **Kingdom space**", cfg.g ? (String(it.guild_id || "") === cfg.g ? "This server is the kingdom space." : "The kingdom space is another server.") + "\n🧳 Transfer team: " + (!(cfg.tr || cfg.role) ? "not set" : (cfg.tr || cfg.role) === cfg.g ? "everyone in the server" : cfg.trN ? "@" + cfg.trN : "a role (run `/kingdom setup` once more to show its name)") + " · 🤝 NAP team: " + (!cfg.nap ? "not set" : cfg.nap === cfg.g ? "everyone in the server" : cfg.napN ? "@" + cfg.napN : "a role (run `/kingdom setup` once more to show its name)") : "Not set up yet: an admin runs `/kingdom setup` in the kingdom server.",
       "Transfer batch now: " + (m.cur || "none") + " · batches kept: " + (Object.keys(m.b).length || 0), "Player look-ups today: " + (use.day === botDay(Date.now()) ? use.n : 0) + " / " + KD_DAY + " · own look-up key: " + (env.KINGDOM_LOOKUP_KEY ? "yes" : "no (the alliance's key is used)"),
@@ -4287,9 +4408,10 @@ function kdHelp(tr, nap, admin, shared) {
   const L = ["🏛️ **Kingdom 2189 bot — what it can do**"];
   if (tr) L.push("", ...KD_HELP_TR);
   if (nap) L.push("", ...KD_HELP_NAP);
+  L.push("", "🗳️ `/poll new` · `list` · `delete` — a poll for your team (named or anonymous, one or several choices, can close by itself); `list` posts one again; a closed poll can be kept as a decision", "📜 `/record add` · `list` · `open` · `delete` — your team's rules and decisions: write, read, edit, post in the channel");
   L.push("", "🏛️ `/kingdom status` — what is set up · `/kingdom help` — this list" + (admin && !shared ? " · `/kingdom setup` — choose this server and the two teams' roles (admins)" : ""));
   if (!shared) L.push("You see the part of the team(s) you are in. Answers are shown only to you unless you choose to share them.");
-  return botCut(L.join("\n"), 1990);
+  return botCut(L.join("\n"), 4000);   // shown as an embed (4,096 characters), because both teams' parts together are longer than a message
 }
 async function kdRegister(env) {   // the kingdom bot's own command list, at its own Discord application
   if (!env.KINGDOM_BOT_TOKEN || !env.TIMERS) return;
