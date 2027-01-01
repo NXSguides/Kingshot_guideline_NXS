@@ -103,7 +103,7 @@ r = await fetch("http://127.0.0.1:" + port + "/discord").then((x) => x.json()); 
   ok(evShowTimes({ k: v.times, timeDays: { k: v.timeDays }, tags: { k: v.tags } }, "k") === "13:00@1 nxs, 19:00@3, 22:00@3 NXS", "event times: shown back in the same form"); }
 const ecmd = (id, sub, options = []) => ({ type: 2, ...who(id), channel_id: "555555555555555555", data: { type: 1, name: "events", options: [{ type: 1, name: sub, options }] } });
 r = await send(ecmd(STRANGER, "show")); ok(/officers on the/.test(text(r)), "events: not for someone outside the 👥 table", r);
-r = await send(ecmd(ADMIN, "show")); ok(r.j.type === 4 && r.j.data.flags === 64, "events show: answers privately (here: the calendar cannot be read)", r);
+r = await send(ecmd(ADMIN, "show")); ok(r.j.type === 4 && (r.j.data.flags === 64 ? !/All times UTC/.test(text(r)) : /All times UTC/.test(text(r))), "events show: the day list goes to the channel; when the calendar cannot be read, only the asker is told", r);
 r = await send(ecmd(ADMIN, "here")); ok(/one event post a day/.test(text(r)), "events here: the channel is set", r);
 r = await fetch("http://127.0.0.1:" + port + "/discord").then((x) => x.json()); ok(r.eventsChannel === true && r.pollChannel === true, "… and the status page says so", r);
 r = await send(ecmd(ADMIN, "time")); ok(r.j.type === 4 && r.j.data.components[0].components[0].custom_id === "ev:pick" && r.j.data.components[0].components[0].options.length === 4, "events time: asks which event (4 to choose from)", r);
