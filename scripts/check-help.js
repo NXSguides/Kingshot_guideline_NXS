@@ -90,6 +90,7 @@ const FEATURES = [
   ["Hive: 🤝 shared Bear Trap list (NXS BT3 + nxs BT1)", /🤝 Shared Bear Trap box \(2026-11-17\)/, /mv22: "🤝 Shared Bear Trap/],
   ["Hive: the other alliance faint in the background + Y 704 border", /🐝 Hive map \(2026-11-17\)/, /mv21: "🏰 The faint white squares/],
   ["Officers: 🏰 alliance per officer (NXS / nxs / both) + one shared NXS | nxs pick", /🏰 Alliance column \(2026-11-16\)/, /pm07: "🏰 Alliance: NXS \+ nxs/],
+  ["Events: one in-game guide in several chat messages (--- line)", /📋 ONE GUIDE, SEVERAL MESSAGES \(2027-01-01/, /{ s: "#edIgs \.ig-split", k: "ev77", e: 1 }/],
   ["Officers: 🗑 who may delete other people's board messages", /🗑 BOARD: MAY DELETE OTHERS \(2027-01-01/, /{ s: "#pm_tbl \.pm-bdel", k: "pm08" }/],
   ["Site: 🗺️ Swordland map with the names on it", /the map is drawn with a box at each building/, /🗺️ When a Swordland table is in the announcement, its map shows/],
   ["Site: 📥 paste a link in the app", /📥 Paste a link \(top row/, /📥 next to it opens a link you copied/],

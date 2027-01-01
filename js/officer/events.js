@@ -1182,9 +1182,26 @@ const noteOf = (e) => {
   return t && t.length ? n.replace(/\d{1,2}:\d{2}(\s*(?:&|和|,|、|e|و)\s*\d{1,2}:\d{2})*/, t.join(lang === "zh" ? " 和 " : lang === "pt" ? " e " : lang === "ar" ? " و " : lang === "ko" ? ", " : " & ")) : n;
 };
 /* 📖 one event's in-game guides: copy each message (✏️ edits one message in place) — on 📋 Event overview and under "Other events" */
-const igHtml = (e) => (e.ingame || []).length ? e.ingame.map((g, i) => `
-        <div class="ig"><div class="head"><span>${esc(g.title || tr("fIngame"))} <span class="sched">· ${[...fillDates(e.id, g.text)].length} ${esc(tr("chars"))}</span></span><span class="row" style="flex:none"><button type="button" class="btn small" data-igedit="${esc(e.id)}:${i}">✏️</button><button type="button" class="btn small" data-copy="${esc(e.id)}:${i}">${esc(tr("copy"))}</button></span></div>
-        <pre>${esc(fillDates(e.id, g.text))}</pre></div>`).join("") : `<div class="none" style="margin:8px 0">${esc(tr("noIg"))}</div>`;
+/* 📋 one in-game guide. A guide may be several chat messages (Sherry 2027-01-01: "確實有需要分成兩則的那種" — e.g. "Harvest Festival 1/2" and "2/2"):
+   a line with only --- in the text starts the next message. Each message gets its own count (the game takes 512 characters) and its own Copy. */
+const igParts = (text) => String(text == null ? "" : text).split(/\r?\n[ \t]*-{3,}[ \t]*(?:\r?\n|$)/).map((x) => x.trim()).filter(Boolean);
+OFFICER.igParts = igParts;
+const igCount = (tx) => { const n = [...tx].length; return `<span class="sched"${n > 512 ? ' style="color:#c0392b;font-weight:700"' : ""}>· ${n} ${esc(tr("chars"))}${n > 512 ? " ⚠️ 512" : ""}</span>`; };
+function igOne(e, g, i) {
+  const P = igParts(fillDates(e.id, g.text)), ed = `<button type="button" class="btn small" data-igedit="${esc(e.id)}:${i}">✏️</button>`, cp = (p) => `<button type="button" class="btn small" data-copy="${esc(e.id)}:${i}${p == null ? "" : ":" + p}">${esc(tr("copy"))}</button>`;
+  if (P.length < 2) return `
+        <div class="ig"><div class="head"><span>${esc(g.title || tr("fIngame"))} ${igCount(P[0] || "")}</span><span class="row" style="flex:none">${ed}${cp()}</span></div>
+        <pre>${esc(P[0] || "")}</pre></div>`;
+  return `
+        <div class="ig"><div class="head"><span>${esc(g.title || tr("fIngame"))} <span class="sched">· ${esc(tr("igMsgs", { n: P.length }))}</span></span><span class="row" style="flex:none">${ed}</span></div>
+        ${P.map((tx, p) => `<div class="head" style="margin-top:${p ? 10 : 4}px"><span class="muted">${p + 1}/${P.length} ${igCount(tx)}</span><span class="row" style="flex:none">${cp(p)}</span></div><pre>${esc(tx)}</pre>`).join("")}</div>`;
+}
+Object.assign(T.en, { igMsgs: "{n} messages", igSplit: "Several chat messages in one guide: put a line with only --- between them. Each one is counted and copied on its own (the game takes 512 characters)." });
+Object.assign(T.zh, { igMsgs: "{n} 則訊息", igSplit: "一份攻略要分成好幾則聊天訊息時：在兩則之間放一行只有 --- 的線。每一則會各自計算字數、各自複製（遊戲一則最多 512 字）。" });
+Object.assign(T.pt, { igMsgs: "{n} mensagens", igSplit: "Várias mensagens de chat num só guia: coloque uma linha só com --- entre elas. Cada uma é contada e copiada à parte (o jogo aceita 512 caracteres)." });
+Object.assign(T.ar, { igMsgs: "{n} رسائل", igSplit: "عدة رسائل دردشة في دليل واحد: ضع سطراً فيه --- فقط بينها. كل رسالة تُعدّ وتُنسخ وحدها (اللعبة تقبل 512 حرفاً)." });
+Object.assign(T.ko, { igMsgs: "메시지 {n}개", igSplit: "한 공략을 여러 채팅 메시지로 나눌 때: 메시지 사이에 --- 만 있는 줄을 넣어요. 메시지마다 글자 수를 따로 세고 따로 복사해요 (게임은 512자까지)." });
+const igHtml = (e) => (e.ingame || []).length ? e.ingame.map((g, i) => igOne(e, g, i)).join("") : `<div class="none" style="margin:8px 0">${esc(tr("noIg"))}</div>`;
 let OV_IDS = new Set();   // events shown on 📋 Event overview this week — the rest go under "Other events"
 /* 📋 one list (Sherry 2026-12-15: the overview and "📋 Events & in-game guides" overlapped): the week's events are on the overview with their guides;
    every other event (not this week, or no fixed dates: Alliance rules, Mystic Trial…) is folded under "Other events" */
@@ -1198,9 +1215,7 @@ function renderList() {
     <details class="evrow" data-id="${esc(e.id)}"${open.has(e.id) ? " open" : ""}>
       <summary><span><b>${esc(evName(e.id))}</b><br><span class="sched">${esc(schedText(e))}${noteOf(e) ? " · " + localTimes(esc(noteOf(e)), lang) : ""}</span></span>
         <span class="muted">${(e.ingame || []).length ? "📋 " + (e.ingame || []).length : ""}</span></summary>
-      ${(e.ingame || []).length ? e.ingame.map((g, i) => `
-        <div class="ig"><div class="head"><span>${esc(g.title || tr("fIngame"))} <span class="sched">· ${[...fillDates(e.id, g.text)].length} ${esc(tr("chars"))}</span></span><span class="row" style="flex:none"><button type="button" class="btn small" data-igedit="${esc(e.id)}:${i}">✏️</button><button type="button" class="btn small" data-copy="${esc(e.id)}:${i}">${esc(tr("copy"))}</button></span></div>
-        <pre>${esc(fillDates(e.id, g.text))}</pre></div>`).join("") : `<div class="none" style="margin:8px 0">${esc(tr("noIg"))}</div>`}
+      ${(e.ingame || []).length ? e.ingame.map((g, i) => igOne(e, g, i)).join("") : `<div class="none" style="margin:8px 0">${esc(tr("noIg"))}</div>`}
       <div class="row">${e.guide ? `<a class="btn small" href="./#/${lang}/${esc(e.guide)}">${esc(tr("toGuide"))}</a>` : ""}<button type="button" class="btn small" data-edit="${esc(e.id)}">${esc(tr("edit"))}</button></div>
     </details>`).join("");
 }
@@ -1219,7 +1234,7 @@ async function copyText(t, btn) {
 ROOT.addEventListener("click", (ev) => {
   const o = ev.target.closest("[data-open]"); if (o) { ev.preventDefault(); return openEvent(o.dataset.open); }
   const a1 = ev.target.closest("[data-anone]"); if (a1) { ev.preventDefault(); return anOne(a1.dataset.anone, +a1.dataset.anst); }
-  const c = ev.target.closest("[data-copy]"); if (c) { ev.preventDefault(); const [id, i] = c.dataset.copy.split(":"); return copyText(fillDates(id, byId(id).ingame[+i].text), c); }
+  const c = ev.target.closest("[data-copy]"); if (c) { ev.preventDefault(); const [id, i, p] = c.dataset.copy.split(":"), full = fillDates(id, byId(id).ingame[+i].text), P = igParts(full); return copyText(p != null && P[+p] ? P[+p] : P.length === 1 ? P[0] : full, c); }
   if (!OFFICER.can("events", "edit") && ev.target.closest("[data-edit],[data-igedit],[data-edtodo]")) { ev.preventDefault(); return; }   // 👁️ read-only
   const ed = ev.target.closest("[data-edit]"); if (ed) { ev.preventDefault(); return openEditor(ed.dataset.edit); }
   const ie = ev.target.closest("[data-igedit]"); if (ie) { ev.preventDefault(); return igInline(ie); }
@@ -1271,6 +1286,7 @@ function igRow(g = {}) {
   return `<div class="sub ig-ed">
     <div class="row"><input class="inp" data-k="title" placeholder="${esc(tr("igTitle"))}" value="${esc(g.title || "")}" style="flex:1"><button type="button" class="btn small" data-rm>${esc(tr("remove"))}</button></div>
     <textarea data-k="text" placeholder="${esc(tr("igText"))}" style="margin-top:6px">${esc(g.text || "")}</textarea>
+    <div class="muted ig-split" style="font-size:12px;margin-top:4px">${esc(tr("igSplit"))}</div>
   </div>`;
 }
 function openEditor(id) {

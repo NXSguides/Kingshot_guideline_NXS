@@ -55,6 +55,7 @@ expect /push/save '{}'            '"bad subscription"\|push_key_missing'
 expect /        '{"question":""}' '"empty"'
 node ../scripts/bot-test.mjs "$PORT" "$BOTKEY" || fail=1   # 🤖 Discord bot: signature, who may use it, a whole member case
 node ../scripts/sheets/test.js ../scripts/sheets/kingdom-transfer.gs || fail=1   # 📗 the Transfer sheet's script: merging hand edits, the roster layout
+node ../scripts/guide-edit-test.js || fail=1   # 📋 the job that writes an event guide into the (encrypted) events file
 node ../scripts/sheets/test-nap.js ../scripts/sheets/kingdom-nap.gs || fail=1   # 📘 the NAP sheet's script: merging hand edits
 curl -s "http://127.0.0.1:$PORT/check" | grep -q '"worker":"ok"' && echo "✅ /check" || { echo "❌ /check"; fail=1; }
 exit $fail

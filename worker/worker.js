@@ -477,6 +477,7 @@ NEWER TOOLS (officers)
 [events] - 📅 Events → "📥 Paste back from Claude" (inside the 📤 For Claude card, ONLY Sparrow sees it): paste an NXS-PATCH written by Sherry's planning chat — { "events": { "<event id>": { "todo": [full new to-do list], "ingame_set": [{title, text}], "ingame_delete": [titles] } } } — press 🔍 Check to list every change (− removed, + added, ✏️ changed guide, ⚠️ a to-do linked to a guide that doesn't exist), then ✅ Save (needs Events edit rights). Only to-dos and in-game guides of existing events can change. A misspelled key (e.g. "todos") or a todo that isn't a list is refused with ⚠️ (it used to be skipped silently). 🐻 Bear Hunt to-dos show only on today's Bear Hunt day (UTC), never for future days — in the to-do list and in 📤 For Claude.
 [events] - 📅 Events → in-game guides, 📅 date codes (Sherry 2026-11-03): {date:+N} in a guide's text = the start of that event's nearest run + N days, shown as "Nov 5" (UTC; N may be negative, {date:-1} = the day before). Nearest run = the run going on now, else the next one. The copy buttons (to-do cards, event list), the event list, the announcement draft's guide picker, the Swordland map in the battle table and 📤 For Claude's In-game messages show the filled-in date; the editor, ✏️ inline edit and "Current data" (NXS-PATCH) keep the code. Works for every event with a fixed schedule; text without codes is unchanged.
 [events] - 📅 Events → "📤 For Claude" (給 Claude, card under ⏱️ Timed reminders; Sherry 2026-11-02; ONLY Sparrow sees this card — other officers, admins included, don't have it): "📋 Copy for Claude" copies the next 4 weeks of event runs, our times, the to-dos (✅ done / ⬜ open, with due date, exact time and "until" hour) timed reminders, and the full text of those events' in-game messages (once per event, at the end) as plain text, decrypted in the officer's own browser, to paste into a separate Claude chat that plans the to-dos. No member data is included; the officer password never leaves the page.
+[events] - 📋 ONE GUIDE, SEVERAL MESSAGES (2027-01-01, Sherry: some in-game guides need two chat messages, e.g. "Harvest Festival 1/2" and "2/2"): in an event's in-game guide text, a line with only --- starts the next chat message. On 📅 Events each message then shows its own number (1/2, 2/2), its own character count (red with ⚠️ when over the game's 512) and its own Copy button; a guide without such a line is one message as before. The same in 🗂️ My workspace where a task shows its guide. The NXS Discord bot reads and writes the same guides: /guide show (pick an event, then a guide — each message comes as a block to copy, dates filled in), /guide save (event, title, text; the same title replaces that guide, "add as the next message" appends to it), right-click a message → Apps → Save as event guide, /guide delete (asks first). Saving or deleting from Discord needs the edit right on 📅 Events and reaches the site in about 2–3 minutes.
 [events] - 📅 Events → "⏰ Our event times": a time can be tied to a battle day with @, e.g. "22:00@1, 13:00@3" (Viking: Day 1 22:00, Day 3 13:00). 🏷️ ALLIANCE TAG ON A TIME (2026-12-15): writing NXS / nxs / nXs after a time tags it, e.g. "13:00@1 NXS, 22:00@1 nxs" (Viking on 12/15: NXS 13:00, nxs 22:00, both on day 1); the 🕐 day timeline, the 📣 day-by-day draft ("22:00 Viking Vengeance (nxs)") and the 📋 overview show the alliance. Stored as "tags" in data/event-times.json.
 [cb] - 🏰 CASTLE BATTLE GROUPS tab (officer-x7k2p9.html#cb, since 2026-12-20; its own column 🏰 on the 👥 table: every officer may look by default, ✏️ there lets them change it): everyone sorted by TROOP LEVEL and split into groups under chosen leaders. Two lists at the top: "Our kingdom's Castle Battle" = the members of ONE alliance, the one picked with NXS | nxs at the top (each alliance has its own groups); "KvK Castle Battle" = the members of both alliances + our kingdom's top players from the 🔭 Scout file. A player's level = the HIGHEST of their three troop types as fetched (T1–T10, TG1–TG5); nothing is worked out, no strength, no rating. Inside a level the order is infantry level first, then archers for an ⚔️ attack group or cavalry for a 🛡️ garrison group, then the third type. A player whose three types are equal shows as a name only; otherwise the lower types are written after the name (🛡️ infantry, 🐎 cavalry, 🏹 archers). 👥 Groups: ➕ add a group → name, leader, ⚔️ / 🛡️, tick the levels it takes, "How many" (empty = no limit). Groups fill from the top one down (▲ ▼ change the order); each takes its ticked levels, best sorted first, until full; the rest falls to the next group; "Not in a group" lists who is left. Tap a name → move that player into a group by hand (dashed outline), back to automatic, or 🚫 not coming. Changes save by themselves (encrypted file, shared by all officers). 📋 Copy gives plain English text for Discord or the game. 📋 Plan at the top: each list keeps several named plans — pick one, name it, ＋ New plan, ⧉ Copy this plan, 🗑 Delete plan. Besides 📋 Copy (text) there is 📊 Copy as a table (paste into Google Sheets: one column per group — the group name, the leader under it, then the joiners, each as [alliance]name) and ⬇️ CSV. Players whose troop level was not fetched are listed under "No troop level fetched".
 [cb] - 📊 CASTLE BATTLE GROUPS, TABLE MODE (2026-12-30, Sherry: the officers plan these lists in Excel and need to see them that way): two buttons at the top right of 🏰 Castle Battle groups, 🗂️ Cards and 📊 Table — the same plan drawn two ways; on a computer the table is shown first, on a phone the cards; the choice is kept on the device. The table works like a spreadsheet: one column per team, rows Section (e.g. Castle Rally, South Turret), Team, Leader, then the names one per row. Click a cell and type (names of our list are suggested while typing); arrow keys, Tab and Enter move; drag or Shift+arrows select several cells; Ctrl+C / Ctrl+X / Ctrl+V copy, cut and paste, also whole blocks to and from Excel or Google Sheets; Delete empties cells; Ctrl+Z undoes; double-click or F2 changes a cell. Typing in the empty column on the right adds a team. A typed name that matches exactly one player of the list is linked to that player and shows the troop level next to it; any other text (a player of another alliance) stays as typed, with a dotted underline. A column that was filled automatically by troop level is shown in italics; typing in it turns what it shows into a hand-made list that keeps its order (its ticked levels are cleared). Guidelines for the battle go in the text box under the table. 'Not in a group' is listed below: click a cell, then a name there, to put that player in. 📊 Copy as a table and ⬇️ CSV give the same layout. Saved like the cards (needs ✏️ on the 👥 table). PEOPLE LIST (2026-12-31): a click on a leader or name cell opens a people list next to the cell — a search box, the players not yet in a team first, then the ones already in a team with that team's name; a click on a name puts that player in the cell and moves one row down; typing in the cell filters the same list; ✕ or Esc closes it. A change no longer moves the page or the table back to the top. UNI (2026-12-31): the KvK Castle Battle list also holds the members of the alliance UNI (players move there for the KvK Castle Battle), read from the daily alliance file: name and Power only, the troop level shows ? unless the roster or 🔭 Scout also has that player; they appear after the next daily roster run once UNI has members.
@@ -2757,7 +2758,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2027-01-01o";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2027-01-01p";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
@@ -2837,6 +2838,11 @@ const BOT_COMMANDS = [
     { type: 1, name: "delete", description: "Delete a case (admins)", options: [{ type: 3, name: "case", description: "Case number, player name or ID", required: true, autocomplete: true }] }] },
   { type: 3, name: "Log as a member case", contexts: [0], integration_types: [0] },
   { type: 3, name: "Add to the board", contexts: [0], integration_types: [0] },
+  { type: 3, name: "Save as event guide", contexts: [0], integration_types: [0] },
+  { name: "guide", description: "In-game guides of the events: read them, save them, delete them", contexts: [0], integration_types: [0], options: [
+    { type: 1, name: "show", description: "An event's guides, ready to copy into the game", options: [{ type: 3, name: "event", description: "Event", required: true, autocomplete: true, max_length: 100 }, { type: 3, name: "guide", description: "One guide (default: the list)", autocomplete: true, max_length: 100 }] },
+    { type: 1, name: "save", description: "Write or replace a guide (event, title, text)", options: [{ type: 3, name: "event", description: "Event", required: true, autocomplete: true, max_length: 100 }, { type: 5, name: "add", description: "Add the text as the next message of a guide that is there (for 1/2, 2/2)" }] },
+    { type: 1, name: "delete", description: "Delete a guide (asks first)", options: [{ type: 3, name: "event", description: "Event", required: true, autocomplete: true, max_length: 100 }, { type: 3, name: "guide", description: "Which guide", required: true, autocomplete: true, max_length: 100 }] }] },
   { type: 3, name: "Add to the watchlist", contexts: [0], integration_types: [0] },
   { name: "watch", description: "Observed players: who we watch, and what they did", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "add", description: "Watch a player", options: [{ type: 3, name: "player", description: "Player ID, or the player's profile link", required: true, max_length: 120 }, { type: 3, name: "name", description: "Name (filled in by the look-up if left empty)", max_length: 40 }, { type: 3, name: "why", description: "What did this player do? (may stay empty)", max_length: 500 }] },
@@ -3063,6 +3069,7 @@ async function botRoute(req, env, ctx) {
   if (d.name === "watch" || d.name === "Add to the watchlist" || /^ob[nte]?:/.test(String(d.custom_id || ""))) { try { return await botWatch(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 👁 observed players
   if (d.name === "where") { try { return await botWhere(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 📍 who is where
   if (d.name === "sanctuary" || /^sn:/.test(String(d.custom_id || ""))) { try { return await botSanc(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 🏯 Sanctuary Battle
+  if (d.name === "guide" || d.name === "Save as event guide" || /^gd[s]?:/.test(String(d.custom_id || ""))) { try { return await botGuide(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 📋 event guides
   if (d.name === "rally") { try { return await botRally(it, d, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server."); } }   // ⏱️ rally timing
   if (d.name === "help") return botHelp(it, d, perms, du);   // 🤖 what it can do
   if (d.name === "march" || /^mc\|/.test(String(d.custom_id || ""))) { try { return await botMarch(it, d, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 📒 shared march times
@@ -3383,6 +3390,114 @@ function evSoon(cal, now) {   // the set times that start within the next 65 min
     const key = cal.sb.day + " " + r[0]; if (!by.has(key)) by.set(key, { key, at, time: r[0], ids: [], names: [] }); by.get(key).names.push("🏯 Sanctuary Battle " + r[1] + (r[2] ? " (" + r[2] + ")" : "")); } }
   return [...by.values()].sort((a, b) => a.at - b.at);
 }
+// ───────────────────────── 📋 EVENT GUIDES FROM DISCORD (NXS bot, 2027-01-01) ─────────────────────────
+// Sherry: "我希望event guides也可以透過這種方式被抓出來和存進去 … 就好像目前網站上那樣 活動 標題 貼上去的內容". The guides are the events' in-game messages
+// on 📅 Events (data/events-x7k2p9.json → events[].ingame = [{ title, text }]); a line with only --- in a text starts the next chat message.
+// Reading: the file, decrypted here. Writing: the Worker cannot write a site file, so guide-edit.yml is started with the request ENCRYPTED (its
+// inputs show in the public log); the site follows in 2–3 minutes. Until then the change is remembered here (kv gd-pend) so the bot shows it at once.
+const gdParts = (text) => String(text == null ? "" : text).split(/\r?\n[ \t]*-{3,}[ \t]*(?:\r?\n|$)/).map((x) => x.trim()).filter(Boolean);
+const gdHash = (t) => { let h = 5381; for (const c of String(t)) h = ((h * 33) ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
+const gdSlug = (v) => String(v || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const gdName = (e, lang) => ((e.emoji ? e.emoji + " " : "") + ((lang === "zh" && e.zh) || e.en || e.zh || e.id)).trim();
+async function gdLoad(env, stub) {   // → [event] with the changes made in Discord in the last 15 minutes laid over the file
+  let evs = []; try { const f = JSON.parse(await getText("data/events-x7k2p9.json")), dd = await openData(f.data, env); evs = ((dd && dd.events) || []).filter((e) => e && e.id).map((e) => ({ id: String(e.id), en: e.en || "", zh: e.zh || "", emoji: e.emoji || "", ingame: (Array.isArray(e.ingame) ? e.ingame : []).map((g) => ({ title: String((g && g.title) || ""), text: String((g && g.text) || "") })) })); } catch (e) { return null; }
+  const pend = (((await stub.kvGet("gd-pend")) || {}).list || []).filter((x) => Date.now() - x.at < 15 * 60000);
+  for (const x of pend) { const e = evs.find((v) => v.id === x.ev); if (!e) continue; const i = e.ingame.findIndex((g) => g.title.trim().toLowerCase() === x.title.toLowerCase());
+    if (x.op === "del") { if (i >= 0) e.ingame.splice(i, 1); } else if (i >= 0) e.ingame[i] = { title: x.title, text: x.text }; else e.ingame.push({ title: x.title, text: x.text }); }
+  return evs;
+}
+function gdFill(cal, e, text, now) {   // {date:+N} → "Nov 25", counted from the start of the run that is on now or comes next (as on the site)
+  if (!/\{date:/i.test(text)) return text;
+  const today = new Date(now).toISOString().slice(0, 10), runs = ((cal && cal.events) || []).filter((r) => (gdSlug(r.id) === gdSlug(e.id) || gdSlug(r.name && r.name.en) === gdSlug(e.en || e.id)) && r.end >= today).sort((a, b) => (a.start < b.start ? -1 : 1));
+  if (!runs.length) return text; const st = Date.parse(runs[0].start + "T00:00:00Z"), M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return text.replace(/\{date:\s*([+-]?\d{1,3})\s*\}/gi, (m, n) => { const d = new Date(st + parseInt(n, 10) * 86400000); return M[d.getUTCMonth()] + " " + d.getUTCDate(); });
+}
+function gdBody(e, g, cal, lang, now) {   // the guide as it is pasted into the game: one block per chat message
+  const P = gdParts(gdFill(cal, e, g.text, now)), L = ["📋 **" + gdName(e, lang) + " · " + (g.title || "In-game message") + "**"];
+  P.forEach((tx, i) => { const n = [...tx].length; L.push("-# " + (P.length > 1 ? (i + 1) + "/" + P.length + " · " : "") + n + " characters" + (n > 512 ? " ⚠️ over the game's 512" : ""), "```\n" + tx.replace(/```/g, "ˋˋˋ") + "\n```"); });
+  if (/\{date:/i.test(P.join(""))) L.push("-# The {date:…} codes stay as they are: this event has no dates on the calendar just now.");
+  return botCut(L.join("\n"), 1990);
+}
+async function gdSend(env, stub, req) {   // start the job that writes the file, and remember the change meanwhile
+  if (!env.GH_DISPATCH_TOKEN || !env.DATA_KEY) return "The server cannot start the job that saves the guides (a key is missing).";
+  let st = 0; try { st = (await fetch("https://api.github.com/repos/NXSguides/Kingshot_guideline_NXS/actions/workflows/guide-edit.yml/dispatches", { method: "POST", headers: { Authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "nxs-ai-worker", "Content-Type": "application/json" }, body: JSON.stringify({ ref: "main", inputs: { p: await blSeal(env, req) } }) })).status; } catch (e) {}
+  if (st !== 204) return "The job that saves the guides could not be started (GitHub answered " + (st || "nothing") + ").";
+  try { const cur = (((await stub.kvGet("gd-pend")) || {}).list || []).filter((x) => Date.now() - x.at < 15 * 60000); await stub.kvSet("gd-pend", { list: cur.concat([{ op: req.op, ev: req.ev, title: req.title, text: req.text || "", at: Date.now() }]).slice(-20) }); } catch (e) {}
+  return "";
+}
+async function botGuide(it, d, env, ctx, stub, perms, du) {
+  const uid = String(du.id), lang = EV_LANGS[it.locale] === "zh" ? "zh" : "en", cid = String(d.custom_id || ""), now = Date.now();
+  if (!roleOf(perms, uid)) return it.type === 4 ? Response.json({ type: 8, data: { choices: [] } }) : botSay("This is for officers on the 👥 officer table. Nothing was done.");
+  const mayEdit = canEdit(perms, uid, "events"), noEdit = () => botSay("Saving or deleting a guide needs the edit right on 📅 Events (👥 table). Nothing was changed."), evs = await gdLoad(env, stub);
+  if (!evs) return it.type === 4 ? Response.json({ type: 8, data: { choices: [] } }) : botSay("The events could not be read just now. Please try again in a few minutes.");
+  const findEv = (v) => { const q = String(v || "").trim(); if (!q) return null; const m = /^#(.+)$/.exec(q); return (m && evs.find((e) => e.id === m[1])) || evs.find((e) => e.id === q || gdName(e, "en").toLowerCase() === q.toLowerCase()) || evs.find((e) => (e.en + " " + e.zh + " " + e.id).toLowerCase().includes(q.toLowerCase())) || null; };
+  const findG = (e, v) => { const q = String(v || "").trim().toLowerCase(), m = /^#(\d+)$/.exec(q); return m ? +m[1] : q ? e.ingame.findIndex((g) => g.title.toLowerCase() === q) >= 0 ? e.ingame.findIndex((g) => g.title.toLowerCase() === q) : e.ingame.findIndex((g) => g.title.toLowerCase().includes(q)) : -1; };
+  const by = botCut((it.member && it.member.nick) || du.global_name || du.username || "?", 40), later = " The site follows in about 2–3 minutes.";
+  const view = async (e, i, type, note) => { const g = e.ingame[i]; if (!g) return botSay("That guide is not there (any more)."); const cal = await evCal(), tail = ":" + e.id + ":" + i + ":" + gdHash(g.title);
+    return Response.json({ type, data: { content: botCut((note ? note + "\n" : "") + gdBody(e, g, cal, lang, now), 1990), flags: 64, allowed_mentions: { parse: [] }, components: [{ type: 1, components: [{ type: 2, style: 2, label: "📣 Post in channel", custom_id: "gd:p" + tail }].concat(mayEdit ? [{ type: 2, style: 2, label: "✏️ Edit", custom_id: "gd:e" + tail }, { type: 2, style: 2, label: "➕ Add a message", custom_id: "gd:a" + tail }, { type: 2, style: 4, label: "🗑 Delete", custom_id: "gd:x" + tail }] : []) }] } }); };
+  const list = (e, type, note) => (e.ingame.length === 1 && !note ? view(e, 0, type) : Response.json({ type, data: { content: botCut((note ? note + "\n" : "") + "📋 **" + gdName(e, lang) + "** — " + (e.ingame.length ? e.ingame.length + " guide(s)\n" + e.ingame.map((g) => "• " + (g.title || "In-game message") + " — " + gdParts(g.text).length + " message(s)").join("\n") : "no guide yet. `/guide save` writes one."), 1990), flags: 64, allowed_mentions: { parse: [] },
+    components: e.ingame.length ? [{ type: 1, components: [{ type: 3, custom_id: "gd:o:" + e.id, placeholder: "Open a guide…", options: e.ingame.slice(0, 25).map((g, i) => ({ label: botCut(g.title || "In-game message " + (i + 1), 100), value: String(i) })) }] }] : [] } }));
+  const form = (e, add, title, text) => botModal("gds:" + e.id + ":" + (add ? 1 : 0), botCut((add ? "Add a message · " : "Guide · ") + gdName(e, "en"), 45), [botInput("title", add ? "Title of the guide it is added to" : "Title (an existing title replaces that guide)", { max: 80, value: title || "" }), botInput("text", add ? "The next message" : "Text — a line with only --- starts the next message", { long: true, max: 4000, value: text || "" })]);
+  const ask = (e, i) => ({ content: "Delete the guide **" + botCut(e.ingame[i].title || "In-game message", 100) + "** of " + gdName(e, lang) + "? It is taken off the site too.", flags: 64, allowed_mentions: { parse: [] }, components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, delete", custom_id: "gd:y:" + e.id + ":" + i + ":" + gdHash(e.ingame[i].title) }, { type: 2, style: 2, label: "Keep", custom_id: "gd:k:" + e.id + ":" + i + ":" + gdHash(e.ingame[i].title) }] }] });
+  if (it.type === 4) {   // suggestions: events by name, then that event's guides
+    const sub = (d.options || [])[0] || {}, f = (sub.options || []).find((x) => x.focused) || {}, q = String(f.value || "").trim().toLowerCase();
+    if (f.name === "guide") { const e = findEv(((sub.options || []).find((x) => x.name === "event") || {}).value); return Response.json({ type: 8, data: { choices: (e ? e.ingame : []).map((g, i) => [g, i]).filter(([g]) => !q || g.title.toLowerCase().includes(q)).slice(0, 25).map(([g, i]) => ({ name: botCut(g.title || "In-game message " + (i + 1), 100), value: "#" + i })) } }); }
+    const sc = (e) => (e.ingame.length ? 0 : 1);
+    return Response.json({ type: 8, data: { choices: evs.filter((e) => !q || (e.en + " " + e.zh + " " + e.id).toLowerCase().includes(q)).sort((a, b) => sc(a) - sc(b)).slice(0, 25).map((e) => ({ name: botCut(gdName(e, lang) + (e.ingame.length ? " · 📋 " + e.ingame.length : ""), 100), value: "#" + e.id })) } });
+  }
+  if (it.type === 2 && d.type === 3) {   // right-click a message → Apps → Save as event guide: the text waits while the event is picked
+    if (!mayEdit) return noEdit(); const m = (d.resolved && d.resolved.messages && d.resolved.messages[d.target_id]) || {}, txt = String(m.content || "").trim();
+    if (!txt) return botSay("That message has no text. Nothing was saved.");
+    await stub.kvSet("botgd:" + uid, { at: now, text: txt.slice(0, 4000) });
+    const cal = await evCal(), today = new Date(now).toISOString().slice(0, 10), soon = (e) => { const r = ((cal && cal.events) || []).filter((x) => (gdSlug(x.id) === gdSlug(e.id) || gdSlug(x.name && x.name.en) === gdSlug(e.en || e.id)) && x.end >= today).map((x) => x.start).sort()[0]; return r || "9999"; };
+    const pick = evs.slice().sort((a, b) => (soon(a) < soon(b) ? -1 : soon(a) > soon(b) ? 1 : 0)).slice(0, 25);
+    return botSay("📋 Which event is this guide for? (the events that are on or come next are first; for another one use `/guide save`)", { components: [{ type: 1, components: [{ type: 3, custom_id: "gd:m:0", placeholder: "Event…", options: pick.map((e) => ({ label: botCut(gdName(e, lang), 100), value: e.id })) }] }] });
+  }
+  if (it.type === 2) {
+    const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value])), e = findEv(o.event);
+    if (!e) return botSay("No event matches “" + botCut(String(o.event || ""), 60) + "”: pick it from the suggestions. Nothing was changed.");
+    if (sub.name === "show") { const i = o.guide ? findG(e, o.guide) : -1; return i >= 0 ? view(e, i, 4) : list(e, 4); }
+    if (!mayEdit) return noEdit();
+    if (sub.name === "save") return form(e, !!o.add, "", "");
+    if (sub.name === "delete") { const i = findG(e, o.guide); return i >= 0 && e.ingame[i] ? Response.json({ type: 4, data: ask(e, i) }) : botSay("No such guide in " + gdName(e, lang) + ": pick it from the suggestions. Nothing was deleted."); }
+    return botSay("Unknown command.");
+  }
+  if (it.type === 3) {
+    const [, act, evid, is, h] = cid.split(":"), vals = (d.values || []).map(String);
+    if (act === "m") { if (!mayEdit) return noEdit(); const e = evs.find((x) => x.id === vals[0]); if (!e) return botSay("That event is not there (any more).");   // the event is picked → new guide, or the next message of one that exists
+      return Response.json({ type: 7, data: { content: "📋 **" + gdName(e, lang) + "** — a new guide, or the next message of a guide that is there (for “1/2” and “2/2”)?", flags: 64, components: [{ type: 1, components: [{ type: 3, custom_id: "gd:n:" + e.id, placeholder: "Where does it go…", options: [{ label: "➕ A new guide", value: "new" }].concat(e.ingame.slice(0, 24).map((g, i) => ({ label: botCut("Add as the next message of: " + (g.title || "In-game message " + (i + 1)), 100), value: String(i) }))) }] }] } }); }
+    const e = evs.find((x) => x.id === evid); if (!e) return botSay("That event is not there (any more).");
+    if (act === "n") { if (!mayEdit) return noEdit(); const st = await stub.kvGet("botgd:" + uid), txt = st && now - st.at < 30 * 60000 ? st.text : "", g = vals[0] === "new" ? null : e.ingame[Math.round(+vals[0])]; return form(e, !!g, g ? g.title : "", txt); }
+    if (act === "o") return view(e, Math.round(+vals[0]), 4);
+    const i = Math.round(+is), g = e.ingame[i]; if (!g || gdHash(g.title) !== h) return botSay("That guide was changed or deleted meanwhile. Open it again with `/guide show`.");
+    if (act === "p") return Response.json({ type: 4, data: { content: gdBody(e, g, await evCal(), "en", now), allowed_mentions: { parse: [] } } });
+    if (act === "k") return view(e, i, 7);
+    if (!mayEdit) return noEdit();
+    if (act === "e") return form(e, false, g.title, g.text);
+    if (act === "a") return form(e, true, g.title, "");
+    if (act === "x") return Response.json({ type: 7, data: ask(e, i) });
+    if (act === "y") { const err = await gdSend(env, stub, { op: "del", ev: e.id, title: g.title, by }); return err ? botSay(err + " Nothing was deleted.") : Response.json({ type: 7, data: { content: "✓ The guide **" + botCut(g.title || "In-game message", 100) + "** of " + gdName(e, lang) + " is being deleted." + later, flags: 64, allowed_mentions: { parse: [] }, components: [] } }); }
+    return botSay("Unknown button.");
+  }
+  if (it.type === 5) {
+    if (!mayEdit) return noEdit();
+    const f = {}; for (const row of d.components || []) for (const c of row.components || (row.component ? [row.component] : [])) f[c.custom_id] = String(c.value == null ? "" : c.value);
+    const [, evid, add] = cid.split(":"), e = evs.find((x) => x.id === evid), title = String(f.title || "").replace(/\s+/g, " ").trim().slice(0, 80), text = String(f.text || "").replace(/\r/g, "").trim(), keep = "\nYour text:\n" + botCut(text, 1400);
+    if (!e) return botSay("That event is not there (any more). Nothing was saved." + keep);
+    if (!title || !text) return botSay("A guide needs a title and a text. Nothing was saved." + keep);
+    const i = e.ingame.findIndex((g) => g.title.trim().toLowerCase() === title.toLowerCase());
+    if (add === "1" && i < 0) return botSay("There is no guide “" + botCut(title, 80) + "” in " + gdName(e, lang) + " to add a message to. Nothing was saved." + keep);
+    if (i < 0 && e.ingame.length >= 40) return botSay("This event has 40 guides already. Nothing was saved." + keep);
+    const full = (add === "1" ? e.ingame[i].text.trim() + "\n---\n" + text : text).slice(0, 4000), err = await gdSend(env, stub, { op: "set", ev: e.id, title: i >= 0 ? e.ingame[i].title : title, text: full, by });
+    if (err) return botSay(err + " Nothing was saved." + keep);
+    try { await stub.kvDelPrefix("botgd:" + uid); } catch (er) {}
+    if (i >= 0) e.ingame[i] = { title: e.ingame[i].title, text: full }; else e.ingame.push({ title, text: full });
+    const long = gdParts(full).filter((x) => [...x].length > 512).length;
+    return view(e, i >= 0 ? i : e.ingame.length - 1, it.message ? 7 : 4, "✓ " + (add === "1" ? "Added as the next message." : i >= 0 ? "The guide was replaced." : "Saved as a new guide.") + later + (long ? " ⚠️ " + long + " message(s) are over the game's 512 characters: put a line with only --- where it should be cut." : ""));
+  }
+  return botSay("Unknown command.");
+}
+
 // ───────────────────────── 🏯 SANCTUARY BATTLE FROM DISCORD (NXS bot, 2027-01-01) ─────────────────────────
 // Sherry: "我希望如果我整個流程連在discord上面都可以完成會更好" — the 🗂️ workspace's 🏯 card, in Discord: what we signed up for, the hours, on Friday the
 // final times, and the two texts for the game. It edits the SAME data as the card (the asker's own page, ws:<id>.sb), so the site follows; nothing
@@ -3746,6 +3861,7 @@ const BOT_HELP = {
     "🎯 `/blacklist show` · `find` · `add` · `note` · `remove` — the All Out blacklist",
     "👁 `/watch add` · `show` · `open` · `remove` — players of other alliances we keep an eye on, with why and what they did since. Also: right-click a message → Apps → *Add to the watchlist*",
     "🏯 `/sanctuary show` · `time` · `clear` — Sanctuary Battle: what we signed up for, the hours, on Friday the final times; gives the text for the game (with the distance) and puts the times in the event posts. The same data as 🗂️ My workspace",
+    "📋 `/guide show` · `save` · `delete` — the events' in-game guides, the same ones as on 📅 Events: each chat message as a block to copy (dates filled in, length checked against 512). Also: right-click a message → Apps → *Save as event guide*",
     "⏱️ `/rally` — who starts first and at which rally countdown the others start",
     "📒 `/march set` · `list` · `remove` · `clear` — saved march times (ours and theirs); `/rally` can pick from them",
     "💬 `/board list` · `open` · `new` · `delete` — the officers' board: read a topic, reply, edit your own messages, delete. Also: right-click a message → Apps → *Add to the board*",
@@ -3763,6 +3879,7 @@ const BOT_HELP = {
     "🎯 `/blacklist show`・`find`・`add`・`note`・`remove` — All Out 黑名單",
     "👁 `/watch add`・`show`・`open`・`remove` — 我們在觀察的其他聯盟玩家：為什麼列入、之後又做了什麼。也可以對訊息按右鍵 → 應用程式 → *Add to the watchlist*",
     "🏯 `/sanctuary show`・`time`・`clear` — 遺跡爭奪：報名了哪些、報名時段、星期五的最終時間；會給出貼到遊戲的文字（含距離），時間也會出現在活動貼文裡。跟 🗂️ 我的工作區是同一份資料",
+    "📋 `/guide show`・`save`・`delete` — 各活動的遊戲內攻略，跟 📅 活動頁上的是同一批：每一則聊天訊息各一個可複製的區塊（日期會填好，並檢查有沒有超過 512 字）。也可以對訊息按右鍵 → 應用程式 → *Save as event guide*",
     "⏱️ `/rally` — 誰先開集結，其他人在集結倒數到幾分幾秒時開",
     "📒 `/march set`・`list`・`remove`・`clear` — 記住的行軍時間（我方和對方）；`/rally` 可以直接從裡面選人",
     "💬 `/board list`・`open`・`new`・`delete` — 幹部留言板：看主題、回覆、編輯自己的留言、刪除。也可以對訊息按右鍵 → 應用程式 → *Add to the board*",

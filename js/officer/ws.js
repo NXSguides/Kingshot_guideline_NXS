@@ -184,7 +184,7 @@ const evDone = (id) => { try { return !!(EV().done && EV().done(id)); } catch (e
 /* a ticked to-do folds its copy text away (Sherry 2026-12-17: "如果已經勾起來了 能不能把底下收起來"); untick to see it again */
 const evTask = (x, label) => { const on = evDone(x.id), tx = `${x.at ? `⏰ <b>${esc(x.at)}</b> ` : ""}${label ? `<span class="muted">${esc(label)} · </span>` : ""}${esc(x.txt)}`;
   const row = RO() ? `<div class="ws-evt">${x.at ? "" : "· "}${tx}</div>` : `<label class="ws-row ws-evt${on ? " done" : ""}" style="border:0;padding:2px 0"><input type="checkbox" data-evd="${esc(x.id)}"${on ? " checked" : ""}><span class="ws-tx">${tx}</span></label>`;
-  const ig = (on && !RO() ? [] : x.ig || []).map((g) => `${g.title ? `<div class="muted" style="font-size:12.5px;margin-top:4px">📋 ${esc(g.title)}</div>` : ""}<div class="ws-cpl"><div class="ws-cp">${esc(g.text)}</div><button type="button" class="btn small" data-igc="${esc(g.k)}:${g.i}">${esc(t("cpBtn"))}</button></div>`).join("");
+  const ig = (on && !RO() ? [] : x.ig || []).map((g) => `${g.title ? `<div class="muted" style="font-size:12.5px;margin-top:4px">📋 ${esc(g.title)}</div>` : ""}${(OFFICER.igParts ? OFFICER.igParts(g.text) : [g.text]).map((tx, p, P) => `<div class="ws-cpl"><div class="ws-cp">${esc(tx)}</div><button type="button" class="btn small" data-igc="${esc(g.k)}:${g.i}:${p}">${esc(t("cpBtn"))}${P.length > 1 ? ` ${p + 1}/${P.length}` : ""}</button></div>`).join("")}`).join("");
   return ig ? `<div style="flex:1;min-width:0">${row}${ig}</div>` : row; };
 
 /* ---- cards ---- */
@@ -613,7 +613,7 @@ function wire(d) {
       if ($("ws_tdCancel")) $("ws_tdCancel").onclick = () => { TDED = ""; TDMSG = ""; render(); };
       if ($("ws_tdSave")) $("ws_tdSave").onclick = async (ev) => { ev.target.disabled = true; const ok = ig && EV().saveBoth ? await EV().saveBoth(tdId(), box, ig) : await TDE().save(tdId(), box); if (ok) { TDED = ""; TDMSG = ""; } else TDMSG = t("tdErr"); render(); }; } }
   on("[data-igc]", "onclick", async (b) => { const [k, i] = b.dataset.igc.split(":"), e = evList().find((x) => x.id === k), g = e && e.ingame && e.ingame[+i]; if (!g) return; const old = b.textContent;
-    try { await navigator.clipboard.writeText(g.text || ""); b.textContent = t("copied"); } catch (er) { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); b.textContent = t("sel"); }
+    try { await navigator.clipboard.writeText((b.previousElementSibling && b.previousElementSibling.textContent) || g.text || ""); b.textContent = t("copied"); } catch (er) { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); b.textContent = t("sel"); }
     setTimeout(() => { b.textContent = old; }, 1500); });
   on("input[data-evd]", "onchange", (el) => { try { EV().setDone && EV().setDone(el.dataset.evd, el.checked); } catch (e) {} render(); });
   on("[data-cp]", "onclick", async (b) => { const it = D.items.find((x) => x.id === b.dataset.cp); if (!it) return; const old = b.textContent;

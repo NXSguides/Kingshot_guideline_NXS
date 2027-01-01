@@ -1,0 +1,38 @@
+name: Event guide change (from the Discord bot)
+# /guide save · delete in Discord → the Worker starts this job with an ENCRYPTED request (inputs show in the public log) →
+# data/events-x7k2p9.json (events[].ingame). If an officer saved the events file at the same moment, the change is made again on the new file.
+on:
+  workflow_dispatch:
+    inputs:
+      p: { description: "encrypted request", required: true }
+concurrency:
+  group: game-events
+  cancel-in-progress: false
+jobs:
+  edit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Change the guide and save (tried again on the newest file if someone else saved meanwhile)
+        env:
+          P: ${{ inputs.p }}
+          DATA_KEY: ${{ secrets.DATA_KEY }}
+        run: |
+          git config user.name "events-bot"
+          git config user.email "actions@github.com"
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node scripts/guide-edit.js
+            git add data/events-x7k2p9.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Event guide (changed in Discord) [skip ci]"
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

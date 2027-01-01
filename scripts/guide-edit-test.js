@@ -1,0 +1,21 @@
+// 📋 scripts/guide-edit.js on a made-up events file: add, replace, delete, refuse — with the file encrypted as on the site.
+const fs = require("fs"), os = require("os"), path = require("path"), crypto = require("crypto"), { execFileSync } = require("child_process");
+const KEY = crypto.randomBytes(32), dir = fs.mkdtempSync(path.join(os.tmpdir(), "gd-")), FILE = path.join(dir, "events.json");
+process.env.DATA_KEY = KEY.toString("base64");
+const { readData, writeData } = require("./officer-data");
+let fail = 0; const ok = (c, name, got) => { console.log((c ? "✅ " : "❌ ") + "guide-edit: " + name + (c ? "" : " — got: " + JSON.stringify(got))); if (!c) fail = 1; };
+const seal = (obj) => { const iv = crypto.randomBytes(12), c = crypto.createCipheriv("aes-256-gcm", KEY, iv), data = Buffer.concat([c.update(JSON.stringify(obj), "utf8"), c.final(), c.getAuthTag()]); return JSON.stringify({ iv: iv.toString("base64"), data: data.toString("base64") }); };
+const inner = path.join(dir, "in.json"); writeData(inner, { events: [{ id: "harvest-festival", en: "Harvest Festival", ingame: [{ title: "Intro", text: "old" }] }, { id: "kvk", ingame: [] }], timed: [{ id: "t1" }] });
+fs.writeFileSync(FILE, JSON.stringify({ v: 1, updated: "2026-01-01T00:00:00.000Z", sched: { kvk: { anchor: "2026-10-06" } }, data: JSON.parse(fs.readFileSync(inner, "utf8")) }, null, 1) + "\n");
+const run = (req, raw) => { try { return execFileSync("node", [path.join(__dirname, "guide-edit.js")], { env: { ...process.env, EVENTS_FILE: FILE, P: raw || seal(req) }, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); } catch (e) { return "EXIT " + e.status + " " + (e.stderr || ""); } };
+const read = () => { const f = JSON.parse(fs.readFileSync(FILE, "utf8")); fs.writeFileSync(inner, JSON.stringify(f.data)); return { f, d: readData(inner) }; };
+let out = run({ op: "set", ev: "harvest-festival", title: "Harvest 1/2", text: "first\n---\nsecond", by: "x" }), s = read();
+ok(/guide set: this event has 2 guide/.test(out) && s.d.events[0].ingame[1].text === "first\n---\nsecond" && s.f.data.enc === 1 && s.f.sched.kvk && s.d.timed.length === 1 && s.f.updated > "2027", "a new title adds a guide; the file stays encrypted, schedules and reminders are kept", out);
+ok(!/Harvest|first|second/.test(out), "the log has no title and no text", out);
+out = run({ op: "set", ev: "harvest-festival", title: "intro", text: "new text" }); s = read(); ok(s.d.events[0].ingame.length === 2 && s.d.events[0].ingame[0].text === "new text", "the same title (any case) replaces that guide", s.d.events[0].ingame);
+out = run({ op: "del", ev: "harvest-festival", title: "Harvest 1/2" }); s = read(); ok(s.d.events[0].ingame.length === 1 && /guide del/.test(out), "delete takes one guide off", out);
+out = run({ op: "del", ev: "harvest-festival", title: "nope" }); ok(/nothing changed/.test(out), "deleting a guide that is not there changes nothing", out);
+out = run({ op: "set", ev: "no-such", title: "a", text: "b" }); ok(/nothing changed: no such event/.test(out), "an event that does not exist changes nothing", out);
+out = run({ op: "set", ev: "../x", title: "a", text: "b" }); ok(/^EXIT 1/.test(out) && /refused/.test(out), "a request that is not a guide change is refused", out);
+out = run(null, "{\"iv\":\"AAAA\",\"data\":\"AAAA\"}"); ok(/^EXIT 1/.test(out), "a request that cannot be opened is refused", out);
+fs.rmSync(dir, { recursive: true, force: true }); process.exit(fail);
