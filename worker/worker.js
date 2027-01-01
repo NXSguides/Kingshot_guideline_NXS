@@ -2750,7 +2750,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2027-01-01i";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2027-01-01j";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
@@ -2796,6 +2796,11 @@ const BOT_COMMANDS = [
     { type: 1, name: "list", description: "The cases that are not closed" }] },
   { type: 3, name: "Log as a member case", contexts: [0], integration_types: [0] },
   { type: 3, name: "Add to the board", contexts: [0], integration_types: [0] },
+  { type: 3, name: "Add to the watchlist", contexts: [0], integration_types: [0] },
+  { name: "watch", description: "Observed players: who we watch, and what they did", contexts: [0], integration_types: [0], options: [
+    { type: 1, name: "add", description: "Watch a player", options: [{ type: 3, name: "id", description: "Player ID", required: true, max_length: 12 }, { type: 3, name: "name", description: "Name (filled in from the ID if left empty)", max_length: 40 }, { type: 3, name: "why", description: "What did this player do? (may stay empty)", max_length: 500 }] },
+    { type: 1, name: "show", description: "The players we watch", options: [{ type: 5, name: "all", description: "Also the ones we stopped watching" }] },
+    { type: 1, name: "open", description: "Open one player: the reason, what happened since, add a line", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] }] },
   { name: "board", description: "The officers' board: topics and messages", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "list", description: "The topics" },
     { type: 1, name: "open", description: "Open a topic: read, reply, edit, delete", options: [{ type: 3, name: "topic", description: "Topic name", required: true, autocomplete: true, max_length: 100 }] },
@@ -2904,7 +2909,9 @@ function plText(r, more, cases) {
   L.push("Mystic Trial: " + n(b.my) + (b.myr != null ? " (rank " + n(b.myr) + ")" : ""));
   if (more) { const P = PL_PARTS.filter(([k]) => b.st && b.st[k] != null); L.push("", "Power by part:", P.length ? P.map(([k, lab]) => "• " + lab + ": " + n(b.st[k])).join("\n") : "• not in the roster record");
     if (cases) L.push("", cases); }
-  L.push("", "From the roster fetch" + (b.at ? " of " + String(b.at).slice(0, 16).replace("T", " ") + " UTC" : "") + ".");
+  // the fetch time comes either as a date text or as seconds since 1970 with decimals (Sherry 2027-01-01: "From the roster fetch of 1798769475.37061 UTC" — "這個UTC怪怪")
+  const when = (v) => { if (v == null || v === "") return ""; const n = +v; if (!isNaN(n) && n > 0) { const d = new Date(n < 1e11 ? n * 1000 : n); return isNaN(d) ? "" : d.toISOString().slice(0, 16).replace("T", " "); } const d = new Date(String(v)); return isNaN(d) ? "" : d.toISOString().slice(0, 16).replace("T", " "); };
+  L.push("", "From the roster fetch" + (when(b.at) ? " of " + when(b.at) + " UTC" : "") + ".");
   return L.join("\n");
 }
 async function botPlayer(it, d, env, stub, perms, du) {
@@ -2986,6 +2993,7 @@ async function botRoute(req, env, ctx) {
   if (!/^\d{15,21}$/.test(String(du.id || "")) || !env.TIMERS) return botSay("Something is missing on the server side. Nothing was saved.");
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), perms = withSeed(await stub.kvGet("perms"));
   if (d.name === "board" || d.name === "Add to the board" || /^bb[nre]?:/.test(String(d.custom_id || ""))) { try { return await botBoard(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 💬 board
+  if (d.name === "watch" || d.name === "Add to the watchlist" || /^ob[nte]?:/.test(String(d.custom_id || ""))) { try { return await botWatch(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 👁 observed players
   if (d.name === "where") { try { return await botWhere(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 📍 who is where
   if (d.name === "rally") { try { return await botRally(it, d, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server."); } }   // ⏱️ rally timing
   if (d.name === "help") return botHelp(it, d, perms, du);   // 🤖 what it can do
@@ -3534,6 +3542,7 @@ const BOT_HELP = {
     "📍 `/where` — where a member is placed in the battle tables",
     "🔎 `/changes` — who upgraded what: today, 3 days or 7 days; by player name or by NAP alliance; `top:` 5, 10, 20 or everyone (default: the 5 biggest increases)",
     "🎯 `/blacklist show` · `find` · `add` · `note` · `remove` — the All Out blacklist",
+    "👁 `/watch add` · `show` · `open` — players of other alliances we keep an eye on, with why and what they did since. Also: right-click a message → Apps → *Add to the watchlist*",
     "⏱️ `/rally` — who starts first and at which rally countdown the others start",
     "📒 `/march set` · `list` · `remove` · `clear` — saved march times (ours and theirs); `/rally` can pick from them",
     "💬 `/board list` · `open` · `new` — the officers' board: read a topic, reply, edit your own messages, delete. Also: right-click a message → Apps → *Add to the board*",
@@ -3548,6 +3557,7 @@ const BOT_HELP = {
     "📍 `/where` — 某個成員被排在戰鬥分工表的哪裡",
     "🔎 `/changes` — 誰升級了什麼：今天、3 天或 7 天；可以用名字找，也可以選 NAP 的聯盟；`top:` 可選前 5、10、20 名或全部（預設是增加最多的前 5 名）",
     "🎯 `/blacklist show`・`find`・`add`・`note`・`remove` — All Out 黑名單",
+    "👁 `/watch add`・`show`・`open` — 我們在觀察的其他聯盟玩家：為什麼列入、之後又做了什麼。也可以對訊息按右鍵 → 應用程式 → *Add to the watchlist*",
     "⏱️ `/rally` — 誰先開集結，其他人在集結倒數到幾分幾秒時開",
     "📒 `/march set`・`list`・`remove`・`clear` — 記住的行軍時間（我方和對方）；`/rally` 可以直接從裡面選人",
     "💬 `/board list`・`open`・`new` — 幹部留言板：看主題、回覆、編輯自己的留言、刪除。也可以對訊息按右鍵 → 應用程式 → *Add to the board*",
@@ -3873,6 +3883,110 @@ async function kdRoute(req, env, ctx) {   // 🏛️ POST = what Discord sends f
   if (!/^\d{15,21}$/.test(String(du.id || "")) || !env.TIMERS) return botSay("Something is missing on the server side. Nothing was saved.");
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), perms = withSeed(await stub.kvGet("perms"));
   try { return await botKingdom(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); }
+}
+
+// ───────────────────────── 👁 OBSERVED PLAYERS (2027-01-01) ─────────────────────────
+// Sherry: "我們有的時候會去觀察其他的玩家 … 把這個觀察名單後面那個人到底做了甚麼也記錄進去 這樣下次才會知道他幹了甚麼被我們列入觀察名單" —
+// needed per entry: the person, the ID, the profile link ("不一定要填原因 但就是要填人 還有ID 還有…網址"). The link follows from the ID, so nobody types it.
+// NOT the 🕵️ Watchlist (that one is about our own new members). kv "obs" = { list: [{ id, name, kid, al, tc, pw, lk, why, on, by, at, notes: [[at, name, text]], src }] }.
+// Rights: the 👥 "watch" column (view = read, edit = add / change). Names stay on the Worker; never given to the AI. The profile link is shown only in
+// answers the asker alone sees: the data site's name must not show in a channel.
+const OBS_DAY = 200;   // look-ups a day for this list
+const obsUrl = (id) => "https://mightpulse.com/player/" + encodeURIComponent(id);
+async function obsFill(env, stub, ids) {   // look the IDs up and write what came back; → how many were filled, -1 = no look-up possible now
+  const day = botDay(Date.now()); let use = await stub.kvGet("obs-use"); if (!use || use.day !== day) use = { day, n: 0 };
+  if (!env.MIGHTPULSE_API_KEY || !ids.length || use.n + ids.length > OBS_DAY) return -1;
+  use.n += ids.length; await stub.kvSet("obs-use", use);
+  const got = new Map();
+  try { const res = await fetch("https://api.mightpulse.com/v1/players?ids=" + ids.slice(0, 40).join(",") + "&include=base&max_age=21600&wait=20", { headers: { Authorization: "Bearer " + env.MIGHTPULSE_API_KEY } });
+    if (res.status !== 200) return -1;
+    const j = await res.json().catch(() => null);
+    for (const x of (j && j.players) || []) { const p = (x && x.player) || {}; if (x && x.governor_id != null && p.nick_name) got.set(String(x.governor_id), { name: String(p.nick_name).slice(0, 40), kid: p.kid ?? null, al: (p.alliance && p.alliance.abbr) ?? null, tc: p.town_center_level ?? null, pw: p.power ?? null }); }
+  } catch (e) { return -1; }
+  const o = (await stub.kvGet("obs")) || {}, list = Array.isArray(o.list) ? o.list : []; let c = 0;
+  const next = list.map((e) => { const g = got.get(e.id); if (!g) return e; c++; return { ...e, name: g.name || e.name, kid: g.kid ?? e.kid, al: g.al ?? e.al, tc: g.tc ?? e.tc, pw: g.pw ?? e.pw, lk: Date.now() }; });
+  if (c) await stub.kvSet("obs", { list: next });
+  return c;
+}
+const obsLine = (e) => (e.on === 0 ? "⚪ " : "👁 ") + "**" + botCut(e.name || "(no name yet)", 40) + "** · " + e.id + (e.kid ? " · #" + e.kid : "") + (e.al ? " [" + e.al + "]" : "") + (e.why ? " — " + botCut(String(e.why).replace(/\s+/g, " "), 90) : "") + (e.notes && e.notes.length ? " 📝" + e.notes.length : "");
+function obsCard(e, may, note, open) {   // open: for the channel (no profile link, no buttons)
+  const L = [(note ? note + "\n" : "") + "👁 **" + botCut(e.name || "(no name yet)", 40) + "**" + (e.on === 0 ? " · ⚪ no longer watched" : ""),
+    ["ID: " + e.id, e.kid ? "Kingdom: #" + e.kid : "", e.al ? "Alliance: [" + e.al + "]" : ""].filter(Boolean).join(" · "),
+    e.tc != null || e.pw != null ? [e.tc != null ? "Town Center: " + e.tc : "", e.pw != null ? "Power: " + kdPw(e.pw) : "", e.lk ? "(looked up " + botDay(e.lk) + ")" : ""].filter(Boolean).join(" · ") : "",
+    open ? "" : "[Profile](<" + obsUrl(e.id) + ">)", "Why: " + (e.why ? botCut(e.why, 500) : "not written"), e.src ? "From: " + e.src : "",
+    "Added by " + ((e.by && e.by.name) || "?") + " on " + botDay(e.at || Date.now())].filter(Boolean);
+  if (e.notes && e.notes.length) { L.push("**📝 What happened since (" + e.notes.length + ")**"); for (const n of e.notes.slice(-6)) L.push("• " + botDay(n[0]) + " **" + n[1] + "**: " + botCut(String(n[2]).replace(/\s+/g, " "), 220)); }
+  if (open) return { content: botCut(L.join("\n"), 1990), allowed_mentions: { parse: [] } };
+  const b = (label, act, style) => ({ type: 2, style: style || 2, label, custom_id: "ob:" + act + ":" + e.id });
+  return { content: botCut(L.join("\n"), 1990), flags: 64, allowed_mentions: { parse: [] }, components: may === "edit" ? [
+    { type: 1, components: [b("➕ Add what happened", "nt", 1), b("✏️ Edit", "ed"), b("🔄 Look up again", "rf"), b(e.on === 0 ? "👁 Watch again" : "⚪ Stop watching", "tg")] },
+    { type: 1, components: [b("📣 Post in channel", "post"), b("🗑 Remove", "rm", 4)] }] : [{ type: 1, components: [b("🔄", "ref")] }] };
+}
+async function botWatch(it, d, env, ctx, stub, perms, du) {
+  const u = perms.users && perms.users[du.id], may = roleOf(perms, du.id) === "admin" ? "edit" : (u && u.perms && u.perms.watch) || "none", cid = String(d.custom_id || "");
+  const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
+  const load = async () => { const x = (await stub.kvGet("obs")) || {}; return Array.isArray(x.list) ? x.list : []; };
+  if (it.type === 4) { if (may !== "edit" && may !== "view") return Response.json({ type: 8, data: { choices: [] } });
+    const f = (sub.options || []).find((x) => x.focused) || {}, q = botNorm(f.value || ""), list = await load();
+    return Response.json({ type: 8, data: { choices: list.filter((e) => !q || botNorm(e.name).includes(q) || String(e.id).startsWith(q)).slice(0, 25).map((e) => ({ name: botCut((e.on === 0 ? "⚪ " : "") + (e.name || "(no name yet)") + " · " + e.id, 100), value: e.id })) } }); }
+  if (may !== "edit" && may !== "view") return botSay("This needs access to 🕵️ Watchlist on the 👥 officer table. Nothing was shown.");
+  const noEdit = () => botSay("You can read the observed players but not change them (👥 table: 🕵️ Watchlist needs ✏️ Edit). Nothing was changed.");
+  let nm = ""; try { nm = (await stub.nameOf(du.id)) || ""; } catch (e) {}
+  const who = botCut(nm || (it.member && it.member.nick) || du.global_name || du.username || "?", 40);
+  const later = (id) => ctx && ctx.waitUntil((async () => { const c = await obsFill(env, stub, [id]); const e = (await load()).find((x) => x.id === id);
+    if (e) await kdEdit(it, obsCard(e, may, c > 0 ? "✓ Looked up." : c < 0 ? "⚠️ The look-up is not possible right now (try 🔄 later)." : "⚠️ Nothing was found for this ID.")); })());
+  const add = async (id, name, why, src) => { const list = await load(), dup = list.find((e) => e.id === id);
+    if (dup) return Response.json({ type: 4, data: obsCard(dup, may, "⚠️ Already on the list. Nothing was added: use ➕ Add what happened.") });
+    if (list.length >= 300) return botSay("The list is full (300). Nothing was saved.");
+    const e = { id, name: String(name || "").replace(/\s+/g, " ").trim().slice(0, 40), kid: null, al: null, tc: null, pw: null, why: String(why || "").trim().slice(0, 500), on: 1, by: { id: String(du.id), name: who }, at: Date.now(), notes: [], ...(src ? { src } : {}) };
+    await stub.kvSet("obs", { list: list.concat([e]) }); later(id);
+    return Response.json({ type: 4, data: obsCard(e, may, "✓ Added. ⏳ Looking the player up…") }); };
+  if (it.type === 2 && d.type === 3) {   // right-click a message → Apps → Add to the watchlist
+    if (may !== "edit") return noEdit();
+    const m = (d.resolved && d.resolved.messages && d.resolved.messages[d.target_id]) || {}, link = it.guild_id && m.channel_id && m.id ? "https://discord.com/channels/" + it.guild_id + "/" + m.channel_id + "/" + m.id : "", found = /(?:^|\D)(\d{6,12})(?:\D|$)/.exec(String(m.content || ""));
+    return botModal("obn:" + (m.channel_id || "0") + ":" + (m.id || "0"), "Watch a player", [botInput("id", "Player ID", { max: 12, value: found ? found[1] : "" }), botInput("name", "Name (filled in from the ID if left empty)", { required: false, max: 40 }), botInput("why", "What did this player do? (may stay empty)", { required: false, long: true, max: 500, value: botCut(String(m.content || ""), 480) })]);
+  }
+  if (it.type === 2) {
+    if (sub.name === "show") { const list = await load(), rows = list.filter((e) => o.all || e.on !== 0).sort((a, b) => b.at - a.at);
+      if (!rows.length) return botSay(list.length ? "Nobody is being watched right now (`all: True` shows the ones that were stopped)." : "Nobody is on the list yet. `/watch add` puts a player on it.");
+      const L = ["👁 **Observed players** — " + rows.filter((e) => e.on !== 0).length + " watched" + (o.all ? " · " + rows.filter((e) => e.on === 0).length + " stopped" : "")]; let left = rows.length;
+      for (const e of rows) { const s = obsLine(e); if (L.join("\n").length + s.length > 1850) break; L.push(s); left--; }
+      if (left > 0) L.push("… and " + left + " more (type a name in `/watch open`)");
+      return botSay(L.join("\n"), { components: [{ type: 1, components: [{ type: 3, custom_id: "ob:open:0", placeholder: "Open a player…", options: rows.slice(0, 25).map((e) => ({ label: botCut((e.name || "(no name yet)") + " · " + e.id, 100), value: e.id })) }] }] }); }
+    if (sub.name === "open") { const q = String(o.player || "").trim(), list = await load(), e = list.find((x) => x.id === q) || list.find((x) => botNorm(x.name) === botNorm(q)) || list.find((x) => q && botNorm(x.name).includes(botNorm(q)));
+      return e ? Response.json({ type: 4, data: obsCard(e, may) }) : botSay("Nobody on the list matches “" + botCut(q, 60) + "”."); }
+    if (sub.name === "add") { if (may !== "edit") return noEdit(); const id = String(o.id || "").replace(/\D/g, "");
+      if (!/^\d{5,12}$/.test(id)) return botSay("The player ID is 5 to 12 digits. Nothing was saved.");
+      return add(id, o.name, o.why, ""); }
+  }
+  if (it.type === 3) {
+    const [, act, a] = cid.split(":"), id = act === "open" ? String((d.values || [])[0] || "") : String(a || ""), list = await load(), e = list.find((x) => x.id === id);
+    if (!e) return botSay("That player is not on the list (any more).");
+    if (act === "open") return Response.json({ type: 4, data: obsCard(e, may) });
+    if (act === "ref" || act === "keep") return Response.json({ type: 7, data: obsCard(e, may) });
+    if (may !== "edit") return noEdit();
+    const save = async (fn) => { const next = list.map((x) => (x.id === id ? fn(x) : x)); await stub.kvSet("obs", { list: next }); return next.find((x) => x.id === id); };
+    if (act === "nt") return botModal("obt:" + id, botCut("What happened: " + (e.name || id), 45), [botInput("text", "What did this player do?", { long: true, max: 500 })]);
+    if (act === "ed") return botModal("obe:" + id, botCut("Edit: " + (e.name || id), 45), [botInput("name", "Name", { required: false, max: 40, value: e.name }), botInput("why", "Why is this player watched?", { required: false, long: true, max: 500, value: e.why })]);
+    if (act === "rf") { later(id); return Response.json({ type: 7, data: obsCard(e, may, "⏳ Looking the player up…") }); }
+    if (act === "tg") { const on = e.on === 0 ? 1 : 0; return Response.json({ type: 7, data: obsCard(await save((x) => ({ ...x, on, notes: (x.notes || []).concat([[Date.now(), who, on ? "watched again" : "stopped watching"]]).slice(-60) })), may) }); }
+    if (act === "post") return Response.json({ type: 4, data: obsCard(e, may, "", true) });
+    if (act === "rm") return Response.json({ type: 7, data: { content: "Remove **" + botCut(e.name || e.id, 40) + "** and everything written about them? This cannot be undone. (⚪ Stop watching keeps the record.)", flags: 64, allowed_mentions: { parse: [] }, components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, remove", custom_id: "ob:rmy:" + id }, { type: 2, style: 2, label: "Keep", custom_id: "ob:keep:" + id }] }] } });
+    if (act === "rmy") { await stub.kvSet("obs", { list: list.filter((x) => x.id !== id) }); return Response.json({ type: 7, data: { content: "✓ Removed from the observed players.", flags: 64, components: [] } }); }
+    return botSay("Unknown button.");
+  }
+  if (it.type === 5) {
+    if (may !== "edit") return noEdit();
+    const f = {}; for (const row of d.components || []) for (const c of row.components || (row.component ? [row.component] : [])) f[c.custom_id] = String(c.value == null ? "" : c.value).trim();
+    const [kind, a, b] = cid.split(":");
+    if (kind === "obn") { const id = f.id.replace(/\D/g, ""); if (!/^\d{5,12}$/.test(id)) return botSay("The player ID is 5 to 12 digits. Nothing was saved.\nYour text:\n" + botCut(f.why, 1200));
+      return add(id, f.name, f.why, /^\d{15,21}$/.test(a) && /^\d{15,21}$/.test(b) && it.guild_id ? "https://discord.com/channels/" + it.guild_id + "/" + a + "/" + b : ""); }
+    const list = await load(), e = list.find((x) => x.id === a); if (!e) return botSay("That player is not on the list (any more)." + (f.text ? "\nYour text:\n" + botCut(f.text, 1200) : ""));
+    const put = async (fn) => { const next = list.map((x) => (x.id === a ? fn(x) : x)); await stub.kvSet("obs", { list: next }); return Response.json({ type: it.message ? 7 : 4, data: obsCard(next.find((x) => x.id === a), may, "✓ Saved.") }); };
+    if (kind === "obt") return f.text ? put((x) => ({ ...x, notes: (x.notes || []).concat([[Date.now(), who, f.text.slice(0, 500)]]).slice(-60) })) : botSay("The text was empty. Nothing was saved.");
+    if (kind === "obe") return put((x) => ({ ...x, name: f.name.replace(/\s+/g, " ").slice(0, 40) || x.name, why: f.why.slice(0, 500) }));
+  }
+  return botSay("Unknown command.");
 }
 
 async function kvkRoute(stub, user, body, token, perms, env) {
