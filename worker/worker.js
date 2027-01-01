@@ -2760,7 +2760,7 @@ const NAP_TAGS = [["NXS", ["NXS", "nxs", "nXs"]], ["NRD", ["NRD", "nBd", "Nbd"]]
 const NAP_CHOICES = NAP_TAGS.map(([g, t]) => ({ name: g + " with its academy / farm (" + t.join(" / ") + ")", value: "g:" + g })).concat(NAP_TAGS.flatMap(([, t]) => t).map((t) => ({ name: "only [" + t + "]", value: t })));
 const napPick = (v) => { const g = /^g:(.+)$/.exec(String(v || "")), hit = g && NAP_TAGS.find((x) => x[0] === g[1]); return hit ? hit[1] : NAP_TAGS.some((x) => x[1].includes(v)) ? [v] : null; };
 const KD_ST = [["applied", "📝 Applied"], ["review", "🔎 Checking"], ["ok", "✅ Approved"], ["invited", "✉️ Invited"], ["arrived", "🏠 Arrived"], ["no", "⛔ Declined"], ["left", "↩️ Withdrew"]];   // 🏛️ kingdom transfer list (above the command list: it is built at load)
-const KD_CMD_V = "2027-01-01f";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
+const KD_CMD_V = "2027-01-01g";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
 const KD_COMMANDS = [
   { name: "transfer", description: "Kingdom transfer list, by batch", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "add", description: "Add one applicant (with a player ID the basic data is looked up)", options: [
@@ -2785,7 +2785,7 @@ const KD_COMMANDS = [
   { name: "kingdom", description: "Kingdom space: set-up and status", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "setup", description: "Make this server the kingdom space and choose the two teams' roles (admins)", options: [{ type: 8, name: "transfer", description: "Role of the transfer team: may use /transfer and comment on applicants" }, { type: 8, name: "nap", description: "Role of the NAP team" }] },
     { type: 1, name: "status", description: "What is set up" },
-    { type: 1, name: "help", description: "What this bot can do" }] },
+    { type: 1, name: "help", description: "What this bot can do", options: [{ type: 5, name: "share", description: "Show it to the whole channel (default: only you)" }] }] },
 ];
 const BOT_COMMANDS = [
   { name: "case", description: "Member cases", contexts: [0], integration_types: [0], options: [
@@ -3857,7 +3857,7 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
       return botSay("✓ This server is the kingdom space.\n🧳 Transfer team: " + rn(tr) + " — may use `/transfer` and comment on applicants.\n🤝 NAP team: " + rn(nap) + " — may use `/changes`.\n" + (open ? "⚠️ “Everyone” means every member of this server, in every channel. For a real team choose a role that only the team has." : "Everyone else gets nothing from this bot.") + " The rights go by role, not by channel. The bot's data is kept apart from the alliance's officer data.");
     }
     if (lvl === "none") return botSay("This is for the transfer team and the NAP team of the kingdom. Nothing was shown.");
-    if (sub.name === "help") return botSay(KD_HELP.join("\n"));
+    if (sub.name === "help") return o.share ? Response.json({ type: 4, data: { content: KD_HELP.filter((l) => !/^Answers are shown only to you/.test(l)).join("\n"), allowed_mentions: { parse: [] } } }) : botSay(KD_HELP.join("\n"));   // share: for the whole channel (Sherry 2027-01-01: "kingdom help可以share嗎")
     const use = (await stub.kvGet("kd-use")) || {}, m = await kdMeta(stub);
     return botSay(["🏛️ **Kingdom space**", cfg.g ? (String(it.guild_id || "") === cfg.g ? "This server is the kingdom space." : "The kingdom space is another server.") + "\n🧳 Transfer team: " + (!(cfg.tr || cfg.role) ? "not set" : (cfg.tr || cfg.role) === cfg.g ? "everyone in the server" : cfg.trN ? "@" + cfg.trN : "a role (run `/kingdom setup` once more to show its name)") + " · 🤝 NAP team: " + (!cfg.nap ? "not set" : cfg.nap === cfg.g ? "everyone in the server" : cfg.napN ? "@" + cfg.napN : "a role (run `/kingdom setup` once more to show its name)") : "Not set up yet: an admin runs `/kingdom setup` in the kingdom server.",
       "Transfer batch now: " + (m.cur || "none") + " · batches kept: " + (Object.keys(m.b).length || 0), "Player look-ups today: " + (use.day === botDay(Date.now()) ? use.n : 0) + " / " + KD_DAY + " · own look-up key: " + (env.KINGDOM_LOOKUP_KEY ? "yes" : "no (the alliance's key is used)"),

@@ -399,6 +399,7 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
   r = await ks(kp(A, "kt:bdel:3:0")); ok(/Batch 3 was deleted\. The current batch is now 2\./.test(text(r)) && /delete them by hand/.test(text(r)), "… Yes deletes it, the current batch falls back, and it says the sheet's tabs are left (the stand-in is off)", r);
   r = await ks(kc(M, "transfer", "batch")); ok(/▶ Batch 2/.test(text(r)) && !/Batch 3/.test(text(r)), "… the batch list shows it gone", r);
   r = await ks(kc(M, "kingdom", "help")); ok(/Kingdom bot/.test(text(r)) && ["batch", "add", "paste", "list", "open"].every((x) => text(r).includes("`/transfer " + x)) && text(r).includes("`/changes`"), "kingdom help: every command is in it", r);
+  r = await ks(kc(M, "kingdom", "help", { share: true })); ok(!r.j.data.flags && /Kingdom bot/.test(text(r)) && !/shown only to you/.test(text(r)) && r.j.data.allowed_mentions.parse.length === 0, "kingdom help: shared with the channel on request", r);
   r = await ks(cmd(ADMIN, "list")); ok(/Unknown command/.test(text(r)), "the kingdom bot knows none of the alliance's commands", r);
   r = await send(kc(A, "transfer", "list")); ok(!/Transfer batch/.test(text(r)), "… and the alliance's bot none of the kingdom's", r);
 }
