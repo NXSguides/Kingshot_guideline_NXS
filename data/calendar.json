@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-31T00:21:23.976Z",
+ "updated": "2027-01-01T00:21:22.520Z",
  "timezone": "UTC",
- "from": "2026-12-31",
+ "from": "2027-01-01",
  "days": 42,
  "events": [
   {
@@ -77,30 +77,6 @@
    "times": {}
   },
   {
-   "id": "hero-roulette",
-   "emoji": "🎡",
-   "name": {
-    "en": "Hero Roulette",
-    "zh": "英雄轉盤",
-    "ko": "영웅 룰렛",
-    "de": "Helden Roulette",
-    "fr": "Roulette des Héros",
-    "pt": "Roleta do Herói",
-    "tr": "Kahraman Ruleti",
-    "id": "Rolet Hero",
-    "ru": "Геройская рулетка",
-    "th": "รูเล็ตฮีโร่",
-    "ar": "روليت البطل",
-    "es": "Ruleta de Héroes"
-   },
-   "start": "2026-12-29",
-   "end": "2026-12-31",
-   "days": 3,
-   "fightDays": [],
-   "times": {},
-   "guide": "hero-roulette"
-  },
-  {
    "id": "Sanctuary Battle",
    "emoji": "🏯",
    "name": {
@@ -124,37 +100,6 @@
     4
    ],
    "times": {}
-  },
-  {
-   "id": "viking-vengeance",
-   "emoji": "🧯",
-   "name": {
-    "en": "Viking Vengeance",
-    "zh": "維京人的掠奪",
-    "ko": "바이킹의 약탈",
-    "de": "Wikinger-Rache",
-    "fr": "Vengeance Viking",
-    "pt": "Vingança Viking",
-    "tr": "Viking İntikamı",
-    "id": "Viking Vengeance",
-    "ru": "Месть викингов",
-    "th": "การล้างแค้นของไวกิ้ง",
-    "ar": "انتقام الفايكنغ",
-    "es": "Venganza vikinga"
-   },
-   "start": "2026-12-29",
-   "end": "2026-12-31",
-   "days": 3,
-   "fightDays": [
-    3
-   ],
-   "times": {
-    "3": [
-     "19:00",
-     "22:00"
-    ]
-   },
-   "guide": "viking-vengeance"
   },
   {
    "id": "Blizzard Brawl",
@@ -2671,11 +2616,16 @@
    "end": "2027-02-11",
    "days": 3,
    "fightDays": [
-    1
+    1,
+    3
    ],
    "times": {
     "1": [
      "13:00",
+     "22:00"
+    ],
+    "3": [
+     "19:00",
      "22:00"
     ]
    },
