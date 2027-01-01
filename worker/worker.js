@@ -4212,6 +4212,9 @@ function ksText(sc, p) {   // Sherry 2027-01-01: her own form ("NXS - sign 9, ke
 const KS_SEED = "NXS\nP1: +12\nP2: +5, keep 12\nP3: +10, keep 12, cancel 5\nP4: +9, keep 12, cancel 10\nP5: +11, keep 12\nP6: +9, keep 12, cancel 11\nP7: +10, keep 9, cancel 12\nP8: +7, keep 10, cancel 9\n\nNRD\nP1: +4\nP2: +1, keep 4\nP3: +2, keep 1\nP4: +7, keep 1\nP5: +8, keep 7, cancel 1\nP6: +1, keep 8, cancel 7\nP7: +2, keep 1, cancel 8\nP8: +3, keep 2, cancel 1\n\nRED\nP1: +8\nP2: +9, keep 8\nP3: +6, keep 8, cancel 9\nP4: +3, keep 6, cancel 8\nP5: +4, keep 3, cancel 6\nP6: +5, keep 4\nP7: +6, keep 5\nP8: +11, keep 6\n\nESA\nP1: +11\nP2: +10, keep 11\nP3: +9, keep 11, cancel 10\nP4: +10, keep 11, cancel 9\nP5: +1, keep 10, cancel 11\nP6: +11, keep 10, cancel 1\nP7: +12, keep 11, cancel 10\nP8: +1, keep 12, cancel 11\n\nIDN\nP1: +7\nP2: +3, keep 7\nP3: +5, keep 7\nP4: +8, keep 5, cancel 7\nP5: +6, keep 5, cancel 8\nP6: +7, keep 6, cancel 5\nP7: +8, keep 7, cancel 6\nP8: +9, keep 8, cancel 7\n\nForts: NXS 2, NRD 4, RED 3, ESA 1";
 const ksGet = async (stub) => { const sc = await stub.kvGet("kd-sanc"); if (sc && sc.plan) return sc; const pr = ksParse(KS_SEED); return { order: pr.order, plan: pr.plan, forts: pr.forts, n: pr.n, by: { name: "Sparrow" }, at: Date.UTC(2027, 0, 1), run: null, seed: 1 }; };
 const ksRun = (sc) => (sc.run ? "📅 Phase " + sc.run.p + " is posted " + kdDayMin(sc.run.at) + " UTC (<t:" + Math.floor(sc.run.at / 1000) + ":R>) in <#" + sc.run.ch + ">" + (sc.run.all ? " with @everyone" : "") + ", then the next phase every 7 days; after phase " + sc.n + " it starts again at phase 1." + (sc.run.err ? " ⚠️ last try: " + sc.run.err : "") : "📅 No weekly post is set (`/sanctuary schedule`).");
+const ksNow = (sc, now) => ((((5 + Math.floor((now - KS_TUE0) / (7 * 86400000))) % sc.n) + sc.n) % sc.n) + 1;   // the phase of this week (from Tuesday 00:00 UTC)
+const ksView = (sc, p, now) => ({ content: botCut((p === ksNow(sc, now) ? "**This week: phase " + p + "**" : "Phase " + p + " (this week is phase " + ksNow(sc, now) + ")") + "\n" + ksText(sc, p) + "\n" + ksRun(sc), 1990), flags: 64, allowed_mentions: { parse: [] },
+  components: [{ type: 1, components: [{ type: 3, custom_id: "ks:p:0", placeholder: "Look at another phase…", options: Array.from({ length: Math.min(sc.n, 25) }, (_, i) => ({ label: "Phase " + (i + 1) + (i + 1 === ksNow(sc, now) ? " — this week" : ""), value: String(i + 1), default: i + 1 === p })) }] }] });
 async function ksTick(env) {   // the 10-minute timer: post the phase that is due, then move on one phase and one week
   if (!env.KINGDOM_BOT_TOKEN || !env.TIMERS) return;
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), sc = await stub.kvGet("kd-sanc"), now = Date.now(); if (!sc || !sc.run || sc.run.at > now) return;   // (a schedule is always saved together with the plan)
@@ -4226,8 +4229,8 @@ async function kdSanc(it, d, env, ctx, stub, perms, du, cfg, lvl) {
   if (it.type === 2) {
     if (sub.name === "paste") return botModal("ksp:0", "Sanctuary plan, all phases", [botInput("text", "Tag on its own line, then P1: +12, keep 5, cancel 3", { long: true, max: 4000, value: sc ? ksDump(sc).slice(0, 4000) : "" })]);
     if (!sc) return botSay(none);
-    if (sub.name === "show") { const p = Math.round(+o.phase) || (sc.run ? sc.run.p : 1); if (p < 1 || p > sc.n) return botSay("The plan has phases 1 to " + sc.n + ".");
-      return o.share ? Response.json({ type: 4, data: { content: ksText(sc, p), allowed_mentions: { parse: [] } } }) : botSay(ksRun(sc) + "\n" + ksText(sc, p) + "\nPlan saved by " + ((sc.by && sc.by.name) || "?") + ", " + kdDayMin(sc.at) + " UTC · `share:True` posts it here for everyone"); }
+    if (sub.name === "show") { const p = Math.round(+o.phase) || ksNow(sc, now); if (p < 1 || p > sc.n) return botSay("The plan has phases 1 to " + sc.n + ".");   // nothing chosen = this week's phase (Sherry: "我就是想看看而已")
+      return o.share ? Response.json({ type: 4, data: { content: ksText(sc, p), allowed_mentions: { parse: [] } } }) : Response.json({ type: 4, data: ksView(sc, p, now) }); }
     if (sub.name === "schedule") {   // Sherry 2027-01-01: "看不懂他的指令" (she stood at `when:` with nothing to go on) → nothing has to be typed: the next Tuesday 00:00 UTC, and the phase that falls on it (phase 6 was the week of Tuesday 2026-12-29; after the last phase it goes round to phase 1 again — "繼續輪")
       const nx = KS_TUE0 + Math.ceil((now + 1 - KS_TUE0) / (7 * 86400000)) * 7 * 86400000, at = o.when ? kaWhen(o.when) : nx, p = o.phase != null ? Math.round(+o.phase) : ((((5 + Math.round((at - KS_TUE0) / (7 * 86400000))) % sc.n) + sc.n) % sc.n) + 1, ch = String(o.channel || it.channel_id || "");
       if (!at) return botSay("Write the time as `2027-01-05 00:00` (UTC), or leave `when` out for next Tuesday 00:00 UTC. Nothing was set.");
@@ -4238,6 +4241,7 @@ async function kdSanc(it, d, env, ctx, stub, perms, du, cfg, lvl) {
       return botSay("✓ " + ksRun(next) + "\nThe bot must be able to see that channel, send messages there" + (next.run.all ? " and mention @everyone" : "") + ". `/sanctuary stop` ends it. This is what goes out first:\n" + ksText(next, p)); }
     if (sub.name === "stop") { if (!sc.run) return botSay("No weekly post is set. Nothing was changed."); await stub.kvSet("kd-sanc", { ...sc, run: null }); return botSay("✓ The weekly post is stopped. The plan itself is kept."); }
   }
+  if (it.type === 3 && cid === "ks:p:0") { const p = Math.round(+((d.values || [])[0])); return sc && p >= 1 && p <= sc.n ? Response.json({ type: 7, data: ksView(sc, p, now) }) : botSay("The plan has no such phase."); }
   if (it.type === 5 && cid.split(":")[0] === "ksp") {
     const f = {}; for (const row of d.components || []) for (const c of row.components || (row.component ? [row.component] : [])) f[c.custom_id] = String(c.value == null ? "" : c.value).trim();
     const pr = ksParse(f.text);
@@ -4550,7 +4554,7 @@ const KD_HELP_TR = ["🧳 **Transfer team**",
   "📗 `/transfer access` — open the Transfer Google Sheet for your own Google account"];
 const KD_HELP_NAP = ["🤝 **NAP team**",
   "🚫 `/violation add` · `list` · `open` · `remove` — violations and blacklist: one entry per player with every incident; On record → Warned → Blacklisted → Cleared. Or right-click a message → Apps → *Log as a violation*",
-  "🏯 `/sanctuary schedule` — post the Sanctuaries and forts of the coming phase in this channel every Tuesday 00:00 UTC with @everyone (nothing to fill in) · `show` — look at a phase · `stop` · `paste` — change the plan",
+  "🏯 `/sanctuary schedule` — post the Sanctuaries and forts of the coming phase in this channel every Tuesday 00:00 UTC with @everyone (nothing to fill in) · `show` — this week's phase, and a list to look at the others · `stop` · `paste` — change the plan",
   "📣 `/announce new` · `list` · `open` · `delete` — an announcement written ahead, posted within 10 minutes after its time (UTC), with @everyone unless switched off; `weekly:` repeats it",
   "🔎 `/changes` — who upgraded what in the NAP alliances. The answer always goes to the channel with your name",
   "📘 `/nap access` — open the NAP Google Sheet for your own Google account"];
