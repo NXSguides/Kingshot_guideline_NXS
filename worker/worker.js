@@ -2750,12 +2750,17 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2027-01-01f";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2027-01-01g";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
+// 🤝 the NAP 5 with their academy / farm tags (same list as the 🤝 NAP Rules guide and scripts/track-players.js; tags are case-sensitive). Sherry 2027-01-01: /changes can be
+// filtered by alliance ("我們網站上面本來就存了整個NAP包含UNI的人 … 可以用人名找 也可以用聯盟為篩選條件").
+const NAP_TAGS = [["NXS", ["NXS", "nxs", "nXs"]], ["NRD", ["NRD", "nBd", "Nbd"]], ["RED", ["RED", "ReD"]], ["ESA", ["ESA", "EsA", "UNI"]], ["IDN", ["IDN", "idn"]]];
+const NAP_CHOICES = NAP_TAGS.map(([g, t]) => ({ name: g + " with its academy / farm (" + t.join(" / ") + ")", value: "g:" + g })).concat(NAP_TAGS.flatMap(([, t]) => t).map((t) => ({ name: "only [" + t + "]", value: t })));
+const napPick = (v) => { const g = /^g:(.+)$/.exec(String(v || "")), hit = g && NAP_TAGS.find((x) => x[0] === g[1]); return hit ? hit[1] : NAP_TAGS.some((x) => x[1].includes(v)) ? [v] : null; };
 const KD_ST = [["applied", "📝 Applied"], ["review", "🔎 Checking"], ["ok", "✅ Approved"], ["invited", "✉️ Invited"], ["arrived", "🏠 Arrived"], ["no", "⛔ Declined"], ["left", "↩️ Withdrew"]];   // 🏛️ kingdom transfer list (above the command list: it is built at load)
-const KD_CMD_V = "2027-01-01b";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
+const KD_CMD_V = "2027-01-01c";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
 const KD_COMMANDS = [
   { name: "transfer", description: "Kingdom transfer list, by batch", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "add", description: "Add one applicant (with a player ID the basic data is looked up)", options: [
@@ -2768,6 +2773,11 @@ const KD_COMMANDS = [
       { type: 5, name: "share", description: "Show it to the channel (default: only you)" }] },
     { type: 1, name: "open", description: "Open one applicant: status, note, look-up", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] },
     { type: 1, name: "batch", description: "Batches: show them, or start / edit one (dates, invites, passes)", options: [{ type: 4, name: "number", description: "Batch number to start or edit (it becomes the current one)", min_value: 1, max_value: 99 }] }] },
+  { name: "changes", description: "NAP team: who upgraded what in the NAP alliances. The answer is shown to the whole channel.", contexts: [0], integration_types: [0], options: [
+    { type: 3, name: "what", description: "Which part", required: true, choices: CH_KINDS.map(([value, name]) => ({ name, value })) },
+    { type: 4, name: "days", description: "Since when (default: today)", choices: [{ name: "Today (since the reset)", value: 1 }, { name: "Last 3 days", value: 3 }, { name: "Last 7 days", value: 7 }] },
+    { type: 3, name: "alliance", description: "Only this NAP alliance (default: the whole NAP)", choices: NAP_CHOICES },
+    { type: 3, name: "player", description: "Only this player (part of the name, or the ID)", max_length: 60 }] },
   { name: "kingdom", description: "Kingdom space: set-up and status", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "setup", description: "Make this server the kingdom space and choose the two teams' roles (admins)", options: [{ type: 8, name: "transfer", description: "Role of the transfer team: may use /transfer and comment on applicants" }, { type: 8, name: "nap", description: "Role of the NAP team" }] },
     { type: 1, name: "status", description: "What is set up" },
@@ -2834,7 +2844,8 @@ const BOT_COMMANDS = [
   { name: "changes", description: "Player tracking: who changed what (a summary, written 4 times a day)", contexts: [0], integration_types: [0], options: [
     { type: 3, name: "what", description: "Which part", required: true, choices: CH_KINDS.map(([value, name]) => ({ name, value })) },
     { type: 4, name: "days", description: "Since when (default: today)", choices: [{ name: "Today (since the reset)", value: 1 }, { name: "Last 3 days", value: 3 }, { name: "Last 7 days", value: 7 }] },
-    { type: 3, name: "who", description: "Whose (default: NXS + nxs)", choices: [{ name: "NXS + nxs", value: "ours" }, { name: "Kingdom #2189 (tracked alliances)", value: "kid" }, { name: "Everyone tracked", value: "all" }] },
+    { type: 3, name: "who", description: "Whose (default: NXS + nxs; with a player name: everyone tracked)", choices: [{ name: "NXS + nxs", value: "ours" }, { name: "Kingdom #2189 (tracked alliances)", value: "kid" }, { name: "Everyone tracked", value: "all" }] },
+    { type: 3, name: "alliance", description: "Only this NAP alliance (it replaces “who”)", choices: NAP_CHOICES },
     { type: 3, name: "player", description: "Only this player (part of the name, or the ID)", max_length: 60 }] },
   { name: "events", description: "Game events: what is on, which day, what time (UTC)", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "show", description: "Today and the next days", options: [{ type: 4, name: "days", description: "How many days (default 2: today and tomorrow)", min_value: 1, max_value: 7 }] },
@@ -3304,12 +3315,12 @@ async function botEvents(it, d, env, stub, perms, du) {
    Fetched numbers and their difference only — no score, no rating. The answer is only ever shown to the person who asked. */
 const chShort = (n) => { const a = Math.abs(n); return a >= 1e9 ? (n / 1e9).toFixed(2) + "B" : a >= 1e6 ? (n / 1e6).toFixed(2) + "M" : a >= 1e4 ? (n / 1e3).toFixed(1) + "K" : String(Math.round(n)); };
 const chHas = (r, k) => (k === "tc" ? !!r.tc : k === "tier" ? !!r.tier : !!(r.p && r.p[k]) || (k === "hgear" && !!r.hg) || (k === "ggear" && !!r.gg) || (k === "hero" && !!r.hero));
-function chText(dg, kind, who, q) {
+function chText(dg, kind, who, q, tags) {   // tags: only these alliance tags (then "who" does not count)
   const lab = (CH_KINDS.find((x) => x[0] === kind) || [0, kind])[1], nq = botNorm(q);
-  const rows = ((dg && dg.rows) || []).filter((r) => chHas(r, kind) && (who === "all" || (who === "kid" ? r.k : r.o)) && (!nq || botNorm(r.n).includes(nq) || String(r.id).includes(nq)));
+  const rows = ((dg && dg.rows) || []).filter((r) => chHas(r, kind) && (tags ? tags.includes(r.al) : who === "all" || (who === "kid" ? r.k : r.o)) && (!nq || botNorm(r.n).includes(nq) || String(r.id).includes(nq)));
   const amt = (r) => (r.p && r.p[kind] ? r.p[kind][1] - r.p[kind][0] : 0);
   rows.sort((a, b) => Math.abs(amt(b)) - Math.abs(amt(a)) || String(a.n).localeCompare(String(b.n)));
-  const head = "🔎 " + lab + " — since the end of " + dg.from + " up to " + String(dg.to).slice(5, 16).replace("T", " ") + " UTC — " + (who === "all" ? "everyone tracked" : who === "kid" ? "Kingdom #2189" : "NXS + nxs") + ": **" + rows.length + "** of " + dg.players + " tracked players";
+  const head = "🔎 " + lab + " — since the end of " + dg.from + " up to " + String(dg.to).slice(5, 16).replace("T", " ") + " UTC — " + (tags ? "[" + tags.join("] [") + "]" : who === "all" ? "everyone tracked" : who === "kid" ? "Kingdom #2189" : "NXS + nxs") + (nq ? " · “" + String(q).slice(0, 30) + "”" : "") + ": **" + rows.length + "** of " + dg.players + " tracked players";
   if (!rows.length) return head + "\nNo change in this part.";
   const out = [head]; let used = head.length, shown = 0;
   for (const r of rows) {
@@ -3324,10 +3335,10 @@ function chText(dg, kind, who, q) {
 async function botChanges(it, d, env, perms, du) {
   const u = perms.users && perms.users[du.id], lvl = roleOf(perms, du.id) === "admin" ? "edit" : (u && u.perms && u.perms.chg) || "none";
   if (lvl !== "edit" && lvl !== "view") return botSay("This needs access to 🔎 Changes on the 👥 officer table. Nothing was shown.");
-  const o = Object.fromEntries((d.options || []).map((x) => [x.name, x.value])), days = [1, 3, 7].includes(+o.days) ? +o.days : 1, kind = CH_KINDS.some((x) => x[0] === o.what) ? o.what : "hgear", who = ["ours", "kid", "all"].includes(o.who) ? o.who : "ours";
+  const o = Object.fromEntries((d.options || []).map((x) => [x.name, x.value])), days = [1, 3, 7].includes(+o.days) ? +o.days : 1, kind = CH_KINDS.some((x) => x[0] === o.what) ? o.what : "hgear", who = ["ours", "kid", "all"].includes(o.who) ? o.who : o.player ? "all" : "ours";   // a name without "who" is looked for among everyone tracked
   let dg = null; try { dg = await openData(JSON.parse(await getText("data/track/digest-" + days + "-x7k2p9.json")), env); } catch (e) {}
   if (!dg || !Array.isArray(dg.rows)) return botSay("There is no summary for this range yet. It is written by the player-tracking job (4 times a day); a range also needs a record from that many days ago.");
-  return botSay(chText(dg, kind, who, o.player || ""));
+  return botSay(chText(dg, kind, who, o.player || "", napPick(o.alliance)));
 }
 /* 🎯 ALL OUT BLACKLIST in Discord (Sherry 2026-12-31: "look up, add, remove — and record what they did"). The list is the site file
    data/blacklist-x7k2p9.json (encrypted; id + note), the positions are the Worker's own copy (kv "bl-live"). Looking up reads both. A change
@@ -3511,7 +3522,7 @@ const BOT_HELP = {
     "📅 `/events show` — what is on today and the next days (UTC) · `/events time` — set an event's times",
     "🪪 `/player` — a member's basics: Power, Town Center, troops, Mystic Trial",
     "📍 `/where` — where a member is placed in the battle tables",
-    "🔎 `/changes` — who upgraded what: today, 3 days or 7 days",
+    "🔎 `/changes` — who upgraded what: today, 3 days or 7 days; by player name or by NAP alliance",
     "🎯 `/blacklist show` · `find` · `add` · `note` · `remove` — the All Out blacklist",
     "⏱️ `/rally` — who starts first and at which rally countdown the others start",
     "📒 `/march set` · `list` · `remove` · `clear` — saved march times (ours and theirs); `/rally` can pick from them",
@@ -3525,7 +3536,7 @@ const BOT_HELP = {
     "📅 `/events show` — 今天和接下來幾天有什麼活動（UTC）・`/events time` — 設定活動時間",
     "🪪 `/player` — 成員的基本資料：實力、主城、兵種、秘境試煉",
     "📍 `/where` — 某個成員被排在戰鬥分工表的哪裡",
-    "🔎 `/changes` — 誰升級了什麼：今天、3 天或 7 天",
+    "🔎 `/changes` — 誰升級了什麼：今天、3 天或 7 天；可以用名字找，也可以選 NAP 的聯盟",
     "🎯 `/blacklist show`・`find`・`add`・`note`・`remove` — All Out 黑名單",
     "⏱️ `/rally` — 誰先開集結，其他人在集結倒數到幾分幾秒時開",
     "📒 `/march set`・`list`・`remove`・`clear` — 記住的行軍時間（我方和對方）；`/rally` 可以直接從裡面選人",
@@ -3704,8 +3715,17 @@ function kdListText(n, b, list, st) {
   return L.join("\n");
 }
 async function botKingdom(it, d, env, ctx, stub, perms, du) {
-  const cfg = (await stub.kvGet("kd-cfg")) || {}, lvl = kdMay(it, cfg, perms, du, d.name === "kingdom" ? "any" : "tr"), cid = String(d.custom_id || "");
+  const cfg = (await stub.kvGet("kd-cfg")) || {}, lvl = kdMay(it, cfg, perms, du, d.name === "kingdom" ? "any" : d.name === "changes" ? "nap" : "tr"), cid = String(d.custom_id || "");
   const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
+  if (it.type === 2 && d.name === "changes") {   // 🔎 Sherry 2027-01-01: the whole NAP can be looked up, but never quietly: "要讓大家看到你在查 才不會又亂查別人資料" → the answer always goes to the channel with the asker's name, and the look-up is kept (kd-chlog)
+    if (lvl === "none") return botSay(cfg.g ? "This is for the kingdom's NAP team (their role, in the kingdom server). Nothing was shown." : "The kingdom space is not set up yet (an admin runs `/kingdom setup`). Nothing was shown.");
+    const o = Object.fromEntries((d.options || []).map((x) => [x.name, x.value])), days = [1, 3, 7].includes(+o.days) ? +o.days : 1, kind = CH_KINDS.some((x) => x[0] === o.what) ? o.what : "hgear", tags = napPick(o.alliance) || NAP_TAGS.flatMap((x) => x[1]);
+    let dg = null; try { dg = await openData(JSON.parse(await getText("data/track/digest-" + days + "-x7k2p9.json")), env); } catch (e) {}
+    if (!dg || !Array.isArray(dg.rows)) return botSay("There is no summary for this range yet (it is written 4 times a day). Nothing was shown, and nothing was posted.");
+    const asker = botCut((it.member && it.member.nick) || du.global_name || du.username || "?", 40), q = String(o.player || "").slice(0, 60);
+    try { const log = (await stub.kvGet("kd-chlog")) || []; await stub.kvSet("kd-chlog", log.concat([{ at: Date.now(), id: String(du.id), name: asker, kind, days, al: o.alliance || "", q }]).slice(-300)); } catch (e) {}
+    return Response.json({ type: 4, data: { content: botCut("👁️ Looked up by **" + asker + "** (<@" + du.id + ">)\n" + chText(dg, kind, "all", q, tags).replace(/ — add `player:` to look one up, or open 🔎 Changes on the officer page\./, " — add `alliance:` or `player:` to see fewer at once."), 1990), allowed_mentions: { parse: [] } } });
+  }
   if ((it.type === 2 || it.type === 4) && d.name !== "transfer" && d.name !== "kingdom") return it.type === 4 ? Response.json({ type: 8, data: { choices: [] } }) : botSay("Unknown command.");   // this bot only has its own two commands
   if (it.type === 4) {   // suggestions while typing: applicants of the current batch
     if (lvl === "none") return Response.json({ type: 8, data: { choices: [] } });
@@ -3815,7 +3835,7 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
 
 const KD_HELP = ["🏛️ **Kingdom bot — what it can do**", "🧳 `/transfer batch` — the batches; with `number:` start or edit one (dates, invites left, Transfer Power Cap, notes about passes and rules)", "🧳 `/transfer add` — add one applicant; with a player ID the name, kingdom, alliance, Town Center level and power are filled in",
   "🧳 `/transfer paste` — add several at once, one per line: a player ID (text after it becomes the note) or a name", "🧳 `/transfer list` — the list by status; `status:` shows one status, `batch:` an older batch, `share:` shows it to the channel",
-  "🧳 `/transfer open` — one applicant: comment, change the status, edit, look up again, post in the channel, remove", "🏛️ `/kingdom status` — what is set up · `/kingdom setup` — choose this server and the roles of the transfer team and the NAP team (admins)", "`/transfer` is for the transfer team's role.", "Answers are shown only to you unless you choose to share them."];
+  "🧳 `/transfer open` — one applicant: comment, change the status, edit, look up again, post in the channel, remove", "🏛️ `/kingdom status` — what is set up · `/kingdom setup` — choose this server and the roles of the transfer team and the NAP team (admins)", "🔎 `/changes` — NAP team: who upgraded what in the NAP alliances (whole NAP, one alliance, or one player). The answer always goes to the channel with your name, so everyone sees who looked what up.", "`/transfer` is for the transfer team's role, `/changes` for the NAP team's role.", "Answers are shown only to you unless you choose to share them."];
 async function kdRegister(env) {   // the kingdom bot's own command list, at its own Discord application
   if (!env.KINGDOM_BOT_TOKEN || !env.TIMERS) return;
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), cur = await stub.kvGet("kd-cmd");

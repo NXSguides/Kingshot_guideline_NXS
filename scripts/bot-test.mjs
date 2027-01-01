@@ -121,6 +121,7 @@ r = await send(ecmd(ADMIN, "off")); r = await fetch("http://127.0.0.1:" + port +
   let tx = chText(dg, "hgear", "ours", "");
   ok(/Hero Gear — since the end of 2026-12-30 up to 12-31 12:10 UTC — NXS \+ nxs: \*\*2\*\* of 40/.test(tx) && tx.indexOf("Bravo") < tx.indexOf("Alpha") && /\*\*Alpha\*\* \[NXS\] — 12\.00M → 12\.50M \(\+500\.0K\)\n　• Petra · Helmet · Lv 70 → 73/.test(tx) && /\*\*Bravo\*\* \[nxs\] — 12\.00M → 11\.00M \(−1\.00M\)/.test(tx) && !/Rival/.test(tx), "changes: our players, biggest change first, with the pieces that went up", tx);
   ok(/\*\*3\*\* of 40/.test(chText(dg, "hgear", "kid", "")) && /\*\*4\*\* of 40/.test(chText(dg, "hgear", "all", "")) && /\*\*1\*\* of 40/.test(chText(dg, "hgear", "all", "riv")), "changes: kingdom, everyone, one player by name");
+  ok(/\[NXS\] \[nxs\] \[nXs\]: \*\*/.test(chText(dg, "hgear", "ours", "", ["NXS", "nxs", "nXs"])) && !/Rival/.test(chText(dg, "hgear", "all", "", ["NXS"])) && /· “riv”: \*\*1\*\*/.test(chText(dg, "hgear", "all", "riv")), "changes: by alliance tags; the name looked for is in the heading");
   ok(/\*\*Alpha\*\* \[NXS\] — 50 → 55/.test(chText(dg, "tc", "ours", "")) && /No change in this part/.test(chText(dg, "pet", "all", "")), "changes: Town Center levels; a part nobody changed"); }
 r = await send({ type: 2, ...who(STRANGER), data: { type: 1, name: "changes", options: [{ name: "what", value: "hgear" }] } }); ok(/needs access to 🔎 Changes/.test(text(r)), "changes: not without the 🔎 Changes right", r);
 r = await send({ type: 2, ...who(ADMIN), data: { type: 1, name: "changes", options: [{ name: "what", value: "hgear" }] } }); ok(r.j.data.flags === 64 && /no summary for this range yet/.test(text(r)), "changes: private answer; says so when there is no summary yet", r);
@@ -289,7 +290,10 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
   r = await ks(kc(M, "transfer", "list", { batch: 2 })); ok(/Applicants: 3/.test(text(r)), "… the older batch is kept", r);
   r = await ks(kc(M, "transfer", "batch")); ok(/• Batch 2 · 2027-01-03 → 01-09 · 3 applicant\(s\)\n▶ Batch 3/.test(text(r)), "transfer batch: all batches, the current one marked", r);
   r = await ks(kc(A, "kingdom", "status")); ok(/This server is the kingdom space/.test(text(r)) && /Transfer batch now: 3/.test(text(r)) && !/mightpulse/i.test(text(r)), "kingdom status", r);
-  r = await ks(kc(M, "kingdom", "help")); ok(/Kingdom bot/.test(text(r)) && ["batch", "add", "paste", "list", "open"].every((x) => text(r).includes("`/transfer " + x)), "kingdom help: every command is in it", r);
+  { const cc = (w, o) => ({ type: 2, ...w, data: { type: 1, name: "changes", options: Object.entries(o).map(([name, value]) => ({ name, value })) } });
+    r = await ks(cc(M, { what: "hgear" })); ok(/NAP team/.test(text(r)) && r.j.data.flags === 64, "kingdom /changes: the transfer team's role is not enough", r);
+    r = await ks(cc(N, { what: "hgear", alliance: "g:ESA" })); ok(/no summary for this range yet/.test(text(r)) && /nothing was posted/.test(text(r)), "kingdom /changes: the NAP team may ask (no summary can be read in this test)", r); }
+  r = await ks(kc(M, "kingdom", "help")); ok(/Kingdom bot/.test(text(r)) && ["batch", "add", "paste", "list", "open"].every((x) => text(r).includes("`/transfer " + x)) && text(r).includes("`/changes`"), "kingdom help: every command is in it", r);
   r = await ks(cmd(ADMIN, "list")); ok(/Unknown command/.test(text(r)), "the kingdom bot knows none of the alliance's commands", r);
   r = await send(kc(A, "transfer", "list")); ok(!/Transfer batch/.test(text(r)), "… and the alliance's bot none of the kingdom's", r);
 }
