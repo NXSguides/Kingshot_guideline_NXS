@@ -2757,7 +2757,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2027-01-01n";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2027-01-01o";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
@@ -2768,7 +2768,7 @@ const NAP_CHOICES = NAP_TAGS.map(([g, t]) => ({ name: g + " with its academy / f
 const napPick = (v) => { const g = /^g:(.+)$/.exec(String(v || "")), hit = g && NAP_TAGS.find((x) => x[0] === g[1]); return hit ? hit[1] : NAP_TAGS.some((x) => x[1].includes(v)) ? [v] : null; };
 const KD_ST = [["applied", "📝 Applied"], ["review", "🔎 Checking"], ["ok", "✅ Approved"], ["invited", "✉️ Invited"], ["arrived", "🏠 Arrived"], ["no", "⛔ Declined"], ["left", "↩️ Withdrew"]];   // 🏛️ kingdom transfer list (above the command list: it is built at load)
 const KV_ST = [["rec", "📝 On record"], ["warned", "⚠️ Warned"], ["black", "⛔ Blacklisted"], ["cleared", "✅ Cleared"]];
-const KD_CMD_V = "2027-01-01m";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
+const KD_CMD_V = "2027-01-01n";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
 const KD_COMMANDS = [
   { name: "transfer", description: "Kingdom transfer list, by batch", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "add", description: "Add one applicant (with a player ID the basic data is looked up)", options: [
@@ -2810,7 +2810,7 @@ const KD_COMMANDS = [
   { name: "sanctuary", description: "NAP team: Sanctuaries and forts by phase, posted every week", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "paste", description: "Paste or change the plan for all phases" },
     { type: 1, name: "show", description: "Show one phase (default: the next one to be posted)", options: [{ type: 4, name: "phase", description: "Which phase", min_value: 1, max_value: 30 }, { type: 5, name: "share", description: "Post it here for everyone" }] },
-    { type: 1, name: "schedule", description: "Post a phase at a set time, then the next phase every 7 days", options: [{ type: 4, name: "phase", description: "The phase that goes out first", required: true, min_value: 1, max_value: 30 }, { type: 3, name: "when", description: "When, in UTC, as 2027-01-05 00:00", required: true, max_length: 20 }, { type: 7, name: "channel", description: "Where (default: this channel)", channel_types: [0, 5] }, { type: 5, name: "everyone", description: "Start with @everyone (default: yes)" }] },
+    { type: 1, name: "schedule", description: "Post every Tuesday 00:00 UTC, starting next Tuesday (nothing else is needed)", options: [{ type: 4, name: "phase", description: "Only if the phase worked out from the calendar is wrong", min_value: 1, max_value: 30 }, { type: 3, name: "when", description: "Only for another time than next Tuesday 00:00 UTC — as 2027-01-05 00:00", max_length: 20 }, { type: 7, name: "channel", description: "Where (default: this channel)", channel_types: [0, 5] }, { type: 5, name: "everyone", description: "Start with @everyone (default: yes)" }] },
     { type: 1, name: "stop", description: "Stop the weekly post (the plan is kept)" }] },
   { name: "announce", description: "NAP team: announcements written ahead and posted on time", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "new", description: "Write an announcement for later", options: [{ type: 3, name: "when", description: "When, in UTC, as 2027-01-05 00:00", required: true, max_length: 20 }, { type: 7, name: "channel", description: "The channel it goes to (default: this one)", channel_types: [0, 5] }, { type: 5, name: "everyone", description: "Start it with @everyone (default: yes)" }, { type: 5, name: "weekly", description: "Post it again every week at that time" }] },
@@ -2829,7 +2829,8 @@ const BOT_COMMANDS = [
       { type: 3, name: "category", description: "Category", required: true, choices: BOT_CATS.map(([value, name]) => ({ name, value })) },
       { type: 3, name: "id", description: "Player ID (5 to 12 digits)", max_length: 12 },
       { type: 3, name: "alliance", description: "Alliance tag", max_length: 12 },
-      { type: 5, name: "reminder", description: "Reminder only (no warning is meant)" }] },
+      { type: 5, name: "reminder", description: "Reminder only (no warning is meant)" }, { type: 11, name: "picture", description: "A picture (screenshot)" }, { type: 11, name: "picture2", description: "A second picture" }, { type: 11, name: "picture3", description: "A third picture" }] },
+    { type: 1, name: "picture", description: "Add pictures to a case", options: [{ type: 3, name: "case", description: "Case number, player name or ID", required: true, autocomplete: true }, { type: 11, name: "picture", description: "A picture (screenshot)", required: true }, { type: 11, name: "picture2", description: "A second picture" }, { type: 11, name: "picture3", description: "A third picture" }, { type: 3, name: "note", description: "A line to go with it", max_length: 1000 }] },
     { type: 1, name: "open", description: "Show a case, to read or change it", options: [
       { type: 3, name: "case", description: "Case number, player name or ID", required: true, autocomplete: true }] },
     { type: 1, name: "list", description: "The cases that are not closed" },
@@ -2845,7 +2846,8 @@ const BOT_COMMANDS = [
   { name: "board", description: "The officers' board: topics and messages", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "list", description: "The topics" },
     { type: 1, name: "open", description: "Open a topic: read, reply, edit, delete", options: [{ type: 3, name: "topic", description: "Topic name", required: true, autocomplete: true, max_length: 100 }] },
-    { type: 1, name: "new", description: "Open a new topic", options: [{ type: 3, name: "under", description: "Put it under this topic (optional)", autocomplete: true, max_length: 100 }] },
+    { type: 1, name: "new", description: "Open a new topic", options: [{ type: 3, name: "under", description: "Put it under this topic (optional)", autocomplete: true, max_length: 100 }, { type: 11, name: "picture", description: "A picture (screenshot)" }, { type: 11, name: "picture2", description: "A second picture" }, { type: 11, name: "picture3", description: "A third picture" }] },
+    { type: 1, name: "picture", description: "Reply in a topic with pictures", options: [{ type: 3, name: "topic", description: "Topic name", required: true, autocomplete: true, max_length: 100 }, { type: 11, name: "picture", description: "A picture (screenshot)", required: true }, { type: 11, name: "picture2", description: "A second picture" }, { type: 11, name: "picture3", description: "A third picture" }, { type: 3, name: "text", description: "A line to go with it", max_length: 1000 }] },
     { type: 1, name: "delete", description: "Delete a message, or a whole topic", options: [{ type: 3, name: "topic", description: "Topic name", required: true, autocomplete: true, max_length: 100 }] }] },
   { name: "poll", description: "Officer polls (also shown on the 💬 board)", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "new", description: "Open a poll in this channel", options: [
@@ -3018,6 +3020,25 @@ function botCaseView(c, all) {
     { type: 1, components: [btn("post", "📣 Post in channel"), btn("ref", "🔄 Refresh")].concat(c.warn && c.warn.sent ? [btn("unwarn", "Warning: not sent")] : [], [btn("del", "🗑 Delete", 4)]) }] };
 }
 const botInput = (custom_id, label, o = {}) => ({ type: 1, components: [{ type: 4, custom_id, label, style: o.long ? 2 : 1, required: o.required !== false, max_length: o.max || 100, ...(o.value ? { value: botCut(o.value, o.max || 100) } : {}), ...(o.hint ? { placeholder: o.hint } : {}) }] });
+// 🖼️ PICTURES FROM DISCORD (Sherry 2027-01-01: "上傳圖片用在案件那裡 留言板也可以"). A picture attached to a command, or on the message that was right-clicked,
+// is fetched from Discord (its own picture server makes it smaller: width / height / webp), turned into the same data URL the site stores, and saved
+// with the case or the board message. Discord's links stop working after a while, so the picture itself is kept, not the link.
+const botAtts = (list) => (Array.isArray(list) ? list : []).filter((a) => a && /^image\/(png|jpe?g|webp)/.test(String(a.content_type || "")) && /^https:\/\/(media\.discordapp\.net|cdn\.discordapp\.com)\//.test(String(a.proxy_url || a.url || ""))).slice(0, 4).map((a) => ({ u: String(a.proxy_url || a.url), w: Math.round(+a.width) || 0, h: Math.round(+a.height) || 0 }));
+const botOptAtts = (d, o) => botAtts(["picture", "picture2", "picture3"].map((k) => o[k] && d.resolved && d.resolved.attachments && d.resolved.attachments[o[k]]).filter(Boolean));
+async function botPicKeep(stub, uid, list) { try { if (list.length) await stub.kvSet("botpic:" + uid, { at: Date.now(), list }); else if (await stub.kvGet("botpic:" + uid)) await stub.kvDelPrefix("botpic:" + uid); } catch (e) {} }   // between a command and its form; an older one never sticks to a later case
+async function botPicTake(stub, uid) { try { const x = await stub.kvGet("botpic:" + uid); if (!x) return []; await stub.kvDelPrefix("botpic:" + uid); return Date.now() - x.at < 15 * 60000 && Array.isArray(x.list) ? x.list : []; } catch (e) { return []; } }
+async function botPicData(a) {   // → "data:image/…;base64,…" or "" (too big even when made small, or Discord did not give it)
+  for (const max of [1600, 1100, 800]) { try {
+    const k = a.w && a.h ? Math.min(1, max / Math.max(a.w, a.h)) : 0, u = a.u + (a.u.includes("?") ? "&" : "?") + "format=webp" + (k ? "&width=" + Math.max(1, Math.round(a.w * k)) + "&height=" + Math.max(1, Math.round(a.h * k)) : "");
+    const r = await fetch(u); if (!r.ok) continue; const ct = (/^image\/(webp|jpeg|png)/.exec(String(r.headers.get("content-type") || "")) || [])[0]; if (!ct) continue;
+    const buf = new Uint8Array(await r.arrayBuffer()); if (buf.length > 640000) continue;   // ≈ 855,000 characters as text: under the board's and the cases' limits
+    let bin = ""; for (let i = 0; i < buf.length; i += 32768) bin += String.fromCharCode.apply(null, buf.subarray(i, i + 32768));
+    return "data:" + ct + ";base64," + btoa(bin); } catch (e) {} }
+  return "";
+}
+const botPics = async (list) => (await Promise.all(list.map(botPicData))).filter(Boolean);
+const botPicNote = (want, got) => (want ? " 🖼️ " + got + " of " + want + " picture(s) saved" + (got < want ? " (the rest could not be read, or stayed too big)" : "") + "." : "");
+const botEdit = (it, data) => kdEdit(it, data);   // change the bot's own answer afterwards (fetching pictures takes longer than Discord waits)
 const botModal = (custom_id, title, rows) => Response.json({ type: 9, data: { custom_id, title: botCut(title, 45), components: rows } });
 const botNewModal = (cat, g, v = {}) => botModal("mcn:" + botCut(cat, 40) + ":" + (g ? 1 : 0), "New member case", [
   botInput("name", "Player", { max: 60, value: v.name }), botInput("pid", "Player ID (5 to 12 digits)", { required: false, max: 12, value: v.pid }),
@@ -3076,6 +3097,7 @@ async function botRoute(req, env, ctx) {
     if (it.type === 2 && d.type === 3) {   // right-click a message → Apps → Log as a member case
       const m = (d.resolved && d.resolved.messages && d.resolved.messages[d.target_id]) || {};
       const link = it.guild_id && m.channel_id && m.id ? "https://discord.com/channels/" + it.guild_id + "/" + m.channel_id + "/" + m.id : "";
+      await botPicKeep(stub, user.id, botAtts(m.attachments));   // 🖼️ the message's pictures go into the case
       return botNewModal("other", 0, { what: botCut(String(m.content || ""), 2800) + (link ? "\n" + link : "") });
     }
     if (it.type === 2) {
@@ -3086,11 +3108,19 @@ async function botRoute(req, env, ctx) {
         return botSay(open.length + " case(s) not closed:\n" + open.slice(0, 20).map((c) => "**" + botCode(c) + "** · " + botCut(c.name, 30) + " · " + botCat(c.cat) + " · " + (BOT_ST[c.st] || c.st) + " · " + (c.h ? c.h.name : "nobody yet")).join("\n") + (open.length > 20 ? "\n… and " + (open.length - 20) + " more (officer page)" : ""),
           { components: [{ type: 1, components: [{ type: 3, custom_id: "mc:open:0", placeholder: "Open a case…", options: open.slice(0, 25).map((c) => ({ label: botCut(botCode(c) + " · " + c.name, 100), value: String(c.n) })) }] }] });
       }
-      if (sub.name === "open" || sub.name === "delete") {   // delete: its own command too (Sherry 2027-01-01 looked for it in the command list: the 🗑 button on the card was not enough)
+      if (sub.name === "open" || sub.name === "delete" || sub.name === "picture") {   // delete: its own command too (Sherry 2027-01-01 looked for it in the command list: the 🗑 button on the card was not enough)
         const q = String(o.case || "").trim(), all = await stub.kvPrefix("mc:"), num = /^(?:nxs-)?0*(\d{1,5})$/i.exec(q);
         const hit = (num && all.find((c) => c.n === +num[1])) || all.slice().reverse().find((c) => c.name.toLowerCase() === q.toLowerCase() || (q && c.pid === q)) || all.slice().reverse().find((c) => q && c.name.toLowerCase().includes(q.toLowerCase()));
         if (sub.name === "delete") { if (!admin) return botSay("Only an admin can delete a case. You can set its status to Closed instead. Nothing was deleted."); if (!hit) return botSay("No case matches “" + botCut(q, 60) + "”. Nothing was deleted.");
           return botSay("Delete the case **" + botCode(hit) + "** (" + botCut(hit.name || "?", 60) + ") with everything written in it? Closing it keeps it on the list of closed cases; deleting takes it off every list.", { components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, delete", custom_id: "mc:dely:" + hit.n }, { type: 2, style: 2, label: "Keep", custom_id: "mc:keep:" + hit.n }] }] }); }
+        if (sub.name === "picture") {   // 🖼️ pictures into a case that exists: saved as an update, like ➕ on the officer page
+          if (!hit) return botSay("No case matches “" + botCut(q, 60) + "”. Nothing was saved.");
+          const list = botOptAtts(d, o); if (!list.length) return botSay("That file is not a picture the bot can take (PNG, JPEG or WebP). Nothing was saved.");
+          ctx.waitUntil((async () => { const imgs = await botPics(list); if (!imgs.length) return botEdit(it, { content: "⚠️ The picture could not be read from Discord, or it stayed too big even when made smaller. Nothing was saved." });
+            const j = await call({ op: "note", n: hit.n, text: String(o.note || ""), imgs }); if (!j.ok) return botEdit(it, { content: "⚠️ It could not be saved (" + (j.error || "error") + "). Nothing was changed." });
+            const all = await stub.kvPrefix("mc:"), c = all.find((x) => x.n === hit.n), v = c ? botCaseView(c, all) : { content: "" }; return botEdit(it, { ...v, content: botCut("✓" + botPicNote(list.length, imgs.length) + "\n" + v.content, 1990) }); })().catch(() => botEdit(it, { content: "Something went wrong on the server." })));
+          return Response.json({ type: 5, data: { flags: 64 } });
+        }
         return hit ? view(hit.n, 4) : botSay("No case matches “" + botCut(q, 60) + "”.");
       }
       if (sub.name === "new") {
@@ -3098,6 +3128,7 @@ async function botRoute(req, env, ctx) {
         const pid = pick ? pick[1] : String(o.id || "").replace(/\D/g, ""), nm = rm ? rm[1] : pick ? "" : String(o.player || "").trim(), all = await stub.kvPrefix("mc:");
         const known = all.slice().reverse().find((c) => botSame({ name: nm, pid }, c)), v = { name: nm || (known && known.name) || "", pid: pid || (known && known.pid) || "", al: o.alliance || (rm && rm[2]) || (known && known.al) || "" };
         const dup = all.filter((c) => c.st !== "closed" && botSame(v, c));
+        await botPicKeep(stub, user.id, botOptAtts(d, o));   // 🖼️ kept until the form comes back
         if (dup.length) return botSay("⚠️ This player already has a case that is not closed:\n" + dup.map((c) => "**" + botCode(c) + "** · " + (BOT_ST[c.st] || c.st) + " · " + (c.h ? "handled by " + c.h.name : "nobody handles it yet")).join("\n"),
           { components: [{ type: 1, components: dup.slice(0, 3).map((c) => ({ type: 2, style: 1, label: "Open " + botCode(c), custom_id: "mc:ref:" + c.n })).concat([{ type: 2, style: 2, label: "New case anyway", custom_id: botCut("mcf|" + o.category + "|" + (o.reminder ? 1 : 0) + "|" + v.pid + "|" + v.al + "|" + v.name, 100) }]) }] });
         return botNewModal(o.category || "other", !!o.reminder, v);
@@ -3133,9 +3164,17 @@ async function botRoute(req, env, ctx) {
         const [, cat, g] = id.split(":"), pid = String(f.pid || "").replace(/\D/g, "");
         if (pid && !/^\d{5,12}$/.test(pid)) return botSay("The player ID is 5 to 12 digits. Nothing was saved — your text:\n" + botCut(f.what, 1500));
         const before = (await stub.kvPrefix("mc:")).filter((c) => c.st !== "closed" && botSame({ name: f.name, pid }, c));
+        const dupNote = before.length ? " ⚠️ This player also has " + before.map(botCode).join(", ") + " not closed." : "", list = await botPicTake(stub, user.id);
+        if (list.length && f.name.trim() && f.what.trim()) {   // 🖼️ with pictures: answer "working…" at once, fetch them, save, then put the case in place of that answer
+          ctx.waitUntil((async () => { const imgs = await botPics(list), j = await call({ op: "add", name: f.name, pid, al: f.al, cat, g: g === "1", what: f.what, imgs });
+            if (!j.ok) return botEdit(it, { content: botCut("⚠️ It could not be saved (" + (j.error || "error") + "). Your text:\n" + f.what, 1900) });
+            const all = await stub.kvPrefix("mc:"), c = all.find((x) => x.n === j.case.n), v = c ? botCaseView(c, all) : { content: "" };
+            return botEdit(it, { ...v, content: botCut("✓ Saved as " + botCode(j.case) + "." + botPicNote(list.length, imgs.length) + dupNote + "\n" + v.content, 1990) }); })().catch(() => botEdit(it, { content: botCut("Something went wrong on the server. Your text:\n" + f.what, 1900) })));
+          return Response.json({ type: 5, data: { flags: 64 } });
+        }
         const j = await call({ op: "add", name: f.name, pid, al: f.al, cat, g: g === "1", what: f.what });
         if (!j.ok) return failed(j);
-        return view(j.case.n, 4, "✓ Saved as " + botCode(j.case) + "." + (before.length ? " ⚠️ This player also has " + before.map(botCode).join(", ") + " not closed." : ""));
+        return view(j.case.n, 4, "✓ Saved as " + botCode(j.case) + "." + dupNote);
       }
       if (id.startsWith("mcu:")) {
         const [, act, ns] = id.split(":"), n = Math.round(+ns), fromView = !!(it.message && it.message.components && it.message.components.length > 2);
@@ -3698,6 +3737,7 @@ async function botMarch(it, d, stub, perms, du) {
 const BOT_HELP = {
   en: ["🤖 **NXS bot — what it can do**",
     "📁 `/case new` · `open` · `list` · `delete` — member cases. Also: right-click a message → Apps → *Log as a member case*",
+    "🖼️ Pictures: `/case new` and `/board new` take up to three (`picture:`); `/case picture` and `/board picture` add them to a case or a topic; a right-clicked message brings its pictures along",
     "🗳️ `/poll new` · `list` · `delete` — officer polls, the same ones as on the 💬 board; `list` posts one again",
     "📅 `/events show` — what is on today and the next days (UTC) · `/events time` — set an event's times",
     "🪪 `/player` — a member's basics: Power, Town Center, troops, Mystic Trial",
@@ -3714,6 +3754,7 @@ const BOT_HELP = {
     "Answers are shown only to you unless you post them. Every command follows your rights on the 👥 officer table. Changes to the blacklist and to event times reach the site in about 2–3 minutes."],
   zh: ["🤖 **NXS 機器人能做的事**",
     "📁 `/case new`・`open`・`list`・`delete` — 成員個案。也可以對訊息按右鍵 → 應用程式 → *Log as a member case*",
+    "🖼️ 圖片：`/case new` 和 `/board new` 最多可以附三張（`picture:`）；`/case picture`、`/board picture` 可以把圖片加進已有的個案或主題；對訊息按右鍵時，訊息裡的圖片會一起帶進去",
     "🗳️ `/poll new`・`list`・`delete` — 幹部投票，跟 💬 留言板上的是同一批；`list` 可以把投票重新貼出來",
     "📅 `/events show` — 今天和接下來幾天有什麼活動（UTC）・`/events time` — 設定活動時間",
     "🪪 `/player` — 成員的基本資料：實力、主城、兵種、秘境試煉",
@@ -3732,7 +3773,7 @@ const BOT_HELP = {
 function botHelp(it, d, perms, du) {
   if (!roleOf(perms, du.id)) return botSay("This bot is for officers on the 👥 officer table.");
   const share = (d.options || []).some((x) => x.name === "share" && x.value), txt = (BOT_HELP[share ? "en" : EV_LANGS[it.locale] === "zh" ? "zh" : "en"]).join("\n");
-  return share ? Response.json({ type: 4, data: { content: txt, allowed_mentions: { parse: [] } } }) : botSay(txt);
+  return Response.json({ type: 4, data: { embeds: [{ description: botCut(txt, 4000) }], allowed_mentions: { parse: [] }, ...(share ? {} : { flags: 64 }) } });   // an embed: the list is longer than one message (2,000 characters)
 }
 // ───────────────────────── 💬 BOARD FROM DISCORD (2027-01-01) ─────────────────────────
 // Sherry: "留言板應該也要可以跟poll一樣 可以被加東西 可以被叫出來 可以被修改 可以被刪除". Everything goes through boardRoute, so the rights, translations,
@@ -3785,6 +3826,7 @@ async function botBoard(it, d, env, ctx, stub, perms, du) {
   if (it.type === 2 && d.type === 3) {   // right-click a message → Apps → Add to the board
     if (!mayPost) return noWrite();
     const m = (d.resolved && d.resolved.messages && d.resolved.messages[d.target_id]) || {}, link = it.guild_id && m.channel_id && m.id ? "https://discord.com/channels/" + it.guild_id + "/" + m.channel_id + "/" + m.id : "";
+    await botPicKeep(stub, uid, botAtts(m.attachments));   // 🖼️ the message's pictures go into the topic
     return botModal("bbn:0", "New board topic", [botInput("title", "Title", { max: 120 }), botInput("text", "Text", { long: true, max: 3800, value: botCut(String(m.content || ""), 3500) + (link ? "\n" + link : "") })]);
   }
   if (it.type === 2) {
@@ -3800,7 +3842,13 @@ async function botBoard(it, d, env, ctx, stub, perms, du) {
       const can = t.posts.filter((p) => mayDel || (p.by && p.by.id === uid)).slice(-25);
       if (!can.length) return botSay("There is nothing in **" + bbOne(t.title, lang, 80) + "** you may delete. Deleting other people's messages needs the 🗑 Board tick on the 👥 table.");
       return botSay("🗑 **" + bbOne(t.title, lang, 100) + "** — which message? The first one (★) is the topic itself: deleting it deletes the whole topic. You are asked once more before anything is deleted.", { components: [{ type: 1, components: [{ type: 3, custom_id: "bb:m:" + t.id, placeholder: "Choose a message…", options: can.map((p) => ({ label: botCut((t.posts[0].id === p.id ? "★ " : "") + ((p.by && p.by.name) || "?") + ": " + bbOne(p.txt, lang, 70), 100), value: p.id, ...(t.posts[0].id === p.id ? { description: "The first message = the topic itself" } : {}) })) }] }] }); }
-    if (sub.name === "new") { if (!mayPost) return noWrite(); const par = bbId(o.under);
+    if (sub.name === "picture") {   // 🖼️ a reply with pictures
+      if (!(mayPost || (perms.cfg && perms.cfg.mReply))) return noWrite(); const tid = bbId(o.topic); if (!tid) return botSay("Pick the topic from the suggestions. Nothing was sent.");
+      const list = botOptAtts(d, o); if (!list.length) return botSay("That file is not a picture the bot can take (PNG, JPEG or WebP). Nothing was sent.");
+      ctx.waitUntil((async () => { const images = await botPics(list); if (!images.length) return botEdit(it, { content: "⚠️ The picture could not be read from Discord, or it stayed too big even when made smaller. Nothing was sent." });
+        const j = await call({ op: "reply", id: tid, text: String(o.text || ""), images }); return botEdit(it, j.ok && j.topic ? bbCard(j.topic, lang, uid, mayDel, "✓ Sent." + botPicNote(list.length, images.length)) : { content: "⚠️ It could not be sent (" + (j.error || "error") + "). Nothing was changed." }); })().catch(() => botEdit(it, { content: "Something went wrong on the server." })));
+      return Response.json({ type: 5, data: { flags: 64 } }); }
+    if (sub.name === "new") { if (!mayPost) return noWrite(); const par = bbId(o.under); await botPicKeep(stub, uid, botOptAtts(d, o));
       if (o.under && !(par && (await stub.boardThread(par)))) return botSay("The topic to put it under was not found: pick it from the suggestions. Nothing was saved.");
       return botModal("bbn:" + (par || "0"), "New board topic", [botInput("title", "Title", { max: 120 }), botInput("text", "Text", { long: true, max: 3800 })]); }
   }
@@ -3831,7 +3879,12 @@ async function botBoard(it, d, env, ctx, stub, perms, du) {
   if (it.type === 5) {
     const f = {}; for (const row of d.components || []) for (const c of row.components || (row.component ? [row.component] : [])) f[c.custom_id] = String(c.value == null ? "" : c.value);
     const [kind, a, b] = cid.split(":");
-    if (kind === "bbn") { const j = await call({ op: "new", title: f.title, text: f.text, ...(bbId(a) ? { par: bbId(a) } : {}) }); return j.ok && j.topic ? Response.json({ type: 4, data: bbCard(j.topic, lang, uid, mayDel, "✓ Topic opened.") }) : failed(j, f.title + "\n" + f.text); }
+    if (kind === "bbn") { const list = await botPicTake(stub, uid);
+      if (list.length && f.title.trim() && f.text.trim()) {   // 🖼️ with pictures: answer "working…" at once, fetch them, post, then show the topic
+        ctx.waitUntil((async () => { const images = await botPics(list), j = await call({ op: "new", title: f.title, text: f.text, images, ...(bbId(a) ? { par: bbId(a) } : {}) });
+          return botEdit(it, j.ok && j.topic ? bbCard(j.topic, lang, uid, mayDel, "✓ Topic opened." + botPicNote(list.length, images.length)) : { content: botCut("⚠️ It could not be posted (" + (j.error || "error") + "). Your text:\n" + f.title + "\n" + f.text, 1900) }); })().catch(() => botEdit(it, { content: botCut("Something went wrong on the server. Your text:\n" + f.title + "\n" + f.text, 1900) })));
+        return Response.json({ type: 5, data: { flags: 64 } }); }
+      const j = await call({ op: "new", title: f.title, text: f.text, ...(bbId(a) ? { par: bbId(a) } : {}) }); return j.ok && j.topic ? Response.json({ type: 4, data: bbCard(j.topic, lang, uid, mayDel, "✓ Topic opened.") }) : failed(j, f.title + "\n" + f.text); }
     if (kind === "bbr") { const j = await call({ op: "reply", id: bbId(a), text: f.text }); return j.ok && j.topic ? Response.json({ type: it.message ? 7 : 4, data: bbCard(j.topic, lang, uid, mayDel, "✓ Sent.") }) : failed(j, f.text); }
     if (kind === "bbe") { const j = await call({ op: "edit", post: String(b || ""), text: f.text, ...(f.title != null ? { title: f.title } : {}) }); return j.ok ? card(bbId(a), it.message ? 7 : 4, "✓ Saved.") : failed(j, f.text); }
   }
@@ -4129,6 +4182,7 @@ async function kdAnn(it, d, env, ctx, stub, perms, du, cfg, lvl) {
 
 // 🏯 Sanctuary assignment by phase (Sherry 2027-01-01: "遺跡每週要更新 根據是哪一期來更新 格式基本上是固定的 … 週二00:00"; "讓他好看一點 意思是文字對齊").
 // The plan is pasted in her own short form (an alliance tag on its own line, then "P3: +10, keep 12, cancel 5") and kept on the Worker only (kv kd-sanc): no plan in this file.
+const KS_TUE0 = Date.UTC(2026, 11, 29);   // the Tuesday 00:00 UTC of phase 6 (Sherry posted phase 6 that day)
 const KS_N = 12;   // Sanctuaries on the map: the ones no alliance signs or keeps in a phase are listed as FFA
 const ksNums = (v) => (String(v).match(/\d+/g) || []).map(Number).filter((n) => n >= 1 && n <= 99);
 function ksParse(text) {   // → { order, plan: { TAG: { <phase>: { s, k, c } } }, forts, n, bad: [lines not understood] }
@@ -4174,9 +4228,10 @@ async function kdSanc(it, d, env, ctx, stub, perms, du, cfg, lvl) {
     if (!sc) return botSay(none);
     if (sub.name === "show") { const p = Math.round(+o.phase) || (sc.run ? sc.run.p : 1); if (p < 1 || p > sc.n) return botSay("The plan has phases 1 to " + sc.n + ".");
       return o.share ? Response.json({ type: 4, data: { content: ksText(sc, p), allowed_mentions: { parse: [] } } }) : botSay(ksRun(sc) + "\n" + ksText(sc, p) + "\nPlan saved by " + ((sc.by && sc.by.name) || "?") + ", " + kdDayMin(sc.at) + " UTC · `share:True` posts it here for everyone"); }
-    if (sub.name === "schedule") { const p = Math.round(+o.phase), at = kaWhen(o.when), ch = String(o.channel || it.channel_id || "");
-      if (!(p >= 1 && p <= sc.n)) return botSay("The plan has phases 1 to " + sc.n + ". Nothing was set.");
-      if (!at) return botSay("Write the time as `2027-01-05 00:00` (UTC). Nothing was set.");
+    if (sub.name === "schedule") {   // Sherry 2027-01-01: "看不懂他的指令" (she stood at `when:` with nothing to go on) → nothing has to be typed: the next Tuesday 00:00 UTC, and the phase that falls on it (phase 6 was the week of Tuesday 2026-12-29)
+      const nx = KS_TUE0 + Math.ceil((now + 1 - KS_TUE0) / (7 * 86400000)) * 7 * 86400000, at = o.when ? kaWhen(o.when) : nx, p = o.phase != null ? Math.round(+o.phase) : 6 + Math.round((at - KS_TUE0) / (7 * 86400000)), ch = String(o.channel || it.channel_id || "");
+      if (!at) return botSay("Write the time as `2027-01-05 00:00` (UTC), or leave `when` out for next Tuesday 00:00 UTC. Nothing was set.");
+      if (!(p >= 1 && p <= sc.n)) return botSay(o.phase != null ? "The plan has phases 1 to " + sc.n + ". Nothing was set." : "By the calendar that Tuesday is phase " + p + ", and the plan has phases 1 to " + sc.n + ". Paste the new plan with `/sanctuary paste`, or give `phase:` yourself. Nothing was set.");
       if (at < now - 60000) return botSay("That time is already over (now it is " + kdDayMin(now) + " UTC). Nothing was set.");
       if (!/^\d{15,21}$/.test(ch)) return botSay("Choose the channel it goes to. Nothing was set.");
       const next = { ...sc, seed: undefined, run: { ch, all: o.everyone === false ? 0 : 1, p, at, err: "", by: who } }; await stub.kvSet("kd-sanc", next);
@@ -4495,7 +4550,7 @@ const KD_HELP_TR = ["🧳 **Transfer team**",
   "📗 `/transfer access` — open the Transfer Google Sheet for your own Google account"];
 const KD_HELP_NAP = ["🤝 **NAP team**",
   "🚫 `/violation add` · `list` · `open` · `remove` — violations and blacklist: one entry per player with every incident; On record → Warned → Blacklisted → Cleared. Or right-click a message → Apps → *Log as a violation*",
-  "🏯 `/sanctuary paste` · `show` · `schedule` · `stop` — Sanctuaries and forts by phase: paste the plan once, the bot posts one phase every week (UTC) with @everyone",
+  "🏯 `/sanctuary schedule` — post the Sanctuaries and forts of the coming phase in this channel every Tuesday 00:00 UTC with @everyone (nothing to fill in) · `show` — look at a phase · `stop` · `paste` — change the plan",
   "📣 `/announce new` · `list` · `open` · `delete` — an announcement written ahead, posted within 10 minutes after its time (UTC), with @everyone unless switched off; `weekly:` repeats it",
   "🔎 `/changes` — who upgraded what in the NAP alliances. The answer always goes to the channel with your name",
   "📘 `/nap access` — open the NAP Google Sheet for your own Google account"];
