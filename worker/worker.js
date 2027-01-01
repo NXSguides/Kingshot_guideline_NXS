@@ -2761,7 +2761,7 @@ const NAP_CHOICES = NAP_TAGS.map(([g, t]) => ({ name: g + " with its academy / f
 const napPick = (v) => { const g = /^g:(.+)$/.exec(String(v || "")), hit = g && NAP_TAGS.find((x) => x[0] === g[1]); return hit ? hit[1] : NAP_TAGS.some((x) => x[1].includes(v)) ? [v] : null; };
 const KD_ST = [["applied", "📝 Applied"], ["review", "🔎 Checking"], ["ok", "✅ Approved"], ["invited", "✉️ Invited"], ["arrived", "🏠 Arrived"], ["no", "⛔ Declined"], ["left", "↩️ Withdrew"]];   // 🏛️ kingdom transfer list (above the command list: it is built at load)
 const KV_ST = [["rec", "📝 On record"], ["warned", "⚠️ Warned"], ["black", "⛔ Blacklisted"], ["cleared", "✅ Cleared"]];
-const KD_CMD_V = "2027-01-01i";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
+const KD_CMD_V = "2027-01-01j";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
 const KD_COMMANDS = [
   { name: "transfer", description: "Kingdom transfer list, by batch", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "add", description: "Add one applicant (with a player ID the basic data is looked up)", options: [
@@ -2788,7 +2788,8 @@ const KD_COMMANDS = [
     { type: 1, name: "add", description: "Record a violation (a known player gets one more incident on the same entry)", options: [{ type: 3, name: "player", description: "Player ID, or the name", required: true, max_length: 40 }, { type: 3, name: "what", description: "What happened", required: true, max_length: 500 }, { type: 3, name: "evidence", description: "A link to the evidence (a Discord message, a picture)", max_length: 300 }] },
     { type: 1, name: "list", description: "The list", options: [{ type: 3, name: "status", description: "Only this status (default: everyone who is not cleared)", choices: KV_ST.map(([value, name]) => ({ name, value })) }, { type: 3, name: "alliance", description: "Only this NAP alliance", choices: NAP_CHOICES }, { type: 5, name: "share", description: "Show it to the channel (default: only you)" }] },
     { type: 1, name: "open", description: "Open one player: every incident, the status, add an incident", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] },
-    { type: 1, name: "remove", description: "Take a player off the list for good", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] },
+    { type: 1, name: "remove", description: "Take a player off the list for good", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] }]},
+  { name: "nap", description: "NAP team: the Google Sheet", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "access", description: "Open the NAP Google Sheet for your own Google account", options: [{ type: 5, name: "view", description: "Only to look" }] }] },
   { name: "announce", description: "NAP team: announcements written ahead and posted on time", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "new", description: "Write an announcement for later", options: [{ type: 3, name: "when", description: "When, in UTC, as 2027-01-05 00:00", required: true, max_length: 20 }, { type: 7, name: "channel", description: "The channel it goes to (default: this one)", channel_types: [0, 5] }, { type: 5, name: "everyone", description: "Start it with @everyone (default: yes)" }, { type: 5, name: "weekly", description: "Post it again every week at that time" }] },
@@ -3917,7 +3918,7 @@ async function kdVio(it, d, env, ctx, stub, perms, du, cfg, lvl) {
     const e = find(o.player);
     if (sub.name === "open") return e ? Response.json({ type: 4, data: kvCard(e) }) : botSay("Nobody on the list matches “" + botCut(String(o.player || ""), 60) + "”.");
     if (sub.name === "remove") return e ? botSay("Remove **" + botCut(e.name || e.id, 40) + "** with all " + kvInc(e).length + " incident(s)? This cannot be undone. (The status ✅ Cleared keeps the record.)", { components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, remove", custom_id: "kv:rmy:" + e.k }, { type: 2, style: 2, label: "Keep", custom_id: "kv:nope:" + e.k }] }] }) : botSay("Nobody on the list matches “" + botCut(String(o.player || ""), 60) + "”. Nothing was removed.");
-    if (sub.name === "access") { if (!env.KINGDOM_NAP_SHEET_URL || !env.KINGDOM_NAP_SHEET_KEY) return botSay("The NAP sheet is not connected yet. Nothing was done."); return botModal("kva:" + (o.view ? "view" : "edit") + ":0", "Open the NAP sheet for me", [botInput("email", "The e-mail address of your Google account", { max: 120, hint: "name@gmail.com" })]); }
+    if (sub.name === "access" && d.name === "nap") { if (!env.KINGDOM_NAP_SHEET_URL || !env.KINGDOM_NAP_SHEET_KEY) return botSay("The NAP sheet is not connected yet. Nothing was done."); return botModal("kva:" + (o.view ? "view" : "edit") + ":0", "Open the NAP sheet for me", [botInput("email", "The e-mail address of your Google account", { max: 120, hint: "name@gmail.com" })]); }
   }
   if (it.type === 3) {
     const [, act, ks] = cid.split(":"), k = act === "open" ? Math.round(+((d.values || [])[0])) : Math.round(+ks), e = list.find((x) => x.k === k);
@@ -4019,7 +4020,7 @@ async function kdAnn(it, d, env, ctx, stub, perms, du, cfg, lvl) {
 }
 
 async function botKingdom(it, d, env, ctx, stub, perms, du) {
-  const cid = String(d.custom_id || ""), isVio = d.name === "violation" || d.name === "Log as a violation" || /^kv/.test(cid), isAnn = d.name === "announce" || /^ka/.test(cid);   // 🤝 the NAP team's parts
+  const cid = String(d.custom_id || ""), isVio = d.name === "violation" || d.name === "nap" || d.name === "Log as a violation" || /^kv/.test(cid), isAnn = d.name === "announce" || /^ka/.test(cid);   // 🤝 the NAP team's parts
   const cfg = (await stub.kvGet("kd-cfg")) || {}, lvl = kdMay(it, cfg, perms, du, d.name === "kingdom" ? "any" : d.name === "changes" || isVio || isAnn ? "nap" : "tr");
   if (isVio) return kdVio(it, d, env, ctx, stub, perms, du, cfg, lvl);
   if (isAnn) return kdAnn(it, d, env, ctx, stub, perms, du, cfg, lvl);
@@ -4197,7 +4198,7 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
 // The help comes in two parts, one per team, and a person sees the part(s) of the team(s) they are in (Sherry 2027-01-01: "要分成transfer還有NAP的功能 … 根據權限可以看到不同的東西").
 const KD_HELP_TR = ["🧳 **Transfer team**", "🧳 `/transfer batch` — the batches; with `number:` start or edit one (dates, invites left, Transfer Power Cap, notes about passes and rules); with `delete:` an admin deletes one", "🧳 `/transfer add` — add one applicant; with a player ID the name, kingdom, alliance, Town Center level and power are filled in", "🧳 `/transfer paste` — add several at once (30 lines at most), one per line: a player ID (text after it becomes the note) or a name", "🧳 `/transfer list` — the list by status; `status:` shows one status, `batch:` an older batch, `share:` shows it to the channel", "👥 `/transfer group` — everyone of one kingdom + alliance at once: show the group, set everyone's status, or take the whole group off the list (asks first)", "📗 `/transfer access` — open the Google Sheet for your own Google account (you type its e-mail address; it is passed to the sheet and not kept by the bot)", "🧳 `/transfer open` — one applicant: comment, change the status, edit, look up again, post in the channel, remove"];
 const KD_HELP_NAP = ["🤝 **NAP team**", "🚫 `/violation add` · `list` · `open` · `remove` — violations and blacklist: one entry per player, every incident with what happened, when and who recorded it; status On record → Warned → Blacklisted → Cleared. Also: right-click a message → Apps → *Log as a violation*",
-  "📣 `/announce new` · `list` · `open` · `delete` — an announcement written ahead: it is posted in the chosen channel within 10 minutes after its time (UTC), with @everyone unless you switch that off; `weekly:` repeats it", "📘 `/violation access` — open the NAP Google Sheet for your own Google account", "🔎 `/changes` — NAP team: who upgraded what in the NAP alliances (whole NAP, one alliance, or one player). The answer always goes to the channel with your name, so everyone sees who looked what up."];
+  "📣 `/announce new` · `list` · `open` · `delete` — an announcement written ahead: it is posted in the chosen channel within 10 minutes after its time (UTC), with @everyone unless you switch that off; `weekly:` repeats it", "📘 `/nap access` — open the NAP Google Sheet for your own Google account", "🔎 `/changes` — NAP team: who upgraded what in the NAP alliances (whole NAP, one alliance, or one player). The answer always goes to the channel with your name, so everyone sees who looked what up."];
 function kdHelp(tr, nap, admin, shared) {
   const L = ["🏛️ **Kingdom 2189 bot — what it can do**"];
   if (tr) L.push("", ...KD_HELP_TR);

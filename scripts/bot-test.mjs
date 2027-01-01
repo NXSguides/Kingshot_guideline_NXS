@@ -427,7 +427,9 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
     r = await ks(kp(N, "kv:nope:1")); ok(/Nothing was removed/.test(text(r)), "… Keep removes nothing", r);
     r = await ks(kp(N, "kv:rmy:1")); ok(/Removed from the violations list/.test(text(r)), "… Yes removes", r);
     r = await ks(kc(A, "kingdom", "status")); ok(/📘 NAP sheet: ✓ last copied/.test(text(r)), "kingdom status: the NAP sheet's last copy", r);
-    r = await ks(vc(N, "access")); ok(r.j.type === 9 && r.j.data.custom_id === "kva:edit:0", "violation access: a form for the own Google address", r);
+    r = await ks(kc(N, "nap", "access")); ok(r.j.type === 9 && r.j.data.custom_id === "kva:edit:0", "nap access: a form for the own Google address, for the NAP sheet", r);
+    r = await ks(kc(M, "nap", "access")); ok(/NAP team/.test(text(r)), "nap access: not for the transfer team (their sheet is /transfer access)", r);
+    r = await ks(kc(N, "transfer", "access")); ok(/transfer team/.test(text(r)), "transfer access: not for the NAP team", r);
     await new Promise((y) => srv.close(y));
     // 📣 announcements
     r = await ks(ac(M, "list")); ok(/NAP team/.test(text(r)), "announce: not for the transfer team", r);
@@ -448,7 +450,7 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
     ok(kaWhen("2027-01-05 00:00") === Date.UTC(2027, 0, 5) && kaWhen("2027-1-5 0:05 UTC") === Date.UTC(2027, 0, 5, 0, 5) && kaWhen("2027-02-30 10:00") === 0 && kaWhen("2027-01-05 25:00") === 0 && kaWhen("tomorrow") === 0, "announce: times are read as UTC; a date that does not exist is refused"); }
   r = await ks(kc(A, "kingdom", "help")); ok(/Kingdom 2189 bot/.test(text(r)) && ["batch", "add", "paste", "list", "open", "group", "access"].every((x) => text(r).includes("`/transfer " + x)) && text(r).includes("`/changes`") && /\*\*Transfer team\*\*/.test(text(r)) && /\*\*NAP team\*\*/.test(text(r)) && /`\/kingdom setup`/.test(text(r)), "kingdom help: an admin sees both teams' parts, every command, and the set-up", r);
   r = await ks(kc(M, "kingdom", "help")); ok(/\*\*Transfer team\*\*/.test(text(r)) && /`\/transfer add`/.test(text(r)) && !/NAP team\*\*/.test(text(r)) && !/`\/changes`/.test(text(r)) && !/kingdom setup/.test(text(r)), "kingdom help: the transfer team sees only its own part", r);
-  r = await ks(kc(N, "kingdom", "help")); ok(/\*\*NAP team\*\*/.test(text(r)) && /`\/changes`/.test(text(r)) && /`\/violation add`/.test(text(r)) && /`\/announce new`/.test(text(r)) && !/`\/transfer/.test(text(r)), "kingdom help: the NAP team sees only its own part, with violations and announcements", r);
+  r = await ks(kc(N, "kingdom", "help")); ok(/\*\*NAP team\*\*/.test(text(r)) && /`\/changes`/.test(text(r)) && /`\/violation add`/.test(text(r)) && /`\/announce new`/.test(text(r)) && /`\/nap access`/.test(text(r)) && !/`\/transfer/.test(text(r)), "kingdom help: the NAP team sees only its own part, with violations and announcements", r);
   r = await ks(kc(N, "kingdom", "help", { part: "transfer" })); ok(/for the other team/.test(text(r)), "kingdom help: asking for the other team's part shows nothing", r);
   r = await ks(kc(A, "kingdom", "help", { part: "nap" })); ok(/NAP team\*\*/.test(text(r)) && !/`\/transfer/.test(text(r)), "kingdom help: `part` narrows it to one team", r);
   r = await ks(kc(M, "kingdom", "help", { share: true })); ok(!r.j.data.flags && /Kingdom 2189 bot/.test(text(r)) && /Transfer team\*\*/.test(text(r)) && !/NAP team\*\*/.test(text(r)) && !/shown only to you/.test(text(r)) && r.j.data.allowed_mentions.parse.length === 0, "kingdom help: shared with the channel on request", r);
