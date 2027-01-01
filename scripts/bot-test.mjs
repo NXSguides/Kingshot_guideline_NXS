@@ -293,6 +293,10 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
   r = await ks(kf(M, "kt:bm:3", { dates: "", inv: "", sp: "", cap: "", notes: "" })); r = await ks(kc(M, "transfer", "list")); ok(/Transfer batch 3/.test(text(r)) && /Nobody is on this list yet/.test(text(r)), "a new batch starts empty and becomes the current one", r);
   r = await ks(kc(M, "transfer", "list", { batch: 2 })); ok(/Applicants: 3/.test(text(r)), "… the older batch is kept", r);
   r = await ks(kc(M, "transfer", "batch")); ok(/• Batch 2 · 2027-01-03 → 01-09 · 3 applicant\(s\)\n▶ Batch 3/.test(text(r)), "transfer batch: all batches, the current one marked", r);
+  r = await ks(kc(A, "kingdom", "setup", { nap: KG })); ok(/NAP team: everyone in this server/.test(text(r)) && /every member of this server, in every channel/.test(text(r)) && /Transfer team: <@&333333333333333333>/.test(text(r)), "kingdom setup: @everyone is said plainly, with a warning", r);
+  r = await ks(kc(X, "kingdom", "status")); ok(/NAP team: everyone in the server/.test(text(r)), "… and then a member without any role counts as NAP team", r);
+  r = await ks(kc(X, "transfer", "list")); ok(/transfer team/.test(text(r)), "… but not as transfer team", r);
+  r = await ks(kc(A, "kingdom", "setup", { nap: NAPR }));
   r = await ks(kc(A, "kingdom", "status")); ok(/This server is the kingdom space/.test(text(r)) && /Transfer batch now: 3/.test(text(r)) && !/mightpulse/i.test(text(r)), "kingdom status", r);
   { const cc = (w, o) => ({ type: 2, ...w, data: { type: 1, name: "changes", options: Object.entries(o).map(([name, value]) => ({ name, value })) } });
     r = await ks(cc(M, { what: "hgear" })); ok(/NAP team/.test(text(r)) && r.j.data.flags === 64, "kingdom /changes: the transfer team's role is not enough", r);

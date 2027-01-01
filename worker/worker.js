@@ -3668,7 +3668,7 @@ function kdMay(it, cfg, perms, du, area) {   // our admins always; everyone else
   if (roleOf(perms, du.id) === "admin") return "admin";
   const roles = it.member && Array.isArray(it.member.roles) ? it.member.roles.map(String) : [], c = cfg || {}, tr = c.tr || c.role || "", nap = c.nap || "";
   if (!c.g || String(it.guild_id || "") !== c.g) return "none";
-  const has = (r) => !!r && roles.includes(r);
+  const has = (r) => !!r && (r === c.g || roles.includes(r));   // @everyone has the server's own id and is never in a member's role list (Sherry chose @everyone on 2027-01-01: it must mean everyone in the server)
   return (area === "tr" ? has(tr) : area === "nap" ? has(nap) : has(tr) || has(nap)) ? "edit" : "none";
 }
 async function kdMeta(stub) { const m = (await stub.kvGet("kd-tr")) || {}; return { cur: Math.round(+m.cur) || 0, b: m.b && typeof m.b === "object" ? m.b : {} }; }
@@ -3748,12 +3748,13 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
       const ok = (v) => /^\d{15,21}$/.test(String(v || "")), same = cfg.g === String(it.guild_id || ""), tr = ok(o.transfer) ? String(o.transfer) : same ? cfg.tr || cfg.role || "" : "", nap = ok(o.nap) ? String(o.nap) : same ? cfg.nap || "" : "";
       if (!ok(it.guild_id) || (!ok(o.transfer) && !ok(o.nap))) return botSay("Use this inside the server and choose at least one role: `transfer:` for the transfer team, `nap:` for the NAP team. Nothing was changed.");
       await stub.kvSet("kd-cfg", { g: String(it.guild_id), tr, nap, by: String(du.id), at: Date.now() });
-      return botSay("✓ This server is the kingdom space.\n🧳 Transfer team: " + (tr ? "<@&" + tr + ">" : "not set") + " — may use `/transfer` and comment on applicants.\n🤝 NAP team: " + (nap ? "<@&" + nap + ">" : "not set") + ".\nEveryone else gets nothing from this bot. Its data is kept apart from the alliance's officer data.");
+      const rn = (r) => (!r ? "not set" : r === String(it.guild_id) ? "everyone in this server" : "<@&" + r + ">"), open = tr === String(it.guild_id) || nap === String(it.guild_id);
+      return botSay("✓ This server is the kingdom space.\n🧳 Transfer team: " + rn(tr) + " — may use `/transfer` and comment on applicants.\n🤝 NAP team: " + rn(nap) + " — may use `/changes`.\n" + (open ? "⚠️ “Everyone” means every member of this server, in every channel. For a real team choose a role that only the team has." : "Everyone else gets nothing from this bot.") + " The rights go by role, not by channel. The bot's data is kept apart from the alliance's officer data.");
     }
     if (lvl === "none") return botSay("This is for the transfer team and the NAP team of the kingdom. Nothing was shown.");
     if (sub.name === "help") return botSay(KD_HELP.join("\n"));
     const use = (await stub.kvGet("kd-use")) || {}, m = await kdMeta(stub);
-    return botSay(["🏛️ **Kingdom space**", cfg.g ? (String(it.guild_id || "") === cfg.g ? "This server is the kingdom space." : "The kingdom space is another server.") + "\n🧳 Transfer team: " + (cfg.tr || cfg.role ? "<@&" + (cfg.tr || cfg.role) + ">" : "not set") + " · 🤝 NAP team: " + (cfg.nap ? "<@&" + cfg.nap + ">" : "not set") : "Not set up yet: an admin runs `/kingdom setup` in the kingdom server.",
+    return botSay(["🏛️ **Kingdom space**", cfg.g ? (String(it.guild_id || "") === cfg.g ? "This server is the kingdom space." : "The kingdom space is another server.") + "\n🧳 Transfer team: " + (!(cfg.tr || cfg.role) ? "not set" : (cfg.tr || cfg.role) === cfg.g ? "everyone in the server" : "<@&" + (cfg.tr || cfg.role) + ">") + " · 🤝 NAP team: " + (!cfg.nap ? "not set" : cfg.nap === cfg.g ? "everyone in the server" : "<@&" + cfg.nap + ">") : "Not set up yet: an admin runs `/kingdom setup` in the kingdom server.",
       "Transfer batch now: " + (m.cur || "none") + " · batches kept: " + (Object.keys(m.b).length || 0), "Player look-ups today: " + (use.day === botDay(Date.now()) ? use.n : 0) + " / " + KD_DAY + " · own look-up key: " + (env.KINGDOM_LOOKUP_KEY ? "yes" : "no (the alliance's key is used)")].join("\n"));
   }
   if (lvl === "none") return botSay(cfg.g ? "This is for the kingdom's transfer team (their role, in the kingdom server). Nothing was done." : "The kingdom space is not set up yet (an admin runs `/kingdom setup`). Nothing was done.");
