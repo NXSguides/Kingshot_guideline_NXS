@@ -2750,7 +2750,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2027-01-01g";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2027-01-01h";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
@@ -2846,7 +2846,8 @@ const BOT_COMMANDS = [
     { type: 4, name: "days", description: "Since when (default: today)", choices: [{ name: "Today (since the reset)", value: 1 }, { name: "Last 3 days", value: 3 }, { name: "Last 7 days", value: 7 }] },
     { type: 3, name: "who", description: "Whose (default: NXS + nxs; with a player name: everyone tracked)", choices: [{ name: "NXS + nxs", value: "ours" }, { name: "Kingdom #2189 (tracked alliances)", value: "kid" }, { name: "Everyone tracked", value: "all" }] },
     { type: 3, name: "alliance", description: "Only this NAP alliance (it replaces “who”)", choices: NAP_CHOICES },
-    { type: 3, name: "player", description: "Only this player (part of the name, or the ID)", max_length: 60 }] },
+    { type: 3, name: "player", description: "Only this player (part of the name, or the ID)", max_length: 60 },
+    { type: 4, name: "top", description: "How many: the biggest increases first (default 5)", choices: [{ name: "Top 5", value: 5 }, { name: "Top 10", value: 10 }, { name: "Top 20", value: 20 }, { name: "Everyone who changed (decreases too)", value: 0 }] }] },
   { name: "events", description: "Game events: what is on, which day, what time (UTC)", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "show", description: "Today and the next days", options: [{ type: 4, name: "days", description: "How many days (default 2: today and tomorrow)", min_value: 1, max_value: 7 }] },
     { type: 1, name: "time", description: "Set an event's times (UTC) — the site follows" },
@@ -3323,12 +3324,15 @@ function chText(dg, kind, who, q, tags, top) {   // tags: only these alliance ta
   const head = "🔎 " + lab + " — since the end of " + dg.from + " up to " + String(dg.to).slice(5, 16).replace("T", " ") + " UTC — " + (tags ? "[" + tags.join("] [") + "]" : who === "all" ? "everyone tracked" : who === "kid" ? "Kingdom #2189" : "NXS + nxs") + (nq ? " · “" + String(q).slice(0, 30) + "”" : "") + ": **" + rows.length + "** of " + dg.players + " tracked players";
   if (!rows.length) return head + "\nNo change in this part.";
   const out = [head + (top && rows.length > top ? " — the " + top + " biggest increases:" : "")]; let used = out[0].length, shown = 0;
-  for (const r of top ? rows.slice(0, top) : rows) {
+  if (top && !rows.some((r) => amt(r) > 0 || !(r.p && r.p[kind]))) return head + "\nNobody went up in this part.";
+  const pick = top ? rows.filter((r) => amt(r) > 0 || !(r.p && r.p[kind])).slice(0, top) : rows;   // top: increases only (a part without a number, like hero or troop details, still counts)
+  for (const r of pick) {
     const L = ["**" + r.n + "**" + (r.al ? " [" + r.al + "]" : "") + (r.p && r.p[kind] ? " — " + chShort(r.p[kind][0]) + " → " + chShort(r.p[kind][1]) + " (" + (amt(r) > 0 ? "+" : "−") + chShort(Math.abs(amt(r))) + ")" : kind === "tc" ? " — " + r.tc[0] + " → " + r.tc[1] : "")];
     const det = kind === "hgear" ? r.hg : kind === "ggear" ? r.gg : kind === "hero" ? r.hero : kind === "tier" ? r.tier : null;
     if (det) { det.slice(0, 5).forEach((x) => L.push("　• " + x)); if (det.length > 5) L.push("　• … " + (det.length - 5) + " more"); }
     const txt = L.join("\n"); if (used + txt.length + 1 > 1850) break; out.push(txt); used += txt.length + 1; shown++;
   }
+  if (top && shown < pick.length) out.push("… the rest did not fit in one message.");
   if (!top && shown < rows.length) out.push("… and " + (rows.length - shown) + " more — add `player:` to look one up, or open 🔎 Changes on the officer page.");
   return out.join("\n");
 }
@@ -3338,7 +3342,7 @@ async function botChanges(it, d, env, perms, du) {
   const o = Object.fromEntries((d.options || []).map((x) => [x.name, x.value])), days = [1, 3, 7].includes(+o.days) ? +o.days : 1, kind = CH_KINDS.some((x) => x[0] === o.what) ? o.what : "hgear", who = ["ours", "kid", "all"].includes(o.who) ? o.who : o.player ? "all" : "ours";   // a name without "who" is looked for among everyone tracked
   let dg = null; try { dg = await openData(JSON.parse(await getText("data/track/digest-" + days + "-x7k2p9.json")), env); } catch (e) {}
   if (!dg || !Array.isArray(dg.rows)) return botSay("There is no summary for this range yet. It is written by the player-tracking job (4 times a day); a range also needs a record from that many days ago.");
-  return botSay(chText(dg, kind, who, o.player || "", napPick(o.alliance)));
+  return botSay(chText(dg, kind, who, o.player || "", napPick(o.alliance), [0, 5, 10, 20].includes(+o.top) ? +o.top : 5));   // Sherry 2027-01-01: the top few by default, "讓我們自己選要前幾名"
 }
 /* 🎯 ALL OUT BLACKLIST in Discord (Sherry 2026-12-31: "look up, add, remove — and record what they did"). The list is the site file
    data/blacklist-x7k2p9.json (encrypted; id + note), the positions are the Worker's own copy (kv "bl-live"). Looking up reads both. A change
@@ -3522,7 +3526,7 @@ const BOT_HELP = {
     "📅 `/events show` — what is on today and the next days (UTC) · `/events time` — set an event's times",
     "🪪 `/player` — a member's basics: Power, Town Center, troops, Mystic Trial",
     "📍 `/where` — where a member is placed in the battle tables",
-    "🔎 `/changes` — who upgraded what: today, 3 days or 7 days; by player name or by NAP alliance",
+    "🔎 `/changes` — who upgraded what: today, 3 days or 7 days; by player name or by NAP alliance; `top:` 5, 10, 20 or everyone (default: the 5 biggest increases)",
     "🎯 `/blacklist show` · `find` · `add` · `note` · `remove` — the All Out blacklist",
     "⏱️ `/rally` — who starts first and at which rally countdown the others start",
     "📒 `/march set` · `list` · `remove` · `clear` — saved march times (ours and theirs); `/rally` can pick from them",
@@ -3536,7 +3540,7 @@ const BOT_HELP = {
     "📅 `/events show` — 今天和接下來幾天有什麼活動（UTC）・`/events time` — 設定活動時間",
     "🪪 `/player` — 成員的基本資料：實力、主城、兵種、秘境試煉",
     "📍 `/where` — 某個成員被排在戰鬥分工表的哪裡",
-    "🔎 `/changes` — 誰升級了什麼：今天、3 天或 7 天；可以用名字找，也可以選 NAP 的聯盟",
+    "🔎 `/changes` — 誰升級了什麼：今天、3 天或 7 天；可以用名字找，也可以選 NAP 的聯盟；`top:` 可選前 5、10、20 名或全部（預設是增加最多的前 5 名）",
     "🎯 `/blacklist show`・`find`・`add`・`note`・`remove` — All Out 黑名單",
     "⏱️ `/rally` — 誰先開集結，其他人在集結倒數到幾分幾秒時開",
     "📒 `/march set`・`list`・`remove`・`clear` — 記住的行軍時間（我方和對方）；`/rally` 可以直接從裡面選人",
