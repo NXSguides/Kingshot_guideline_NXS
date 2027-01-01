@@ -3077,7 +3077,11 @@ async function botRoute(req, env, ctx) {
 // The profile link of a player is taken out of anything the channel sees (also when a button later rewrites a public message): the data site's name must not show there.
 const BOT_OWN = new Set(["todo", "sanctuary", "help"]);
 const BOT_NOTICE = /Nothing was |There is no |[Ww]hich |is full|could not|cannot|Only an? |Unknown |Something |This is for|This needs|This command is limited|does not exist|not on the list|not there|any more|match|already|Give the|Write the|Pick |Which |Choose |You can read|Please try again|was empty/;
-const botScrub = (data) => { if (!data || typeof data.content !== "string") return data; return { ...data, content: data.content.split("\n").filter((l) => !/\[Profile\]\(|Profile link:/.test(l)).join("\n").replace(/<?https?:\/\/[^\s>)]*mightpulse[^\s>)]*>?/gi, "") }; };
+// What the channel sees also needs no "📣 Post in channel" button (Sherry, on /events show: "這個post in channel 就不用了吧"): it is taken off, and a row left empty goes with it.
+const botScrub = (data) => { if (!data || typeof data.content !== "string") return data;
+  const out = { ...data, content: data.content.split("\n").filter((l) => !/\[Profile\]\(|Profile link:/.test(l)).join("\n").replace(/<?https?:\/\/[^\s>)]*mightpulse[^\s>)]*>?/gi, "") };
+  if (Array.isArray(data.components)) out.components = data.components.map((r) => (r && Array.isArray(r.components) ? { ...r, components: r.components.filter((b) => !(b && b.type === 2 && /Post in channel/.test(String(b.label || "")))) } : r)).filter((r) => !r || !Array.isArray(r.components) || r.components.length);
+  return out; };
 const botSeen = (it) => !!(it && (it._pub || (it.message && !((it.message.flags || 0) & 64))));   // is the message this interaction writes to one the channel sees?
 async function botOpen(it, d, res) {
   try {
