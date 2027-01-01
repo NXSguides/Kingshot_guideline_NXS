@@ -2750,7 +2750,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2027-01-01j";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2027-01-01k";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
@@ -2798,7 +2798,7 @@ const BOT_COMMANDS = [
   { type: 3, name: "Add to the board", contexts: [0], integration_types: [0] },
   { type: 3, name: "Add to the watchlist", contexts: [0], integration_types: [0] },
   { name: "watch", description: "Observed players: who we watch, and what they did", contexts: [0], integration_types: [0], options: [
-    { type: 1, name: "add", description: "Watch a player", options: [{ type: 3, name: "id", description: "Player ID", required: true, max_length: 12 }, { type: 3, name: "name", description: "Name (filled in from the ID if left empty)", max_length: 40 }, { type: 3, name: "why", description: "What did this player do? (may stay empty)", max_length: 500 }] },
+    { type: 1, name: "add", description: "Watch a player", options: [{ type: 3, name: "player", description: "Player ID, or the player's profile link", required: true, max_length: 120 }, { type: 3, name: "name", description: "Name (filled in by the look-up if left empty)", max_length: 40 }, { type: 3, name: "why", description: "What did this player do? (may stay empty)", max_length: 500 }] },
     { type: 1, name: "show", description: "The players we watch", options: [{ type: 5, name: "all", description: "Also the ones we stopped watching" }] },
     { type: 1, name: "open", description: "Open one player: the reason, what happened since, add a line", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] }] },
   { name: "board", description: "The officers' board: topics and messages", contexts: [0], integration_types: [0], options: [
@@ -3592,16 +3592,21 @@ function bbListText(topics, lang) {
   if (top.length > L.length - 1) L.push("… and " + (top.length - (L.length - 1)) + " more (type a name in `/board open`)");
   return L.join("\n");
 }
-function bbCard(t, lang, uid, mayDel, note) {
+function bbCard(t, lang, uid, mayDel, note) {   // laid out like the 💬 Board page (Sherry 2027-01-01: "讓版面盡可能跟我們留言板貼齊"): title, description, decision, to decide, then every message in order with who and when
   const first = t.posts[0] || {}, rest = t.posts.slice(1), img = (p) => (p.meta && p.meta.img && p.meta.img.length ? " 🖼×" + p.meta.img.length : ""), dec = t.dec && t.posts.find((p) => p.id === t.dec);
-  const L = [(note ? note + "\n" : "") + "💬 **" + bbOne(t.title, lang, 120) + "**" + (t.act ? " · 🟢 in progress" : "") + (t.pin ? " · 📌" : ""), t.parTitle ? "under: " + bbOne(t.parTitle, lang, 80) : "",
-    botCut(bbPk(first.txt, lang), 600) + img(first), "— " + ((first.by && first.by.name) || "?") + " · <t:" + Math.floor((first.at || t.at) / 1000) + ":R>",
-    dec ? "🔨 **Decision:** " + bbOne(dec.txt, lang, 250) : "", t.chk && t.chk.length ? "☑ To decide (" + t.chk.filter((c) => c.d).length + "/" + t.chk.length + "): " + t.chk.slice(0, 8).map((c) => (c.d ? "~~" + bbOne(c.t, lang, 50) + "~~" : bbOne(c.t, lang, 50))).join(" · ") : "",
+  const at = (p) => "<t:" + Math.floor((p.at || t.at) / 1000) + ":R>" + (p.ed ? " (edited)" : "");
+  const head = [(note ? note + "\n" : "") + "💬 **" + bbOne(t.title, lang, 120) + "**" + (t.act ? " · 🟢 in progress" : "") + (t.pin ? " · 📌" : ""), t.parTitle ? "↳ under: " + bbOne(t.parTitle, lang, 80) : "",
+    "**" + ((first.by && first.by.name) || "?") + "** · " + at(first), botCut(bbPk(first.txt, lang), 500) + img(first),
+    dec ? "🔨 **Decision:** " + bbOne(dec.txt, lang, 220) : "", t.chk && t.chk.length ? "☑ To decide (" + t.chk.filter((c) => c.d).length + "/" + t.chk.length + "): " + t.chk.slice(0, 8).map((c) => (c.d ? "~~" + bbOne(c.t, lang, 50) + "~~" : bbOne(c.t, lang, 50))).join(" · ") : "",
     t.subs && t.subs.length ? "🗂️ Sub-topics: " + t.subs.slice(0, 8).map((x) => bbOne(x.title, lang, 40)).join(" · ") : ""].filter(Boolean);
-  if (rest.length) { L.push("**— Latest —**"); for (const p of rest.slice(-4)) L.push("**" + ((p.by && p.by.name) || "?") + "** · <t:" + Math.floor(p.at / 1000) + ":R>: " + bbOne(p.txt, lang, 220) + img(p)); }
-  L.push(t.posts.length + " message(s) · [open on the site](<" + TODO_URL + t.id + ">)");
-  const mine = t.posts.some((p) => p.by && p.by.id === uid), b = (label, act, style) => ({ type: 2, style: style || 2, label, custom_id: "bb:" + act + ":" + t.id });
-  const rows = [{ type: 1, components: [b("💬 Reply", "re", 1)].concat(mine ? [b("✏️ Edit", "ed")] : [], mine || mayDel ? [b("🗑 Delete", "dl")] : [], [b("📣 Post in channel", "post"), b("🔄", "ref")]) }];
+  const foot = t.posts.length + " message(s) · [open on the site](<" + TODO_URL + t.id + ">)", line = (p, n) => "**" + ((p.by && p.by.name) || "?") + "** · " + at(p) + (t.dec === p.id ? " · 🔨" : "") + "\n" + botCut(bbPk(p.txt, lang), n) + img(p);
+  let body = [], room = 1900 - head.join("\n").length - foot.length;
+  for (let k = rest.length - 1; k >= 0; k--) { const s = line(rest[k], rest.length > 6 ? 200 : 350); if (s.length + 2 > room) break; body.unshift(s); room -= s.length + 2; }   // the newest always fit; older ones as far as one Discord message goes
+  const L = head.concat(rest.length ? ["────────"] : [], rest.length > body.length ? ["… " + (rest.length - body.length) + " earlier message(s): open on the site"] : [], body.length ? [body.join("\n\n")] : [], [foot]);
+  const b = (label, act, style) => ({ type: 2, style: style || 2, label, custom_id: "bb:" + act + ":" + t.id });
+  const act = t.posts.filter((p) => mayDel || (p.by && p.by.id === uid)).slice(-25);
+  const rows = [{ type: 1, components: [b("💬 Reply", "re", 1), b("📣 Post in channel", "post"), b("🔄", "ref")] }];
+  if (act.length) rows.push({ type: 1, components: [{ type: 3, custom_id: "bb:m:" + t.id, placeholder: "✏️ 🗑 Edit or delete a message…", options: act.map((p) => ({ label: botCut((t.posts[0].id === p.id ? "★ " : "") + ((p.by && p.by.name) || "?") + ": " + bbOne(p.txt, lang, 70), 100), value: p.id, ...(t.posts[0].id === p.id ? { description: "The first message = the topic itself" } : {}) })) }] });
   if (t.subs && t.subs.length) rows.push({ type: 1, components: [{ type: 3, custom_id: "bb:open:0", placeholder: "Open a sub-topic…", options: t.subs.slice(0, 25).map((x) => ({ label: botCut(bbOne(x.title, lang, 90), 100), value: x.id })) }] });
   return { content: botCut(L.join("\n"), 1990), flags: 64, allowed_mentions: { parse: [] }, components: rows };
 }
@@ -3643,15 +3648,15 @@ async function botBoard(it, d, env, ctx, stub, perms, du) {
     const t = await stub.boardThread(tid); if (!t) return botSay("That topic does not exist (any more).");
     if (act === "post") return Response.json({ type: 4, data: { content: bbCard(t, "en", "", false).content, allowed_mentions: { parse: [] } } });
     if (act === "re") return mayPost || (perms.cfg && perms.cfg.mReply) ? botModal("bbr:" + tid, botCut("Reply: " + bbOne(t.title, lang, 30), 45), [botInput("text", "Your message", { long: true, max: 3800 })]) : noWrite();
-    const label = (p, i) => ({ label: botCut((i === 0 ? "★ " : "") + ((p.by && p.by.name) || "?") + ": " + bbOne(p.txt, lang, 70), 100), value: p.id, ...(i === 0 ? { description: act === "dl" ? "The first message: deleting it deletes the whole topic" : "The topic's description" } : {}) });
-    const pickRow = (id, ph, list) => ({ content: ph, flags: 64, components: [{ type: 1, components: [{ type: 3, custom_id: id, placeholder: "Choose a message…", options: list.slice(-25).map((p) => label(p, t.posts.indexOf(p))) }] }, { type: 1, components: [{ type: 2, style: 2, label: "Back", custom_id: "bb:ref:" + tid }] }] });
     const editForm = (p) => botModal("bbe:" + tid + ":" + p.id, "Edit your message", (t.posts[0].id === p.id ? [botInput("title", "Title", { max: 120, value: bbPk(t.title, "orig") })] : []).concat([botInput("text", "Text", { long: true, max: 3800, value: String((p.txt && p.txt.orig) || "") })]));
-    if (act === "ed") { const mine = t.posts.filter((p) => p.by && p.by.id === uid); if (!mine.length) return botSay("You have no message in this topic. Only the writer can edit a message.");
-      return mine.length === 1 ? editForm(mine[0]) : Response.json({ type: 7, data: pickRow("bb:edp:" + tid, "✏️ Which of your messages?", mine) }); }
-    if (act === "edp") { const p = t.posts.find((x) => x.id === (d.values || [])[0]); return p && p.by.id === uid ? editForm(p) : botSay("That message is not yours (or is gone)."); }
-    if (act === "dl") { const can = t.posts.filter((p) => mayDel || (p.by && p.by.id === uid)); if (!can.length) return botSay("There is nothing here you may delete. Deleting other people's messages needs the 🗑 Board tick on the 👥 table.");
-      return Response.json({ type: 7, data: pickRow("bb:dlp:" + tid, "🗑 Which message?" + (mayDel ? "" : " (yours only)"), can) }); }
-    if (act === "dlp" || act === "dly") { const pid = act === "dlp" ? String((d.values || [])[0] || "") : String(b || ""), p = t.posts.find((x) => x.id === pid); if (!p) return botSay("That message does not exist (any more).");
+    if (act === "m") {   // one message chosen from the list → that message with its own buttons
+      const p = t.posts.find((x) => x.id === (d.values || [])[0]); if (!p) return botSay("That message does not exist (any more).");
+      const mine = p.by && p.by.id === uid, whole = t.posts[0].id === p.id;
+      return Response.json({ type: 7, data: { content: botCut("💬 **" + bbOne(t.title, lang, 100) + "**\n**" + ((p.by && p.by.name) || "?") + "** · <t:" + Math.floor(p.at / 1000) + ":R>" + (whole ? " · ★ the first message (the topic itself)" : "") + "\n" + botCut(bbPk(p.txt, lang), 1400), 1990), flags: 64, allowed_mentions: { parse: [] },
+        components: [{ type: 1, components: [].concat(mine ? [{ type: 2, style: 2, label: "✏️ Edit", custom_id: "bb:me:" + tid + ":" + p.id }] : [], mine || mayDel ? [{ type: 2, style: 4, label: whole ? "🗑 Delete the whole topic" : "🗑 Delete this message", custom_id: "bb:dlp:" + tid + ":" + p.id }] : [], [{ type: 2, style: 2, label: "↩ Back to the topic", custom_id: "bb:ref:" + tid }]) }] } });
+    }
+    if (act === "me") { const p = t.posts.find((x) => x.id === String(b || "")); return p && p.by && p.by.id === uid ? editForm(p) : botSay("That message is not yours (or is gone). Only the writer can edit a message."); }
+    if (act === "dlp" || act === "dly") { const pid = String(b || (d.values || [])[0] || ""), p = t.posts.find((x) => x.id === pid); if (!p) return botSay("That message does not exist (any more).");
       if (!mayDel && p.by.id !== uid) return botSay("That message is not yours. Deleting other people's messages needs the 🗑 Board tick on the 👥 table. Nothing was deleted.");
       const whole = t.posts[0].id === pid;
       if (act === "dlp") return Response.json({ type: 7, data: { content: (whole ? "Delete the WHOLE topic **" + bbOne(t.title, lang, 100) + "** with its " + t.posts.length + " message(s)?" : "Delete this message by **" + ((p.by && p.by.name) || "?") + "**?\n> " + bbOne(p.txt, lang, 300)) + "\nAdmins can bring it back for 400 days (🗄️ Deleted on the board).", flags: 64, allowed_mentions: { parse: [] },
@@ -3899,28 +3904,33 @@ async function kdRoute(req, env, ctx) {   // 🏛️ POST = what Discord sends f
 // Rights: the 👥 "watch" column (view = read, edit = add / change). Names stay on the Worker; never given to the AI. The profile link is shown only in
 // answers the asker alone sees: the data site's name must not show in a channel.
 const OBS_DAY = 200;   // look-ups a day for this list
-const obsUrl = (id) => "https://mightpulse.com/player/" + encodeURIComponent(id);
-async function obsFill(env, stub, ids) {   // look the IDs up and write what came back; → how many were filled, -1 = no look-up possible now
+// The profile link does NOT hold the player ID: it holds the data site's own player number ("uid"; Sherry's screenshots 2027-01-01: link …/player/86179624 = ID 344083453).
+// So the link is only known after a look-up (stored as e.uid), and a pasted link can be looked up too (id_type=uid → the player ID).
+const obsUrl = (e) => (e && e.uid ? "https://mightpulse.com/player/" + encodeURIComponent(e.uid) : "");
+const obsLink = (v) => { const m = /\/player\/(\d{5,12})(?:\D|$)/.exec(String(v || "")); return m ? m[1] : ""; };
+async function obsGet(env, stub, val, byUid) {   // → { id, uid, name, kid, al, tc, pw } · null = nothing found · undefined = no look-up possible now
   const day = botDay(Date.now()); let use = await stub.kvGet("obs-use"); if (!use || use.day !== day) use = { day, n: 0 };
-  if (!env.MIGHTPULSE_API_KEY || !ids.length || use.n + ids.length > OBS_DAY) return -1;
-  use.n += ids.length; await stub.kvSet("obs-use", use);
-  const got = new Map();
-  try { const res = await fetch("https://api.mightpulse.com/v1/players?ids=" + ids.slice(0, 40).join(",") + "&include=base&max_age=21600&wait=20", { headers: { Authorization: "Bearer " + env.MIGHTPULSE_API_KEY } });
-    if (res.status !== 200) return -1;
-    const j = await res.json().catch(() => null);
-    for (const x of (j && j.players) || []) { const p = (x && x.player) || {}; if (x && x.governor_id != null && p.nick_name) got.set(String(x.governor_id), { name: String(p.nick_name).slice(0, 40), kid: p.kid ?? null, al: (p.alliance && p.alliance.abbr) ?? null, tc: p.town_center_level ?? null, pw: p.power ?? null }); }
-  } catch (e) { return -1; }
-  const o = (await stub.kvGet("obs")) || {}, list = Array.isArray(o.list) ? o.list : []; let c = 0;
-  const next = list.map((e) => { const g = got.get(e.id); if (!g) return e; c++; return { ...e, name: g.name || e.name, kid: g.kid ?? e.kid, al: g.al ?? e.al, tc: g.tc ?? e.tc, pw: g.pw ?? e.pw, lk: Date.now() }; });
-  if (c) await stub.kvSet("obs", { list: next });
-  return c;
+  if (!env.MIGHTPULSE_API_KEY || use.n >= OBS_DAY) return undefined;
+  use.n++; await stub.kvSet("obs-use", use);
+  try { const res = await fetch("https://api.mightpulse.com/v1/players/" + encodeURIComponent(val) + "?include=base&max_age=21600&wait=20" + (byUid ? "&id_type=uid" : ""), { headers: { Authorization: "Bearer " + env.MIGHTPULSE_API_KEY } });
+    if (res.status === 404) return null; if (res.status !== 200) return undefined;
+    const j = await res.json().catch(() => null), p = (j && j.player) || {}, id = String((j && j.governor_id) ?? p.governor_id ?? p.fid ?? (byUid ? "" : val)).replace(/\D/g, "");
+    if (!id || !p.nick_name) return null;
+    return { id, uid: String((j && j.uid) ?? p.uid ?? (byUid ? val : "") ?? "").replace(/\D/g, "") || null, name: String(p.nick_name).slice(0, 40), kid: p.kid ?? null, al: (p.alliance && p.alliance.abbr) ?? null, tc: p.town_center_level ?? null, pw: p.power ?? null };
+  } catch (e) { return undefined; }
+}
+async function obsFill(env, stub, ids) {   // look one entry up and write what came back; → 1 filled, 0 nothing found, -1 = no look-up possible now
+  const g = await obsGet(env, stub, ids[0], false); if (g === undefined) return -1; if (!g) return 0;
+  const o = (await stub.kvGet("obs")) || {}, list = Array.isArray(o.list) ? o.list : [];
+  await stub.kvSet("obs", { list: list.map((e) => (e.id === ids[0] ? { ...e, name: g.name || e.name, uid: g.uid || e.uid || null, kid: g.kid ?? e.kid, al: g.al ?? e.al, tc: g.tc ?? e.tc, pw: g.pw ?? e.pw, lk: Date.now() } : e)) });
+  return 1;
 }
 const obsLine = (e) => (e.on === 0 ? "⚪ " : "👁 ") + "**" + botCut(e.name || "(no name yet)", 40) + "** · " + e.id + (e.kid ? " · #" + e.kid : "") + (e.al ? " [" + e.al + "]" : "") + (e.why ? " — " + botCut(String(e.why).replace(/\s+/g, " "), 90) : "") + (e.notes && e.notes.length ? " 📝" + e.notes.length : "");
 function obsCard(e, may, note, open) {   // open: for the channel (no profile link, no buttons)
   const L = [(note ? note + "\n" : "") + "👁 **" + botCut(e.name || "(no name yet)", 40) + "**" + (e.on === 0 ? " · ⚪ no longer watched" : ""),
     ["ID: " + e.id, e.kid ? "Kingdom: #" + e.kid : "", e.al ? "Alliance: [" + e.al + "]" : ""].filter(Boolean).join(" · "),
     e.tc != null || e.pw != null ? [e.tc != null ? "Town Center: " + e.tc : "", e.pw != null ? "Power: " + kdPw(e.pw) : "", e.lk ? "(looked up " + botDay(e.lk) + ")" : ""].filter(Boolean).join(" · ") : "",
-    open ? "" : "[Profile](<" + obsUrl(e.id) + ">)", "Why: " + (e.why ? botCut(e.why, 500) : "not written"), e.src ? "From: " + e.src : "",
+    open ? "" : obsUrl(e) ? "[Profile](<" + obsUrl(e) + ">)" : "Profile link: after the look-up (🔄)", "Why: " + (e.why ? botCut(e.why, 500) : "not written"), e.src ? "From: " + e.src : "",
     "Added by " + ((e.by && e.by.name) || "?") + " on " + botDay(e.at || Date.now())].filter(Boolean);
   if (e.notes && e.notes.length) { L.push("**📝 What happened since (" + e.notes.length + ")**"); for (const n of e.notes.slice(-6)) L.push("• " + botDay(n[0]) + " **" + n[1] + "**: " + botCut(String(n[2]).replace(/\s+/g, " "), 220)); }
   if (open) return { content: botCut(L.join("\n"), 1990), allowed_mentions: { parse: [] } };
@@ -3948,10 +3958,18 @@ async function botWatch(it, d, env, ctx, stub, perms, du) {
     const e = { id, name: String(name || "").replace(/\s+/g, " ").trim().slice(0, 40), kid: null, al: null, tc: null, pw: null, why: String(why || "").trim().slice(0, 500), on: 1, by: { id: String(du.id), name: who }, at: Date.now(), notes: [], ...(src ? { src } : {}) };
     await stub.kvSet("obs", { list: list.concat([e]) }); later(id);
     return Response.json({ type: 4, data: obsCard(e, may, "✓ Added. ⏳ Looking the player up…") }); };
+  const byLink = (uid, name, why, src) => ctx && ctx.waitUntil((async () => {   // added from a profile link: find the player ID behind it, then save
+    const g = await obsGet(env, stub, uid, true);
+    if (!g) return kdEdit(it, { content: (g === null ? "⚠️ Nothing was found behind that profile link." : "⚠️ The look-up is not possible right now.") + " Nothing was saved. You can add the player with the player ID instead." });
+    const list = await load(), dup = list.find((e) => e.id === g.id); if (dup) return kdEdit(it, obsCard(dup, may, "⚠️ Already on the list. Nothing was added: use ➕ Add what happened."));
+    if (list.length >= 300) return kdEdit(it, { content: "The list is full (300). Nothing was saved." });
+    const e = { ...g, name: g.name || String(name || "").slice(0, 40), lk: Date.now(), why: String(why || "").trim().slice(0, 500), on: 1, by: { id: String(du.id), name: who }, at: Date.now(), notes: [], ...(src ? { src } : {}) };
+    await stub.kvSet("obs", { list: list.concat([e]) }); return kdEdit(it, obsCard(e, may, "✓ Added."));
+  })());
   if (it.type === 2 && d.type === 3) {   // right-click a message → Apps → Add to the watchlist
     if (may !== "edit") return noEdit();
-    const m = (d.resolved && d.resolved.messages && d.resolved.messages[d.target_id]) || {}, link = it.guild_id && m.channel_id && m.id ? "https://discord.com/channels/" + it.guild_id + "/" + m.channel_id + "/" + m.id : "", found = /(?:^|\D)(\d{6,12})(?:\D|$)/.exec(String(m.content || ""));
-    return botModal("obn:" + (m.channel_id || "0") + ":" + (m.id || "0"), "Watch a player", [botInput("id", "Player ID", { max: 12, value: found ? found[1] : "" }), botInput("name", "Name (filled in from the ID if left empty)", { required: false, max: 40 }), botInput("why", "What did this player do? (may stay empty)", { required: false, long: true, max: 500, value: botCut(String(m.content || ""), 480) })]);
+    const m = (d.resolved && d.resolved.messages && d.resolved.messages[d.target_id]) || {}, link = it.guild_id && m.channel_id && m.id ? "https://discord.com/channels/" + it.guild_id + "/" + m.channel_id + "/" + m.id : "", lk = /https?:\/\/\S*\/player\/\d{5,12}/.exec(String(m.content || "")), found = lk ? [0, lk[0]] : /\bID\s*:?\s*(\d{6,12})\b/i.exec(String(m.content || "")) || /(?:^|\D)(\d{8,12})(?:\D|$)/.exec(String(m.content || ""));
+    return botModal("obn:" + (m.channel_id || "0") + ":" + (m.id || "0"), "Watch a player", [botInput("id", "Player ID, or the profile link", { max: 120, value: found ? found[1] : "" }), botInput("name", "Name (filled in by the look-up if left empty)", { required: false, max: 40 }), botInput("why", "What did this player do? (may stay empty)", { required: false, long: true, max: 500, value: botCut(String(m.content || ""), 480) })]);
   }
   if (it.type === 2) {
     if (sub.name === "show") { const list = await load(), rows = list.filter((e) => o.all || e.on !== 0).sort((a, b) => b.at - a.at);
@@ -3962,8 +3980,9 @@ async function botWatch(it, d, env, ctx, stub, perms, du) {
       return botSay(L.join("\n"), { components: [{ type: 1, components: [{ type: 3, custom_id: "ob:open:0", placeholder: "Open a player…", options: rows.slice(0, 25).map((e) => ({ label: botCut((e.name || "(no name yet)") + " · " + e.id, 100), value: e.id })) }] }] }); }
     if (sub.name === "open") { const q = String(o.player || "").trim(), list = await load(), e = list.find((x) => x.id === q) || list.find((x) => botNorm(x.name) === botNorm(q)) || list.find((x) => q && botNorm(x.name).includes(botNorm(q)));
       return e ? Response.json({ type: 4, data: obsCard(e, may) }) : botSay("Nobody on the list matches “" + botCut(q, 60) + "”."); }
-    if (sub.name === "add") { if (may !== "edit") return noEdit(); const id = String(o.id || "").replace(/\D/g, "");
-      if (!/^\d{5,12}$/.test(id)) return botSay("The player ID is 5 to 12 digits. Nothing was saved.");
+    if (sub.name === "add") { if (may !== "edit") return noEdit(); const uid = obsLink(o.player), id = uid ? "" : String(o.player || "").replace(/\D/g, "");
+      if (uid) { byLink(uid, o.name, o.why, ""); return Response.json({ type: 5, data: { flags: 64 } }); }   // a profile link: its number is not the player ID, so look it up first, then answer
+      if (!/^\d{5,12}$/.test(id)) return botSay("Give the player ID (5 to 12 digits) or the player's profile link. Nothing was saved.");
       return add(id, o.name, o.why, ""); }
   }
   if (it.type === 3) {
@@ -3986,7 +4005,9 @@ async function botWatch(it, d, env, ctx, stub, perms, du) {
     if (may !== "edit") return noEdit();
     const f = {}; for (const row of d.components || []) for (const c of row.components || (row.component ? [row.component] : [])) f[c.custom_id] = String(c.value == null ? "" : c.value).trim();
     const [kind, a, b] = cid.split(":");
-    if (kind === "obn") { const id = f.id.replace(/\D/g, ""); if (!/^\d{5,12}$/.test(id)) return botSay("The player ID is 5 to 12 digits. Nothing was saved.\nYour text:\n" + botCut(f.why, 1200));
+    if (kind === "obn") { const uid = obsLink(f.id), id = uid ? "" : f.id.replace(/\D/g, ""), src = /^\d{15,21}$/.test(a) && /^\d{15,21}$/.test(b) && it.guild_id ? "https://discord.com/channels/" + it.guild_id + "/" + a + "/" + b : "";
+      if (uid) { byLink(uid, f.name, f.why, src); return Response.json({ type: 5, data: { flags: 64 } }); }
+      if (!/^\d{5,12}$/.test(id)) return botSay("Give the player ID (5 to 12 digits) or the player's profile link. Nothing was saved.\nYour text:\n" + botCut(f.why, 1200));
       return add(id, f.name, f.why, /^\d{15,21}$/.test(a) && /^\d{15,21}$/.test(b) && it.guild_id ? "https://discord.com/channels/" + it.guild_id + "/" + a + "/" + b : ""); }
     const list = await load(), e = list.find((x) => x.id === a); if (!e) return botSay("That player is not on the list (any more)." + (f.text ? "\nYour text:\n" + botCut(f.text, 1200) : ""));
     const put = async (fn) => { const next = list.map((x) => (x.id === a ? fn(x) : x)); await stub.kvSet("obs", { list: next }); return Response.json({ type: it.message ? 7 : 4, data: obsCard(next.find((x) => x.id === a), may, "✓ Saved.") }); };
