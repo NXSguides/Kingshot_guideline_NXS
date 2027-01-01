@@ -2969,7 +2969,7 @@ function botCaseView(c, all) {
     { type: 1, components: [{ type: 3, custom_id: "mc:st:" + n, options: Object.entries(BOT_ST).map(([value, label]) => ({ label: "Status: " + label, value, default: value === c.st })) }] },
     { type: 1, components: [{ type: 3, custom_id: "mc:cat:" + n, options: BOT_CATS.concat(BOT_CATS.some((x) => x[0] === c.cat) ? [] : [[c.cat, c.cat]]).map(([value, label]) => ({ label: botCut("Category: " + label, 100), value: botCut(value, 100), default: value === c.cat })) }] },
     { type: 1, components: [btn("me", "🙋 I'll handle it", 1), btn("note", "➕ Add an update"), btn("edit", "✏️ Edit the text"), btn("warn", c.warn && c.warn.sent ? "Warning: sent ✓" : "Warning sent…"), btn("g", c.g ? "Reminder only ✓" : "Reminder only")] },
-    { type: 1, components: [btn("post", "📣 Post in channel"), btn("ref", "🔄 Refresh")].concat(c.warn && c.warn.sent ? [btn("unwarn", "Warning: not sent")] : []) }] };
+    { type: 1, components: [btn("post", "📣 Post in channel"), btn("ref", "🔄 Refresh")].concat(c.warn && c.warn.sent ? [btn("unwarn", "Warning: not sent")] : [], [btn("del", "🗑 Delete", 4)]) }] };
 }
 const botInput = (custom_id, label, o = {}) => ({ type: 1, components: [{ type: 4, custom_id, label, style: o.long ? 2 : 1, required: o.required !== false, max_length: o.max || 100, ...(o.value ? { value: botCut(o.value, o.max || 100) } : {}), ...(o.hint ? { placeholder: o.hint } : {}) }] });
 const botModal = (custom_id, title, rows) => Response.json({ type: 9, data: { custom_id, title: botCut(title, 45), components: rows } });
@@ -3061,6 +3061,13 @@ async function botRoute(req, env, ctx) {
       if (act === "open") return view(n, 4);
       if (act === "ref") return view(n, it.message && it.message.components && it.message.components.length > 2 ? 7 : 4);
       if (act === "post") { const all = await stub.kvPrefix("mc:"), c = all.find((x) => x.n === n); return c ? Response.json({ type: 4, data: { content: botCaseText(c, all), allowed_mentions: { parse: [] } } }) : botSay("That case does not exist (any more)."); }
+      if (act === "del" || act === "dely") {   // 🗑 Sherry 2027-01-01: "case的那個也要可以刪掉case". Same rule as on the officer page: admins only, and the case is kept on the server ("mcdel:")
+        if (!admin) return botSay("Only an admin can delete a case. You can set its status to Closed instead. Nothing was deleted.");
+        const c = await stub.kvGet(caseKey(n)); if (!c) return botSay("That case does not exist (any more).");
+        if (act === "del") return Response.json({ type: 7, data: { content: "Delete the case **" + botCode(c) + "** (" + botCut(c.name || "?", 60) + ") with everything written in it? Closing it keeps it on the list of closed cases; deleting takes it off every list.", flags: 64, allowed_mentions: { parse: [] },
+          components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, delete", custom_id: "mc:dely:" + n }, { type: 2, style: 2, label: "Keep", custom_id: "mc:ref:" + n }] }] } });
+        const j = await call({ op: "del", n }); return j.ok ? Response.json({ type: 7, data: { content: "✓ The case **" + botCode(c) + "** was deleted.", flags: 64, allowed_mentions: { parse: [] }, components: [] } }) : failed(j);
+      }
       if (act === "note") return botModal("mcu:note:" + n, botCode({ n }) + ": add an update", [botInput("text", "Update (a reply, what was decided…)", { long: true, max: 3000 })]);
       if (act === "warn") return botModal("mcu:warn:" + n, botCode({ n }) + ": warning sent", [botInput("at", "Date (YYYY-MM-DD, UTC)", { max: 10, value: botDay(Date.now()) }), botInput("ch", "Channel (in-game chat, Discord…)", { required: false, max: 40 })]);
       if (act === "edit") { const c = await stub.kvGet(caseKey(n)); if (!c) return botSay("That case does not exist (any more)."); if (!admin && !(c.by && c.by.id === user.id)) return botSay("Only the person who reported the case, or an admin, can edit its text. You can ➕ add an update instead."); return botModal("mcu:edit:" + n, botCode(c) + ": edit the text", [botInput("what", "What happened", { long: true, max: 3000, value: c.what && c.what.orig })]); }
