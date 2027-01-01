@@ -251,6 +251,12 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
   r = await send({ type: 2, ...who(ADMIN), locale: "en-US", data: { type: 1, name: "board", resolved: pic.resolved, options: [{ type: 1, name: "picture", options: [{ name: "topic", value: "nope" }, { name: "picture", value: "5" }] }] } }); ok(/Pick the topic from the suggestions/.test(text(r)), "board picture: the topic must be picked", r);
   await new Promise((y) => setTimeout(y, 1500));
 }
+// 📝 forms: Discord refuses the whole form when a field's label is longer than 45 characters, a title longer than 45, or a hint longer than 100 — and then nothing opens
+{ const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), bad = [], lit = /"((?:[^"\\]|\\.)*)"/g;
+  for (const m of src.matchAll(/botInput\("([^"]+)",\s*((?:[^,()]|\([^()]*\))*?"(?:[^"\\]|\\.)*"(?:\s*[:+?][^,]*?)?)\s*[,)]/g)) for (const l of m[2].matchAll(lit)) { const t = JSON.parse('"' + l[1] + '"'); if ([...t].length > 45) bad.push(t); }
+  for (const m of src.matchAll(/hint: "((?:[^"\\]|\\.)*)"/g)) { const t = JSON.parse('"' + m[1] + '"'); if ([...t].length > 100) bad.push(t); }
+  ok(!bad.length, "every form field label is 45 characters or shorter (and every hint 100 or shorter)", bad);
+}
 // 📣 answers go to the channel; what stays with the asker; the result of a poll
 { const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), i = src.indexOf("const BOT_OWN = "), j = src.indexOf("async function botDo(");
   const RJ = { json: (o) => ({ o, clone() { return this; }, json: async () => o }) }, O = new Function("Response", src.slice(i, j) + "; return { botOpen, botScrub };")(RJ);
