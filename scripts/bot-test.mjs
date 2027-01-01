@@ -358,6 +358,20 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
     ok(await until(() => got.some((g) => g.op === "share")) && got.find((g) => g.op === "share").email === "someone@example.com" && got.find((g) => g.op === "share").mode === "edit" && !JSON.stringify(got.find((g) => g.op === "share").log).includes("example.com"), "sheet access: the address goes to the sheet; the log line names the person, not the address", got);
     r = await ks(kc(M, "transfer", "access", { view: true })); ok(r.j.data.custom_id === "kt:acm:view:0", "sheet access: view only on request", r);
     await new Promise((y) => srv.close(y)); }
+  // 👥 groups: batch 2 holds Mover One (kingdom 2190, no alliance), one without any data, one by ID without data
+  r = await ks(kf(M, "kt:bm:2", { dates: "2027-01-03 → 01-09", inv: "35", sp: "3", cap: "", notes: "" }));
+  r = await ks(kc(M, "transfer", "group", { group: "" }, "group")); ok(r.j.type === 8 && r.j.data.choices.some((c) => c.value === "2190|" && /Kingdom 2190 \(no alliance\) · 1 player/.test(c.name)) && r.j.data.choices.some((c) => c.value === "|" && /No data yet · 2 player/.test(c.name)), "transfer group: the groups of the batch are suggested with their sizes", r);
+  r = await ks(kc(M, "transfer", "group", { group: "|" })); ok(/\*\*No data yet\*\* — 2 player\(s\) on batch 2/.test(text(r)) && /Add `action:`/.test(text(r)), "transfer group: without an action it only shows the group", r);
+  r = await ks(kc(M, "transfer", "group", { group: "9999|ZZZ", action: "ok" })); ok(/Nobody on batch 2 belongs to that group/.test(text(r)), "transfer group: an unknown group is said", r);
+  r = await ks(kc(M, "transfer", "group", { group: "|", action: "ok" })); ok(/Set all \*\*2\*\* player\(s\) of \*\*No data yet\*\* to \*\*✅ Approved\*\*\?/.test(text(r)) && r.j.data.components[0].components[0].custom_id === "kg|2|ok||", "transfer group: asks first", r);
+  r = await ks(kp(X, "kg|2|ok||")); ok(/transfer team/.test(text(r)), "… the button does nothing for someone without the role", r);
+  r = await ks(kp(M, "kg|2|cancel|")); ok(/Nothing was changed/.test(text(r)), "… Cancel changes nothing", r);
+  r = await ks(kp(M, "kg|2|ok||")); ok(/2 of 2 player\(s\) of \*\*No data yet\*\* are now \*\*✅ Approved\*\*\./.test(text(r)), "… Yes sets the whole group", r);
+  r = await ks(kc(M, "transfer", "list", { status: "ok" })); ok(/✅ Approved\*\* \(2\)/.test(text(r)), "… the list shows it", r);
+  r = await ks(kc(M, "transfer", "group", { group: "|", action: "remove" })); ok(/Take all \*\*2\*\* player/.test(text(r)) && /cannot be undone/.test(text(r)), "transfer group remove: asks first", r);
+  r = await ks(kp(M, "kg|2|remove||")); ok(/2 player\(s\) of \*\*No data yet\*\* were taken off batch 2/.test(text(r)), "… Yes removes the whole group", r);
+  r = await ks(kc(M, "transfer", "list")); ok(/Applicants: 1 /.test(text(r)) && /Mover One/.test(text(r)), "… the others stay", r);
+  r = await ks(kf(M, "kt:bm:3", { dates: "", inv: "", sp: "", cap: "", notes: "" }));
   r = await ks(kc(M, "transfer", "batch", { number: 3, delete: true })); ok(/Only an admin/.test(text(r)), "delete a batch: not for the team, admins only", r);
   r = await ks(kc(A, "transfer", "batch", { number: 9, delete: true })); ok(/no batch 9/.test(text(r)), "delete a batch: an unknown number is said", r);
   r = await ks(kc(A, "transfer", "batch", { number: 3, delete: true })); ok(/Delete \*\*batch 3\*\* with its 0 applicant/.test(text(r)) && r.j.data.components[0].components[0].custom_id === "kt:bdel:3:0", "delete a batch: asks first", r);

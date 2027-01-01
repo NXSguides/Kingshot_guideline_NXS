@@ -2760,7 +2760,7 @@ const NAP_TAGS = [["NXS", ["NXS", "nxs", "nXs"]], ["NRD", ["NRD", "nBd", "Nbd"]]
 const NAP_CHOICES = NAP_TAGS.map(([g, t]) => ({ name: g + " with its academy / farm (" + t.join(" / ") + ")", value: "g:" + g })).concat(NAP_TAGS.flatMap(([, t]) => t).map((t) => ({ name: "only [" + t + "]", value: t })));
 const napPick = (v) => { const g = /^g:(.+)$/.exec(String(v || "")), hit = g && NAP_TAGS.find((x) => x[0] === g[1]); return hit ? hit[1] : NAP_TAGS.some((x) => x[1].includes(v)) ? [v] : null; };
 const KD_ST = [["applied", "📝 Applied"], ["review", "🔎 Checking"], ["ok", "✅ Approved"], ["invited", "✉️ Invited"], ["arrived", "🏠 Arrived"], ["no", "⛔ Declined"], ["left", "↩️ Withdrew"]];   // 🏛️ kingdom transfer list (above the command list: it is built at load)
-const KD_CMD_V = "2027-01-01e";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
+const KD_CMD_V = "2027-01-01f";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
 const KD_COMMANDS = [
   { name: "transfer", description: "Kingdom transfer list, by batch", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "add", description: "Add one applicant (with a player ID the basic data is looked up)", options: [
@@ -2771,6 +2771,9 @@ const KD_COMMANDS = [
     { type: 1, name: "list", description: "Show the list", options: [
       { type: 4, name: "batch", description: "Batch number (empty = the current one)", min_value: 1, max_value: 99 }, { type: 3, name: "status", description: "Only this status", choices: KD_ST.map(([value, name]) => ({ name, value })) },
       { type: 5, name: "share", description: "Show it to the channel (default: only you)" }] },
+    { type: 1, name: "group", description: "A whole group (same kingdom + alliance) at once: show it, change everyone's status, or remove it", options: [
+      { type: 3, name: "group", description: "Which group", required: true, autocomplete: true, max_length: 40 },
+      { type: 3, name: "action", description: "What to do with everyone in it (empty = only show the group)", choices: KD_ST.map(([value, name]) => ({ name: "Status → " + name, value })).concat([{ name: "🗑 Remove the whole group from the list", value: "remove" }]) }] },
     { type: 1, name: "access", description: "Open the Google Sheet for your own Google account", options: [{ type: 5, name: "view", description: "Only to look (default: you can edit Status, Joining, Comment)" }] },
     { type: 1, name: "open", description: "Open one applicant: status, note, look-up", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] },
     { type: 1, name: "batch", description: "Batches: show them, or start / edit one (dates, invites, passes)", options: [{ type: 4, name: "number", description: "Batch number to start or edit (it becomes the current one)", min_value: 1, max_value: 99 }, { type: 5, name: "delete", description: "Delete this batch with everyone on it (admins)" }] }] },
@@ -3723,6 +3726,10 @@ async function kdFill(env, stub, n, ks) {   // look the chosen entries up (one c
 // (so the bot answers at once) and copies the batch into the team's Google Sheet after every change and every 10 minutes: tab "List <n>" (one row each),
 // "Roster <n>" (Milk's layout: a table per kingdom + alliance), "Batches", "Log". Status, Joining and Comment typed in the sheet come back with the answer
 // ("edits") and are taken over here. The sheet's script is scripts/sheets/kingdom-transfer.gs. Secrets: KINGDOM_SHEET_URL (its web app address), KINGDOM_SHEET_KEY.
+// 👥 a group = everyone of one kingdom + alliance on the batch (Sherry 2027-01-01: "假設是一整個聯盟一堆人要來的 那應該分成一類才對"; the sheet's Roster tab groups the same way).
+// /transfer group changes the status of a whole group at once, or takes the whole group off the list.
+const kdGrp = (e) => (e.kid || "") + "|" + (e.al || "");
+const kdGrpName = (g) => { const [kid, al] = String(g).split("|"); return kid && al ? "Kingdom " + kid + " " + al : kid ? "Kingdom " + kid + " (no alliance)" : al ? "[" + al + "]" : "No data yet"; };
 const KD_LABEL = { applied: "Applied", review: "Checking", ok: "Approved", invited: "Invited", arrived: "Arrived", no: "Declined", left: "Withdrew" };
 const kdDayMin = (t) => (t ? new Date(t).toISOString().slice(0, 16).replace("T", " ") : "");
 const kdRow = (e) => ({ k: e.k, id: e.id || "", name: e.name || "", tc: e.tc ?? null, my: e.my ?? null, pw: e.pw ?? null, red: e.red ?? 0, pcs: e.pcs ?? 0, kid: e.kid || "", al: e.al || "", st: KD_LABEL[e.st] || "Applied", to: e.to || "",
@@ -3796,6 +3803,8 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
   if (it.type === 4) {   // suggestions while typing: applicants of the current batch
     if (lvl === "none") return Response.json({ type: 8, data: { choices: [] } });
     const m = await kdMeta(stub), list = m.cur ? (await stub.kvGet(kdL(m.cur))) || [] : [], f = (sub.options || []).find((x) => x.focused) || {}, q = String(f.value || "").trim().toLowerCase();
+    if (sub.name === "group") { const cnt = new Map(); for (const e of list) cnt.set(kdGrp(e), (cnt.get(kdGrp(e)) || 0) + 1);
+      return Response.json({ type: 8, data: { choices: [...cnt.entries()].sort((a, b) => b[1] - a[1]).filter(([g]) => !q || kdGrpName(g).toLowerCase().includes(q)).slice(0, 25).map(([g, c]) => ({ name: botCut(kdGrpName(g) + " · " + c + " player(s)", 100), value: g })) } }); }
     return Response.json({ type: 8, data: { choices: list.filter((e) => !q || String(e.name || "").toLowerCase().includes(q) || String(e.id || "").startsWith(q)).slice(0, 25).map((e) => ({ name: botCut((e.name || "(no name yet)") + (e.id ? " · " + e.id : "") + " · " + kdStName(e.st), 100), value: "#" + e.k })) } });
   }
   if (d.name === "kingdom") {
@@ -3854,6 +3863,12 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
       return botSay(txt, pick.length ? { components: [{ type: 1, components: [{ type: 3, custom_id: "kt:open:" + n + ":0", placeholder: "Open an applicant…", options: pick.map((e) => ({ label: botCut((e.name || "(no name yet)") + (e.id ? " · " + e.id : ""), 100), value: String(e.k) })) }] }] } : {}); }
     if (!meta.cur) return noBatch();
     const n = meta.cur;
+    if (sub.name === "group") { const g = String(o.group || ""), list = (await stub.kvGet(kdL(n))) || [], ppl = list.filter((e) => kdGrp(e) === g), act = String(o.action || "");
+      if (!ppl.length) return botSay("Nobody on batch " + n + " belongs to that group: pick it from the suggestions.");
+      if (!act) return botSay(botCut("👥 **" + kdGrpName(g) + "** — " + ppl.length + " player(s) on batch " + n + "\n" + ppl.map((e) => "• " + kdLine(e) + " · " + kdStName(e.st)).join("\n"), 1900) + "\nAdd `action:` to change all of them at once.");
+      if (act !== "remove" && !KD_ST.some((x) => x[0] === act)) return botSay("Unknown action.");
+      return botSay((act === "remove" ? "Take all **" + ppl.length + "** player(s) of **" + kdGrpName(g) + "** off batch " + n + ", with their comments and history? This cannot be undone." : "Set all **" + ppl.length + "** player(s) of **" + kdGrpName(g) + "** to **" + kdStName(act) + "**?"),
+        { components: [{ type: 1, components: [{ type: 2, style: act === "remove" ? 4 : 1, label: act === "remove" ? "Yes, remove " + ppl.length : "Yes, all " + ppl.length, custom_id: botCut("kg|" + n + "|" + act + "|" + g, 100) }, { type: 2, style: 2, label: "Cancel", custom_id: "kg|" + n + "|cancel|" }] }] }); }
     if (sub.name === "paste") return botModal("kt:pm:" + n, "Batch " + n + ": add several", [botInput("text", "One per line: a player ID, or a name", { long: true, max: 3000, hint: "12345678 wants NXS\n23456789\nSome Name" })]);
     if (sub.name === "open") { const list = (await stub.kvGet(kdL(n))) || [], q = String(o.player || "").trim(), hk = /^#(\d+)$/.exec(q);
       const e = (hk && list.find((x) => x.k === +hk[1])) || list.find((x) => x.id && x.id === q) || list.find((x) => String(x.name || "").toLowerCase() === q.toLowerCase()) || list.find((x) => q && String(x.name || "").toLowerCase().includes(q.toLowerCase()));
@@ -3870,6 +3885,18 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
       if (pid) later(n, [e.k], e.k); else sheet(n, {}, [logOf(n, e, "added")]);
       return Response.json({ type: 4, data: kdCard(n, e, "✓ Added to batch " + n + "." + (pid ? " ⏳ Looking the player up…" : "")) });
     }
+  }
+  if (it.type === 3 && cid.startsWith("kg|")) {   // 👥 a whole group at once
+    const [, ns, act, kid, al] = cid.split("|"), n = Math.round(+ns), g = (kid || "") + "|" + (al || "");
+    if (act === "cancel") return Response.json({ type: 7, data: { content: "Nothing was changed.", flags: 64, components: [] } });
+    const list = (await stub.kvGet(kdL(n))) || [], ppl = list.filter((e) => kdGrp(e) === g); if (!ppl.length) return botSay("Nobody of that group is on batch " + n + " (any more).");
+    if (act === "remove") { await stub.kvSet(kdL(n), list.filter((e) => kdGrp(e) !== g)); sheet(n, {}, [[kdDayMin(Date.now()), n, kdGrpName(g), "", who, "whole group removed from the list (" + ppl.length + " player(s))"]]);
+      return Response.json({ type: 7, data: { content: "✓ " + ppl.length + " player(s) of **" + kdGrpName(g) + "** were taken off batch " + n + ".", flags: 64, allowed_mentions: { parse: [] }, components: [] } }); }
+    if (!KD_ST.some((x) => x[0] === act)) return botSay("Unknown action.");
+    const now = Date.now(), touch = {}; let c = 0;
+    const next = list.map((e) => { if (kdGrp(e) !== g || e.st === act) return e; c++; touch[e.k] = ["st"]; return { ...e, st: act, h: (e.h || []).concat([[now, who, kdStName(e.st) + " → " + kdStName(act) + " (whole group)"]]).slice(-20) }; });
+    if (c) { await stub.kvSet(kdL(n), next); sheet(n, touch, [[kdDayMin(now), n, kdGrpName(g), "", who, "whole group: status → " + KD_LABEL[act] + " (" + c + " player(s))"]]); }
+    return Response.json({ type: 7, data: { content: "✓ " + c + " of " + ppl.length + " player(s) of **" + kdGrpName(g) + "** are now **" + kdStName(act) + "**" + (c < ppl.length ? " (the others already were)." : "."), flags: 64, allowed_mentions: { parse: [] }, components: [] } });
   }
   if (it.type === 3) {
     const [, act, ns, ks] = cid.split(":"), n = Math.round(+ns), k = act === "open" ? Math.round(+((d.values || [])[0])) : Math.round(+ks);
@@ -3931,7 +3958,7 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
 
 const KD_HELP = ["🏛️ **Kingdom bot — what it can do**", "🧳 `/transfer batch` — the batches; with `number:` start or edit one (dates, invites left, Transfer Power Cap, notes about passes and rules); with `delete:` an admin deletes one", "🧳 `/transfer add` — add one applicant; with a player ID the name, kingdom, alliance, Town Center level and power are filled in",
   "🧳 `/transfer paste` — add several at once (30 lines at most), one per line: a player ID (text after it becomes the note) or a name", "🧳 `/transfer list` — the list by status; `status:` shows one status, `batch:` an older batch, `share:` shows it to the channel",
-  "📗 `/transfer access` — open the Google Sheet for your own Google account (you type its e-mail address; it is passed to the sheet and not kept by the bot)", "🧳 `/transfer open` — one applicant: comment, change the status, edit, look up again, post in the channel, remove", "🏛️ `/kingdom status` — what is set up · `/kingdom setup` — choose this server and the roles of the transfer team and the NAP team (admins)", "🔎 `/changes` — NAP team: who upgraded what in the NAP alliances (whole NAP, one alliance, or one player). The answer always goes to the channel with your name, so everyone sees who looked what up.", "`/transfer` is for the transfer team's role, `/changes` for the NAP team's role.", "Answers are shown only to you unless you choose to share them."];
+  "👥 `/transfer group` — everyone of one kingdom + alliance at once: show the group, set everyone's status, or take the whole group off the list (asks first)", "📗 `/transfer access` — open the Google Sheet for your own Google account (you type its e-mail address; it is passed to the sheet and not kept by the bot)", "🧳 `/transfer open` — one applicant: comment, change the status, edit, look up again, post in the channel, remove", "🏛️ `/kingdom status` — what is set up · `/kingdom setup` — choose this server and the roles of the transfer team and the NAP team (admins)", "🔎 `/changes` — NAP team: who upgraded what in the NAP alliances (whole NAP, one alliance, or one player). The answer always goes to the channel with your name, so everyone sees who looked what up.", "`/transfer` is for the transfer team's role, `/changes` for the NAP team's role.", "Answers are shown only to you unless you choose to share them."];
 async function kdRegister(env) {   // the kingdom bot's own command list, at its own Discord application
   if (!env.KINGDOM_BOT_TOKEN || !env.TIMERS) return;
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), cur = await stub.kvGet("kd-cmd");
