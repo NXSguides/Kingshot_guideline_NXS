@@ -2760,7 +2760,7 @@ const NAP_TAGS = [["NXS", ["NXS", "nxs", "nXs"]], ["NRD", ["NRD", "nBd", "Nbd"]]
 const NAP_CHOICES = NAP_TAGS.map(([g, t]) => ({ name: g + " with its academy / farm (" + t.join(" / ") + ")", value: "g:" + g })).concat(NAP_TAGS.flatMap(([, t]) => t).map((t) => ({ name: "only [" + t + "]", value: t })));
 const napPick = (v) => { const g = /^g:(.+)$/.exec(String(v || "")), hit = g && NAP_TAGS.find((x) => x[0] === g[1]); return hit ? hit[1] : NAP_TAGS.some((x) => x[1].includes(v)) ? [v] : null; };
 const KD_ST = [["applied", "📝 Applied"], ["review", "🔎 Checking"], ["ok", "✅ Approved"], ["invited", "✉️ Invited"], ["arrived", "🏠 Arrived"], ["no", "⛔ Declined"], ["left", "↩️ Withdrew"]];   // 🏛️ kingdom transfer list (above the command list: it is built at load)
-const KD_CMD_V = "2027-01-01d";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
+const KD_CMD_V = "2027-01-01e";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
 const KD_COMMANDS = [
   { name: "transfer", description: "Kingdom transfer list, by batch", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "add", description: "Add one applicant (with a player ID the basic data is looked up)", options: [
@@ -2771,6 +2771,7 @@ const KD_COMMANDS = [
     { type: 1, name: "list", description: "Show the list", options: [
       { type: 4, name: "batch", description: "Batch number (empty = the current one)", min_value: 1, max_value: 99 }, { type: 3, name: "status", description: "Only this status", choices: KD_ST.map(([value, name]) => ({ name, value })) },
       { type: 5, name: "share", description: "Show it to the channel (default: only you)" }] },
+    { type: 1, name: "access", description: "Open the Google Sheet for your own Google account", options: [{ type: 5, name: "view", description: "Only to look (default: you can edit Status, Joining, Comment)" }] },
     { type: 1, name: "open", description: "Open one applicant: status, note, look-up", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] },
     { type: 1, name: "batch", description: "Batches: show them, or start / edit one (dates, invites, passes)", options: [{ type: 4, name: "number", description: "Batch number to start or edit (it becomes the current one)", min_value: 1, max_value: 99 }, { type: 5, name: "delete", description: "Delete this batch with everyone on it (admins)" }] }] },
   { name: "changes", description: "NAP team: who upgraded what in the NAP alliances. The answer is shown to the whole channel.", contexts: [0], integration_types: [0], options: [
@@ -3842,6 +3843,10 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
       return botModal("kt:bm:" + n, "Transfer batch " + n, [botInput("dates", "Dates", { required: false, max: 60, value: b.dates, hint: "2027-01-03 → 01-09" }), botInput("inv", "Ordinary invites left", { required: false, max: 20, value: b.inv }), botInput("sp", "Special invites left", { required: false, max: 20, value: b.sp }),
         botInput("cap", "Transfer Power Cap", { required: false, max: 40, value: b.cap }), botInput("notes", "Notes: passes, rules, who decides…", { required: false, long: true, max: 1200, value: b.notes })]);
     }
+    if (sub.name === "access") {   // 📗 Sherry 2027-01-01: "讓對方輸入 我們直接加入對方的權限" — a team member types their own Google address and gets the sheet. The address is passed on to the sheet and kept nowhere here.
+      if (!env.KINGDOM_SHEET_URL || !env.KINGDOM_SHEET_KEY) return botSay("The transfer sheet is not connected yet. Nothing was done.");
+      return botModal("kt:acm:" + (o.view ? "view" : "edit") + ":0", "Open the transfer sheet for me", [botInput("email", "The e-mail address of your Google account", { max: 120, hint: "name@gmail.com" })]);
+    }
     if (sub.name === "list") { const n = Math.round(+o.batch) || meta.cur; if (!n || !meta.b[n]) return n ? botSay("There is no batch " + n + ".") : noBatch();
       const list = (await stub.kvGet(kdL(n))) || [], txt = kdListText(n, meta.b[n], list, o.status || "");
       if (o.share) return Response.json({ type: 4, data: { content: botCut(txt, 1990), allowed_mentions: { parse: [] } } });
@@ -3891,6 +3896,12 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
   if (it.type === 5) {
     const f = {}; for (const row of d.components || []) for (const c of row.components || (row.component ? [row.component] : [])) f[c.custom_id] = String(c.value == null ? "" : c.value).trim();
     const [, act, ns, ks] = cid.split(":"), n = Math.round(+ns);
+    if (act === "acm") { const email = String(f.email || "").trim().toLowerCase(), mode = ns === "view" ? "view" : "edit";
+      if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email) || email.length > 120) return botSay("That does not look like an e-mail address. Nothing was done.");
+      ctx.waitUntil((async () => { let j = null; try { const r = await fetch(env.KINGDOM_SHEET_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: env.KINGDOM_SHEET_KEY, op: "share", email, mode, log: [kdDayMin(Date.now()), "", "", "", who, "sheet opened for this person (" + (mode === "view" ? "can view" : "can edit") + ")"] }) }); j = await r.json().catch(() => null); } catch (e) {}
+        if (j && j.ok) { try { const l = (await stub.kvGet("kd-share")) || []; await stub.kvSet("kd-share", l.concat([{ at: Date.now(), id: String(du.id), name: who, mode }]).slice(-200)); } catch (e) {} }
+        await kdEdit(it, { content: j && j.ok ? "✓ The transfer sheet is now open for your Google account (" + (mode === "view" ? "you can view it" : "you can edit it") + "). Google sends you a mail with the link." + (j.url ? "\n<" + j.url + ">" : "") : j && j.error === "unknown_op" ? "⚠️ The sheet's script is an older version that cannot do this yet. An admin has to put the new script in and deploy it again. Nothing was changed." : "⚠️ The sheet did not accept it (" + botCut(String((j && j.error) || "no answer"), 80) + "). Nothing was changed." }); })());
+      return Response.json({ type: 5, data: { flags: 64 } }); }
     if (act === "bm") { if (!(n >= 1 && n <= 99)) return botSay("Unknown batch.");
       const b = { dates: f.dates.slice(0, 60), inv: f.inv.slice(0, 20), sp: f.sp.slice(0, 20), cap: f.cap.slice(0, 40), notes: f.notes.slice(0, 1200), by: who, at: Date.now() };
       await stub.kvSet("kd-tr", { cur: n, b: { ...meta.b, [n]: b } }); sheet(n, {}, [[kdDayMin(Date.now()), n, "", "", who, "batch settings saved"]]);
@@ -3920,7 +3931,7 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
 
 const KD_HELP = ["🏛️ **Kingdom bot — what it can do**", "🧳 `/transfer batch` — the batches; with `number:` start or edit one (dates, invites left, Transfer Power Cap, notes about passes and rules); with `delete:` an admin deletes one", "🧳 `/transfer add` — add one applicant; with a player ID the name, kingdom, alliance, Town Center level and power are filled in",
   "🧳 `/transfer paste` — add several at once (30 lines at most), one per line: a player ID (text after it becomes the note) or a name", "🧳 `/transfer list` — the list by status; `status:` shows one status, `batch:` an older batch, `share:` shows it to the channel",
-  "🧳 `/transfer open` — one applicant: comment, change the status, edit, look up again, post in the channel, remove", "🏛️ `/kingdom status` — what is set up · `/kingdom setup` — choose this server and the roles of the transfer team and the NAP team (admins)", "🔎 `/changes` — NAP team: who upgraded what in the NAP alliances (whole NAP, one alliance, or one player). The answer always goes to the channel with your name, so everyone sees who looked what up.", "`/transfer` is for the transfer team's role, `/changes` for the NAP team's role.", "Answers are shown only to you unless you choose to share them."];
+  "📗 `/transfer access` — open the Google Sheet for your own Google account (you type its e-mail address; it is passed to the sheet and not kept by the bot)", "🧳 `/transfer open` — one applicant: comment, change the status, edit, look up again, post in the channel, remove", "🏛️ `/kingdom status` — what is set up · `/kingdom setup` — choose this server and the roles of the transfer team and the NAP team (admins)", "🔎 `/changes` — NAP team: who upgraded what in the NAP alliances (whole NAP, one alliance, or one player). The answer always goes to the channel with your name, so everyone sees who looked what up.", "`/transfer` is for the transfer team's role, `/changes` for the NAP team's role.", "Answers are shown only to you unless you choose to share them."];
 async function kdRegister(env) {   // the kingdom bot's own command list, at its own Discord application
   if (!env.KINGDOM_BOT_TOKEN || !env.TIMERS) return;
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), cur = await stub.kvGet("kd-cmd");

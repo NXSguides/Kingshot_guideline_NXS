@@ -351,6 +351,12 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
     await until(() => got.length > 0); await wait(400);
     r = await ks(kp(M, "kt:open:2:0", ["1"])); ok(/Status: \*\*🏠 Arrived\*\*/.test(text(r)) && /Joining: RED/.test(text(r)) && /\*\*sheet\*\* \(\d\d-\d\d\): typed in the sheet/.test(text(r)) && /sheet: ✉️ Invited → 🏠 Arrived/.test(text(r)), "sheet: a status, a joining alliance and a comment typed in the sheet are taken over, marked as coming from the sheet", r);
     r = await ks(kc(A, "kingdom", "status")); ok(/📗 Transfer sheet: ✓ last copied \d{4}-\d\d-\d\d \d\d:\d\d UTC \(batch 2, 3 row\(s\)\)/.test(text(r)), "kingdom status: says when the sheet was last written", r);
+    r = await ks(kc(X, "transfer", "access")); ok(/transfer team/.test(text(r)), "sheet access: only for the transfer team", r);
+    r = await ks(kc(M, "transfer", "access")); ok(r.j.type === 9 && r.j.data.custom_id === "kt:acm:edit:0", "sheet access: a form for the own Google address", r);
+    r = await ks(kf(M, "kt:acm:edit:0", { email: "not an address" })); ok(/does not look like an e-mail address/.test(text(r)), "sheet access: a wrong address is refused", r);
+    got.length = 0; r = await ks(kf(M, "kt:acm:edit:0", { email: "Someone@Example.com " })); ok(r.j.type === 5 && r.j.data.flags === 64, "sheet access: the answer follows after the sheet was asked", r);
+    ok(await until(() => got.some((g) => g.op === "share")) && got.find((g) => g.op === "share").email === "someone@example.com" && got.find((g) => g.op === "share").mode === "edit" && !JSON.stringify(got.find((g) => g.op === "share").log).includes("example.com"), "sheet access: the address goes to the sheet; the log line names the person, not the address", got);
+    r = await ks(kc(M, "transfer", "access", { view: true })); ok(r.j.data.custom_id === "kt:acm:view:0", "sheet access: view only on request", r);
     await new Promise((y) => srv.close(y)); }
   r = await ks(kc(M, "transfer", "batch", { number: 3, delete: true })); ok(/Only an admin/.test(text(r)), "delete a batch: not for the team, admins only", r);
   r = await ks(kc(A, "transfer", "batch", { number: 9, delete: true })); ok(/no batch 9/.test(text(r)), "delete a batch: an unknown number is said", r);

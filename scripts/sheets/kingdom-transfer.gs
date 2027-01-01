@@ -38,6 +38,7 @@ function doPost(e) {
     if (body.op === "ping") return out({ ok: true, name: SpreadsheetApp.getActiveSpreadsheet().getName() });
     if (body.op === "sync") return out(sync(body));
     if (body.op === "drop") return out(drop(body));
+    if (body.op === "share") return out(share(body));
     return out({ ok: false, error: "unknown_op" });
   } catch (x) { return out({ ok: false, error: String(x && x.message || x).slice(0, 300) }); }
   finally { lock.releaseLock(); }
@@ -154,6 +155,20 @@ function sync(b) {
     ls.getRange(ls.getLastRow() + 1, 1, b.log.length, LH.length).setValues(b.log.map(function (l) { var r = l.slice(0, LH.length); while (r.length < LH.length) r.push(""); return r; }));
   }
   return { ok: true, edits: m.edits, rows: grid.length };
+}
+
+/** A team member asked in Discord for access: their Google account becomes an editor (or a viewer) of this file. Google mails them the link. */
+function share(b) {
+  var email = String(b.email || "").trim();
+  if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email)) return { ok: false, error: "bad_email" };
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (b.mode === "view") ss.addViewer(email); else ss.addEditor(email);
+  if (b.log && b.log.length) {
+    var ls = ss.getSheetByName("Log") || ss.insertSheet("Log"), LH = ["When (UTC)", "Batch", "Player", "Gov ID", "Who", "What"];
+    if (ls.getLastRow() === 0) { ls.getRange(1, 1, 1, LH.length).setValues([LH]).setFontWeight("bold").setBackground("#E8EAF0"); ls.setFrozenRows(1); ls.setColumnWidth(6, 520); }
+    var r = b.log.slice(0, LH.length); while (r.length < LH.length) r.push(""); ls.getRange(ls.getLastRow() + 1, 1, 1, LH.length).setValues([r]);
+  }
+  return { ok: true, url: ss.getUrl() };
 }
 
 /** A batch was deleted in Discord: its two tabs and its line on "Batches" go too. The Log keeps its lines. */
