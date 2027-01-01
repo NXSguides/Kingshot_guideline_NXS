@@ -398,8 +398,12 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
   r = await ks(kp(A, "kt:bkeep:3:0")); ok(/Nothing was deleted/.test(text(r)), "… Keep deletes nothing", r);
   r = await ks(kp(A, "kt:bdel:3:0")); ok(/Batch 3 was deleted\. The current batch is now 2\./.test(text(r)) && /delete them by hand/.test(text(r)), "… Yes deletes it, the current batch falls back, and it says the sheet's tabs are left (the stand-in is off)", r);
   r = await ks(kc(M, "transfer", "batch")); ok(/▶ Batch 2/.test(text(r)) && !/Batch 3/.test(text(r)), "… the batch list shows it gone", r);
-  r = await ks(kc(M, "kingdom", "help")); ok(/Kingdom bot/.test(text(r)) && ["batch", "add", "paste", "list", "open"].every((x) => text(r).includes("`/transfer " + x)) && text(r).includes("`/changes`"), "kingdom help: every command is in it", r);
-  r = await ks(kc(M, "kingdom", "help", { share: true })); ok(!r.j.data.flags && /Kingdom bot/.test(text(r)) && !/shown only to you/.test(text(r)) && r.j.data.allowed_mentions.parse.length === 0, "kingdom help: shared with the channel on request", r);
+  r = await ks(kc(A, "kingdom", "help")); ok(/Kingdom 2189 bot/.test(text(r)) && ["batch", "add", "paste", "list", "open", "group", "access"].every((x) => text(r).includes("`/transfer " + x)) && text(r).includes("`/changes`") && /\*\*Transfer team\*\*/.test(text(r)) && /\*\*NAP team\*\*/.test(text(r)) && /`\/kingdom setup`/.test(text(r)), "kingdom help: an admin sees both teams' parts, every command, and the set-up", r);
+  r = await ks(kc(M, "kingdom", "help")); ok(/\*\*Transfer team\*\*/.test(text(r)) && /`\/transfer add`/.test(text(r)) && !/NAP team\*\*/.test(text(r)) && !/`\/changes`/.test(text(r)) && !/kingdom setup/.test(text(r)), "kingdom help: the transfer team sees only its own part", r);
+  r = await ks(kc(N, "kingdom", "help")); ok(/\*\*NAP team\*\*/.test(text(r)) && /`\/changes`/.test(text(r)) && !/`\/transfer/.test(text(r)), "kingdom help: the NAP team sees only its own part", r);
+  r = await ks(kc(N, "kingdom", "help", { part: "transfer" })); ok(/for the other team/.test(text(r)), "kingdom help: asking for the other team's part shows nothing", r);
+  r = await ks(kc(A, "kingdom", "help", { part: "nap" })); ok(/NAP team\*\*/.test(text(r)) && !/`\/transfer/.test(text(r)), "kingdom help: `part` narrows it to one team", r);
+  r = await ks(kc(M, "kingdom", "help", { share: true })); ok(!r.j.data.flags && /Kingdom 2189 bot/.test(text(r)) && /Transfer team\*\*/.test(text(r)) && !/NAP team\*\*/.test(text(r)) && !/shown only to you/.test(text(r)) && r.j.data.allowed_mentions.parse.length === 0, "kingdom help: shared with the channel on request", r);
   r = await ks(cmd(ADMIN, "list")); ok(/Unknown command/.test(text(r)), "the kingdom bot knows none of the alliance's commands", r);
   r = await send(kc(A, "transfer", "list")); ok(!/Transfer batch/.test(text(r)), "… and the alliance's bot none of the kingdom's", r);
 }
