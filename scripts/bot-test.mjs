@@ -405,6 +405,9 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
   ok(/19:00 \(nxs\) · 22:00 UTC/.test(day) && soon.length === 1 && /Viking Vengeance \(nxs\)$/.test(soon[0].names[0]) && !/\(nxs\)/.test(evSoon(cal, Date.parse("2026-12-31T21:01:00Z"))[0].names[0]), "events: the day list and the hour-before line mark nxs, NXS has no mark", { day, soon }); }
 // 🗑 a case can be deleted from Discord (admins; asked first). Last, because other checks above use case 1.
 r = await send(press(ADMIN, "mc:ref:1")); ok(r.j.data.components[3].components.some((b) => b.custom_id === "mc:del:1" && b.style === 4), "case card: a Delete button", r);
+r = await send(cmd(ADMIN, "delete", [{ name: "case", value: "nxs-001" }])); ok(/Delete the case \*\*NXS-001\*\*/.test(text(r)) && r.j.data.flags === 64 && r.j.data.components[0].components[0].custom_id === "mc:dely:1" && r.j.data.components[0].components[1].custom_id === "mc:keep:1", "case delete as a command: finds the case and asks first", r);
+r = await send(cmd(ADMIN, "delete", [{ name: "case", value: "zzzz" }])); ok(/No case matches/.test(text(r)), "case delete as a command: an unknown case is said", r);
+r = await send(press(ADMIN, "mc:keep:1")); ok(/Nothing was deleted/.test(text(r)), "… Keep deletes nothing", r);
 r = await send(press(ADMIN, "mc:del:1")); ok(r.j.type === 7 && /Delete the case \*\*NXS-001\*\*/.test(text(r)) && r.j.data.components[0].components[0].custom_id === "mc:dely:1" && r.j.data.components[0].components[1].custom_id === "mc:ref:1", "case delete: asks first, Keep goes back to the case", r);
 r = await send(press(STRANGER, "mc:dely:1")); ok(!/was deleted/.test(text(r)), "case delete: not for someone outside the 👥 table", r);
 r = await send(press(ADMIN, "mc:dely:1")); ok(/The case \*\*NXS-001\*\* was deleted/.test(text(r)) && r.j.data.components.length === 0, "case delete: Yes deletes", r);

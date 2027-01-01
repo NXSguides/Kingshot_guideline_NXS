@@ -2750,7 +2750,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2027-01-01k";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2027-01-01l";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
@@ -2797,7 +2797,8 @@ const BOT_COMMANDS = [
       { type: 5, name: "reminder", description: "Reminder only (no warning is meant)" }] },
     { type: 1, name: "open", description: "Show a case, to read or change it", options: [
       { type: 3, name: "case", description: "Case number, player name or ID", required: true, autocomplete: true }] },
-    { type: 1, name: "list", description: "The cases that are not closed" }] },
+    { type: 1, name: "list", description: "The cases that are not closed" },
+    { type: 1, name: "delete", description: "Delete a case (admins)", options: [{ type: 3, name: "case", description: "Case number, player name or ID", required: true, autocomplete: true }] }] },
   { type: 3, name: "Log as a member case", contexts: [0], integration_types: [0] },
   { type: 3, name: "Add to the board", contexts: [0], integration_types: [0] },
   { type: 3, name: "Add to the watchlist", contexts: [0], integration_types: [0] },
@@ -3043,9 +3044,11 @@ async function botRoute(req, env, ctx) {
         return botSay(open.length + " case(s) not closed:\n" + open.slice(0, 20).map((c) => "**" + botCode(c) + "** · " + botCut(c.name, 30) + " · " + botCat(c.cat) + " · " + (BOT_ST[c.st] || c.st) + " · " + (c.h ? c.h.name : "nobody yet")).join("\n") + (open.length > 20 ? "\n… and " + (open.length - 20) + " more (officer page)" : ""),
           { components: [{ type: 1, components: [{ type: 3, custom_id: "mc:open:0", placeholder: "Open a case…", options: open.slice(0, 25).map((c) => ({ label: botCut(botCode(c) + " · " + c.name, 100), value: String(c.n) })) }] }] });
       }
-      if (sub.name === "open") {
+      if (sub.name === "open" || sub.name === "delete") {   // delete: its own command too (Sherry 2027-01-01 looked for it in the command list: the 🗑 button on the card was not enough)
         const q = String(o.case || "").trim(), all = await stub.kvPrefix("mc:"), num = /^(?:nxs-)?0*(\d{1,5})$/i.exec(q);
         const hit = (num && all.find((c) => c.n === +num[1])) || all.slice().reverse().find((c) => c.name.toLowerCase() === q.toLowerCase() || (q && c.pid === q)) || all.slice().reverse().find((c) => q && c.name.toLowerCase().includes(q.toLowerCase()));
+        if (sub.name === "delete") { if (!admin) return botSay("Only an admin can delete a case. You can set its status to Closed instead. Nothing was deleted."); if (!hit) return botSay("No case matches “" + botCut(q, 60) + "”. Nothing was deleted.");
+          return botSay("Delete the case **" + botCode(hit) + "** (" + botCut(hit.name || "?", 60) + ") with everything written in it? Closing it keeps it on the list of closed cases; deleting takes it off every list.", { components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, delete", custom_id: "mc:dely:" + hit.n }, { type: 2, style: 2, label: "Keep", custom_id: "mc:keep:" + hit.n }] }] }); }
         return hit ? view(hit.n, 4) : botSay("No case matches “" + botCut(q, 60) + "”.");
       }
       if (sub.name === "new") {
@@ -3065,6 +3068,7 @@ async function botRoute(req, env, ctx) {
       if (act === "open") return view(n, 4);
       if (act === "ref") return view(n, it.message && it.message.components && it.message.components.length > 2 ? 7 : 4);
       if (act === "post") { const all = await stub.kvPrefix("mc:"), c = all.find((x) => x.n === n); return c ? Response.json({ type: 4, data: { content: botCaseText(c, all), allowed_mentions: { parse: [] } } }) : botSay("That case does not exist (any more)."); }
+      if (act === "keep") return Response.json({ type: 7, data: { content: "Nothing was deleted.", flags: 64, components: [] } });
       if (act === "del" || act === "dely") {   // 🗑 Sherry 2027-01-01: "case的那個也要可以刪掉case". Same rule as on the officer page: admins only, and the case is kept on the server ("mcdel:")
         if (!admin) return botSay("Only an admin can delete a case. You can set its status to Closed instead. Nothing was deleted.");
         const c = await stub.kvGet(caseKey(n)); if (!c) return botSay("That case does not exist (any more).");
@@ -3569,7 +3573,7 @@ async function botMarch(it, d, stub, perms, du) {
    English otherwise. Keep it in step with BOT_COMMANDS. */
 const BOT_HELP = {
   en: ["🤖 **NXS bot — what it can do**",
-    "📁 `/case new` · `open` · `list` — member cases. Also: right-click a message → Apps → *Log as a member case*",
+    "📁 `/case new` · `open` · `list` · `delete` — member cases. Also: right-click a message → Apps → *Log as a member case*",
     "🗳️ `/poll new` · `list` · `delete` — officer polls, the same ones as on the 💬 board; `list` posts one again",
     "📅 `/events show` — what is on today and the next days (UTC) · `/events time` — set an event's times",
     "🪪 `/player` — a member's basics: Power, Town Center, troops, Mystic Trial",
@@ -3584,7 +3588,7 @@ const BOT_HELP = {
     "", "Admins: `/poll here`, `/events here`, `/events off`",
     "Answers are shown only to you unless you post them. Every command follows your rights on the 👥 officer table. Changes to the blacklist and to event times reach the site in about 2–3 minutes."],
   zh: ["🤖 **NXS 機器人能做的事**",
-    "📁 `/case new`・`open`・`list` — 成員個案。也可以對訊息按右鍵 → 應用程式 → *Log as a member case*",
+    "📁 `/case new`・`open`・`list`・`delete` — 成員個案。也可以對訊息按右鍵 → 應用程式 → *Log as a member case*",
     "🗳️ `/poll new`・`list`・`delete` — 幹部投票，跟 💬 留言板上的是同一批；`list` 可以把投票重新貼出來",
     "📅 `/events show` — 今天和接下來幾天有什麼活動（UTC）・`/events time` — 設定活動時間",
     "🪪 `/player` — 成員的基本資料：實力、主城、兵種、秘境試煉",
