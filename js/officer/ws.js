@@ -100,7 +100,7 @@ async function load(uid) {
   const j = await api("get", uid ? { uid } : {});
   if (!uid) { MINE = norm(j.ws); OTHERS = Array.isArray(j.others) ? j.others : []; PEOPLE = Array.isArray(j.people) ? j.people : []; OUT = j.out && typeof j.out === "object" ? j.out : {}; OWNERS = j.owners && typeof j.owners === "object" ? j.owners : {}; COLSUB = Array.isArray(j.colsub) ? j.colsub : []; if (!TO || !PEOPLE.some((p) => p.id === TO)) TO = PEOPLE.length ? PEOPLE[0].id : ""; }
   D = uid ? norm(j.ws) : MINE; VIEW = uid || ""; MYEV = Array.isArray(j.mine) ? j.mine : []; MYPARTS = j.parts && typeof j.parts === "object" ? j.parts : {}; MYDUTY = Array.isArray(j.duties) ? j.duties : []; MYCO = j.co && typeof j.co === "object" ? j.co : {}; SHARED = Array.isArray(j.shared) ? j.shared : []; if (!uid) TEAM = Array.isArray(j.team) ? j.team : []; INBOX = Array.isArray(j.inbox) ? j.inbox : [];
-  if (!uid) { sbLocal(); xevLocal(); }
+  if (!uid) { sbLocal(); xevLocal(); sbFollow(); }
   return D;
 }
 /* keep only the ticks that can still matter (daily and event ticks older than 45 days go; 🔮 "peek|date" ticks are not items and stay) */
@@ -366,8 +366,23 @@ function sbTexts(d0, a = SBA) {
       return list.some(dist) ? list.map((k) => h + " " + k + dist(k)) : [h + " " + list.join(" ")]; })].join("\n") : "";
   return { su, fi, ks };
 }
+/* 🏯 the Discord bot's /sanctuary works on the same data (2027-01-01). Two things only this page can do for it:
+   the distances come from the map's plan, so they are sent to the Worker when they change (the bot's text then has them);
+   and final times set in Discord become the ⏰ reminders of 📅 Events when this page is next opened. */
+function sbGeoPush() {
+  try { if (VIEW || !MINE || !MYEV.includes("sanctuary-battle") || !window.KM_SHARED || !KM_SHARED.ok || !KM_SHARED.gmDist) return;
+    const geo = { m: {}, x: {} }; for (const k of SB_ALL) { const m = KM_SHARED.gmDist(k, false), x = KM_SHARED.gmDist(k, true); if (m) geo.m[k] = m; if (x) geo.x[k] = x; }
+    const sig = JSON.stringify(geo); if (!Object.keys(geo.m).length || localStorage.getItem("nxs-sbgeo") === sig) return;
+    api("sbgeo", { geo }).then(() => { try { localStorage.setItem("nxs-sbgeo", sig); } catch (e) {} }, () => {}); } catch (e) {}
+}
+function sbFollow() {
+  try { if (!MINE || !MINE.sb || MINE.sb.w !== sbWeek() || !MYEV.includes("sanctuary-battle")) return;
+    const has = ["m", "x"].filter((a) => Object.keys(sbFinal(MINE, a)).length); if (!has.length) return;   // nothing set: the reminders typed on the map stay as they are
+    setTimeout(async () => { try { await OFFICER.ensure("events"); for (const a of has) await sbSync(a); } catch (e) {} }, 3000); } catch (e) {}
+}
 function sbCard(d) {
   if (!MYEV.includes("sanctuary-battle")) return "";
+  sbGeoPush();
   // the distances in the final-times text need the map's plan: loaded once, then the card is drawn again
   if (window.KM_SHARED && KM_SHARED.prep && !KM_SHARED.ok && !sbCard.asked) { sbCard.asked = 1; KM_SHARED.prep().then(() => { try { render(); } catch (e) {} }); }
   const { su, fi, ks } = sbTexts(d), ro = RO(), f = sbFinal(d), S0 = sbS(d);

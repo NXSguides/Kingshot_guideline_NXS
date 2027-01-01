@@ -2493,6 +2493,12 @@ async function wsRoute(stub, user, body, token, role, perms) {
       await stub.kvSet("ws-msg:" + user.id, box); return json({ ok: true, token, items: box.items });
     }
   } catch (e) { return json({ error: "db" }, 503); }
+  if (op === "sbgeo") {   // 🏯 the distances (and march times) of the Fortresses / Sanctuaries from our HQs, as the page worked them out from the map — the bot's /sanctuary text uses them
+    if (!wsOwn(((await stub.kvGet("ws-owners")) || {})[user.id]).ev.includes("sanctuary-battle") && role !== "admin") return json({ error: "no_access" }, 403);
+    const g = body.geo && typeof body.geo === "object" ? body.geo : {}, out = { m: {}, x: {}, at: Date.now() };
+    for (const a of ["m", "x"]) for (const k of SBT_ALL) { const v = g[a] && g[a][k]; if (typeof v === "string" && /^ \(\d{1,4} km(, march [~\d-]{1,7} min)?\)$/.test(v)) out[a][k] = v; }
+    try { await stub.kvSet("sb-geo", out); } catch (e) { return json({ error: "db" }, 503); } return json({ ok: true, token });
+  }
   if (op !== "save") return json({ error: "bad request" }, 400);
   if (!body.ws || typeof body.ws !== "object") return json({ error: "bad request" }, 400);
   const old = await stub.kvGet("ws:" + user.id);
@@ -2502,6 +2508,7 @@ async function wsRoute(stub, user, body, token, role, perms) {
   try { const sidx = (await stub.kvGet("ws-share")) || {}, to = wsShareTo(w);
     if (JSON.stringify(sidx[user.id] || []) !== JSON.stringify(to)) { if (to.length) sidx[user.id] = to; else delete sidx[user.id]; await stub.kvSet("ws-share", sidx); } } catch (e) {}
   try { await stub.kvSet("ws:" + user.id, w); const idx = (await stub.kvGet("ws-index")) || {}; if (!idx[user.id]) { idx[user.id] = w.at; await stub.kvSet("ws-index", idx); } } catch (e) { return json({ error: "db" }, 503); }
+  try { if (JSON.stringify((old && old.sb) || null) !== JSON.stringify(w.sb) && wsOwn(((await stub.kvGet("ws-owners")) || {})[user.id]).ev.includes("sanctuary-battle")) await sbtMirror(stub, w.sb, w.at); } catch (e) {}   // 🏯 the final times also go to the bot's event posts
   return json({ ok: true, token, rev: w.rev });
 }
 async function rewardsRoute(stub, user, body, token, perms) {
@@ -2750,7 +2757,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2027-01-01m";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2027-01-01n";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
@@ -2761,7 +2768,7 @@ const NAP_CHOICES = NAP_TAGS.map(([g, t]) => ({ name: g + " with its academy / f
 const napPick = (v) => { const g = /^g:(.+)$/.exec(String(v || "")), hit = g && NAP_TAGS.find((x) => x[0] === g[1]); return hit ? hit[1] : NAP_TAGS.some((x) => x[1].includes(v)) ? [v] : null; };
 const KD_ST = [["applied", "📝 Applied"], ["review", "🔎 Checking"], ["ok", "✅ Approved"], ["invited", "✉️ Invited"], ["arrived", "🏠 Arrived"], ["no", "⛔ Declined"], ["left", "↩️ Withdrew"]];   // 🏛️ kingdom transfer list (above the command list: it is built at load)
 const KV_ST = [["rec", "📝 On record"], ["warned", "⚠️ Warned"], ["black", "⛔ Blacklisted"], ["cleared", "✅ Cleared"]];
-const KD_CMD_V = "2027-01-01l";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
+const KD_CMD_V = "2027-01-01m";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
 const KD_COMMANDS = [
   { name: "transfer", description: "Kingdom transfer list, by batch", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "add", description: "Add one applicant (with a player ID the basic data is looked up)", options: [
@@ -2848,6 +2855,10 @@ const BOT_COMMANDS = [
     { type: 1, name: "list", description: "Running and finished polls — and post one in this channel again" },
     { type: 1, name: "delete", description: "Delete a poll (the one who opened it, or an admin)" },
     { type: 1, name: "here", description: "Admins: polls opened on the board are posted in this channel" }] },
+  { name: "sanctuary", description: "Sanctuary Battle: what we signed up for, the hours, the final times, the text for the game", contexts: [0], integration_types: [0], options: [
+    { type: 1, name: "show", description: "Open the card: pick the buildings, the hours and the final times", options: [{ type: 3, name: "alliance", description: "NXS (default) or nxs", choices: [{ name: "NXS", value: "m" }, { name: "nxs", value: "x" }] }] },
+    { type: 1, name: "time", description: "A final time that is not one of the five hours", options: [{ type: 3, name: "building", description: "F1–F4 or S1–S12", required: true, max_length: 4 }, { type: 3, name: "time", description: "UTC, as 14:30", required: true, max_length: 5 }, { type: 3, name: "alliance", description: "NXS (default) or nxs", choices: [{ name: "NXS", value: "m" }, { name: "nxs", value: "x" }] }] },
+    { type: 1, name: "clear", description: "Clear the sign-up and the times of one alliance (asks first)", options: [{ type: 3, name: "alliance", description: "NXS (default) or nxs", choices: [{ name: "NXS", value: "m" }, { name: "nxs", value: "x" }] }] }] },
   { name: "rally", description: "Rally timing: who starts first, and at which rally countdown the others start", contexts: [0], integration_types: [0], options: [
     { type: 3, name: "pick1", description: "Leader 1 from the saved march times (or use march1)", max_length: 100, autocomplete: true },
     { type: 3, name: "pick2", description: "Leader 2 from the saved march times", max_length: 100, autocomplete: true }, { type: 3, name: "pick3", description: "Leader 3 from the saved march times", max_length: 100, autocomplete: true },
@@ -3030,6 +3041,7 @@ async function botRoute(req, env, ctx) {
   if (d.name === "board" || d.name === "Add to the board" || /^bb[nre]?:/.test(String(d.custom_id || ""))) { try { return await botBoard(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 💬 board
   if (d.name === "watch" || d.name === "Add to the watchlist" || /^ob[nte]?:/.test(String(d.custom_id || ""))) { try { return await botWatch(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 👁 observed players
   if (d.name === "where") { try { return await botWhere(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 📍 who is where
+  if (d.name === "sanctuary" || /^sn:/.test(String(d.custom_id || ""))) { try { return await botSanc(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 🏯 Sanctuary Battle
   if (d.name === "rally") { try { return await botRally(it, d, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server."); } }   // ⏱️ rally timing
   if (d.name === "help") return botHelp(it, d, perms, du);   // 🤖 what it can do
   if (d.name === "march" || /^mc\|/.test(String(d.custom_id || ""))) { try { return await botMarch(it, d, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 📒 shared march times
@@ -3313,6 +3325,7 @@ function evDayText(cal, day, lang, label) {
   if (starts.length) L.push("▶️ Starts: " + starts.map((x) => evName(x.e, lang) + (x.e.days > 1 ? " (" + x.e.days + " days)" : "")).join(", "));
   if (ends.length) L.push("🔚 Last day: " + ends.map((x) => evName(x.e, lang)).join(", "));
   if (run.length) L.push("🔁 Running: " + run.map((x) => evName(x.e, lang) + " " + x.n + "/" + x.e.days).join(", "));
+  if (cal.sb && cal.sb.day === day) L.splice(1, 0, "🏯 Sanctuary Battle — " + cal.sb.rows.map((r) => "**" + r[0] + "** " + r[1] + (r[2] ? " (" + r[2] + ")" : "")).join(" · ") + " UTC");   // the final times set on the site or with /sanctuary
   if (L.length === 1) L.push("(nothing on the calendar)");
   return L.join("\n");
 }
@@ -3327,14 +3340,93 @@ function evSoon(cal, now) {   // the set times that start within the next 65 min
   for (const d of [t0, t0 + 86400000]) for (const x of evOn(cal, evIso(d))) for (const tm of EV_QUIET.includes(x.e.id) ? [] : x.times) { const m = /^(\d\d):(\d\d)$/.exec(tm); if (!m) continue;
     const at = d + (+m[1] * 60 + +m[2]) * 60000; if (at - now <= 0 || at - now > 65 * 60000) continue;
     const key = evIso(d) + " " + tm; if (!by.has(key)) by.set(key, { key, at, time: tm, ids: [], names: [] }); const g = by.get(key); if (!g.ids.includes(x.e.id)) { g.ids.push(x.e.id); g.names.push(evName(x.e, "en") + (x.tag(tm) ? " (" + x.tag(tm) + ")" : "")); } }
+  if (cal.sb) { const d = Date.parse(cal.sb.day + "T00:00:00Z"); for (const r of cal.sb.rows) { const m = /^(\d\d):(\d\d)$/.exec(r[0]); if (!m) continue; const at = d + (+m[1] * 60 + +m[2]) * 60000; if (at - now <= 0 || at - now > 65 * 60000) continue;
+    const key = cal.sb.day + " " + r[0]; if (!by.has(key)) by.set(key, { key, at, time: r[0], ids: [], names: [] }); by.get(key).names.push("🏯 Sanctuary Battle " + r[1] + (r[2] ? " (" + r[2] + ")" : "")); } }
   return [...by.values()].sort((a, b) => a.at - b.at);
 }
+// ───────────────────────── 🏯 SANCTUARY BATTLE FROM DISCORD (NXS bot, 2027-01-01) ─────────────────────────
+// Sherry: "我希望如果我整個流程連在discord上面都可以完成會更好" — the 🗂️ workspace's 🏯 card, in Discord: what we signed up for, the hours, on Friday the
+// final times, and the two texts for the game. It edits the SAME data as the card (the asker's own page, ws:<id>.sb), so the site follows; nothing
+// else of the page is read or shown. The final times are also kept apart (kv sb-times) for the event posts, and the distances come from the site,
+// which works them out from the map (kv sb-geo, sent by the workspace page) — so the text here is the same as the one on the site.
+const SBT_P1 = Date.UTC(2026, 8, 26), SBT_WK = 7 * 86400000, SBT_ALL = ["F1", "F2", "F3", "F4"].concat(Array.from({ length: 12 }, (_, i) => "S" + (i + 1))), SBT_SLOTS = ["03:00", "09:00", "13:00", "14:00", "17:00"];
+const sbtWeek = (now) => Math.floor((now - SBT_P1) / SBT_WK), sbtFri = (now) => SBT_P1 + sbtWeek(now) * SBT_WK + 6 * 86400000, sbtOrd = (a, b) => SBT_ALL.indexOf(a) - SBT_ALL.indexOf(b);
+const sbtS = (sb, a) => (a === "x" ? sb.xs || {} : sb.s || {}), sbtF = (sb, a, now) => (sb.w === sbtWeek(now) ? (a === "x" ? sb.xf || {} : sb.f || {}) : {});
+function sbtTexts(sb, a, geo, now) {   // the same two texts as js/officer/ws.js sbTexts
+  const S0 = sbtS(sb, a), tag = a === "x" ? "nxs " : "", ks = Object.keys(S0).filter((k) => SBT_ALL.includes(k)).sort(sbtOrd), g = new Map();
+  for (const k of ks) { const h = [...(S0[k] || [])].sort().join(", "); if (!h) continue; if (!g.has(h)) g.set(h, []); g.get(h).push(k); }
+  const su = g.size ? [tag + "Sanctuary Battle sign-up", ...[...g].flatMap(([h, list]) => [list.join(" "), h + " UTC"]), "Final times: Friday."].join("\n") : "";
+  const f = sbtF(sb, a, now), t = new Map(), G = (geo && geo[a === "x" ? "x" : "m"]) || {}, dist = (k) => G[k] || "";
+  for (const k of ks) if (f[k]) { if (!t.has(f[k])) t.set(f[k], []); t.get(f[k]).push(k); }
+  const fi = t.size ? [tag + "Sanctuary Battle: final times (UTC)", ...[...t].sort((p, q) => (p[0] < q[0] ? -1 : 1)).flatMap(([h, list]) => (list.some(dist) ? list.map((k) => h + " " + k + dist(k)) : [h + " " + list.join(" ")]))].join("\n") : "";
+  return { su, fi, ks };
+}
+async function sbtMirror(stub, sb, now) { try { const cur = sb && sb.w === sbtWeek(now); await stub.kvSet("sb-times", { w: sbtWeek(now), m: cur ? sb.f || {} : {}, x: cur ? sb.xf || {} : {}, at: now }); } catch (e) {} }   // the final times, for the event posts
+function sbtCard(sb, a, cur, geo, now, note) {
+  const S0 = sbtS(sb, a), f = sbtF(sb, a, now), { su, fi, ks } = sbtTexts(sb, a, geo, now), tgt = cur !== "all" && ks.includes(cur) ? cur : "all", on = tgt === "all" ? ks : [tgt], id = (act) => "sn:" + act + ":" + a + ":" + tgt;
+  const common = SBT_SLOTS.filter((h) => on.length && on.every((k) => (S0[k] || []).includes(h))), fin = on.length && on.every((k) => f[k] === f[on[0]]) ? f[on[0]] || "" : "", who = tgt === "all" ? "all of them" : tgt;
+  const L = [(note ? note + "\n" : "") + "🏯 **Sanctuary Battle — " + (a === "x" ? "nxs" : "NXS") + "** · battle day " + new Date(sbtFri(now)).toISOString().slice(0, 10) + " (Friday, UTC)"];
+  L.push(su ? "**Sign-up text**\n```\n" + su + "\n```" : "No sign-up yet: choose in the first list what we signed up for, then the hours.");
+  if (su) L.push(fi ? "**Final times**\n```\n" + fi + "\n```" : "No final time yet: choose it in the fourth list (per building: pick the building in the second list first).");
+  if (fi && !Object.keys((geo && geo[a === "x" ? "x" : "m"]) || {}).length) L.push("-# No distances yet: they come from the site. Open 🗂️ My workspace on the officer page once and they are added.");
+  const rows = [{ type: 1, components: [{ type: 3, custom_id: id("b"), placeholder: "1 · What we signed up for", min_values: 0, max_values: SBT_ALL.length, options: SBT_ALL.map((k) => ({ label: k, value: k, default: ks.includes(k) })) }] }];
+  if (ks.length) {
+    rows.push({ type: 1, components: [{ type: 3, custom_id: id("c"), placeholder: "2 · Set the hours / final time for…", options: [{ label: "All of them", value: "all", default: tgt === "all" }].concat(ks.map((k) => ({ label: k + ((S0[k] || []).length ? " · " + S0[k].join(", ") : "") + (f[k] ? " → " + f[k] : ""), value: k, default: tgt === k }))) }] });
+    rows.push({ type: 1, components: [{ type: 3, custom_id: id("h"), placeholder: "3 · Hours signed up — " + who, min_values: 0, max_values: SBT_SLOTS.length, options: SBT_SLOTS.map((h) => ({ label: h + " UTC", value: h, default: common.includes(h) })) }] });
+    rows.push({ type: 1, components: [{ type: 3, custom_id: id("f"), placeholder: "4 · Final time — " + who, options: SBT_SLOTS.map((h) => ({ label: h + " UTC", value: h, default: fin === h })).concat(fin && !SBT_SLOTS.includes(fin) ? [{ label: fin + " UTC", value: fin, default: true }] : [], [{ label: "No final time", value: "none" }]) }] });
+  }
+  const b = (label, act, style, off) => ({ type: 2, style: style || 2, label, custom_id: id(act), ...(off ? { disabled: true } : {}) });
+  rows.push({ type: 1, components: [b(a === "x" ? "→ NXS" : "→ nxs", "a"), b("📣 Post the sign-up", "ps", 2, !su), b("📣 Post the final times", "pf", 1, !fi), b("🧹 Clear", "clr", 4, !ks.length)] });
+  return { content: botCut(L.join("\n"), 1990), flags: 64, allowed_mentions: { parse: [] }, components: rows };
+}
+async function botSanc(it, d, env, ctx, stub, perms, du) {
+  const uid = String(du.id), now = Date.now(), admin = roleOf(perms, uid) === "admin", my = wsOwn(((await stub.kvGet("ws-owners")) || {})[uid]);
+  if (!admin && !my.ev.includes("sanctuary-battle")) return botSay("This is for the officers responsible for 遺跡爭奪 Sanctuary Battle (🗂️ My workspace → 🎯 My events). Nothing was changed.");
+  let ws = await stub.kvGet("ws:" + uid); if (!ws) ws = wsClean({});
+  const sb = ws.sb && typeof ws.sb === "object" ? ws.sb : (ws.sb = { w: 0, s: {}, f: {}, xs: {}, xf: {} }); sb.s = sb.s || {}; sb.f = sb.f || {}; sb.xs = sb.xs || {}; sb.xf = sb.xf || {};
+  const geo = (await stub.kvGet("sb-geo")) || {}, touch = () => { if (sb.w !== sbtWeek(now)) { sb.w = sbtWeek(now); sb.f = {}; sb.xf = {}; } };   // final times belong to one week; the sign-ups carry over
+  const save = async () => { ws.rev = (+ws.rev || 0) + 1; ws.at = now; await stub.kvSet("ws:" + uid, ws); const idx = (await stub.kvGet("ws-index")) || {}; if (!idx[uid]) { idx[uid] = now; await stub.kvSet("ws-index", idx); } await sbtMirror(stub, sb, now); };   // rev + 1: a workspace page that is open loads the new state before it saves
+  const SS = (a) => (a === "x" ? sb.xs : sb.s), FF = (a) => (a === "x" ? sb.xf : sb.f), isH = (v) => /^([01]\d|2[0-3]):[0-5]\d$/.test(String(v));
+  if (it.type === 2) {
+    const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value])), a = o.alliance === "x" ? "x" : "m";
+    if (sub.name === "time") { const k = String(o.building || "").toUpperCase().replace(/\s+/g, ""), m = /^(\d{1,2}):?(\d{2})$/.exec(String(o.time || "").trim()), tm = m ? m[1].padStart(2, "0") + ":" + m[2] : "";
+      if (!SBT_ALL.includes(k)) return botSay("The building is F1–F4 or S1–S12. Nothing was changed.");
+      if (!isH(tm)) return botSay("Write the time as `14:00` (UTC). Nothing was changed.");
+      touch(); if (!SS(a)[k]) SS(a)[k] = []; FF(a)[k] = tm; await save(); return Response.json({ type: 4, data: sbtCard(sb, a, k, geo, now, "✓ " + k + ": final time " + tm + " UTC.") }); }
+    if (sub.name === "clear") return botSay("Clear everything of **" + (a === "x" ? "nxs" : "NXS") + "** — what was signed up for, the hours and the final times?", { components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, clear", custom_id: "sn:clry:" + a + ":all" }, { type: 2, style: 2, label: "Keep", custom_id: "sn:keep:" + a + ":all" }] }] });
+    return Response.json({ type: 4, data: sbtCard(sb, a, "all", geo, now) });
+  }
+  if (it.type === 3) {
+    const [, act, a0, cur] = String(d.custom_id).split(":"), a = a0 === "x" ? "x" : "m", vals = (d.values || []).map(String), s = SS(a), f = FF(a), on = () => (cur !== "all" && s[cur] ? [cur] : Object.keys(s).filter((k) => SBT_ALL.includes(k)));
+    const card = (c, note) => Response.json({ type: 7, data: sbtCard(sb, a, c, geo, now, note) });
+    if (act === "a") return Response.json({ type: 7, data: sbtCard(sb, a === "x" ? "m" : "x", "all", geo, now) });
+    if (act === "c") return card(vals[0] || "all");
+    if (act === "keep") return card("all");
+    if (act === "ps" || act === "pf") { const x = sbtTexts(sb, a, geo, now), txt = act === "ps" ? x.su : x.fi; return txt ? Response.json({ type: 4, data: { content: "```\n" + txt + "\n```", allowed_mentions: { parse: [] } } }) : botSay("There is nothing to post yet."); }
+    if (act === "clr") return Response.json({ type: 7, data: { content: "Clear everything of **" + (a === "x" ? "nxs" : "NXS") + "** — what was signed up for, the hours and the final times?", flags: 64, components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, clear", custom_id: "sn:clry:" + a + ":all" }, { type: 2, style: 2, label: "Keep", custom_id: "sn:keep:" + a + ":all" }] }] } });
+    touch();
+    if (act === "clry") { if (a === "x") { sb.xs = {}; sb.xf = {}; } else { sb.s = {}; sb.f = {}; } await save(); return card("all", "✓ Cleared."); }
+    if (act === "b") { const want = vals.filter((k) => SBT_ALL.includes(k)), last = Object.keys(s).filter((k) => (s[k] || []).length).pop();
+      for (const k of Object.keys(s)) if (!want.includes(k)) { delete s[k]; delete f[k]; }
+      for (const k of want) if (!s[k]) s[k] = last ? [...s[last]] : [];   // a new one starts with the hours of the last one, as on the site
+      await save(); return card(want.includes(cur) ? cur : "all"); }
+    if (act === "h") { const hs = vals.filter((h) => SBT_SLOTS.includes(h)).sort(); for (const k of on()) s[k] = [...hs]; await save(); return card(cur); }
+    if (act === "f") { const v = vals[0]; for (const k of on()) { if (v === "none") delete f[k]; else if (isH(v)) f[k] = v; } await save(); return card(cur); }
+    return botSay("Unknown button.");
+  }
+  return botSay("Unknown command.");
+}
+// the final times as lines for the event posts: [[time, "S12 S5", "nxs" | ""]] on the battle day
+async function sbtCal(stub, cal, now) { try { const t = stub && cal ? await stub.kvGet("sb-times") : null; if (!t || t.w !== sbtWeek(now)) return cal; const rows = [];
+    for (const [a, tag] of [["m", ""], ["x", "nxs"]]) { const by = new Map(); for (const k of Object.keys(t[a] || {}).filter((k) => SBT_ALL.includes(k)).sort(sbtOrd)) { const tm = t[a][k]; if (!by.has(tm)) by.set(tm, []); by.get(tm).push(k); } for (const [tm, list] of by) rows.push([tm, list.join(" "), tag]); }
+    if (rows.length) cal.sb = { day: new Date(sbtFri(now)).toISOString().slice(0, 10), rows: rows.sort((p, q) => (p[0] < q[0] ? -1 : p[0] > q[0] ? 1 : 0)) }; } catch (e) {} return cal; }
+
 async function evCal() { try { const c = JSON.parse(await getText("data/calendar.json")); if (!c || !Array.isArray(c.events)) return null; try { c.et = JSON.parse(await getText("data/event-times.json")); } catch (e) {} return c; } catch (e) { return null; } }
 async function evTick(env) {   // from the 10-minute timer
   if (!env.DISCORD_BOT_TOKEN || !env.TIMERS) return;
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), cfg = (await stub.kvGet("bot-cfg")) || {};
   if (!/^\d{15,21}$/.test(cfg.evCh || "")) return;
-  const cal = await evCal(); if (!cal) return;
+  const cal = await sbtCal(stub, await evCal(), Date.now()); if (!cal) return;
   const now = Date.now(), today = evIso(now); let st = (await stub.kvGet("bot-ev")) || {}, dirty = false;
   const say = async (content, components) => { try { const r = await pollApi(env, "POST", "/channels/" + cfg.evCh + "/messages", { content, allowed_mentions: { parse: [] }, ...(components ? { components } : {}) }); if (!r.ok && st.err !== r.status) { st.err = r.status; dirty = true; } if (r.ok && st.err) { delete st.err; dirty = true; } return r.ok; } catch (e) { return false; } };
   if (st.day !== today) { if (await say(evText(cal, 2, "en", now), [{ type: 1, components: [{ type: 2, style: 2, label: "⏱️ Set an event's times", custom_id: "ev:set" }] }])) { st = { day: today, sent: (st.sent || []).filter((k) => k >= evIso(now - 86400000)) }; dirty = true; } }
@@ -3360,12 +3452,12 @@ async function botEvents(it, d, env, stub, perms, du) {
     let cur = ""; try { cur = evShowTimes(JSON.parse(await getText("data/event-times.json", true)), k); } catch (e) {}
     return botModal("ev:tm:" + k, botCut(lab + ": times (UTC)", 45), [botInput("t", "Times, UTC — 19:00@3 = day 3 only", { max: 200, value: cur, hint: "13:00, 22:00   ·   13:00@1 NXS, 22:00@3 nxs" })]);
   }
-  if (it.type === 3) { const days = Math.max(1, Math.min(7, Math.round(+String(d.custom_id).split(":")[2]) || 2)), cal = await evCal(); return cal ? Response.json({ type: 4, data: { content: evText(cal, days, "en", Date.now()), allowed_mentions: { parse: [] } } }) : botSay("The calendar could not be read just now. Please try again in a few minutes."); }
+  if (it.type === 3) { const days = Math.max(1, Math.min(7, Math.round(+String(d.custom_id).split(":")[2]) || 2)), cal = await sbtCal(stub, await evCal(), Date.now()); return cal ? Response.json({ type: 4, data: { content: evText(cal, days, "en", Date.now()), allowed_mentions: { parse: [] } } }) : botSay("The calendar could not be read just now. Please try again in a few minutes."); }
   const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
   if (sub.name === "here" || sub.name === "off") { if (!admin) return botSay("Only an admin can choose where the daily event post goes.");
     const cfg = (await stub.kvGet("bot-cfg")) || {}; if (sub.name === "here") cfg.evCh = String(it.channel_id || ""); else delete cfg.evCh; await stub.kvSet("bot-cfg", cfg);
     return botSay(sub.name === "here" ? "✓ This channel now gets one event post a day (after the 00:00 UTC reset; the first one within 10 minutes) and a line about an hour before each set time. The bot must be able to see this channel and send messages here. /events off stops it." : "✓ The daily event post is off."); }
-  const days = Math.max(1, Math.min(7, Math.round(+o.days) || 2)), cal = await evCal();
+  const days = Math.max(1, Math.min(7, Math.round(+o.days) || 2)), cal = await sbtCal(stub, await evCal(), Date.now());
   if (!cal) return botSay("The calendar could not be read just now. Please try again in a few minutes.");
   return botSay(evText(cal, days, lang, Date.now()), { components: [{ type: 1, components: [{ type: 2, style: 2, label: "📣 Post in channel", custom_id: "ev:post:" + days }, { type: 2, style: 2, label: "⏱️ Set an event's times", custom_id: "ev:set" }] }] });
 }
@@ -3613,6 +3705,7 @@ const BOT_HELP = {
     "🔎 `/changes` — who upgraded what: today, 3 days or 7 days; by player name or by NAP alliance; `top:` 5, 10, 20 or everyone (default: the 5 biggest increases)",
     "🎯 `/blacklist show` · `find` · `add` · `note` · `remove` — the All Out blacklist",
     "👁 `/watch add` · `show` · `open` · `remove` — players of other alliances we keep an eye on, with why and what they did since. Also: right-click a message → Apps → *Add to the watchlist*",
+    "🏯 `/sanctuary show` · `time` · `clear` — Sanctuary Battle: what we signed up for, the hours, on Friday the final times; gives the text for the game (with the distance) and puts the times in the event posts. The same data as 🗂️ My workspace",
     "⏱️ `/rally` — who starts first and at which rally countdown the others start",
     "📒 `/march set` · `list` · `remove` · `clear` — saved march times (ours and theirs); `/rally` can pick from them",
     "💬 `/board list` · `open` · `new` · `delete` — the officers' board: read a topic, reply, edit your own messages, delete. Also: right-click a message → Apps → *Add to the board*",
@@ -3628,6 +3721,7 @@ const BOT_HELP = {
     "🔎 `/changes` — 誰升級了什麼：今天、3 天或 7 天；可以用名字找，也可以選 NAP 的聯盟；`top:` 可選前 5、10、20 名或全部（預設是增加最多的前 5 名）",
     "🎯 `/blacklist show`・`find`・`add`・`note`・`remove` — All Out 黑名單",
     "👁 `/watch add`・`show`・`open`・`remove` — 我們在觀察的其他聯盟玩家：為什麼列入、之後又做了什麼。也可以對訊息按右鍵 → 應用程式 → *Add to the watchlist*",
+    "🏯 `/sanctuary show`・`time`・`clear` — 遺跡爭奪：報名了哪些、報名時段、星期五的最終時間；會給出貼到遊戲的文字（含距離），時間也會出現在活動貼文裡。跟 🗂️ 我的工作區是同一份資料",
     "⏱️ `/rally` — 誰先開集結，其他人在集結倒數到幾分幾秒時開",
     "📒 `/march set`・`list`・`remove`・`clear` — 記住的行軍時間（我方和對方）；`/rally` 可以直接從裡面選人",
     "💬 `/board list`・`open`・`new`・`delete` — 幹部留言板：看主題、回覆、編輯自己的留言、刪除。也可以對訊息按右鍵 → 應用程式 → *Add to the board*",
@@ -4055,17 +4149,18 @@ function ksRows(sc, p) {   // one row per alliance for this phase. A Sanctuary h
   return (sc.order || []).map((t) => { const e = (sc.plan[t] || {})[p] || { s: [], k: [], c: [] }, b = (sc.plan[t] || {})[p - 1], held = b ? b.s.concat(b.k) : [];
     return { t, s: e.s, k: e.k, c: [...new Set(e.c.concat(held.filter((n) => !e.k.includes(n) && !e.s.includes(n))))], f: (sc.forts || {})[t] }; });
 }
-function ksText(sc, p) {   // the post: a code block, so the columns line up in Discord
-  const rows = ksRows(sc, p), col = (key, label) => { if (!rows.some((r) => r[key].length)) return null; const w = Math.max(...rows.map((r) => r[key].join("/").length)); return (r) => (r[key].length ? label + " " + r[key].join("/").padStart(w) : " ".repeat(label.length + 1 + w)); };
-  const cols = [col("s", "sign"), col("k", "keep"), col("c", "cxl")].filter(Boolean), tw = Math.max(...rows.map((r) => r.t.length)), anyF = rows.some((r) => r.f);
-  const used = new Set(rows.flatMap((r) => r.s.concat(r.k))), free = []; for (let i = 1; i <= KS_N; i++) if (!used.has(i)) free.push(i);
-  const lines = rows.map((r) => (r.t.padEnd(tw) + "  " + cols.map((c) => c(r)).join("  ") + (anyF && r.f ? "   Fort " + r.f : "")).trimEnd());
-  return "```\nList of Sanctuaries and Forts\nPhase " + p + "\n\n" + lines.join("\n") + (free.length ? "\n\nFFA: " + free.join(" & ") : "") + "\n```";
+function ksText(sc, p) {   // Sherry 2027-01-01: her own form ("NXS - sign 9, keep 12, cxl 11   F - 2"), short enough for the game chat; a code block, so the F column lines up in Discord
+  const rows = ksRows(sc, p), used = new Set(rows.flatMap((r) => r.s.concat(r.k))), free = []; for (let i = 1; i <= KS_N; i++) if (!used.has(i)) free.push(i);
+  const body = rows.map((r) => r.t + " - " + (p === 1 || (!r.k.length && !r.c.length) ? r.s.join("/") : [r.s.length ? "sign " + r.s.join("/") : "", r.k.length ? "keep " + r.k.join("/") : "", r.c.length ? "cxl " + r.c.join("/") : ""].filter(Boolean).join(", "))), w = Math.max(...body.map((x) => x.length));
+  return "```\nList of Sanctuaries and Forts\n*Phase " + p + "\n\n" + rows.map((r, i) => (r.f ? body[i].padEnd(w) + "   F - " + r.f : body[i])).join("\n") + (p > 2 && free.length ? "\n\nFFA : " + free.join(" & ") : "") + "\n```";
 }
+// The plan Sherry gave on 2027-01-01 (8 phases; it is posted to the whole kingdom in the game). It is there from the start; /sanctuary paste replaces it.
+const KS_SEED = "NXS\nP1: +12\nP2: +5, keep 12\nP3: +10, keep 12, cancel 5\nP4: +9, keep 12, cancel 10\nP5: +11, keep 12\nP6: +9, keep 12, cancel 11\nP7: +10, keep 9, cancel 12\nP8: +7, keep 10, cancel 9\n\nNRD\nP1: +4\nP2: +1, keep 4\nP3: +2, keep 1\nP4: +7, keep 1\nP5: +8, keep 7, cancel 1\nP6: +1, keep 8, cancel 7\nP7: +2, keep 1, cancel 8\nP8: +3, keep 2, cancel 1\n\nRED\nP1: +8\nP2: +9, keep 8\nP3: +6, keep 8, cancel 9\nP4: +3, keep 6, cancel 8\nP5: +4, keep 3, cancel 6\nP6: +5, keep 4\nP7: +6, keep 5\nP8: +11, keep 6\n\nESA\nP1: +11\nP2: +10, keep 11\nP3: +9, keep 11, cancel 10\nP4: +10, keep 11, cancel 9\nP5: +1, keep 10, cancel 11\nP6: +11, keep 10, cancel 1\nP7: +12, keep 11, cancel 10\nP8: +1, keep 12, cancel 11\n\nIDN\nP1: +7\nP2: +3, keep 7\nP3: +5, keep 7\nP4: +8, keep 5, cancel 7\nP5: +6, keep 5, cancel 8\nP6: +7, keep 6, cancel 5\nP7: +8, keep 7, cancel 6\nP8: +9, keep 8, cancel 7\n\nForts: NXS 2, NRD 4, RED 3, ESA 1";
+const ksGet = async (stub) => { const sc = await stub.kvGet("kd-sanc"); if (sc && sc.plan) return sc; const pr = ksParse(KS_SEED); return { order: pr.order, plan: pr.plan, forts: pr.forts, n: pr.n, by: { name: "Sparrow" }, at: Date.UTC(2027, 0, 1), run: null, seed: 1 }; };
 const ksRun = (sc) => (sc.run ? "📅 Phase " + sc.run.p + " is posted " + kdDayMin(sc.run.at) + " UTC (<t:" + Math.floor(sc.run.at / 1000) + ":R>) in <#" + sc.run.ch + ">" + (sc.run.all ? " with @everyone" : "") + ", then the next phase every 7 days, up to phase " + sc.n + "." + (sc.run.err ? " ⚠️ last try: " + sc.run.err : "") : "📅 No weekly post is set (`/sanctuary schedule`).");
 async function ksTick(env) {   // the 10-minute timer: post the phase that is due, then move on one phase and one week
   if (!env.KINGDOM_BOT_TOKEN || !env.TIMERS) return;
-  const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), sc = await stub.kvGet("kd-sanc"), now = Date.now(); if (!sc || !sc.run || sc.run.at > now) return;
+  const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), sc = await stub.kvGet("kd-sanc"), now = Date.now(); if (!sc || !sc.run || sc.run.at > now) return;   // (a schedule is always saved together with the plan)
   const r = sc.run, err = await kaPost(env, { ch: r.ch, all: r.all, text: ksText(sc, r.p) });
   if (err && now - r.at < 6 * 3600000) { await stub.kvSet("kd-sanc", { ...sc, run: { ...r, err } }); return; }   // failed: tried again for 6 hours, then this week is skipped
   await stub.kvSet("kd-sanc", { ...sc, run: r.p + 1 > sc.n ? null : { ...r, p: r.p + 1, at: r.at + 7 * 86400000, err: err ? "phase " + r.p + " was not posted (" + err + ")" : "" } });
@@ -4073,7 +4168,7 @@ async function ksTick(env) {   // the 10-minute timer: post the phase that is du
 async function kdSanc(it, d, env, ctx, stub, perms, du, cfg, lvl) {
   const cid = String(d.custom_id || ""), sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
   if (lvl === "none") return botSay(cfg.g ? "This is for the kingdom's NAP team (their role, in the kingdom server). Nothing was done." : "The kingdom space is not set up yet (an admin runs `/kingdom setup`). Nothing was done.");
-  const who = botCut((it.member && it.member.nick) || du.global_name || du.username || "?", 40), sc = (await stub.kvGet("kd-sanc")) || null, now = Date.now(), none = "No Sanctuary plan is saved yet: `/sanctuary paste` takes it. Nothing was done.";
+  const who = botCut((it.member && it.member.nick) || du.global_name || du.username || "?", 40), sc = await ksGet(stub), now = Date.now(), none = "No Sanctuary plan is saved yet: `/sanctuary paste` takes it. Nothing was done.";
   if (it.type === 2) {
     if (sub.name === "paste") return botModal("ksp:0", "Sanctuary plan, all phases", [botInput("text", "Tag on its own line, then P1: +12, keep 5, cancel 3", { long: true, max: 4000, value: sc ? ksDump(sc).slice(0, 4000) : "" })]);
     if (!sc) return botSay(none);
@@ -4084,7 +4179,7 @@ async function kdSanc(it, d, env, ctx, stub, perms, du, cfg, lvl) {
       if (!at) return botSay("Write the time as `2027-01-05 00:00` (UTC). Nothing was set.");
       if (at < now - 60000) return botSay("That time is already over (now it is " + kdDayMin(now) + " UTC). Nothing was set.");
       if (!/^\d{15,21}$/.test(ch)) return botSay("Choose the channel it goes to. Nothing was set.");
-      const next = { ...sc, run: { ch, all: o.everyone === false ? 0 : 1, p, at, err: "", by: who } }; await stub.kvSet("kd-sanc", next);
+      const next = { ...sc, seed: undefined, run: { ch, all: o.everyone === false ? 0 : 1, p, at, err: "", by: who } }; await stub.kvSet("kd-sanc", next);
       return botSay("✓ " + ksRun(next) + "\nThe bot must be able to see that channel, send messages there" + (next.run.all ? " and mention @everyone" : "") + ". `/sanctuary stop` ends it. This is what goes out first:\n" + ksText(next, p)); }
     if (sub.name === "stop") { if (!sc.run) return botSay("No weekly post is set. Nothing was changed."); await stub.kvSet("kd-sanc", { ...sc, run: null }); return botSay("✓ The weekly post is stopped. The plan itself is kept."); }
   }
