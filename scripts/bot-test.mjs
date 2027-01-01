@@ -165,7 +165,24 @@ r = await send(rcmd(ADMIN, { march1: "soon", march2: "42" })); ok(/could not be 
 r = await send(rcmd(ADMIN, { march1: "42" })); ok(/at least two march times/.test(text(r)), "rally: one march alone needs the enemy's", r);
 // 📋 board to-dos
 r = await send({ type: 2, ...who(STRANGER), data: { type: 1, name: "todo" } }); ok(/needs access to 💬 Board/.test(text(r)), "todo: not without the 💬 Board right", r);
-r = await send({ type: 2, ...who(ADMIN), data: { type: 1, name: "todo" } }); ok(r.j.type === 4 && r.j.data.flags === 64 && /Your tasks on the board\*\* \(0\)\n• nothing is waiting for you/.test(text(r)) && r.j.data.components.length === 0, "todo: an empty list says so", r);
+r = await send({ type: 2, ...who(ADMIN), data: { type: 1, name: "todo" } }); ok(r.j.type === 4 && r.j.data.flags === 64 && /Your tasks on the board\*\* \(0\)\n• nothing is waiting for you/.test(text(r)) && /My to-dos\*\* \(0\)\n• none/.test(text(r)) && r.j.data.components.length === 1 && r.j.data.components[0].components[0].custom_id === "tdp:add:0", "todo: an empty list says so, with the ➕ button", r);
+// 📝 my own to-dos: add, tick, edit, delete — the dated notes of the asker's own workspace page
+{ const td = (o) => ({ type: 2, ...who(ADMIN), data: { type: 1, name: "todo", options: Object.entries(o || {}).map(([name, value]) => ({ name, value })) } }), ids = (r) => r.j.data.components[0].components[0].options.map((x) => x.value);
+  r = await send(td({ add: "  Check the   Sanctuary times " })); ok(/✓ Added to your to-dos\.\n\n📝 \*\*My to-dos\*\* \(1\)\n• Check the Sanctuary times\n/.test(text(r)) && r.j.data.flags === 64 && r.j.data.components[0].components[0].custom_id === "tdp:tick" && r.j.data.components[1].components[0].custom_id === "tdp:pick", "todo add: a to-do of my own, shown only to me, with lists to tick and to edit", r);
+  r = await send(td({ add: "   " })); ok(/was empty/.test(text(r)), "todo add: empty text is refused", r);
+  r = await send(press(ADMIN, "tdp:add:0")); ok(r.j.type === 9 && r.j.data.custom_id === "tdpn:0", "➕ Add a to-do: a form", r);
+  r = await send(form(ADMIN, "tdpn:0", { text: "Second one" }, { components: [{}] })); ok(r.j.type === 7 && /My to-dos\*\* \(2\)/.test(text(r)) && /• Second one/.test(text(r)), "… saved, the list is shown again in place", r);
+  const [a1, a2] = ids(r);
+  r = await send(press(ADMIN, "tdp:pick", [a2])); ok(r.j.type === 7 && /📝 Second one/.test(text(r)) && r.j.data.components[0].components.map((x) => x.custom_id.split(":")[1]).join() === "ed,ok,rm,back", "pick one: Edit, Done, Delete, Back", r);
+  r = await send(press(ADMIN, "tdp:ed:" + a2)); ok(r.j.type === 9 && r.j.data.components[0].components[0].value === "Second one", "edit: the form has the text", r);
+  r = await send(form(ADMIN, "tdpe:" + a2, { text: "Second one, changed" }, { components: [{}] })); ok(/✓ Saved\./.test(text(r)) && /• Second one, changed/.test(text(r)), "… the text is changed", r);
+  r = await send(press(ADMIN, "tdp:tick", [a1])); ok(/✓ Done: Check the Sanctuary times/.test(text(r)) && /My to-dos\*\* \(1\)/.test(text(r)) && !/• Check the Sanctuary/.test(text(r)), "tick: done, it leaves the list", r);
+  r = await send(press(ADMIN, "tdp:tick", [a1])); ok(/not there any more/.test(text(r)), "ticking it again does nothing", r);
+  r = await send({ type: 4, ...who(ADMIN), data: { type: 1, name: "todo", options: [{ name: "remove", value: "sec", focused: true }] } }); ok(r.j.type === 8 && r.j.data.choices.length === 1 && r.j.data.choices[0].value === "#" + a2, "todo remove: suggestions from my own to-dos", r);
+  r = await send(td({ remove: "#" + a2 })); ok(/Delete the to-do “Second one, changed”\?/.test(text(r)) && r.j.data.components[0].components[0].custom_id === "tdp:rmy:" + a2, "todo remove as a command: asks first", r);
+  r = await send(press(ADMIN, "tdp:back:0")); ok(/My to-dos\*\* \(1\)/.test(text(r)), "… Keep goes back to the list", r);
+  r = await send(press(ADMIN, "tdp:rm:" + a2)); r = await send(press(ADMIN, "tdp:rmy:" + a2)); ok(/✓ Deleted: Second one, changed/.test(text(r)) && /My to-dos\*\* \(0\)/.test(text(r)), "delete as a button", r);
+}
 // 📍 who is where: on made-up plans
 { const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), cut = (a, b) => src.slice(src.indexOf(a), src.indexOf(b));
   const whText = new Function("botCut", cut("function whText", "async function botWhere") + "; return whText;")((x, n) => (String(x).length > n ? String(x).slice(0, n - 1) + "…" : String(x)));

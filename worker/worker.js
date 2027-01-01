@@ -2758,7 +2758,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2027-01-01p";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2027-01-01q";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
@@ -2892,7 +2892,8 @@ const BOT_COMMANDS = [
     { type: 1, name: "remove", description: "Remove a saved march time", options: [
       { type: 3, name: "name", description: "Rally captain", required: true, max_length: 30, autocomplete: true }, { type: 3, name: "target", description: "Only this target (empty: all of that person's)", max_length: 24, autocomplete: true },
       { type: 3, name: "side", description: "Ours or theirs (default: ours)", choices: [{ name: "Ours", value: "ours" }, { name: "Theirs", value: "theirs" }] }] }] },
-  { name: "todo", description: "What waits for you on the board: tasks, mentions, open To decide lines", contexts: [0], integration_types: [0] },
+  { name: "todo", description: "My to-dos, my events, and what waits for me on the board", contexts: [0], integration_types: [0], options: [
+    { type: 3, name: "add", description: "Add a to-do of my own", max_length: 300 }, { type: 3, name: "remove", description: "Delete one of my to-dos (asks first)", autocomplete: true, max_length: 100 }] },
   { name: "blacklist", description: "All Out blacklist: look up, add, remove, note what they did", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "show", description: "The whole list with positions" },
     { type: 1, name: "find", description: "One player on the list", options: [{ type: 3, name: "player", description: "Part of the name, the ID, or a word of the note", required: true, max_length: 60 }] },
@@ -2911,7 +2912,7 @@ const BOT_COMMANDS = [
   { name: "events", description: "Game events: what is on, which day, what time (UTC)", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "show", description: "Today and the next days", options: [{ type: 4, name: "days", description: "How many days (default 2: today and tomorrow)", min_value: 1, max_value: 7 }] },
     { type: 1, name: "time", description: "Set an event's times (UTC) — the site follows" },
-    { type: 1, name: "here", description: "Admins: post the events in this channel every day, and a line before each set time" },
+    { type: 1, name: "here", description: "Admins: post the events in this channel every day, and a line before each set time", options: [{ type: 5, name: "everyone", description: "Start the daily post with @everyone (default: yes)" }] },
     { type: 1, name: "off", description: "Admins: stop the daily event post" }] },
 ];
 const botHex = (h) => new Uint8Array((String(h).match(/../g) || []).map((b) => parseInt(b, 16)));
@@ -3073,7 +3074,7 @@ async function botRoute(req, env, ctx) {
   if (d.name === "rally") { try { return await botRally(it, d, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server."); } }   // ⏱️ rally timing
   if (d.name === "help") return botHelp(it, d, perms, du);   // 🤖 what it can do
   if (d.name === "march" || /^mc\|/.test(String(d.custom_id || ""))) { try { return await botMarch(it, d, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 📒 shared march times
-  if (d.name === "todo" || String(d.custom_id || "") === "td:done") { try { return await botTodo(it, d, stub, perms, du, env); } catch (e) { return botSay("Something went wrong on the server. Nothing was changed."); } }   // 📋 board to-dos
+  if (d.name === "todo" || /^td(p|pn|pe)?:/.test(String(d.custom_id || ""))) { try { return await botTodo(it, d, stub, perms, du, env); } catch (e) { return botSay("Something went wrong on the server. Nothing was changed."); } }   // 📋 board to-dos
   if (d.name === "blacklist") { try { return await botBlacklist(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was changed."); } }   // 🎯 blacklist
   if (d.name === "player" || /^pl:/.test(String(d.custom_id || ""))) { try { return await botPlayer(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 🪪 player
   if (d.name === "changes") { try { return await botChanges(it, d, env, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 🔎 changes
@@ -3582,8 +3583,9 @@ async function evTick(env) {   // from the 10-minute timer
   if (!/^\d{15,21}$/.test(cfg.evCh || "")) return;
   const cal = await sbtCal(stub, await evCal(), Date.now()); if (!cal) return;
   const now = Date.now(), today = evIso(now); let st = (await stub.kvGet("bot-ev")) || {}, dirty = false;
-  const say = async (content, components) => { try { const r = await pollApi(env, "POST", "/channels/" + cfg.evCh + "/messages", { content, allowed_mentions: { parse: [] }, ...(components ? { components } : {}) }); if (!r.ok && st.err !== r.status) { st.err = r.status; dirty = true; } if (r.ok && st.err) { delete st.err; dirty = true; } return r.ok; } catch (e) { return false; } };
-  if (st.day !== today) { if (await say(evText(cal, 2, "en", now), [{ type: 1, components: [{ type: 2, style: 2, label: "⏱️ Set an event's times", custom_id: "ev:set" }] }])) { st = { day: today, sent: (st.sent || []).filter((k) => k >= evIso(now - 86400000)) }; dirty = true; } }
+  const say = async (content, components, all) => { try { const r = await pollApi(env, "POST", "/channels/" + cfg.evCh + "/messages", { content: all ? "@everyone\n" + content : content, allowed_mentions: { parse: all ? ["everyone"] : [] }, ...(components ? { components } : {}) }); if (!r.ok && st.err !== r.status) { st.err = r.status; dirty = true; } if (r.ok && st.err) { delete st.err; dirty = true; } return r.ok; } catch (e) { return false; } };
+  // Sherry 2027-01-01: "每天活動要記得@大家" — the daily post starts with @everyone (not the lines before each time); /events here everyone:False switches it off
+  if (st.day !== today) { if (await say(evText(cal, 2, "en", now), [{ type: 1, components: [{ type: 2, style: 2, label: "⏱️ Set an event's times", custom_id: "ev:set" }] }], cfg.evAll !== false)) { st = { day: today, sent: (st.sent || []).filter((k) => k >= evIso(now - 86400000)) }; dirty = true; } }
   if (st.day === today) for (const g of evSoon(cal, now)) { if ((st.sent || []).includes(g.key)) continue;
     if (await say("⏰ **" + g.time + " UTC** (<t:" + Math.floor(g.at / 1000) + ":R>) — " + g.names.join(", "))) { st.sent = (st.sent || []).concat(g.key); dirty = true; } }
   if (dirty) await stub.kvSet("bot-ev", st);
@@ -3609,8 +3611,8 @@ async function botEvents(it, d, env, stub, perms, du) {
   if (it.type === 3) { const days = Math.max(1, Math.min(7, Math.round(+String(d.custom_id).split(":")[2]) || 2)), cal = await sbtCal(stub, await evCal(), Date.now()); return cal ? Response.json({ type: 4, data: { content: evText(cal, days, "en", Date.now()), allowed_mentions: { parse: [] } } }) : botSay("The calendar could not be read just now. Please try again in a few minutes."); }
   const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
   if (sub.name === "here" || sub.name === "off") { if (!admin) return botSay("Only an admin can choose where the daily event post goes.");
-    const cfg = (await stub.kvGet("bot-cfg")) || {}; if (sub.name === "here") cfg.evCh = String(it.channel_id || ""); else delete cfg.evCh; await stub.kvSet("bot-cfg", cfg);
-    return botSay(sub.name === "here" ? "✓ This channel now gets one event post a day (after the 00:00 UTC reset; the first one within 10 minutes) and a line about an hour before each set time. The bot must be able to see this channel and send messages here. /events off stops it." : "✓ The daily event post is off."); }
+    const cfg = (await stub.kvGet("bot-cfg")) || {}; if (sub.name === "here") { cfg.evCh = String(it.channel_id || ""); cfg.evAll = o.everyone !== false; } else delete cfg.evCh; await stub.kvSet("bot-cfg", cfg);
+    return botSay(sub.name === "here" ? "✓ This channel now gets one event post a day (after the 00:00 UTC reset; the first one within 10 minutes)" + (cfg.evAll ? ", starting with @everyone," : "") + " and a line about an hour before each set time. The bot must be able to see this channel and send messages here" + (cfg.evAll ? ", and mention @everyone (without that right the post still comes, but nobody is pinged)" : "") + ". /events off stops it." : "✓ The daily event post is off."); }
   const days = Math.max(1, Math.min(7, Math.round(+o.days) || 2)), cal = await sbtCal(stub, await evCal(), Date.now());
   if (!cal) return botSay("The calendar could not be read just now. Please try again in a few minutes.");
   return botSay(evText(cal, days, lang, Date.now()), { components: [{ type: 1, components: [{ type: 2, style: 2, label: "📣 Post in channel", custom_id: "ev:post:" + days }, { type: 2, style: 2, label: "⏱️ Set an event's times", custom_id: "ev:set" }] }] });
@@ -3758,7 +3760,32 @@ function tdEvents(cal, evs, mine, lang, now) {
 async function botTodo(it, d, stub, perms, du, env) {
   const lvl = pollMay(perms, du.id); if (lvl === "none") return botSay("This needs access to 💬 Board on the 👥 officer table. Nothing was shown.");
   const uid = String(du.id), lang = EV_LANGS[it.locale] || "en", pk = (x) => String((x && (x[lang] || x.en || x.orig || Object.values(x)[0])) || "").replace(/\s+/g, " ").trim();
-  if (it.type === 3) { const pid = String((d.values || [])[0] || ""); if (!/^[\w-]{1,60}$/.test(pid)) return botSay("That task could not be found."); const tasks = await stub.boardTasks(uid); if (!tasks.some((x) => x.id === pid)) return botSay("That task is not waiting for you any more."); await stub.boardDone(pid, uid, true); }
+  // 📝 My to-dos (Sherry 2027-01-01: "個人代辦" — add, tick, edit, delete). They are the dated 📝 notes of the asker's own 🗂️ workspace page (items of kind "once"
+  // with a date, no event, not a copy-note), so the site's Today card shows the same ones. Only the asker ever sees them; nothing else of the page is read.
+  const cid = String(d.custom_id || ""), now = Date.now(), today = new Date(now).toISOString().slice(0, 10), ws = (await stub.kvGet("ws:" + uid)) || null, isMine = (x) => x && x.k === "once" && !x.ev && !x.cp && !x.done && x.date;
+  const mine = () => ((ws && ws.items) || []).filter(isMine), wsSave = async (w) => { w.rev = (+w.rev || 0) + 1; w.at = now; await stub.kvSet("ws:" + uid, w); const idx = (await stub.kvGet("ws-index")) || {}; if (!idx[uid]) { idx[uid] = now; await stub.kvSet("ws-index", idx); } };
+  const clean = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, 300), one = (id) => mine().find((x) => x.id === id), opt = Object.fromEntries((d.options || []).map((x) => [x.name, x.value]));
+  const addOne = async (text) => { const w = ws || wsClean({}); if ((w.items || []).length >= 300) return "Your workspace page is full (300 items). Nothing was added."; w.items = (w.items || []).concat([{ id: "d" + now.toString(36) + Math.floor(Math.random() * 1296).toString(36), k: "once", text, date: today }]); await wsSave(w); if (!ws) Object.assign(d, { _ws: w }); return ""; };
+  let note = "";
+  if (it.type === 4) { const q = String(opt.remove || "").toLowerCase(); return Response.json({ type: 8, data: { choices: mine().filter((x) => !q || x.text.toLowerCase().includes(q)).slice(0, 25).map((x) => ({ name: botCut(x.text, 100), value: "#" + x.id })) } }); }
+  if (it.type === 2 && opt.add != null) { const text = clean(opt.add); if (!text) return botSay("The to-do was empty. Nothing was added."); const err = await addOne(text); if (err) return botSay(err); note = "✓ Added to your to-dos."; }
+  if (it.type === 2 && opt.remove != null) { const q = String(opt.remove).trim(), m = /^#([\w-]{1,24})$/.exec(q), x = (m && one(m[1])) || mine().find((v) => v.text.toLowerCase().includes(q.toLowerCase()));
+    return x ? botSay("Delete the to-do “" + botCut(x.text, 200) + "”?", { components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, delete", custom_id: "tdp:rmy:" + x.id }, { type: 2, style: 2, label: "Keep", custom_id: "tdp:back:0" }] }] }) : botSay("No to-do matches: pick it from the suggestions. Nothing was deleted."); }
+  if (it.type === 3 && cid.startsWith("tdp:")) { const [, act, id0] = cid.split(":"), id = act === "tick" || act === "pick" ? String((d.values || [])[0] || "") : id0, x = one(id);
+    if (act === "add") return botModal("tdpn:0", "New to-do", [botInput("text", "What to do", { max: 300 })]);
+    if (act !== "back" && !x) return botSay("That to-do is not there any more (ticked or deleted).");
+    if (act === "pick") return Response.json({ type: 7, data: { content: "📝 " + botCut(x.text, 300) + "\n-# since " + x.date, flags: 64, allowed_mentions: { parse: [] }, components: [{ type: 1, components: [{ type: 2, style: 2, label: "✏️ Edit", custom_id: "tdp:ed:" + x.id }, { type: 2, style: 3, label: "✅ Done", custom_id: "tdp:ok:" + x.id }, { type: 2, style: 4, label: "🗑 Delete", custom_id: "tdp:rm:" + x.id }, { type: 2, style: 2, label: "← Back", custom_id: "tdp:back:0" }] }] } });
+    if (act === "ed") return botModal("tdpe:" + x.id, "Edit the to-do", [botInput("text", "What to do", { max: 300, value: x.text })]);
+    if (act === "rm") return Response.json({ type: 7, data: { content: "Delete the to-do “" + botCut(x.text, 200) + "”?", flags: 64, allowed_mentions: { parse: [] }, components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, delete", custom_id: "tdp:rmy:" + x.id }, { type: 2, style: 2, label: "Keep", custom_id: "tdp:back:0" }] }] } });
+    if (act === "tick" || act === "ok") { x.done = true; await wsSave(ws); note = "✓ Done: " + botCut(x.text, 80); }
+    if (act === "rmy") { ws.items = ws.items.filter((v) => v.id !== x.id); await wsSave(ws); note = "✓ Deleted: " + botCut(x.text, 80); }
+  }
+  if (it.type === 5) { const f = {}; for (const row of d.components || []) for (const c of row.components || (row.component ? [row.component] : [])) f[c.custom_id] = String(c.value == null ? "" : c.value); const text = clean(f.text);
+    if (!text) return botSay("The to-do was empty. Nothing was saved.");
+    if (cid.startsWith("tdpe:")) { const x = one(cid.slice(5)); if (!x) return botSay("That to-do is not there any more. Your text:\n" + text); x.text = text; await wsSave(ws); note = "✓ Saved."; }
+    else { const err = await addOne(text); if (err) return botSay(err + "\nYour text:\n" + text); note = "✓ Added to your to-dos."; } }
+  const wsNow = ws || d._ws || null, todo = ((wsNow && wsNow.items) || []).filter(isMine);
+  if (it.type === 3 && cid === "td:done") { const pid = String((d.values || [])[0] || ""); if (!/^[\w-]{1,60}$/.test(pid)) return botSay("That task could not be found."); const tasks = await stub.boardTasks(uid); if (!tasks.some((x) => x.id === pid)) return botSay("That task is not waiting for you any more."); await stub.boardDone(pid, uid, true); }
   const tasks = await stub.boardTasks(uid), ments = await stub.boardMentions(uid), open = (await stub.boardList()).filter((t) => Array.isArray(t.ck) && t.ck[1] > t.ck[0]);
   const L = ["📋 **Your tasks on the board** (" + tasks.length + ")"].concat(tasks.slice(0, 8).map((x) => "• " + botCut(pk(x.txt), 150) + " — *" + botCut(pk(x.title), 50) + "*, from " + ((x.by && x.by.name) || "?") + " · [open](<" + TODO_URL + x.tid + "&p=" + x.id + ">)"));
   if (tasks.length > 8) L.push("… and " + (tasks.length - 8) + " more"); if (!tasks.length) L.push("• nothing is waiting for you");
@@ -3768,9 +3795,13 @@ async function botTodo(it, d, stub, perms, du, env) {
       const mineNow = cal ? tdEvents(cal, evs, own, lang, Date.now()) : [];
       L.unshift("🎯 **My events** (" + mineNow.length + ")", ...(mineNow.length ? mineNow.slice(0, 6) : ["• none of your events is on today or starts in the next 2 days"]), ""); }
   } catch (e) {}
+  L.unshift("📝 **My to-dos** (" + todo.length + ")", ...(todo.length ? todo.slice(0, 12).map((x) => "• " + botCut(x.text, 160) + (x.date < today ? " — *since " + x.date.slice(5) + "*" : "")) : ["• none — add one with the ➕ button, or `/todo add:`"]), ...(todo.length > 12 ? ["… and " + (todo.length - 12) + " more"] : []), "");
+  if (note) L.unshift(note, "");
   if (open.length) { L.push("", "☑️ **Topics with open “To decide” lines** (" + open.length + ")"); open.slice(0, 8).forEach((t) => L.push("• " + botCut(pk(t.title), 70) + " — " + t.ck[0] + "/" + t.ck[1] + " · [open](<" + TODO_URL + t.id + ">)")); if (open.length > 8) L.push("… and " + (open.length - 8) + " more"); }
-  const data = { content: botCut(L.join("\n"), 1990), flags: 64, allowed_mentions: { parse: [] }, components: tasks.length ? [{ type: 1, components: [{ type: 3, custom_id: "td:done", placeholder: "✅ Tick a task as done…", options: tasks.slice(0, 25).map((x) => ({ label: botCut(pk(x.txt) || "(no text)", 100), value: x.id })) }] }] : [] };
-  return Response.json({ type: it.type === 3 ? 7 : 4, data });
+  const tdOpts = todo.slice(0, 25).map((x) => ({ label: botCut(x.text, 100), value: x.id }));
+  const data = { content: botCut(L.join("\n"), 1990), flags: 64, allowed_mentions: { parse: [] }, components: (todo.length ? [{ type: 1, components: [{ type: 3, custom_id: "tdp:tick", placeholder: "✅ Tick one of my to-dos as done…", options: tdOpts }] }, { type: 1, components: [{ type: 3, custom_id: "tdp:pick", placeholder: "✏️ Edit or delete one of my to-dos…", options: tdOpts }] }] : [])
+    .concat(tasks.length ? [{ type: 1, components: [{ type: 3, custom_id: "td:done", placeholder: "✅ Tick a board task as done…", options: tasks.slice(0, 25).map((x) => ({ label: botCut(pk(x.txt) || "(no text)", 100), value: x.id })) }] }] : [], [{ type: 1, components: [{ type: 2, style: 1, label: "➕ Add a to-do", custom_id: "tdp:add:0" }] }]) };
+  return Response.json({ type: it.type === 3 || (it.type === 5 && it.message) ? 7 : 4, data });
 }
 /* 📍 /where (Sherry 2026-12-31: "who is where — an extra") — every place a member has in the battle tables of the shared 📊 Roster plans (NXS and nxs):
    plan, stage, building, and whether as attacker, defender or joiner (the plan's own column names). Who may: the 📊 Roster column of the 👥 table. */
@@ -3865,7 +3896,7 @@ const BOT_HELP = {
     "⏱️ `/rally` — who starts first and at which rally countdown the others start",
     "📒 `/march set` · `list` · `remove` · `clear` — saved march times (ours and theirs); `/rally` can pick from them",
     "💬 `/board list` · `open` · `new` · `delete` — the officers' board: read a topic, reply, edit your own messages, delete. Also: right-click a message → Apps → *Add to the board*",
-    "📋 `/todo` — your own events (today and the next 2 days, with their officer to-dos), your board tasks, mentions and open “To decide” lines",
+    "📋 `/todo` — your own to-dos (add with ➕ or `add:`, tick, edit, delete — the same ones as the dated notes in 🗂️ My workspace), your events (today and the next 2 days), your board tasks, mentions and open “To decide” lines",
     "", "Admins: `/poll here`, `/events here`, `/events off`",
     "Answers are shown only to you unless you post them. Every command follows your rights on the 👥 officer table. Changes to the blacklist and to event times reach the site in about 2–3 minutes."],
   zh: ["🤖 **NXS 機器人能做的事**",
@@ -3883,7 +3914,7 @@ const BOT_HELP = {
     "⏱️ `/rally` — 誰先開集結，其他人在集結倒數到幾分幾秒時開",
     "📒 `/march set`・`list`・`remove`・`clear` — 記住的行軍時間（我方和對方）；`/rally` 可以直接從裡面選人",
     "💬 `/board list`・`open`・`new`・`delete` — 幹部留言板：看主題、回覆、編輯自己的留言、刪除。也可以對訊息按右鍵 → 應用程式 → *Add to the board*",
-    "📋 `/todo` — 你負責的活動（今天和接下來 2 天，含幹部待辦）、留言板上你的任務、提到你的訊息、還沒決定的事項",
+    "📋 `/todo` — 你自己的待辦（用 ➕ 或 `add:` 新增，可以打勾、修改、刪除；跟 🗂️ 我的工作區裡有日期的筆記是同一批）、你負責的活動（今天和接下來 2 天）、留言板上你的任務、提到你的訊息、還沒決定的事項",
     "", "管理員：`/poll here`、`/events here`、`/events off`",
     "回覆預設只有自己看得到，按了貼到頻道才會公開。每個指令都照你在 👥 幹部表上的權限。黑名單和活動時間的更動，大約 2 到 3 分鐘後網站才會跟上。"],
 };
