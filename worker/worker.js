@@ -93,7 +93,7 @@ async function handle(req, env, ctx) {
     if (path === "/outposts-live") {   // 🎮 who holds each Outpost (alliances only, same shape as data/outposts-live.json); no login: the repo file is public too
       const v = await env.LIMITS.get("op-live"); return new Response(v || "{}", { headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" } });
     }
-    if (path.startsWith("/auth/") || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/ssres" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws" || path === "/kvkadm" || path === "/cases" || path === "/polls" || path === "/rtbook") return authRoute(req, env, path, ctx);   // 🔑 officer login with Discord
+    if (path.startsWith("/auth/") || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/ssres" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws" || path === "/kvkadm" || path === "/cases" || path === "/polls" || path === "/rtbook" || path === "/obs") return authRoute(req, env, path, ctx);   // 🔑 officer login with Discord
     if (path === "/push/save" || path === "/push/test") {
       if (req.method !== "POST" || req.headers.get("Origin") !== SITE_ORIGIN) return json({ error: "forbidden" }, 403);
       return pushRoute(req, env, path);
@@ -561,6 +561,7 @@ NEWER TOOLS (officers)
 [move] - 🐝 Hive → 🤝 Shared Bear Trap box (2026-11-17), under the BT1 / BT2 / BT3 lists of the move table (shown once a plan is loaded): the trap both alliances use is BT3 for NXS and BT1 for nxs, so this one box lists everyone ticked for it — the NXS members ticked BT3 and the nxs members ticked BT1, each side by Power — with 📋 Copy for the whole list. The ticks themselves are still made in each alliance's own table.
 [move] - 🐝 Hive map (2026-11-17): the OTHER alliance is drawn faintly behind the one you are planning — white dashed squares for its cities, banners, HQ and Bear Traps (labelled "nxs BT1", "NXS HQ" …), its plan when it has one, otherwise where its cities are now (The yellow "Y 704" border line was removed on 2026-11-24: nxs now sits north of NXS, so that line no longer exists.) It is only for looking: nothing of the other alliance can be tapped or changed from this view; switch NXS | nxs to plan the other one.
 [move] - 🚚 Move → "📍 Where everyone is now" (2026-11-11): NEW OR LEFT MEMBERS: 📍 only looks up the members on the roster, so when someone joined or left, press "🔄 Update roster now" (same card, the full roster job, about 5 minutes) first, then 📍. ① open the MightPulse map and press Update Map ② 📍 Update positions — the Worker looks up only castle positions of every roster member in batch calls (not the whole roster). It can take up to about a minute (2026-11-18): the data source allows 60 players a minute, so the first half comes at once and the page waits for the next minute before asking for the rest, showing "50 / 98 read — the rest in N s" meanwhile (keep the page open). A member who still cannot be read keeps the position from last time, and the card says how many; the newest positions are also used by 🐝 Hive and the public 📍 Where's my spot? page. Logged-in officers see the same two buttons (map + positions) under the map on the public page; the stats site's name is never shown there. ③ check the changes ④ ✅ Use these positions. (Old text, outdated:) [move] - 🚚 Move → "📍 Positions from the roster" (從名單更新座標, the card at the top of the Move page): every member's castle X:Y comes with the roster (MightPulse, updated 4 times a day at 02:10, 08:10, 14:10, 20:10 UTC — the same data as 🕵️ Watch). MightPulse only knows new positions after someone presses "Update Map" on its map (https://mightpulse.com/map?kid=2189). After members move (a "members move" step that is the current ▶ step reminds you): open the MightPulse map, press Update Map, then "🔄 Update roster now" (立即更新名單) — about 5 minutes, the page updates by itself. It is ONE shared request: the same button sits on 🕵️ Watch, both start the same roster job and both pages get the new roster (not again within 10 minutes of the last update). The card lists the changes against 👥 Member positions: name, old X:Y → new X:Y, ✅ = now at their planned new spot. Members are matched by player ID (saved on each 👥 entry after the first ✅), else by the exact name — never by a look-alike name, so two members with almost the same name (e.g. two "GhOsT") stay two people. Names on 👥 Member positions that are no longer on the roster (left the alliance) are listed as "Not in the alliance any more" and removed by the same ✅ button (or "✅ Remove them" when nothing else changed). ⚠️ lists members with no position on MightPulse (left as they are). "✅ Use these positions" (套用這些座標, needs 🗺️ Map edit right) writes them into 👥 Member positions and saves, so the moving table and 🧭 Move steps tick themselves. Banners ticked by hand in 🧭 Move steps also count as standing banners on 🗺️ Map (and banners marked ✅ Built on 🗺️ Map tick the steps by themselves).
+[watch] - 👁 OBSERVED PLAYERS (2027-01-01, Sherry): a folded card at the top of 🕵️ Watchlist, "👁 Observed players" (觀察的其他玩家) — players of OTHER alliances the officers keep an eye on, with what they did. It is the same list as the NXS Discord bot's /watch (add, show, open, remove; /watch show lists them 12 a page with ◀ ▶): a change on either side shows on the other. Each player: name, player ID, kingdom, alliance, Town Center, Power (filled in by a look-up from the ID), earlier names (typed, or kept by itself when a look-up comes back with a new name), why they are watched, a dated list of "what happened since", who added them and when. On the card: search by name, earlier name or ID; "Also the ones we stopped watching"; press a row to open it. With ✏️ Edit on 🕵️ Watchlist (👥 table): ➕ Add a player (player ID or profile link; name and reason may stay empty), ➕ Add what happened, ✏️ Edit (name, earlier names, reason), 🔄 Look up again, ⚪ Stop watching / 👁 Watch again (the record stays), 🗑 Remove (press twice; everything written about the player goes). With 👁 View: read only. The list is kept on the site's server only — not in a site file, and the assistant is NOT given its content: for who is on it, open the card. This is not the member table below it, which is about our own members.
 [watch] - 🕵️ Watch → "🔄 Update roster now" (立即更新名單, under the update time): fetches every member from MightPulse again right away (power, Mystic Trial, castle X:Y…) — the same job as the automatic update (4 times a day: 02:10, 08:10, 14:10, 20:10 UTC); about 5 minutes, then the table updates by itself. Shared with the same button on 🚚 Move (one request, both pages get the new roster).
 [move] - 🚚 Move (搬家, its own tab): only admins see it unless the 👥 table gives it. Load the moving plan: Kingshot Mapper (ksmapper.pages.dev) → Export → CSV file, cities labelled with member names (a .json from another planner also works; with several alliances in one file, ours is found by colour), "🧭 Move steps" (搬家步驟) and the moving table: each member's current X:Y → new spot (tap to copy), ✓ Moved, progress bar, "Only not moved yet". A member whose current position in 👥 Member positions already equals the new spot gets ✅ automatically. "➕ Add / change a spot" gives someone a spot or moves them; their old spot becomes free. "🧭 Move steps" lists the plan in order from the banner labels in the CSV: road R1… → early hive banners P1… / take down KILL banners → move the HQ → stage 1 S1-… → BT2-side members move → stage 2 S2-… → BT1-side members move → Bear Traps last; ▶ marks the current step. ✅ comes by itself when the map already shows it (our banner standing at that X Y on 🗺️ Map, the HQ / a Bear Trap / a member already at the new X Y); officers with the move edit right tap an item to tick it by hand, then 💾 Save. Under the steps: banners standing + blueprint banners still to build against the 285 limit, with a warning to take down old banners first when it is over. Blueprint CSV labels on banners: R1… road, P1… early hive banners, S1-1… stage 1, S2-1… stage 2, "KILL TTT" = another alliance's banner to take down; Bear Traps labelled "Bear Trap 1" / "Bear Trap 2".
 [board] - 💬 Board: the people offered under @ and 📋 Assign are the ones on the 👥 officer table, under the names shown there (since 2026-12-20: someone taken off the table is no longer offered, a rename there shows at once).
@@ -4802,6 +4803,41 @@ function obsCard(e, may, note, open) {   // open: for the channel (no profile li
     { type: 1, components: [b("➕ Add what happened", "nt", 1), b("✏️ Edit", "ed"), b("🔄 Look up again", "rf"), b(e.on === 0 ? "👁 Watch again" : "⚪ Stop watching", "tg")] },
     { type: 1, components: [b("📣 Post in channel", "post"), b("🗑 Remove", "rm", 4)] }] : [{ type: 1, components: [b("🔄", "ref")] }] };
 }
+// the list in pages (Sherry 2027-01-01: "可以改成分頁"): 12 players a page, ◀ ▶ under it; the list to open a player holds that page's players
+function obsPage(list, all, page) {
+  const rows = list.filter((e) => all || e.on !== 0).sort((a, b) => b.at - a.at), PER = 12, pages = Math.max(1, Math.ceil(rows.length / PER)), pg = Math.max(0, Math.min(pages - 1, Math.round(+page) || 0)), part = rows.slice(pg * PER, pg * PER + PER);
+  const L = ["👁 **Observed players** — " + rows.filter((e) => e.on !== 0).length + " watched" + (all ? " · " + rows.filter((e) => e.on === 0).length + " stopped" : "") + (pages > 1 ? " · page " + (pg + 1) + " of " + pages : "")].concat(part.map((e) => botCut(obsLine(e), 150)));
+  const b = (label, to, off) => ({ type: 2, style: 2, label, custom_id: "ob:pg:" + (all ? 1 : 0) + "-" + to, disabled: !!off });
+  return { content: botCut(L.join("\n"), 1990), flags: 64, allowed_mentions: { parse: [] }, components: [{ type: 1, components: [{ type: 3, custom_id: "ob:open:0", placeholder: "Open a player…", options: part.map((e) => ({ label: botCut((e.name || "(no name yet)") + " · " + e.id, 100), value: e.id })) }] }]
+    .concat(pages > 1 ? [{ type: 1, components: [b("◀ Previous", pg - 1, pg === 0), b("Next ▶", pg + 1, pg >= pages - 1)] }] : []) };
+}
+// 🕵️ the same list on the officer page (Sherry 2027-01-01: "網站也加一下"): 🕵️ Watchlist → 👁 Observed players. Same data (kv obs), same right (👥 watch).
+async function obsRoute(env, stub, user, body, token, perms) {
+  const u = perms.users && perms.users[user.id], may = roleOf(perms, user.id) === "admin" ? "edit" : (u && u.perms && u.perms.watch) || "none";
+  if (may !== "edit" && may !== "view") return json({ error: "no_access", token }, 403);
+  const load = async () => { const x = (await stub.kvGet("obs")) || {}; return Array.isArray(x.list) ? x.list : []; }, out = async (extra) => json({ ok: true, token, edit: may === "edit", list: (await load()).map((e) => ({ ...e, url: obsUrl(e) })), ...(extra || {}) });
+  const op = String(body.op || "list"), id = String(body.id || "").replace(/\D/g, ""), str = (v, n) => String(v == null ? "" : v).replace(/\r/g, "").trim().slice(0, n);
+  if (op === "list") return out();
+  if (may !== "edit") return json({ error: "view_only", token }, 403);
+  let nm = ""; try { nm = (await stub.nameOf(user.id)) || ""; } catch (e) {} const who = String(nm || user.name || "?").slice(0, 40), now = Date.now();
+  try {
+    if (op === "add") { const uid = obsLink(body.player); let pid = uid ? "" : String(body.player || "").replace(/\D/g, ""), g = null;
+      if (uid) { g = await obsGet(env, stub, uid, true); if (!g) return json({ error: g === null ? "not_found" : "no_lookup", token }, 400); pid = g.id; }
+      if (!/^\d{5,12}$/.test(pid)) return json({ error: "bad_id", token }, 400);
+      const list = await load(); if (list.some((e) => e.id === pid)) return out({ dup: pid }); if (list.length >= 300) return json({ error: "full", token }, 400);
+      const e = { id: pid, name: str(body.name, 40).replace(/\s+/g, " "), kid: null, al: null, tc: null, pw: null, ...(g ? { ...g, name: g.name || str(body.name, 40), lk: now } : {}), why: str(body.why, 500), on: 1, by: { id: String(user.id), name: who }, at: now, notes: [] };
+      await stub.kvSet("obs", { list: list.concat([e]) }); let found = g ? 1 : 0; if (!g) found = await obsFill(env, stub, [pid]);
+      return out({ added: pid, found }); }
+    const list = await load(), e = list.find((x) => x.id === id); if (!e) return json({ error: "gone", token }, 404);
+    const put = async (fn) => { await stub.kvSet("obs", { list: list.map((x) => (x.id === id ? fn(x) : x)) }); return out(); };
+    if (op === "note") { const text = str(body.text, 500); if (!text) return json({ error: "empty", token }, 400); return put((x) => ({ ...x, notes: (x.notes || []).concat([[now, who, text]]).slice(-60) })); }
+    if (op === "edit") return put((x) => ({ ...x, name: str(body.name, 40).replace(/\s+/g, " ") || x.name, names: obsNames([], Array.isArray(body.names) ? body.names : String(body.names || "").split(/\n/)).filter((n) => n.toLowerCase() !== (str(body.name, 40) || x.name || "").toLowerCase()), why: str(body.why, 500) }));
+    if (op === "toggle") { const on = e.on === 0 ? 1 : 0; return put((x) => ({ ...x, on, notes: (x.notes || []).concat([[now, who, on ? "watched again" : "stopped watching"]]).slice(-60) })); }
+    if (op === "refresh") { const c = await obsFill(env, stub, [id]); return out({ found: c }); }
+    if (op === "del") { await stub.kvSet("obs", { list: list.filter((x) => x.id !== id) }); return out(); }
+  } catch (err) { return json({ error: isLimitErr(err) ? "db_limit" : "db", token }, 503); }
+  return json({ error: "bad request", token }, 400);
+}
 async function botWatch(it, d, env, ctx, stub, perms, du) {
   const u = perms.users && perms.users[du.id], may = roleOf(perms, du.id) === "admin" ? "edit" : (u && u.perms && u.perms.watch) || "none", cid = String(d.custom_id || "");
   const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
@@ -4835,12 +4871,9 @@ async function botWatch(it, d, env, ctx, stub, perms, du) {
     return botModal("obn:" + (m.channel_id || "0") + ":" + (m.id || "0"), "Watch a player", [botInput("id", "Player ID, or the profile link", { max: 120, value: found ? found[1] : "" }), botInput("name", "Name (filled in by the look-up if left empty)", { required: false, max: 40 }), botInput("why", "What did this player do? (may stay empty)", { required: false, long: true, max: 500, value: botCut(String(m.content || ""), 480) })]);
   }
   if (it.type === 2) {
-    if (sub.name === "show") { const list = await load(), rows = list.filter((e) => o.all || e.on !== 0).sort((a, b) => b.at - a.at);
+    if (sub.name === "show") { const list = await load(), rows = list.filter((e) => o.all || e.on !== 0);
       if (!rows.length) return botSay(list.length ? "Nobody is being watched right now (`all: True` shows the ones that were stopped)." : "Nobody is on the list yet. `/watch add` puts a player on it.");
-      const L = ["👁 **Observed players** — " + rows.filter((e) => e.on !== 0).length + " watched" + (o.all ? " · " + rows.filter((e) => e.on === 0).length + " stopped" : "")]; let left = rows.length;
-      for (const e of rows) { const s = obsLine(e); if (L.join("\n").length + s.length > 1850) break; L.push(s); left--; }
-      if (left > 0) L.push("… and " + left + " more (type a name in `/watch open`)");
-      return botSay(L.join("\n"), { components: [{ type: 1, components: [{ type: 3, custom_id: "ob:open:0", placeholder: "Open a player…", options: rows.slice(0, 25).map((e) => ({ label: botCut((e.name || "(no name yet)") + " · " + e.id, 100), value: e.id })) }] }] }); }
+      return Response.json({ type: 4, data: obsPage(list, !!o.all, 0) }); }
     if (sub.name === "open") { const q = String(o.player || "").trim(), list = await load(), e = list.find((x) => x.id === q) || list.find((x) => botNorm(x.name) === botNorm(q)) || list.find((x) => q && obsHit(x, botNorm(q)));
       return e ? Response.json({ type: 4, data: obsCard(e, may) }) : botSay("Nobody on the list matches “" + botCut(q, 60) + "”."); }
     if (sub.name === "remove") { if (may !== "edit") return noEdit(); const q = String(o.player || "").trim(), list = await load(), e = list.find((x) => x.id === q) || list.find((x) => botNorm(x.name) === botNorm(q)) || list.find((x) => q && obsHit(x, botNorm(q)));
@@ -4853,6 +4886,7 @@ async function botWatch(it, d, env, ctx, stub, perms, du) {
   }
   if (it.type === 3) {
     const [, act, a] = cid.split(":"), id = act === "open" ? String((d.values || [])[0] || "") : String(a || ""), list = await load(), e = list.find((x) => x.id === id);
+    if (act === "pg") { const m = /^([01])-(-?\d+)$/.exec(String(a || "")); return Response.json({ type: 7, data: obsPage(list, !!(m && m[1] === "1"), m ? +m[2] : 0) }); }
     if (!e) return botSay("That player is not on the list (any more).");
     if (act === "open") return Response.json({ type: 4, data: obsCard(e, may) });
     if (act === "ref" || act === "keep") return Response.json({ type: 7, data: obsCard(e, may) });
@@ -5530,7 +5564,7 @@ async function authRoute(req, env, path, ctx) {
       return back("login=" + session);
     } catch (e) { return back("login_error=discord"); }
   }
-  if (path === "/auth/me" || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/ssres" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws" || path === "/kvkadm" || path === "/cases" || path === "/polls" || path === "/rtbook") {
+  if (path === "/auth/me" || path === "/sync" || path === "/sync/forget" || path === "/board" || path === "/attend" || path === "/ssres" || path === "/plans" || path === "/rewards" || path === "/perms" || path === "/directed" || path === "/secret" || path === "/ws" || path === "/kvkadm" || path === "/cases" || path === "/polls" || path === "/rtbook" || path === "/obs") {
     if (req.method !== "POST" || req.headers.get("Origin") !== SITE_ORIGIN) return json({ error: "forbidden" }, 403);
     let body; try { body = await req.json(); } catch (e) { return json({ error: "bad request" }, 400); }
     const c = await sessionCheck(req, env, body.token);   // Discord login only (the officer password alone no longer opens anything)
@@ -5566,6 +5600,7 @@ async function authRoute(req, env, path, ctx) {
     if (path === "/cases") return casesRoute(env, ctx, stub, u, body, token, false, perms);
     if (path === "/polls") return pollRoute(env, ctx, stub, u, body, token, perms);
     if (path === "/rtbook") return rtBookRoute(stub, u, body, token, perms);
+    if (path === "/obs") return obsRoute(env, stub, u, body, token, perms);
     if (path === "/attend") return attendRoute(env, stub, u, body, token, canEdit(perms, s.u.id, "attend"), perms);
     if (path === "/plans") return plansRoute(env, stub, u, body, token, perms);
     if (path === "/rewards") return rewardsRoute(stub, u, body, token, perms);

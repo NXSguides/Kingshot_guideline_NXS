@@ -1,0 +1,26 @@
+// 👁 the Observed players card of 🕵️ Watchlist in a headless browser with stand-in data (run by hand: needs playwright, like scripts/smoke.mjs)
+import { chromium } from "playwright"; import fs from "fs";
+const b = await chromium.launch({ executablePath: process.env.CHROME_PATH }), p = await b.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(String(e)));
+let list = [{ id: "111222333", name: "Alpha", kid: 2189, al: "RED", tc: 30, pw: 123456789, lk: Date.now(), names: ["Old A"], why: "hit a tile", on: 1, by: { name: "T" }, at: Date.now() - 1000, notes: [[Date.now(), "T", "again"]], url: "https://example.org/p/1" }, { id: "444555666", name: "Beta", on: 0, by: { name: "T" }, at: Date.now() - 5000, notes: [] }];
+const calls = [];
+await p.route("**/obs", async (r) => { const body = JSON.parse(r.request().postData()); calls.push(body.op);
+  if (body.op === "note") list[0].notes.push([Date.now(), "T", body.text]); if (body.op === "del") list = list.filter((e) => e.id !== body.id); if (body.op === "add") list.push({ id: "777888999", name: body.name || "New", on: 1, by: { name: "T" }, at: Date.now(), notes: [], why: body.why });
+  r.fulfill({ contentType: "application/json", body: JSON.stringify({ ok: true, edit: true, list, ...(body.op === "add" ? { added: "777888999", found: 1 } : {}) }) }); });
+await p.route("http://t.test/", (r) => r.fulfill({ contentType: "text/html; charset=utf-8", body: `<section id="pg-watch"><div class="top"><h1>x</h1></div><div id="wa_app"></div></section><script>var AUTH_API="http://t.test",DISCORD_LS="x",OFFICER={lang:"zh",authBody:()=>({}),can:()=>true},OFFICER_PAGES={watch:{init(){return 1},setLang(){}}};</script><script>${fs.readFileSync("js/officer/obs.js", "utf8")}</script>` }));
+await p.goto("http://t.test/"); await p.evaluate(() => OFFICER_PAGES.watch.init()); await p.waitForTimeout(300);
+const ok = (c, m, x) => { console.log((c ? "✅ " : "❌ ") + m + (c ? "" : " — " + JSON.stringify(x))); if (!c) process.exitCode = 1; };
+ok(await p.locator("#wa_obs").count() === 1 && (await p.locator("#ob_title").textContent()) === "👁 觀察的其他玩家" && /觀察中 1 人/.test(await p.locator("#ob_n").textContent()), "card mounted under the top block, title and count in the page language");
+await p.locator("#wa_obs summary").click(); await p.waitForTimeout(200);
+ok(await p.locator("[data-ob]").count() === 1, "stopped ones are hidden by default", await p.locator("[data-ob]").count());
+await p.locator("#ob_all").check(); ok(await p.locator("[data-ob]").count() === 2, "… shown with the tick");
+await p.locator("#ob_q").fill("old a"); await p.waitForTimeout(100); ok(await p.locator("[data-ob]").count() === 1 && await p.evaluate(() => document.activeElement.id) === "ob_q", "search by an earlier name keeps the cursor in the box");
+await p.locator("[data-ob]").first().click(); const txt = await p.locator("#ob_rows").innerText();
+ok(/主城/.test(txt) && /123\.5M/.test(txt) && /hit a tile/.test(txt) && /之後發生的事（1）/.test(txt) && await p.locator('a[href="https://example.org/p/1"]').count() === 1 && await p.locator("[data-oba]").count() === 5, "open a player: details, notes, the profile link from the server, five actions", txt);
+await p.locator('[data-oba="note"]').click(); await p.locator("#ob_nt").fill("third thing"); await p.locator('[data-oba="noteSave"]').click(); await p.waitForTimeout(300);
+ok(calls.includes("note") && /third thing/.test(await p.locator("#ob_rows").innerText()), "add what happened");
+await p.locator('[data-oba="del"]').click(); ok(/再按一次/.test(await p.locator('[data-oba="del"]').textContent()) && !calls.includes("del"), "remove asks for a second press");
+await p.locator('[data-oba="del"]').click(); await p.waitForTimeout(300); await p.locator("#ob_q").fill(""); await p.waitForTimeout(100); ok(calls.includes("del") && await p.locator("[data-ob]").count() === 1, "… then removes");
+await p.locator("#ob_add").click(); await p.locator("#ob_fid").fill("777888999"); await p.locator("#ob_fsave").click(); await p.waitForTimeout(300);
+ok(calls.includes("add") && /已新增。 已查詢。/.test(await p.locator(".msg").textContent()) && await p.locator("[data-ob]").count() === 2, "add a player", await p.locator(".msg").textContent());
+await p.evaluate(() => OFFICER_PAGES.watch.setLang("en")); ok((await p.locator("#ob_title").textContent()) === "👁 Observed players", "follows the page language");
+ok(!errs.length, "no script errors", errs); await b.close();

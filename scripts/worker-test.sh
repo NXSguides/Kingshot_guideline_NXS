@@ -40,6 +40,7 @@ kexp /kvk/submit '{"pid":"123456","name":"x"}' '"closed"'
 expect /kvk/cfg '{}' '"forbidden"'
 expect /kvkadm '{"op":"list"}' '"logged_out"'
 expect /cases '{"op":"list"}' '"logged_out"'
+expect /obs '{"op":"list"}' '"logged_out"'
 expect /polls '{"op":"list"}' '"logged_out"'
 expect /rtbook '{"op":"get"}' '"logged_out"'
 expect /colsub '{"text":"a fun paper about chickens","name":"t","lang":"en"}' '"ok":true'   # 🐦 column submission box (no login)

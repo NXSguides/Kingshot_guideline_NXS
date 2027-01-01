@@ -251,6 +251,31 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
   r = await send({ type: 2, ...who(ADMIN), locale: "en-US", data: { type: 1, name: "board", resolved: pic.resolved, options: [{ type: 1, name: "picture", options: [{ name: "topic", value: "nope" }, { name: "picture", value: "5" }] }] } }); ok(/Pick the topic from the suggestions/.test(text(r)), "board picture: the topic must be picked", r);
   await new Promise((y) => setTimeout(y, 1500));
 }
+// 👁 observed players: the list in pages, and the officer page's route (the real functions, on a stand-in store)
+{ const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), i = src.indexOf("const OBS_DAY = "), j = src.indexOf("async function botWatch(");
+  const kv = {}, J = (o, st) => ({ st: st || 200, o });
+  const F = new Function("botCut", "botDay", "botNorm", "kdPw", "roleOf", "json", "isLimitErr", "fetch", src.slice(i, j) + "; return { obsPage, obsRoute };")((x, n) => String(x).slice(0, n), (t) => new Date(t).toISOString().slice(0, 10), (x) => String(x || "").toLowerCase(), (n) => String(n), (p, id) => (id === "1" ? "admin" : p.users[id] ? "officer" : ""), J, () => false,
+    async (u) => ({ status: 200, json: async () => ({ governor_id: /id_type=uid/.test(u) ? "900000001" : (/players\/(\d+)/.exec(u) || [])[1], uid: "86179624", player: { nick_name: "Looked Up", kid: 2189, alliance: { abbr: "RED" }, town_center_level: 30, power: 5 } }) }));
+  const stub = { kvGet: async (k) => kv[k] || null, kvSet: async (k, v) => { kv[k] = JSON.parse(JSON.stringify(v)); }, nameOf: async () => "Tester" }, env = { MIGHTPULSE_API_KEY: "k" }, perms = { users: { 2: { perms: { watch: "view" } }, 3: { perms: {} } } };
+  const list = Array.from({ length: 30 }, (_, n) => ({ id: String(100000 + n), name: "P" + n, on: n % 10 === 0 ? 0 : 1, at: n, notes: [] }));
+  let pg = F.obsPage(list, false, 0); ok(/27 watched · page 1 of 3/.test(pg.content) && pg.content.split("\n").length === 13 && /\*\*P29\*\*/.test(pg.content.split("\n")[1]) && pg.components[0].components[0].options.length === 12 && pg.components[1].components[0].disabled && !pg.components[1].components[1].disabled && pg.components[1].components[1].custom_id === "ob:pg:0-1", "watch show: 12 players a page, newest first, ◀ off on the first page", pg.content.slice(0, 80));
+  pg = F.obsPage(list, false, 2); ok(/page 3 of 3/.test(pg.content) && pg.content.split("\n").length === 4 && pg.components[1].components[1].disabled, "… the last page has the rest, ▶ off", pg.content);
+  pg = F.obsPage(list, true, 9); ok(/27 watched · 3 stopped · page 3 of 3/.test(pg.content) && pg.components[1].components[0].custom_id === "ob:pg:1-1", "… with the stopped ones; a page past the end is the last one", pg.content.slice(0, 80));
+  ok(!F.obsPage(list.slice(0, 5), false, 0).components[1], "… no ◀ ▶ when everything fits on one page");
+  const call = (id, body) => F.obsRoute(env, stub, { id, name: "n" }, body, "tok", perms);
+  let r = await call("3", { op: "list" }); ok(r.st === 403 && r.o.error === "no_access", "officer page: the list needs the 🕵️ Watchlist right", r);
+  r = await call("2", { op: "add", player: "123456789" }); ok(r.st === 403 && r.o.error === "view_only", "… view right: read, not change", r);
+  r = await call("1", { op: "add", player: "12" }); ok(r.o.error === "bad_id", "… add: a player ID is needed", r);
+  r = await call("1", { op: "add", player: "123456789", why: "hit a tile" }); ok(r.o.ok && r.o.added === "123456789" && r.o.found === 1 && r.o.list[0].name === "Looked Up" && r.o.list[0].al === "RED" && /\/player\/86179624$/.test(r.o.list[0].url) && r.o.list[0].by.name === "Tester", "… add by ID: saved, looked up, the profile link comes ready from the server", r.o);
+  r = await call("1", { op: "add", player: "123456789" }); ok(r.o.dup === "123456789" && r.o.list.length === 1, "… the same player again is not added twice", r.o);
+  r = await call("1", { op: "add", player: "https://x.example/player/86179624" }); ok(r.o.added === "900000001" && r.o.list.length === 2, "… add by profile link: the player ID behind it is found first", r.o);
+  r = await call("1", { op: "note", id: "123456789", text: "did it again" }); ok(r.o.list[0].notes.length === 1 && r.o.list[0].notes[0][1] === "Tester", "… add what happened", r.o.list[0]);
+  r = await call("1", { op: "edit", id: "123456789", name: "Renamed", names: "Looked Up\nOld One", why: "new reason" }); ok(r.o.list[0].name === "Renamed" && r.o.list[0].names.join() === "Looked Up,Old One" && r.o.list[0].why === "new reason", "… edit: name, earlier names, reason", r.o.list[0]);
+  r = await call("1", { op: "toggle", id: "123456789" }); ok(r.o.list[0].on === 0 && /stopped watching/.test(r.o.list[0].notes[1][2]), "… stop watching keeps the record and writes a line", r.o.list[0]);
+  r = await call("2", { op: "list" }); ok(r.o.ok && r.o.edit === false && r.o.list.length === 2, "… view right: the list, marked read-only", r.o);
+  r = await call("1", { op: "del", id: "123456789" }); ok(r.o.list.length === 1, "… remove", r.o);
+  r = await call("1", { op: "note", id: "123456789", text: "x" }); ok(r.st === 404, "… a player that is gone", r);
+}
 // 📋 event guides: the site's file cannot be read here, so the command itself runs against a made-up events list (the real function, its helpers stood in for)
 { const gc = (id, sub, o = {}, focus) => ({ type: focus ? 4 : 2, ...who(id), data: { type: 1, name: "guide", options: [{ type: 1, name: sub, options: Object.entries(o).map(([name, value]) => ({ name, value, ...(name === focus ? { focused: true } : {}) })) }] } });
   r = await send(gc(STRANGER, "show", { event: "kvk" })); ok(/officers on the 👥 officer table/.test(text(r)), "guide: only for officers", r);

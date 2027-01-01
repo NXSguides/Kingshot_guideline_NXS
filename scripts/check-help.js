@@ -246,6 +246,7 @@ const FEATURES = [
   ["Board", /💬 Board/, /bd01:/],
   ["Attendance", /📋 Attendance/, /at01:/],
   ["Roster: ⚔️ battle results under the Swordland map", /⚔️ BATTLE RESULTS \(2026-12-14/, /rk19r: "⚔️ Battle results/],
+  ["Watchlist: 👁 Observed players (the same list as /watch in Discord)", /👁 OBSERVED PLAYERS \(2027-01-01, Sherry\)/, /{ s: "#wa_obs", k: "wa09" }/],
   ["Watchlist: 🏰 Town Center upgrades since KvK", /🏰 TOWN CENTER UPGRADES SINCE KVK \(2026-12-13/, /wa08: "🏰 Town Center upgrades since KvK/],
   ["Attendance: 📜 old lists (who was put in, no marks)", /📜 OLD LISTS \(2026-12-13/, /at23: "📜 ＋ Add an old list/],
   ["Attendance / Roster: 🚫 no-show blacklist (2+ misses)", /🚫 NO-SHOW BLACKLIST \(2026-12-08/, /at22: "🚫 No-show blacklist/],
