@@ -2750,7 +2750,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2027-01-01h";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2027-01-01i";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
@@ -2806,6 +2806,7 @@ const BOT_COMMANDS = [
       { type: 5, name: "several", description: "Allow several choices (default: one)" },
       { type: 4, name: "hours", description: "Close by itself after this many hours (empty: until closed by hand)", min_value: 1, max_value: 1440 }] },
     { type: 1, name: "list", description: "Running and finished polls — and post one in this channel again" },
+    { type: 1, name: "delete", description: "Delete a poll (the one who opened it, or an admin)" },
     { type: 1, name: "here", description: "Admins: polls opened on the board are posted in this channel" }] },
   { name: "rally", description: "Rally timing: who starts first, and at which rally countdown the others start", contexts: [0], integration_types: [0], options: [
     { type: 3, name: "pick1", description: "Leader 1 from the saved march times (or use march1)", max_length: 100, autocomplete: true },
@@ -3174,6 +3175,11 @@ async function botPoll(it, d, env, ctx, stub, perms, du) {
         { components: [{ type: 1, components: [{ type: 3, custom_id: "pv:0:again", placeholder: "Post one in this channel again…", options: pick.map((p) => ({ label: botCut((pollLive(p, now) ? "🟢 " : "⚪ ") + p.q, 100), value: String(p.n) })) }] }]
           .concat(pick.some((p) => admin || p.by.id === user.id) ? [{ type: 1, components: [{ type: 3, custom_id: "pv:0:del", placeholder: "🗑 Delete a poll…", options: pick.filter((p) => admin || p.by.id === user.id).map((p) => ({ label: botCut((pollLive(p, now) ? "🟢 " : "⚪ ") + p.q, 100), value: String(p.n) })) }] }] : []) });
     }
+    if (sub.name === "delete") {   // 🗑 its own command (Sherry 2027-01-01 looked for "poll delete" and did not find the second list under /poll list)
+      const all = (await stub.kvPrefix("poll:")).sort((a, b) => b.at - a.at), mine = all.filter((p) => admin || p.by.id === user.id).slice(0, 25);
+      if (!mine.length) return botSay(all.length ? "There is no poll you may delete: only the person who opened a poll, or an admin, can delete it." : "There is no poll yet.");
+      return botSay("🗑 Which poll? You are asked once more before it is deleted.", { components: [{ type: 1, components: [{ type: 3, custom_id: "pv:0:del", placeholder: "Delete a poll…", options: mine.map((p) => ({ label: botCut((pollLive(p, now) ? "🟢 " : "⚪ ") + p.q, 100), value: String(p.n) })) }] }] });
+    }
     if (lvl !== "edit") return botSay("You can vote, but opening a poll needs the edit right on 💬 Board (👥 table).");
     return botModal("pvn:" + (o.anonymous ? 0 : 1) + ":" + (o.several ? 1 : 0) + ":" + (Math.round(+o.hours) || 0), "New poll", [botInput("q", "Question", { max: 200 }), botInput("opts", "Options, one per line (2 to 10)", { long: true, max: 900 })]);
   }
@@ -3522,7 +3528,7 @@ async function botMarch(it, d, stub, perms, du) {
 const BOT_HELP = {
   en: ["🤖 **NXS bot — what it can do**",
     "📁 `/case new` · `open` · `list` — member cases. Also: right-click a message → Apps → *Log as a member case*",
-    "🗳️ `/poll new` · `list` — officer polls, the same ones as on the 💬 board; `list` posts one again or deletes one",
+    "🗳️ `/poll new` · `list` · `delete` — officer polls, the same ones as on the 💬 board; `list` posts one again",
     "📅 `/events show` — what is on today and the next days (UTC) · `/events time` — set an event's times",
     "🪪 `/player` — a member's basics: Power, Town Center, troops, Mystic Trial",
     "📍 `/where` — where a member is placed in the battle tables",
@@ -3536,7 +3542,7 @@ const BOT_HELP = {
     "Answers are shown only to you unless you post them. Every command follows your rights on the 👥 officer table. Changes to the blacklist and to event times reach the site in about 2–3 minutes."],
   zh: ["🤖 **NXS 機器人能做的事**",
     "📁 `/case new`・`open`・`list` — 成員個案。也可以對訊息按右鍵 → 應用程式 → *Log as a member case*",
-    "🗳️ `/poll new`・`list` — 幹部投票，跟 💬 留言板上的是同一批；`list` 可以把投票重新貼出來，也可以刪除",
+    "🗳️ `/poll new`・`list`・`delete` — 幹部投票，跟 💬 留言板上的是同一批；`list` 可以把投票重新貼出來",
     "📅 `/events show` — 今天和接下來幾天有什麼活動（UTC）・`/events time` — 設定活動時間",
     "🪪 `/player` — 成員的基本資料：實力、主城、兵種、秘境試煉",
     "📍 `/where` — 某個成員被排在戰鬥分工表的哪裡",
