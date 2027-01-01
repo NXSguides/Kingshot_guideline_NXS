@@ -1,31 +1,5 @@
 ✅ saved
 kvk: season 25, opponent known
-2026-12-30T20:31:11.516Z mode=auto kingdoms=2189,2130
-Kingdom 2189
-  board player_power: HTTP 404, 0 rows
-  board power: HTTP 404, 0 rows
-  board governor_power: HTTP 404, 0 rows
-  board migrant_score: HTTP 200, 100 rows
-  alliance board: HTTP 200, 8 rows
-  pool from alliance rosters + board:migrant_score: 124 players, 8 alliances
-  kingdom overview: HTTP 200
-  intel boards: 18/18
-  kept 124 (top 100 by migrant: 100, by power: 100)
-  players read: 124/124
-Kingdom 2130
-  board player_power: HTTP 404, 0 rows
-  board power: HTTP 404, 0 rows
-  board governor_power: HTTP 404, 0 rows
-  board migrant_score: HTTP 200, 100 rows
-  alliance board: HTTP 200, 8 rows
-  pool from alliance rosters + board:migrant_score: 117 players, 8 alliances
-  kingdom overview: HTTP 200
-  intel boards: 18/18
-  kept 117 (top 100 by migrant: 100, by power: 100)
-  players read: 117/117
-home overview: HTTP 200
-✅ saved
-kvk: season 25, opponent known
 2026-12-31T01:09:06.479Z mode=auto kingdoms=2189,2130
 Kingdom 2189
   board player_power: HTTP 404, 0 rows
@@ -53,6 +27,32 @@ home overview: HTTP 200
 ✅ saved
 kvk: season 25, opponent known
 2026-12-31T20:30:59.813Z mode=auto kingdoms=2189,2130
+Kingdom 2189
+  board player_power: HTTP 404, 0 rows
+  board power: HTTP 404, 0 rows
+  board governor_power: HTTP 404, 0 rows
+  board migrant_score: HTTP 200, 100 rows
+  alliance board: HTTP 200, 8 rows
+  pool from alliance rosters + board:migrant_score: 121 players, 8 alliances
+  kingdom overview: HTTP 200
+  intel boards: 18/18
+  kept 121 (top 100 by migrant: 100, by power: 100)
+  players read: 121/121
+Kingdom 2130
+  board player_power: HTTP 404, 0 rows
+  board power: HTTP 404, 0 rows
+  board governor_power: HTTP 404, 0 rows
+  board migrant_score: HTTP 200, 100 rows
+  alliance board: HTTP 200, 8 rows
+  pool from alliance rosters + board:migrant_score: 117 players, 8 alliances
+  kingdom overview: HTTP 200
+  intel boards: 18/18
+  kept 117 (top 100 by migrant: 100, by power: 100)
+  players read: 117/117
+home overview: HTTP 200
+✅ saved
+kvk: season 25, opponent known
+2027-01-01T01:28:02.441Z mode=auto kingdoms=2189,2130
 Kingdom 2189
   board player_power: HTTP 404, 0 rows
   board power: HTTP 404, 0 rows
