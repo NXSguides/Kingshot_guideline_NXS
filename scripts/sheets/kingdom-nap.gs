@@ -8,7 +8,7 @@
  *   "Look-ups"    who looked up whose upgrades with /changes, and when. Rebuilt by the bot.
  *   "Sanctuaries" the Sanctuaries and forts by phase: one row per alliance, one column per phase, this week's phase marked,
  *                 the free ones (FFA) underneath, and this week's text for the game. Rebuilt by the bot; change the plan with /sanctuary paste.
- *   "Rules"       the NAP team's rules and decisions (/record in Discord). Rebuilt by the bot; write and edit them in Discord.
+ *   "Rules"       the NAP team's rules and decisions (/record in Discord), with the short wording for the game next to the Discord one. Rebuilt by the bot; write and edit them in Discord.
  *
  * Set-up (once): run setup() from the editor, copy the key it shows, then Deploy → New deployment → Web app
  * (Execute as: Me · Who has access: Anyone) and copy the web app URL. Both go into the bot's settings; nowhere else.
@@ -134,11 +134,11 @@ function sancTab(ss, s) {
 /* ── Rules and decisions ── pure part: rules first (in the order they were written), then decisions, newest first */
 function ruleRows(list) {
   var L = (list || []).slice(), rules = L.filter(function (r) { return r.kind === "rule"; }).sort(function (a, b) { return a.k - b.k; }), dec = L.filter(function (r) { return r.kind !== "rule"; }).sort(function (a, b) { return b.k - a.k; });
-  return rules.concat(dec).map(function (r) { return ["#" + r.k, r.kind === "rule" ? "Rule" : "Decision", r.title || "", r.text || "", r.at || "", r.by || "", r.ed || ""]; });
+  return rules.concat(dec).map(function (r) { return ["#" + r.k, r.kind === "rule" ? "Rule" : "Decision", r.title || "", r.text || "", r.game || "", r.at || "", r.by || "", r.ed || ""]; });
 }
 function rulesTab(ss, list) {
   if (!list) return;
-  var rows = ruleRows(list), sh = table(ss, "Rules", ["#", "Kind", "Title", "Text", "Written (UTC)", "By", "Changed"], rows, [50, 90, 260, 560, 110, 140, 190]);
+  var rows = ruleRows(list), sh = table(ss, "Rules", ["#", "Kind", "Title", "Text (Discord)", "Game version (512 characters at most)", "Written (UTC)", "By", "Changed"], rows, [50, 90, 220, 480, 420, 110, 140, 190]);
   try { for (var i = 0; i < rows.length; i++) sh.getRange(i + 2, 2).setBackground(rows[i][1] === "Rule" ? "#D9E8FB" : "#DFF2E1").setFontWeight("bold").setHorizontalAlignment("center");
     if (rows.length) sh.getRange(2, 3, rows.length, 1).setFontWeight("bold"); } catch (e) {}
 }

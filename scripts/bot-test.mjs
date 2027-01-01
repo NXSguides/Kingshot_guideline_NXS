@@ -586,6 +586,12 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
     r = await ks(rc(N, "open", { record: "#1" })); ok(/No such record/.test(text(r)), "record: the other team cannot open it", r);
     r = await ks(rc(N, "add", { kind: "rule" })); ok(r.j.type === 9 && r.j.data.custom_id === "krn:nap:rule", "record add: a form", r);
     r = await ks(kf(N, "krn:nap:rule", { title: "No hits on farms", text: "Farm accounts of NAP alliances are not attacked." })); ok(/✓ Saved\.\n📏 Rule \*\*#2 · No hits on farms\*\*\nNAP team/.test(text(r)) && /not attacked\.$/.test(text(r)), "record add: saved as a rule of the NAP team", r);
+    r = await ks(kf(N, "krn:nap:rule", { title: "NAP pact", text: "The long wording for Discord.\n⚠ VIOLATIONS: 1st warning.", game: "NON-AGGRESSION PACT\n1. Short." })); ok(text(r).includes("────────\nThe long wording for Discord.\n⚠ VIOLATIONS: 1st warning.\n**Game version** · 29 characters\n```\nNON-AGGRESSION PACT\n1. Short.\n```"), "record: a rule with a second wording for the game — shown as its own block with its length", r);
+    const pk = /\*\*#(\d+) · NAP pact/.exec(text(r))[1];
+    r = await ks(kp(N, "kr:post:" + pk)); ok(!r.j.data.flags && /The long wording for Discord/.test(text(r)) && !/Game version/.test(text(r)), "… Post in channel posts the Discord wording only", r);
+    r = await ks(kp(N, "kr:ed:" + pk)); ok(r.j.data.components.length === 3 && r.j.data.components[2].components[0].value === "NON-AGGRESSION PACT\n1. Short.", "… the edit form has both wordings", r);
+    r = await ks(kf(N, "kre:" + pk, { title: "NAP pact", text: "Long.", game: "x".repeat(520) }, { components: [{}] })); ok(/520 characters ⚠️ over the game's 512/.test(text(r)), "… a game version over 512 characters is pointed out", r);
+    r = await ks(kp(N, "kr:rm:" + pk)); r = await ks(kp(N, "kr:rmy:" + pk));
     r = await ks(rc(N, "list")); ok(/Rules and decisions\*\* \(1\)/.test(text(r)) && /📏 #2 \*\*No hits on farms\*\*/.test(text(r)) && !/Open batch/.test(text(r)), "record list: only the own team's", r);
     r = await ks(rc(A, "list")); ok(/\(2\)/.test(text(r)) && /· NAP team/.test(text(r)) && /· Transfer team/.test(text(r)), "record list: someone in both teams sees both, marked", r);
     r = await ks(rc(A, "list", { kind: "rule", share: true })); ok(!r.j.data.flags && /\(1\)/.test(text(r)), "record list: by kind, shared to the channel", r);

@@ -4175,7 +4175,7 @@ async function kvSync(env, stub, touch) {   // copy the list into the NAP sheet 
   try { const sc = await ksGet(stub), now = Date.now(), cell = (r, p) => (p === 1 || (!r.k.length && !r.c.length) ? r.s.join("/") : [r.s.length ? "sign " + r.s.join("/") : "", r.k.length ? "keep " + r.k.join("/") : "", r.c.length ? "cxl " + r.c.join("/") : ""].filter(Boolean).join("\n")), ph = Array.from({ length: sc.n }, (_, i) => ksRows(sc, i + 1));   // 🏯 the plan as a grid for the sheet's "Sanctuaries" tab
     sanc = { n: sc.n, now: ksNow(sc, now), tags: sc.order, forts: sc.order.map((t) => (sc.forts || {})[t] || 0), cells: sc.order.map((t, a) => ph.map((rows, i) => cell(rows[a], i + 1))), ffa: ph.map((rows, i) => { if (i < 2) return ""; const used = new Set(rows.flatMap((r) => r.s.concat(r.k))), free = []; for (let k = 1; k <= KS_N; k++) if (!used.has(k)) free.push(k); return free.join(" & "); }),
       text: ksText(sc, ksNow(sc, now)).replace(/^```\n|\n```$/g, ""), at: kdDayMin(sc.at), by: (sc.by && sc.by.name) || "", run: sc.run ? "Posted every Tuesday 00:00 UTC; next: phase " + sc.run.p + " on " + kdDayMin(sc.run.at) + " UTC" : "" }; } catch (e) {}
-  try { records = (await krLoad(stub)).filter((r) => r.team === "nap").map((r) => ({ k: r.k, kind: r.kind, title: r.title, text: r.text, at: kdDayMin(r.at), by: (r.by && r.by.name) || "", ed: r.ed ? kdDayMin(r.ed.at) + " by " + r.ed.name : "" })); } catch (e) {}   // 📜 the NAP team's rules and decisions for the "Rules" tab
+  try { records = (await krLoad(stub)).filter((r) => r.team === "nap").map((r) => ({ k: r.k, kind: r.kind, title: r.title, text: r.text, game: r.game || "", at: kdDayMin(r.at), by: (r.by && r.by.name) || "", ed: r.ed ? kdDayMin(r.ed.at) + " by " + r.ed.name : "" })); } catch (e) {}   // 📜 the NAP team's rules and decisions for the "Rules" tab
   const inc = []; for (const e of list) for (const v of kvInc(e)) inc.push([kdDayMin(v[0]), e.name || "", e.id || "", e.al || "", String(v[2]), v[3] || "", v[1]]);
   inc.sort((a, b) => (a[0] < b[0] ? 1 : -1));
   try { const r = await fetch(env.KINGDOM_NAP_SHEET_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: env.KINGDOM_NAP_SHEET_KEY, op: "sync", rows: list.map(kvRow), touch: touch || {}, incidents: inc.slice(0, 2000), ...(sanc ? { sanc } : {}), ...(records ? { records } : {}),
@@ -4475,7 +4475,11 @@ const krLoad = async (stub) => { const x = (await stub.kvGet("kd-rec")) || {}; r
 const krLine = (e, both) => KR_KIND[e.kind].split(" ")[0] + " #" + e.k + " **" + botCut(e.title, 80) + "** — " + botDay(e.at) + (both ? " · " + KD_TEAM[e.team] : "");
 function krCard(e, note, open) {
   const b = (label, act, style) => ({ type: 2, style: style || 2, label, custom_id: "kr:" + act + ":" + e.k });
-  const content = botCut((note ? note + "\n" : "") + KR_KIND[e.kind] + " **#" + e.k + " · " + e.title + "**\n" + KD_TEAM[e.team] + " · " + botDay(e.at) + " · " + ((e.by && e.by.name) || "?") + (e.ed ? " · changed " + botDay(e.ed.at) + " by " + e.ed.name : "") + "\n────────\n" + e.text, 1990);
+  // Sherry 2027-01-01: the NAP rules exist in two wordings — a long one for Discord and a short one that fits the game chat (512 characters). One record, two texts:
+  // `text` is the Discord version, `game` (optional) the one for the game, shown as its own block to copy with its length. Posting in the channel posts the Discord version.
+  const gn = e.game ? [...e.game].length : 0, gb = e.game && !open ? "\n**Game version** · " + gn + " characters" + (gn > 512 ? " ⚠️ over the game's 512" : "") + "\n```\n" + e.game.replace(/```/g, "ˋˋˋ") + "\n```" : "";
+  const head = (note ? note + "\n" : "") + KR_KIND[e.kind] + " **#" + e.k + " · " + e.title + "**\n" + KD_TEAM[e.team] + " · " + botDay(e.at) + " · " + ((e.by && e.by.name) || "?") + (e.ed ? " · changed " + botDay(e.ed.at) + " by " + e.ed.name : "") + "\n────────\n";
+  const content = head + botCut(e.text, Math.max(200, 1985 - head.length - gb.length)) + gb;
   return open ? { content, allowed_mentions: { parse: [] } } : { content, flags: 64, allowed_mentions: { parse: [] }, components: [{ type: 1, components: [b("✏️ Edit", "ed"), b("📣 Post in channel", "post"), b("🗑 Delete", "rm", 4)] }] };
 }
 async function kdRec(it, d, env, ctx, stub, perms, du, cfg) {
@@ -4486,7 +4490,7 @@ async function kdRec(it, d, env, ctx, stub, perms, du, cfg) {
   const who = botCut((it.member && it.member.nick) || du.global_name || du.username || "?", 40), ask = (e) => ({ content: "Delete " + KR_KIND[e.kind].toLowerCase().split(" ")[1] + " **#" + e.k + " · " + botCut(e.title, 100) + "**? This cannot be undone.", flags: 64, allowed_mentions: { parse: [] }, components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, delete", custom_id: "kr:rmy:" + e.k }, { type: 2, style: 2, label: "Keep", custom_id: "kr:keep:" + e.k }] }] });
   if (it.type === 2) {
     if (sub.name === "add") { const team = kdTeamOf(tm, o.team), kind = o.kind === "rule" ? "rule" : "decision"; if (!team) return botSay(o.team ? "You are not in that team. Nothing was saved." : "You are in both teams: choose `team:`. Nothing was saved.");
-      return botModal("krn:" + team + ":" + kind, "New " + KR_KIND[kind].split(" ")[1].toLowerCase() + " · " + KD_TEAM[team], [botInput("title", "Title", { max: 100 }), botInput("text", "Text", { long: true, max: 1500 })]); }
+      return botModal("krn:" + team + ":" + kind, "New " + KR_KIND[kind].split(" ")[1].toLowerCase() + " · " + KD_TEAM[team], [botInput("title", "Title", { max: 100 }), botInput("text", "Text (the version for Discord)", { long: true, max: 1500 }), botInput("game", "Game version (optional, 512 characters at most)", { long: true, max: 700, required: false })]); }
     if (sub.name === "list") { const rows = list.filter((e) => (!o.kind || e.kind === o.kind) && (!o.team || e.team === o.team)).slice().reverse(); if (!rows.length) return botSay(list.length ? "Nothing matches." : "Nothing is recorded yet. `/record add` writes a rule or a decision.");
       const txt = "📜 **Rules and decisions** (" + rows.length + ")\n" + rows.slice(0, 25).map((e) => krLine(e, both)).join("\n") + (rows.length > 25 ? "\n… " + (rows.length - 25) + " older: `/record open` finds them by title" : "");
       return o.share ? Response.json({ type: 4, data: { content: botCut(txt, 1990), allowed_mentions: { parse: [] } } }) : botSay(txt, { components: [{ type: 1, components: [{ type: 3, custom_id: "kr:open:0", placeholder: "Open one…", options: rows.slice(0, 25).map((e) => ({ label: botCut("#" + e.k + " · " + e.title, 100), value: String(e.k) })) }] }] }); }
@@ -4501,17 +4505,17 @@ async function kdRec(it, d, env, ctx, stub, perms, du, cfg) {
     if (act === "open") return Response.json({ type: 4, data: krCard(e) });
     if (act === "keep") return Response.json({ type: 7, data: krCard(e) });
     if (act === "post") return Response.json({ type: 4, data: krCard(e, "", true) });
-    if (act === "ed") return botModal("kre:" + k, botCut("Edit #" + k, 45), [botInput("title", "Title", { max: 100, value: e.title }), botInput("text", "Text", { long: true, max: 1500, value: e.text })]);
+    if (act === "ed") return botModal("kre:" + k, botCut("Edit #" + k, 45), [botInput("title", "Title", { max: 100, value: e.title }), botInput("text", "Text (the version for Discord)", { long: true, max: 1500, value: e.text }), botInput("game", "Game version (optional, 512 characters at most)", { long: true, max: 700, required: false, value: e.game || "" })]);
     if (act === "rm") return Response.json({ type: 7, data: ask(e) });
     if (act === "rmy") { await stub.kvSet("kd-rec", { list: all.filter((x) => x.k !== k) }); return Response.json({ type: 7, data: { content: "✓ #" + k + " **" + botCut(e.title, 100) + "** was deleted.", flags: 64, allowed_mentions: { parse: [] }, components: [] } }); }
     return botSay("Unknown button.");
   }
   if (it.type === 5) {
     const f = kdFields(d), p = cid.split(":"); if (!f.title || !f.text) return botSay("Title and text are both needed. Nothing was saved." + (f.text ? "\nYour text:\n" + botCut(f.text, 1400) : ""));
-    if (p[0] === "krn") { if (!tm[p[1]]) return botSay("You are not in that team. Nothing was saved."); const e = { k: all.reduce((m, x) => Math.max(m, x.k || 0), 0) + 1, team: p[1], kind: p[2] === "rule" ? "rule" : "decision", title: f.title.slice(0, 100), text: f.text.slice(0, 1500), by: { id: String(du.id), name: who }, at: now };
+    if (p[0] === "krn") { if (!tm[p[1]]) return botSay("You are not in that team. Nothing was saved."); const e = { k: all.reduce((m, x) => Math.max(m, x.k || 0), 0) + 1, team: p[1], kind: p[2] === "rule" ? "rule" : "decision", title: f.title.slice(0, 100), text: f.text.slice(0, 1500), ...(f.game ? { game: f.game.slice(0, 700) } : {}), by: { id: String(du.id), name: who }, at: now };
       await stub.kvSet("kd-rec", { list: all.concat([e]).slice(-300) }); return Response.json({ type: 4, data: krCard(e, "✓ Saved.") }); }
     if (p[0] === "kre") { const k = Math.round(+p[1]), e = list.find((x) => x.k === k); if (!e) return botSay("That record is gone. Your text:\n" + botCut(f.text, 1400));
-      const n = { ...e, title: f.title.slice(0, 100), text: f.text.slice(0, 1500), ed: { name: who, at: now } }; await stub.kvSet("kd-rec", { list: all.map((x) => (x.k === k ? n : x)) }); return Response.json({ type: it.message ? 7 : 4, data: krCard(n, "✓ Saved.") }); }
+      const n = { ...e, title: f.title.slice(0, 100), text: f.text.slice(0, 1500), game: (f.game || "").slice(0, 700), ed: { name: who, at: now } }; if (!n.game) delete n.game; await stub.kvSet("kd-rec", { list: all.map((x) => (x.k === k ? n : x)) }); return Response.json({ type: it.message ? 7 : 4, data: krCard(n, "✓ Saved.") }); }
   }
   return botSay("Unknown command.");
 }
@@ -4715,7 +4719,7 @@ function kdHelp(tr, nap, admin, shared) {
   const L = ["🏛️ **Kingdom 2189 bot — what it can do**"];
   if (tr) L.push("", ...KD_HELP_TR);
   if (nap) L.push("", ...KD_HELP_NAP);
-  L.push("", "🗳️ `/poll new` · `list` · `delete` — a poll for your team (named or anonymous, one or several choices, can close by itself); `list` posts one again; a closed poll can be kept as a decision", "📜 `/record add` · `list` · `open` · `delete` — your team's rules and decisions: write, read, edit, post in the channel");
+  L.push("", "🗳️ `/poll new` · `list` · `delete` — a poll for your team (named or anonymous, one or several choices, can close by itself); `list` posts one again; a closed poll can be kept as a decision", "📜 `/record add` · `list` · `open` · `delete` — your team's rules and decisions: write, read, edit, post in the channel; a rule can have a second, short wording for the game chat (its length is checked against 512)");
   L.push("", "🏛️ `/kingdom status` — what is set up · `/kingdom help` — this list" + (admin && !shared ? " · `/kingdom setup` — choose this server and the two teams' roles (admins)" : ""));
   if (!shared) L.push("You see the part of the team(s) you are in. Answers are shown only to you unless you choose to share them.");
   return botCut(L.join("\n"), 4000);   // shown as an embed (4,096 characters), because both teams' parts together are longer than a message
