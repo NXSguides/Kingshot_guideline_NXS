@@ -2755,7 +2755,7 @@ const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
 const KD_ST = [["applied", "📝 Applied"], ["review", "🔎 Checking"], ["ok", "✅ Approved"], ["invited", "✉️ Invited"], ["arrived", "🏠 Arrived"], ["no", "⛔ Declined"], ["left", "↩️ Withdrew"]];   // 🏛️ kingdom transfer list (above the command list: it is built at load)
-const KD_CMD_V = "2027-01-01a";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
+const KD_CMD_V = "2027-01-01b";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
 const KD_COMMANDS = [
   { name: "transfer", description: "Kingdom transfer list, by batch", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "add", description: "Add one applicant (with a player ID the basic data is looked up)", options: [
@@ -2769,7 +2769,7 @@ const KD_COMMANDS = [
     { type: 1, name: "open", description: "Open one applicant: status, note, look-up", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] },
     { type: 1, name: "batch", description: "Batches: show them, or start / edit one (dates, invites, passes)", options: [{ type: 4, name: "number", description: "Batch number to start or edit (it becomes the current one)", min_value: 1, max_value: 99 }] }] },
   { name: "kingdom", description: "Kingdom space: set-up and status", contexts: [0], integration_types: [0], options: [
-    { type: 1, name: "setup", description: "Make this server the kingdom space and choose the role that may use it (admins)", options: [{ type: 8, name: "role", description: "Role that may use the kingdom commands", required: true }] },
+    { type: 1, name: "setup", description: "Make this server the kingdom space and choose the two teams' roles (admins)", options: [{ type: 8, name: "transfer", description: "Role of the transfer team: may use /transfer and comment on applicants" }, { type: 8, name: "nap", description: "Role of the NAP team" }] },
     { type: 1, name: "status", description: "What is set up" },
     { type: 1, name: "help", description: "What this bot can do" }] },
 ];
@@ -3641,10 +3641,14 @@ const KD_DAY = 300;   // look-ups a day for the kingdom space (the allowance is 
 const kdL = (n) => "kd-trl:" + n;
 const kdStName = (s) => (KD_ST.find((x) => x[0] === s) || [s, s])[1];
 const kdPw = (v) => (v == null || isNaN(+v) ? "" : +v >= 1e9 ? (+v / 1e9).toFixed(2) + "B" : +v >= 1e6 ? (+v / 1e6).toFixed(1) + "M" : String(Math.round(+v)));
-function kdMay(it, cfg, perms, du) {   // our admins always; everyone else needs the chosen role, inside the kingdom server
+// Sherry 2027-01-01: "2189機器人應該也是專門給NAP還有transfer team去使用的 所以分成這兩種 用身分組來區分誰有資格留下comment" → two roles, one per team:
+// cfg.tr = the transfer team's role (🧳 /transfer), cfg.nap = the NAP team's role. area "any" = either team. (cfg.role = the single role of the first night, read as the transfer team's.)
+function kdMay(it, cfg, perms, du, area) {   // our admins always; everyone else needs that team's role, inside the kingdom server
   if (roleOf(perms, du.id) === "admin") return "admin";
-  const roles = it.member && Array.isArray(it.member.roles) ? it.member.roles.map(String) : [];
-  return cfg && cfg.g && cfg.role && String(it.guild_id || "") === cfg.g && roles.includes(cfg.role) ? "edit" : "none";
+  const roles = it.member && Array.isArray(it.member.roles) ? it.member.roles.map(String) : [], c = cfg || {}, tr = c.tr || c.role || "", nap = c.nap || "";
+  if (!c.g || String(it.guild_id || "") !== c.g) return "none";
+  const has = (r) => !!r && roles.includes(r);
+  return (area === "tr" ? has(tr) : area === "nap" ? has(nap) : has(tr) || has(nap)) ? "edit" : "none";
 }
 async function kdMeta(stub) { const m = (await stub.kvGet("kd-tr")) || {}; return { cur: Math.round(+m.cur) || 0, b: m.b && typeof m.b === "object" ? m.b : {} }; }
 async function kdLook(env, stub, ids) {   // → Map of player ID → basic data; null when no look-up is possible now
@@ -3673,7 +3677,7 @@ async function kdEdit(it, data) {   // change the bot's own reply afterwards (th
   try { await fetch("https://discord.com/api/v10/webhooks/" + it.application_id + "/" + it.token + "/messages/@original", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, allowed_mentions: { parse: [] } }) }); } catch (e) {}
 }
 function kdLine(e) {
-  return "**" + botCut(e.name || "(no name yet)", 40) + "**" + (e.id ? " · " + e.id : "") + (e.kid ? " · #" + e.kid : "") + (e.al ? " [" + e.al + "]" : "") + (e.tc != null ? " · TC " + e.tc : "") + (e.pw != null ? " · " + kdPw(e.pw) : "") + (e.to ? " → " + e.to : "") + (e.note ? " — " + botCut(e.note, 80) : "");
+  return "**" + botCut(e.name || "(no name yet)", 40) + "**" + (e.id ? " · " + e.id : "") + (e.kid ? " · #" + e.kid : "") + (e.al ? " [" + e.al + "]" : "") + (e.tc != null ? " · TC " + e.tc : "") + (e.pw != null ? " · " + kdPw(e.pw) : "") + (e.to ? " → " + e.to : "") + (e.note ? " — " + botCut(e.note, 80) : "") + (Array.isArray(e.c) && e.c.length ? " 💬" + e.c.length : "");
 }
 function kdCard(n, e, note) {
   const L = [(note ? note + "\n" : "") + "🧳 **Batch " + n + " · " + botCut(e.name || "(no name yet)", 40) + "**",
@@ -3681,11 +3685,12 @@ function kdCard(n, e, note) {
     e.tc != null || e.pw != null ? [e.tc != null ? "Town Center: " + e.tc : "", e.pw != null ? "Power: " + kdPw(e.pw) : "", e.lk ? "(looked up " + botDay(e.lk) + ")" : ""].filter(Boolean).join(" · ") : "",
     "Joining: " + (e.to || "not set"), "Status: **" + kdStName(e.st) + "**", e.note ? "Note: " + botCut(e.note, 300) : "",
     "Added by " + ((e.by && e.by.name) || "?") + " on " + botDay(e.at || Date.now())].filter(Boolean);
+  if (Array.isArray(e.c) && e.c.length) { L.push("**💬 Comments (" + e.c.length + ")**"); for (const c of e.c.slice(-5)) L.push("• **" + c[1] + "** (" + botDay(c[0]).slice(5) + "): " + botCut(String(c[2]).replace(/\s+/g, " "), 200)); }
   if (Array.isArray(e.h) && e.h.length) L.push("History: " + e.h.slice(-5).map((h) => botDay(h[0]).slice(5) + " " + h[1] + ": " + h[2]).join(" · "));
   const tail = ":" + n + ":" + e.k;
   return { content: botCut(L.join("\n"), 1990), flags: 64, allowed_mentions: { parse: [] }, components: [
     { type: 1, components: [{ type: 3, custom_id: "kt:st" + tail, placeholder: "Change the status…", options: KD_ST.map(([value, label]) => ({ label, value, default: value === e.st })) }] },
-    { type: 1, components: [{ type: 2, style: 2, label: "✏️ Edit", custom_id: "kt:ed" + tail }].concat(e.id ? [{ type: 2, style: 2, label: "🔄 Look up again", custom_id: "kt:rf" + tail }] : [], [{ type: 2, style: 2, label: "📣 Post in channel", custom_id: "kt:post" + tail }, { type: 2, style: 4, label: "🗑 Remove", custom_id: "kt:rm" + tail }]) }] };
+    { type: 1, components: [{ type: 2, style: 1, label: "💬 Comment", custom_id: "kt:cm" + tail }, { type: 2, style: 2, label: "✏️ Edit", custom_id: "kt:ed" + tail }].concat(e.id ? [{ type: 2, style: 2, label: "🔄 Look up again", custom_id: "kt:rf" + tail }] : [], [{ type: 2, style: 2, label: "📣 Post in channel", custom_id: "kt:post" + tail }, { type: 2, style: 4, label: "🗑 Remove", custom_id: "kt:rm" + tail }]) }] };
 }
 function kdListText(n, b, list, st) {
   b = b || {};
@@ -3699,7 +3704,7 @@ function kdListText(n, b, list, st) {
   return L.join("\n");
 }
 async function botKingdom(it, d, env, ctx, stub, perms, du) {
-  const cfg = (await stub.kvGet("kd-cfg")) || {}, lvl = kdMay(it, cfg, perms, du), cid = String(d.custom_id || "");
+  const cfg = (await stub.kvGet("kd-cfg")) || {}, lvl = kdMay(it, cfg, perms, du, d.name === "kingdom" ? "any" : "tr"), cid = String(d.custom_id || "");
   const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
   if ((it.type === 2 || it.type === 4) && d.name !== "transfer" && d.name !== "kingdom") return it.type === 4 ? Response.json({ type: 8, data: { choices: [] } }) : botSay("Unknown command.");   // this bot only has its own two commands
   if (it.type === 4) {   // suggestions while typing: applicants of the current batch
@@ -3710,17 +3715,18 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
   if (d.name === "kingdom") {
     if (sub.name === "setup") {
       if (lvl !== "admin") return botSay("Only an admin of the bot can set the kingdom space up. Nothing was changed.");
-      if (!/^\d{15,21}$/.test(String(it.guild_id || "")) || !/^\d{15,21}$/.test(String(o.role || ""))) return botSay("Use this inside the server, and choose a role. Nothing was changed.");
-      await stub.kvSet("kd-cfg", { g: String(it.guild_id), role: String(o.role), by: String(du.id), at: Date.now() });
-      return botSay("✓ This server is now the kingdom space. People with the role <@&" + o.role + "> can use `/transfer` here. The kingdom's data is kept apart from the alliance's officer data.");
+      const ok = (v) => /^\d{15,21}$/.test(String(v || "")), same = cfg.g === String(it.guild_id || ""), tr = ok(o.transfer) ? String(o.transfer) : same ? cfg.tr || cfg.role || "" : "", nap = ok(o.nap) ? String(o.nap) : same ? cfg.nap || "" : "";
+      if (!ok(it.guild_id) || (!ok(o.transfer) && !ok(o.nap))) return botSay("Use this inside the server and choose at least one role: `transfer:` for the transfer team, `nap:` for the NAP team. Nothing was changed.");
+      await stub.kvSet("kd-cfg", { g: String(it.guild_id), tr, nap, by: String(du.id), at: Date.now() });
+      return botSay("✓ This server is the kingdom space.\n🧳 Transfer team: " + (tr ? "<@&" + tr + ">" : "not set") + " — may use `/transfer` and comment on applicants.\n🤝 NAP team: " + (nap ? "<@&" + nap + ">" : "not set") + ".\nEveryone else gets nothing from this bot. Its data is kept apart from the alliance's officer data.");
     }
-    if (lvl === "none") return botSay("This is for people with the kingdom role. Nothing was shown.");
+    if (lvl === "none") return botSay("This is for the transfer team and the NAP team of the kingdom. Nothing was shown.");
     if (sub.name === "help") return botSay(KD_HELP.join("\n"));
     const use = (await stub.kvGet("kd-use")) || {}, m = await kdMeta(stub);
-    return botSay(["🏛️ **Kingdom space**", cfg.g ? (String(it.guild_id || "") === cfg.g ? "This server is the kingdom space." : "The kingdom space is another server.") + " Role: <@&" + cfg.role + ">" : "Not set up yet: an admin runs `/kingdom setup` in the kingdom server.",
+    return botSay(["🏛️ **Kingdom space**", cfg.g ? (String(it.guild_id || "") === cfg.g ? "This server is the kingdom space." : "The kingdom space is another server.") + "\n🧳 Transfer team: " + (cfg.tr || cfg.role ? "<@&" + (cfg.tr || cfg.role) + ">" : "not set") + " · 🤝 NAP team: " + (cfg.nap ? "<@&" + cfg.nap + ">" : "not set") : "Not set up yet: an admin runs `/kingdom setup` in the kingdom server.",
       "Transfer batch now: " + (m.cur || "none") + " · batches kept: " + (Object.keys(m.b).length || 0), "Player look-ups today: " + (use.day === botDay(Date.now()) ? use.n : 0) + " / " + KD_DAY + " · own look-up key: " + (env.KINGDOM_LOOKUP_KEY ? "yes" : "no (the alliance's key is used)")].join("\n"));
   }
-  if (lvl === "none") return botSay(cfg.g ? "This is for people with the kingdom role, in the kingdom server. Nothing was done." : "The kingdom space is not set up yet (an admin runs `/kingdom setup`). Nothing was done.");
+  if (lvl === "none") return botSay(cfg.g ? "This is for the kingdom's transfer team (their role, in the kingdom server). Nothing was done." : "The kingdom space is not set up yet (an admin runs `/kingdom setup`). Nothing was done.");
   let nm = ""; try { nm = (await stub.nameOf(du.id)) || ""; } catch (e) {}
   const who = botCut(nm || (it.member && it.member.nick) || du.global_name || du.username || "?", 40), meta = await kdMeta(stub);
   const noBatch = () => botSay("There is no batch yet. Start one with `/transfer batch number:` (for example 2).");
@@ -3769,6 +3775,7 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
     if (act === "open") return Response.json({ type: 4, data: kdCard(n, e) });
     if (act === "st") { const st = String((d.values || [])[0] || ""); if (!KD_ST.some((x) => x[0] === st)) return botSay("Unknown status."); return Response.json({ type: 7, data: kdCard(n, st === e.st ? e : await save({ st }, kdStName(e.st) + " → " + kdStName(st))) }); }
     if (act === "ed") return botModal("kt:edm:" + n + ":" + k, "Edit: " + botCut(e.name || "applicant", 30), [botInput("name", "Name", { required: false, max: 40, value: e.name }), botInput("kid", "Kingdom they come from", { required: false, max: 5, value: e.kid ? String(e.kid) : "" }), botInput("to", "Alliance they join here", { required: false, max: 12, value: e.to }), botInput("note", "Note", { required: false, long: true, max: 200, value: e.note })]);
+    if (act === "cm") return botModal("kt:cmm:" + n + ":" + k, botCut("Comment: " + (e.name || "applicant"), 45), [botInput("text", "Your comment (the team sees your name)", { long: true, max: 500 })]);
     if (act === "rf") { later(n, [k], k); return Response.json({ type: 7, data: kdCard(n, e, "⏳ Looking the player up…") }); }
     if (act === "post") return Response.json({ type: 4, data: { content: botCut("🧳 Batch " + n + " · " + kdStName(e.st) + "\n" + kdLine(e), 1990), allowed_mentions: { parse: [] } } });
     if (act === "rm") return Response.json({ type: 7, data: { content: "Remove **" + botCut(e.name || e.id || "this applicant", 40) + "** from batch " + n + "? This cannot be undone.", flags: 64, components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, remove", custom_id: "kt:rmy:" + n + ":" + k }, { type: 2, style: 2, label: "Keep", custom_id: "kt:keep:" + n + ":" + k }] }] } });
@@ -3784,6 +3791,9 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
       await stub.kvSet("kd-tr", { cur: n, b: { ...meta.b, [n]: b } });
       return botSay("✓ Batch " + n + " saved. It is the current batch now.\n" + kdListText(n, b, (await stub.kvGet(kdL(n))) || [], "")); }
     const list = (await stub.kvGet(kdL(n))) || [];
+    if (act === "cmm") { const k = Math.round(+ks), e = list.find((x) => x.k === k), txt = f.text.slice(0, 500); if (!e) return botSay("That applicant is not on the list (any more).\nYour text:\n" + txt); if (!txt) return botSay("The comment was empty. Nothing was saved.");
+      const next = list.map((x) => (x.k === k ? { ...x, c: (x.c || []).concat([[Date.now(), who, txt]]).slice(-30) } : x)); await stub.kvSet(kdL(n), next);
+      return Response.json({ type: it.message ? 7 : 4, data: kdCard(n, next.find((x) => x.k === k), "✓ Comment added.") }); }
     if (act === "edm") { const k = Math.round(+ks), e = list.find((x) => x.k === k); if (!e) return botSay("That applicant is not on the list (any more).");
       const set = { name: f.name.replace(/\s+/g, " ").slice(0, 40) || e.name, kid: f.kid.replace(/\D/g, "").slice(0, 5), to: f.to.replace(/[<>@]/g, "").slice(0, 12), note: f.note.slice(0, 200) };
       const next = list.map((x) => (x.k === k ? { ...x, ...set, h: (x.h || []).concat([[Date.now(), who, "edited"]]).slice(-20) } : x)); await stub.kvSet(kdL(n), next);
@@ -3805,7 +3815,7 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
 
 const KD_HELP = ["🏛️ **Kingdom bot — what it can do**", "🧳 `/transfer batch` — the batches; with `number:` start or edit one (dates, invites left, Transfer Power Cap, notes about passes and rules)", "🧳 `/transfer add` — add one applicant; with a player ID the name, kingdom, alliance, Town Center level and power are filled in",
   "🧳 `/transfer paste` — add several at once, one per line: a player ID (text after it becomes the note) or a name", "🧳 `/transfer list` — the list by status; `status:` shows one status, `batch:` an older batch, `share:` shows it to the channel",
-  "🧳 `/transfer open` — one applicant: change the status, edit, look up again, post in the channel, remove", "🏛️ `/kingdom status` — what is set up · `/kingdom setup` — choose this server and the role (admins)", "Answers are shown only to you unless you choose to share them."];
+  "🧳 `/transfer open` — one applicant: comment, change the status, edit, look up again, post in the channel, remove", "🏛️ `/kingdom status` — what is set up · `/kingdom setup` — choose this server and the roles of the transfer team and the NAP team (admins)", "`/transfer` is for the transfer team's role.", "Answers are shown only to you unless you choose to share them."];
 async function kdRegister(env) {   // the kingdom bot's own command list, at its own Discord application
   if (!env.KINGDOM_BOT_TOKEN || !env.TIMERS) return;
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), cur = await stub.kvGet("kd-cmd");
