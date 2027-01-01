@@ -237,6 +237,8 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
   r = await send(bc(ADMIN, "new", { under: tid })); ok(r.j.type === 9 && r.j.data.custom_id === "bbn:" + tid, "board new under a topic", r);
   r = await send(bf(ADMIN, "bbn:" + tid, { title: "North turret", text: "Details." })); ok(/under: Castle plan/.test(text(r)), "… the sub-topic says where it belongs", r);
   r = await send(bc(ADMIN, "list")); ok(/1 topic\(s\)/.test(text(r)) && /\*\*Castle plan\*\* · 1 msg · 1 sub/.test(text(r)) && r.j.data.components[0].components[0].options.length === 1, "board list: top topics with their counts", r);
+  r = await send(bc(ADMIN, "delete", { topic: "no such topic" })); ok(/No topic matches/.test(text(r)), "board delete as a command: an unknown topic is said", r);
+  r = await send(bc(ADMIN, "delete", { topic: "castle" })); ok(/which message\?/.test(text(r)) && r.j.data.components[0].components[0].custom_id === "bb:m:" + tid && /topic itself/.test(r.j.data.components[0].components[0].options[0].description) && r.j.data.flags === 64, "board delete as a command: the topic's messages to choose from, the first marked as the topic itself", r);
   r = await send(bp(ADMIN, "bb:ref:" + tid)); const first = r.j.data.components[1].components[0].options[0].value;
   r = await send(bp(ADMIN, "bb:m:" + tid, [first])); ok(/the first message \(the topic itself\)/.test(text(r)) && r.j.data.components[0].components[1].label === "🗑 Delete the whole topic", "the first message: its button says it deletes the whole topic", r);
   r = await send(bp(ADMIN, "bb:dlp:" + tid + ":" + first)); ok(/Delete the WHOLE topic \*\*Castle plan\*\*/.test(text(r)), "delete the first message: says it is the whole topic", r);
@@ -251,11 +253,13 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
   const cal = { et: { "viking-vengeance": ["19:00", "22:00"], tags: { "viking-vengeance": ["nxs", "NXS"] }, timeDays: { "viking-vengeance": [3, 3] } }, events: [
     { id: "viking-vengeance", name: { en: "Viking Vengeance", zh: "維京復仇" }, emoji: "🪓", start: "2026-12-29", end: "2026-12-31", fightDays: [3], times: { 3: ["19:00", "22:00"] } },
     { id: "cesares-fury", name: { en: "Cesare's Fury" }, emoji: "🗡️", start: "2027-01-02", end: "2027-01-03", times: {} },
+    { id: "Castle Battle", name: { en: "Castle Battle" }, emoji: "🏰", start: "2027-01-01", end: "2027-01-01", times: {} },
     { id: "other", name: { en: "Not mine" }, start: "2026-12-31", end: "2026-12-31", times: {} }, { id: "late", name: { en: "Too far" }, start: "2027-01-05", end: "2027-01-06", times: {} }] };
   const evs = [{ id: "viking-vengeance", en: "Viking Vengeance", todo: [{ due: 2, at: "21:00", en: "Post the reminder.", zh: "貼提醒。" }, { due: 0, span: 3, en: "Check the sign-up." }, { due: 3, en: "Collect results." }] }, { id: "x", en: "Cesare's Fury", todo: [{ due: -1, en: "Ask for the time." }, { due: -2, en: "Two days before." }] }];
   const now = Date.parse("2026-12-31T10:00:00Z"), L = tdEvents(cal, evs, ["viking-vengeance", "cesares-fury", "late"], "en", now);
   ok(L.length === 2 && /^• \*\*🪓 Viking Vengeance\*\* — day 3 of 3 · today 19:00 \(nxs\) · 22:00 UTC · ⚔️ battle day\n　today 21:00 UTC: Post the reminder\.\n　today: Check the sign-up\.\n　tomorrow: Collect results\.$/.test(L[0]), "todo, my events: the day, today's times, the officer to-dos of today and tomorrow (one due the day after the event too)", L);
   ok(/^• \*\*🗡️ Cesare's Fury\*\* — starts in 2 days\n　today: Two days before\.\n　tomorrow: Ask for the time\.$/.test(L[1]), "todo, my events: an event that starts in 2 days, with the to-dos due before it starts (matched by its English name when the ids differ)", L[1]);
+  ok(tdEvents(cal, evs.concat([{ id: "castle-battle", en: "Castle Battle", todo: [{ due: -1, en: "Remind the leaders." }] }]), ["castle-battle"], "en", now).join("|") === "• **🏰 Castle Battle** — starts tomorrow\n　today: Remind the leaders.", "todo, my events: an event the calendar names by its English name is matched with the owner list's id");
   ok(/貼提醒。/.test(tdEvents(cal, evs, ["viking-vengeance"], "zh", now)[0]) && tdEvents(cal, evs, ["other2"], "en", now).length === 0, "todo, my events: Chinese text for a Chinese reader; someone else's events are not listed"); }
 // 👁 observed players: add (ID needed, reason optional), show, open, add what happened, stop / watch again, post (no profile link), remove. Made-up data.
 { const wc = (id, sub, o = {}, focus) => ({ type: focus ? 4 : 2, ...who(id), application_id: "1", token: "t", data: { type: 1, name: "watch", options: [{ type: 1, name: sub, options: Object.entries(o).map(([name, value]) => ({ name, value, ...(name === focus ? { focused: true } : {}) })) }] } });
@@ -287,6 +291,9 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
   { const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), i = src.indexOf("const obsNames = "), obsNames = new Function(src.slice(i, src.indexOf("\n", i)) + "; return obsNames;")();
     ok(obsNames(["A", "b"], ["a", " C  d ", ""]).join("|") === "A|b|C d", "watch: earlier names are kept once each, whatever the capitals"); }
   r = await send(wp(STRANGER, "ob:rmy:87654321")); ok(/needs access to/.test(text(r)), "remove: a button pressed by someone outside the table does nothing", r);
+  r = await send(wc(ADMIN, "remove", { player: "nobody here" })); ok(/Nobody on the list matches/.test(text(r)), "watch remove as a command: an unknown player is said", r);
+  r = await send(wc(ADMIN, "remove", { player: "shady" })); ok(/Remove \*\*Shady One\*\*/.test(text(r)) && r.j.data.components[0].components[0].custom_id === "ob:rmy:87654321" && r.j.data.flags === 64, "watch remove as a command: finds the player and asks first", r);
+  r = await send(wp(ADMIN, "ob:nope:87654321")); ok(/Nothing was removed/.test(text(r)), "… Keep removes nothing", r);
   r = await send(wp(ADMIN, "ob:rm:87654321")); ok(/cannot be undone/.test(text(r)), "remove asks first", r);
   r = await send(wp(ADMIN, "ob:rmy:87654321")); ok(/Removed from the observed players/.test(text(r)), "… Yes removes", r);
   r = await send(wc(ADMIN, "show", { all: true })); ok(/1 watched/.test(text(r)) && !/Shady/.test(text(r)), "… the other one stays", r); }

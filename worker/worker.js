@@ -2750,7 +2750,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2027-01-01l";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2027-01-01m";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
@@ -2805,11 +2805,13 @@ const BOT_COMMANDS = [
   { name: "watch", description: "Observed players: who we watch, and what they did", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "add", description: "Watch a player", options: [{ type: 3, name: "player", description: "Player ID, or the player's profile link", required: true, max_length: 120 }, { type: 3, name: "name", description: "Name (filled in by the look-up if left empty)", max_length: 40 }, { type: 3, name: "why", description: "What did this player do? (may stay empty)", max_length: 500 }] },
     { type: 1, name: "show", description: "The players we watch", options: [{ type: 5, name: "all", description: "Also the ones we stopped watching" }] },
-    { type: 1, name: "open", description: "Open one player: the reason, what happened since, add a line", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] }] },
+    { type: 1, name: "open", description: "Open one player: the reason, what happened since, add a line", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] },
+    { type: 1, name: "remove", description: "Take a player off the list for good", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] }] },
   { name: "board", description: "The officers' board: topics and messages", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "list", description: "The topics" },
     { type: 1, name: "open", description: "Open a topic: read, reply, edit, delete", options: [{ type: 3, name: "topic", description: "Topic name", required: true, autocomplete: true, max_length: 100 }] },
-    { type: 1, name: "new", description: "Open a new topic", options: [{ type: 3, name: "under", description: "Put it under this topic (optional)", autocomplete: true, max_length: 100 }] }] },
+    { type: 1, name: "new", description: "Open a new topic", options: [{ type: 3, name: "under", description: "Put it under this topic (optional)", autocomplete: true, max_length: 100 }] },
+    { type: 1, name: "delete", description: "Delete a message, or a whole topic", options: [{ type: 3, name: "topic", description: "Topic name", required: true, autocomplete: true, max_length: 100 }] }] },
   { name: "poll", description: "Officer polls (also shown on the 💬 board)", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "new", description: "Open a poll in this channel", options: [
       { type: 5, name: "anonymous", description: "Anonymous: nobody sees who voted what (default: named)" },
@@ -3464,9 +3466,11 @@ const TODO_URL = "https://nxsguides.github.io/Kingshot_guideline_NXS/officer-x7k
 // For each own event that is on today or starts within 2 days: the day, today's times, and the event's officer to-dos of today and tomorrow (from the 📅 Events data).
 function tdEvents(cal, evs, mine, lang, now) {
   const DAY = 86400000, t0 = Math.floor(now / DAY) * DAY, out = [], seen = new Set();
-  const src = (c) => (evs || []).find((e) => e.id === c.id) || (evs || []).find((e) => e.en && c.name && e.en === c.name.en) || null;
+  const slug = (v) => String(v || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");   // the calendar names some events by their English name ("Castle Battle"), the owner list by the Events id ("castle-battle")
+  const src = (c) => (evs || []).find((e) => e.id === c.id) || (evs || []).find((e) => e.en && c.name && (e.en === c.name.en || slug(e.en) === slug(c.name.en))) || (evs || []).find((e) => e.id === slug(c.id) || e.id === slug(c.name && c.name.en)) || null;
+  const isMine = (c) => { const e = src(c); return mine.includes(c.id) || mine.includes(slug(c.id)) || mine.includes(slug(c.name && c.name.en)) || !!(e && mine.includes(e.id)); };
   for (let i = 0; i <= 2; i++) for (const x of evOn(cal, evIso(t0 + i * DAY))) {
-    const key = x.e.id + "|" + x.e.start; if (!mine.includes(x.e.id) || seen.has(key) || (i > 0 && x.n !== 1)) continue; seen.add(key);
+    const key = x.e.id + "|" + x.e.start; if (!isMine(x.e) || seen.has(key) || (i > 0 && x.n !== 1)) continue; seen.add(key);
     const len = Math.round((Date.parse(x.e.end) - Date.parse(x.e.start)) / DAY) + 1, head = "• **" + evName(x.e, lang) + "** — " + (i === 0 ? "day " + x.n + " of " + len : i === 1 ? "starts tomorrow" : "starts in 2 days")
       + (i === 0 && x.times.length ? " · today " + x.times.map((tm) => tm + (x.tag(tm) ? " (" + x.tag(tm) + ")" : "")).join(" · ") + " UTC" : "") + (i === 0 && x.fight ? " · ⚔️ battle day" : "");
     const L = [head], e = src(x.e), idx = i === 0 ? x.n - 1 : -i;   // day index of today inside the event: 0 = its first day, negative = before it starts
@@ -3485,7 +3489,7 @@ async function botTodo(it, d, stub, perms, du, env) {
   const L = ["📋 **Your tasks on the board** (" + tasks.length + ")"].concat(tasks.slice(0, 8).map((x) => "• " + botCut(pk(x.txt), 150) + " — *" + botCut(pk(x.title), 50) + "*, from " + ((x.by && x.by.name) || "?") + " · [open](<" + TODO_URL + x.tid + "&p=" + x.id + ">)"));
   if (tasks.length > 8) L.push("… and " + (tasks.length - 8) + " more"); if (!tasks.length) L.push("• nothing is waiting for you");
   if (ments.length) { L.push("", "📣 **Mentions of you, last 14 days** (" + ments.length + ")"); ments.slice(0, 5).forEach((x) => L.push("• " + ((x.by && x.by.name) || "?") + ": " + botCut(pk(x.txt), 110) + " · [open](<" + TODO_URL + x.tid + "&p=" + x.id + ">)")); if (ments.length > 5) L.push("… and " + (ments.length - 5) + " more"); }
-  try { const own = ((await stub.kvGet("ws-owners")) || {})[uid] || [];   // 🎯 my events: only which events are mine, nothing else of the workspace
+  try { const own = wsOwn(((await stub.kvGet("ws-owners")) || {})[uid]).ev;   // 🎯 my events: only which events are mine, nothing else of the workspace (each person's entry is { ev, parts, duties }: the first version read it as a plain list and so showed nothing — Sherry: "我還是沒看到todo有更新")
     if (own.length) { const cal = await evCal(); let evs = []; try { const f = JSON.parse(await getText("data/events-x7k2p9.json")), dd = await openData(f.data, env); evs = (dd && dd.events) || []; } catch (e) {}
       const mineNow = cal ? tdEvents(cal, evs, own, lang, Date.now()) : [];
       L.unshift("🎯 **My events** (" + mineNow.length + ")", ...(mineNow.length ? mineNow.slice(0, 6) : ["• none of your events is on today or starts in the next 2 days"]), ""); }
@@ -3580,10 +3584,10 @@ const BOT_HELP = {
     "📍 `/where` — where a member is placed in the battle tables",
     "🔎 `/changes` — who upgraded what: today, 3 days or 7 days; by player name or by NAP alliance; `top:` 5, 10, 20 or everyone (default: the 5 biggest increases)",
     "🎯 `/blacklist show` · `find` · `add` · `note` · `remove` — the All Out blacklist",
-    "👁 `/watch add` · `show` · `open` — players of other alliances we keep an eye on, with why and what they did since. Also: right-click a message → Apps → *Add to the watchlist*",
+    "👁 `/watch add` · `show` · `open` · `remove` — players of other alliances we keep an eye on, with why and what they did since. Also: right-click a message → Apps → *Add to the watchlist*",
     "⏱️ `/rally` — who starts first and at which rally countdown the others start",
     "📒 `/march set` · `list` · `remove` · `clear` — saved march times (ours and theirs); `/rally` can pick from them",
-    "💬 `/board list` · `open` · `new` — the officers' board: read a topic, reply, edit your own messages, delete. Also: right-click a message → Apps → *Add to the board*",
+    "💬 `/board list` · `open` · `new` · `delete` — the officers' board: read a topic, reply, edit your own messages, delete. Also: right-click a message → Apps → *Add to the board*",
     "📋 `/todo` — your own events (today and the next 2 days, with their officer to-dos), your board tasks, mentions and open “To decide” lines",
     "", "Admins: `/poll here`, `/events here`, `/events off`",
     "Answers are shown only to you unless you post them. Every command follows your rights on the 👥 officer table. Changes to the blacklist and to event times reach the site in about 2–3 minutes."],
@@ -3595,10 +3599,10 @@ const BOT_HELP = {
     "📍 `/where` — 某個成員被排在戰鬥分工表的哪裡",
     "🔎 `/changes` — 誰升級了什麼：今天、3 天或 7 天；可以用名字找，也可以選 NAP 的聯盟；`top:` 可選前 5、10、20 名或全部（預設是增加最多的前 5 名）",
     "🎯 `/blacklist show`・`find`・`add`・`note`・`remove` — All Out 黑名單",
-    "👁 `/watch add`・`show`・`open` — 我們在觀察的其他聯盟玩家：為什麼列入、之後又做了什麼。也可以對訊息按右鍵 → 應用程式 → *Add to the watchlist*",
+    "👁 `/watch add`・`show`・`open`・`remove` — 我們在觀察的其他聯盟玩家：為什麼列入、之後又做了什麼。也可以對訊息按右鍵 → 應用程式 → *Add to the watchlist*",
     "⏱️ `/rally` — 誰先開集結，其他人在集結倒數到幾分幾秒時開",
     "📒 `/march set`・`list`・`remove`・`clear` — 記住的行軍時間（我方和對方）；`/rally` 可以直接從裡面選人",
-    "💬 `/board list`・`open`・`new` — 幹部留言板：看主題、回覆、編輯自己的留言、刪除。也可以對訊息按右鍵 → 應用程式 → *Add to the board*",
+    "💬 `/board list`・`open`・`new`・`delete` — 幹部留言板：看主題、回覆、編輯自己的留言、刪除。也可以對訊息按右鍵 → 應用程式 → *Add to the board*",
     "📋 `/todo` — 你負責的活動（今天和接下來 2 天，含幹部待辦）、留言板上你的任務、提到你的訊息、還沒決定的事項",
     "", "管理員：`/poll here`、`/events here`、`/events off`",
     "回覆預設只有自己看得到，按了貼到頻道才會公開。每個指令都照你在 👥 幹部表上的權限。黑名單和活動時間的更動，大約 2 到 3 分鐘後網站才會跟上。"],
@@ -3668,6 +3672,12 @@ async function botBoard(it, d, env, ctx, stub, perms, du) {
     if (sub.name === "open") { const q = String(o.topic || "").trim(); let tid = bbId(q);
       if (!tid || !(await stub.boardThread(tid))) { const all = await stub.boardList(), hit = all.find((t) => Object.values(t.title || {}).some((v) => typeof v === "string" && v.toLowerCase() === q.toLowerCase())) || all.find((t) => q && Object.values(t.title || {}).some((v) => typeof v === "string" && v.toLowerCase().includes(q.toLowerCase()))); tid = hit ? hit.id : ""; }
       return tid ? card(tid, 4) : botSay("No topic matches “" + botCut(q, 60) + "”."); }
+    if (sub.name === "delete") { const q = String(o.topic || "").trim(); let tid = bbId(q), t = tid ? await stub.boardThread(tid) : null;
+      if (!t) { const all = await stub.boardList(), hit = all.find((x) => Object.values(x.title || {}).some((v) => typeof v === "string" && v.toLowerCase() === q.toLowerCase())) || all.find((x) => q && Object.values(x.title || {}).some((v) => typeof v === "string" && v.toLowerCase().includes(q.toLowerCase()))); t = hit ? await stub.boardThread(hit.id) : null; }
+      if (!t) return botSay("No topic matches “" + botCut(q, 60) + "”. Nothing was deleted.");
+      const can = t.posts.filter((p) => mayDel || (p.by && p.by.id === uid)).slice(-25);
+      if (!can.length) return botSay("There is nothing in **" + bbOne(t.title, lang, 80) + "** you may delete. Deleting other people's messages needs the 🗑 Board tick on the 👥 table.");
+      return botSay("🗑 **" + bbOne(t.title, lang, 100) + "** — which message? The first one (★) is the topic itself: deleting it deletes the whole topic. You are asked once more before anything is deleted.", { components: [{ type: 1, components: [{ type: 3, custom_id: "bb:m:" + t.id, placeholder: "Choose a message…", options: can.map((p) => ({ label: botCut((t.posts[0].id === p.id ? "★ " : "") + ((p.by && p.by.name) || "?") + ": " + bbOne(p.txt, lang, 70), 100), value: p.id, ...(t.posts[0].id === p.id ? { description: "The first message = the topic itself" } : {}) })) }] }] }); }
     if (sub.name === "new") { if (!mayPost) return noWrite(); const par = bbId(o.under);
       if (o.under && !(par && (await stub.boardThread(par)))) return botSay("The topic to put it under was not found: pick it from the suggestions. Nothing was saved.");
       return botModal("bbn:" + (par || "0"), "New board topic", [botInput("title", "Title", { max: 120 }), botInput("text", "Text", { long: true, max: 3800 })]); }
@@ -4105,6 +4115,9 @@ async function botWatch(it, d, env, ctx, stub, perms, du) {
       return botSay(L.join("\n"), { components: [{ type: 1, components: [{ type: 3, custom_id: "ob:open:0", placeholder: "Open a player…", options: rows.slice(0, 25).map((e) => ({ label: botCut((e.name || "(no name yet)") + " · " + e.id, 100), value: e.id })) }] }] }); }
     if (sub.name === "open") { const q = String(o.player || "").trim(), list = await load(), e = list.find((x) => x.id === q) || list.find((x) => botNorm(x.name) === botNorm(q)) || list.find((x) => q && obsHit(x, botNorm(q)));
       return e ? Response.json({ type: 4, data: obsCard(e, may) }) : botSay("Nobody on the list matches “" + botCut(q, 60) + "”."); }
+    if (sub.name === "remove") { if (may !== "edit") return noEdit(); const q = String(o.player || "").trim(), list = await load(), e = list.find((x) => x.id === q) || list.find((x) => botNorm(x.name) === botNorm(q)) || list.find((x) => q && obsHit(x, botNorm(q)));
+      if (!e) return botSay("Nobody on the list matches “" + botCut(q, 60) + "”. Nothing was removed.");
+      return botSay("Remove **" + botCut(e.name || e.id, 40) + "** and everything written about them? This cannot be undone. (⚪ Stop watching, on the player's card, keeps the record.)", { components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, remove", custom_id: "ob:rmy:" + e.id }, { type: 2, style: 2, label: "Keep", custom_id: "ob:nope:" + e.id }] }] }); }
     if (sub.name === "add") { if (may !== "edit") return noEdit(); const uid = obsLink(o.player), id = uid ? "" : String(o.player || "").replace(/\D/g, "");
       if (uid) { byLink(uid, o.name, o.why, ""); return Response.json({ type: 5, data: { flags: 64 } }); }   // a profile link: its number is not the player ID, so look it up first, then answer
       if (!/^\d{5,12}$/.test(id)) return botSay("Give the player ID (5 to 12 digits) or the player's profile link. Nothing was saved.");
@@ -4115,6 +4128,7 @@ async function botWatch(it, d, env, ctx, stub, perms, du) {
     if (!e) return botSay("That player is not on the list (any more).");
     if (act === "open") return Response.json({ type: 4, data: obsCard(e, may) });
     if (act === "ref" || act === "keep") return Response.json({ type: 7, data: obsCard(e, may) });
+    if (act === "nope") return Response.json({ type: 7, data: { content: "Nothing was removed.", flags: 64, components: [] } });
     if (may !== "edit") return noEdit();
     const save = async (fn) => { const next = list.map((x) => (x.id === id ? fn(x) : x)); await stub.kvSet("obs", { list: next }); return next.find((x) => x.id === id); };
     if (act === "nt") return botModal("obt:" + id, botCut("What happened: " + (e.name || id), 45), [botInput("text", "What did this player do?", { long: true, max: 500 })]);
