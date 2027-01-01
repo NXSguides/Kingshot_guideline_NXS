@@ -1,0 +1,10 @@
+const fs = require("fs"); const src = fs.readFileSync(process.argv[2], "utf8");
+const { mergeRows, rowOf, HEAD } = new Function(src + "; return { mergeRows, rowOf, HEAD };")();
+let fail = 0; const ok = (c, m, x) => { console.log((c ? "✅ " : "❌ ") + m + (c ? "" : " — " + JSON.stringify(x))); if (!c) fail++; };
+const rows = [{ k: 1, id: "111", name: "A", kid: 2189, al: "RED", st: "On record", n: 2, last: "2027-01-01 05:00", what: "hit a city", first: "2026-12-30 10:00", note: "" }, { k: 2, name: "B", st: "Warned", n: 1, note: "talked to R5" }];
+const r0 = rowOf(rows[0]); ok(r0.length === HEAD.length && r0[5] === "On record" && r0[6] === 2 && r0[8] === "hit a city", "NAP sheet: row of a player", r0);
+let m = mergeRows([], rows, {}); ok(m.rows.length === 2 && !m.edits.length, "NAP sheet: first write");
+const was = m.rows.map((r) => r.map(String)); was[0][5] = "Blacklisted"; was[0][10] = "agreed on 01-02"; was[1][5] = "nonsense"; was[1].push("own column");
+m = mergeRows(was, rows, {}); ok(m.rows[0][5] === "Blacklisted" && m.rows[0][10] === "agreed on 01-02" && m.edits.length === 1 && m.edits[0].k === 1 && m.edits[0].st === "Blacklisted" && m.edits[0].note === "agreed on 01-02" && m.rows[1][5] === "Warned" && m.rows[1][HEAD.length] === "own column", "NAP sheet: a status and a note typed in the sheet win and go back; an unknown status is not taken; own columns stay", m);
+m = mergeRows(was, [{ ...rows[0], st: "Cleared" }, rows[1]], { 1: ["st"] }); ok(m.rows[0][5] === "Cleared" && m.edits[0].st === undefined && m.edits[0].note === "agreed on 01-02", "NAP sheet: a status the bot just changed wins", m.edits);
+process.exit(fail);

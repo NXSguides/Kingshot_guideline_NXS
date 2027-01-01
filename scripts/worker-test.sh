@@ -6,7 +6,7 @@ cd "$(dirname "$0")/../worker"
 PORT=${PORT:-8787}
 BOTKEY=$(mktemp)   # 🤖 a throw-away key pair for the Discord bot test (the real public key is a Cloudflare secret)
 BOTPUB=$(node -e 'const c=require("crypto"),k=c.generateKeyPairSync("ed25519");require("fs").writeFileSync(process.argv[1],k.privateKey.export({type:"pkcs8",format:"pem"}));process.stdout.write(k.publicKey.export({type:"spki",format:"der"}).subarray(-32).toString("hex"))' "$BOTKEY")
-printf 'DISCORD_CLIENT_SECRET=test-only\nOFFICER_PASSWORD=test-pw\nVAPID_PRIVATE=\nDISCORD_BOT_PUBLIC_KEY=%s\nKINGDOM_BOT_PUBLIC_KEY=%s\nKINGDOM_SHEET_URL=http://127.0.0.1:8799/sheet\nKINGDOM_SHEET_KEY=test-sheet-key\n' "$BOTPUB" "$BOTPUB" > .dev.vars   # dummy secrets for the local run only (file is git-ignored)
+printf 'DISCORD_CLIENT_SECRET=test-only\nOFFICER_PASSWORD=test-pw\nVAPID_PRIVATE=\nDISCORD_BOT_PUBLIC_KEY=%s\nKINGDOM_BOT_PUBLIC_KEY=%s\nKINGDOM_SHEET_URL=http://127.0.0.1:8799/sheet\nKINGDOM_SHEET_KEY=test-sheet-key\nKINGDOM_NAP_SHEET_URL=http://127.0.0.1:8798/nap\nKINGDOM_NAP_SHEET_KEY=test-nap-key\n' "$BOTPUB" "$BOTPUB" > .dev.vars   # dummy secrets for the local run only (file is git-ignored)
 pkill -f workerd 2>/dev/null && sleep 2 || true; rm -rf .wrangler/state 2>/dev/null || { sleep 2; rm -rf .wrangler/state 2>/dev/null || true; }   # every run starts empty: what an earlier local run stored (cases, rate limits) would change the answers
 npx --yes wrangler@4 dev --local --port "$PORT" --ip 127.0.0.1 >/tmp/wrangler-dev.log 2>&1 &
 WP=$!
@@ -55,5 +55,6 @@ expect /push/save '{}'            '"bad subscription"\|push_key_missing'
 expect /        '{"question":""}' '"empty"'
 node ../scripts/bot-test.mjs "$PORT" "$BOTKEY" || fail=1   # 🤖 Discord bot: signature, who may use it, a whole member case
 node ../scripts/sheets/test.js ../scripts/sheets/kingdom-transfer.gs || fail=1   # 📗 the Transfer sheet's script: merging hand edits, the roster layout
+node ../scripts/sheets/test-nap.js ../scripts/sheets/kingdom-nap.gs || fail=1   # 📘 the NAP sheet's script: merging hand edits
 curl -s "http://127.0.0.1:$PORT/check" | grep -q '"worker":"ok"' && echo "✅ /check" || { echo "❌ /check"; fail=1; }
 exit $fail

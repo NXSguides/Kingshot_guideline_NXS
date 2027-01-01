@@ -70,7 +70,7 @@ const json = (obj, status = 200) => Response.json(obj, { status, headers: cors }
 export default {
   /* ⏱️ one timed job (Cloudflare cron, wrangler.jsonc): every 10 min read who holds each Outpost (GitHub's own 30-min schedule skipped runs
      for 12 h on 2026-12-07). The 🎯 blacklist is still looked up only when an officer presses ↻ Reload. */
-  async scheduled(ev, env, ctx) { ctx.waitUntil(opLiveFetch(env).catch(() => {})); ctx.waitUntil(ghJobs(env).catch(() => {})); ctx.waitUntil(botRegister(env).catch(() => {})); ctx.waitUntil(kdRegister(env).catch(() => {})); ctx.waitUntil(kdCron(env).catch(() => {})); ctx.waitUntil(evTick(env).catch(() => {})); if (env.TIMERS) ctx.waitUntil((async () => { await attRescue(env).catch(() => {}); const st = env.TIMERS.get(env.TIMERS.idFromName("all")); await st.attSnap(); await st.boardSnap(); })().catch(() => {})); },
+  async scheduled(ev, env, ctx) { ctx.waitUntil(opLiveFetch(env).catch(() => {})); ctx.waitUntil(ghJobs(env).catch(() => {})); ctx.waitUntil(botRegister(env).catch(() => {})); ctx.waitUntil(kdRegister(env).catch(() => {})); ctx.waitUntil(kdCron(env).catch(() => {})); ctx.waitUntil(kaTick(env).catch(() => {})); ctx.waitUntil((async () => { if (env.KINGDOM_NAP_SHEET_URL && env.TIMERS) await kvSync(env, env.TIMERS.get(env.TIMERS.idFromName("all")), {}); })().catch(() => {})); ctx.waitUntil(evTick(env).catch(() => {})); if (env.TIMERS) ctx.waitUntil((async () => { await attRescue(env).catch(() => {}); const st = env.TIMERS.get(env.TIMERS.idFromName("all")); await st.attSnap(); await st.boardSnap(); })().catch(() => {})); },
   async fetch(req, env, ctx) {
     if (req.method === "POST" && env.LIMITS) { try { if (await env.LIMITS.get("rescue-lock")) return json({ error: "maintenance" }, 503); } catch (e) {} }   // 🛟 a few seconds while lost attendance lists are read back (attRescue)
     try { return await handle(req, env, ctx); }
@@ -2760,7 +2760,8 @@ const NAP_TAGS = [["NXS", ["NXS", "nxs", "nXs"]], ["NRD", ["NRD", "nBd", "Nbd"]]
 const NAP_CHOICES = NAP_TAGS.map(([g, t]) => ({ name: g + " with its academy / farm (" + t.join(" / ") + ")", value: "g:" + g })).concat(NAP_TAGS.flatMap(([, t]) => t).map((t) => ({ name: "only [" + t + "]", value: t })));
 const napPick = (v) => { const g = /^g:(.+)$/.exec(String(v || "")), hit = g && NAP_TAGS.find((x) => x[0] === g[1]); return hit ? hit[1] : NAP_TAGS.some((x) => x[1].includes(v)) ? [v] : null; };
 const KD_ST = [["applied", "📝 Applied"], ["review", "🔎 Checking"], ["ok", "✅ Approved"], ["invited", "✉️ Invited"], ["arrived", "🏠 Arrived"], ["no", "⛔ Declined"], ["left", "↩️ Withdrew"]];   // 🏛️ kingdom transfer list (above the command list: it is built at load)
-const KD_CMD_V = "2027-01-01h";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
+const KV_ST = [["rec", "📝 On record"], ["warned", "⚠️ Warned"], ["black", "⛔ Blacklisted"], ["cleared", "✅ Cleared"]];
+const KD_CMD_V = "2027-01-01i";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
 const KD_COMMANDS = [
   { name: "transfer", description: "Kingdom transfer list, by batch", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "add", description: "Add one applicant (with a player ID the basic data is looked up)", options: [
@@ -2782,6 +2783,18 @@ const KD_COMMANDS = [
     { type: 4, name: "days", description: "Since when (default: today)", choices: [{ name: "Today (since the reset)", value: 1 }, { name: "Last 3 days", value: 3 }, { name: "Last 7 days", value: 7 }] },
     { type: 3, name: "alliance", description: "Only this NAP alliance (default: the whole NAP)", choices: NAP_CHOICES },
     { type: 3, name: "player", description: "Only this player (part of the name, or the ID)", max_length: 60 }] },
+  { type: 3, name: "Log as a violation", contexts: [0], integration_types: [0] },
+  { name: "violation", description: "NAP team: violations and blacklist — who did what, and how it was dealt with", contexts: [0], integration_types: [0], options: [
+    { type: 1, name: "add", description: "Record a violation (a known player gets one more incident on the same entry)", options: [{ type: 3, name: "player", description: "Player ID, or the name", required: true, max_length: 40 }, { type: 3, name: "what", description: "What happened", required: true, max_length: 500 }, { type: 3, name: "evidence", description: "A link to the evidence (a Discord message, a picture)", max_length: 300 }] },
+    { type: 1, name: "list", description: "The list", options: [{ type: 3, name: "status", description: "Only this status (default: everyone who is not cleared)", choices: KV_ST.map(([value, name]) => ({ name, value })) }, { type: 3, name: "alliance", description: "Only this NAP alliance", choices: NAP_CHOICES }, { type: 5, name: "share", description: "Show it to the channel (default: only you)" }] },
+    { type: 1, name: "open", description: "Open one player: every incident, the status, add an incident", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] },
+    { type: 1, name: "remove", description: "Take a player off the list for good", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] },
+    { type: 1, name: "access", description: "Open the NAP Google Sheet for your own Google account", options: [{ type: 5, name: "view", description: "Only to look" }] }] },
+  { name: "announce", description: "NAP team: announcements written ahead and posted on time", contexts: [0], integration_types: [0], options: [
+    { type: 1, name: "new", description: "Write an announcement for later", options: [{ type: 3, name: "when", description: "When, in UTC, as 2027-01-05 00:00", required: true, max_length: 20 }, { type: 7, name: "channel", description: "The channel it goes to (default: this one)", channel_types: [0, 5] }, { type: 5, name: "everyone", description: "Start it with @everyone (default: yes)" }, { type: 5, name: "weekly", description: "Post it again every week at that time" }] },
+    { type: 1, name: "list", description: "The announcements that are waiting" },
+    { type: 1, name: "open", description: "Open one: edit the text, change the time, post it now", options: [{ type: 3, name: "announcement", description: "Which one", required: true, autocomplete: true, max_length: 100 }] },
+    { type: 1, name: "delete", description: "Delete one that is waiting", options: [{ type: 3, name: "announcement", description: "Which one", required: true, autocomplete: true, max_length: 100 }] }] },
   { name: "kingdom", description: "Kingdom space: set-up and status", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "setup", description: "Make this server the kingdom space and choose the two teams' roles (admins)", options: [{ type: 8, name: "transfer", description: "Role of the transfer team: may use /transfer and comment on applicants" }, { type: 8, name: "nap", description: "Role of the NAP team" }] },
     { type: 1, name: "status", description: "What is set up" },
@@ -3824,8 +3837,192 @@ function kdListText(n, b, list, st) {
   if (left > 0) L.push("… and " + left + " more (choose a `status` to see fewer at once)");
   return L.join("\n");
 }
+// ───────────────────────── 🤝 NAP TEAM: violations + timed announcements (2027-01-01) ─────────────────────────
+// Sherry: "NAP來說 可能也需要違規名單 黑名單 要可以記錄原因"; one list, the status tells them apart ("違規名單可以這樣應該沒問題"): on record → warned → blacklisted → cleared.
+// One entry per player; every further incident is added to the same entry, so the earlier ones are in view. kv "kd-vio" = { list: [{ k, id, name, kid, al, st, note, ev: [[at, who, what, link]], by, at, lk }] }.
+// 📣 Announcements written ahead and posted on time, with @everyone ("預約公告要@大家"): kv "kd-ann" = { list: [{ k, ch, at, text, all, rep, by, made }] }; the 10-minute timer posts what is due.
+// 📘 The NAP team's own Google Sheet (second file, like the transfer one): tabs Violations, Incidents, Look-ups. Secrets KINGDOM_NAP_SHEET_URL / KINGDOM_NAP_SHEET_KEY; script scripts/sheets/kingdom-nap.gs.
+const KV_LABEL = { rec: "On record", warned: "Warned", black: "Blacklisted", cleared: "Cleared" };
+const kvStName = (s) => (KV_ST.find((x) => x[0] === s) || [s, s])[1];
+const kvLoad = async (stub) => { const x = (await stub.kvGet("kd-vio")) || {}; return Array.isArray(x.list) ? x.list : []; };
+const kvInc = (e) => (e.ev || []).filter((v) => v[4] !== "s");   // the incidents themselves; a line with "s" is a status change, kept in the same timeline but not counted as an incident
+const kvLine = (e) => { const inc = kvInc(e); return kvStName(e.st).split(" ")[0] + " **" + botCut(e.name || "(no name yet)", 40) + "**" + (e.id ? " · " + e.id : "") + (e.al ? " [" + e.al + "]" : "") + " · " + inc.length + "×" + (inc.length ? " — " + botCut(String(inc[inc.length - 1][2]).replace(/\s+/g, " "), 80) : ""); };
+function kvCard(e, note, open) {
+  const L = [(note ? note + "\n" : "") + "🤝 **" + botCut(e.name || "(no name yet)", 40) + "** · " + kvStName(e.st), [e.id ? "ID: " + e.id : "No player ID", e.kid ? "Kingdom: #" + e.kid : "", e.al ? "Alliance: [" + e.al + "]" : ""].filter(Boolean).join(" · "),
+    e.note ? "Note: " + botCut(e.note, 300) : "", "**Incidents (" + kvInc(e).length + ")**"].filter(Boolean);
+  for (const v of (e.ev || []).slice(-7)) L.push((v[4] === "s" ? "　↪ " : "• ") + botDay(v[0]) + " — " + botCut(String(v[2]).replace(/\s+/g, " "), 240) + (v[3] ? " · [evidence](<" + v[3] + ">)" : "") + " — *" + v[1] + "*");
+  if ((e.ev || []).length > 7) L.push("… the earlier lines are in the sheet");
+  if (open) return { content: botCut(L.join("\n"), 1990), allowed_mentions: { parse: [] } };
+  const b = (label, act, style) => ({ type: 2, style: style || 2, label, custom_id: "kv:" + act + ":" + e.k });
+  return { content: botCut(L.join("\n"), 1990), flags: 64, allowed_mentions: { parse: [] }, components: [
+    { type: 1, components: [{ type: 3, custom_id: "kv:st:" + e.k, placeholder: "Change the status…", options: KV_ST.map(([value, label]) => ({ label, value, default: value === e.st })) }] },
+    { type: 1, components: [b("➕ Add an incident", "inc", 1), b("✏️ Edit", "ed")].concat(e.id ? [b("🔄 Look up again", "rf")] : [], [b("📣 Post in channel", "post"), b("🗑 Remove", "rm", 4)]) }] };
+}
+const kvRow = (e) => { const inc = kvInc(e), l = inc[inc.length - 1]; return { k: e.k, id: e.id || "", name: e.name || "", kid: e.kid || "", al: e.al || "", st: KV_LABEL[e.st] || "On record", n: inc.length, last: l ? kdDayMin(l[0]) : "", what: l ? String(l[2]) : "", first: kdDayMin(e.at), note: e.note || "" }; };
+async function kvSync(env, stub, touch) {   // copy the list into the NAP sheet and take over a status or a note typed there; → true / false / null (no sheet)
+  if (!env.KINGDOM_NAP_SHEET_URL || !env.KINGDOM_NAP_SHEET_KEY) return null;
+  const list = await kvLoad(stub), looks = ((await stub.kvGet("kd-chlog")) || []).slice(-300); let res = null, err = "";
+  const inc = []; for (const e of list) for (const v of kvInc(e)) inc.push([kdDayMin(v[0]), e.name || "", e.id || "", e.al || "", String(v[2]), v[3] || "", v[1]]);
+  inc.sort((a, b) => (a[0] < b[0] ? 1 : -1));
+  try { const r = await fetch(env.KINGDOM_NAP_SHEET_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: env.KINGDOM_NAP_SHEET_KEY, op: "sync", rows: list.map(kvRow), touch: touch || {}, incidents: inc.slice(0, 2000),
+      lookups: looks.slice().reverse().map((l) => [kdDayMin(l.at), l.name || "", (CH_KINDS.find((x) => x[0] === l.kind) || [0, l.kind])[1], l.days === 1 ? "today" : l.days + " days", l.al || "whole NAP", l.q || ""]) }) });
+    res = await r.json().catch(() => null); if (!res || !res.ok) err = botCut(String((res && res.error) || "HTTP " + r.status), 120); }
+  catch (e) { err = "no answer from the sheet"; }
+  if (res && res.ok && Array.isArray(res.edits) && res.edits.length) { const now = Date.now(), cur = await kvLoad(stub), key = (label) => Object.keys(KV_LABEL).find((k) => KV_LABEL[k] === label); let ch = 0;
+    const next = cur.map((e) => { const ed = res.edits.find((x) => x && Number(x.k) === e.k); if (!ed) return e; let o = e;
+      if (typeof ed.st === "string" && key(ed.st) && key(ed.st) !== e.st) { o = { ...o, st: key(ed.st), ev: (o.ev || []).concat([[now, "sheet", "status: " + KV_LABEL[e.st] + " → " + ed.st, "", "s"]]).slice(-60) }; ch++; }
+      if (typeof ed.note === "string" && ed.note.slice(0, 300) !== (e.note || "")) { o = { ...o, note: ed.note.slice(0, 300) }; ch++; }
+      return o; });
+    if (ch) await stub.kvSet("kd-vio", { list: next }); }
+  try { await stub.kvSet("kd-napsheet", { at: Date.now(), ok: !err, ...(err ? { err } : {}), rows: (res && res.rows) || 0 }); } catch (e) {}
+  return !err;
+}
+async function kdVio(it, d, env, ctx, stub, perms, du, cfg, lvl) {
+  const cid = String(d.custom_id || ""), sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
+  if (it.type === 4) { if (lvl === "none") return Response.json({ type: 8, data: { choices: [] } });
+    const f = (sub.options || []).find((x) => x.focused) || {}, q = botNorm(f.value || ""), list = await kvLoad(stub);
+    return Response.json({ type: 8, data: { choices: list.filter((e) => !q || botNorm(e.name).includes(q) || String(e.id).startsWith(q)).slice(0, 25).map((e) => ({ name: botCut((e.name || "(no name yet)") + (e.id ? " · " + e.id : "") + " · " + KV_LABEL[e.st], 100), value: "#" + e.k })) } }); }
+  if (lvl === "none") return botSay(cfg.g ? "This is for the kingdom's NAP team (their role, in the kingdom server). Nothing was done." : "The kingdom space is not set up yet (an admin runs `/kingdom setup`). Nothing was done.");
+  const who = botCut((it.member && it.member.nick) || du.global_name || du.username || "?", 40), list = await kvLoad(stub);
+  const sheet = (touch) => ctx && ctx.waitUntil(kvSync(env, stub, touch).catch(() => {}));
+  const find = (q) => { q = String(q || "").trim(); const hk = /^#(\d+)$/.exec(q), dig = q.replace(/\D/g, ""); return (hk && list.find((e) => e.k === +hk[1])) || (/^\d{5,12}$/.test(q) && list.find((e) => e.id === q)) || list.find((e) => botNorm(e.name) === botNorm(q)) || (q && !dig && list.find((e) => botNorm(e.name).includes(botNorm(q)))) || (q && list.find((e) => botNorm(e.name).includes(botNorm(q)))) || null; };
+  const later = (k) => ctx && ctx.waitUntil((async () => { const cur = await kvLoad(stub), e = cur.find((x) => x.k === k); if (!e || !e.id) return;
+    const day = botDay(Date.now()); let use = await stub.kvGet("kd-use"); if (!use || use.day !== day) use = { day, n: 0 };
+    let g; if (use.n < KD_DAY) { use.n++; await stub.kvSet("kd-use", use); g = await kdOne(env, e.id); }
+    if (g) { const now = await kvLoad(stub); await stub.kvSet("kd-vio", { list: now.map((x) => (x.k === k ? { ...x, name: g.name, kid: g.kid ?? x.kid, al: g.al ?? x.al, lk: Date.now() } : x)) }); }
+    const fin = (await kvLoad(stub)).find((x) => x.k === k); if (fin) await kdEdit(it, kvCard(fin, g ? "✓ Looked up." : g === null ? "⚠️ Nothing was found for this ID." : "⚠️ The look-up is not possible right now (try 🔄 later)."));
+    try { await kvSync(env, stub, {}); } catch (x) {} })());
+  const record = async (player, what, link) => {   // a new player → a new entry; a known one → one more incident on the same entry
+    const q = String(player || "").trim(), id = /^\d{5,12}$/.test(q) ? q : "", txt = String(what || "").trim().slice(0, 500); if (!q) return botSay("Say who: a player ID or a name. Nothing was saved."); if (!txt) return botSay("Say what happened. Nothing was saved.");
+    const old = id ? list.find((e) => e.id === id) : list.find((e) => botNorm(e.name) === botNorm(q)), now = Date.now(), ev = [now, who, txt, /^https?:\/\/\S+$/.test(String(link || "").trim()) ? String(link).trim().slice(0, 300) : ""];
+    if (old) { const next = list.map((e) => (e.k === old.k ? { ...e, ev: (e.ev || []).concat([ev]).slice(-60), st: e.st === "cleared" ? "rec" : e.st } : e)); await stub.kvSet("kd-vio", { list: next }); sheet({ [old.k]: ["st"] });
+      return Response.json({ type: 4, data: kvCard(next.find((e) => e.k === old.k), "⚠️ Already on the list: this is incident number " + (kvInc(old).length + 1) + "." + (old.st === "cleared" ? " The status went back from Cleared to On record." : "")) }); }
+    if (list.length >= 500) return botSay("The list is full (500). Nothing was saved.");
+    const e = { k: list.reduce((a, x) => Math.max(a, x.k || 0), 0) + 1, id, name: id ? "" : q.replace(/\s+/g, " ").slice(0, 40), kid: null, al: "", st: "rec", note: "", ev: [ev], by: { id: String(du.id), name: who }, at: now };
+    await stub.kvSet("kd-vio", { list: list.concat([e]) }); if (id) later(e.k); else sheet({});
+    return Response.json({ type: 4, data: kvCard(e, "✓ Recorded." + (id ? " ⏳ Looking the player up…" : "")) }); };
+  if (it.type === 2 && d.type === 3) {   // right-click a message → Apps → Log as a violation
+    const m = (d.resolved && d.resolved.messages && d.resolved.messages[d.target_id]) || {}, found = /\bID\s*:?\s*(\d{5,12})\b/i.exec(String(m.content || "")) || /(?:^|\D)(\d{8,12})(?:\D|$)/.exec(String(m.content || ""));
+    return botModal("kvn:" + (m.channel_id || "0") + ":" + (m.id || "0"), "Log a violation", [botInput("player", "Player ID, or the name", { max: 40, value: found ? found[1] : "" }), botInput("what", "What happened", { long: true, max: 500, value: botCut(String(m.content || ""), 480) })]);
+  }
+  if (it.type === 2) {
+    if (sub.name === "add") return record(o.player, o.what, o.evidence);
+    if (sub.name === "list") { const tags = napPick(o.alliance), rows = list.filter((e) => (o.status ? e.st === o.status : e.st !== "cleared") && (!tags || tags.includes(e.al))).sort((a, b) => ((b.ev || []).slice(-1)[0] || [0])[0] - ((a.ev || []).slice(-1)[0] || [0])[0]);
+      if (!rows.length) return botSay(list.length ? "Nobody matches (cleared players show with `status: Cleared`)." : "The list is empty. `/violation add` records the first one.");
+      const L = ["🤝 **NAP violations** — " + rows.length + " player(s)" + (o.status ? " · " + kvStName(o.status) : " (cleared ones not shown)") + (tags ? " · [" + tags.join("] [") + "]" : "")]; let left = rows.length;
+      for (const e of rows) { const s = kvLine(e); if (L.join("\n").length + s.length > 1850) break; L.push(s); left--; }
+      if (left > 0) L.push("… and " + left + " more (choose a `status` or an `alliance`, or open the sheet)");
+      if (o.share) return Response.json({ type: 4, data: { content: botCut(L.join("\n"), 1990), allowed_mentions: { parse: [] } } });
+      return botSay(L.join("\n"), { components: [{ type: 1, components: [{ type: 3, custom_id: "kv:open:0", placeholder: "Open a player…", options: rows.slice(0, 25).map((e) => ({ label: botCut((e.name || "(no name yet)") + (e.id ? " · " + e.id : ""), 100), value: String(e.k) })) }] }] }); }
+    const e = find(o.player);
+    if (sub.name === "open") return e ? Response.json({ type: 4, data: kvCard(e) }) : botSay("Nobody on the list matches “" + botCut(String(o.player || ""), 60) + "”.");
+    if (sub.name === "remove") return e ? botSay("Remove **" + botCut(e.name || e.id, 40) + "** with all " + kvInc(e).length + " incident(s)? This cannot be undone. (The status ✅ Cleared keeps the record.)", { components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, remove", custom_id: "kv:rmy:" + e.k }, { type: 2, style: 2, label: "Keep", custom_id: "kv:nope:" + e.k }] }] }) : botSay("Nobody on the list matches “" + botCut(String(o.player || ""), 60) + "”. Nothing was removed.");
+    if (sub.name === "access") { if (!env.KINGDOM_NAP_SHEET_URL || !env.KINGDOM_NAP_SHEET_KEY) return botSay("The NAP sheet is not connected yet. Nothing was done."); return botModal("kva:" + (o.view ? "view" : "edit") + ":0", "Open the NAP sheet for me", [botInput("email", "The e-mail address of your Google account", { max: 120, hint: "name@gmail.com" })]); }
+  }
+  if (it.type === 3) {
+    const [, act, ks] = cid.split(":"), k = act === "open" ? Math.round(+((d.values || [])[0])) : Math.round(+ks), e = list.find((x) => x.k === k);
+    if (act === "nope") return Response.json({ type: 7, data: { content: "Nothing was removed.", flags: 64, components: [] } });
+    if (!e) return botSay("That player is not on the list (any more).");
+    if (act === "open") return Response.json({ type: 4, data: kvCard(e) });
+    if (act === "keep") return Response.json({ type: 7, data: kvCard(e) });
+    if (act === "st") { const st = String((d.values || [])[0] || ""); if (!KV_ST.some((x) => x[0] === st)) return botSay("Unknown status."); if (st === e.st) return Response.json({ type: 7, data: kvCard(e) });
+      const next = list.map((x) => (x.k === k ? { ...x, st, ev: (x.ev || []).concat([[Date.now(), who, "status: " + KV_LABEL[e.st] + " → " + KV_LABEL[st], "", "s"]]).slice(-60) } : x)); await stub.kvSet("kd-vio", { list: next }); sheet({ [k]: ["st"] }); return Response.json({ type: 7, data: kvCard(next.find((x) => x.k === k)) }); }
+    if (act === "inc") return botModal("kvi:" + k, botCut("Incident: " + (e.name || e.id), 45), [botInput("what", "What happened", { long: true, max: 500 }), botInput("link", "Evidence: a link (may stay empty)", { required: false, max: 300 })]);
+    if (act === "ed") return botModal("kve:" + k, botCut("Edit: " + (e.name || e.id), 45), [botInput("name", "Name", { required: false, max: 40, value: e.name }), botInput("al", "Alliance tag", { required: false, max: 12, value: e.al }), botInput("note", "Note (how it was dealt with, what was agreed…)", { required: false, long: true, max: 300, value: e.note })]);
+    if (act === "rf") { later(k); return Response.json({ type: 7, data: kvCard(e, "⏳ Looking the player up…") }); }
+    if (act === "post") return Response.json({ type: 4, data: kvCard(e, "", true) });
+    if (act === "rm") return Response.json({ type: 7, data: { content: "Remove **" + botCut(e.name || e.id, 40) + "** with all " + kvInc(e).length + " incident(s)? This cannot be undone. (The status ✅ Cleared keeps the record.)", flags: 64, allowed_mentions: { parse: [] }, components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, remove", custom_id: "kv:rmy:" + k }, { type: 2, style: 2, label: "Keep", custom_id: "kv:keep:" + k }] }] } });
+    if (act === "rmy") { await stub.kvSet("kd-vio", { list: list.filter((x) => x.k !== k) }); sheet({}); return Response.json({ type: 7, data: { content: "✓ Removed from the violations list.", flags: 64, components: [] } }); }
+    return botSay("Unknown button.");
+  }
+  if (it.type === 5) {
+    const f = {}; for (const row of d.components || []) for (const c of row.components || (row.component ? [row.component] : [])) f[c.custom_id] = String(c.value == null ? "" : c.value).trim();
+    const [kind, a, b] = cid.split(":");
+    if (kind === "kvn") return record(f.player, f.what, /^\d{15,21}$/.test(a) && /^\d{15,21}$/.test(b) && it.guild_id ? "https://discord.com/channels/" + it.guild_id + "/" + a + "/" + b : "");
+    if (kind === "kva") { const email = String(f.email || "").toLowerCase(), mode = a === "view" ? "view" : "edit"; if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email) || email.length > 120) return botSay("That does not look like an e-mail address. Nothing was done.");
+      ctx.waitUntil((async () => { let j = null; try { const r = await fetch(env.KINGDOM_NAP_SHEET_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: env.KINGDOM_NAP_SHEET_KEY, op: "share", email, mode }) }); j = await r.json().catch(() => null); } catch (e) {}
+        await kdEdit(it, { content: j && j.ok ? "✓ The NAP sheet is now open for your Google account (" + (mode === "view" ? "you can view it" : "you can edit it") + "). Google sends you a mail with the link." + (j.url ? "\n<" + j.url + ">" : "") : "⚠️ The sheet did not accept it (" + botCut(String((j && j.error) || "no answer"), 80) + "). Nothing was changed." }); })());
+      return Response.json({ type: 5, data: { flags: 64 } }); }
+    const k = Math.round(+a), e = list.find((x) => x.k === k); if (!e) return botSay("That player is not on the list (any more)." + (f.what ? "\nYour text:\n" + botCut(f.what, 1200) : ""));
+    const put = async (fn, touch) => { const next = list.map((x) => (x.k === k ? fn(x) : x)); await stub.kvSet("kd-vio", { list: next }); sheet(touch); return Response.json({ type: it.message ? 7 : 4, data: kvCard(next.find((x) => x.k === k), "✓ Saved.") }); };
+    if (kind === "kvi") return f.what ? put((x) => ({ ...x, ev: (x.ev || []).concat([[Date.now(), who, f.what.slice(0, 500), /^https?:\/\/\S+$/.test(f.link || "") ? f.link.slice(0, 300) : ""]]).slice(-60), st: x.st === "cleared" ? "rec" : x.st }), { [k]: ["st"] }) : botSay("The text was empty. Nothing was saved.");
+    if (kind === "kve") return put((x) => ({ ...x, name: f.name.replace(/\s+/g, " ").slice(0, 40) || x.name, al: f.al.replace(/[<>@\s]/g, "").slice(0, 12), note: f.note.slice(0, 300) }), { [k]: ["note"] });
+  }
+  return botSay("Unknown command.");
+}
+// 📣 announcements written ahead of time
+const kdApi = (env, method, path, body) => fetch("https://discord.com/api/v10" + path, { method, headers: { Authorization: "Bot " + env.KINGDOM_BOT_TOKEN, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+const kaLoad = async (stub) => { const x = (await stub.kvGet("kd-ann")) || {}; return Array.isArray(x.list) ? x.list : []; };
+const kaWhen = (v) => { const m = /^\s*(\d{4})-(\d{1,2})-(\d{1,2})[ T]+(\d{1,2}):(\d{2})\s*(?:UTC)?\s*$/i.exec(String(v || "")); if (!m) return 0; const t = Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]); return new Date(t).getUTCDate() === +m[3] && +m[4] < 24 && +m[5] < 60 ? t : 0; };
+const kaLine = (a) => "<t:" + Math.floor(a.at / 1000) + ":f> (" + kdDayMin(a.at) + " UTC) → <#" + a.ch + ">" + (a.all ? " · @everyone" : "") + (a.rep ? " · every week" : "") + " — " + botCut(String(a.text).replace(/\s+/g, " "), 70);
+function kaCard(a, note) {
+  const b = (label, act, style) => ({ type: 2, style: style || 2, label, custom_id: "ka:" + act + ":" + a.k });
+  return { content: botCut((note ? note + "\n" : "") + "📣 **Announcement #" + a.k + "** — " + kdDayMin(a.at) + " UTC (<t:" + Math.floor(a.at / 1000) + ":R>) → <#" + a.ch + ">\n" + (a.all ? "Starts with @everyone" : "No @everyone") + (a.rep ? " · repeats every week" : "") + " · written by " + ((a.by && a.by.name) || "?") + "\n────────\n" + a.text, 1990), flags: 64, allowed_mentions: { parse: [] },
+    components: [{ type: 1, components: [b("✏️ Edit the text", "ed"), b("🕒 Change the time", "tm"), b(a.all ? "Without @everyone" : "With @everyone", "all"), b("▶ Post it now", "now", 1), b("🗑 Delete", "rm", 4)] }] };
+}
+async function kaPost(env, a) { try { const r = await kdApi(env, "POST", "/channels/" + a.ch + "/messages", { content: botCut((a.all ? "@everyone\n" : "") + a.text, 2000), allowed_mentions: { parse: a.all ? ["everyone"] : [] } }); return r.ok ? "" : "Discord said " + r.status; } catch (e) { return "no answer from Discord"; } }
+async function kaTick(env) {   // the 10-minute timer: post what is due (an announcement set for 00:00 goes out between 00:00 and 00:10)
+  if (!env.KINGDOM_BOT_TOKEN || !env.TIMERS) return;
+  const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), list = await kaLoad(stub), now = Date.now(), due = list.filter((a) => a.at <= now); if (!due.length) return;
+  let next = list;
+  for (const a of due.slice(0, 5)) { const err = await kaPost(env, a);
+    next = next.flatMap((x) => (x.k !== a.k ? [x] : err && now - a.at < 6 * 3600000 ? [{ ...x, err }] : a.rep && !err ? [{ ...x, at: a.at + 7 * 86400000, err: "" }] : [])); }   // failed: tried again for 6 hours; weekly: moved on a week
+  await stub.kvSet("kd-ann", { list: next });
+}
+async function kdAnn(it, d, env, ctx, stub, perms, du, cfg, lvl) {
+  const cid = String(d.custom_id || ""), sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
+  if (it.type === 4) { if (lvl === "none") return Response.json({ type: 8, data: { choices: [] } }); const list = await kaLoad(stub); return Response.json({ type: 8, data: { choices: list.slice().sort((a, b) => a.at - b.at).slice(0, 25).map((a) => ({ name: botCut("#" + a.k + " · " + kdDayMin(a.at) + " UTC · " + String(a.text).replace(/\s+/g, " "), 100), value: "#" + a.k })) } }); }
+  if (lvl === "none") return botSay(cfg.g ? "This is for the kingdom's NAP team (their role, in the kingdom server). Nothing was done." : "The kingdom space is not set up yet (an admin runs `/kingdom setup`). Nothing was done.");
+  const who = botCut((it.member && it.member.nick) || du.global_name || du.username || "?", 40), list = await kaLoad(stub), now = Date.now();
+  if (it.type === 2) {
+    if (sub.name === "new") { const at = kaWhen(o.when), ch = String(o.channel || it.channel_id || "");
+      if (!at) return botSay("Write the time as `2027-01-05 00:00` (UTC). Nothing was saved.");
+      if (at < now - 60000) return botSay("That time is already over (now it is " + kdDayMin(now) + " UTC). Nothing was saved.");
+      if (!/^\d{15,21}$/.test(ch)) return botSay("Choose the channel it goes to. Nothing was saved.");
+      if (list.length >= 40) return botSay("There are 40 announcements waiting already. Delete one first.");
+      return botModal("kan:" + ch + ":" + at + ":" + (o.everyone === false ? 0 : 1) + ":" + (o.weekly ? 1 : 0), "Announcement for " + kdDayMin(at) + " UTC", [botInput("text", "Text (it is posted as it is written here)", { long: true, max: 1800 })]); }
+    if (sub.name === "list") { if (!list.length) return botSay("No announcement is waiting. `/announce new` writes one.");
+      const rows = list.slice().sort((a, b) => a.at - b.at);
+      return botSay("📣 **Announcements waiting** (" + rows.length + ") — they are posted within 10 minutes after their time\n" + rows.map((a) => "• #" + a.k + " · " + kaLine(a) + (a.err ? " · ⚠️ " + a.err : "")).join("\n"), { components: [{ type: 1, components: [{ type: 3, custom_id: "ka:open:0", placeholder: "Open one…", options: rows.slice(0, 25).map((a) => ({ label: botCut("#" + a.k + " · " + kdDayMin(a.at) + " UTC · " + String(a.text).replace(/\s+/g, " "), 100), value: String(a.k) })) }] }] }); }
+    const hk = /^#?(\d+)$/.exec(String(o.announcement || "").trim()), a = hk && list.find((x) => x.k === +hk[1]);
+    if (sub.name === "open") return a ? Response.json({ type: 4, data: kaCard(a) }) : botSay("No such announcement: pick it from the suggestions.");
+    if (sub.name === "delete") return a ? botSay("Delete announcement **#" + a.k + "** (" + kdDayMin(a.at) + " UTC)? It will not be posted.\n> " + botCut(String(a.text).replace(/\s+/g, " "), 300), { components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, delete", custom_id: "ka:rmy:" + a.k }, { type: 2, style: 2, label: "Keep", custom_id: "ka:nope:" + a.k }] }] }) : botSay("No such announcement: pick it from the suggestions. Nothing was deleted.");
+  }
+  if (it.type === 3) {
+    const [, act, ks] = cid.split(":"), k = act === "open" ? Math.round(+((d.values || [])[0])) : Math.round(+ks), a = list.find((x) => x.k === k);
+    if (act === "nope") return Response.json({ type: 7, data: { content: "Nothing was deleted.", flags: 64, components: [] } });
+    if (!a) return botSay("That announcement is gone: it was posted or deleted.");
+    if (act === "open") return Response.json({ type: 4, data: kaCard(a) });
+    if (act === "keep") return Response.json({ type: 7, data: kaCard(a) });
+    if (act === "ed") return botModal("kae:" + k, "Announcement #" + k + ": the text", [botInput("text", "Text", { long: true, max: 1800, value: a.text })]);
+    if (act === "tm") return botModal("kat:" + k, "Announcement #" + k + ": the time", [botInput("when", "When (UTC), as 2027-01-05 00:00", { max: 20, value: kdDayMin(a.at) })]);
+    if (act === "all") { const next = list.map((x) => (x.k === k ? { ...x, all: x.all ? 0 : 1 } : x)); await stub.kvSet("kd-ann", { list: next }); return Response.json({ type: 7, data: kaCard(next.find((x) => x.k === k)) }); }
+    if (act === "rm") return Response.json({ type: 7, data: { content: "Delete announcement **#" + k + "**? It will not be posted.", flags: 64, components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, delete", custom_id: "ka:rmy:" + k }, { type: 2, style: 2, label: "Keep", custom_id: "ka:keep:" + k }] }] } });
+    if (act === "rmy") { await stub.kvSet("kd-ann", { list: list.filter((x) => x.k !== k) }); return Response.json({ type: 7, data: { content: "✓ Announcement #" + k + " was deleted. It will not be posted.", flags: 64, components: [] } }); }
+    if (act === "now") { if (!env.KINGDOM_BOT_TOKEN) return botSay("The bot's token is missing on the server, so it cannot post. Nothing was posted.");
+      const err = await kaPost(env, a); if (err) return botSay("⚠️ It could not be posted (" + err + "). The bot must be able to see that channel, send messages there" + (a.all ? " and mention @everyone" : "") + ". It stays on the list.");
+      await stub.kvSet("kd-ann", { list: a.rep ? list.map((x) => (x.k === k ? { ...x, at: Math.max(x.at, now) + 7 * 86400000 } : x)) : list.filter((x) => x.k !== k) });
+      return Response.json({ type: 7, data: { content: "✓ Posted in <#" + a.ch + ">." + (a.rep ? " The next one is in a week." : ""), flags: 64, components: [] } }); }
+    return botSay("Unknown button.");
+  }
+  if (it.type === 5) {
+    const f = {}; for (const row of d.components || []) for (const c of row.components || (row.component ? [row.component] : [])) f[c.custom_id] = String(c.value == null ? "" : c.value).trim();
+    const p = cid.split(":");
+    if (p[0] === "kan") { if (!f.text) return botSay("The text was empty. Nothing was saved."); const a = { k: list.reduce((m, x) => Math.max(m, x.k || 0), 0) + 1, ch: p[1], at: Math.round(+p[2]), text: f.text.slice(0, 1800), all: p[3] === "1" ? 1 : 0, rep: p[4] === "1" ? 1 : 0, by: { id: String(du.id), name: who }, made: now };
+      await stub.kvSet("kd-ann", { list: list.concat([a]) }); return Response.json({ type: 4, data: kaCard(a, "✓ Saved. It is posted within 10 minutes after its time. The bot must be able to see that channel, send messages there" + (a.all ? " and mention @everyone." : ".")) }); }
+    const k = Math.round(+p[1]), a = list.find((x) => x.k === k); if (!a) return botSay("That announcement is gone: it was posted or deleted." + (f.text ? "\nYour text:\n" + botCut(f.text, 1400) : ""));
+    if (p[0] === "kae") { if (!f.text) return botSay("The text was empty. Nothing was changed."); const next = list.map((x) => (x.k === k ? { ...x, text: f.text.slice(0, 1800) } : x)); await stub.kvSet("kd-ann", { list: next }); return Response.json({ type: it.message ? 7 : 4, data: kaCard(next.find((x) => x.k === k), "✓ Saved.") }); }
+    if (p[0] === "kat") { const at = kaWhen(f.when); if (!at) return botSay("Write the time as `2027-01-05 00:00` (UTC). Nothing was changed."); if (at < now - 60000) return botSay("That time is already over. Nothing was changed.");
+      const next = list.map((x) => (x.k === k ? { ...x, at, err: "" } : x)); await stub.kvSet("kd-ann", { list: next }); return Response.json({ type: it.message ? 7 : 4, data: kaCard(next.find((x) => x.k === k), "✓ Saved.") }); }
+  }
+  return botSay("Unknown command.");
+}
+
 async function botKingdom(it, d, env, ctx, stub, perms, du) {
-  const cfg = (await stub.kvGet("kd-cfg")) || {}, lvl = kdMay(it, cfg, perms, du, d.name === "kingdom" ? "any" : d.name === "changes" ? "nap" : "tr"), cid = String(d.custom_id || "");
+  const cid = String(d.custom_id || ""), isVio = d.name === "violation" || d.name === "Log as a violation" || /^kv/.test(cid), isAnn = d.name === "announce" || /^ka/.test(cid);   // 🤝 the NAP team's parts
+  const cfg = (await stub.kvGet("kd-cfg")) || {}, lvl = kdMay(it, cfg, perms, du, d.name === "kingdom" ? "any" : d.name === "changes" || isVio || isAnn ? "nap" : "tr");
+  if (isVio) return kdVio(it, d, env, ctx, stub, perms, du, cfg, lvl);
+  if (isAnn) return kdAnn(it, d, env, ctx, stub, perms, du, cfg, lvl);
   const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
   if (it.type === 2 && d.name === "changes") {   // 🔎 Sherry 2027-01-01: the whole NAP can be looked up, but never quietly: "要讓大家看到你在查 才不會又亂查別人資料" → the answer always goes to the channel with the asker's name, and the look-up is kept (kd-chlog)
     if (lvl === "none") return botSay(cfg.g ? "This is for the kingdom's NAP team (their role, in the kingdom server). Nothing was shown." : "The kingdom space is not set up yet (an admin runs `/kingdom setup`). Nothing was shown.");
@@ -3864,6 +4061,7 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
     const use = (await stub.kvGet("kd-use")) || {}, m = await kdMeta(stub);
     return botSay(["🏛️ **Kingdom space**", cfg.g ? (String(it.guild_id || "") === cfg.g ? "This server is the kingdom space." : "The kingdom space is another server.") + "\n🧳 Transfer team: " + (!(cfg.tr || cfg.role) ? "not set" : (cfg.tr || cfg.role) === cfg.g ? "everyone in the server" : cfg.trN ? "@" + cfg.trN : "a role (run `/kingdom setup` once more to show its name)") + " · 🤝 NAP team: " + (!cfg.nap ? "not set" : cfg.nap === cfg.g ? "everyone in the server" : cfg.napN ? "@" + cfg.napN : "a role (run `/kingdom setup` once more to show its name)") : "Not set up yet: an admin runs `/kingdom setup` in the kingdom server.",
       "Transfer batch now: " + (m.cur || "none") + " · batches kept: " + (Object.keys(m.b).length || 0), "Player look-ups today: " + (use.day === botDay(Date.now()) ? use.n : 0) + " / " + KD_DAY + " · own look-up key: " + (env.KINGDOM_LOOKUP_KEY ? "yes" : "no (the alliance's key is used)"),
+      "📘 NAP sheet: " + (!env.KINGDOM_NAP_SHEET_URL || !env.KINGDOM_NAP_SHEET_KEY ? "not connected" : await (async () => { const sh = (await stub.kvGet("kd-napsheet")) || null; return !sh ? "connected, nothing copied yet" : sh.ok ? "✓ last copied " + kdDayMin(sh.at) + " UTC (" + sh.rows + " player(s))" : "⚠️ the last copy failed (" + kdDayMin(sh.at) + " UTC): " + sh.err; })()),
       "📗 Transfer sheet: " + (!env.KINGDOM_SHEET_URL || !env.KINGDOM_SHEET_KEY ? "not connected" : await (async () => { const sh = (await stub.kvGet("kd-sheet")) || null; return !sh ? "connected, nothing copied yet" : sh.ok ? "✓ last copied " + kdDayMin(sh.at) + " UTC (batch " + sh.n + ", " + sh.rows + " row(s))" : "⚠️ the last copy failed (" + kdDayMin(sh.at) + " UTC): " + sh.err; })())].join("\n"));
   }
   if (lvl === "none") return botSay(cfg.g ? "This is for the kingdom's transfer team (their role, in the kingdom server). Nothing was done." : "The kingdom space is not set up yet (an admin runs `/kingdom setup`). Nothing was done.");
@@ -3998,7 +4196,8 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
 
 // The help comes in two parts, one per team, and a person sees the part(s) of the team(s) they are in (Sherry 2027-01-01: "要分成transfer還有NAP的功能 … 根據權限可以看到不同的東西").
 const KD_HELP_TR = ["🧳 **Transfer team**", "🧳 `/transfer batch` — the batches; with `number:` start or edit one (dates, invites left, Transfer Power Cap, notes about passes and rules); with `delete:` an admin deletes one", "🧳 `/transfer add` — add one applicant; with a player ID the name, kingdom, alliance, Town Center level and power are filled in", "🧳 `/transfer paste` — add several at once (30 lines at most), one per line: a player ID (text after it becomes the note) or a name", "🧳 `/transfer list` — the list by status; `status:` shows one status, `batch:` an older batch, `share:` shows it to the channel", "👥 `/transfer group` — everyone of one kingdom + alliance at once: show the group, set everyone's status, or take the whole group off the list (asks first)", "📗 `/transfer access` — open the Google Sheet for your own Google account (you type its e-mail address; it is passed to the sheet and not kept by the bot)", "🧳 `/transfer open` — one applicant: comment, change the status, edit, look up again, post in the channel, remove"];
-const KD_HELP_NAP = ["🤝 **NAP team**", "🔎 `/changes` — NAP team: who upgraded what in the NAP alliances (whole NAP, one alliance, or one player). The answer always goes to the channel with your name, so everyone sees who looked what up."];
+const KD_HELP_NAP = ["🤝 **NAP team**", "🚫 `/violation add` · `list` · `open` · `remove` — violations and blacklist: one entry per player, every incident with what happened, when and who recorded it; status On record → Warned → Blacklisted → Cleared. Also: right-click a message → Apps → *Log as a violation*",
+  "📣 `/announce new` · `list` · `open` · `delete` — an announcement written ahead: it is posted in the chosen channel within 10 minutes after its time (UTC), with @everyone unless you switch that off; `weekly:` repeats it", "📘 `/violation access` — open the NAP Google Sheet for your own Google account", "🔎 `/changes` — NAP team: who upgraded what in the NAP alliances (whole NAP, one alliance, or one player). The answer always goes to the channel with your name, so everyone sees who looked what up."];
 function kdHelp(tr, nap, admin, shared) {
   const L = ["🏛️ **Kingdom 2189 bot — what it can do**"];
   if (tr) L.push("", ...KD_HELP_TR);
