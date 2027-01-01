@@ -37,6 +37,7 @@ function doPost(e) {
   try {
     if (body.op === "ping") return out({ ok: true, name: SpreadsheetApp.getActiveSpreadsheet().getName() });
     if (body.op === "sync") return out(sync(body));
+    if (body.op === "drop") return out(drop(body));
     return out({ ok: false, error: "unknown_op" });
   } catch (x) { return out({ ok: false, error: String(x && x.message || x).slice(0, 300) }); }
   finally { lock.releaseLock(); }
@@ -153,6 +154,16 @@ function sync(b) {
     ls.getRange(ls.getLastRow() + 1, 1, b.log.length, LH.length).setValues(b.log.map(function (l) { var r = l.slice(0, LH.length); while (r.length < LH.length) r.push(""); return r; }));
   }
   return { ok: true, edits: m.edits, rows: grid.length };
+}
+
+/** A batch was deleted in Discord: its two tabs and its line on "Batches" go too. The Log keeps its lines. */
+function drop(b) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), n = Number(b.batch), gone = 0;
+  if (!(n >= 1 && n <= 99)) return { ok: false, error: "bad_batch" };
+  ["List " + n, "Roster " + n].forEach(function (name) { var sh = ss.getSheetByName(name); if (sh && ss.getSheets().length > 1) { ss.deleteSheet(sh); gone++; } });
+  var bs = ss.getSheetByName("Batches");
+  if (bs && bs.getLastRow() > 1) { var ids = bs.getRange(2, 1, bs.getLastRow() - 1, 1).getValues(); for (var i = ids.length - 1; i >= 0; i--) if (Number(ids[i][0]) === n) bs.deleteRow(i + 2); }
+  return { ok: true, gone: gone };
 }
 
 function formatList(sh) {

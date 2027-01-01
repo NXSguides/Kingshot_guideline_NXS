@@ -2760,7 +2760,7 @@ const NAP_TAGS = [["NXS", ["NXS", "nxs", "nXs"]], ["NRD", ["NRD", "nBd", "Nbd"]]
 const NAP_CHOICES = NAP_TAGS.map(([g, t]) => ({ name: g + " with its academy / farm (" + t.join(" / ") + ")", value: "g:" + g })).concat(NAP_TAGS.flatMap(([, t]) => t).map((t) => ({ name: "only [" + t + "]", value: t })));
 const napPick = (v) => { const g = /^g:(.+)$/.exec(String(v || "")), hit = g && NAP_TAGS.find((x) => x[0] === g[1]); return hit ? hit[1] : NAP_TAGS.some((x) => x[1].includes(v)) ? [v] : null; };
 const KD_ST = [["applied", "📝 Applied"], ["review", "🔎 Checking"], ["ok", "✅ Approved"], ["invited", "✉️ Invited"], ["arrived", "🏠 Arrived"], ["no", "⛔ Declined"], ["left", "↩️ Withdrew"]];   // 🏛️ kingdom transfer list (above the command list: it is built at load)
-const KD_CMD_V = "2027-01-01c";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
+const KD_CMD_V = "2027-01-01d";   // 🏛️ the kingdom bot is its own Discord application (Sherry 2027-01-01: "我沒有想要讓他使用同一個bot"): own commands, own key and token
 const KD_COMMANDS = [
   { name: "transfer", description: "Kingdom transfer list, by batch", contexts: [0], integration_types: [0], options: [
     { type: 1, name: "add", description: "Add one applicant (with a player ID the basic data is looked up)", options: [
@@ -2772,7 +2772,7 @@ const KD_COMMANDS = [
       { type: 4, name: "batch", description: "Batch number (empty = the current one)", min_value: 1, max_value: 99 }, { type: 3, name: "status", description: "Only this status", choices: KD_ST.map(([value, name]) => ({ name, value })) },
       { type: 5, name: "share", description: "Show it to the channel (default: only you)" }] },
     { type: 1, name: "open", description: "Open one applicant: status, note, look-up", options: [{ type: 3, name: "player", description: "Name or ID", required: true, autocomplete: true, max_length: 60 }] },
-    { type: 1, name: "batch", description: "Batches: show them, or start / edit one (dates, invites, passes)", options: [{ type: 4, name: "number", description: "Batch number to start or edit (it becomes the current one)", min_value: 1, max_value: 99 }] }] },
+    { type: 1, name: "batch", description: "Batches: show them, or start / edit one (dates, invites, passes)", options: [{ type: 4, name: "number", description: "Batch number to start or edit (it becomes the current one)", min_value: 1, max_value: 99 }, { type: 5, name: "delete", description: "Delete this batch with everyone on it (admins)" }] }] },
   { name: "changes", description: "NAP team: who upgraded what in the NAP alliances. The answer is shown to the whole channel.", contexts: [0], integration_types: [0], options: [
     { type: 3, name: "what", description: "Which part", required: true, choices: CH_KINDS.map(([value, name]) => ({ name, value })) },
     { type: 4, name: "days", description: "Since when (default: today)", choices: [{ name: "Today (since the reset)", value: 1 }, { name: "Last 3 days", value: 3 }, { name: "Last 7 days", value: 7 }] },
@@ -3829,6 +3829,12 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
   if (it.type === 2) {
     if (sub.name === "batch") {
       const n = Math.round(+o.number);
+      if (o.delete) {   // 🗑 Sherry 2027-01-01: "batch是可以刪掉的嗎 因為我要測試" — admins of the bot only, asked first
+        if (lvl !== "admin") return botSay("Only an admin of the bot can delete a batch. Nothing was deleted.");
+        if (!meta.b[n]) return botSay(n ? "There is no batch " + n + "." : "Say which batch: `number:`. Nothing was deleted.");
+        const cnt = ((await stub.kvGet(kdL(n))) || []).length;
+        return botSay("Delete **batch " + n + "** with its " + cnt + " applicant(s), their comments and history? This cannot be undone.", { components: [{ type: 1, components: [{ type: 2, style: 4, label: "Yes, delete batch " + n, custom_id: "kt:bdel:" + n + ":0" }, { type: 2, style: 2, label: "Keep", custom_id: "kt:bkeep:" + n + ":0" }] }] });
+      }
       if (!(n >= 1 && n <= 99)) { const ns = Object.keys(meta.b).map(Number).sort((a, b) => a - b); if (!ns.length) return noBatch();
         const cnt = await Promise.all(ns.map(async (x) => ((await stub.kvGet(kdL(x))) || []).length));
         return botSay("🧳 **Transfer batches**\n" + ns.map((x, i) => (x === meta.cur ? "▶ " : "• ") + "Batch " + x + (meta.b[x].dates ? " · " + meta.b[x].dates : "") + " · " + cnt[i] + " applicant(s)").join("\n") + "\n`/transfer batch number:` starts a new one or edits one; `/transfer list batch:` shows an older one."); }
@@ -3862,6 +3868,12 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
   }
   if (it.type === 3) {
     const [, act, ns, ks] = cid.split(":"), n = Math.round(+ns), k = act === "open" ? Math.round(+((d.values || [])[0])) : Math.round(+ks);
+    if (act === "bkeep") return Response.json({ type: 7, data: { content: "Nothing was deleted.", flags: 64, components: [] } });
+    if (act === "bdel") { if (lvl !== "admin") return botSay("Only an admin of the bot can delete a batch. Nothing was deleted."); if (!meta.b[n]) return botSay("There is no batch " + n + " (any more).");
+      const b = { ...meta.b }; delete b[n]; const left = Object.keys(b).map(Number).sort((x, y) => y - x);
+      await stub.kvDelPrefix(kdL(n)); await stub.kvSet("kd-tr", { cur: meta.cur === n ? left[0] || 0 : meta.cur, b });
+      let tabs = null; if (env.KINGDOM_SHEET_URL && env.KINGDOM_SHEET_KEY) { try { const r = await fetch(env.KINGDOM_SHEET_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: env.KINGDOM_SHEET_KEY, op: "drop", batch: n }) }); tabs = await r.json().catch(() => null); } catch (e) {} }
+      return Response.json({ type: 7, data: { content: "✓ Batch " + n + " was deleted." + (left.length ? " The current batch is now " + (meta.cur === n ? left[0] : meta.cur) + "." : " There is no batch now.") + (env.KINGDOM_SHEET_URL ? (tabs && tabs.ok ? " Its tabs in the sheet were removed too." : " Its tabs in the sheet (List " + n + ", Roster " + n + ") are still there: delete them by hand.") : ""), flags: 64, components: [] } }); }
     const list = (await stub.kvGet(kdL(n))) || [], e = list.find((x) => x.k === k);
     if (!e) return botSay("That applicant is not on the list (any more).");
     const save = async (set, hist) => { const next = list.map((x) => (x.k === k ? { ...x, ...set, h: hist ? (x.h || []).concat([[Date.now(), who, hist]]).slice(-20) : x.h } : x)); await stub.kvSet(kdL(n), next); return next.find((x) => x.k === k); };
@@ -3906,7 +3918,7 @@ async function botKingdom(it, d, env, ctx, stub, perms, du) {
   return botSay("Unknown command.");
 }
 
-const KD_HELP = ["🏛️ **Kingdom bot — what it can do**", "🧳 `/transfer batch` — the batches; with `number:` start or edit one (dates, invites left, Transfer Power Cap, notes about passes and rules)", "🧳 `/transfer add` — add one applicant; with a player ID the name, kingdom, alliance, Town Center level and power are filled in",
+const KD_HELP = ["🏛️ **Kingdom bot — what it can do**", "🧳 `/transfer batch` — the batches; with `number:` start or edit one (dates, invites left, Transfer Power Cap, notes about passes and rules); with `delete:` an admin deletes one", "🧳 `/transfer add` — add one applicant; with a player ID the name, kingdom, alliance, Town Center level and power are filled in",
   "🧳 `/transfer paste` — add several at once (30 lines at most), one per line: a player ID (text after it becomes the note) or a name", "🧳 `/transfer list` — the list by status; `status:` shows one status, `batch:` an older batch, `share:` shows it to the channel",
   "🧳 `/transfer open` — one applicant: comment, change the status, edit, look up again, post in the channel, remove", "🏛️ `/kingdom status` — what is set up · `/kingdom setup` — choose this server and the roles of the transfer team and the NAP team (admins)", "🔎 `/changes` — NAP team: who upgraded what in the NAP alliances (whole NAP, one alliance, or one player). The answer always goes to the channel with your name, so everyone sees who looked what up.", "`/transfer` is for the transfer team's role, `/changes` for the NAP team's role.", "Answers are shown only to you unless you choose to share them."];
 async function kdRegister(env) {   // the kingdom bot's own command list, at its own Discord application

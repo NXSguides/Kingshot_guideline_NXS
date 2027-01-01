@@ -352,6 +352,13 @@ r = await send(mcmd(ADMIN, "clear")); ok(/nothing to clear/.test(text(r)), "marc
     r = await ks(kp(M, "kt:open:2:0", ["1"])); ok(/Status: \*\*🏠 Arrived\*\*/.test(text(r)) && /Joining: RED/.test(text(r)) && /\*\*sheet\*\* \(\d\d-\d\d\): typed in the sheet/.test(text(r)) && /sheet: ✉️ Invited → 🏠 Arrived/.test(text(r)), "sheet: a status, a joining alliance and a comment typed in the sheet are taken over, marked as coming from the sheet", r);
     r = await ks(kc(A, "kingdom", "status")); ok(/📗 Transfer sheet: ✓ last copied \d{4}-\d\d-\d\d \d\d:\d\d UTC \(batch 2, 3 row\(s\)\)/.test(text(r)), "kingdom status: says when the sheet was last written", r);
     await new Promise((y) => srv.close(y)); }
+  r = await ks(kc(M, "transfer", "batch", { number: 3, delete: true })); ok(/Only an admin/.test(text(r)), "delete a batch: not for the team, admins only", r);
+  r = await ks(kc(A, "transfer", "batch", { number: 9, delete: true })); ok(/no batch 9/.test(text(r)), "delete a batch: an unknown number is said", r);
+  r = await ks(kc(A, "transfer", "batch", { number: 3, delete: true })); ok(/Delete \*\*batch 3\*\* with its 0 applicant/.test(text(r)) && r.j.data.components[0].components[0].custom_id === "kt:bdel:3:0", "delete a batch: asks first", r);
+  r = await ks(kp(M, "kt:bdel:3:0")); ok(/Only an admin/.test(text(r)), "… the button does nothing for the team", r);
+  r = await ks(kp(A, "kt:bkeep:3:0")); ok(/Nothing was deleted/.test(text(r)), "… Keep deletes nothing", r);
+  r = await ks(kp(A, "kt:bdel:3:0")); ok(/Batch 3 was deleted\. The current batch is now 2\./.test(text(r)) && /delete them by hand/.test(text(r)), "… Yes deletes it, the current batch falls back, and it says the sheet's tabs are left (the stand-in is off)", r);
+  r = await ks(kc(M, "transfer", "batch")); ok(/▶ Batch 2/.test(text(r)) && !/Batch 3/.test(text(r)), "… the batch list shows it gone", r);
   r = await ks(kc(M, "kingdom", "help")); ok(/Kingdom bot/.test(text(r)) && ["batch", "add", "paste", "list", "open"].every((x) => text(r).includes("`/transfer " + x)) && text(r).includes("`/changes`"), "kingdom help: every command is in it", r);
   r = await ks(cmd(ADMIN, "list")); ok(/Unknown command/.test(text(r)), "the kingdom bot knows none of the alliance's commands", r);
   r = await send(kc(A, "transfer", "list")); ok(!/Transfer batch/.test(text(r)), "… and the alliance's bot none of the kingdom's", r);
