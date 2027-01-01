@@ -3083,13 +3083,17 @@ const botScrub = (data) => { if (!data || typeof data.content !== "string") retu
   if (Array.isArray(data.components)) out.components = data.components.map((r) => (r && Array.isArray(r.components) ? { ...r, components: r.components.filter((b) => !(b && b.type === 2 && /Post in channel/.test(String(b.label || "")))) } : r)).filter((r) => !r || !Array.isArray(r.components) || r.components.length);
   return out; };
 const botSeen = (it) => !!(it && (it._pub || (it.message && !((it.message.flags || 0) & 64))));   // is the message this interaction writes to one the channel sees?
-async function botOpen(it, d, res) {
+// The 2189 bot the same way (Sherry 2027-01-01: "2189也可以預設公開嗎"). With the asker alone stay: the sheet access (the answer holds the sheet's link), /kingdom (set-up, status,
+// help with its own share option), /sanctuary show without share (she looks at a phase without posting it: "我就是想看看而已"), and — as above — questions and refusals.
+const kdOwn = (d) => { const sub = ((d.options || [])[0] || {}).name, o = Object.fromEntries((((d.options || [])[0] || {}).options || []).map((x) => [x.name, x.value]));
+  return d.name === "kingdom" || d.name === "nap" || (d.name === "transfer" && sub === "access") || (d.name === "sanctuary" && sub === "show" && !o.share) || /^(kva:|kt:acm:|ks:p:)/.test(String(d.custom_id || "")); };
+async function botOpen(it, d, res, own) {
   try {
     if (!res || it.type === 4) return res;
     const j = await res.clone().json(); if (!j || !j.data) return res;
     if (j.type === 7) return botSeen(it) ? Response.json({ ...j, data: botScrub(j.data) }) : res;                    // a button rewrote a message: if the channel sees it, no profile link
     if ((j.type !== 4 && j.type !== 5) || !((j.data.flags || 0) & 64)) return res;                                       // only answers that were "only you see it"
-    if (BOT_OWN.has(String(d.name || "")) || /^(td|tdp|tdpn|tdpe|sn):/.test(String(d.custom_id || ""))) return res;      // personal
+    if (own ? own(d) : BOT_OWN.has(String(d.name || "")) || /^(td|tdp|tdpn|tdpe|sn):/.test(String(d.custom_id || ""))) return res;      // personal
     if ((it.type === 3 || it.type === 5) && it.message && ((it.message.flags || 0) & 64)) return res;                    // follows a message only the asker sees
     if (j.type === 4) { const c = String(j.data.content || ""), ask = (j.data.components || []).some((r) => (r.components || []).some((b) => b.type === 2 && b.style === 4 && /^Yes/.test(String(b.label || ""))));
       if (ask || (!/^✓/.test(c) && c.length < 400 && !c.includes("```") && BOT_NOTICE.test(c))) return res; }          // a question or a refusal
@@ -4782,7 +4786,7 @@ function kdHelp(tr, nap, admin, shared) {
   if (nap) L.push("", ...KD_HELP_NAP);
   L.push("", "🗳️ `/poll new` · `list` · `delete` — a poll for your team (named or anonymous, one or several choices, can close by itself); `list` posts one again; a poll opens with @everyone and its result is posted with @everyone when it closes; a closed poll can be kept as a decision", "📜 `/record add` · `list` · `open` · `delete` — your team's rules and decisions: write, read, edit, post in the channel; a rule can have a second, short wording for the game chat (its length is checked against 512)");
   L.push("", "🏛️ `/kingdom status` — what is set up · `/kingdom help` — this list" + (admin && !shared ? " · `/kingdom setup` — choose this server and the two teams' roles (admins)" : ""));
-  if (!shared) L.push("You see the part of the team(s) you are in. Answers are shown only to you unless you choose to share them.");
+  if (!shared) L.push("You see the part of the team(s) you are in. Answers are posted in the channel, for everyone there; only you see this list, the sheet access, `/sanctuary show` without `share:`, and questions like “Delete …?”.");
   return botCut(L.join("\n"), 4000);   // shown as an embed (4,096 characters), because both teams' parts together are longer than a message
 }
 async function kdRegister(env) {   // the kingdom bot's own command list, at its own Discord application
@@ -4811,7 +4815,7 @@ async function kdRoute(req, env, ctx) {   // 🏛️ POST = what Discord sends f
   const du = (it.member && it.member.user) || it.user || {}, d = it.data || {};
   if (!/^\d{15,21}$/.test(String(du.id || "")) || !env.TIMERS) return botSay("Something is missing on the server side. Nothing was saved.");
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), perms = withSeed(await stub.kvGet("perms"));
-  try { return await botKingdom(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); }
+  try { return await botOpen(it, d, await botKingdom(it, d, env, ctx, stub, perms, du), kdOwn); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); }
 }
 
 // ───────────────────────── 👁 OBSERVED PLAYERS (2027-01-01) ─────────────────────────
