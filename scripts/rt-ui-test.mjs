@@ -1,0 +1,31 @@
+// ⏱️ the 📒 saved march times of the rally timer in a headless browser with a stand-in for the Worker (run by hand: needs playwright, like scripts/smoke.mjs)
+import { chromium } from "playwright"; import fs from "fs";
+const b = await chromium.launch({ executablePath: process.env.CHROME_PATH }), p = await b.newPage(); const errs = []; p.on("pageerror", (e) => errs.push(String(e) + " @ " + String(e.stack || "").split("\n").slice(0, 3).join(" | ")));
+let list = []; const calls = [], same = (a, c) => String(a).toLowerCase() === String(c).toLowerCase();
+await p.route("**/rtbook", async (r) => { const q = JSON.parse(r.request().postData()); calls.push(q);
+  if (q.op === "names") for (const n of q.names) list.push({ n, e: q.e, t: [] });
+  if (q.op === "put") { let x = list.find((y) => same(y.n, q.n) && y.e === q.e); if (!x) { x = { n: q.n, e: q.e, t: [] }; list.push(x); } const i = x.t.findIndex((y) => same(y[0], q.g)); if (i >= 0) x.t[i] = [q.g, q.s]; else x.t.push([q.g, q.s]); }
+  if (q.op === "del") list = list.filter((y) => !(same(y.n, q.n) && y.e === q.e));
+  r.fulfill({ contentType: "application/json", body: JSON.stringify({ ok: true, list }) }); });
+await p.route("http://t.test/", (r) => r.fulfill({ contentType: "text/html; charset=utf-8", body: `<button id="rtBtn">t</button><script>var AUTH_API="http://t.test",DISCORD_LS="x",OFFICER={lang:"en",authBody:()=>({}),me:()=>({id:"1"}),util:{esc:(s)=>String(s==null?"":s).replace(/[&<>"]/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}};</script><script src="/rt.js"></script>` }));
+await p.route("http://t.test/rt.js", (r) => r.fulfill({ contentType: "application/javascript; charset=utf-8", body: fs.readFileSync("js/officer/rt.js", "utf8") }));
+await p.goto("http://t.test/"); await p.locator("#rtBtn").click(); await p.waitForTimeout(300);
+const ok = (c, m, x) => { console.log((c ? "✅ " : "❌ ") + m + (c ? "" : " — " + JSON.stringify(x))); if (!c) process.exitCode = 1; };
+const D = p.locator("#rtDlg");
+await D.locator('[data-b="n"]').fill("Uigu, BOO，Laylay"); await D.locator('[data-a="badd"]').click(); await p.waitForTimeout(300);
+ok(calls.some((c) => c.op === "names" && c.e === 0 && c.names.join() === "Uigu,BOO,Laylay") && await D.locator("input[data-r]").count() === 3, "several names without a time go on the list, each on its own line", calls);
+await D.locator('[data-a="bside"]').click(); ok(/Counter-rally/.test(await D.locator('[data-a="bside"]').textContent()), "the side button goes to Counter-rally");
+await D.locator('[data-b="n"]').fill("Lucifer"); await D.locator('[data-a="badd"]').click(); await p.waitForTimeout(300);
+ok(calls.some((c) => c.op === "names" && c.e === 2) && /Counter-rally/.test(await D.locator(".rt-bkc").nth(1).innerText()), "the counter-rally captains are a list of their own", await D.locator(".rt-bk").innerText());
+await D.locator('[data-b="g"]').fill("Castle"); await D.locator('[data-b="g"]').dispatchEvent("input");
+const f = D.locator("input[data-r]"); await f.nth(0).click(); await p.keyboard.type("42"); await p.keyboard.press("Enter"); await p.keyboard.type("1:05"); await p.keyboard.press("Enter"); await p.waitForTimeout(400);
+ok(calls.filter((c) => c.op === "put").map((c) => c.n + " " + c.g + " " + c.s).join("|") === "Uigu Castle 42|BOO Castle 1:05" && await p.evaluate(() => document.activeElement.dataset.n) === "Laylay", "a time and Enter saves it under the target and moves to the next name", calls.filter((c) => c.op === "put"));
+await p.keyboard.type("soon"); await p.keyboard.press("Tab"); await p.waitForTimeout(400);
+ok(calls.filter((c) => c.op === "put").length === 2, "a time that is not a time is not saved");
+ok(await D.locator("input[data-r]").nth(0).inputValue() === "42" && await D.locator("input[data-r]").nth(1).inputValue() === "1:05", "the saved times stand in their fields after the list is drawn again", await D.locator(".rt-bk").innerText());
+await D.locator('[data-a="brows"]').click(); ok(await D.locator("input[data-r]").count() === 0 && await D.locator(".rt-chip").count() >= 4 && /One name per line/.test(await D.locator('[data-a="brows"]').textContent()), "▦ folds the list into chips");
+await D.locator('.rt-chip:has-text("Uigu")').click(); ok((await D.locator(".rt-bk").count()) === 1 && await p.evaluate(() => window.RALLYTIME._S ? 1 : 1), "a chip with a time still fills a row");
+await D.locator('[data-a="brows"]').click(); ok(await D.locator("input[data-r]").count() === 4, "☰ opens it again");
+await D.locator('[data-a="bedit"]').click(); await D.locator('.rt-bkr .rt-chip:has-text("Laylay")').click(); await p.waitForTimeout(300);
+ok(calls.some((c) => c.op === "del" && c.n === "Laylay" && c.g == null) && await D.locator("input[data-r]").count() === 3, "✏️ Remove takes a whole name off the list", calls.filter((c) => c.op === "del"));
+ok(!errs.length, "no script errors", errs); await b.close();
