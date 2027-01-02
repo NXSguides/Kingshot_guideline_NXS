@@ -2759,7 +2759,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2027-01-02a";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2027-01-02b";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
@@ -2905,6 +2905,7 @@ const BOT_COMMANDS = [
     { type: 3, name: "name", description: "Name or ID", required: true, max_length: 60, autocomplete: true }] },
   { name: "troops", description: "Who has Truegold troops in all three types, in some, in none (one alliance)", contexts: [0], integration_types: [0], options: [
     { type: 3, name: "alliance", description: "NXS (main) or nxs (second) — never mixed; NXS when left empty", choices: [{ name: "NXS", value: "NXS" }, { name: "nxs", value: "nxs" }] },
+    { type: 3, name: "show", description: "Only this group; left empty = the counts, with a button per group", choices: [{ name: "All three types", value: "f" }, { name: "Some types", value: "p" }, { name: "None yet", value: "n" }] },
     { type: 4, name: "level", description: "Truegold level to look for; 5 when left empty", choices: [5, 4, 3, 2, 1].map((n) => ({ name: "TG" + n, value: n })) }] },
   { name: "changes", description: "Player tracking: who changed what (a summary, written 4 times a day)", contexts: [0], integration_types: [0], options: [
     { type: 3, name: "what", description: "Which part", required: true, choices: CH_KINDS.map(([value, name]) => ({ name, value })) },
@@ -2978,20 +2979,23 @@ function plText(r, more, cases) {
    A list of fetched numbers, no rating. Who may: the 📊 Roster column of the 👥 table (as /player). */
 const TRP_T = ["Infantry", "Cavalry", "Archers"];
 const trpLv = (x) => { const m = /TG(\d+)/.exec(String(x || "")); return m ? +m[1] : 0; };
-function trpPage(ros, al, lvl, page) {
+// Sherry 2027-01-02, after the first version listed everyone: "有沒有辦法不用全部列出來 我們只是想篩查而已" → the answer is the counts; one group is listed only when asked (show:, or its button).
+function trpPage(ros, al, lvl, page, grp) {
   const tag = "TG" + lvl + (lvl < 5 ? "+" : ""), byName = (a, b) => String(a.n).localeCompare(String(b.n));
   const rows = ros.filter((r) => r[2] === al).map((r) => { const t = ((r[3] && r[3].tr) || []).slice(0, 3), has = [0, 1, 2].map((i) => trpLv(t[i]) >= lvl); return { n: botCut(r[1], 40), t, has, c: has.filter(Boolean).length, known: t.some(Boolean) }; });
   const full = rows.filter((x) => x.c === 3).sort(byName), part = rows.filter((x) => x.c > 0 && x.c < 3).sort((a, b) => b.c - a.c || byName(a, b)), none = rows.filter((x) => x.c === 0 && x.known).sort(byName), blank = rows.filter((x) => !x.known).sort(byName);
-  const L = [];
-  L.push("**✅ All three types " + tag + " — " + full.length + "**"); for (const x of full) L.push("• " + x.n);
-  L.push("", "**🔶 Some types " + tag + " — " + part.length + "**"); for (const x of part) L.push("• " + x.n + " — " + [0, 1, 2].map((i) => TRP_T[i] + (x.has[i] ? " ✓" : " " + (x.t[i] || "?"))).join(" · "));
-  L.push("", "**▫️ No " + tag + " yet — " + none.length + "**"); for (const x of none) L.push("• " + x.n + " — " + [0, 1, 2].map((i) => x.t[i] || "?").join(" · "));
-  if (blank.length) { L.push("", "**❔ No troop data from the source — " + blank.length + "**"); for (const x of blank) L.push("• " + x.n); }
+  const G = { f: ["✅ All three types " + tag, full, (x) => "• " + x.n], p: ["🔶 Some types " + tag, part, (x) => "• " + x.n + " — " + [0, 1, 2].map((i) => TRP_T[i] + (x.has[i] ? " ✓" : " " + (x.t[i] || "?"))).join(" · ")],
+    n: ["▫️ No " + tag + " yet", none, (x) => "• " + x.n + " — " + [0, 1, 2].map((i) => x.t[i] || "?").join(" · ")], b: ["❔ No troop data from the source", blank, (x) => "• " + x.n] };
+  const note = "\n-# The level of each troop type (infantry · cavalry · archers) as the roster fetch has it — not how many troops of that level someone has.\n";
+  const gb = (k) => ({ type: 2, style: 2, label: botCut(G[k][0] + " (" + G[k][1].length + ")", 80), custom_id: "trp:" + al + ":" + lvl + ":0:" + k, disabled: !G[k][1].length });
+  if (!G[grp]) return { content: "🪖 **[" + al + "] troops: " + tag + "** — " + rows.length + " members" + note + ["f", "p", "n"].concat(blank.length ? ["b"] : []).map((k) => G[k][0] + " — **" + G[k][1].length + "**").join("\n"), allowed_mentions: { parse: [] },
+    components: [{ type: 1, components: ["f", "p", "n"].concat(blank.length ? ["b"] : []).map(gb) }] };
+  const L = G[grp][1].map(G[grp][2]);
   const pagesL = [[]]; let len = 0; for (const l of L) { if (len + l.length + 1 > 1650 && pagesL[pagesL.length - 1].length) { pagesL.push([]); len = 0; } pagesL[pagesL.length - 1].push(l); len += l.length + 1; }
   const pages = pagesL.length, pg = Math.max(0, Math.min(pages - 1, Math.round(+page) || 0));
-  const head = "🪖 **[" + al + "] troops: " + tag + "** — " + rows.length + " members" + (pages > 1 ? " · page " + (pg + 1) + " of " + pages : "") + "\n-# The level of each troop type (infantry · cavalry · archers) as the roster fetch has it — not how many troops of that level someone has.\n";
-  const b = (label, to, off) => ({ type: 2, style: 2, label, custom_id: "trp:" + al + ":" + lvl + ":" + to, disabled: !!off });
-  return { content: botCut(head + pagesL[pg].join("\n"), 1990), allowed_mentions: { parse: [] }, components: pages > 1 ? [{ type: 1, components: [b("◀ Previous", pg - 1, pg === 0), b("Next ▶", pg + 1, pg >= pages - 1)] }] : [] };
+  const head = "🪖 **[" + al + "] " + G[grp][0] + " — " + G[grp][1].length + "** of " + rows.length + " members" + (pages > 1 ? " · page " + (pg + 1) + " of " + pages : "") + note;
+  const b = (label, to, off) => ({ type: 2, style: 2, label, custom_id: "trp:" + al + ":" + lvl + ":" + to + ":" + grp, disabled: !!off });
+  return { content: botCut(head + pagesL[pg].join("\n"), 1990), allowed_mentions: { parse: [] }, components: [{ type: 1, components: (pages > 1 ? [b("◀ Previous", pg - 1, pg === 0), b("Next ▶", pg + 1, pg >= pages - 1)] : []).concat([{ type: 2, style: 2, label: "← Counts", custom_id: "trp:" + al + ":" + lvl + ":0:" }]) }] };
 }
 async function botTroops(it, d, env, stub, perms, du) {
   const u = perms.users && perms.users[du.id], lvl0 = roleOf(perms, du.id) === "admin" ? "edit" : (u && u.perms && u.perms.ranking) || "none";
@@ -3002,7 +3006,7 @@ async function botTroops(it, d, env, stub, perms, du) {
   const ros = (await botRoster(env, stub, false)).map((r) => (r[2] === "NXS" ? r : [r[0], r[1], "nxs", r[3]]));
   if (!ros.length) return botSay("The roster could not be read just now. Please try again in a few minutes.");
   if (!ros.some((r) => r[2] === al)) return botSay("The [" + al + "] roster could not be read just now. Please try again in a few minutes.");
-  return Response.json({ type: it.type === 3 ? 7 : 4, data: trpPage(ros, al, lvl, it.type === 3 ? cid[3] : 0) });
+  return Response.json({ type: it.type === 3 ? 7 : 4, data: trpPage(ros, al, lvl, it.type === 3 ? cid[3] : 0, it.type === 3 ? cid[4] : o.show) });
 }
 async function botPlayer(it, d, env, stub, perms, du) {
   const u = perms.users && perms.users[du.id], admin = roleOf(perms, du.id) === "admin", lvl = admin ? "edit" : (u && u.perms && u.perms.ranking) || "none";
@@ -3987,7 +3991,7 @@ const BOT_HELP = {
     "🗳️ `/poll new` · `list` · `delete` — officer polls, the same ones as on the 💬 board; `list` posts one again. A poll opens with @everyone, and when it closes the result is posted with @everyone",
     "📅 `/events show` — what is on today and the next days (UTC) · `/events time` — set an event's times",
     "🪪 `/player` — a member's basics: Power, Town Center, troops, Mystic Trial",
-    "🪖 `/troops` — one alliance (NXS or nxs): who has TG5 in all three troop types, in some, in none · `level:` for another level",
+    "🪖 `/troops` — one alliance (NXS or nxs): how many have TG5 in all three troop types, in some, in none — a button (or `show:`) lists one group · `level:` for another level",
     "📍 `/where` — where a member is placed in the battle tables",
     "🔎 `/changes` — who upgraded what: today, 3 days or 7 days; by player name or by NAP alliance; `top:` 5, 10, 20 or everyone (default: the 5 biggest increases)",
     "🎯 `/blacklist show` · `find` · `add` · `note` · `remove` — the All Out blacklist",
@@ -4007,7 +4011,7 @@ const BOT_HELP = {
     "🗳️ `/poll new`・`list`・`delete` — 幹部投票，跟 💬 留言板上的是同一批；`list` 可以把投票重新貼出來。開投票時會 @everyone，結束時會 @everyone 公布結果",
     "📅 `/events show` — 今天和接下來幾天有什麼活動（UTC）・`/events time` — 設定活動時間",
     "🪪 `/player` — 成員的基本資料：實力、主城、兵種、秘境試煉",
-    "🪖 `/troops` — 一個聯盟（NXS 或 nxs）：誰三個兵種都是 TG5、誰只有部分、誰還沒有 · `level:` 可查別的等級",
+    "🪖 `/troops` — 一個聯盟（NXS 或 nxs）：三個兵種都是 TG5、只有部分、還沒有的各有幾人；按按鈕（或用 `show:`）才列出那一組的名單 · `level:` 可查別的等級",
     "📍 `/where` — 某個成員被排在戰鬥分工表的哪裡",
     "🔎 `/changes` — 誰升級了什麼：今天、3 天或 7 天；可以用名字找，也可以選 NAP 的聯盟；`top:` 可選前 5、10、20 名或全部（預設是增加最多的前 5 名）",
     "🎯 `/blacklist show`・`find`・`add`・`note`・`remove` — All Out 黑名單",
