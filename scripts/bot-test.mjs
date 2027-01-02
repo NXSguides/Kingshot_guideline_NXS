@@ -101,6 +101,18 @@ r = await fetch("http://127.0.0.1:" + port + "/discord").then((x) => x.json()); 
   ok(JSON.stringify(v) === JSON.stringify({ times: ["13:00", "19:00", "22:00"], timeDays: [1, 3, 3], tags: ["nxs", "", "NXS"] }), "event times: sorted, with days and alliance names", v);
   ok(JSON.stringify(evParseTimes("9, 2235")) === '{"times":["09:00","22:35"]}' && evParseTimes("25:00") === null && evParseTimes("soon") === null && evParseTimes("") === null, "event times: plain times; nonsense is refused");
   ok(evShowTimes({ k: v.times, timeDays: { k: v.timeDays }, tags: { k: v.tags } }, "k") === "13:00@1 nxs, 19:00@3, 22:00@3 NXS", "event times: shown back in the same form"); }
+{ const src = fs.readFileSync(new URL("../worker/worker.js", import.meta.url), "utf8"), cut = (x, y) => src.slice(src.indexOf(x), src.indexOf(y));
+  const { trpPage } = new Function("const botCut = (s, n) => String(s).slice(0, n);" + cut("const TRP_T", "async function botTroops") + "; return { trpPage };")();
+  const m = (id, n, al, tr) => [id, n, al, { tr }];
+  const ros = [m("1", "Anna", "NXS", ["T10 TG5", "T10 TG5", "T10 TG5"]), m("2", "Bob", "NXS", ["T10 TG5", "T10 TG4", "T10 TG5"]), m("3", "Cid", "NXS", ["T10 TG3", "T10", "T9"]), m("4", "Dee", "NXS", ["", "", ""]), m("5", "Eve", "nxs", ["T10 TG5", "T10 TG5", "T10 TG5"])];
+  let v = trpPage(ros, "NXS", 5, 0).content;
+  ok(/4 members/.test(v) && /All three types TG5 — 1\*\*\n• Anna/.test(v) && /Some types TG5 — 1\*\*\n• Bob — Infantry ✓ · Cavalry T10 TG4 · Archers ✓/.test(v) && /No TG5 yet — 1\*\*\n• Cid — T10 TG3 · T10 · T9/.test(v) && /No troop data from the source — 1\*\*\n• Dee/.test(v), "troops: all three / some (which) / none (what they have) / no data", v);
+  ok(!/Eve/.test(v) && /Eve/.test(trpPage(ros, "nxs", 5, 0).content) && !/Anna/.test(trpPage(ros, "nxs", 5, 0).content), "troops: NXS and nxs are never in one list");
+  v = trpPage(ros, "NXS", 4, 0).content; ok(/All three types TG4\+ — 2/.test(v) && /Anna/.test(v) && /Bob/.test(v.split("Some types")[0]), "troops: another level counts that level or higher", v);
+  const big = Array.from({ length: 120 }, (_, i) => m(String(100 + i), "Member number " + i, "NXS", ["T10 TG5", "T10 TG4", "T10 TG3"])), p0 = trpPage(big, "NXS", 5, 0), p1 = trpPage(big, "NXS", 5, 1);
+  ok(p0.content.length <= 1990 && /page 1 of/.test(p0.content) && p0.components[0].components[1].custom_id === "trp:NXS:5:1" && p0.components[0].components[0].disabled && /page 2 of/.test(p1.content) && p0.content !== p1.content, "troops: a long list comes in pages", p0.content.length); }
+r = await send({ type: 2, ...who(STRANGER), channel_id: "555555555555555555", data: { type: 1, name: "troops", options: [] } }); ok(/needs access to 📊 Roster/.test(text(r)) && r.j.data.flags === 64, "troops: not without the 📊 Roster right", r);
+r = await send({ type: 2, ...who(ADMIN), channel_id: "555555555555555555", data: { type: 1, name: "troops", options: [] } }); ok(/could not be read just now/.test(text(r)), "troops: says so when the roster cannot be read (here)", r);
 const ecmd = (id, sub, options = []) => ({ type: 2, ...who(id), channel_id: "555555555555555555", data: { type: 1, name: "events", options: [{ type: 1, name: sub, options }] } });
 r = await send(ecmd(STRANGER, "show")); ok(/officers on the/.test(text(r)), "events: not for someone outside the 👥 table", r);
 r = await send(ecmd(ADMIN, "show")); ok(r.j.type === 4 && (r.j.data.flags === 64 ? !/All times UTC/.test(text(r)) : /All times UTC/.test(text(r))), "events show: the day list goes to the channel; when the calendar cannot be read, only the asker is told", r);
