@@ -445,6 +445,10 @@ const NOTE_EVENTS = [
   { name: "Buccaneer Bounty", emoji: "🏴‍☠️", start: "2026-12-02", every: 51, days: 7 },   // game calendar 12/02 – 12/08; next 01/22 from Kingshot Optimizer (51 days). Their run after that is 02/24 (33 days), so no fixed cycle yet — check after 01/22
   // the three 2-day ranking events, every 14 days (cycles from Sherry's ranking-reward mails, 2026-11-18; see js/officer/events.js)
   { name: "Armament Competition", emoji: "⚒️", start: "2026-11-09", every: 14, days: 2 },
+  // no guide page yet, so it was on no calendar (Sherry 2027-01-02: the run of 01/02 was missing). tk = its key for our set time and battle day (data/event-times.json)
+  { name: "Cesares Fury", emoji: "🗡️", start: "2026-10-10", every: 21, days: 3, tk: "cesares-fury" },
+  // new event, first run 2027-01-04 00:00 – 01-10 24:00 UTC (game calendar, seen 2026-12-31); the game's feed did not list it yet on 2027-01-02. One-off until we see it repeat
+  { name: "Bastion Breakout", emoji: "🚩", start: "2027-01-04", days: 7 },
   { name: "Officer Project", emoji: "🎖️", start: "2026-11-11", every: 14, days: 2 },
   { name: "Defeat nearby beasts", emoji: "🐺", start: "2026-11-03", every: 14, days: 2 },
   //   // 11/08–11/14 (in-game calendar); probably periodic — add `every` once the next one is known   // 尋物奇緣: 10/11–10/13, 11/08–11/10 → every 28 days, 3 days (Sherry 2026-11-06)
@@ -1675,7 +1679,7 @@ function calEventsOn(day) {   // [{key|ann, emoji, name, day, days}] active on t
   }
   for (const ev of NOTE_EVENTS) {
     const o = runAt(noteSched(ev), day, "", ev.name), n = o ? o.r : -1, evd = o ? o.days : ev.days;
-    if (o) { const fight = ev.fight === true || ev.fight === n + 1; out.push({ note: ev, emoji: ev.emoji, name: noteName(ev), day: n + 1, days: evd, fight, plain: !ev.fight, todo: (ev.todo || []).includes(n + 1) }); }
+    if (o) { const fight = ev.tk ? isFightDay(ev.tk, n, evd) : ev.fight === true || ev.fight === n + 1; out.push({ note: ev, emoji: ev.emoji, name: noteName(ev), day: n + 1, days: evd, fight, plain: !ev.fight && !ev.tk, todo: (ev.todo || []).includes(n + 1) }); }
   }
   return out;
 }
@@ -1687,12 +1691,12 @@ window.nxsCalendarExport = function (days) {
   const iso = (x) => new Date(x).toISOString().slice(0, 10), runs = new Map();
   for (let d = from; d < from + (days || 42) * DAY; d += DAY) for (const e of calEventsOn(d)) {
     if (e.ann != null) continue;
-    const id = e.key || e.note.name, st = d - (e.day - 1) * DAY, k = id + "|" + st;
+    const id = e.key || e.note.tk || e.note.name, st = d - (e.day - 1) * DAY, k = id + "|" + st;
     let r = runs.get(k);
     if (!r) { r = { id, emoji: e.emoji, name: e.key ? names(GUIDES[e.key].name) : names((typeof EVENT_NAMES !== "undefined" && EVENT_NAMES[e.note.name]) || e.note.name),
       start: iso(st), end: iso(st + (e.days - 1) * DAY), days: e.days, fightDays: [], times: {} }; runs.set(k, r); }
     if (e.fight) r.fightDays.push(e.day);
-    const tm = e.key ? timesOnDay(e.key, e.day) : e.note.h ? [e.note.h[0]] : null;
+    const tm = e.key ? timesOnDay(e.key, e.day) : e.note.tk ? timesOnDay(e.note.tk, e.day) : e.note.h ? [e.note.h[0]] : null;
     if (e.fight && tm && tm.length) r.times[e.day] = tm.map(hToHM);
     if (e.key && GUIDES[e.key]) r.guide = e.key;
   }
@@ -1775,7 +1779,7 @@ function todayCardHtml() {
   for (const ev of NOTE_EVENTS) {                               // in-game calendar events with no guide
     const sc = noteSched(ev), o = runAt(sc, today, "", ev.name);
     const item = { note: ev, emoji: ev.emoji, name: noteName(ev) };
-    if (o) { const n = o.r, fight = ev.fight === true || ev.fight === n + 1, todo = (ev.todo || []).includes(n + 1);
+    if (o) { const n = o.r, fight = ev.tk ? isFightDay(ev.tk, n, o.days) : ev.fight === true || ev.fight === n + 1, todo = (ev.todo || []).includes(n + 1);
       (fight || todo ? nowItems : also).push({ ...item, day: n + 1, days: o.days, fight, todo }); }
     else for (let u = 1; u <= 7; u++) { const q = runAt(sc, today + u * DAY, "", ev.name); if (q && q.r === 0) { soon.push({ ...item, until: u }); break; } }   // a countdown to the next one
   }
@@ -1787,7 +1791,7 @@ function todayCardHtml() {
     return `<span class="td-time">⏰ ${T.map(hh).join(" & ")} UTC${off}</span>`; };
   const row = (it, meta) => {
     if (it.note) { const [a, b] = it.note.h || [], off = new Date().getTimezoneOffset() !== 0;
-      const tm = a != null ? `<span class="td-time">⏰ ${hh(a)}–${hh(b)} UTC${off ? ` <span class="td-loc">(${escapeHtml(t(TODAY_TXT.yours))} ${local(a)}–${local(b)})</span>` : ""}</span>` : "";
+      const tm = it.note.tk ? (it.fight ? times(it.note.tk, it.day) : "") : a != null ? `<span class="td-time">⏰ ${hh(a)}–${hh(b)} UTC${off ? ` <span class="td-loc">(${escapeHtml(t(TODAY_TXT.yours))} ${local(a)}–${local(b)})</span>` : ""}</span>` : "";
       return `<div class="td-row"><span class="emoji">${it.emoji}</span><span class="td-main"><b dir="auto">${escapeHtml(it.name)}${it.fight ? " ⚔️" : ""}${it.todo ? " 📝" : ""}</b><span class="td-meta">${meta}${it.todo ? " · " + escapeHtml(t(TODAY_TXT.signup)) : typeof it.note.fight === "number" && it.day && it.day !== it.note.fight ? " · " + escapeHtml(t(CAL_TXT.prep)) : ""}</span>${tm}</span></div>`; }
     if (it.ann !== undefined) return `<button type="button" class="td-row" onclick="goToAnnouncements(${it.ann});setTimeout(()=>{const x=document.querySelector('.ann-tab.active');if(x)x.scrollIntoView({behavior:'smooth',block:'start'})},150)"><span class="emoji">${it.emoji}</span>
       <span class="td-main"><b dir="auto">${escapeHtml(it.name)}</b><span class="td-meta">${meta}</span></span><span class="arrow">›</span></button>`;
