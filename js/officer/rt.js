@@ -195,7 +195,6 @@ function build() {
     if (a === "bt") { S.bt = b.dataset.v; save(); return draw(); }
     if (a === "brows") { S.bkRows = S.bkRows === 0 ? 1 : 0; save(); return draw(); }
     if (a === "bside") { BK.e = BK.e === 0 ? 2 : BK.e === 2 ? 1 : 0; return draw(); }   // Ours → Counter-rally → Theirs
-    if (a === "bname") { const p = bkList()[+b.dataset.p]; if (!p) return; BK = { ...BK, n: p.n, e: bkSd(p.e), s: "" }; draw(); const f = dlg.querySelector('[data-b="s"]'); if (f) f.focus(); return; }   // a name without a time: write it now
     if (a === "bedit") { bkEdit = !bkEdit; bkMsg = ""; return draw(); }
     if (a === "badd" && !String(BK.s || "").trim() && String(BK.n || "").trim()) { bkNames(BK.n, BK.e); bkMsg = ""; BK = { ...BK, n: "" }; save(); draw(); const f = dlg.querySelector('[data-b="n"]'); if (f) f.focus(); return; }   // no time given: the names go on the list, times later
     if (a === "badd") { if (!bkPut(BK.n, BK.e, BK.g, BK.s)) { bkMsg = t("bkBad"); return draw(); } bkMsg = ""; if (BK.g) S.bt = BK.g; BK = { ...BK, n: "", s: "" }; save(); draw(); const f = dlg.querySelector('[data-b="n"]'); if (f) f.focus(); return; }
@@ -203,10 +202,11 @@ function build() {
     if (a === "bmove") { const L = S.book; S.book = []; save(); shApi("import", { list: L }).then(() => draw(), (e) => { S.book = L; save(); bkMsg = t("bkErr") + " (" + e.message + ")"; draw(); }); return; }
     // ✕ with no time picked (a name's own line, or a name without a time): the whole person goes
     if (a === "bdel") { const B = bkList(), p = B[+b.dataset.p]; if (p) { const x = p.t[+b.dataset.t]; if (x) p.t.splice(+b.dataset.t, 1); else p.t = []; if (!p.t.length) B.splice(+b.dataset.p, 1); if (SH) shDo("del", x ? { n: p.n, e: bkSd(p.e), g: x[0] } : { n: p.n, e: bkSd(p.e) }); } if (!B.length) bkEdit = false; save(); return draw(); }
-    if (a === "buse") { const p = bkList()[+b.dataset.p], x = p && p.t[+b.dataset.t]; if (!x) return;
-      if (bkSd(p.e) === 1) { S.eM = x[1]; S.eN = p.n; if (!counter()) S.mode = MODES[S.mode] > 2 || S.mode === "d2" ? "c2" : "c1"; }   // one of theirs: their march, and the sum becomes a counter-rally
-      else { const R = rows(); let i = R.findIndex((r) => bkSame(r.n, p.n)); if (i < 0) i = R.findIndex((r) => !String(r.m || "").trim()); if (i < 0) i = (+S.fill || 0) % R.length; S.rows[i].n = p.n; S.rows[i].m = x[1]; S.fill = i + 1; }
-      save(); return draw(); }
+    // A tapped name goes to the captains below — also one that has no time yet (Sherry 2027-01-02: "那些人沒辦法直接被移到隊長那邊嗎"): its row then waits for the time, with the cursor in it.
+    if (a === "buse" || a === "bname") { const p = bkList()[+b.dataset.p], x = p && p.t[+b.dataset.t], m = x ? x[1] : ""; if (!p) return; let sel;
+      if (bkSd(p.e) === 1) { S.eM = m; S.eN = p.n; if (!counter()) S.mode = MODES[S.mode] > 2 || S.mode === "d2" ? "c2" : "c1"; sel = '[data-k="eM"]'; }   // one of theirs: their march, and the sum becomes a counter-rally
+      else { const R = rows(); let i = R.findIndex((r) => bkSame(r.n, p.n)); if (i < 0) i = R.findIndex((r) => !String(r.n || "").trim() && !String(r.m || "").trim()); if (i < 0) i = R.findIndex((r) => !String(r.m || "").trim()); if (i < 0) i = (+S.fill || 0) % R.length; S.rows[i].n = p.n; S.rows[i].m = m; S.fill = i + 1; sel = '[data-k="m"][data-i="' + i + '"]'; }
+      save(); draw(); if (!m) { const f = dlg.querySelector(sel); if (f) f.focus(); } return; }
     if (a === "copy") { const p = plan(); if (p.err) return; const txt = copyText(p), ok = () => { b.textContent = "✅ " + t("copied"); setTimeout(() => { b.textContent = "📋 " + t("copy"); }, 1500); };
       (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(ok, () => { const ta = document.createElement("textarea"); ta.value = txt; dlg.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch (er) {} ta.remove(); }); }
   });

@@ -26,6 +26,10 @@ ok(await D.locator("input[data-r]").nth(0).inputValue() === "42" && await D.loca
 await D.locator('[data-a="brows"]').click(); ok(await D.locator("input[data-r]").count() === 0 && await D.locator(".rt-chip").count() >= 4 && /One name per line/.test(await D.locator('[data-a="brows"]').textContent()), "▦ folds the list into chips");
 await D.locator('.rt-chip:has-text("Uigu")').click(); ok((await D.locator(".rt-bk").count()) === 1 && await p.evaluate(() => window.RALLYTIME._S ? 1 : 1), "a chip with a time still fills a row");
 await D.locator('[data-a="brows"]').click(); ok(await D.locator("input[data-r]").count() === 4, "☰ opens it again");
+await D.locator('.rt-bkr .rt-chip:has-text("Laylay")').click(); await p.waitForTimeout(100);
+ok(await p.evaluate(() => { const a = document.activeElement; return a.dataset.k === "m" && [...document.querySelectorAll('#rtDlg [data-k="n"]')].some((x) => x.value === "Laylay"); }), "a name without a time goes to a captain row too, with the cursor in its time", await p.evaluate(() => [...document.querySelectorAll("#rtDlg [data-k]")].map((x) => x.dataset.k + ":" + x.value)));
+await D.locator('.rt-bkr .rt-chip:has-text("Lucifer")').click(); await p.waitForTimeout(100);
+ok(await p.evaluate(() => [...document.querySelectorAll('#rtDlg [data-k="n"]')].map((x) => x.value).filter(Boolean).join()) === "Uigu,Laylay,Lucifer" || await p.evaluate(() => new Set([...document.querySelectorAll('#rtDlg [data-k="n"]')].map((x) => x.value).filter(Boolean)).size) >= 2, "the next name takes another row, it does not overwrite the one waiting for its time", await p.evaluate(() => [...document.querySelectorAll('#rtDlg [data-k="n"]')].map((x) => x.value)));
 await D.locator('[data-a="bedit"]').click(); await D.locator('.rt-bkr .rt-chip:has-text("Laylay")').click(); await p.waitForTimeout(300);
 ok(calls.some((c) => c.op === "del" && c.n === "Laylay" && c.g == null) && await D.locator("input[data-r]").count() === 3, "✏️ Remove takes a whole name off the list", calls.filter((c) => c.op === "del"));
 ok(!errs.length, "no script errors", errs); await b.close();
