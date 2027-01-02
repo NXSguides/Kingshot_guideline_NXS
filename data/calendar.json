@@ -1,7 +1,7 @@
 {
- "updated": "2027-01-01T00:21:22.520Z",
+ "updated": "2027-01-02T00:21:26.495Z",
  "timezone": "UTC",
- "from": "2027-01-01",
+ "from": "2027-01-02",
  "days": 42,
  "events": [
   {
@@ -29,7 +29,7 @@
   },
   {
    "id": "kvk",
-   "emoji": "👑",
+   "emoji": "💥",
    "name": {
     "en": "KvK Prep & Battle Guide",
     "zh": "KvK 準備與戰鬥指南",
@@ -75,86 +75,6 @@
    "days": 7,
    "fightDays": [],
    "times": {}
-  },
-  {
-   "id": "Sanctuary Battle",
-   "emoji": "🏯",
-   "name": {
-    "en": "Sanctuary Battle",
-    "zh": "遺跡爭奪",
-    "ko": "유적 쟁탈",
-    "de": "Heiligtumskampf",
-    "fr": "Bataille du Sanctuaire",
-    "pt": "Batalha do Santuário",
-    "tr": "Tapınak Savaşı",
-    "id": "Pertempuran Tempat Perlindungan",
-    "ru": "Битва за святилище",
-    "th": "การต่อสู้ชิงวิหาร",
-    "ar": "معركة المأوى",
-    "es": "Batalla de santuario"
-   },
-   "start": "2026-12-29",
-   "end": "2027-01-01",
-   "days": 4,
-   "fightDays": [
-    4
-   ],
-   "times": {}
-  },
-  {
-   "id": "Blizzard Brawl",
-   "emoji": "❄️",
-   "name": {
-    "en": "Blizzard Brawl",
-    "zh": "雪域大亂鬥",
-    "ko": "Blizzard Brawl",
-    "de": "Blizzard Brawl",
-    "fr": "Blizzard Brawl",
-    "pt": "Blizzard Brawl",
-    "tr": "Blizzard Brawl",
-    "id": "Blizzard Brawl",
-    "ru": "Blizzard Brawl",
-    "th": "Blizzard Brawl",
-    "ar": "Blizzard Brawl",
-    "es": "Blizzard Brawl"
-   },
-   "start": "2026-12-31",
-   "end": "2027-01-01",
-   "days": 2,
-   "fightDays": [],
-   "times": {}
-  },
-  {
-   "id": "bear-hunt",
-   "emoji": "🐻",
-   "name": {
-    "en": "Bear Hunt",
-    "zh": "狩獵巨熊",
-    "ko": "자이언트 베어 사냥",
-    "de": "Bärenjagd",
-    "fr": "Chasse à l'Ours",
-    "pt": "Caça ao Urso",
-    "tr": "Ayı Avı",
-    "id": "Bear Hunt",
-    "ru": "Охота на медведя",
-    "th": "ล่าหมี",
-    "ar": "صيد الدببة",
-    "es": "Cacería del Oso"
-   },
-   "start": "2027-01-01",
-   "end": "2027-01-01",
-   "days": 1,
-   "fightDays": [
-    1
-   ],
-   "times": {
-    "1": [
-     "13:00",
-     "19:00",
-     "22:00"
-    ]
-   },
-   "guide": "bear-hunt"
   },
   {
    "id": "Castle Battle",
@@ -2592,7 +2512,9 @@
    "start": "2027-02-09",
    "end": "2027-02-12",
    "days": 4,
-   "fightDays": [],
+   "fightDays": [
+    4
+   ],
    "times": {}
   },
   {
@@ -2674,6 +2596,64 @@
    },
    "start": "2027-02-10",
    "end": "2027-02-10",
+   "days": 1,
+   "fightDays": [
+    1
+   ],
+   "times": {
+    "1": [
+     "13:00",
+     "19:00",
+     "22:00"
+    ]
+   },
+   "guide": "bear-hunt"
+  },
+  {
+   "id": "all-out",
+   "emoji": "🪖",
+   "name": {
+    "en": "All Out",
+    "zh": "全軍出擊",
+    "ko": "전군 출격",
+    "de": "Aufs Ganze",
+    "fr": "Tous dehors",
+    "pt": "Vai com Tudo",
+    "tr": "Topyekün",
+    "id": "Serangan Penuh",
+    "ru": "Полный вперед",
+    "th": "ลุยเลย",
+    "ar": "جميع القوات تهاجم",
+    "es": "Ataque Total"
+   },
+   "start": "2027-02-12",
+   "end": "2027-02-13",
+   "days": 2,
+   "fightDays": [
+    1
+   ],
+   "times": {},
+   "guide": "all-out"
+  },
+  {
+   "id": "bear-hunt",
+   "emoji": "🐻",
+   "name": {
+    "en": "Bear Hunt",
+    "zh": "狩獵巨熊",
+    "ko": "자이언트 베어 사냥",
+    "de": "Bärenjagd",
+    "fr": "Chasse à l'Ours",
+    "pt": "Caça ao Urso",
+    "tr": "Ayı Avı",
+    "id": "Bear Hunt",
+    "ru": "Охота на медведя",
+    "th": "ล่าหมี",
+    "ar": "صيد الدببة",
+    "es": "Cacería del Oso"
+   },
+   "start": "2027-02-12",
+   "end": "2027-02-12",
    "days": 1,
    "fightDays": [
     1
