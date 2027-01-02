@@ -1602,7 +1602,7 @@ async function saveEventTimes() {
   const m = $("etMsg"), next = {};
   for (const inp of $("etGrid").querySelectorAll("[data-et]")) {
     const parts = inp.value.replace(/\s*@\s*/g, "@").split(/[,，\s]+/).filter(Boolean), out = [];
-    for (const p0 of parts) { if (/^(NXS|nxs|nXs)$/.test(p0)) { if (out.length) out[out.length - 1][2] = p0; continue; }   // an alliance name after a time tags it
+    for (const p0 of parts) { if (/^(NXS|nxs|nXs)$/.test(p0) || /^L[1-3]$/i.test(p0)) { if (out.length) out[out.length - 1][2] = /^L/i.test(p0) ? p0.toUpperCase() : p0; continue; }   // an alliance name, or a Legion (L1 / L2 / L3), after a time tags it
       const p = p0.replace(/[：.．]/g, ":").replace(/^(\d{1,2})(\d{2})(?=@|$)/, "$1:$2"), x = p.match(/^(\d{1,2})(?::(\d{2}))?(?:@(\d{1,2}))?$/); if (!x || +x[1] > 23 || +(x[2] || 0) > 59 || (x[3] != null && +x[3] < 1)) { m.className = "msg warn"; m.textContent = tr("etBad"); return; }
       out.push([String(+x[1]).padStart(2, "0") + ":" + (x[2] || "00"), x[3] != null ? +x[3] : null]); }
     if (!out.length) { m.className = "msg warn"; m.textContent = tr("etBad"); return; }
