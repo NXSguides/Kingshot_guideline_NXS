@@ -3453,15 +3453,21 @@ function evTag(et, id, n, tm) {
   return !hit.length || hit.some((i) => !tg[i] || tg[i] === "NXS") ? "" : String(tg[hit[0]]);
 }
 const evOn = (cal, day) => ((cal && cal.events) || []).filter((e) => e.start <= day && day <= e.end).map((e) => { const n = Math.round((Date.parse(day) - Date.parse(e.start)) / 86400000) + 1; return { e, n, times: (e.times && e.times[n]) || [], tag: (tm) => evTag(cal.et, e.id, n, tm), fight: (e.fightDays || []).includes(n) }; });
+// Sherry 2027-01-02: "我們應該把活動分組比較好 不然全部擠在一起其實有點難看" → by kind, and which event is which kind is hers (same day):
+// "多一個一週為期的排行活動 KvK 聯盟對決 最強領主 · 全軍出擊 是積分排行那邊 · 聯盟爭霸 總動員是聯盟 · 崛起的號角 貿易復興 黃金與巨刃 是個人 · 移民基本上可以放在其他".
+// Placed by me, not confirmed by her: Bastion Breakout (alliance), Champion's Way (points), Blizzard Brawl (personal). An event not listed here goes to Other.
+const EV_GROUPS = [["a", "⚔️ Alliance"], ["w", "📊 Week-long ranking"], ["p", "🏆 Points ranking"], ["s", "🎁 Personal"], ["o", "📎 Other"]];
+const EV_KIND = Object.fromEntries([["a", ["bear-hunt", "Castle Battle", "swordland-showdown", "tri-alliance-clash", "viking-vengeance", "cesares-fury", "Sanctuary Battle", "eternity-reach", "Alliance Championship", "Alliance Mobilization", "Bastion Breakout"]],
+  ["w", ["kvk", "Alliance Brawl", "Strongest Governor"]], ["p", ["all-out", "Armament Competition", "Officer Project", "Defeat nearby beasts", "Champion's Way"]],
+  ["s", ["Call of the Sovereign", "Merchant Empire", "Golden Glaives", "Finder's Fortune", "hall-of-heroes", "hero-roulette", "Mystic Divination", "Treasure Cove", "Champagne Fair", "Buccaneer Bounty", "fishing-tournament", "wavebound-voyage", "Blizzard Brawl"]],
+  ["o", ["Kingdom Transfer"]]].flatMap(([k, ids]) => ids.map((id) => [id, k])));
 function evDayText(cal, day, lang, label) {
   const on = evOn(cal, day), L = ["**" + EV_DOW[new Date(day + "T00:00:00Z").getUTCDay()] + " " + day + "**" + (label ? " — " + label : "")];
   const timed = on.filter((x) => x.times.length), rest = on.filter((x) => !x.times.length), dn = (x) => (x.e.days > 1 ? " (day " + x.n + " of " + x.e.days + ")" : "");
   timed.sort((a, b) => a.times[0].localeCompare(b.times[0])).forEach((x) => L.push("⏰ " + evName(x.e, lang) + dn(x) + " — **" + x.times.map((tm) => tm + (x.tag(tm) ? " (" + x.tag(tm) + ")" : "")).join(" · ") + " UTC**"));
-  rest.filter((x) => x.fight && x.e.days > 1 && (x.e.fightDays || []).length < x.e.days).forEach((x) => L.push("⚔️ " + evName(x.e, lang) + dn(x) + " — battle day"));
-  const starts = rest.filter((x) => x.n === 1), ends = on.filter((x) => x.n === x.e.days && x.e.days > 1), run = rest.filter((x) => x.n > 1 && x.n < x.e.days);
-  if (starts.length) L.push("▶️ Starts: " + starts.map((x) => evName(x.e, lang) + (x.e.days > 1 ? " (" + x.e.days + " days)" : "")).join(", "));
-  if (ends.length) L.push("🔚 Last day: " + ends.map((x) => evName(x.e, lang)).join(", "));
-  if (run.length) L.push("🔁 Running: " + run.map((x) => evName(x.e, lang) + " " + x.n + "/" + x.e.days).join(", "));
+  // everything without a set time today, by kind (EV_GROUPS), one event a line
+  const what = (x) => { const f = x.fight && x.e.days > 1 && (x.e.fightDays || []).length < x.e.days ? "battle day" : ""; return x.e.days <= 1 ? (f ? " — " + f : "") : x.n === 1 ? " — starts (" + x.e.days + " days)" + (f ? ", " + f : "") : " " + x.n + "/" + x.e.days + (x.n === x.e.days ? " — last day" + (f ? ", " + f : "") : f ? " — " + f : ""); };
+  for (const [k, label] of EV_GROUPS) { const g = rest.filter((x) => (EV_KIND[x.e.id] || "o") === k); if (!g.length) continue; L.push("**" + label + "**"); g.forEach((x) => L.push("• " + evName(x.e, lang) + what(x))); }
   if (cal.sb && cal.sb.day === day) L.splice(1, 0, "🏯 Sanctuary Battle — " + cal.sb.rows.map((r) => "**" + r[0] + "** " + r[1] + (r[2] ? " (" + r[2] + ")" : "")).join(" · ") + " UTC");   // the final times set on the site or with /sanctuary
   if (L.length === 1) L.push("(nothing on the calendar)");
   return L.join("\n");
