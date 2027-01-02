@@ -3057,7 +3057,7 @@ async function botRoute(req, env, ctx) {
     let cmd = null; const rd = async () => { try { cmd = env.TIMERS ? await env.TIMERS.get(env.TIMERS.idFromName("all")).kvGet("bot-cmd") : null; } catch (e) {} };
     await rd(); if (env.DISCORD_BOT_TOKEN && !(cmd && cmd.v === BOT_CMD_V)) { try { await botRegister(env); } catch (e) {} await rd(); }   // not registered yet: do it now instead of waiting for the 10-minute timer
     let players = 0; try { if (env.TIMERS && env.DISCORD_BOT_PUBLIC_KEY) players = (await botRoster(env, env.TIMERS.get(env.TIMERS.idFromName("all")), true)).length; } catch (e) {}   // a count only, never a name
-    return json({ key: !!env.DISCORD_BOT_PUBLIC_KEY, token: !!env.DISCORD_BOT_TOKEN, v: BOT_CMD_V, commands: cmd || null, players, ...(await (async () => { try { const st = env.TIMERS.get(env.TIMERS.idFromName("all")), c = (await st.kvGet("bot-cfg")) || {}, e = (await st.kvGet("bot-ev")) || {}; return { pollChannel: !!c.pollCh, eventsChannel: !!c.evCh, eventsLastPost: e.day || null, ...(e.err ? { eventsError: e.err } : {}) }; } catch (e) { return { pollChannel: false, eventsChannel: false }; } })()) });
+    return json({ key: !!env.DISCORD_BOT_PUBLIC_KEY, token: !!env.DISCORD_BOT_TOKEN, v: BOT_CMD_V, commands: cmd || null, players, ...(await (async () => { try { const st = env.TIMERS.get(env.TIMERS.idFromName("all")), c = (await st.kvGet("bot-cfg")) || {}, e = (await st.kvGet("bot-ev")) || {}; return { pollChannel: !!c.pollCh, eventsChannel: !!c.evCh, eventsLastPost: e.day || null, ...(e.err ? { eventsError: e.err, eventsErrorWhy: EV_WHY[e.err] || "Discord refused the post" } : {}) }; } catch (e) { return { pollChannel: false, eventsChannel: false }; } })()) });
   }
   if (req.method !== "POST") return json({ error: "forbidden" }, 403);
   const raw = await req.text();
@@ -3633,6 +3633,15 @@ async function sbtCal(stub, cal, now) { try { const t = stub && cal ? await stub
     if (rows.length) cal.sb = { day: new Date(sbtFri(now)).toISOString().slice(0, 10), rows: rows.sort((p, q) => (p[0] < q[0] ? -1 : p[0] > q[0] ? 1 : 0)) }; } catch (e) {} return cal; }
 
 async function evCal() { try { const c = JSON.parse(await getText("data/calendar.json")); if (!c || !Array.isArray(c.events)) return null; try { c.et = JSON.parse(await getText("data/event-times.json")); } catch (e) {} return c; } catch (e) { return null; } }
+// Why a post can fail while commands still answer: a command is answered through Discord itself, a post needs the bot's own rights in that channel.
+// Discord sends the bot's rights in the channel with every command (app_permissions), so /events here can say at once what is missing.
+function evLack(it, all) {
+  let p; try { p = BigInt(it.app_permissions); } catch (e) { return ""; }
+  const miss = [[10n, "View Channel"], [11n, "Send Messages"]].filter(([b]) => !(p & (1n << b))).map((x) => x[1]);
+  if (miss.length) return "\n\n⚠️ **The bot cannot post here yet.** It is missing: **" + miss.join("**, **") + "**. Commands still answer, but the daily post and the lines before each time will not arrive. Channel settings → Permissions → add the bot (or its role) → allow these, then run `/events here` again.";
+  return all && !(p & (1n << 17n)) ? "\n\nℹ️ The bot has no **Mention @everyone** right here: the post will come, but nobody is pinged." : "";
+}
+const EV_WHY = { 403: "the bot may not see or write in the events channel — give it View Channel and Send Messages there, or run /events here in another channel", 404: "the events channel no longer exists — run /events here again", 401: "the bot token is wrong or was reset" };
 async function evTick(env) {   // from the 10-minute timer
   if (!env.DISCORD_BOT_TOKEN || !env.TIMERS) return;
   const stub = env.TIMERS.get(env.TIMERS.idFromName("all")), cfg = (await stub.kvGet("bot-cfg")) || {};
@@ -3668,7 +3677,7 @@ async function botEvents(it, d, env, stub, perms, du) {
   const sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
   if (sub.name === "here" || sub.name === "off") { if (!admin) return botSay("Only an admin can choose where the daily event post goes.");
     const cfg = (await stub.kvGet("bot-cfg")) || {}; if (sub.name === "here") { cfg.evCh = String(it.channel_id || ""); cfg.evAll = o.everyone !== false; } else delete cfg.evCh; await stub.kvSet("bot-cfg", cfg);
-    return botSay(sub.name === "here" ? "✓ This channel now gets one event post a day (after the 00:00 UTC reset; the first one within 10 minutes)" + (cfg.evAll ? ", starting with @everyone," : "") + " and a line about an hour before each set time. The bot must be able to see this channel and send messages here" + (cfg.evAll ? ", and mention @everyone (without that right the post still comes, but nobody is pinged)" : "") + ". /events off stops it." : "✓ The daily event post is off."); }
+    return botSay(sub.name === "here" ? "✓ This channel now gets one event post a day (after the 00:00 UTC reset; the first one within 10 minutes)" + (cfg.evAll ? ", starting with @everyone," : "") + " and a line about an hour before each set time. The bot must be able to see this channel and send messages here" + (cfg.evAll ? ", and mention @everyone (without that right the post still comes, but nobody is pinged)" : "") + ". /events off stops it." + evLack(it, cfg.evAll) : "✓ The daily event post is off."); }
   const days = Math.max(1, Math.min(7, Math.round(+o.days) || 2)), cal = await sbtCal(stub, await evCal(), Date.now());
   if (!cal) return botSay("The calendar could not be read just now. Please try again in a few minutes.");
   return botSay(evText(cal, days, lang, Date.now()), { components: [{ type: 1, components: [{ type: 2, style: 2, label: "📣 Post in channel", custom_id: "ev:post:" + days }, { type: 2, style: 2, label: "⏱️ Set an event's times", custom_id: "ev:set" }] }] });
