@@ -1685,15 +1685,18 @@ function calEventsOn(day) {   // [{key|ann, emoji, name, day, days}] active on t
 }
 /* 📅 The same calendar as data for other tools (the NXS Weekly repo copies data/calendar.json once a day; scripts/export-calendar.mjs).
    One row per run: start / end day (UTC, end = last day), names in 12 languages, battle days and our fixed UTC times. Nothing private. */
+// The export names the EVENT, not our guide page about it (Sherry 2027-01-02: "為什麼活動叫做guide 我這邊只打算列出活動而已"):
+// where the game has its own name for a keyed event (GAME_NAME → data/event-names.js) that name is used; KvK keeps "(KvK)" because that is what everyone calls it.
 window.nxsCalendarExport = function (days) {
   const DAY = 86400000, L = ["en", "zh", "ko", "de", "fr", "pt", "tr", "id", "ru", "th", "ar", "es"], from = Math.floor(Date.now() / DAY) * DAY;
   const names = (o) => (o && typeof o === "object" ? Object.fromEntries(L.map((l) => [l, o[l] || o.en || ""])) : { en: String(o || "") });
   const iso = (x) => new Date(x).toISOString().slice(0, 10), runs = new Map();
+  const evOwnName = (key) => { const g = typeof EVENT_NAMES !== "undefined" && EVENT_NAMES[GAME_NAME[key]]; if (!g) return names(GUIDES[key].name); const o = names(g); if (key === "kvk") for (const l of L) o[l] += " (KvK)"; return o; };
   for (let d = from; d < from + (days || 42) * DAY; d += DAY) for (const e of calEventsOn(d)) {
     if (e.ann != null) continue;
     const id = e.key || e.note.tk || e.note.name, st = d - (e.day - 1) * DAY, k = id + "|" + st;
     let r = runs.get(k);
-    if (!r) { r = { id, emoji: e.emoji, name: e.key ? names(GUIDES[e.key].name) : names((typeof EVENT_NAMES !== "undefined" && EVENT_NAMES[e.note.name]) || e.note.name),
+    if (!r) { r = { id, emoji: e.emoji, name: e.key ? evOwnName(e.key) : names((typeof EVENT_NAMES !== "undefined" && EVENT_NAMES[e.note.name]) || e.note.name),
       start: iso(st), end: iso(st + (e.days - 1) * DAY), days: e.days, fightDays: [], times: {} }; runs.set(k, r); }
     if (e.fight) r.fightDays.push(e.day);
     const tm = e.key ? timesOnDay(e.key, e.day) : e.note.tk ? timesOnDay(e.note.tk, e.day) : e.note.h ? [e.note.h[0]] : null;
