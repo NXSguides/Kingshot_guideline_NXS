@@ -2759,7 +2759,7 @@ async function casesRoute(env, ctx, stub, user, body, token, mayEdit, perms) {
    be limited to chosen people: kv "bot-cfg" = { only: { "<command>": ["<Discord id>", …] } } (no list = every officer with the right; admins always).
    SECRETS (Cloudflare only, never in the code): DISCORD_BOT_PUBLIC_KEY (checks that a request really comes from Discord) and DISCORD_BOT_TOKEN
    (registers the commands). Answers are seen only by the person who asked, unless they press "Post in channel". No names in this file. */
-const BOT_CMD_V = "2027-01-02c";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
+const BOT_CMD_V = "2027-01-02d";   // change it when BOT_COMMANDS changes: the 10-minute timer then registers the new list at Discord
 const BOT_CATS = [["tg", "Truegold before KvK Prep"], ["rule", "Another alliance rule"], ["behav", "Behaviour"], ["other", "Other"]];
 const BOT_ST = { open: "Open", wait: "Awaiting reply", closed: "Closed" };
 const CH_KINDS = [["hgear", "🛡️ Hero Gear"], ["ggear", "👑 Governor Gear"], ["charm", "💎 Governor Charms"], ["pet", "🐾 Pets"], ["hero", "🦸 Heroes"], ["master", "🎓 Masters"], ["tc", "🏰 Town Center"], ["tier", "🎖️ Troop level"], ["build", "🏗️ Buildings"]];   // 🔎 /changes: the parts that can be asked for (here because the command list below is built when the file loads)
@@ -2903,6 +2903,17 @@ const BOT_COMMANDS = [
     { type: 1, name: "remove", description: "Take a player off the list", options: [{ type: 3, name: "id", description: "Player ID", required: true, max_length: 12 }] }] },
   { name: "player", description: "A member's basic numbers (NXS and nxs rosters)", contexts: [0], integration_types: [0], options: [
     { type: 3, name: "name", description: "Name or ID", required: true, max_length: 60, autocomplete: true }] },
+  { name: "team", description: "Teams: put people into teams — also written to the teams sheet", contexts: [0], integration_types: [0], options: (() => {
+    const team = { type: 3, name: "team", description: "Which team", required: true, autocomplete: true }, players = { type: 3, name: "players", description: "Names, separated by commas", required: true, max_length: 1000 };
+    return [{ type: 1, name: "show", description: "The teams now, with the link to the sheet" },
+      { type: 1, name: "add", description: "Put players into a team (they leave the team they were in)", options: [team, players] },
+      { type: 1, name: "remove", description: "Take players out of their team", options: [players] },
+      { type: 1, name: "lead", description: "Set a team's lead", options: [team, { type: 3, name: "lead", description: "Name and what to show with it, e.g. Nia (TG5) 50:20:30 · a single - empties it", required: true, max_length: 120 }] },
+      { type: 1, name: "new", description: "Add a team", options: [{ type: 3, name: "name", description: "Its name; TEAM n when left empty", max_length: 40 }, { type: 3, name: "does", description: "What the team does, e.g. First rally", max_length: 60 }] },
+      { type: 1, name: "rename", description: "Change a team's name or what it does", options: [team, { type: 3, name: "name", description: "The new name", max_length: 40 }, { type: 3, name: "does", description: "What the team does · a single - empties it", max_length: 60 }] },
+      { type: 1, name: "drop", description: "Delete a team with everyone in it (asks first)", options: [team] },
+      { type: 1, name: "notes", description: "Write the guidelines under the teams" },
+      { type: 1, name: "clear", description: "Empty every team; team names and guidelines stay (asks first)" }]; })() },
   { name: "troops", description: "Who has Truegold troops in all three types, in some, in none (one alliance)", contexts: [0], integration_types: [0], options: [
     { type: 3, name: "alliance", description: "NXS (main) or nxs (second) — never mixed; NXS when left empty", choices: [{ name: "NXS", value: "NXS" }, { name: "nxs", value: "nxs" }] },
     { type: 4, name: "level", description: "Truegold level to look for; 5 when left empty", choices: [5, 4, 3, 2, 1].map((n) => ({ name: "TG" + n, value: n })) }] },
@@ -2972,6 +2983,126 @@ function plText(r, more, cases) {
   const when = (v) => { if (v == null || v === "") return ""; const n = +v; if (!isNaN(n) && n > 0) { const d = new Date(n < 1e11 ? n * 1000 : n); return isNaN(d) ? "" : d.toISOString().slice(0, 16).replace("T", " "); } const d = new Date(String(v)); return isNaN(d) ? "" : d.toISOString().slice(0, 16).replace("T", " "); };
   L.push("", "From the roster fetch" + (when(b.at) ? " of " + when(b.at) + " UTC" : "") + ".");
   return L.join("\n");
+}
+/* 🧩 /team (NXS bot, Sherry 2027-01-02): "我們大概也需要一個google 表單 不過是公開的 知道連結的都可以檢視 基本上其實就是分組而已 只是希望可以在discord聊天裡面
+   隨隨便便丟一個指令就能夠順便把人安排進去表格裡面". Her answers: NXS bot · one sheet, used again and again · people also edit the sheet by hand.
+   So the SHEET is the truth: every command first reads the tab (op get), changes the plan, writes it back (op put). Layout and the three things the
+   reader needs: scripts/sheets/nxs-teams.gs. Secrets TEAMS_SHEET_URL / TEAMS_SHEET_KEY. Without them the plan lives here only (kv bot-teams) and the
+   commands work the same. The sheet is public to look at, so its link is shown; the plan holds names only.
+   Who: any officer on the 👥 table may look; changing needs the edit right on 📅 Events (or an admin). */
+const TM_KV = "bot-teams", TM_MAX = 12;
+const tmBlank = () => ({ teams: [1, 2, 3].map((n) => ({ name: "TEAM " + n, lead: "", m: [] })), notes: [] });
+const tmKey = (s) => String(s == null ? "" : s).normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+const tmTitle = (t) => String(t.name || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+function tmParse(grid) {   // what the tab holds → { teams, notes }; null when the tab is not in our layout (no "Lead" row)
+  if (!Array.isArray(grid)) return null;
+  const cell = (r, c) => String(grid[r] && grid[r][c] != null ? grid[r][c] : "").trim();
+  const L = grid.findIndex((r, i) => cell(i, 0).toLowerCase() === "lead"); if (L < 0) return null;
+  let G = -1; for (let i = L + 1; i < grid.length; i++) if (cell(i, 1).toLowerCase() === "guidelines") { G = i; break; }
+  const end = G < 0 ? grid.length : G, width = Math.max(0, ...grid.slice(Math.max(0, L - 1), end).map((r) => (r || []).length)), teams = [];
+  for (let c = 1; c < width; c++) { const name = L > 0 ? cell(L - 1, c) : "", lead = cell(L, c), m = []; for (let r = L + 1; r < end; r++) if (cell(r, c)) m.push(cell(r, c)); if (name || lead || m.length) teams.push({ name: name || "TEAM " + (teams.length + 1), lead, m }); }
+  const notes = []; if (G >= 0) for (let r = G + 1; r < grid.length; r++) notes.push(cell(r, 1)); while (notes.length && !notes[notes.length - 1]) notes.pop();
+  return { teams, notes };
+}
+function tmFind(plan, v) {   // "#2", "2", "TEAM 2", or the team's name → its place, -1 when there is none
+  const s = String(v == null ? "" : v).trim(), n = /^#?(\d{1,2})$/.exec(s); if (n) return +n[1] >= 1 && +n[1] <= plan.teams.length ? +n[1] - 1 : -1;
+  const k = tmKey(s); if (!k) return -1;
+  let i = plan.teams.findIndex((t) => tmKey(t.name) === k || tmKey(tmTitle(t)[0]) === k); if (i < 0) { const hit = plan.teams.map((t, j) => j).filter((j) => tmKey(plan.teams[j].name).includes(k)); i = hit.length === 1 ? hit[0] : -1; }
+  return i;
+}
+function tmNames(text, ros) {   // "uigu, boo" → ["Uigu", "BOO"]: a typed name becomes the roster's spelling when exactly one member fits; anyone else stays as typed
+  const keys = (ros || []).map((r) => [tmKey(r[1]), String(r[1])]).filter((x) => x[0]), out = [];
+  for (const raw of String(text || "").split(/[,;\n]+/).map((x) => x.trim()).filter(Boolean).slice(0, 40)) { const k = tmKey(raw); let n = [...raw].slice(0, 40).join("");
+    if (k) { const ex = keys.filter((x) => x[0] === k), st = keys.filter((x) => x[0].startsWith(k)), inc = keys.filter((x) => x[0].includes(k)), hit = ex.length ? ex : st.length === 1 ? st : !st.length && inc.length === 1 ? inc : []; if (hit.length) n = hit[0][1]; }
+    if (!out.some((x) => tmKey(x) === tmKey(n))) out.push(n); }
+  return out;
+}
+const tmLabel = (t) => tmTitle(t)[0] || "(no name)";
+function tmApply(plan, op) {   // → { msg } and the plan is changed, or { err } and it is not
+  const T = plan.teams, at = (v) => { const i = tmFind(plan, v); return i < 0 ? null : T[i]; }, same = (a, b) => tmKey(a) === tmKey(b);
+  if (op.k === "add") { const t = at(op.team); if (!t) return { err: "There is no team \"" + botCut(op.team, 40) + "\". Nothing was changed." }; if (!op.names.length) return { err: "Write the names, separated by commas. Nothing was changed." };
+    const moved = []; for (const n of op.names) { for (const o of T) { const j = o.m.findIndex((x) => same(x, n)); if (j >= 0) { o.m.splice(j, 1); if (o !== t) moved.push(n + " (from " + tmLabel(o) + ")"); } } t.m.push(n); }
+    return { msg: "✓ " + tmLabel(t) + " + " + op.names.join(", ") + (moved.length ? "\nMoved: " + moved.join(", ") : "") }; }
+  if (op.k === "remove") { const gone = [], miss = []; for (const n of op.names) { let hit = false; for (const o of T) { const j = o.m.findIndex((x) => same(x, n)); if (j >= 0) { o.m.splice(j, 1); hit = true; gone.push(n + " (" + tmLabel(o) + ")"); } } if (!hit) miss.push(n); }
+    if (!gone.length) return { err: "None of these is in a team: " + botCut(miss.join(", "), 300) + ". Nothing was changed." };
+    return { msg: "✓ Taken out: " + gone.join(", ") + (miss.length ? "\nNot in a team: " + miss.join(", ") : "") }; }
+  if (op.k === "lead") { const t = at(op.team); if (!t) return { err: "There is no team \"" + botCut(op.team, 40) + "\". Nothing was changed." }; const v = /^(-|none)$/i.test(op.lead.trim()) ? "" : botCut(op.lead.trim(), 120); t.lead = v; return { msg: "✓ " + tmLabel(t) + " — lead: " + (v || "(empty)") }; }
+  if (op.k === "new") { if (T.length >= TM_MAX) return { err: "The list is full (" + TM_MAX + " teams). Nothing was changed." }; const name = botCut(op.name || "TEAM " + (T.length + 1), 40) + (op.does ? "\n" + botCut(op.does, 60) : ""); T.push({ name, lead: "", m: [] }); return { msg: "✓ New team: " + name.replace("\n", " · ") }; }
+  if (op.k === "rename") { const t = at(op.team); if (!t) return { err: "There is no team \"" + botCut(op.team, 40) + "\". Nothing was changed." }; const was = tmTitle(t), name = botCut(op.name || was[0] || "TEAM", 40), does = op.does != null ? (/^(-|none)$/i.test(op.does.trim()) ? "" : botCut(op.does.trim(), 60)) : was.slice(1).join(" ");
+    t.name = name + (does ? "\n" + does : ""); return { msg: "✓ Now: " + t.name.replace("\n", " · ") }; }
+  if (op.k === "drop") { const i = tmFind(plan, op.team); if (i < 0) return { err: "That team is not there any more. Nothing was changed." }; const t = T.splice(i, 1)[0]; return { msg: "✓ Deleted " + tmLabel(t) + (t.m.length ? " (" + t.m.length + " players were in it)" : "") }; }
+  if (op.k === "clear") { let n = 0; for (const t of T) { n += t.m.length; t.m = []; t.lead = ""; } return { msg: "✓ Every team is empty now (" + n + " players taken out). Team names and guidelines stayed." }; }
+  if (op.k === "notes") { plan.notes = String(op.text || "").split(/\r?\n/).map((x) => x.trim()).slice(0, 60); while (plan.notes.length && !plan.notes[plan.notes.length - 1]) plan.notes.pop(); return { msg: "✓ Guidelines saved (" + plan.notes.filter(Boolean).length + " lines)" }; }
+  return { err: "Unknown command. Nothing was changed." };
+}
+function tmCard(plan, url, head) {
+  const L = []; for (const t of plan.teams) { const ti = tmTitle(t); L.push("**" + botCut(ti[0] || "(no name)", 40) + "**" + (ti.length > 1 ? " · " + botCut(ti.slice(1).join(" "), 60) : "") + " — " + t.m.length + (t.lead ? "\n👑 " + botCut(t.lead, 120) : "") + (t.m.length ? "\n" + t.m.join(" · ") : "")); }
+  const notes = plan.notes.filter(Boolean).length ? "\n\n📋 **Guidelines**\n" + plan.notes.join("\n") : "", link = url ? "\n\n🔗 <" + url + ">" : "";
+  let body = (head ? head + "\n\n" : "") + "🧩 **Teams**\n" + (L.join("\n\n") || "(no teams yet — `/team new`)");
+  body = body.length + notes.length + link.length <= 1950 ? body + notes + link : botCut(body, 1900 - link.length) + (notes ? "\n📋 Guidelines: see the sheet" : "") + link;
+  return { content: body, allowed_mentions: { parse: [] }, components: [{ type: 1, components: [{ type: 2, style: 2, label: "🔄 Refresh", custom_id: "tm:show" }, { type: 2, style: 2, label: "🗑 Delete a team", custom_id: "tm:dropsel" }, { type: 2, style: 2, label: "🧹 Empty all teams", custom_id: "tm:clr" }] }] };
+}
+async function tmCall(env, body, ms) {
+  if (!env.TEAMS_SHEET_URL || !env.TEAMS_SHEET_KEY) return null;
+  try { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), ms || 25000);
+    const r = await fetch(env.TEAMS_SHEET_URL, { method: "POST", redirect: "follow", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: env.TEAMS_SHEET_KEY, ...body }), signal: ac.signal }); clearTimeout(tm);
+    const j = await r.json(); return j && j.ok ? j : { ok: false, error: (j && j.error) || "no_answer" }; } catch (e) { return { ok: false, error: "no_answer" }; }
+}
+// The plan to work on. With a sheet: what the tab holds now (so a hand edit is never overwritten) — unless the last write did not reach the sheet (dirty): then our copy.
+async function tmLoad(env, stub, ms) {
+  const kv = (await stub.kvGet(TM_KV)) || {}, mine = kv.plan && Array.isArray(kv.plan.teams) ? kv.plan : tmBlank();
+  if (!env.TEAMS_SHEET_URL || !env.TEAMS_SHEET_KEY) return { plan: mine, url: "", sheet: false };
+  if (kv.dirty) return { plan: mine, url: kv.url || "", sheet: true, from: "kv" };
+  const j = await tmCall(env, { op: "get" }, ms), p = j && j.ok ? tmParse(j.grid) : null;
+  return p ? { plan: p, url: j.url || kv.url || "", sheet: true, from: "sheet" } : { plan: mine, url: (j && j.url) || kv.url || "", sheet: true, from: "kv", down: !(j && j.ok) };
+}
+async function tmSave(env, stub, cur, du) {   // → "" or a line to add to the answer when the sheet did not take it
+  let dirty = false, url = cur.url || "";
+  if (cur.sheet) { const j = await tmCall(env, { op: "put", plan: cur.plan }); if (j && j.ok) url = j.url || url; else dirty = true; }
+  await stub.kvSet(TM_KV, { plan: cur.plan, url, at: Date.now(), by: du.id, ...(dirty ? { dirty: true } : {}) }); cur.url = url;
+  return dirty ? "\n⚠️ The sheet could not be written just now. The change is kept and goes to the sheet with the next `/team` command." : "";
+}
+async function botTeam(it, d, env, ctx, stub, perms, du) {
+  if (!roleOf(perms, du.id)) return it.type === 4 ? Response.json({ type: 8, data: { choices: [] } }) : botSay("This is for officers on the 👥 officer table. Nothing was done.");
+  const u = perms.users && perms.users[du.id], may = roleOf(perms, du.id) === "admin" || (u && u.perms && u.perms.events) === "edit";
+  const cid = String(d.custom_id || "").split(":"), sub = (d.options || [])[0] || {}, o = Object.fromEntries((sub.options || []).map((x) => [x.name, x.value]));
+  if (it.type === 4) { const kv = (await stub.kvGet(TM_KV)) || {}, plan = kv.plan || tmBlank(), q = tmKey(((sub.options || []).find((x) => x.focused) || {}).value);
+    return Response.json({ type: 8, data: { choices: plan.teams.map((t, i) => [t, i]).filter(([t]) => !q || tmKey(t.name).includes(q)).slice(0, 25).map(([t, i]) => ({ name: botCut(tmTitle(t).join(" · ") || "Team " + (i + 1), 100), value: "#" + (i + 1) })) } }); }
+  const noRight = () => botSay("This needs the edit right on 📅 Events on the 👥 officer table. Nothing was changed.");
+  const sheet = !!(env.TEAMS_SHEET_URL && env.TEAMS_SHEET_KEY);
+  // with a sheet the answer takes longer than Discord waits: say "working" first and fill the answer in afterwards. upd = rewrite the message the button is on.
+  const work = async (fn, upd) => {
+    if (!sheet) return Response.json({ type: upd ? 7 : 4, data: { ...(await fn(await tmLoad(env, stub))), ...(upd ? {} : { flags: 64 }) } });
+    ctx.waitUntil((async () => { let data; try { data = await fn(await tmLoad(env, stub)); } catch (e) { data = { content: "Something went wrong on the server. Nothing was changed.", components: [] }; } await botEdit(it, data); })());
+    return Response.json(upd ? { type: 6 } : { type: 5, data: { flags: 64 } });
+  };
+  const change = (op, upd) => work(async (cur) => { const r = tmApply(cur.plan, op); if (r.err) return { content: r.err, allowed_mentions: { parse: [] }, components: [] }; const warn = await tmSave(env, stub, cur, du); return upd === "plain" ? { content: r.msg + warn, components: [] } : tmCard(cur.plan, cur.url, r.msg + warn); }, !!upd);
+  const show = (upd) => work(async (cur) => { let warn = cur.down ? "⚠️ The sheet could not be read just now; this is the last copy kept here." : ""; if (cur.sheet && cur.from === "kv" && !cur.down) warn = (await tmSave(env, stub, cur, du)).trim(); return tmCard(cur.plan, cur.url, warn); }, upd);
+  const ask = (text, label, id) => botSay(text, { components: [{ type: 1, components: [{ type: 2, style: 4, label: botCut(label, 80), custom_id: id }] }] });
+  if (it.type === 5) { if (cid[1] !== "notes") return botSay("Unknown form. Nothing was changed."); if (!may) return noRight();
+    const text = ((((d.components || [])[0] || {}).components || [])[0] || {}).value || ""; return change({ k: "notes", text }); }
+  if (it.type === 3) {
+    if (cid[1] === "show") return show(true);
+    if (!may) return noRight();
+    if (cid[1] === "clr") return cid[2] === "yes" ? change({ k: "clear" }, "plain") : ask("Empty every team? All players and leads are taken out. Team names and guidelines stay.", "Yes, empty all teams", "tm:clr:yes");
+    if (cid[1] === "dropsel") { const kv = (await stub.kvGet(TM_KV)) || {}, plan = kv.plan || tmBlank(); if (!plan.teams.length) return botSay("There is no team to delete.");
+      return botSay("Which team should be deleted?", { components: [{ type: 1, components: [{ type: 3, custom_id: "tm:droppick", placeholder: "Pick a team", options: plan.teams.slice(0, 25).map((t) => ({ label: botCut(tmTitle(t).join(" · ") || "(no name)", 100), value: botCut(tmKey(t.name), 100) || "-" })) }] }] }); }
+    if (cid[1] === "droppick") { const k = String((d.values || [])[0] || ""), kv = (await stub.kvGet(TM_KV)) || {}, t = ((kv.plan || tmBlank()).teams).find((x) => (botCut(tmKey(x.name), 100) || "-") === k); if (!t) return botSay("That team is not there any more. Nothing was changed.");
+      return Response.json({ type: 7, data: { content: "Delete **" + tmLabel(t) + "** with everyone in it (" + t.m.length + ")?", components: [{ type: 1, components: [{ type: 2, style: 4, label: botCut("Yes, delete " + tmLabel(t), 80), custom_id: "tm:drop:" + botCut(tmKey(t.name), 80) }] }] } }); }
+    if (cid[1] === "drop") return work(async (cur) => { const t = cur.plan.teams.find((x) => botCut(tmKey(x.name), 80) === cid[2]); if (!t) return { content: "That team is not there any more. Nothing was changed.", components: [] }; const r = tmApply(cur.plan, { k: "drop", team: "#" + (cur.plan.teams.indexOf(t) + 1) }); const warn = await tmSave(env, stub, cur, du); return { content: r.msg + warn, components: [] }; }, true);
+    return botSay("Unknown button. Nothing was changed.");
+  }
+  if (sub.name === "show" || !sub.name) return show(false);
+  if (!may) return noRight();
+  if (sub.name === "add" || sub.name === "remove") { let ros = []; try { ros = await botRoster(env, stub, false); } catch (e) {} return change({ k: sub.name, team: o.team, names: tmNames(o.players, ros) }); }
+  if (sub.name === "lead") return change({ k: "lead", team: o.team, lead: String(o.lead || "") });
+  if (sub.name === "new") return change({ k: "new", name: String(o.name || "").trim(), does: String(o.does || "").trim() });
+  if (sub.name === "rename") { if (o.name == null && o.does == null) return botSay("Give the new name, or what the team does. Nothing was changed."); return change({ k: "rename", team: o.team, name: o.name == null ? "" : String(o.name).trim(), does: o.does == null ? null : String(o.does) }); }
+  if (sub.name === "drop") { const kv = (await stub.kvGet(TM_KV)) || {}, plan = kv.plan || tmBlank(), i = tmFind(plan, o.team); if (i < 0) return botSay("There is no team \"" + botCut(o.team, 40) + "\". Nothing was changed."); const t = plan.teams[i];
+    return ask("Delete **" + tmLabel(t) + "** with everyone in it (" + t.m.length + ")?", "Yes, delete " + tmLabel(t), "tm:drop:" + botCut(tmKey(t.name), 80)); }
+  if (sub.name === "clear") return ask("Empty every team? All players and leads are taken out. Team names and guidelines stay.", "Yes, empty all teams", "tm:clr:yes");
+  if (sub.name === "notes") { const cur = await tmLoad(env, stub, 1800); return botModal("tm:notes", "Guidelines under the teams", [botInput("notes", "One line each (empty = no guidelines)", { long: true, max: 3500, required: false, value: cur.plan.notes.join("\n") })]); }
+  return botSay("Unknown command. Nothing was changed.");
 }
 /* 🪖 /troops (Sherry 2027-01-02: "篩查NXS裏面誰有全TG5兵 誰則是部分TG5 … 不要把兩個聯盟混在一起"): one alliance's members sorted by what the roster fetch
    says about their three troop types. The source gives each type's level, not how many troops of that level someone has — the header says so.
@@ -3090,7 +3221,7 @@ async function botRoute(req, env, ctx) {
     let cmd = null; const rd = async () => { try { cmd = env.TIMERS ? await env.TIMERS.get(env.TIMERS.idFromName("all")).kvGet("bot-cmd") : null; } catch (e) {} };
     await rd(); if (env.DISCORD_BOT_TOKEN && !(cmd && cmd.v === BOT_CMD_V)) { try { await botRegister(env); } catch (e) {} await rd(); }   // not registered yet: do it now instead of waiting for the 10-minute timer
     let players = 0; try { if (env.TIMERS && env.DISCORD_BOT_PUBLIC_KEY) players = (await botRoster(env, env.TIMERS.get(env.TIMERS.idFromName("all")), true)).length; } catch (e) {}   // a count only, never a name
-    return json({ key: !!env.DISCORD_BOT_PUBLIC_KEY, token: !!env.DISCORD_BOT_TOKEN, v: BOT_CMD_V, commands: cmd || null, players, ...(await (async () => { try { const st = env.TIMERS.get(env.TIMERS.idFromName("all")), c = (await st.kvGet("bot-cfg")) || {}, e = (await st.kvGet("bot-ev")) || {}; return { pollChannel: !!c.pollCh, eventsChannel: !!c.evCh, eventsLastPost: e.day || null, ...(e.err ? { eventsError: e.err, eventsErrorWhy: EV_WHY[e.err] || "Discord refused the post" } : {}) }; } catch (e) { return { pollChannel: false, eventsChannel: false }; } })()) });
+    return json({ key: !!env.DISCORD_BOT_PUBLIC_KEY, token: !!env.DISCORD_BOT_TOKEN, v: BOT_CMD_V, teamsSheet: !!(env.TEAMS_SHEET_URL && env.TEAMS_SHEET_KEY), commands: cmd || null, players, ...(await (async () => { try { const st = env.TIMERS.get(env.TIMERS.idFromName("all")), c = (await st.kvGet("bot-cfg")) || {}, e = (await st.kvGet("bot-ev")) || {}; return { pollChannel: !!c.pollCh, eventsChannel: !!c.evCh, eventsLastPost: e.day || null, ...(e.err ? { eventsError: e.err, eventsErrorWhy: EV_WHY[e.err] || "Discord refused the post" } : {}) }; } catch (e) { return { pollChannel: false, eventsChannel: false }; } })()) });
   }
   if (req.method !== "POST") return json({ error: "forbidden" }, 403);
   const raw = await req.text();
@@ -3145,6 +3276,7 @@ async function botDo(it, d, env, ctx, stub, perms, du) {
   if (d.name === "march" || /^mc\|/.test(String(d.custom_id || ""))) { try { return await botMarch(it, d, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 📒 shared march times
   if (d.name === "todo" || /^td(p|pn|pe)?:/.test(String(d.custom_id || ""))) { try { return await botTodo(it, d, stub, perms, du, env); } catch (e) { return botSay("Something went wrong on the server. Nothing was changed."); } }   // 📋 board to-dos
   if (d.name === "blacklist") { try { return await botBlacklist(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was changed."); } }   // 🎯 blacklist
+  if (d.name === "team" || /^tm:/.test(String(d.custom_id || ""))) { try { return await botTeam(it, d, env, ctx, stub, perms, du); } catch (e) { return botSay(isLimitErr(e) ? "The server's daily storage allowance is used up (it resets at 00:00 UTC). Nothing was saved." : "Something went wrong on the server. Nothing was changed."); } }   // 🧩 teams
   if (d.name === "troops" || /^trp:/.test(String(d.custom_id || ""))) { try { return await botTroops(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 🪖 troops
   if (d.name === "player" || /^pl:/.test(String(d.custom_id || ""))) { try { return await botPlayer(it, d, env, stub, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 🪪 player
   if (d.name === "changes") { try { return await botChanges(it, d, env, perms, du); } catch (e) { return botSay("Something went wrong on the server. Nothing was shown."); } }   // 🔎 changes
@@ -3452,7 +3584,11 @@ function evTag(et, id, n, tm) {
   const hit = ts.map((t, i) => i).filter((i) => ts[i] === tm && (!Array.isArray(td) || td[i] == null || td[i] === n));
   return !hit.length || hit.some((i) => !tg[i] || tg[i] === "NXS") ? "" : String(tg[hit[0]]);
 }
-const evOn = (cal, day) => ((cal && cal.events) || []).filter((e) => e.start <= day && day <= e.end).map((e) => { const n = Math.round((Date.parse(day) - Date.parse(e.start)) / 86400000) + 1; return { e, n, times: (e.times && e.times[n]) || [], tag: (tm) => evTag(cal.et, e.id, n, tm), fight: (e.fightDays || []).includes(n) }; });
+// Sherry 2027-01-02: "KvK prep結束應該也要有提醒 因為需要shield 是在10:00 UTC的時候" → on KvK's battle day a set time of its own, 10:00 UTC:
+// it stands in the day's list and gets the line about an hour before, like every set time. (Castle Battle's 12:00 is on the calendar and had both all along.)
+const EV_SHIELD = { id: "kvk-shield", emoji: "🛡️", name: { en: "KvK prep ends — shields up", zh: "KvK 備戰結束 — 開護盾" }, days: 1, fightDays: [] };
+const evOn = (cal, day) => { const on = ((cal && cal.events) || []).filter((e) => e.start <= day && day <= e.end).map((e) => { const n = Math.round((Date.parse(day) - Date.parse(e.start)) / 86400000) + 1; return { e, n, times: (e.times && e.times[n]) || [], tag: (tm) => evTag(cal.et, e.id, n, tm), fight: (e.fightDays || []).includes(n) }; });
+  return on.some((x) => x.e.id === "kvk" && x.fight) ? on.concat({ e: EV_SHIELD, n: 1, times: ["10:00"], tag: () => "", fight: false }) : on; };
 // Sherry 2027-01-02: the list was "全部擠在一起有點難看"; grouping by kind was tried the same day and looked "有點亂亂的" →
 // "可以有幾之幾天 我覺得全部單純列出來不分類確實不錯": one event a line with day n/N, no groups. Set times stay on top.
 function evDayText(cal, day, lang, label) {
@@ -3985,6 +4121,7 @@ const BOT_HELP = {
     "🗳️ `/poll new` · `list` · `delete` — officer polls, the same ones as on the 💬 board; `list` posts one again. A poll opens with @everyone, and when it closes the result is posted with @everyone",
     "📅 `/events show` — what is on today and the next days (UTC) · `/events time` — set an event's times",
     "🪪 `/player` — a member's basics: Power, Town Center, troops, Mystic Trial",
+    "🧩 `/team show` — who is in which team, with the link to the sheet · `/team add team: players:` (names with commas; they leave their old team) · `/team remove` · `/team lead` · `/team new` · `/team rename` · `/team drop` · `/team notes` (the guidelines) · `/team clear` — the sheet can also be changed by hand",
     "🪖 `/troops` — one alliance (NXS or nxs): who has TG5 in all three troop types and who in some (those without it are only counted) · `level:` for another level",
     "📍 `/where` — where a member is placed in the battle tables",
     "🔎 `/changes` — who upgraded what: today, 3 days or 7 days; by player name or by NAP alliance; `top:` 5, 10, 20 or everyone (default: the 5 biggest increases)",
@@ -4005,6 +4142,7 @@ const BOT_HELP = {
     "🗳️ `/poll new`・`list`・`delete` — 幹部投票，跟 💬 留言板上的是同一批；`list` 可以把投票重新貼出來。開投票時會 @everyone，結束時會 @everyone 公布結果",
     "📅 `/events show` — 今天和接下來幾天有什麼活動（UTC）・`/events time` — 設定活動時間",
     "🪪 `/player` — 成員的基本資料：實力、主城、兵種、秘境試煉",
+    "🧩 `/team show` — 誰在哪一隊，附試算表連結 · `/team add team: players:`（名字用逗號分開；會自動離開原本的隊）· `/team remove` · `/team lead` · `/team new` · `/team rename` · `/team drop` · `/team notes`（下面的說明）· `/team clear` — 試算表也可以直接手動改",
     "🪖 `/troops` — 一個聯盟（NXS 或 nxs）：誰三個兵種都是 TG5、誰只有部分（還沒有的只算人數，不列名單） · `level:` 可查別的等級",
     "📍 `/where` — 某個成員被排在戰鬥分工表的哪裡",
     "🔎 `/changes` — 誰升級了什麼：今天、3 天或 7 天；可以用名字找，也可以選 NAP 的聯盟；`top:` 可選前 5、10、20 名或全部（預設是增加最多的前 5 名）",
